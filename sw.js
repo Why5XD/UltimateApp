@@ -1,0 +1,34 @@
+// Offline support. Bump VERSION on every release so phones pick up the update.
+const VERSION = '0.1.0';
+const SHELL = 'ua-shell-' + VERSION;
+const DRAWINGS = 'ua-drawings';
+const CORE = [
+  './', 'index.html', 'manifest.webmanifest', 'css/app.css',
+  'js/app.js', 'js/core.js', 'js/data.js', 'js/ui.js', 'js/view-status.js', 'js/view-food.js', 'js/view-train.js', 'js/view-more.js',
+  'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
+  'data/foods/foods.json', 'data/food-icons.json', 'data/exercises/exercises-drawn.json', 'data/exercises/exercises-extra.json', 'data/muscle-map/muscle-map.json',
+];
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(SHELL).then(c => Promise.all(CORE.map(u => c.add(new Request(u, { cache: 'reload' })).catch(() => {})))).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('ua-shell-') && k !== SHELL).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+});
+self.addEventListener('fetch', e => {
+  const url = new URL(e.request.url);
+  if (e.request.method !== 'GET' || url.origin !== location.origin) return;
+  const isDrawing = url.pathname.includes('/data/exercises/drawings/');
+  e.respondWith((async () => {
+    const cache = await caches.open(isDrawing ? DRAWINGS : SHELL);
+    const hit = await cache.match(e.request, { ignoreSearch: true });
+    if (hit) return hit;
+    try {
+      const res = await fetch(e.request);
+      if (res.ok) cache.put(e.request, res.clone());
+      return res;
+    } catch (err) {
+      if (e.request.mode === 'navigate') return (await cache.match('index.html')) || Response.error();
+      return Response.error();
+    }
+  })());
+});
