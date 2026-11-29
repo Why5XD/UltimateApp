@@ -28,8 +28,11 @@ Calorie tracking + gym progress tracking app for the owner's Android phone.
   the owner does not want photos. Auto-converting photos to drawings was tried and looks bad.
 - `data/muscle-map/muscle-map.json` — polygon shapes for a front/back body, keyed by muscle. Viewbox
   roughly `0 0 1000 1955` (front) / `0 0 1000 2200` (back). Source: react-body-highlighter (MIT).
-- **Food (not downloaded yet):** Frida, the Danish Food Composition Database v6.1 (DTU), CC BY 4.0 —
-  credit required. Official file: `FCDB_6.1_Dataset.xlsx` via https://doi.org/10.11583/DTU.32312844.
-  Plan: pick the everyday foods a normal person eats, keep name (Danish + English), kcal, protein,
-  carbs, fat, fibre, sugar, salt and the main vitamins/minerals per 100 g, bundle offline as
-  `data/foods/foods.json`. More foods get added from the same file when the owner asks.
+- `data/foods/foods.json` — all 1,390 foods from Frida, the Danish Food Composition Database v6.1 (DTU),
+  **CC BY 4.0** — the app must show the credit line stored in the file's `source` field. Per 100 g:
+  kcal, protein, carbs, sugar, added sugar, fibre, fat, saturated fat, salt, alcohol, water, vitamins
+  A, D, E, K, B1, B2, niacin, B6, folate, B12, C, and sodium, potassium, calcium, magnesium, iron, zinc,
+  selenium, iodine, phosphorus. Names in Danish (`da`) and English (`en`). `common: false` marks obscure
+  foods (offal, game, infant food...) hidden by default. A missing nutrient means "no data", not zero.
+- `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
+  more nutrients can be pulled later. Never ship it inside the app cache.
