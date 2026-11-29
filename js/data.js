@@ -1,7 +1,7 @@
 // Bundled offline data: foods (Frida), exercises + drawings, muscle map, pixel food icons.
 import { db, settings } from './core.js';
 
-export const data = { foods: [], foodByKey: new Map(), foodSource: '', units: {}, exercises: [], exById: new Map(), muscleMap: null, icons: null };
+export const data = { foods: [], foodByKey: new Map(), everyday: [], categories: [], foodSource: '', units: {}, exercises: [], exById: new Map(), muscleMap: null, icons: null };
 
 const getJson = async (url, fallback) => { try { const r = await fetch(url); if (!r.ok) throw 0; return await r.json(); } catch { return fallback; } };
 
@@ -42,8 +42,9 @@ function equipmentClass(s) {
 const normName = s => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
 export async function loadData() {
-  const [foods, drawn, extra, mm, icons, customFoods, customEx] = await Promise.all([
+  const [foods, everyday, drawn, extra, mm, icons, customFoods, customEx] = await Promise.all([
     getJson('data/foods/foods.json', { foods: [], units: {}, source: '' }),
+    getJson('data/foods/everyday.json', { foods: [], categories: [] }),
     getJson('data/exercises/exercises-drawn.json', []),
     getJson('data/exercises/exercises-extra.json', []),
     getJson('data/muscle-map/muscle-map.json', null),
@@ -54,6 +55,16 @@ export async function loadData() {
   data.foods = foods.foods.map(f => ({ key: 'f:' + f.id, en: f.en, da: f.da, group: f.group, common: f.common, n: f.per100g, s: (f.en + ' | ' + f.da).toLowerCase() }));
   for (const c of customFoods) data.foods.push(customFoodRow(c));
   data.foodByKey = new Map(data.foods.map(f => [f.key, f]));
+  // Everyday foods: friendly names, a category and a typical portion on top of the Frida values.
+  data.categories = everyday.categories;
+  data.everyday = [];
+  for (const e of everyday.foods) {
+    const f = data.foodByKey.get('f:' + e.id);
+    if (!f) continue;
+    Object.assign(f, { everyday: true, rank: data.everyday.length, niceDa: e.da, niceEn: e.en, cat: e.cat, portion: e.portion, kw: e.kw || '' });
+    f.s += ' | ' + (e.da + ' | ' + e.en + ' | ' + (e.kw || '')).toLowerCase();
+    data.everyday.push(f);
+  }
   data.muscleMap = mm; data.icons = icons;
 
   const list = [], seen = new Set();
@@ -70,42 +81,62 @@ export async function loadData() {
   list.sort((a, b) => (b.drawings.length > 0) - (a.drawings.length > 0) || a.name.localeCompare(b.name));
   data.exercises = list; data.exById = new Map(list.map(e => [e.id, e]));
 }
-export const customFoodRow = c => ({ key: 'c:' + c.id, en: c.name, da: c.name, group: 'My foods', common: true, custom: true, n: c.per100g, s: c.name.toLowerCase() });
+export const customFoodRow = c => ({ key: 'c:' + c.id, en: c.name, da: c.name, group: 'My foods', common: true, custom: true, everyday: true, cat: 'mine', n: c.per100g, s: c.name.toLowerCase() });
 export const customExRow = c => ({ id: 'c:' + c.id, name: c.name, primary: c.primary || [], secondary: [], equipment: c.equipment || 'Other', steps: [], tips: [], drawings: [], custom: true });
 
-export const foodName = f => (settings.lang === 'da' ? f.da : f.en);
-export const foodAlt = f => (f.da === f.en ? '' : settings.lang === 'da' ? f.en : f.da);
+export const foodName = f => (settings.lang === 'da' ? f.niceDa || f.da : f.niceEn || f.en);
+// Second line under a name: the other language for database foods; nothing for everyday foods.
+export const foodAlt = f => (f.niceEn || f.da === f.en ? '' : settings.lang === 'da' ? f.en : f.da);
+// The exact food in the Danish food database, shown so it is clear where the numbers come from.
+export const fridaName = f => (f.custom ? 'Your own food' : settings.lang === 'da' ? f.da : f.en);
+export const portionLabel = f => (f.portion ? `${settings.lang === 'da' ? f.portion.da : f.portion.en} (${f.portion.g} g)` : '');
 
 // Food search. Whole-word matches beat partial ones ("cola" should not find "chocolate"),
 // and foods whose name starts with the search word come first.
 const stem = w => (w.length > 3 && w.endsWith('s') ? w.slice(0, -1) : w);
 const wordsOf = s => s.toLowerCase().split(/[^a-z0-9æøåäöüé%]+/).filter(Boolean).map(stem);
-export function searchFoods(q, limit = 60) {
+// everydayOnly: search only the short everyday list (and the user's own foods).
+export function searchFoods(q, limit = 60, everydayOnly = false) {
   const toks = q.toLowerCase().split(/[^a-z0-9æøåäöüé%]+/).filter(Boolean); // ignores commas and other punctuation
   if (!toks.length) return [];
   const stems = toks.map(stem);
   const res = [];
-  for (const f of data.foods) {
-    if (!settings.showRare && !f.common) continue;
+  for (const f of everydayOnly ? data.everyday.concat(data.foods.filter(x => x.custom)) : data.foods) {
+    if (!everydayOnly && !settings.showRare && !f.common) continue;
     if (!toks.every(t => f.s.includes(t))) continue;
-    if (!f.w) { f.w = [wordsOf(f.en), wordsOf(f.da)]; }
+    // name word lists; for everyday foods the friendly names come first and count most
+    if (!f.w) { f.w = (f.everyday && !f.custom ? [f.niceEn, f.niceDa, f.en, f.da] : [f.en, f.da]).map(wordsOf); f.kww = wordsOf(f.kw || ''); }
     let score = 0, ok = true;
+    const nice = f.everyday && !f.custom;
     stems.forEach((t, i) => {
-      const all = [...f.w[0], ...f.w[1]];
+      const all = [...f.w.flat(), ...f.kww];
       const exact = all.includes(t), prefix = all.some(w => w.startsWith(t));
-      // Danish joins words (letmælk, rugbrød), so a word ending in the search term is a good match
-      const suffix = !exact && t.length > 2 && all.some(w => w.endsWith(t));
+      // Danish joins words (letmælk, rugbrød), so a word ending in the search term is a good match,
+      // as long as a real word sits in front of it ("ru" + "cola" is not one)
+      const suffix = !exact && t.length > 2 && all.some(w => w.endsWith(t) && w.length - t.length >= 3);
       // a short term found only in the middle of a word is noise ("cola" inside "chocolate")
       if (!exact && !prefix && !suffix && t.length < 5) ok = false;
       score += exact ? 40 : suffix ? 32 : prefix ? 15 : 0;
-      if (i === 0 && f.w.some(ws => ws[0] === t)) score += 60;
+      if (nice) {
+        // the thing itself, not an ingredient: English puts it last ("Semi-skimmed milk"),
+        // Danish first or at the end of a compound ("Mælk", "Letmælk")
+        const enHead = f.w[0].filter(w => /[a-zæøå]/.test(w)).pop(), daHead = f.w[1][0] || '';
+        if (enHead === t || daHead === t) score += 60;
+        else if (t.length > 2 && daHead.endsWith(t) && daHead.length - t.length >= 3) score += 45;
+        if (f.w[0].includes(t) || f.w[1].includes(t)) score += 20;
+        // the extra search words say what the food is, so they count a lot
+        if (f.kww.includes(t)) score += 45;
+      } else if (i === 0 && f.w.some(ws => ws[0] === t)) score += 60;
       else if (i === 0 && t.length > 2 && f.w.some(ws => ws[0] && ws[0].endsWith(t))) score += 30;
       else if (i === 0 && f.w.some(ws => ws[0] && ws[0].startsWith(t))) score += 20;
     });
     if (!ok) continue;
-    if (/\braw\b|\brå\b|average values/.test(f.s)) score += 8;
+    if (!nice && /\braw\b|\brå\b|average values/.test(f.s)) score += 8;
     if (f.custom) score += 30;
-    score -= Math.min(f.en.length, 60) / 4;
+    if (f.everyday) score += 25;
+    // shorter names first; among everyday foods the list order (most common first) breaks ties
+    score -= Math.min((nice ? f.niceEn : f.en).length, 60) / (nice ? 30 : 4);
+    if (nice) score -= f.rank * 0.1;
     res.push([score, f]);
   }
   return res.sort((a, b) => b[0] - a[0]).slice(0, limit).map(r => r[1]);

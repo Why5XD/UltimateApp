@@ -6,6 +6,21 @@ import { refresh, startRest } from './app.js';
 
 const exOf = it => data.exById.get(it.exId) || { id: it.exId, name: it.name, primary: [], secondary: [], drawings: [], steps: [], tips: [], equipment: '' };
 const thumb = ex => ex.drawings.length ? h('img', { class: 'draw thumb', src: ex.drawings[ex.drawings.length - 1], alt: '', loading: 'lazy' }) : h('div', { class: 'thumb mini', html: muscleSvg(ex.primary, ex.secondary, 44) });
+const reduceMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Exercise animation: the start and end drawings play as a loop (start → end → start).
+// Tap to pause. With "reduce motion" switched on in the phone settings, both positions show side by side.
+function animation(ex, { small = false } = {}) {
+  if (ex.drawings.length < 2) return null;
+  if (reduceMotion() && !small) return h('div', { class: 'draw-pair' }, ex.drawings.map((d, i) => h('figure', {}, h('img', { class: 'draw', src: d, alt: `${ex.name}, ${i ? 'end' : 'start'} position` }), h('figcaption', {}, i ? 'END' : 'START'))));
+  const box = h('div', { class: 'anim' + (small ? ' small' : ''), role: 'img', 'aria-label': `${ex.name}, animated from start to end position` },
+    h('img', { class: 'draw a', src: ex.drawings[0], alt: '' }),
+    h('img', { class: 'draw b', src: ex.drawings[1], alt: '' }),
+    small ? null : h('div', { class: 'phase' }, h('span', { class: 'p-a' }, 'START'), h('span', { class: 'p-b' }, 'END')),
+    small ? null : h('div', { class: 'paused-tag' }, 'PAUSED · TAP TO PLAY'));
+  if (!small) box.addEventListener('click', () => box.classList.toggle('paused'));
+  return box;
+}
 const muscles = ex => ex.primary.map(m => MUSCLE_LABEL[m] || m).join(', ') || 'General';
 const save = w => db.put('workouts', w);
 
@@ -75,7 +90,7 @@ function activeView(root, w) {
     drawRows();
     add(root, h('section', { class: 'panel exercise' },
       h('div', { class: 'ex-head' },
-        h('button', { class: 'ex-open', onclick: () => exerciseSheet(ex) }, thumb(ex), h('div', { class: 'grow' }, h('div', { class: 'iname' }, ex.name), h('div', { class: 'isub' }, muscles(ex)))),
+        h('button', { class: 'ex-open', onclick: () => exerciseSheet(ex) }, animation(ex, { small: true }) || thumb(ex), h('div', { class: 'grow' }, h('div', { class: 'iname' }, ex.name), h('div', { class: 'isub' }, muscles(ex)))),
         h('button', { class: 'ibtn', 'aria-label': 'Remove exercise', onclick: async () => { if (await confirmBox(`Remove ${ex.name} from this workout?`, 'Remove')) { w.items.splice(idx, 1); await save(w); refresh(); } } }, '✕')),
       rows,
       h('div', { class: 'row gap' },
@@ -186,7 +201,7 @@ export function exerciseSheet(ex) {
     add(b, 
       h('h2', { class: 'ex-title' }, ex.name),
       h('div', { class: 'isub' }, `${ex.equipment}`),
-      ex.drawings.length ? h('div', { class: 'draw-pair' }, ex.drawings.map((d, i) => h('figure', {}, h('img', { class: 'draw', src: d, alt: `${ex.name}, ${i ? 'end' : 'start'} position` }), h('figcaption', {}, i ? 'END' : 'START')))) : null,
+      animation(ex) || (ex.drawings.length ? h('div', { class: 'draw-pair one' }, h('figure', {}, h('img', { class: 'draw', src: ex.drawings[0], alt: ex.name }))) : null),
       h('div', { class: 'mm-row' },
         h('div', { class: 'mm-pair', html: muscleSvg(ex.primary, ex.secondary, 170) }),
         h('div', { class: 'mm-legend' },

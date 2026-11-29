@@ -1,6 +1,6 @@
 // Food screen: daily calorie + macro tracking, food search, vitamins and minerals.
 import { h, add, db, fmt, num, today, addDays, niceDate, settings, sumNutrients, entryNutrients, syncQuests } from './core.js';
-import { data, searchFoods, foodName, foodAlt, foodIconUrl, customFoodRow } from './data.js';
+import { data, searchFoods, foodName, foodAlt, fridaName, portionLabel, foodIconUrl, customFoodRow } from './data.js';
 import { sheet, bar, field, numInput, toast, confirmBox } from './ui.js';
 import { refresh, state } from './app.js';
 
@@ -63,6 +63,8 @@ async function recentFoods() {
 
 function searchSheet(meal, date) {
   sheet(`Add to ${meal}`, async (b, close) => {
+    const da = settings.lang === 'da';
+    let mode = 'everyday', cat = data.categories[0] ? data.categories[0].key : '';
     const q = h('input', { type: 'search', placeholder: 'Search food (English or Danish)', autocomplete: 'off' });
     const list = h('div', { class: 'results' });
     const recents = await recentFoods();
@@ -70,12 +72,36 @@ function searchSheet(meal, date) {
       icon(f),
       h('div', { class: 'grow' }, h('div', { class: 'iname' }, foodName(f)), h('div', { class: 'isub' }, [foodAlt(f), `P ${fmt(f.n.protein || 0, 1)} · C ${fmt(f.n.carbs || 0, 1)} · F ${fmt(f.n.fat || 0, 1)}`].filter(Boolean).join(' · '))),
       h('b', { class: 'ikcal' }, fmt(f.n.kcal || 0), h('small', {}, '/100g')));
+    const modeChips = h('div', { class: 'chips' });
+    const drawModes = () => modeChips.replaceChildren(
+      h('button', { class: 'chip' + (mode === 'everyday' ? ' on' : ''), onclick: () => { mode = 'everyday'; drawModes(); draw(); } }, `Everyday foods (${data.everyday.length})`),
+      h('button', { class: 'chip' + (mode === 'all' ? ' on' : ''), onclick: () => { mode = 'all'; drawModes(); draw(); } }, `All foods (${fmt(data.foods.length)})`));
     const draw = () => {
       list.replaceChildren();
       const text = q.value.trim();
       if (!text) {
-        if (recents.length) add(list, h('div', { class: 'sub' }, 'RECENT'), recents.map(r => row(r.f, r.grams)));
-        else add(list, h('div', { class: 'empty' }, 'Type to search 1,300+ foods from the Danish food database.'));
+        if (recents.length) add(list, h('div', { class: 'sub' }, 'RECENT'), recents.slice(0, 8).map(r => row(r.f, r.grams)));
+        if (mode === 'everyday') {
+          const mine = data.foods.filter(f => f.custom);
+          const cats = [...data.categories, ...(mine.length ? [{ key: 'mine', da: 'Mine egne', en: 'My own foods' }] : [])];
+          add(list, h('div', { class: 'sub' }, 'BROWSE'),
+            h('div', { class: 'chips scroll' }, cats.map(c => h('button', { class: 'chip' + (c.key === cat ? ' on' : ''), onclick: () => { cat = c.key; draw(); } }, da ? c.da : c.en))),
+            (cat === 'mine' ? mine : data.everyday.filter(f => f.cat === cat)).map(f => row(f)));
+        } else {
+          add(list, h('div', { class: 'empty' }, `Type to search all ${fmt(data.foods.length)} foods in the Danish food database, including every variety and brand-type.`));
+        }
+      } else if (mode === 'everyday') {
+        const res = searchFoods(text, 60, true);
+        add(list, res.map(f => row(f)));
+        // nothing (or little) in the everyday list: show matches from the full database right away
+        if (res.length < 6) {
+          const shown = new Set(res.map(f => f.key));
+          const more = searchFoods(text, 25).filter(f => !shown.has(f.key));
+          if (!res.length && !more.length) add(list, h('div', { class: 'empty' }, `Nothing found for "${text}".`));
+          if (more.length) add(list, h('div', { class: 'sub' }, res.length ? 'MORE IN ALL FOODS' : 'NOT IN EVERYDAY FOODS · FROM ALL FOODS'), more.map(f => row(f)));
+        } else {
+          add(list, h('button', { class: 'link', onclick: () => { mode = 'all'; drawModes(); draw(); } }, `Search all ${fmt(data.foods.length)} foods for "${text}" ›`));
+        }
       } else {
         const res = searchFoods(text);
         add(list, res.length ? res.map(f => row(f)) : h('div', { class: 'empty' }, `Nothing found for "${text}".`));
@@ -83,8 +109,8 @@ function searchSheet(meal, date) {
       add(list, h('button', { class: 'add', onclick: () => customFoodSheet(q.value.trim(), f => amountSheet({ food: f, meal, date, after: close })) }, '+ Create my own food'));
     };
     q.addEventListener('input', draw);
-    add(b, q, list); draw();
-    setTimeout(() => q.focus(), 250);
+    drawModes();
+    add(b, q, modeChips, list); draw();
   }, { full: true });
 }
 
@@ -92,7 +118,7 @@ function amountSheet({ food, entry, meal, date, grams, after }) {
   const f = food || data.foodByKey.get(entry.foodKey) || { en: entry.name, da: entry.name, n: entry.n, group: '' };
   const per = entry ? entry.n : f.n;
   sheet(entry ? 'Edit entry' : 'Amount', (b, close) => {
-    const g = numInput(entry ? entry.grams : grams || 100);
+    const g = numInput(entry ? entry.grams : grams || (f.portion ? f.portion.g : 100));
     const out = h('div', { class: 'preview' });
     const upd = () => {
       const k = num(g.value) / 100;
@@ -107,9 +133,9 @@ function amountSheet({ food, entry, meal, date, grams, after }) {
       close(); after && after(); await syncQuests(entry ? entry.date : date); refresh();
     };
     add(b, 
-      h('div', { class: 'item flat' }, icon(f), h('div', { class: 'grow' }, h('div', { class: 'iname' }, entry ? entry.name : foodName(f)), h('div', { class: 'isub' }, `${fmt(per.kcal || 0)} kcal per 100 g`))),
+      h('div', { class: 'item flat' }, icon(f), h('div', { class: 'grow' }, h('div', { class: 'iname' }, entry ? entry.name : foodName(f)), h('div', { class: 'isub' }, `${fmt(per.kcal || 0)} kcal per 100 g`), f.n ? h('div', { class: 'isub' }, 'Data: ' + fridaName(f)) : null)),
       field('Amount (grams)', g),
-      h('div', { class: 'chips' }, [50, 100, 150, 200, 250, 500].map(v => h('button', { class: 'chip', onclick: () => { g.value = v; upd(); } }, v + ' g'))),
+      h('div', { class: 'chips' }, f.portion ? h('button', { class: 'chip on', onclick: () => { g.value = f.portion.g; upd(); } }, portionLabel(f)) : null, [50, 100, 150, 200, 250, 500].map(v => h('button', { class: 'chip', onclick: () => { g.value = v; upd(); } }, v + ' g'))),
       out,
       h('div', { class: 'row gap' },
         entry ? h('button', { class: 'btn danger', onclick: async () => { await db.del('foodLog', entry.id); close(); await syncQuests(entry.date); refresh(); } }, 'Delete') : null,

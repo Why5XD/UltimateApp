@@ -16,6 +16,12 @@ Calorie tracking + gym progress tracking app for the owner's Android phone.
   front/back body diagram that highlights worked muscles in red. See `docs/exercise-style-preview.png`.
 - **Logo:** `icons/icon.svg` (hexagon with double level-up chevron), made by hand as SVG; the PNGs are
   rendered from it. If Canva is ever used, use normal Canva tools only — no Canva AI.
+- **Layout / navigation:** the owner finds it hard to get around and will send layout sketches. Do not
+  redesign layout or navigation until those sketches arrive; keep other changes layout-neutral.
+- **Food search:** shows a short "everyday foods" list by default (what Danes normally buy), with an
+  "All foods" switch for the full Frida database and an automatic fallback when nothing matches.
+- **Exercise animations:** the start/end drawings loop as an animation (tap to pause). Only exercises with
+  two drawings can animate; the rest show the muscle diagram.
 - The owner is not a programmer: explain in plain language; give how-to steps for Android (or
   Windows/Mac), never as a presentation.
 
@@ -36,10 +42,16 @@ Calorie tracking + gym progress tracking app for the owner's Android phone.
   A, D, E, K, B1, B2, niacin, B6, folate, B12, C, and sodium, potassium, calcium, magnesium, iron, zinc,
   selenium, iodine, phosphorus. Names in Danish (`da`) and English (`en`). `common: false` marks obscure
   foods (offal, game, infant food...) hidden by default. A missing nutrient means "no data", not zero.
+- `data/foods/everyday.json` — 289 everyday foods (friendly Danish + English name, category, typical
+  portion, extra search words) pointing at Frida IDs. Built from `tools/foods/everyday.py` (edit there,
+  then run it). Sources: DTU "Danskernes kostvaner 2021-2024" dairy and meat reports (their appendices
+  list the foods Danes recorded, using Frida IDs), DTU sweets/snacks report food groups, Aarhus
+  University "Quick Grocery Dictionary", Forbrugerrådet Tænk basic pantry list. Frida has no skinless
+  chicken breast fillet; "Chicken meat, no skin" (id 795) is the closest.
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.3.0)
+## The app (version 0.4.0)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, XP/levels/ranks, daily quests, training maths.
