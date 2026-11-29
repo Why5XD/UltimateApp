@@ -165,3 +165,6 @@ input:focus, select:focus { border-color: var(--glow); outline: none; box-shadow
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 .row > .add { width: auto; flex: 1; margin-top: 0; white-space: nowrap; }
 .draw.thumb { border: 0; }
+body { touch-action: manipulation; }
+body.typing #nav, body.typing #rest { display: none; }
+body.typing #view { padding-bottom: 24px; }

@@ -1,9 +1,25 @@
 // UI building blocks: bottom sheets, toasts, system pop-ups, bars and charts.
 import { h, $, fmt } from './core.js';
 
+// Android back button: closes the top sheet instead of leaving the app.
+// One spare history entry (the "guard") is kept while sheets are in use; we never call history.back()
+// ourselves, which keeps this free of timing problems.
+const openSheets = [];
+let guard = false;
+const arm = () => { if (!guard) { history.pushState({ guard: true }, ''); guard = true; } };
+window.addEventListener('popstate', () => {
+  guard = false;
+  const top = openSheets.pop();
+  if (top) { top(); if (openSheets.length) arm(); }
+});
+
 export function sheet(title, build, opts = {}) {
   const wrap = h('div', { class: 'sheet-wrap' });
-  const close = () => { wrap.classList.remove('open'); setTimeout(() => wrap.remove(), 180); opts.onClose && opts.onClose(); };
+  let closed = false;
+  const shut = () => { if (closed) return; closed = true; wrap.classList.remove('open'); setTimeout(() => wrap.remove(), 180); opts.onClose && opts.onClose(); };
+  const close = () => { const i = openSheets.indexOf(shut); if (i >= 0) openSheets.splice(i, 1); shut(); };
+  openSheets.push(shut);
+  arm();
   const body = h('div', { class: 'sheet-body' });
   const box = h('div', { class: 'sheet' + (opts.full ? ' full' : '') },
     h('div', { class: 'sheet-head' }, h('span', { class: 'tag' }, title), h('button', { class: 'x', onclick: close, 'aria-label': 'Close' }, '✕')),

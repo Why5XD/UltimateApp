@@ -35,9 +35,8 @@ async function render() {
 async function checkLevelUp() {
   const info = levelInfo(await totalXp());
   const seen = await db.kv('seenLevel', 1);
-  if (info.level === seen) return;
+  if (info.level <= seen) return; // only celebrate a new highest level, not a level regained after edits
   await db.setKv('seenLevel', info.level);
-  if (info.level < seen) return; // XP was removed (deleted entries)
   const was = rankFor(seen), now = rankFor(info.level);
   if (now.letter !== was.letter) await systemPopup('Rank up', [`You have advanced from Rank ${was.letter} to Rank ${now.letter}.`, `New title: ${now.title}`, `Level ${info.level}`]);
   else await systemPopup('Level up', [`You have reached level ${info.level}.`, 'Keep clearing your daily quests.']);
@@ -94,7 +93,15 @@ async function boot() {
   if (!settings.onboarded) { await onboarding(); await refresh(); }
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   setTimeout(warmDrawings, 4000);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+  let lastDay = today();
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) return;
+    if (today() !== lastDay) { if (state.foodDate === lastDay) state.foodDate = today(); lastDay = today(); }
+    refresh();
+  });
 }
+const fullHeight = window.innerHeight;
+const onResize = () => document.body.classList.toggle('typing', window.innerHeight < fullHeight * 0.75);
+window.addEventListener('resize', onResize);
 console.info('UltimateApp', APP_VERSION);
 boot();

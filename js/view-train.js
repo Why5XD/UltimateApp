@@ -1,5 +1,5 @@
 // Training screen: live workout logging, routines, exercise library, history.
-import { h, add, db, fmt, num, today, niceDate, settings, award, revoke, syncQuests, est1rm, workoutVolume, exerciseHistory } from './core.js';
+import { h, add, db, fmt, num, today, niceDate, settings, award, revoke, syncQuests, setScore, workoutVolume, exerciseHistory } from './core.js';
 import { data, searchExercises, BODY_PARTS, MUSCLE_LABEL, muscleSvg, customExRow } from './data.js';
 import { sheet, field, numInput, toast, confirmBox, lineChart, systemPopup } from './ui.js';
 import { refresh, startRest } from './app.js';
@@ -80,7 +80,7 @@ function activeView(root, w) {
       rows,
       h('div', { class: 'row gap' },
         h('button', { class: 'add grow', onclick: () => { const l = it.sets[it.sets.length - 1] || {}; it.sets.push({ w: l.w || '', r: l.r || '', done: false }); save(w); drawRows(); } }, '+ Add set'),
-        it.sets.length > 1 ? h('button', { class: 'add', onclick: () => { it.sets.pop(); save(w); drawRows(); } }, '− Remove set') : null)));
+        h('button', { class: 'add', onclick: () => { if (it.sets.length < 2) return toast('An exercise needs at least one set. Use ✕ to remove the exercise.', 'warn'); it.sets.pop(); save(w); drawRows(); } }, '− Remove set'))));
   });
   add(root, h('button', { class: 'btn block', onclick: () => pickExercise(async ex => { w.items.push(await newItem(ex.id)); await save(w); refresh(); }) }, '+ Add exercise'));
 }
@@ -93,8 +93,8 @@ async function finish(w) {
   const prs = [];
   for (const it of w.items) {
     const hist = await exerciseHistory(it.exId);
-    const best = Math.max(...it.sets.map(s => est1rm(num(s.w), num(s.r))));
-    if (hist.length && best > Math.max(...hist.map(x => x.best)) + 0.01) prs.push(it);
+    const best = Math.max(...it.sets.map(setScore));
+    if (hist.length && best > Math.max(...hist.map(x => x.score)) + 0.0001) prs.push(it);
   }
   w.finished = true; w.end = Date.now();
   await save(w);
@@ -192,9 +192,13 @@ export function exerciseSheet(ex) {
         h('div', { class: 'mm-legend' },
           h('div', {}, h('i', { class: 'dot hot' }), 'Main: ', ex.primary.map(m => MUSCLE_LABEL[m] || m).join(', ') || '—'),
           ex.secondary.length ? h('div', {}, h('i', { class: 'dot warm' }), 'Also: ', ex.secondary.map(m => MUSCLE_LABEL[m] || m).join(', ')) : null)),
-      hist.length ? h('div', {}, h('div', { class: 'sub' }, 'YOUR PROGRESS · ESTIMATED 1-REP MAX'),
-        lineChart(hist.map(x => ({ label: niceDate(x.date), y: x.best })), { unit: 'kg' }),
-        h('div', { class: 'isub' }, `Heaviest set: ${fmt(Math.max(...hist.map(x => x.top)), 1)} kg · logged ${hist.length} time${hist.length > 1 ? 's' : ''}`)) : null,
+      hist.length ? (hist.some(x => x.top > 0)
+        ? h('div', {}, h('div', { class: 'sub' }, 'YOUR PROGRESS · ESTIMATED 1-REP MAX'),
+          lineChart(hist.map(x => ({ label: niceDate(x.date), y: x.best })), { unit: 'kg' }),
+          h('div', { class: 'isub' }, `Heaviest set: ${fmt(Math.max(...hist.map(x => x.top)), 1)} kg · logged ${hist.length} time${hist.length > 1 ? 's' : ''}`))
+        : h('div', {}, h('div', { class: 'sub' }, 'YOUR PROGRESS · MOST REPS IN A SET'),
+          lineChart(hist.map(x => ({ label: niceDate(x.date), y: x.reps })), { unit: 'reps' }),
+          h('div', { class: 'isub' }, `Best set: ${fmt(Math.max(...hist.map(x => x.reps)))} reps · logged ${hist.length} time${hist.length > 1 ? 's' : ''}`))) : null,
       ex.steps.length ? h('div', {}, h('div', { class: 'sub' }, 'HOW TO DO IT'), h('ol', { class: 'steps' }, ex.steps.map(s => h('li', {}, s)))) : null,
       ex.tips && ex.tips.length ? h('div', {}, h('div', { class: 'sub' }, 'TIPS'), h('ul', { class: 'steps' }, ex.tips.map(s => h('li', {}, s)))) : null);
   }, { full: true });

@@ -104,9 +104,13 @@ export function searchExercises(q, part, equip, limit = 80) {
     const n = e.name.toLowerCase();
     if (!toks.every(t => n.includes(t))) continue;
     out.push(e);
-    if (out.length >= limit) break;
   }
-  return out;
+  if (toks.length) {
+    const q = toks.join(' ');
+    const rank = e => { const n = e.name.toLowerCase(); return (n === q ? 0 : n.startsWith(q) ? 1 : n.includes(q) ? 2 : 3) * 1000 + (e.drawings.length ? 0 : 500) + n.length; };
+    out.sort((a, b) => rank(a) - rank(b));
+  }
+  return out.slice(0, limit);
 }
 
 /* ---------- Pixel-art food icons ---------- */

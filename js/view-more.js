@@ -21,7 +21,7 @@ export async function progressView(root) {
   for (const w of ws) for (const it of w.items) counts.set(it.exId, (counts.get(it.exId) || 0) + 1);
   const top = [...counts].sort((a, b) => b[1] - a[1]).slice(0, 10);
   const lifts = [];
-  for (const [id] of top) { const hist = await exerciseHistory(id); const ex = data.exById.get(id); if (hist.length && ex) lifts.push({ ex, best: Math.max(...hist.map(x => x.best)), top: Math.max(...hist.map(x => x.top)), first: hist[0].best }); }
+  for (const [id] of top) { const hist = await exerciseHistory(id); const ex = data.exById.get(id); if (hist.length && ex) lifts.push({ ex, best: Math.max(...hist.map(x => x.best)), top: Math.max(...hist.map(x => x.top)), reps: Math.max(...hist.map(x => x.reps)), first: hist[0].best }); }
 
   const change = weights.length > 1 ? weights[weights.length - 1].kg - weights[0].kg : 0;
   add(root, 
@@ -39,7 +39,7 @@ export async function progressView(root) {
     h('section', { class: 'panel' },
       h('div', { class: 'ptag' }, 'YOUR LIFTS'),
       lifts.length ? lifts.map(l => h('button', { class: 'item', onclick: () => exerciseSheet(l.ex) },
-        h('div', { class: 'grow' }, h('div', { class: 'iname' }, l.ex.name), h('div', { class: 'isub' }, `Heaviest ${fmt(l.top, 1)} kg · est. 1RM ${fmt(l.best, 1)} kg` + (l.best > l.first ? ` · +${fmt(l.best - l.first, 1)} kg` : ''))),
+        h('div', { class: 'grow' }, h('div', { class: 'iname' }, l.ex.name), h('div', { class: 'isub' }, l.top > 0 ? `Heaviest ${fmt(l.top, 1)} kg · est. 1RM ${fmt(l.best, 1)} kg` + (l.best > l.first && l.first > 0 ? ` · +${fmt(l.best - l.first, 1)} kg` : '') : `Best set ${fmt(l.reps)} reps`)),
         h('b', { class: 'ikcal' }, '›')))
         : h('div', { class: 'empty small' }, 'Your most-trained exercises and their strength trend show up here.')));
 }
@@ -60,8 +60,10 @@ export async function systemView(root) {
   const rare = h('input', { type: 'checkbox', checked: settings.showRare, onchange: async e => { await saveSettings({ showRare: e.target.checked }); } });
   const file = h('input', { type: 'file', accept: 'application/json,.json', hidden: true, onchange: async e => {
     const f = e.target.files[0]; if (!f) return;
+    e.target.value = '';
     try {
-      const obj = JSON.parse(await f.text());
+      let obj; try { obj = JSON.parse(await f.text()); } catch { obj = null; }
+      if (!obj || obj.app !== 'UltimateApp' || !obj.stores) throw new Error('This is not an UltimateApp backup file.');
       if (!(await confirmBox('Replace everything in the app with this backup? Current data on this phone is overwritten.', 'Restore'))) return;
       await db.importAll(obj); location.reload();
     } catch (err) { toast(err.message || 'Could not read that file.', 'warn'); }

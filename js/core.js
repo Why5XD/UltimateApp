@@ -1,5 +1,5 @@
 // Shared helpers: DOM, dates, local database, XP engine.
-export const APP_VERSION = '0.1.0';
+export const APP_VERSION = '0.2.0';
 
 /* ---------- DOM ---------- */
 export const $ = (s, r = document) => r.querySelector(s);
@@ -112,7 +112,7 @@ export async function loadSettings() { settings = { ...DEFAULTS, ...(await db.kv
 export async function saveSettings(patch) { Object.assign(settings, patch); await db.setKv('settings', settings); }
 
 /* ---------- XP / levels / ranks ---------- */
-export const xpForLevel = n => Math.round(60 * Math.pow(n, 1.35) + 40); // XP needed to go from level n to n+1
+export const xpForLevel = n => Math.round(40 * Math.pow(n, 1.15) + 60); // XP needed to go from level n to n+1
 export function levelInfo(total) {
   let level = 1, left = total;
   while (left >= xpForLevel(level)) { left -= xpForLevel(level); level++; }
@@ -129,17 +129,23 @@ export const RANKS = [
 export const rankFor = level => [...RANKS].reverse().find(r => level >= r.min);
 export const nextRank = level => RANKS.find(r => r.min > level);
 
-export async function totalXp() { return (await db.all('xp')).reduce((a, x) => a + x.amount, 0); }
-export async function award(ref, amount, label, date = today()) {
+// One row per ref: if a duplicate ever slips in, it is ignored rather than counted twice.
+export async function xpRows() { const m = new Map(); for (const x of await db.all('xp')) if (!m.has(x.ref)) m.set(x.ref, x); return [...m.values()]; }
+export async function totalXp() { return (await xpRows()).reduce((a, x) => a + x.amount, 0); }
+let xpQueue = Promise.resolve();
+const queued = fn => { const p = xpQueue.then(fn, fn); xpQueue = p.catch(() => {}); return p; };
+async function awardNow(ref, amount, label, date) {
   if ((await db.by('xp', 'ref', ref)).length) return false;
   await db.put('xp', { ref, amount, label, date, ts: Date.now() });
   return true;
 }
-export async function revoke(ref) {
+async function revokeNow(ref) {
   const rows = await db.by('xp', 'ref', ref);
   for (const r of rows) await db.del('xp', r.id);
   return rows.length > 0;
 }
+export const award = (ref, amount, label, date = today()) => queued(() => awardNow(ref, amount, label, date));
+export const revoke = ref => queued(() => revokeNow(ref));
 
 /* ---------- Nutrition maths ---------- */
 export const MACROS = ['kcal', 'protein', 'carbs', 'fat'];
@@ -176,18 +182,18 @@ export async function questState(date) {
   return { list, allDone: list.every(q => q.done), ctx };
 }
 // Makes XP match reality for that day: quests done -> XP given, undone -> XP taken back.
-export async function syncQuests(date) {
+export const syncQuests = date => queued(async () => {
   const s = await questState(date);
   for (const q of s.list) {
     const ref = `q:${date}:${q.key}`;
-    if (q.done) await award(ref, q.xp, `Quest: ${q.title}`, date); else await revoke(ref);
+    if (q.done) await awardNow(ref, q.xp, `Quest: ${q.title}`, date); else await revokeNow(ref);
   }
   const bref = `q:${date}:all`;
-  if (s.allDone) await award(bref, DAILY_BONUS, 'All daily quests cleared', date); else await revoke(bref);
+  if (s.allDone) await awardNow(bref, DAILY_BONUS, 'All daily quests cleared', date); else await revokeNow(bref);
   return s;
-}
+});
 export async function streak() {
-  const days = new Set((await db.all('xp')).filter(x => x.ref.startsWith('q:')).map(x => x.date));
+  const days = new Set((await xpRows()).filter(x => x.ref.startsWith('q:')).map(x => x.date));
   let d = today(), n = 0;
   if (!days.has(d)) d = addDays(d, -1); // today not done yet doesn't break the streak
   while (days.has(d)) { n++; d = addDays(d, -1); }
@@ -196,6 +202,8 @@ export async function streak() {
 
 /* ---------- Training maths ---------- */
 export const est1rm = (w, r) => (r > 0 && w > 0 ? w * (1 + r / 30) : 0);
+// Ranks sets: weighted sets by estimated 1-rep max; bodyweight sets (0 kg) by reps, always below weighted ones.
+export const setScore = s => { const w = num(s.w), r = num(s.r); return w > 0 ? est1rm(w, r) : r / 1000; };
 export function workoutVolume(w) {
   let v = 0, sets = 0;
   for (const it of w.items) for (const s of it.sets) if (s.done) { v += num(s.w) * num(s.r); sets++; }
@@ -206,14 +214,14 @@ export async function exerciseHistory(exId) {
   const out = [];
   for (const w of ws) for (const it of w.items) if (it.exId === exId) {
     const sets = it.sets.filter(s => s.done);
-    if (sets.length) out.push({ date: w.date, workoutId: w.id, sets, best: Math.max(...sets.map(s => est1rm(num(s.w), num(s.r)))), top: Math.max(...sets.map(s => num(s.w))) });
+    if (sets.length) out.push({ date: w.date, workoutId: w.id, sets, score: Math.max(...sets.map(setScore)), best: Math.max(...sets.map(s => est1rm(num(s.w), num(s.r)))), top: Math.max(...sets.map(s => num(s.w))), reps: Math.max(...sets.map(s => num(s.r))) });
   }
   return out;
 }
 
 export async function playerStats() {
   const ws = (await db.all('workouts')).filter(w => w.finished);
-  const xp = await db.all('xp');
+  const xp = await xpRows();
   let volume = 0; for (const w of ws) volume += workoutVolume(w).volume;
   const prs = xp.filter(x => x.ref.startsWith('pr:')).length;
   const q = k => xp.filter(x => x.ref.startsWith('q:') && x.ref.endsWith(':' + k)).length;

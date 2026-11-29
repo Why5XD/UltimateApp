@@ -57,6 +57,7 @@ export async function weighSheet(date = today()) {
         const kg = num(inp.value);
         if (kg < 20 || kg > 400) return toast('Enter a weight between 20 and 400 kg.', 'warn');
         await db.put('weights', { date, kg });
+        await syncQuests(date);
         close(); toast(`Weight logged: ${fmt(kg, 1)} kg`); refresh();
       } }, 'Save'));
     setTimeout(() => inp.focus(), 250);
@@ -81,7 +82,8 @@ export function onboarding() {
         field('Activity', act), field('Goal', goal),
         h('button', { class: 'btn primary block', onclick: () => {
           const a = num(age.value), hgt = num(height.value), w = num(weight.value);
-          if (!a || !hgt || !w) return finish({});
+          if (!a && !hgt && !w) return finish({});
+          if (a < 10 || a > 100 || hgt < 100 || hgt > 250 || w < 30 || w > 300) return toast('Check age (years), height (cm) and weight (kg), or clear all three to skip.', 'warn');
           const bmr = 10 * w + 6.25 * hgt - 5 * a + (sex.value === 'm' ? 5 : -161);
           const kcal = Math.round((bmr * num(act.value) + num(goal.value)) / 10) * 10;
           const protein = Math.round(w * 1.8), fat = Math.round(kcal * 0.25 / 9);
