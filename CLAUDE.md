@@ -1,0 +1,35 @@
+# UltimateApp — project brief
+
+Calorie tracking + gym progress tracking app for the owner's Android phone.
+
+## Decisions made so far
+- **Form:** installable PWA (web app added to the Android home screen), works fully offline.
+- **Storage:** all user data stays on the phone (IndexedDB). App updates must never wipe it; include
+  Export backup / Import backup.
+- **Hosting:** GitHub Pages from this repo.
+- **Theme:** dark, glowing-blue "hunter system" RPG look inspired by leveling manhwa. The user levels up
+  and ranks up as they log food and workouts. Take inspiration only — do not copy names, characters,
+  logos or artwork from any existing series or game.
+- **Food icons:** pixel art (e.g. a pixel apple for apples). Not made yet.
+- **Exercise pictures:** drawn muscular figure (not photos), recolored light-on-dark, shown with a
+  front/back body diagram that highlights worked muscles in red. See `docs/exercise-style-preview.png`.
+- **Logo:** wanted. If Canva is used, use normal Canva tools only — no Canva AI.
+- The owner is not a programmer: explain in plain language; give how-to steps for Android (or
+  Windows/Mac), never as a presentation.
+
+## Data stored in this repo ("memory")
+- `data/exercises/exercises-drawn.json` — 293 exercises (name, muscles, equipment, steps); 269 have two
+  drawings (start = `-relaxation`, end = `-tension`) in `data/exercises/drawings/*.svg`.
+  Source: Everkinetic (github.com/everkinetic/data), **CC BY-SA 4.0** — the app needs a credits screen
+  naming Everkinetic, and modified drawings must stay under the same licence.
+- `data/exercises/exercises-extra.json` — 876 more exercises, text only (81 cable, 170 barbell, 123
+  dumbbell, 67 machine...). Source: github.com/yuhonas/free-exercise-db (public domain). It also has
+  photos (`https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/<id>/0.jpg`), but
+  the owner does not want photos. Auto-converting photos to drawings was tried and looks bad.
+- `data/muscle-map/muscle-map.json` — polygon shapes for a front/back body, keyed by muscle. Viewbox
+  roughly `0 0 1000 1955` (front) / `0 0 1000 2200` (back). Source: react-body-highlighter (MIT).
+- **Food (not downloaded yet):** Frida, the Danish Food Composition Database v6.1 (DTU), CC BY 4.0 —
+  credit required. Official file: `FCDB_6.1_Dataset.xlsx` via https://doi.org/10.11583/DTU.32312844.
+  Plan: pick the everyday foods a normal person eats, keep name (Danish + English), kcal, protein,
+  carbs, fat, fibre, sugar, salt and the main vitamins/minerals per 100 g, bundle offline as
+  `data/foods/foods.json`. More foods get added from the same file when the owner asks.
