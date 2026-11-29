@@ -10,7 +10,7 @@ Calorie tracking + gym progress tracking app for the owner's Android phone.
 - **Theme:** dark, glowing-blue "hunter system" RPG look inspired by leveling manhwa. The user levels up
   and ranks up as they log food and workouts. Take inspiration only — do not copy names, characters,
   logos or artwork from any existing series or game.
-- **Food icons:** pixel art (e.g. a pixel apple for apples), hand-drawn as 16x16 grids in
+- **Food icons:** pixel art (e.g. a pixel apple for apples), 257 icons hand-drawn as 16x16 grids in
   `data/food-icons.json` (icons + food-group map + keyword list).
 - **Exercise pictures:** drawn muscular figure (not photos), recolored light-on-dark, shown with a
   front/back body diagram that highlights worked muscles in red. See `docs/exercise-style-preview.png`.
@@ -39,7 +39,7 @@ Calorie tracking + gym progress tracking app for the owner's Android phone.
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.2.0)
+## The app (version 0.3.0)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, XP/levels/ranks, daily quests, training maths.
@@ -58,6 +58,7 @@ Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - Test with a local server (`python3 -m http.server`) and Playwright at phone size before pushing.
 
 ### Hosting status
-GitHub Pages is NOT enabled yet: the repo is private, and free GitHub accounts can only use Pages on a
-public repo. The owner has to choose (make the repo public, or use another host).
+Live on GitHub Pages at https://why5xd.github.io/UltimateApp/ (repo is public, built from `main` root).
+Every push to `main` goes live within a minute or two, so only push tested work.
 - Icon sources and the scripts that build/validate `data/food-icons.json` are in `tools/food-icons/`; contact sheet in `docs/food-icons-sheet.png`.
+  Run `python3 build.py` then `python3 validate.py` there after editing icons or the mapping.

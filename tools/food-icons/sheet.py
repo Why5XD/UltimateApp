@@ -7,7 +7,7 @@ names = list(d["icons"])
 if len(sys.argv) > 2:
     names = [n for n in names if n in sys.argv[2:]]
 S = int(sys.argv[1]) if len(sys.argv) > 1 else 8
-COLS = 12 if len(names) > 12 else max(1, min(6, len(names)))
+COLS = 16 if len(names) > 60 else 12 if len(names) > 12 else max(1, min(6, len(names)))
 CW, CH = 16 * S + 24, 16 * S + 30
 rows = (len(names) + COLS - 1) // COLS
 img = Image.new("RGB", (COLS * CW, rows * CH), "#070b18")

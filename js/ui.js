@@ -64,7 +64,7 @@ export function confirmBox(text, yes = 'Delete') {
 
 export function bar(cur, goal, cls = '') {
   const pct = goal > 0 ? Math.min(100, (cur / goal) * 100) : 0;
-  return h('div', { class: 'bar ' + cls + (goal > 0 && cur > goal * 1.1 ? ' over' : '') }, h('i', { style: { width: pct + '%' } }));
+  return h('div', { class: 'bar ' + cls + (goal > 0 && cur > goal * 1.1 && cls !== 'p' && cls !== 'ok' && cls !== 'xp' ? ' over' : '') }, h('i', { style: { width: pct + '%' } }));
 }
 
 export function field(label, input, hint) {
