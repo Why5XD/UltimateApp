@@ -60,3 +60,4 @@ Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 ### Hosting status
 GitHub Pages is NOT enabled yet: the repo is private, and free GitHub accounts can only use Pages on a
 public repo. The owner has to choose (make the repo public, or use another host).
+- Icon sources and the scripts that build/validate `data/food-icons.json` are in `tools/food-icons/`; contact sheet in `docs/food-icons-sheet.png`.
