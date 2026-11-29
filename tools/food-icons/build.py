@@ -1,8 +1,8 @@
 import json, sys, os, importlib
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import icons_src, mapping
-OUT = "/home/user/ultimateapp/data/food-icons.json"
+import icons_src, icons_fruit, icons_meat, icons_sea, icons_more, mapping
+OUT = os.path.normpath(os.path.join(HERE, "..", "..", "data", "food-icons.json"))
 
 def build_icon(name, palette, rows, noout):
     rows = [r for r in rows]
@@ -29,7 +29,15 @@ def build_icon(name, palette, rows, noout):
     assert not missing, (name, missing)
     return {"palette": pal, "rows": ["".join(r) for r in out]}
 
-icons = {n: build_icon(n, *v) for n, v in icons_src.I.items()}
+icons = {}
+problems = []
+for n, v in icons_src.I.items():
+    try:
+        icons[n] = build_icon(n, *v)
+    except AssertionError as e:
+        problems.append(str(e))
+if problems:
+    print("\n".join(problems)); sys.exit(1)
 doc = {"size": 16, "default": "plate", "icons": icons,
        "groupMap": mapping.GROUP_MAP, "keywords": [list(k) for k in mapping.KEYWORDS]}
 

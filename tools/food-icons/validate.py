@@ -1,7 +1,8 @@
-import json, random, sys, re
-P = "/home/user/ultimateapp/data/food-icons.json"
+import json, random, sys, re, os
+ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+P = os.path.join(ROOT, "data", "food-icons.json")
 d = json.load(open(P))
-foods = json.load(open("/home/user/ultimateapp/data/foods/foods.json"))["foods"]
+foods = json.load(open(os.path.join(ROOT, "data", "foods", "foods.json")))["foods"]
 errs = []
 assert set(d) == {"size", "default", "icons", "groupMap", "keywords"}, set(d)
 if d["size"] != 16: errs.append("size")
@@ -60,6 +61,26 @@ elif mode == "nokw":
     for f in foods:
         ic, k = resolve(f)
         if not k: print(f"{ic:10s}|{f['en'][:60]:60s}|{f['group'][:25]}")
+elif mode == "dump":   # every food: en | group | icon | how
+    for f in foods:
+        ic, k = resolve(f)
+        print(f"{f['en']} | {f['group']} | {ic} | {'keyword ' + repr(k) if k else 'group'}")
+elif mode == "audit":  # compact: per group, per (icon, keyword) the food names
+    import collections
+    by = collections.OrderedDict()
+    for f in sorted(foods, key=lambda f: f["group"]):
+        ic, k = resolve(f)
+        by.setdefault(f["group"], collections.OrderedDict()).setdefault((ic, k), []).append(f["en"])
+    only = sys.argv[2:]
+    for g, m in by.items():
+        if only and not any(o.lower() in g.lower() for o in only): continue
+        print(f"## {g} (group -> {d['groupMap'][g]})")
+        for (ic, k), names in sorted(m.items(), key=lambda x: x[0][0]):
+            print(f"  {ic} [{k or 'group'}]: " + " ; ".join(names))
+elif mode == "counts":
+    import collections
+    c = collections.Counter(resolve(f)[0] for f in foods)
+    print(sorted(c.items(), key=lambda x: -x[1]))
 elif mode == "dead":
     hit = {}
     for f in foods:
