@@ -76,19 +76,36 @@ export const customExRow = c => ({ id: 'c:' + c.id, name: c.name, primary: c.pri
 export const foodName = f => (settings.lang === 'da' ? f.da : f.en);
 export const foodAlt = f => (f.da === f.en ? '' : settings.lang === 'da' ? f.en : f.da);
 
+// Food search. Whole-word matches beat partial ones ("cola" should not find "chocolate"),
+// and foods whose name starts with the search word come first.
+const stem = w => (w.length > 3 && w.endsWith('s') ? w.slice(0, -1) : w);
+const wordsOf = s => s.toLowerCase().split(/[^a-z0-9æøåäöüé%]+/).filter(Boolean).map(stem);
 export function searchFoods(q, limit = 60) {
   const toks = q.toLowerCase().split(/\s+/).filter(Boolean);
   if (!toks.length) return [];
+  const stems = toks.map(stem);
   const res = [];
   for (const f of data.foods) {
     if (!settings.showRare && !f.common) continue;
     if (!toks.every(t => f.s.includes(t))) continue;
-    const en = f.en.toLowerCase(), da = f.da.toLowerCase();
-    let score = 0;
-    if (en.startsWith(toks[0]) || da.startsWith(toks[0])) score += 50;
-    if (/\braw\b|\brå\b/.test(f.s)) score += 8;
+    if (!f.w) { f.w = [wordsOf(f.en), wordsOf(f.da)]; }
+    let score = 0, ok = true;
+    stems.forEach((t, i) => {
+      const all = [...f.w[0], ...f.w[1]];
+      const exact = all.includes(t), prefix = all.some(w => w.startsWith(t));
+      // Danish joins words (letmælk, rugbrød), so a word ending in the search term is a good match
+      const suffix = !exact && t.length > 2 && all.some(w => w.endsWith(t));
+      // a short term found only in the middle of a word is noise ("cola" inside "chocolate")
+      if (!exact && !prefix && !suffix && t.length < 5) ok = false;
+      score += exact ? 40 : suffix ? 32 : prefix ? 15 : 0;
+      if (i === 0 && f.w.some(ws => ws[0] === t)) score += 60;
+      else if (i === 0 && t.length > 2 && f.w.some(ws => ws[0] && ws[0].endsWith(t))) score += 30;
+      else if (i === 0 && f.w.some(ws => ws[0] && ws[0].startsWith(t))) score += 20;
+    });
+    if (!ok) continue;
+    if (/\braw\b|\brå\b|average values/.test(f.s)) score += 8;
     if (f.custom) score += 30;
-    score -= Math.min(en.length, 60) / 4;
+    score -= Math.min(f.en.length, 60) / 4;
     res.push([score, f]);
   }
   return res.sort((a, b) => b[0] - a[0]).slice(0, limit).map(r => r[1]);
