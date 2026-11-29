@@ -8,15 +8,16 @@ const exOf = it => data.exById.get(it.exId) || { id: it.exId, name: it.name, pri
 const thumb = ex => ex.drawings.length ? h('img', { class: 'draw thumb', src: ex.drawings[ex.drawings.length - 1], alt: '', loading: 'lazy' }) : h('div', { class: 'thumb mini', html: muscleSvg(ex.primary, ex.secondary, 44) });
 const reduceMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Exercise animation: the start and end drawings play as a loop (start → end → start).
+// Exercise animation: the two drawings play as a loop. The source marks them as "muscle relaxed" and
+// "muscle tensed", which is not always the start and end of the movement (a squat starts standing),
+// so they are not labelled start/end.
 // Tap to pause. With "reduce motion" switched on in the phone settings, both positions show side by side.
 function animation(ex, { small = false } = {}) {
   if (ex.drawings.length < 2) return null;
-  if (reduceMotion() && !small) return h('div', { class: 'draw-pair' }, ex.drawings.map((d, i) => h('figure', {}, h('img', { class: 'draw', src: d, alt: `${ex.name}, ${i ? 'end' : 'start'} position` }), h('figcaption', {}, i ? 'END' : 'START'))));
-  const box = h('div', { class: 'anim' + (small ? ' small' : ''), role: 'img', 'aria-label': `${ex.name}, animated from start to end position` },
+  if (reduceMotion() && !small) return h('div', { class: 'draw-pair' }, ex.drawings.map((d, i) => h('figure', {}, h('img', { class: 'draw', src: d, alt: `${ex.name}, position ${i + 1}` }), h('figcaption', {}, `POSITION ${i + 1}`))));
+  const box = h('div', { class: 'anim' + (small ? ' small' : ''), role: 'img', 'aria-label': `${ex.name}, animated between its two positions` },
     h('img', { class: 'draw a', src: ex.drawings[0], alt: '' }),
     h('img', { class: 'draw b', src: ex.drawings[1], alt: '' }),
-    small ? null : h('div', { class: 'phase' }, h('span', { class: 'p-a' }, 'START'), h('span', { class: 'p-b' }, 'END')),
     small ? null : h('div', { class: 'paused-tag' }, 'PAUSED · TAP TO PLAY'));
   if (!small) box.addEventListener('click', () => box.classList.toggle('paused'));
   return box;

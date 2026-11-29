@@ -20,7 +20,7 @@ Calorie tracking + gym progress tracking app for the owner's Android phone.
   redesign layout or navigation until those sketches arrive; keep other changes layout-neutral.
 - **Food search:** shows a short "everyday foods" list by default (what Danes normally buy), with an
   "All foods" switch for the full Frida database and an automatic fallback when nothing matches.
-- **Exercise animations:** the start/end drawings loop as an animation (tap to pause). Only exercises with
+- **Exercise animations:** the two drawings loop as an animation (tap to pause). They are "muscle relaxed"/"muscle tensed", NOT reliably start/end (squat: relaxed = bottom), so never label them start/end. Only exercises with
   two drawings can animate; the rest show the muscle diagram.
 - The owner is not a programmer: explain in plain language; give how-to steps for Android (or
   Windows/Mac), never as a presentation.
@@ -51,7 +51,7 @@ Calorie tracking + gym progress tracking app for the owner's Android phone.
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.4.0)
+## The app (version 0.4.1)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, XP/levels/ranks, daily quests, training maths.
