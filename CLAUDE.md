@@ -7,17 +7,19 @@ Calorie tracking + gym progress tracking app for the owner's Android phone.
 - **Storage:** all user data stays on the phone (IndexedDB). App updates must never wipe it; include
   Export backup / Import backup.
 - **Hosting:** GitHub Pages from this repo.
-- **Theme:** dark, glowing-blue "hunter system" RPG look inspired by leveling manhwa. The user levels up
-  and ranks up as they log food and workouts. Take inspiration only — do not copy names, characters,
-  logos or artwork from any existing series or game.
+- **Theme:** the owner DROPPED the Solo Leveling / "hunter system" concept (round 1 of the layout work).
+  The current app (0.4.1) still has it: glowing-blue look, XP, levels, ranks E–S, daily quests, STR/END/
+  VIT/DIS. How much of that to remove (look only vs. all game mechanics) is an open question: see
+  `docs/layout-research.md`. Do not add new game features.
 - **Food icons:** pixel art (e.g. a pixel apple for apples), 257 icons hand-drawn as 16x16 grids in
   `data/food-icons.json` (icons + food-group map + keyword list).
 - **Exercise pictures:** drawn muscular figure (not photos), recolored light-on-dark, shown with a
   front/back body diagram that highlights worked muscles in red. See `docs/exercise-style-preview.png`.
 - **Logo:** `icons/icon.svg` (hexagon with double level-up chevron), made by hand as SVG; the PNGs are
   rendered from it. If Canva is ever used, use normal Canva tools only — no Canva AI.
-- **Layout / navigation:** the owner finds it hard to get around and will send layout sketches. Do not
-  redesign layout or navigation until those sketches arrive; keep other changes layout-neutral.
+- **Layout / navigation:** the owner finds it hard to get around. A layout redesign is in progress with the
+  owner: research, usability check and sketches are in `docs/layout-research.md` and `docs/layout/`.
+  Do not change the app's layout until the owner has picked a direction and seen the final mockups.
 - **Food search:** shows a short "everyday foods" list by default (what Danes normally buy), with an
   "All foods" switch for the full Frida database and an automatic fallback when nothing matches.
 - **Exercise animations:** the two drawings loop as an animation (tap to pause). They are "muscle relaxed"/"muscle tensed", NOT reliably start/end (squat: relaxed = bottom), so never label them start/end. Only exercises with

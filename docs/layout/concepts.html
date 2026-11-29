@@ -1,0 +1,105 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+:root{--bg:#05070f;--p:#0c1428;--p2:#111c36;--line:#1f3263;--glow:#3aa8ff;--cyan:#6fdcff;--t:#e3eeff;--dim:#8497bd;--gold:#ffc857;--green:#4ade80;--red:#ff4d5e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#070b18;font:14px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--t);padding:28px}
+.concept{display:inline-block;padding:26px 26px 30px;margin:0 0 30px;background:#0a0f1e;border:1px solid #1a2547;border-radius:18px;width:860px;vertical-align:top}
+.concept h1{font-size:30px;margin-bottom:4px}.concept h1 b{color:var(--cyan)}
+.concept .why{color:#b9c8e6;font-size:16px;margin:6px 0 20px;max-width:800px}
+.row{display:flex;gap:28px;align-items:flex-start}
+.cap{font-size:13px;color:var(--dim);margin-top:10px;width:380px;text-align:center}
+.phone{width:380px;height:760px;background:radial-gradient(500px 300px at 50% -10%,#10214a,transparent 60%),var(--bg);border:2px solid #2a3a66;border-radius:34px;position:relative;overflow:hidden;padding:18px 14px 0}
+.tag{font-size:10px;letter-spacing:2.5px;color:var(--cyan);font-weight:700;margin-bottom:8px;display:flex;justify-content:space-between}
+.tag span{color:var(--dim);letter-spacing:0;font-weight:400}
+.card{background:linear-gradient(180deg,var(--p2),var(--p));border:1px solid var(--line);border-radius:6px;padding:12px;margin-bottom:10px;position:relative}
+.card::before{content:"";position:absolute;left:0;top:0;width:36px;height:2px;background:var(--glow);box-shadow:0 0 8px var(--glow)}
+.bar{height:7px;background:#071022;border:1px solid var(--line);border-radius:2px;overflow:hidden;margin:5px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#1f6fff,var(--cyan))}
+.bar.g i{background:linear-gradient(90deg,#17a34a,var(--green))}.bar.o i{background:linear-gradient(90deg,#c2410c,#ff9f5a)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:6px;font-weight:700;border:1px solid #4c93ff;background:linear-gradient(180deg,#1b56c9,#123a8f);box-shadow:0 0 14px #2a7bff55;font-size:15px}
+.btn.ghost{background:#0d1832;border-color:#2a4380;box-shadow:none;font-weight:600}
+.btn.sm{min-height:34px;font-size:13px;padding:0 12px}
+.mini{display:flex;align-items:center;gap:10px}
+.rank{width:42px;height:46px;clip-path:polygon(50% 0,100% 22%,100% 78%,50% 100%,0 78%,0 22%);background:#0a1a3a;display:grid;place-content:center;font-weight:800;font-size:22px;color:var(--cyan);text-shadow:0 0 10px var(--glow);flex:none}
+.grow{flex:1;min-width:0}.small{font-size:12px;color:var(--dim)}.big{font-size:30px;font-weight:800}
+.ring{width:118px;height:118px;border-radius:50%;background:conic-gradient(var(--cyan) 0 62%,#13213f 62% 100%);display:grid;place-items:center;flex:none}
+.ring div{width:96px;height:96px;border-radius:50%;background:var(--p);display:grid;place-content:center;text-align:center}
+.q{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #16223f}.q:first-of-type{border-top:0}
+.box{width:20px;height:20px;border:1px solid #2a4380;border-radius:3px;flex:none;display:grid;place-content:center;font-size:12px;color:var(--green)}
+.box.ok{border-color:var(--green);background:#0c2a1a}
+.xp{color:var(--gold);font-size:12px;font-weight:700}
+.go{font-size:12px;font-weight:700;color:#fff;background:#1b56c9;border:1px solid #4c93ff;border-radius:14px;padding:5px 10px;white-space:nowrap}
+.nav{position:absolute;left:0;right:0;bottom:0;height:66px;background:#060a16;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;font-size:11px;color:#54678f}
+.nav div{display:grid;justify-items:center;gap:3px}.nav .on{color:var(--cyan)}
+.ico{width:22px;height:22px;border:2px solid currentColor;border-radius:6px}
+.plus{width:58px;height:58px;border-radius:50%;background:linear-gradient(180deg,#2f7dff,#1747b0);border:2px solid #8fd0ff;box-shadow:0 0 20px #3aa8ffaa;display:grid;place-content:center;font-size:32px;color:#fff;margin-top:-30px}
+.fab{position:absolute;right:16px;bottom:82px;height:54px;padding:0 20px;border-radius:28px;background:linear-gradient(180deg,#2f7dff,#1747b0);border:1px solid #8fd0ff;box-shadow:0 0 20px #3aa8ff99;display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px}
+.running{position:absolute;left:10px;right:10px;bottom:74px;height:44px;border-radius:8px;background:#0b2a1a;border:1px solid var(--green);display:flex;align-items:center;gap:10px;padding:0 12px;font-size:13px;box-shadow:0 0 14px #4ade8044}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,#132044,#0a1124);border-top:1px solid #3a5aa0;border-radius:18px 18px 0 0;padding:16px 14px 20px;box-shadow:0 -10px 40px #000a}
+.scrim{position:absolute;inset:0;background:#02040acc}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--p2);border:1px solid #2a4380;border-radius:10px;padding:14px 10px;text-align:center;font-weight:700;font-size:14px}.tile i{display:block;font-style:normal;font-size:26px;margin-bottom:4px}
+.seg{display:flex;background:#0a1226;border:1px solid var(--line);border-radius:8px;padding:3px;margin-bottom:10px}.seg div{flex:1;text-align:center;padding:7px;border-radius:6px;font-size:13px;color:var(--dim)}.seg .on{background:#14336f;color:#fff}
+.topbar{display:flex;align-items:center;gap:10px;padding:6px 8px;margin:-4px -2px 10px;background:#0a1226;border:1px solid var(--line);border-radius:8px}
+.foodrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #16223f;font-size:13px}.px{width:26px;height:26px;border-radius:4px;background:#1b2a50;flex:none}
+.zone{position:absolute;left:0;right:0;bottom:66px;height:250px;background:linear-gradient(0deg,#4ade8018,transparent);pointer-events:none}
+.note{position:absolute;right:8px;bottom:300px;font-size:10px;color:#4ade80aa}
+</style></head><body>
+
+<!-- ===================== A ===================== -->
+<section class="concept" id="A">
+<h1><b>A</b> · Today overview + big "+" button</h1>
+<p class="why">One home screen that answers "what should I do now?". A big + in the middle of the tab bar logs anything from anywhere. Four plainly named tabs. Closest to MyFitnessPal / Lifesum / Yazio.</p>
+<div class="row">
+<div><div class="phone">
+  <div class="topbar"><div class="grow"><div style="font-weight:700">Saturday 29 Nov</div><div class="small">Good morning</div></div><div class="small">🔥 14 days logged</div></div>
+  <div class="tag">TODAY</div>
+  <div class="card"><div class="mini"><div class="ring"><div><b style="font-size:22px">1,160</b><span class="small">kcal left</span></div></div>
+    <div class="grow"><div class="small">Protein 96 / 140 g</div><div class="bar o"><i style="width:68%"></i></div><div class="small">Carbs 140 / 250 g</div><div class="bar"><i style="width:56%"></i></div><div class="small">Fat 40 / 70 g</div><div class="bar"><i style="width:57%"></i></div></div></div></div>
+  <div class="card"><div class="tag">TRAINING <span>last: Fri</span></div><div class="mini"><div class="grow"><b>Full body</b><div class="small">Bench · Squat · Cable rows</div></div><div class="btn sm">▶ Start</div></div></div>
+  <div class="card"><div class="tag">BODY WEIGHT <span>this week −0.4 kg</span></div><div class="mini"><div class="grow"><b style="font-size:20px">78.9 kg</b><div class="small">yesterday</div></div><div class="btn sm ghost">+ Weigh in</div></div></div>
+  <div class="nav"><div class="on"><span class="ico"></span>Today</div><div><span class="ico"></span>Food</div><div class="plus">+</div><div><span class="ico"></span>Train</div><div><span class="ico"></span>Me</div></div>
+</div><div class="cap">Home: today's food, next workout and body weight on one screen</div></div>
+<div><div class="phone">
+  <div class="topbar"><div class="grow"><div style="font-weight:700">Saturday 29 Nov</div><div class="small">Good morning</div></div><div class="small">🔥 14 days logged</div></div>
+  <div class="card" style="opacity:.5"><div class="tag">TODAY</div><div style="height:120px"></div></div>
+  <div class="scrim"></div>
+  <div class="sheet"><div class="tag">LOG SOMETHING</div>
+    <div class="grid2"><div class="tile"><i>🍎</i>Food</div><div class="tile"><i>🏋️</i>Workout</div><div class="tile"><i>⚖️</i>Weight</div><div class="tile"><i>▶</i>Start routine</div></div>
+    <div class="tag" style="margin-top:14px">RECENT FOODS</div>
+    <div class="foodrow"><div class="px"></div><div class="grow">Rolled oats · 40 g</div><span class="go">+ Add</span></div>
+    <div class="foodrow"><div class="px"></div><div class="grow">Banana · 1 banana</div><span class="go">+ Add</span></div>
+    <div class="foodrow"><div class="px"></div><div class="grow">Skyr · 150 g</div><span class="go">+ Add</span></div>
+    <div style="height:56px"></div></div>
+  <div class="nav" style="z-index:3"><div><span class="ico"></span>Today</div><div><span class="ico"></span>Food</div><div class="plus">✕</div><div><span class="ico"></span>Train</div><div><span class="ico"></span>Me</div></div>
+</div><div class="cap">Tap +: log food, workout or weight from any screen. Recent foods are one tap.</div></div>
+</div></section>
+
+<!-- ===================== C ===================== -->
+<section class="concept" id="B">
+<h1><b>B</b> · Two pillars: Food | Train | Me</h1>
+<p class="why">Only three tabs: the two things you do every day, plus "Me" (progress, body weight, settings). The main button is always bottom-right where the thumb rests. Closest to Strong / Hevy: fewest choices.</p>
+<div class="row">
+<div><div class="phone">
+  
+  <div class="tag">TRAIN</div>
+  <div class="card"><div class="tag">NEXT UP</div><b style="font-size:18px">Full body</b><div class="small" style="margin-bottom:10px">Bench Press · Barbell Squat · Seated Cable Rows</div><div class="btn">▶ Start Full body</div></div>
+  <div class="card"><div class="tag">ROUTINES</div><div class="foodrow"><div class="grow">Push day</div><span class="go">▶</span></div><div class="foodrow"><div class="grow">Pull day</div><span class="go">▶</span></div></div>
+  <div class="card"><div class="tag">RECENT</div><div class="foodrow"><div class="grow">Full body · Fri</div><span class="small">4,896 kg</span></div><div class="foodrow"><div class="grow">Full body · Wed</div><span class="small">4,680 kg</span></div></div>
+  <div class="fab">＋ Empty workout</div>
+  <div class="nav"><div><span class="ico"></span>Food</div><div class="on"><span class="ico"></span>Train</div><div><span class="ico"></span>Me</div></div>
+</div><div class="cap">Train: the next workout is the big button; each routine starts with one tap</div></div>
+<div><div class="phone">
+  
+  <div class="tag">FOOD <span>‹ Today ›</span></div>
+  <div class="card"><div class="mini"><div class="ring" style="width:96px;height:96px"><div style="width:78px;height:78px"><b>1,160</b><span class="small">left</span></div></div><div class="grow"><div class="small">Protein 96 / 140 g</div><div class="bar o"><i style="width:68%"></i></div><div class="small">Carbs · Fat ›</div></div></div></div>
+  <div class="card"><div class="tag">BREAKFAST <span>402</span></div><div class="foodrow"><div class="px"></div><div class="grow">Rolled oats · 60 g</div>220</div></div>
+  <div class="card"><div class="tag">LUNCH <span>519</span></div><div class="foodrow"><div class="px"></div><div class="grow">Chicken meat · 180 g</div>230</div></div>
+  <div class="running"><div class="dot"></div><div class="grow"><b>Full body</b> · 18 min · 4 sets done</div><b style="color:var(--green)">Open ›</b></div>
+  <div class="fab" style="bottom:128px">＋ Add food</div>
+  <div class="nav"><div class="on"><span class="ico"></span>Food</div><div><span class="ico"></span>Train</div><div><span class="ico"></span>Me</div></div>
+</div><div class="cap">A running workout stays visible on every screen (green bar)</div></div>
+</div></section>
+
+</body></html>
