@@ -10,10 +10,12 @@ Calorie tracking + gym progress tracking app for the owner's Android phone.
 - **Theme:** dark, glowing-blue "hunter system" RPG look inspired by leveling manhwa. The user levels up
   and ranks up as they log food and workouts. Take inspiration only — do not copy names, characters,
   logos or artwork from any existing series or game.
-- **Food icons:** pixel art (e.g. a pixel apple for apples). Not made yet.
+- **Food icons:** pixel art (e.g. a pixel apple for apples), hand-drawn as 16x16 grids in
+  `data/food-icons.json` (icons + food-group map + keyword list).
 - **Exercise pictures:** drawn muscular figure (not photos), recolored light-on-dark, shown with a
   front/back body diagram that highlights worked muscles in red. See `docs/exercise-style-preview.png`.
-- **Logo:** wanted. If Canva is used, use normal Canva tools only — no Canva AI.
+- **Logo:** `icons/icon.svg` (hexagon with double level-up chevron), made by hand as SVG; the PNGs are
+  rendered from it. If Canva is ever used, use normal Canva tools only — no Canva AI.
 - The owner is not a programmer: explain in plain language; give how-to steps for Android (or
   Windows/Mac), never as a presentation.
 
@@ -36,3 +38,25 @@ Calorie tracking + gym progress tracking app for the owner's Android phone.
   foods (offal, game, infant food...) hidden by default. A missing nutrient means "no data", not zero.
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
+
+## The app (version 0.1.0)
+Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
+- `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
+- `js/core.js` — helpers, IndexedDB wrapper, settings, XP/levels/ranks, daily quests, training maths.
+- `js/data.js` — loads bundled foods/exercises/muscle map/pixel icons; search.
+- `js/ui.js` — bottom sheets, toasts, pop-ups, bars, charts.
+- `js/view-status.js`, `view-food.js`, `view-train.js`, `view-more.js` (Progress + System), `js/app.js` (shell).
+
+### Rules when changing it
+- **Never lose user data.** IndexedDB database `ultimateapp`: never delete or rename a store or field;
+  add new stores in a higher `DB_VERSION` inside `onupgradeneeded`. Keep old backup files importable.
+- **Every release:** bump `VERSION` in `sw.js` and `APP_VERSION` in `js/core.js` (same number), and add
+  any new file to `CORE` in `sw.js`, otherwise phones keep the old version or miss files offline.
+- XP is a ledger (`xp` store) keyed by `ref`; quests are re-synced from real data, so deleting an entry
+  takes its XP back. Ranks: E (lvl 1), D (8), C (18), B (30), A (45), S (65).
+- All paths are relative (the app is hosted in a sub-folder on GitHub Pages).
+- Test with a local server (`python3 -m http.server`) and Playwright at phone size before pushing.
+
+### Hosting status
+GitHub Pages is NOT enabled yet: the repo is private, and free GitHub accounts can only use Pages on a
+public repo. The owner has to choose (make the repo public, or use another host).
