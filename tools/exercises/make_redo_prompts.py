@@ -23,9 +23,10 @@ STYLE = ('Make ONE new illustration in EXACTLY the same style as the attached pi
 items = list(redo.items())
 for k, i in enumerate(range(0, len(items), PER)):
     chunk = items[i:i + PER]
-    rows = (len(chunk) + COLS - 1) // COLS
+    cols = min(COLS, len(chunk)); rows = (len(chunk) + cols - 1) // cols
     lines = [f"{n}. {names[eid]}. START (left): {desc.replace(' END:', ' END (right):', 1)}" for n, (eid, desc) in enumerate(chunk, 1)]
-    prompt = (f"{STYLE}\n\nMake it a large PORTRAIT picture: a grid of {len(chunk)} cells, {rows} rows x {COLS} columns, evenly spaced, "
+    prompt = (f"{STYLE}\n\nMake it a large {'PORTRAIT' if rows > 1 else 'WIDE (landscape)'} picture: a grid of {len(chunk)} cells, "
+              f"{rows} row{'s' if rows > 1 else ''} x {cols} columns, evenly spaced, "
               "with clear white space between cells and NO borders, lines, numbers or text. Read the cells left to right, top to bottom, "
               "in the order of the list below. In EVERY cell draw the same man TWICE SIDE BY SIDE (never one above the other), "
               "small but complete and the same size: LEFT = START, RIGHT = END, exactly as described. Every figure and its equipment must "
