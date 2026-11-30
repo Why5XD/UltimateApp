@@ -30,10 +30,11 @@ export async function foodView(root) {
   const startMeal = date === today() ? mealNow() : 'Breakfast';
 
   add(root,
-    header('Food', [
+    h('div', { class: 'daybar' },
       h('button', { class: 'daynav', 'aria-label': 'Previous day', onclick: () => { state.foodDate = addDays(date, -1); refresh(); } }, '‹'),
-      h('button', { class: 'daylabel', onclick: () => { state.foodDate = today(); refresh(); } }, niceDate(date)),
-      h('button', { class: 'daynav', 'aria-label': 'Next day', onclick: () => { state.foodDate = addDays(date, 1); refresh(); } }, '›')], { gear: openSettings }),
+      h('button', { class: 'daylabel', 'aria-label': date === today() ? 'Today' : 'Back to today', onclick: () => { state.foodDate = today(); refresh(); } }, niceDate(date)),
+      h('button', { class: 'daynav', 'aria-label': 'Next day', onclick: () => { state.foodDate = addDays(date, 1); refresh(); } }, '›')),
+    header('Food', null, { gear: openSettings }),
     h('section', { class: 'card summary-card' },
       h('div', { class: 'summary' },
         ring((tot.kcal || 0) / goal, fmt(Math.abs(left)), left >= 0 ? 'kcal left' : 'kcal over'),

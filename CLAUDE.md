@@ -57,6 +57,8 @@ phone's data is tied to the web address and database name, so never rename those
   No XP/levels (still dropped).
   Research, usability check and sketches behind this: `docs/layout-research.md`, `docs/layout/`.
   Screenshots of 0.5.0: `docs/app-0.5-light.jpg`, `docs/app-0.5-dark.jpg`.
+- **Progress week charts (0.9.2):** Calories + Training show THIS week Monday→Sunday (owner: Monday on the left); every
+  day is a button (Calories → Food on that day, Training → that day's workouts/activities). Food has ‹ Today › centred on top.
 - **Food search:** shows a short "everyday foods" list by default (what Danes normally buy), with an
   "All foods" switch for the full Frida database and an automatic fallback when nothing matches.
 - **Barcode scanner (owner's choices, 0.8.0):** Add food → "Scan". Camera reads EAN/UPC (phone's
@@ -102,7 +104,7 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.9.1)
+## The app (version 0.9.2)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.

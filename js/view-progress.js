@@ -3,11 +3,12 @@
 import { h, add, db, fmt, num, today, addDays, parseIso, niceDate, settings, saveSettings, sumNutrients, exerciseHistory, workoutVolume } from './core.js';
 import { data } from './data.js';
 import { sheet, field, numInput, toast, header, card, spark } from './ui.js';
-import { refresh, openSettings, go } from './app.js';
+import { refresh, openSettings, go, state } from './app.js';
+import { sportIcon, activityLabel, loadSportIcons } from './activity.js';
 import { exerciseSheet } from './view-train.js';
 
-// The last 7 days, ending today (a rolling week reads well on any weekday, unlike Monday–Sunday).
-const lastWeek = () => [6, 5, 4, 3, 2, 1, 0].map(i => addDays(today(), -i));
+// This week, Monday to Sunday (owner, 0.9.2: Monday always on the left; the week fills up day by day).
+const thisWeek = () => { const t = today(), mon = addDays(t, -((parseIso(t).getDay() + 6) % 7)); return [0, 1, 2, 3, 4, 5, 6].map(i => addDays(mon, i)); };
 const dayLetter = d => 'SMTWTFS'[parseIso(d).getDay()];
 const kg1 = v => (Math.round(v * 10) / 10).toFixed(1);
 const longDate = () => new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
@@ -15,7 +16,7 @@ const longDate = () => new Date().toLocaleDateString('en-GB', { weekday: 'long',
 export async function progressView(root) {
   const t = today();
   const weights = (await db.all('weights')).sort((a, b) => a.date.localeCompare(b.date));
-  const week = lastWeek();
+  const week = thisWeek();
   const log = await db.all('foodLog');
   const kcalByDay = week.map(d => Math.round(sumNutrients(log.filter(e => e.date === d)).kcal || 0));
   const workouts = (await db.all('workouts')).filter(w => w.finished);
@@ -38,28 +39,29 @@ export async function progressView(root) {
       h('button', { class: 'btn soft grow', onclick: () => weighSheet() }, weights.some(w => w.date === t) ? 'Update today' : '+ Weigh in'),
       weights.length ? h('button', { class: 'btn ghost', onclick: () => weightList() }, 'History') : null)));
 
-  // ----- this week: calories + training
+  // ----- this week: calories + training (tap a day to see it)
   // average over finished days that have food logged (today is still in progress, so it is left out)
   const logged = kcalByDay.filter((k, i) => k > 0 && week[i] < t);
   const avg = logged.length ? Math.round(logged.reduce((a, b) => a + b, 0) / logged.length) : 0;
   const hi = Math.max(settings.kcal * 1.1, ...kcalByDay);
   const volume = weekW.reduce((a, w) => a + workoutVolume(w).volume, 0);
   const trainedDays = new Set(weekW.map(w => w.date));
-  const acts = (await db.all('activities')).filter(a => a.date >= week[0] && a.date <= t), actDays = new Set(acts.map(a => a.date));
+  const acts = (await db.all('activities')).filter(a => a.date >= week[0] && a.date <= week[6]), actDays = new Set(acts.map(a => a.date));
+  const dayBtn = (d, kids, onclick, label) => h('button', { class: 'wkd' + (d === t ? ' on' : '') + (d > t ? ' future' : ''), 'aria-label': label, onclick }, kids, h('span', { class: 'lt' }, dayLetter(d)));
   add(root, h('div', { class: 'duo' },
-    h('button', { class: 'card tap', onclick: () => go('food') },
-      h('div', { class: 'lbl col' }, h('span', {}, 'Calories'), h('small', {}, 'last 7 days')),
-      h('div', { class: 'num mid' }, avg ? fmt(avg) : kcalByDay[6] ? fmt(kcalByDay[6]) : '–'),
-      h('div', { class: 'muted small' }, avg ? `avg / day · goal ${fmt(settings.kcal)}` : kcalByDay[6] ? `today so far · goal ${fmt(settings.kcal)}` : 'nothing logged yet'),
-      h('div', { class: 'bars' }, h('div', { class: 'goal', style: { bottom: (settings.kcal / hi) * 100 + '%' } }),
-        kcalByDay.map((k, i) => h('i', { class: (k > settings.kcal * 1.1 ? 'over' : '') + (week[i] === t ? ' today' : ''), style: { height: Math.max(k ? 4 : 0, (k / hi) * 100) + '%' } }))),
-      h('div', { class: 'days' }, week.map(d => h('span', { class: d === t ? 'on' : '' }, dayLetter(d))))),
-    h('button', { class: 'card tap', onclick: () => go('train') },
-      h('div', { class: 'lbl col' }, h('span', {}, 'Training'), h('small', {}, 'last 7 days')),
+    h('section', { class: 'card' },
+      h('div', { class: 'lbl col' }, h('span', {}, 'Calories'), h('small', {}, 'this week · tap a day')),
+      h('div', { class: 'num mid' }, avg ? fmt(avg) : kcalByDay[week.indexOf(t)] ? fmt(kcalByDay[week.indexOf(t)]) : '–'),
+      h('div', { class: 'muted small' }, avg ? `avg / day · goal ${fmt(settings.kcal)}` : kcalByDay[week.indexOf(t)] ? `today so far · goal ${fmt(settings.kcal)}` : 'nothing logged yet'),
+      h('div', { class: 'wk' }, h('div', { class: 'goal', style: { top: (1 - settings.kcal / hi) * 56 + 'px' } }),
+        week.map((d, i) => dayBtn(d, h('span', { class: 'barbox' }, h('i', { class: (kcalByDay[i] > settings.kcal * 1.1 ? 'over' : ''), style: { height: Math.max(kcalByDay[i] ? 4 : 0, (kcalByDay[i] / hi) * 100) + '%' } })),
+          () => { state.foodDate = d; go('food'); }, `${niceDate(d)}: ${fmt(kcalByDay[i])} kcal. Open this day's food.`)))),
+    h('section', { class: 'card' },
+      h('div', { class: 'lbl col' }, h('span', {}, 'Training'), h('small', {}, 'this week · tap a day')),
       h('div', { class: 'num mid' }, weekW.length, h('small', {}, weekW.length === 1 ? ' workout' : ' workouts')),
       h('div', { class: 'muted small' }, (volume ? `${fmt(volume)} kg lifted` : 'no workouts yet') + (acts.length ? ` · ${acts.length} activit${acts.length === 1 ? 'y' : 'ies'}` : '')),
-      h('div', { class: 'week' }, week.map(d => h('i', { class: trainedDays.has(d) || actDays.has(d) ? 'done' : d === t ? 'today' : '' }))),
-      h('div', { class: 'days' }, week.map(d => h('span', { class: d === t ? 'on' : '' }, dayLetter(d)))))));
+      h('div', { class: 'wk sq' }, week.map(d => dayBtn(d, h('span', { class: 'sqbox' }, h('i', { class: trainedDays.has(d) || actDays.has(d) ? 'done' : d === t ? 'today' : '' })),
+        () => trainingDay(d), `${niceDate(d)}: training. Show this day.`))))));
 
   // ----- strength
   const counts = new Map();
@@ -137,4 +139,17 @@ export function onboarding() {
         } }, 'Get started'));
     }, { full: true, onClose: () => { if (!settings.onboarded) saveSettings({ onboarded: true }).then(res); } });
   });
+}
+
+// Workouts and activities of one day (from the Training card).
+async function trainingDay(d) {
+  await loadSportIcons();
+  const ws = (await db.by('workouts', 'date', d)).filter(w => w.finished), as = await db.by('activities', 'date', d);
+  sheet(niceDate(d), b => add(b,
+    !ws.length && !as.length ? h('p', { class: 'muted' }, d > today() ? 'This day has not come yet.' : 'No training this day.') : null,
+    ws.map(w => { const v = workoutVolume(w); return h('div', { class: 'row' }, sportIcon('gym'),
+      h('div', { class: 'grow' }, h('div', { class: 'nm' }, w.name), h('div', { class: 'muted small' }, `${v.sets} set${v.sets === 1 ? '' : 's'} · ${fmt(v.volume)} kg lifted` + (w.end ? ` · ${Math.max(1, Math.round((w.end - w.start) / 60000))} min` : ''))),
+      w.kcal ? h('b', { class: 'num kc burnt' }, `${fmt(w.kcal)} kcal`) : null); }),
+    as.map(a => h('div', { class: 'row' }, sportIcon(a.sport), h('div', { class: 'grow' }, h('div', { class: 'nm' }, activityLabel(a))), h('b', { class: 'num kc burnt' }, `${fmt(a.kcal)} kcal`))),
+    h('button', { class: 'btn ghost block', onclick: () => { state.foodDate = d; go('food'); } }, 'See the food for this day ›')));
 }
