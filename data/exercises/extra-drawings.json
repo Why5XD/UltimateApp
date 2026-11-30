@@ -2073,5 +2073,65 @@
  "Snatch_from_Blocks": [
   "gpt-Snatch_from_Blocks-1.svg",
   "gpt-Snatch_from_Blocks-2.svg"
+ ],
+ "Internal_Rotation_with_Band": [
+  "gpt-Internal_Rotation_with_Band-1.svg",
+  "gpt-Internal_Rotation_with_Band-2.svg"
+ ],
+ "Svend_Press": [
+  "gpt-Svend_Press-1.svg",
+  "gpt-Svend_Press-2.svg"
+ ],
+ "Rocky_Pull-Ups_Pulldowns": [
+  "gpt-Rocky_Pull-Ups_Pulldowns-1.svg",
+  "gpt-Rocky_Pull-Ups_Pulldowns-2.svg"
+ ],
+ "Double_Leg_Butt_Kick": [
+  "gpt-Double_Leg_Butt_Kick-1.svg",
+  "gpt-Double_Leg_Butt_Kick-2.svg"
+ ],
+ "Rocket_Jump": [
+  "gpt-Rocket_Jump-1.svg",
+  "gpt-Rocket_Jump-2.svg"
+ ],
+ "Chest_Push_from_3_point_stance": [
+  "gpt-Chest_Push_from_3_point_stance-1.svg",
+  "gpt-Chest_Push_from_3_point_stance-2.svg"
+ ],
+ "Chest_Push_with_Run_Release": [
+  "gpt-Chest_Push_with_Run_Release-1.svg",
+  "gpt-Chest_Push_with_Run_Release-2.svg"
+ ],
+ "Atlas_Stone_Trainer": [
+  "gpt-Atlas_Stone_Trainer-1.svg",
+  "gpt-Atlas_Stone_Trainer-2.svg"
+ ],
+ "Axle_Deadlift": [
+  "gpt-Axle_Deadlift-1.svg",
+  "gpt-Axle_Deadlift-2.svg"
+ ],
+ "Car_Deadlift": [
+  "gpt-Car_Deadlift-1.svg",
+  "gpt-Car_Deadlift-2.svg"
+ ],
+ "Farmers_Walk": [
+  "gpt-Farmers_Walk-1.svg",
+  "gpt-Farmers_Walk-2.svg"
+ ],
+ "Forward_Drag_with_Press": [
+  "gpt-Forward_Drag_with_Press-1.svg",
+  "gpt-Forward_Drag_with_Press-2.svg"
+ ],
+ "Keg_Load": [
+  "gpt-Keg_Load-1.svg",
+  "gpt-Keg_Load-2.svg"
+ ],
+ "Log_Lift": [
+  "gpt-Log_Lift-1.svg",
+  "gpt-Log_Lift-2.svg"
+ ],
+ "Lying_Rear_Delt_Raise": [
+  "gpt-Lying_Rear_Delt_Raise-1.svg",
+  "gpt-Lying_Rear_Delt_Raise-2.svg"
  ]
 }

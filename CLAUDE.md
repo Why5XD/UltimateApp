@@ -142,7 +142,10 @@ phone's data is tied to the web address and database name, so never rename those
   Cutter: one-exercise pictures (cols = min(4, ids)); a straight cut when a band/cable JOINS the two men into one ink
   piece; `--solo 14` keeps only the man (drops a stray ball drawn between cells). 17 still wrong -> redo.json -> fix-up
   PICTURE 28 (`make_redo_prompts.py` now keeps sent fix-up groups, only uses ids without a drawing, numbers new ones
-  after the highest group). After 28: only exercises whose drawing failed twice+ remain; they keep the muscle picture. Pictures sent in the middle of a
+  after the highest group). After 28: only exercises whose drawing failed twice+ remain; they keep the muscle picture.
+  0.9.15: Picture 28 imported (15 of 17). `--keep 3,5` keeps each man's height as drawn (jumps stay in the air instead of
+  being put down at the feet). The ChatGPT drawing project is DONE: every exercise has a drawing except Plyo_Push-up and
+  Bear_Crawl_Sled_Drags (failed twice; they keep the muscle picture; redo.json still has their descriptions). Pictures sent in the middle of a
   running turn are NOT saved as files (only shown inline): ask the owner to send them again in a new message.
 - `data/exercises/exercises-extra.json` — 876 more exercises, text only (81 cable, 170 barbell, 123
   dumbbell, 67 machine...). Source: github.com/yuhonas/free-exercise-db (public domain). It also has
@@ -165,7 +168,7 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.9.14)
+## The app (version 0.9.15)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.
