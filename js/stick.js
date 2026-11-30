@@ -66,7 +66,7 @@ const P = {
     : ({ a: st({ hip: [80, 126], torso: -22 }), arms: [[3, 53], [-14, 24]], elbow: 'up', floor: 1, gear: 'hand', cable: f.cable && [150, FLOOR - 6] }),
   facepull: () => ({ a: st(), arms: [[52, -6], [8, -10]], elbow: 'back', floor: 1, gear: 'hand', cable: [192, 70] }),
   pulldown: () => ({ a: { ...SEAT, torso: -96 }, arms: [[6, -53], [14, -6]], elbow: 'down', gear: 'hand', cable: [108, 8] }),
-  pullup: () => ({ a: { hip: [100, 154], torso: -90, handAbs: [112, 50], footRel: [-8, 74], knee: 'back' }, b: { hip: [100, 118], torso: -90, handAbs: [112, 50], footRel: [-8, 74], knee: 'back' }, elbow: 'down', bar: 50 }),
+  pullup: () => ({ a: { hip: [100, 128], torso: -90, handAbs: [112, 24], footRel: [-8, 70], knee: 'back' }, b: { hip: [100, 94], torso: -90, handAbs: [112, 24], footRel: [-8, 70], knee: 'back' }, elbow: 'down', bar: 24 }),
   dip: () => ({ a: { hip: [104, 112], torso: -92, handAbs: [110, 112], footRel: [-26, 66], knee: 'front' }, b: { hip: [102, 138], torso: -78, handAbs: [110, 112], footRel: [-26, 66], knee: 'front' }, elbow: 'back', bars: 112 }),
   pushup: () => ({ a: { hip: [96, 166], torso: -12, handAbs: [150, FLOOR], foot: [20, FLOOR], footAng: 70, knee: 'down' }, b: { hip: [96, 182], torso: -4, handAbs: [150, FLOOR], foot: [20, FLOOR], footAng: 70, knee: 'down' }, elbow: 'back', floor: 1 }),
   plank: () => ({ a: { hip: [96, 178], torso: -8, handAbs: [146, FLOOR], foot: [18, FLOOR], footAng: 70, knee: 'down', elbow: 'back' }, b: { hip: [96, 174], torso: -8, handAbs: [146, FLOOR], foot: [18, FLOOR], footAng: 70, knee: 'down', elbow: 'back' }, floor: 1 }),
@@ -76,7 +76,7 @@ const P = {
     return f.cable && !f.lying ? { a: st({ torso: -80 }), arms: [[-20, 30], [44, 18]], elbow: 'down', floor: 1, gear: 'hand', cable: [40, 30] }
       : { a: { hip: [112, 150], torso: t, foot: [150, FLOOR], footFar: [146, FLOOR] }, arms: [[-8, 6], [2, -54]], elbow: 'down', bench: [46, 130, 154, t], gear: 'hand', floor: 1 }; },
   crunch: () => ({ a: { hip: [100, 190], torso: 182, foot: [150, FLOOR], footFar: [146, FLOOR], knee: 'up', hand: [-6, -10], elbow: 'up' },
-    b: { hip: [100, 190], torso: -146, foot: [150, FLOOR], footFar: [146, FLOOR], knee: 'up', hand: [-6, -10], elbow: 'up' }, floor: 1 }),
+    b: { hip: [100, 190], torso: 214, foot: [150, FLOOR], footFar: [146, FLOOR], knee: 'up', hand: [-6, -10], elbow: 'up' }, floor: 1 }), // 214 = -146 turned the short way
   legraise: f => f.hanging ? ({ a: { hip: [100, 154], torso: -90, handAbs: [104, 46], footRel: [2, 80] }, b: { hip: [100, 154], torso: -90, handAbs: [104, 46], footRel: [70, -6] }, elbow: 'down', bar: 46 })
     : ({ a: { hip: [96, 192], torso: 182, footRel: [80, 2], hand: [10, 20] }, b: { hip: [96, 192], torso: 182, footRel: [12, -78], hand: [10, 20] }, floor: 1 }),
   bridge: () => ({ a: { hip: [96, 190], torso: 184, foot: [150, FLOOR], footFar: [146, FLOOR], knee: 'up', hand: [30, 18] }, b: { hip: [104, 160], torso: 196, foot: [150, FLOOR], footFar: [146, FLOOR], knee: 'up', hand: [30, 18] }, floor: 1 }),
@@ -175,7 +175,16 @@ export function stickSvg(spec, muscles = [], animate = true) {
     line('sh', 'elN', c('ua')) + line('elN', 'wrN', c('fa')) +
     (red.has('delt') ? circ('sh', 7, `fill="${RED}"`) : '') +
     circ('head', L.head, `fill="#fff" stroke="${red.has('neck') ? RED : INK}" stroke-width="5"`);
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -26 200 238"><rect y="-26" width="200" height="238" fill="#fff"/>${props}${body}${gear}</svg>`;
+  // still picture (thumbnails): crop to the figure so it fills the small square instead of floating in white space
+  let vb = [0, -26, 200, 238];
+  if (!animate) {
+    const pts = Object.values(seq[0]).filter(Array.isArray);
+    const xs = pts.map(q => q[0]), ys = pts.map(q => q[1]);
+    const x0 = Math.min(...xs) - 18, x1 = Math.max(...xs) + 18, y0 = Math.min(...ys) - 18, y1 = Math.max(...ys) + 14;
+    const size = Math.max(x1 - x0, y1 - y0), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    vb = [cx - size / 2, cy - size / 2, size, size].map(v => Math.round(v));
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.join(' ')}"><rect x="${vb[0]}" y="${vb[1]}" width="${vb[2]}" height="${vb[3]}" fill="#fff"/>${props}${body}${gear}</svg>`;
 }
 
 const cache = new Map();

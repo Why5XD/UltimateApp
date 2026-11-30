@@ -83,6 +83,10 @@ phone's data is tied to the web address and database name, so never rename those
   drawings (start = `-relaxation`, end = `-tension`) in `data/exercises/drawings/*.svg`.
   Source: Everkinetic (github.com/everkinetic/data), **CC BY-SA 4.0** — the app needs a credits screen
   naming Everkinetic, and modified drawings must stay under the same licence.
+  Data quirks handled in `js/data.js` loadData: ids `smith-machine-incline-bench-press` and `smith-machine-dead-lifts`
+  appear twice (empty copy + drawn copy → keep the drawn one); 0-drawing drawn entries are `hidden` from lists but
+  kept in `exById` (saved routines use them); `tate-press` reuses the band rear-fly drawing 0020 → treated as no drawing.
+  Drawings that fail to load (offline before first download) fall back to the stick figure.
 - `data/exercises/exercises-extra.json` — 876 more exercises, text only (81 cable, 170 barbell, 123
   dumbbell, 67 machine...). Source: github.com/yuhonas/free-exercise-db (public domain). It also has
   photos (`https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/<id>/0.jpg`), but
@@ -104,7 +108,7 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.9.2)
+## The app (version 0.9.3)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.

@@ -68,10 +68,23 @@ export async function loadData() {
   }
   data.muscleMap = mm; data.icons = icons;
 
-  const list = [], seen = new Set();
+  const list = [], seen = new Set(), byId = new Map();
+  const WRONG_DRAWING = new Set(['tate-press']); // Tate Press reuses the band rear-fly drawing (0020): wrong picture
   for (const e of drawn) {
-    seen.add(normName(e.name));
-    list.push({ id: 'd:' + e.id, name: e.name, primary: muscleKeys(e.primaryMuscle), secondary: muscleKeys(e.secondaryMuscles), equipment: equipmentClass((e.equipment || []).join(' ')), steps: e.steps, tips: e.tips, drawings: e.drawings.map(d => 'data/exercises/drawings/' + d) });
+    if (WRONG_DRAWING.has(e.id)) e.drawings = [];
+    const row = { id: 'd:' + e.id, name: e.name, primary: muscleKeys(e.primaryMuscle), secondary: muscleKeys(e.secondaryMuscles), equipment: equipmentClass((e.equipment || []).join(' ')), steps: e.steps, tips: e.tips, drawings: e.drawings.map(d => 'data/exercises/drawings/' + d) };
+    // The source data has a few ids twice (one copy without drawings): keep the copy that has drawings.
+    const prev = byId.get(row.id);
+    if (prev && prev.drawings.length >= row.drawings.length) continue;
+    if (prev) list.splice(list.indexOf(prev), 1);
+    byId.set(row.id, row);
+    if (row.drawings.length) seen.add(normName(e.name));
+    else {
+      // no drawing at all: hidden from lists (the same exercise usually exists below with its own picture), but kept
+      // so routines and workouts that saved this id still work, with a stick figure
+      Object.assign(row, { hidden: true, stick: stickSpec({ name: e.name, equipment: (e.equipment || []).join(' ').toLowerCase() }), stickMuscles: [] });
+    }
+    list.push(row);
   }
   for (const e of extra) {
     if (seen.has(normName(e.name)) || e.category === 'stretching') continue;
@@ -158,6 +171,7 @@ export function searchExercises(q, part, equip, limit = 80) {
   const want = part && part !== 'All' ? BODY_PARTS[part] : null;
   const out = [];
   for (const e of data.exercises) {
+    if (e.hidden) continue;
     if (want && !e.primary.some(m => want.includes(m))) continue;
     if (equip && equip !== 'All' && e.equipment !== equip) continue;
     const n = e.name.toLowerCase();

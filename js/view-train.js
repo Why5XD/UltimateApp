@@ -1,13 +1,15 @@
 // Train screen: routine tiles, activities, recent workouts, the running workout ("Now & Next"), exercise library.
 import { h, add, db, fmt, num, today, addDays, niceDate, settings, setScore, workoutVolume, exerciseHistory } from './core.js';
 import { data, searchExercises, BODY_PARTS, MUSCLE_LABEL, muscleSvg, customExRow } from './data.js';
-import { stickUrl } from './stick.js';
+import { stickUrl, stickSpec } from './stick.js';
 import { sheet, field, numInput, toast, confirmBox, lineChart, popup, header, card } from './ui.js';
 import { refresh, startRest, openSettings } from './app.js';
 import { activitySheet, activityDetail, celebrate, sportIcon, sportById, loadSportIcons, workoutBurn, bonusOf, currentWeight } from './activity.js';
 
 const exOf = it => data.exById.get(it.exId) || { id: it.exId, name: it.name, primary: [], secondary: [], drawings: [], steps: [], tips: [], equipment: '' };
-const thumb = ex => ex.drawings.length ? h('img', { class: 'draw thumb', src: ex.drawings[ex.drawings.length - 1], alt: '', loading: 'lazy' })
+// If a drawing cannot load (e.g. offline before it was ever downloaded), show the stick figure instead.
+const drawFallback = ex => e => { const img = e.target; img.onerror = null; img.classList.add('stick'); img.src = stickUrl(ex.stick || stickSpec({ name: ex.name, equipment: String(ex.equipment || '').toLowerCase() }), ex.stickMuscles || [], false); };
+const thumb = ex => ex.drawings.length ? h('img', { class: 'draw thumb', src: ex.drawings[ex.drawings.length - 1], alt: '', loading: 'lazy', onerror: drawFallback(ex) })
   : ex.stick ? h('img', { class: 'draw stick thumb', src: stickUrl(ex.stick, ex.stickMuscles, false), alt: '' })
   : h('div', { class: 'thumb mini', html: muscleSvg(ex.primary, ex.secondary, 44) });
 const reduceMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -290,7 +292,7 @@ function routineSheet(r) {
   sheet(r ? 'Edit routine' : 'New routine', (b, close) => {
     const nm = h('input', { type: 'text', value: cur.name, placeholder: 'e.g. Push day', maxLength: 40 });
     const list = h('div');
-    const draw = () => list.replaceChildren(...cur.exIds.map((id, i) => { const ex = data.exById.get(id); return ex ? h('div', { class: 'row' }, h('button', { class: 'thumb-btn', 'aria-label': `How to do ${ex.name}`, onclick: () => exerciseSheet(ex) }, thumb(ex)), h('div', { class: 'grow' }, h('div', { class: 'nm' }, ex.name)), h('button', { class: 'round small', 'aria-label': `Remove ${ex.name}`, onclick: () => { cur.exIds.splice(i, 1); draw(); } }, '✕')) : null; }).filter(Boolean));
+    const draw = () => list.replaceChildren(...cur.exIds.map((id, i) => { const ex = data.exById.get(id); if (!ex) return h('div', { class: 'row' }, h('div', { class: 'grow' }, h('div', { class: 'nm' }, 'Missing exercise'), h('div', { class: 'muted small' }, 'This exercise no longer exists. Remove it with ✕.')), h('button', { class: 'round small', 'aria-label': 'Remove missing exercise', onclick: () => { cur.exIds.splice(i, 1); draw(); } }, '✕')); return ex ? h('div', { class: 'row' }, h('button', { class: 'thumb-btn', 'aria-label': `How to do ${ex.name}`, onclick: () => exerciseSheet(ex) }, thumb(ex)), h('div', { class: 'grow' }, h('div', { class: 'nm' }, ex.name)), h('button', { class: 'round small', 'aria-label': `Remove ${ex.name}`, onclick: () => { cur.exIds.splice(i, 1); draw(); } }, '✕')) : null; }).filter(Boolean));
     draw();
     add(b, field('Name', nm), list,
       h('button', { class: 'btn ghost block', onclick: () => pickExercise(ex => { cur.exIds.push(ex.id); draw(); }) }, '+ Add exercise'),
