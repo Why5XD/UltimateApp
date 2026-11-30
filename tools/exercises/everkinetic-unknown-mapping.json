@@ -1557,8 +1557,7 @@
   "match": "Bent_Over_Barbell_Row",
   "matchName": "Bent Over Barbell Row",
   "confidence": "high",
-  "note": "We already have \"Bent Over Row with Barbell\" drawn.",
-  "alreadyDrawn": "Bent Over Row with Barbell"
+  "note": "Our drawn \"Bent Over Row with Barbell\" has no drawing, so this one is used."
  },
  {
   "group": "848",

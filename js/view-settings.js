@@ -82,6 +82,7 @@ function credits() {
     add(b,
       h('h3', {}, 'Food data'), h('p', { class: 'muted' }, data.foodSource),
       h('h3', {}, 'Exercise drawings'), h('p', { class: 'muted' }, 'Everkinetic (github.com/everkinetic/data), created by Greg Priday. Licensed CC BY-SA 4.0. In dark mode the drawings are shown with inverted colours.'),
+      h('h3', {}, 'More exercise drawings'), h('p', { class: 'muted' }, 'Some drawings were made for this app with ChatGPT\'s image tool, in the Everkinetic style.'),
       h('h3', {}, 'Extra exercise list'), h('p', { class: 'muted' }, 'free-exercise-db by yuhonas (public domain).'),
       h('h3', {}, 'Muscle diagram'), h('p', { class: 'muted' }, 'Shapes from react-body-highlighter by GV79 (MIT licence).'),
       h('h3', {}, 'Scanned products'), h('p', { class: 'muted' }, 'Product data from Open Food Facts (openfoodfacts.org), Open Database License (ODbL). Only the barcode number is sent to look a product up.'),

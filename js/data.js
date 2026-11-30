@@ -42,7 +42,7 @@ function equipmentClass(s) {
 const normName = s => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
 export async function loadData() {
-  const [foods, everyday, drawn, extra, mm, icons, customFoods, customEx, extraDrawings] = await Promise.all([
+  const [foods, everyday, drawn, extra, mm, icons, customFoods, customEx, extraDrawings, aliases] = await Promise.all([
     getJson('data/foods/foods.json', { foods: [], units: {}, source: '' }),
     getJson('data/foods/everyday.json', { foods: [], categories: [] }),
     getJson('data/exercises/exercises-drawn.json', []),
@@ -51,6 +51,7 @@ export async function loadData() {
     getJson('data/food-icons.json', null),
     db.all('customFoods'), db.all('customExercises'),
     getJson('data/exercises/extra-drawings.json', {}), // Everkinetic drawings matched by hand to exercises-extra (tools/exercises)
+    getJson('data/exercises/aliases.json', {}), // extra exercises that are the same as a drawn one under another name
   ]);
   data.foodSource = foods.source; data.units = foods.units;
   data.foods = foods.foods.map(f => ({ key: 'f:' + f.id, en: f.en, da: f.da, group: f.group, common: f.common, n: f.per100g, s: (f.en + ' | ' + f.da).toLowerCase() }));
@@ -90,7 +91,11 @@ export async function loadData() {
     if (seen.has(normName(e.name)) || e.category === 'stretching') continue;
     // drawing matched from Everkinetic's unnamed groups; without one the muscle picture is shown (stick figures dropped, owner 0.9.6)
     const dr = (extraDrawings[e.id] || []).map(d => 'data/exercises/drawings/' + d);
-    list.push({ id: 'x:' + e.id, name: e.name, primary: muscleKeys(e.primaryMuscles), secondary: muscleKeys(e.secondaryMuscles), equipment: equipmentClass(e.equipment), steps: e.instructions, tips: [], drawings: dr });
+    // same exercise as a drawn one under another name ("Barbell Curl" = "Biceps Curls with Barbell"): hidden from lists,
+    // but kept (with the twin's drawing) so routines that saved it still work
+    const twin = aliases[e.id] && byId.get('d:' + aliases[e.id]);
+    list.push({ id: 'x:' + e.id, name: e.name, primary: muscleKeys(e.primaryMuscles), secondary: muscleKeys(e.secondaryMuscles), equipment: equipmentClass(e.equipment), steps: e.instructions, tips: [],
+      drawings: dr.length ? dr : twin ? twin.drawings : [], hidden: !!twin && !dr.length });
   }
   for (const c of customEx) list.push(customExRow(c));
   // drawn exercises first, then alphabetical

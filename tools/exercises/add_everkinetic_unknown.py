@@ -13,10 +13,12 @@ SRC = os.path.join(sys.argv[1], 'src', 'images-png-unknown')
 mapping = json.load(open(sys.argv[2]))
 extra_ids = {e['id'] for e in json.load(open(os.path.join(ROOT, 'data', 'exercises', 'exercises-extra.json')))}
 OUT = os.path.join(ROOT, 'data', 'exercises', 'drawings')
-result = {}
+# keep pictures added by add_picture.py (ChatGPT, gpt-*.png); this script only (re)writes the Everkinetic ones
+EXTRA = os.path.join(ROOT, 'data', 'exercises', 'extra-drawings.json')
+result = {k: v for k, v in (json.load(open(EXTRA)) if os.path.exists(EXTRA) else {}).items() if any(f.startswith('gpt-') for f in v)}
 for m in mapping:
     if m.get('confidence') not in ('high', 'medium') or not m.get('match') or m.get('alreadyDrawn') or m['group'] == '405': continue
-    if m['match'] not in extra_ids or m['match'] in result: continue
+    if m['match'] not in extra_ids or m['match'] in result: continue  # a ChatGPT picture wins
     ims = [Image.open(os.path.join(SRC, f)).convert('L') for f in m['use']]
     # one crop box for both positions so the animation does not jump
     box = None

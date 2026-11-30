@@ -301,11 +301,19 @@
   "eku-767a.png",
   "eku-767b.png"
  ],
+ "Bent_Over_Barbell_Row": [
+  "eku-809a.png",
+  "eku-809b.png"
+ ],
  "Plank": [
   "eku-848.png"
  ],
  "Standing_Cable_Wood_Chop": [
   "eku-949a.png",
   "eku-949b.png"
+ ],
+ "Lateral_Raise_-_With_Bands": [
+  "gpt-Lateral_Raise_-_With_Bands-1.png",
+  "gpt-Lateral_Raise_-_With_Bands-2.png"
  ]
 }

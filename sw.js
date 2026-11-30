@@ -1,5 +1,5 @@
 // Offline support. Bump VERSION on every release so phones pick up the update.
-const VERSION = '0.9.6';
+const VERSION = '0.9.7';
 const SHELL = 'ua-shell-' + VERSION;
 const DRAWINGS = 'ua-drawings';
 const CORE = [
@@ -7,7 +7,7 @@ const CORE = [
   'js/app.js', 'js/core.js', 'js/data.js', 'js/ui.js', 'js/view-progress.js', 'js/view-food.js', 'js/view-train.js', 'js/view-settings.js', 'js/native.js', 'js/scan.js', 'js/activity.js', 'js/lib/zxing.min.js',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
   'fonts/caveat.woff2', 'fonts/courier-prime.woff2', 'fonts/courier-prime-bold.woff2',
-  'data/foods/foods.json', 'data/foods/everyday.json', 'data/food-icons.json', 'data/sport-icons.json', 'data/exercises/extra-drawings.json', 'data/exercises/exercises-drawn.json', 'data/exercises/exercises-extra.json', 'data/muscle-map/muscle-map.json',
+  'data/foods/foods.json', 'data/foods/everyday.json', 'data/food-icons.json', 'data/sport-icons.json', 'data/exercises/extra-drawings.json', 'data/exercises/aliases.json', 'data/exercises/exercises-drawn.json', 'data/exercises/exercises-extra.json', 'data/muscle-map/muscle-map.json',
 ];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(SHELL).then(c => Promise.all(CORE.map(u => c.add(new Request(u, { cache: 'reload' })).catch(() => {})))).then(() => self.skipWaiting()));

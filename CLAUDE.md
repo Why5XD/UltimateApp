@@ -74,7 +74,14 @@ phone's data is tied to the web address and database name, so never rename those
   ellipsoid figure, 3 rounds, `docs/layout/0.8/new-figures-*`) were rejected as "very bad" — do not bring either back.
   Switching Claude models does not help (no model here can draw). Plan agreed in principle: the OWNER generates
   pictures with ChatGPT's image tool from prompts Claude writes (owner explicitly allows AI pictures for exercise
-  drawings, unlike the old "no Canva AI" logo rule); Claude cleans/aligns them and adds them. Every exercise info
+  drawings, unlike the old "no Canva AI" logo rule); Claude cleans/aligns them and adds them. Test (Lateral Raise -
+  With Bands, 0.9.7) matched the style well. Workflow: `tools/exercises/make_prompts.py` → `chatgpt-prompts.json`
+  (one prompt per exercise still without a picture, most common first, batches of 20; the owner attaches
+  `docs/layout/0.8/chatgpt-style-reference.png`). Owner sends back ONE image per exercise (same man twice: LEFT
+  start, RIGHT end) → `python3 tools/exercises/add_picture.py <image> <extra id>` (splits at the gap, aligns both by
+  the feet, greyscale, `drawings/gpt-*.png`, registers in `extra-drawings.json`) → check the overlay, bump, test, push.
+  `data/exercises/aliases.json` ({extra id: drawn id}, 172 checked pairs like "Barbell Curl" = "Biceps Curls with
+  Barbell"): such extras are hidden from lists and borrow the twin's drawing (no prompt needed). Every exercise info
   shows the "Muscles worked" front/back body + list with plain-words locations.
 - The owner is not a programmer: explain in plain language; give how-to steps for Android (or
   Windows/Mac), never as a presentation.
@@ -116,7 +123,7 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.9.6)
+## The app (version 0.9.7)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.
