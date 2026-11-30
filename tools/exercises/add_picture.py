@@ -89,7 +89,8 @@ def drop_specks(half, share=0.02, margin=6):
 def split_and_crop(path, im=None, mode=None, anchor='bottom', solo=False):
     """path: a file, or im: an already loaded PIL image (one cell cut from a grid picture).
     mode: None = find out (side by side or stacked), 'stack' = force TOP = start / BOTTOM = end.
-    anchor: 'bottom' = line the two positions up by the feet, 'top' = by the highest ink (the bar / rings of a hang).
+    anchor: 'bottom' = line the two positions up by the feet, 'top' = by the highest ink (the bar / rings of a hang),
+    'keep' = keep the heights as drawn (jumps: the man stays in the air instead of being put down on the floor).
     solo: keep only the biggest piece of ink per position and pieces whose box overlaps it (drops a stray ball or
     object that ChatGPT drew between two cells)."""
     rgb = im if im is not None else Image.open(path)
@@ -173,6 +174,8 @@ def split_and_crop(path, im=None, mode=None, anchor='bottom', solo=False):
         xs = [x for x in range(band.width) for y in range(band.height) if band.getpixel((x, y))]
         ax = b[0] + (sum(xs) / len(xs) if xs else band.width / 2)
         info.append((hf, b, ax, b[3]))
+    if anchor == 'keep' and first is not None:   # both halves are full-size copies of the cell: same y = same height
+        info = [(hf, b, ax, hf.height) for hf, b, ax, _ in info]
     left = max(ax - b[0] for _, b, ax, _ in info); right = max(b[2] - ax for _, b, ax, _ in info)
     up = max(ay - b[1] for _, b, _, ay in info); down = max(b[3] - ay for _, b, _, ay in info)
     pad = 24
