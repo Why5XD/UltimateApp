@@ -111,7 +111,10 @@
   "tips": [
    "Ensure that the seat and bar have been adjusted for optimal posture."
   ],
-  "drawings": []
+  "drawings": [
+   "ekw-seated-shoulder-press-machine-1.png",
+   "ekw-seated-shoulder-press-machine-2.png"
+  ]
  },
  {
   "id": "seated-military-press",
@@ -187,7 +190,10 @@
    "Start with a lower dumbbell weight in order to perfect the technique.",
    "Do not perform this exercise if you have shoulder pain."
   ],
-  "drawings": []
+  "drawings": [
+   "ekw-arnold-press-1.png",
+   "ekw-arnold-press-2.png"
+  ]
  },
  {
   "id": "front-barbell-raises",
@@ -211,7 +217,10 @@
    "Maintain a good upright posture when performing this exercise, do not sway or arch your back.",
    "Do not perform this exercise if you have shoulder pain."
   ],
-  "drawings": []
+  "drawings": [
+   "ekw-front-barbell-raises-1.png",
+   "ekw-front-barbell-raises-2.png"
+  ]
  },
  {
   "id": "front-cable-raises",
@@ -291,7 +300,10 @@
   "tips": [
    "Do not perform this exercise if you have any shoulder, elbow or wrist pain."
   ],
-  "drawings": []
+  "drawings": [
+   "ekw-front-raises-1.png",
+   "ekw-front-raises-2.png"
+  ]
  },
  {
   "id": "barbell-shoulder-press",
@@ -314,7 +326,10 @@
   "tips": [
    "Do not perform this exercise if you have shoulder, elbow or wrist pain."
   ],
-  "drawings": []
+  "drawings": [
+   "ekw-barbell-shoulder-press-1.png",
+   "ekw-barbell-shoulder-press-2.png"
+  ]
  },
  {
   "id": "dumbbell-shoulder-press",
@@ -337,7 +352,10 @@
    "Repeat"
   ],
   "tips": [],
-  "drawings": []
+  "drawings": [
+   "ekw-dumbbell-shoulder-press-1.png",
+   "ekw-dumbbell-shoulder-press-2.png"
+  ]
  },
  {
   "id": "smith-machine-upright-row",
@@ -970,7 +988,10 @@
    "Start with a lower weight in order to perfect the technique.",
    "Maintain a good upright posture through out the exercise."
   ],
-  "drawings": []
+  "drawings": [
+   "ekw-cuban-dumbbell-press-1.png",
+   "ekw-cuban-dumbbell-press-2.png"
+  ]
  },
  {
   "id": "lying-one-arm-rear-lateral-raise",
@@ -1066,7 +1087,10 @@
    "Lower to starting position and repeat."
   ],
   "tips": [],
-  "drawings": []
+  "drawings": [
+   "ekw-dumbbell-raise-1.png",
+   "ekw-dumbbell-raise-2.png"
+  ]
  },
  {
   "id": "smith-machine-shoulder-shrugs",
@@ -1215,7 +1239,10 @@
    "Repeat."
   ],
   "tips": [],
-  "drawings": []
+  "drawings": [
+   "ekw-butterfly-machine-1.png",
+   "ekw-butterfly-machine-2.png"
+  ]
  },
  {
   "id": "cable-crossover",
@@ -1872,7 +1899,10 @@
    "Repeat."
   ],
   "tips": [],
-  "drawings": []
+  "drawings": [
+   "ekw-push-ups-close-and-wide-hand-versions-1.png",
+   "ekw-push-ups-close-and-wide-hand-versions-2.png"
+  ]
  },
  {
   "id": "push-up-feet-elevated",
@@ -1916,7 +1946,10 @@
    "Once your arms are fully extended pause and then with slow controlled movements lower yourself to the floor again."
   ],
   "tips": [],
-  "drawings": []
+  "drawings": [
+   "ekw-push-up-feet-elevated-2-1.png",
+   "ekw-push-up-feet-elevated-2-2.png"
+  ]
  },
  {
   "id": "push-ups-with-feet-on-exercise-ball",
@@ -2171,7 +2204,10 @@
    "Pause for a moment and then with a controlled movement lower your hands back to starting position."
   ],
   "tips": [],
-  "drawings": []
+  "drawings": [
+   "ekw-incline-chest-press-1.png",
+   "ekw-incline-chest-press-2.png"
+  ]
  },
  {
   "id": "decline-chest-press",
@@ -2273,7 +2309,10 @@
   "tips": [
    "Ensure you contract your core and back muscles through out this exercise in order to prevent injury and maximise the effectiveness of this exercise."
   ],
-  "drawings": []
+  "drawings": [
+   "ekw-gironda-sternum-chins-1.png",
+   "ekw-gironda-sternum-chins-2.png"
+  ]
  },
  {
   "id": "chin-ups",
@@ -2297,7 +2336,10 @@
   "tips": [
    "Ensure to contract your back and core muscles throughout this exercise to prevent injury and to maximise the effectiveness of the exercise."
   ],
-  "drawings": []
+  "drawings": [
+   "ekw-chin-ups-1.png",
+   "ekw-chin-ups-2.png"
+  ]
  },
  {
   "id": "narrow-parallel-grip-chin-ups",
@@ -2493,7 +2535,10 @@
   "tips": [
    "Ensure you maintain a straight back trough out this exercise."
   ],
-  "drawings": []
+  "drawings": [
+   "ekw-wide-grip-lat-pull-down-1.png",
+   "ekw-wide-grip-lat-pull-down-2.png"
+  ]
  },
  {
   "id": "pullover-stability-ball-weight",
@@ -4128,7 +4173,10 @@
    "Note:Keep your elbows close to your head during the exercise."
   ],
   "tips": [],
-  "drawings": []
+  "drawings": [
+   "ekw-standing-triceps-extension-1.png",
+   "ekw-standing-triceps-extension-2.png"
+  ]
  },
  {
   "id": "decline-close-grip-bench-to-skull-crusher",
@@ -4861,7 +4909,10 @@
    "Note: Keep your elbows close to your head during the exercise"
   ],
   "tips": [],
-  "drawings": []
+  "drawings": [
+   "ekw-standing-one-arm-triceps-extension-with-dumbbell-1.png",
+   "ekw-standing-one-arm-triceps-extension-with-dumbbell-2.png"
+  ]
  },
  {
   "id": "standing-overhead-triceps-extension-with-barbell",
@@ -6594,7 +6645,10 @@
    "Note: Keep a slight bend in your knees to help you balance."
   ],
   "tips": [],
-  "drawings": []
+  "drawings": [
+   "ekw-balance-board-1.png",
+   "ekw-balance-board-2.png"
+  ]
  },
  {
   "id": "seated-calf-raise-with-barbell",
