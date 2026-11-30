@@ -18,10 +18,12 @@ phone's data is tied to the web address and database name, so never rename those
   `data-style` and `data-theme`; all colours are CSS variables in `css/app.css`. Fonts are bundled in
   `fonts/` (OFL). Styles mocked up and NOT chosen: sci-fi HUD, athletic dark, pixel retro
   (`docs/layout/themes/`). Do not add game features back.
-- **Android bottom button bar (back/home/recents):** for an installed app Chrome colours it from the
-  manifest `theme_color`, fixed at install time; a page cannot change it. `theme_color` was removed from the
-  manifest in 0.6.0 so the bar follows the PHONE's light/dark mode (not the app's switch). Phones only pick
-  this up when Chrome refreshes the installed app or the app is reinstalled. Don't add `theme_color` back.
+- **Android bottom button bar (back/home/recents):** a page cannot change it. For an installed app, Chrome
+  156+ paints it from the manifest `theme_color`; older Chrome paints it from the manifest `background_color`.
+  Both are fixed at install time. So: no `theme_color` (newer Chrome then follows the PHONE's light/dark
+  mode) and `background_color` = dark `#151618` (older Chrome gets a dark bar; the launch splash is dark too).
+  The owner uses dark mode and asked for a dark bar. Phones only pick changes up when Chrome refreshes the
+  installed app (app closed + charging + Wi-Fi, or `chrome://webapks` → Update) or after a reinstall.
 - **Food icons:** pixel art (e.g. a pixel apple for apples), 257 icons hand-drawn as 16x16 grids in
   `data/food-icons.json` (icons + food-group map + keyword list).
 - **Exercise pictures:** drawn muscular figure (not photos; black on white, inverted in dark mode with a CSS
@@ -69,7 +71,7 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.6.0)
+## The app (version 0.6.1)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.
