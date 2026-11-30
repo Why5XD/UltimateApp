@@ -1,0 +1,163 @@
+// Sports & activities (running, basketball, volleyball...): minutes + how hard → calories burned.
+// Burned calories are estimated with MET values (energy cost of an activity compared with sitting still) from the
+// Compendium of Physical Activities (Ainsworth et al.): kcal = (MET − 1) × body weight (kg) × hours. The "− 1"
+// leaves out what the body burns anyway at rest, which is already part of the daily calorie goal.
+// HALF of the burned calories is added to the day's food budget (owner's choice): estimates tend to run high.
+import { h, add, db, fmt, num, today, addDays, niceDate } from './core.js';
+import { sheet, numInput, toast, confirmBox } from './ui.js';
+
+// [id, name, [[level, MET, hint], ...]]  (Padel has no Compendium entry; it uses the doubles racket-sport values.)
+export const SPORTS = [
+  ['running', 'Running', [['Easy jog', 7.0, '≈ 8 km/h'], ['Steady', 9.8, '≈ 10 km/h'], ['Fast', 11.8, '≈ 13 km/h']]],
+  ['basketball', 'Basketball', [['Shooting around', 4.5], ['Game', 8.0], ['Hard game', 10.0]]],
+  ['volleyball', 'Volleyball', [['Casual', 3.0], ['Competitive', 6.0], ['Beach', 8.0]]],
+  ['football', 'Football', [['Casual', 7.0], ['Match', 10.0]]],
+  ['handball', 'Handball', [['Casual', 8.0], ['Match', 12.0]]],
+  ['padel', 'Padel', [['Easy', 5.0], ['Game', 6.0], ['Hard game', 7.3]]],
+  ['tennis', 'Tennis', [['Doubles', 6.0], ['Singles', 8.0]]],
+  ['badminton', 'Badminton', [['Social', 5.5], ['Competitive', 7.0]]],
+  ['tabletennis', 'Table tennis', [['Casual', 4.0], ['Competitive', 6.0]]],
+  ['cycling', 'Cycling', [['Easy', 4.0, '< 16 km/h'], ['Moderate', 6.8, '16–19 km/h'], ['Fast', 8.0, '19–22 km/h']]],
+  ['walking', 'Walking', [['Easy', 3.0, '≈ 4 km/h'], ['Brisk', 4.3, '≈ 5.5 km/h'], ['Uphill', 6.0]]],
+  ['hiking', 'Hiking', [['Easy trail', 5.3], ['Hills', 6.0], ['Heavy pack', 7.8]]],
+  ['swimming', 'Swimming', [['Easy', 5.8], ['Steady laps', 8.3], ['Hard laps', 9.8]]],
+  ['rowing', 'Rowing machine', [['Easy', 4.8], ['Moderate', 7.0], ['Hard', 8.5]]],
+  ['boxing', 'Boxing', [['Bag work', 5.5], ['Sparring', 7.8]]],
+  ['climbing', 'Climbing', [['Easy', 5.8], ['Hard', 8.0]]],
+  ['dancing', 'Dancing', [['Social', 4.5], ['Energetic', 7.8]]],
+  ['yoga', 'Yoga', [['Calm', 2.5], ['Power', 4.0]]],
+  ['skating', 'Skating', [['Easy', 5.5], ['Fast', 7.0]]],
+  ['golf', 'Golf', [['Walking the course', 4.8]]],
+  ['other', 'Other', [['Light', 3.5], ['Moderate', 5.0], ['Hard', 8.0]]],
+].map(([id, name, levels]) => ({ id, name, levels: levels.map(([label, met, hint]) => ({ label, met, hint: hint || '' })) }));
+export const sportById = id => SPORTS.find(s => s.id === id) || SPORTS[SPORTS.length - 1];
+
+/* ---------- pixel icons (data/sport-icons.json, drawn by tools/sport-icons/build.py) ---------- */
+let icons = null; const urls = new Map();
+export async function loadSportIcons() {
+  if (icons) return;
+  try { const r = await fetch('data/sport-icons.json'); icons = (await r.json()).icons; } catch { icons = {}; }
+}
+export function sportIconUrl(id) {
+  if (!icons || !icons[id]) return '';
+  if (urls.has(id)) return urls.get(id);
+  const def = icons[id], c = document.createElement('canvas'); c.width = c.height = 16;
+  const g = c.getContext('2d');
+  def.rows.forEach((row, y) => [...row].forEach((ch, x) => { const col = def.palette[ch]; if (col) { g.fillStyle = col; g.fillRect(x, y, 1, 1); } }));
+  const u = c.toDataURL(); urls.set(id, u); return u;
+}
+export const sportIcon = (id, cls = 'px') => { const u = sportIconUrl(id); return u ? h('img', { class: cls, src: u, alt: '' }) : h('span', { class: cls + ' ph' }); };
+
+/* ---------- maths ---------- */
+async function bodyWeight() {
+  const w = (await db.all('weights')).sort((a, b) => a.date.localeCompare(b.date));
+  return w.length ? { kg: w[w.length - 1].kg, known: true } : { kg: 75, known: false };
+}
+export const burned = (met, kg, minutes) => Math.max(0, Math.round((met - 1) * kg * minutes / 60));
+export const bonusOf = kcal => Math.round(kcal / 2);
+// Gym workouts: a deliberately LOW estimate (owner: "this is a weight-loss app, rather too low than too high").
+// Two estimates, the lower one wins:
+//  - time: moderate weight training, MET 3.5 → (3.5 − 1) × kg × hours, counting at most 3 minutes per done set
+//    (so a workout left running in the background does not count),
+//  - weight lifted: 0.03 kcal per kg moved (kg × reps, all done sets).
+export function workoutBurn(w, kg) {
+  let sets = 0, volume = 0;
+  for (const it of w.items || []) for (const s of it.sets || []) if (s.done) { sets++; volume += num(s.w) * num(s.r); }
+  const minutes = Math.min(Math.max(1, ((w.end || Date.now()) - w.start) / 60000), sets * 3);
+  const byTime = (3.5 - 1) * kg * minutes / 60;
+  const byVolume = volume > 0 ? volume * 0.03 : sets * 4; // bodyweight-only work: about 4 kcal a set
+  return Math.max(0, Math.round(Math.min(byTime, byVolume)));
+}
+export const currentWeight = async () => (await bodyWeight()).kg;
+// Extra calories you may eat on a day because of activities and gym workouts (half of what they burned).
+export async function dayBonus(date) {
+  const list = await db.by('activities', 'date', date);
+  const gym = (await db.by('workouts', 'date', date)).filter(w => w.finished && w.kcal);
+  const all = [...list, ...gym];
+  return { list, gym, burned: all.reduce((a, x) => a + (x.kcal || 0), 0), bonus: all.reduce((a, x) => a + (x.bonus || 0), 0) };
+}
+export const activityLabel = a => `${sportById(a.sport).name}${a.level ? ' · ' + a.level.toLowerCase() : ''} · ${a.minutes} min`;
+
+/* ---------- Add activity ---------- */
+export async function activitySheet(done) {
+  await loadSportIcons();
+  const { kg, known } = await bodyWeight();
+  let sport = null, level = 0, date = today();
+  sheet('Add activity', (b, close) => {
+    const grid = h('div', { class: 'sportgrid' });
+    const rest = h('div', { class: 'act-rest' });
+    const drawGrid = () => grid.replaceChildren(...SPORTS.map(s => h('button', { class: 'sport' + (sport === s ? ' on' : ''), 'aria-pressed': sport === s ? 'true' : 'false', onclick: () => { sport = s; level = Math.min(1, s.levels.length - 1); drawGrid(); drawRest(); rest.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } },
+      sportIcon(s.id, 'px big'), h('span', {}, s.name))));
+    const mins = numInput('45', { 'aria-label': 'Minutes', inputMode: 'numeric', class: 'big-in' });
+    const go = h('button', { class: 'btn burn block' });
+    const est = h('p', { class: 'muted small center' });
+    const update = () => {
+      if (!sport) return;
+      const m = Math.round(num(mins.value)), kcal = burned(sport.levels[level].met, kg, m);
+      go.replaceChildren(`🔥 Add ${fmt(kcal)} kcal burned`);
+      go.disabled = m <= 0;
+      est.textContent = `You can eat ${fmt(bonusOf(kcal))} kcal more that day (half of what you burn, because estimates often run high). ` +
+        (known ? `Based on your weight, ${fmt(kg, 1)} kg.` : 'Add a weigh-in on Progress for a better estimate.');
+    };
+    mins.addEventListener('input', update);
+    const step = d => { mins.value = Math.max(5, Math.min(600, Math.round(num(mins.value) / 5) * 5 + d)); update(); drawChips(); };
+    const chips = h('div', { class: 'chips center-row' });
+    const drawChips = () => chips.replaceChildren(...[15, 30, 45, 60, 90].map(v => h('button', { class: 'chip' + (num(mins.value) === v ? ' on' : ''), onclick: () => { mins.value = v; update(); drawChips(); } }, String(v))));
+    const dayChips = h('div', { class: 'seg', role: 'group', 'aria-label': 'Day' });
+    const drawDays = () => dayChips.replaceChildren(...[[today(), 'Today'], [addDays(today(), -1), 'Yesterday']].map(([d, l]) => h('button', { class: d === date ? 'on' : '', 'aria-pressed': d === date ? 'true' : 'false', onclick: () => { date = d; drawDays(); } }, l)));
+    const drawRest = () => {
+      if (!sport) return rest.replaceChildren(h('p', { class: 'muted center' }, 'Pick what you did.'));
+      const levels = h('div', { class: 'seg wrap', role: 'group', 'aria-label': 'How hard' }, sport.levels.map((l, i) => h('button', { class: i === level ? 'on' : '', 'aria-pressed': i === level ? 'true' : 'false', onclick: () => { level = i; drawRest(); } }, l.label, l.hint ? h('small', {}, l.hint) : null)));
+      rest.replaceChildren(
+        sport.levels.length > 1 ? h('h3', {}, 'How hard?') : null, sport.levels.length > 1 ? levels : null,
+        h('h3', {}, 'How long? (minutes)'),
+        h('div', { class: 'stepper' }, h('button', { class: 'pm', 'aria-label': '5 minutes less', onclick: () => step(-5) }, '−'), h('label', { class: 'numbox' }, mins, h('span', {}, 'minutes')), h('button', { class: 'pm', 'aria-label': '5 minutes more', onclick: () => step(5) }, '+')),
+        chips, h('h3', {}, 'When?'), dayChips, go, est);
+      update(); drawChips(); drawDays();
+    };
+    go.onclick = async () => {
+      const m = Math.round(num(mins.value));
+      if (m <= 0 || m > 600) return toast('Enter between 1 and 600 minutes.', 'warn');
+      const kcal = burned(sport.levels[level].met, kg, m);
+      const rec = { date, sport: sport.id, level: sport.levels.length > 1 ? sport.levels[level].label : '', minutes: m, met: sport.levels[level].met, kg, kcal, bonus: bonusOf(kcal), created: Date.now() };
+      rec.id = await db.put('activities', rec);
+      close(); celebrate(rec); done && done(rec);
+    };
+    add(b, grid, rest); drawGrid(); drawRest();
+  }, { full: true });
+}
+
+/* ---------- The fun part: big "+414 kcal" pop-up with confetti ---------- */
+export function celebrate(a) { // a: { kcal, bonus, date, sport (icon id), label? }
+  if (navigator.vibrate) navigator.vibrate([40, 60, 80]);
+  const colours = ['#ffd166', '#8b8cff', '#3ddc97', '#ff8a3d', '#ff4d6d', '#5bc0ff'];
+  const confetti = Array.from({ length: 36 }, (_, i) => h('i', { class: 'confetti', style:
+    `left:${(i * 37) % 100}%;background:${colours[i % colours.length]};animation-delay:${(i % 9) * 60}ms;` +
+    `--dx:${((i * 53) % 120) - 60}px;--rot:${(i * 97) % 720}deg;width:${8 + (i % 3) * 3}px;height:${8 + ((i + 1) % 3) * 3}px` }));
+  const wrap = h('div', { class: 'celebrate', role: 'dialog', 'aria-label': `${a.kcal} kcal burned` });
+  const close = () => { wrap.classList.add('out'); setTimeout(() => wrap.remove(), 250); };
+  const counter = h('b', { class: 'count' }, '+0');
+  wrap.append(h('div', { class: 'confetti-box' }, confetti),
+    h('div', { class: 'burst' },
+      sportIcon(a.sport, 'px huge'),
+      counter, h('span', { class: 'unit' }, 'kcal burned'),
+      h('div', { class: 'what' }, a.label || activityLabel(a)),
+      h('div', { class: 'bonus' }, `+${fmt(a.bonus)} kcal added to ${a.date === today() ? 'today' : niceDate(a.date).toLowerCase()}'s food budget`),
+      h('button', { class: 'btn block', onclick: close }, 'Nice!')));
+  wrap.addEventListener('click', e => { if (e.target === wrap) close(); });
+  document.getElementById('sheets').append(wrap);
+  // count up
+  const t0 = performance.now(), dur = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 900;
+  const tick = t => { const k = dur ? Math.min(1, (t - t0) / dur) : 1; counter.textContent = '+' + fmt(Math.round(a.kcal * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+  requestAnimationFrame(() => wrap.classList.add('in'));
+}
+
+// Details of a logged activity, with Delete.
+export function activityDetail(a, done) {
+  sheet(sportById(a.sport).name, (b, close) => {
+    add(b, h('div', { class: 'row' }, sportIcon(a.sport, 'px big'), h('div', { class: 'grow' }, h('div', { class: 'nm' }, activityLabel(a)), h('div', { class: 'muted small' }, niceDate(a.date)))),
+      h('div', { class: 'preview' }, h('div', {}, h('b', {}, fmt(a.kcal)), h('span', {}, 'kcal burned')), h('div', {}, h('b', {}, '+' + fmt(a.bonus)), h('span', {}, 'food budget')), h('div', {}, h('b', {}, a.minutes), h('span', {}, 'minutes'))),
+      h('button', { class: 'btn danger block', onclick: async () => { if (!await confirmBox('Delete this activity?')) return; await db.del('activities', a.id); close(); toast('Activity deleted'); done && done(); } }, 'Delete'));
+  });
+}

@@ -32,6 +32,7 @@ async function render() {
   $('#nav').replaceChildren(...TABS.map(t => h('button', { class: t.id === state.tab ? 'on' : '', onclick: () => go(t.id), 'aria-label': t.label, 'aria-current': t.id === state.tab ? 'page' : null },
     h('span', { html: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${t.icon}</svg>` }), t.label)));
   await drawRunning();
+  drawRest();
   document.body.classList.toggle('has-fab', !!root.fab);
   window.scrollTo(0, y);
   pushWidgets();
@@ -78,21 +79,36 @@ export function startRest(seconds) {
   restTotal = seconds; restEnd = Date.now() + seconds * 1000;
   clearInterval(restTick); restTick = setInterval(drawRest, 250); drawRest();
 }
-function stopRest() { clearInterval(restTick); restEnd = 0; $('#rest').replaceChildren(); $('#rest').classList.remove('on'); const r = $('#running .rest-left'); if (r) r.textContent = ''; }
-// On the Train screen the full rest timer shows; on other screens the countdown sits inside the running-workout bar.
+function stopRest() {
+  clearInterval(restTick); restEnd = 0;
+  $('#rest').replaceChildren(); $('#rest').classList.remove('on');
+  const slot = $('#rest-slot'); if (slot) slot.replaceChildren();
+  const r = $('#running .rest-left'); if (r) r.textContent = '';
+}
+// During a workout the rest countdown sits inside the "Now" card on Train (#rest-slot), and inside the
+// running-workout bar on the other screens. It never floats over the page.
+const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 function drawRest() {
   if (!restEnd) return;
-  const left = Math.ceil((restEnd - Date.now()) / 1000), el = $('#rest');
-  if (left <= 0) { stopRest(); if (navigator.vibrate) navigator.vibrate([200, 100, 200]); toast('Rest is over. Next set.'); return; }
+  const left = Math.ceil((restEnd - Date.now()) / 1000);
+  if (left <= 0) { stopRest(); if (navigator.vibrate) navigator.vibrate([200, 100, 200]); toast('Rest is over. Next set!'); return; }
+  const slot = $('#rest-slot');
+  if (slot) {
+    let box = slot.querySelector('.restbox');
+    if (!box) {
+      box = h('div', { class: 'restbox' },
+        h('div', { class: 'rest-bar' }, h('i')),
+        h('div', { class: 'rest-row' }, h('span', {}, 'Rest'), h('b', { class: 'rest-time' }),
+          h('button', { class: 'chip', onclick: () => { restEnd += 15000; restTotal += 15; drawRest(); } }, '+15 s'),
+          h('button', { class: 'chip', onclick: stopRest }, 'Skip')));
+      slot.replaceChildren(box);
+    }
+    box.querySelector('.rest-time').textContent = mmss(left);
+    box.querySelector('.rest-bar i').style.width = (left / restTotal) * 100 + '%';
+    return;
+  }
   const small = $('#running .rest-left');
-  if (small) { small.textContent = ` · rest ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`; el.classList.remove('on'); return; }
-  el.classList.add('on');
-  el.replaceChildren(
-    h('div', { class: 'rest-bar' }, h('i', { style: { width: (left / restTotal) * 100 + '%' } })),
-    h('div', { class: 'rest-row' },
-      h('span', {}, 'Rest'), h('b', {}, `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`),
-      h('button', { class: 'chip', onclick: () => { restEnd += 15000; restTotal += 15; drawRest(); } }, '+15 s'),
-      h('button', { class: 'chip', onclick: stopRest }, 'Skip')));
+  if (small) small.textContent = ` · rest ${mmss(left)}`;
 }
 
 /* ---------- Offline + updates ---------- */

@@ -1,5 +1,5 @@
 // Shared helpers: DOM, dates, local database, settings, nutrition and training maths.
-export const APP_VERSION = '0.8.0';
+export const APP_VERSION = '0.9.0';
 
 /* ---------- DOM ---------- */
 export const $ = (s, r = document) => r.querySelector(s);
@@ -48,8 +48,8 @@ export function niceDate(s) {
 const DB_NAME = 'ultimateapp'; // the app was called UltimateApp before; never rename (data lives here)
 // backup files: 'LifeStyle' since 0.6.0, 'UltimateApp' before
 export const BACKUP_APPS = ['LifeStyle', 'UltimateApp'];
-const DB_VERSION = 1;
-const STORES = ['kv', 'foodLog', 'customFoods', 'workouts', 'weights', 'xp', 'routines', 'customExercises'];
+const DB_VERSION = 2; // 2 (0.9.0): + activities
+const STORES = ['kv', 'foodLog', 'customFoods', 'workouts', 'weights', 'xp', 'routines', 'customExercises', 'activities'];
 let dbp;
 function open() {
   if (dbp) return dbp;
@@ -68,6 +68,7 @@ function open() {
         d.createObjectStore('routines', { keyPath: 'id', autoIncrement: true });
         d.createObjectStore('customExercises', { keyPath: 'id', autoIncrement: true });
       }
+      if (old < 2) d.createObjectStore('activities', { keyPath: 'id', autoIncrement: true }).createIndex('date', 'date'); // sports: running, basketball...
     };
     rq.onsuccess = () => res(rq.result);
     rq.onerror = () => rej(rq.error);

@@ -31,11 +31,14 @@ export function sheet(title, build, opts = {}) {
   return close;
 }
 
-export function toast(msg, kind = '') {
-  const t = h('div', { class: 'toast ' + kind, role: 'status' }, msg);
+// action: optional { label, fn } button inside the message (e.g. Undo); such messages stay longer.
+export function toast(msg, kind = '', action = null) {
+  const t = h('div', { class: 'toast ' + kind + (action ? ' has-action' : ''), role: 'status' }, h('span', {}, msg),
+    action ? h('button', { class: 'toast-act', onclick: () => { t.remove(); action.fn(); } }, action.label) : null);
   $('#toasts').append(t);
-  setTimeout(() => t.classList.add('out'), 2600);
-  setTimeout(() => t.remove(), 3000);
+  const ms = action ? 4500 : 2600;
+  setTimeout(() => t.classList.add('out'), ms);
+  setTimeout(() => t.remove(), ms + 400);
 }
 
 export function popup(title, lines, btn = 'Done', icon = '') {

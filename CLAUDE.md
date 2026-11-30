@@ -34,8 +34,27 @@ phone's data is tied to the web address and database name, so never rename those
   version has the artwork inside the central 80%). If Canva is ever used, use normal Canva tools only — no Canva AI.
 - **Layout / navigation (chosen by the owner, 0.5.0):** three tabs Progress | Food | Train; the app opens on
   Progress (the owner mostly opens it to check progress). Settings behind the gear on every screen header.
-  Each tab has one floating main button bottom-right (Food: "+ Add food", Train: "+ Empty workout").
-  A running workout shows as a green bar on every other screen (rest countdown inside it).
+  A running workout shows as a full-width green strip on top of the tab bar on every other screen (rest
+  countdown inside it).
+- **Usability redesign (owner's picks, 0.9.0; sketches in `docs/layout/0.8/`):** NOTHING may float over the
+  page any more (no floating buttons; owner complaint "things covering things"), bigger text (16px base,
+  small 13.5px), bigger buttons (44px+), numbers explained ("+13.9 kg"). Owner logs food and gym sets most.
+  - Train = **routine tiles** (option B): "+ Empty workout" and "+ Activity" on top, a tile per routine with
+    Start (next one outlined, badge NEXT), dashed "New routine" tile, Recent (workouts + activities), Browse.
+  - Running workout = **"Now & Next"** (owner: only log what is DIFFERENT from the plan): big "Now" card for
+    the current set with the plan (= last time) filled in, − / + steppers AND tap-to-type, one big
+    "Done · as planned" button, rest timer inside the card, set pills (tap = change a set), "Next" list
+    ("Do now"), "Done" list. No per-set table of boxes.
+  - Add food = **search first + one-tap add** (option A): "Add to [meal ▾]", search + Scan, tabs Recent /
+    My foods / Browse; the round + in Recent logs last time's amount in one tap (toast with Undo).
+  - Tapping any exercise picture opens its info (muscles, animation, how-to).
+- **Activities & earned calories (owner, 0.9.0):** Train → "+ Activity": 21 sports with pixel icons
+  (`data/sport-icons.json`, drawn by `tools/sport-icons/build.py`), how hard, minutes (− / +, chips, typing).
+  kcal = (MET − 1) × kg × h, MET from the Compendium of Physical Activities. Gym workouts also earn kcal, with
+  a deliberately LOW estimate (owner: weight-loss app, rather too low): lower of time-based (MET 3.5, at most
+  3 min per done set) and 0.03 kcal per kg lifted. Only HALF of burned kcal is added to that day's food
+  budget (Food "🔥 Earned +X", Calories-left widget too). Fun pop-up: "+414 kcal burned" with confetti.
+  No XP/levels (still dropped).
   Research, usability check and sketches behind this: `docs/layout-research.md`, `docs/layout/`.
   Screenshots of 0.5.0: `docs/app-0.5-light.jpg`, `docs/app-0.5-dark.jpg`.
 - **Food search:** shows a short "everyday foods" list by default (what Danes normally buy), with an
@@ -77,7 +96,7 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.8.0)
+## The app (version 0.9.0)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.
@@ -86,6 +105,7 @@ Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `js/view-progress.js` (+ weigh-in, first-launch goals), `view-food.js`, `view-train.js`, `view-settings.js`;
   `js/app.js` = shell (tabs, theme, running-workout bar, rest timer, updates, widget actions).
 - After an update the app shows "LifeStyle updated to version X" once (setting `seenVersion`).
+- `js/activity.js` — sports list (MET values), burn estimates, Add activity sheet, celebration pop-up.
 - `js/scan.js` — barcode scanner, Open Food Facts lookup, own-food form, icon picker.
 - `js/native.js` — bridge to the Android app (`window.LifeStyleNative`); does nothing in a normal browser.
 
@@ -117,6 +137,8 @@ About, hidden inside the app); data moved over once with Export/Import backup (W
 ### Rules when changing it
 - **Never lose user data.** IndexedDB database `ultimateapp`: never delete or rename a store or field;
   add new stores in a higher `DB_VERSION` inside `onupgradeneeded`. Keep old backup files importable.
+  DB_VERSION 2 (0.9.0) added `activities`. Workouts gained optional `kcal`, `bonus`, `cur` and per-set
+  `pw`/`pr` (planned kg/reps).
 - **Every release:** bump `VERSION` in `sw.js` and `APP_VERSION` in `js/core.js` (same number), and add
   any new file to `CORE` in `sw.js`, otherwise phones keep the old version or miss files offline.
 - The `xp` store and the `seenLevel` key are leftovers from the removed game (versions up to 0.4.1). Keep

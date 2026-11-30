@@ -45,6 +45,7 @@ export async function progressView(root) {
   const hi = Math.max(settings.kcal * 1.1, ...kcalByDay);
   const volume = weekW.reduce((a, w) => a + workoutVolume(w).volume, 0);
   const trainedDays = new Set(weekW.map(w => w.date));
+  const acts = (await db.all('activities')).filter(a => a.date >= week[0] && a.date <= t), actDays = new Set(acts.map(a => a.date));
   add(root, h('div', { class: 'duo' },
     h('button', { class: 'card tap', onclick: () => go('food') },
       h('div', { class: 'lbl col' }, h('span', {}, 'Calories'), h('small', {}, 'last 7 days')),
@@ -56,8 +57,8 @@ export async function progressView(root) {
     h('button', { class: 'card tap', onclick: () => go('train') },
       h('div', { class: 'lbl col' }, h('span', {}, 'Training'), h('small', {}, 'last 7 days')),
       h('div', { class: 'num mid' }, weekW.length, h('small', {}, weekW.length === 1 ? ' workout' : ' workouts')),
-      h('div', { class: 'muted small' }, volume ? `${fmt(volume)} kg lifted` : 'no workouts yet'),
-      h('div', { class: 'week' }, week.map(d => h('i', { class: trainedDays.has(d) ? 'done' : d === t ? 'today' : '' }))),
+      h('div', { class: 'muted small' }, (volume ? `${fmt(volume)} kg lifted` : 'no workouts yet') + (acts.length ? ` · ${acts.length} activit${acts.length === 1 ? 'y' : 'ies'}` : '')),
+      h('div', { class: 'week' }, week.map(d => h('i', { class: trainedDays.has(d) || actDays.has(d) ? 'done' : d === t ? 'today' : '' }))),
       h('div', { class: 'days' }, week.map(d => h('span', { class: d === t ? 'on' : '' }, dayLetter(d)))))));
 
   // ----- strength
@@ -71,11 +72,11 @@ export async function progressView(root) {
     const vals = hist.map(x => (weighted ? x.best : x.reps)).slice(-10);
     lifts.push({ ex, weighted, now: vals[vals.length - 1], best: Math.max(...vals), first: vals[0], vals });
   }
-  add(root, card('Strength', lifts.some(l => l.weighted) ? 'estimated 1-rep max' : '',
+  add(root, card('Strength', lifts.some(l => l.weighted) ? 'best lift · growth since you started' : 'growth since you started',
     lifts.length ? lifts.map(l => h('button', { class: 'row tap', onclick: () => exerciseSheet(l.ex) },
-      h('div', { class: 'grow' }, h('div', { class: 'nm' }, l.ex.name), h('div', { class: 'muted small' }, l.weighted ? `${fmt(l.best, 1)} kg` : `${fmt(l.best)} reps`)),
+      h('div', { class: 'grow' }, h('div', { class: 'nm' }, l.ex.name), h('div', { class: 'muted small' }, l.weighted ? `can lift about ${fmt(l.best, 1)} kg once` : `best: ${fmt(l.best)} reps`)),
       spark(l.vals, { w: 90, hgt: 30, fill: false, cls: 'mini' }),
-      l.best > l.first ? h('div', { class: 'delta up good' }, `+${fmt(l.best - l.first, l.weighted ? 1 : 0)}`) : h('div', { class: 'delta flat' }, '±0')))
+      l.best > l.first ? h('div', { class: 'delta up good' }, `+${fmt(l.best - l.first, l.weighted ? 1 : 0)} ${l.weighted ? 'kg' : 'reps'}`) : h('div', { class: 'delta flat' }, '±0')))
       : h('p', { class: 'muted' }, 'Finish a workout and your strongest lifts show up here, with how much they have grown.')));
 }
 

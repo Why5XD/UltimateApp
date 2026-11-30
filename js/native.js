@@ -2,6 +2,7 @@
 // In a normal browser window.LifeStyleNative does not exist and everything here quietly does nothing.
 import { db, today, addDays, parseIso, niceDate, settings, sumNutrients, workoutVolume } from './core.js';
 import { nextRoutine } from './view-train.js';
+import { dayBonus } from './activity.js';
 
 export const native = typeof window !== 'undefined' && window.LifeStyleNative ? window.LifeStyleNative : null;
 // Newest Android app version (android/version.properties versionCode). 2 = camera for the barcode scanner.
@@ -44,7 +45,7 @@ export async function widgetSnapshot() {
 
   return {
     date: t,
-    kcal: { eaten: r(tot.kcal), goal: settings.kcal },
+    kcal: { eaten: r(tot.kcal), goal: settings.kcal + (await dayBonus(t)).bonus }, // + half of what activities burned
     macros: { p: [r(tot.protein), settings.protein], c: [r(tot.carbs), settings.carbs], f: [r(tot.fat), settings.fat] },
     weight: last ? { kg: last.kg, change, today: last.date === t, spark: (recent.length > 1 ? recent : weights.slice(-12)).map(w => w.kg) } : null,
     next: nextOut,
