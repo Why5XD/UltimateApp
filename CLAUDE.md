@@ -71,14 +71,37 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.6.1)
+## The app (version 0.7.0)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.
 - `js/data.js` — loads bundled foods/exercises/muscle map/pixel icons; search.
 - `js/ui.js` — screen header, cards, bottom sheets, toasts, pop-ups, bars, sparklines, ring, charts.
 - `js/view-progress.js` (+ weigh-in, first-launch goals), `view-food.js`, `view-train.js`, `view-settings.js`;
-  `js/app.js` = shell (tabs, theme, running-workout bar, rest timer, updates).
+  `js/app.js` = shell (tabs, theme, running-workout bar, rest timer, updates, widget actions).
+- `js/native.js` — bridge to the Android app (`window.LifeStyleNative`); does nothing in a normal browser.
+
+### Android app + home-screen widgets (since 0.7.0)
+PWAs cannot have Android widgets, so `android/` is a tiny native app (package `io.github.why5xd.lifestyle`):
+a full-screen WebView that loads the live website (screen changes still arrive by pushing to `main`) plus six
+widgets the owner approved: Calories left, Macros today, Quick buttons (4x1), Next workout, Body weight, Last 7
+days (4x2). No steps widget (owner said no). Downloaded once from `download/LifeStyle.apk` (link in Settings →
+About, hidden inside the app); data moved over once with Export/Import backup (WebView has its own IndexedDB).
+- Page → app: `LifeStyleNative.updateWidgets(json)` (snapshot from `widgetSnapshot()` in `js/native.js`, read by
+  `android/src/.../Widgets.java` — keep field names in sync), `setBars(dark, hex)` (status + bottom button bar
+  colours, so in the app the bar follows Light/Dark), `saveFile(name, text)` (backup → Downloads).
+- App → page: widget buttons open the app with an action (`add-food`, `relog`, `weigh`, `start-next`,
+  `progress`, `food`, `train`) → `window.lifestyleAction(a)` or `#action=a` (`runAction` in `js/app.js`).
+- Build: `android/build.sh` (no Gradle; aapt2/javac/d8/apksigner). SDK at `$ANDROID_SDK` (default
+  `/home/user/android-sdk`, NOT kept between sessions: install cmdline-tools then
+  `sdkmanager "platforms;android-34" "build-tools;34.0.0"`; needs a JDK 17+). Java 8 syntax only (no lambdas).
+- Widget/native changes need a new APK: bump `versionCode` in `android/version.properties`, run build.sh,
+  commit `download/LifeStyle.apk`, and tell the owner to download + install it over the old one.
+- Signing key `android/lifestyle.jks` is NOT committed (gitignored; the owner was sent a copy to keep). The same
+  key is needed for every update, or the phone refuses it: ask the owner to upload their copy into `android/`.
+  Without it build.sh makes a new key, and the owner must Export backup, uninstall, reinstall, Import backup.
+- No emulator here (/dev/kvm missing): widgets can only be checked on the owner's phone. `sw.js` never caches
+  `download/`.
 
 ### Rules when changing it
 - **Never lose user data.** IndexedDB database `ultimateapp`: never delete or rename a store or field;

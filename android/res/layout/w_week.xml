@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@drawable/w_bg" android:padding="14dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical"><ImageView android:layout_width="16dp" android:layout_height="16dp" android:src="@drawable/w_logo" /><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:text="Last 7 days" android:textColor="@color/w_ink" android:textSize="13sp" android:textStyle="bold" android:maxLines="1" /></LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal" android:layout_marginTop="6dp">
+        <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:id="@+id/kcal_avg" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Calories / day"
+                android:textColor="@color/w_dim" android:textSize="12sp" />
+            <ImageView android:id="@+id/bars" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+                android:layout_marginTop="4dp" android:scaleType="fitXY" android:tint="@color/w_acc" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+            <TextView android:id="@+id/d0" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="M" android:textColor="@color/w_dim" android:textSize="10sp" />
+            <TextView android:id="@+id/d1" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="M" android:textColor="@color/w_dim" android:textSize="10sp" />
+            <TextView android:id="@+id/d2" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="M" android:textColor="@color/w_dim" android:textSize="10sp" />
+            <TextView android:id="@+id/d3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="M" android:textColor="@color/w_dim" android:textSize="10sp" />
+            <TextView android:id="@+id/d4" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="M" android:textColor="@color/w_dim" android:textSize="10sp" />
+            <TextView android:id="@+id/d5" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="M" android:textColor="@color/w_dim" android:textSize="10sp" />
+            <TextView android:id="@+id/d6" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="M" android:textColor="@color/w_dim" android:textSize="10sp" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="16dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Training" android:textColor="@color/w_dim" android:textSize="12sp" />
+            <TextView android:id="@+id/workouts" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0 workouts"
+                android:textColor="@color/w_ink" android:textSize="20sp" android:textStyle="bold" />
+            <FrameLayout android:layout_width="match_parent" android:layout_height="16dp" android:layout_marginTop="6dp">
+                <ImageView android:id="@+id/sq_all" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:tint="@color/w_chip" />
+                <ImageView android:id="@+id/sq_done" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:tint="@color/w_acc" />
+            </FrameLayout>
+            <TextView android:id="@+id/volume" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp"
+                android:text="" android:textColor="@color/w_dim" android:textSize="12sp" android:maxLines="1" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

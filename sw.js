@@ -1,10 +1,10 @@
 // Offline support. Bump VERSION on every release so phones pick up the update.
-const VERSION = '0.6.1';
+const VERSION = '0.7.0';
 const SHELL = 'ua-shell-' + VERSION;
 const DRAWINGS = 'ua-drawings';
 const CORE = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
-  'js/app.js', 'js/core.js', 'js/data.js', 'js/ui.js', 'js/view-progress.js', 'js/view-food.js', 'js/view-train.js', 'js/view-settings.js',
+  'js/app.js', 'js/core.js', 'js/data.js', 'js/ui.js', 'js/view-progress.js', 'js/view-food.js', 'js/view-train.js', 'js/view-settings.js', 'js/native.js',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
   'fonts/caveat.woff2', 'fonts/courier-prime.woff2', 'fonts/courier-prime-bold.woff2',
   'data/foods/foods.json', 'data/foods/everyday.json', 'data/food-icons.json', 'data/exercises/exercises-drawn.json', 'data/exercises/exercises-extra.json', 'data/muscle-map/muscle-map.json',
@@ -18,6 +18,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
+  if (url.pathname.includes('/download/')) return; // the Android app file is never cached
   const isDrawing = url.pathname.includes('/data/exercises/drawings/');
   e.respondWith((async () => {
     const cache = await caches.open(isDrawing ? DRAWINGS : SHELL);

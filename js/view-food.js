@@ -53,6 +53,33 @@ export async function foodView(root) {
   root.fab = h('button', { class: 'fab', onclick: () => searchSheet(date === today() ? mealNow() : 'Breakfast', date) }, '＋ Add food');
 }
 
+// Widget button "+ Food".
+export function openAddFood() { searchSheet(mealNow(), today()); }
+
+// Widget button "Last meal": log the most recently logged meal again, today.
+export async function relogSheet() {
+  const all = (await db.all('foodLog')).sort((a, b) => b.id - a.id);
+  if (!all.length) return toast('Nothing logged yet. Add some food first.', 'warn');
+  const lastMeal = all.filter(e => e.date === all[0].date && e.meal === all[0].meal).reverse();
+  let meal = mealNow();
+  sheet('Log again', (b, close) => {
+    const seg = h('div', { class: 'seg', role: 'group', 'aria-label': 'Meal' });
+    const btn = h('button', { class: 'btn primary block' });
+    const draw = () => { seg.replaceChildren(...MEALS.map(m => h('button', { class: m === meal ? 'on' : '', 'aria-pressed': m === meal ? 'true' : 'false', onclick: () => { meal = m; draw(); } }, m))); btn.textContent = `Add all to ${meal}`; };
+    draw();
+    btn.onclick = async () => {
+      for (const e of lastMeal) await db.put('foodLog', { date: today(), meal, foodKey: e.foodKey, name: e.name, grams: e.grams, n: e.n });
+      close(); toast(`Added ${lastMeal.length} food${lastMeal.length === 1 ? '' : 's'} to ${meal}`); state.foodDate = today(); refresh();
+    };
+    const kc = Math.round(sumNutrients(lastMeal).kcal || 0);
+    add(b, h('p', { class: 'muted' }, `${all[0].meal}, ${niceDate(all[0].date).toLowerCase()} · ${fmt(kc)} kcal`),
+      lastMeal.map(e => h('div', { class: 'row' }, icon(data.foodByKey.get(e.foodKey) || { en: e.name, group: '' }),
+        h('div', { class: 'grow' }, h('div', { class: 'nm' }, e.name), h('div', { class: 'muted small' }, `${fmt(e.grams)} g`)),
+        h('b', { class: 'num kc' }, fmt(entryNutrients(e).kcal || 0)))),
+      h('h3', {}, 'Add to'), seg, btn);
+  });
+}
+
 async function recentFoods() {
   const all = await db.all('foodLog');
   const seen = new Map();

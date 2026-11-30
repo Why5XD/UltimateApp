@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Widget + window colours, light. Dark versions in values-night. Match css/app.css "Clean" style. -->
+<resources>
+    <color name="page_bg">#F2F3F7</color>
+    <color name="w_bg">#F7FFFFFF</color>
+    <color name="w_ink">#16181D</color>
+    <color name="w_dim">#6B7180</color>
+    <color name="w_chip">#EEF0F5</color>
+    <color name="w_acc">#5B5BF0</color>
+    <color name="w_good">#0F9D63</color>
+    <color name="w_warn">#E5484D</color>
+    <color name="w_p">#FF7A59</color>
+    <color name="w_c">#5B5BF0</color>
+    <color name="w_f">#F5B83D</color>
+    <color name="w_btn">#16181D</color>
+    <color name="w_btn_ink">#FFFFFF</color>
+</resources>

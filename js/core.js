@@ -1,5 +1,5 @@
 // Shared helpers: DOM, dates, local database, settings, nutrition and training maths.
-export const APP_VERSION = '0.6.1';
+export const APP_VERSION = '0.7.0';
 
 /* ---------- DOM ---------- */
 export const $ = (s, r = document) => r.querySelector(s);

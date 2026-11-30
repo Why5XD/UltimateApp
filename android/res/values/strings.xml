@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LifeStyle</string>
+    <string name="w_calories">Calories left</string>
+    <string name="w_macros">Macros today</string>
+    <string name="w_quick">Quick buttons</string>
+    <string name="w_next">Next workout</string>
+    <string name="w_weight">Body weight</string>
+    <string name="w_week">Last 7 days</string>
+    <string name="d_calories">How many calories you have left today</string>
+    <string name="d_macros">Protein, carbs and fat against your goals</string>
+    <string name="d_quick">Add food, weigh in, start your next workout, re-log your last meal</string>
+    <string name="d_next">Your next routine with a Start button</string>
+    <string name="d_weight">Latest weight and your 4-week trend</string>
+    <string name="d_week">Calories per day and training days, last 7 days</string>
+</resources>

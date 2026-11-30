@@ -38,9 +38,19 @@ async function startWorkout(name, exIds = []) {
 }
 
 // The routine you have not done for the longest time is "next up".
-function nextRoutine(routines, done) {
+export function nextRoutine(routines, done) {
   const lastDone = r => { const w = done.find(x => x.name === r.name); return w ? w.date : ''; };
   return [...routines].sort((a, b) => lastDone(a).localeCompare(lastDone(b)) || a.id - b.id)[0];
+}
+
+// Widget button "Start <routine>": start the next routine (or show the workout that is already running).
+export async function startNext() {
+  const all = await db.all('workouts');
+  if (all.some(w => !w.finished)) return refresh();
+  const done = all.filter(w => w.finished).sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id);
+  const next = nextRoutine(await db.all('routines'), done);
+  if (next) return startWorkout(next.name, next.exIds);
+  return refresh();
 }
 
 export async function trainView(root) {

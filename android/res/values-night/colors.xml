@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="page_bg">#111214</color>
+    <color name="w_bg">#EB1B1C1F</color>
+    <color name="w_ink">#F2F3F5</color>
+    <color name="w_dim">#9A9FAB</color>
+    <color name="w_chip">#2A2B30</color>
+    <color name="w_acc">#8B8CFF</color>
+    <color name="w_good">#3DDC97</color>
+    <color name="w_warn">#FF6B6B</color>
+    <color name="w_p">#FF8A6A</color>
+    <color name="w_c">#8B8CFF</color>
+    <color name="w_f">#F5C35A</color>
+    <color name="w_btn">#F2F3F5</color>
+    <color name="w_btn_ink">#111214</color>
+</resources>

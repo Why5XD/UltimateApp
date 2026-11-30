@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Determinate ring for a horizontal-style ProgressBar (works inside widgets). -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@android:id/background">
+        <shape android:shape="ring" android:innerRadiusRatio="2.7" android:thicknessRatio="9" android:useLevel="false">
+            <solid android:color="@color/w_chip" />
+        </shape>
+    </item>
+    <item android:id="@android:id/progress">
+        <rotate android:fromDegrees="270" android:toDegrees="270" android:pivotX="50%" android:pivotY="50%">
+            <shape android:shape="ring" android:innerRadiusRatio="2.7" android:thicknessRatio="9" android:useLevel="true">
+                <solid android:color="@color/w_acc" />
+            </shape>
+        </rotate>
+    </item>
+</layer-list>

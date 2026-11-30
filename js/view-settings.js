@@ -4,6 +4,7 @@ import { data } from './data.js';
 import { sheet, field, numInput, toast, confirmBox, header, card } from './ui.js';
 import { refresh, closeSettings, applyTheme } from './app.js';
 import { onboarding } from './view-progress.js';
+import { native, saveFile } from './native.js';
 
 export async function settingsView(root) {
   const persisted = navigator.storage && navigator.storage.persisted ? await navigator.storage.persisted() : false;
@@ -44,14 +45,21 @@ export async function settingsView(root) {
       h('p', { class: 'muted small' }, persisted ? '● Storage is protected from automatic clean-up.' : '○ Storage is not yet protected from automatic clean-up.'),
       persisted || !(navigator.storage && navigator.storage.persist) ? null : h('button', { class: 'link', onclick: async () => { const ok = await navigator.storage.persist(); toast(ok ? 'Storage is now protected.' : 'The browser said no for now. Installing the app to the home screen usually fixes this.', ok ? '' : 'warn'); refresh(); } }, 'Protect my data ›')),
     card('About', null,
-      h('p', { class: 'muted small' }, `LifeStyle version ${APP_VERSION}`),
+      h('p', { class: 'muted small' }, `LifeStyle version ${APP_VERSION}` + (native ? ' · Android app' : '')),
+      native ? null : h('a', { class: 'link', href: 'download/LifeStyle.apk', download: 'LifeStyle.apk' }, 'Get the Android app (home-screen widgets) ›'),
       h('button', { class: 'link', onclick: checkUpdate }, 'Check for update ›'),
       h('button', { class: 'link', onclick: credits }, 'Credits & data sources ›')));
 }
 
 async function exportBackup() {
-  const blob = new Blob([JSON.stringify(await db.exportAll())], { type: 'application/json' });
+  const json = JSON.stringify(await db.exportAll());
   const name = `lifestyle-backup-${today()}.json`;
+  const saved = saveFile(name, json); // Android app: straight into Downloads
+  if (saved !== null) {
+    if (saved) { await db.setKv('lastBackup', today()); toast(`Backup saved to ${saved}`); } else toast('Could not save the backup.', 'warn');
+    return;
+  }
+  const blob = new Blob([json], { type: 'application/json' });
   const a = h('a', { href: URL.createObjectURL(blob), download: name });
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);

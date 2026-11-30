@@ -2,9 +2,10 @@
 import { h, $, db, today, loadSettings, settings, APP_VERSION } from './core.js';
 import { loadData, warmDrawings } from './data.js';
 import { toast } from './ui.js';
-import { progressView, onboarding } from './view-progress.js';
-import { foodView } from './view-food.js';
-import { trainView } from './view-train.js';
+import { progressView, onboarding, weighSheet } from './view-progress.js';
+import { foodView, openAddFood, relogSheet } from './view-food.js';
+import { trainView, startNext } from './view-train.js';
+import { native, pushWidgets, setBars } from './native.js';
 import { settingsView } from './view-settings.js';
 
 export const state = { tab: 'progress', back: 'progress', foodDate: today() };
@@ -33,6 +34,7 @@ async function render() {
   await drawRunning();
   document.body.classList.toggle('has-fab', !!root.fab);
   window.scrollTo(0, y);
+  pushWidgets();
 }
 
 // A running workout stays visible on every other screen.
@@ -66,6 +68,7 @@ export function applyTheme() {
   document.documentElement.dataset.style = style;
   // top status bar colour (Android). The bottom navigation bar of an installed app is set by Android/Chrome.
   for (const meta of document.querySelectorAll('meta[name="theme-color"]')) meta.content = BAR_COLOURS[style][dark ? 'dark' : 'light'];
+  setBars(dark, BAR_COLOURS[style][dark ? 'dark' : 'light']); // Android app: status bar + bottom button bar
 }
 darkQuery && darkQuery.addEventListener && darkQuery.addEventListener('change', applyTheme);
 
@@ -107,6 +110,26 @@ function registerSW() {
   }).catch(() => {});
 }
 
+/* ---------- Actions from the Android widgets (and #action=... links) ---------- */
+export async function runAction(a) {
+  switch (a) {
+    case 'progress': case 'food': case 'train': return go(a);
+    case 'add-food': state.foodDate = today(); await go('food'); return openAddFood();
+    case 'relog': state.foodDate = today(); await go('food'); return relogSheet();
+    case 'weigh': await go('progress'); return weighSheet();
+    case 'start-next': await go('train'); return startNext();
+  }
+}
+window.lifestyleAction = a => { runAction(a).catch(e => console.error(e)); };
+// #action=... in the address (Android app start, or a widget tapped while the page was still loading)
+function actionFromHash() {
+  const m = location.hash.match(/action=([a-z-]+)/);
+  if (!m) return null;
+  history.replaceState(null, '', location.pathname + location.search);
+  return m[1];
+}
+window.addEventListener('hashchange', () => { const a = actionFromHash(); if (a) window.lifestyleAction(a); });
+
 async function boot() {
   try {
     await loadSettings();
@@ -121,6 +144,8 @@ async function boot() {
   await refresh();
   registerSW();
   if (!settings.onboarded) { await onboarding(); await refresh(); }
+  const act = actionFromHash();
+  if (act) await runAction(act);
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   setTimeout(warmDrawings, 4000);
   let lastDay = today();
