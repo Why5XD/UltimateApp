@@ -301,5 +301,85 @@
  "Standing_Cable_Wood_Chop": [
   "eku-949a.png",
   "eku-949b.png"
+ ],
+ "Barbell_Hip_Thrust": [
+  "gpt-Barbell_Hip_Thrust-1.svg",
+  "gpt-Barbell_Hip_Thrust-2.svg"
+ ],
+ "One-Arm_Dumbbell_Row": [
+  "gpt-One-Arm_Dumbbell_Row-1.svg",
+  "gpt-One-Arm_Dumbbell_Row-2.svg"
+ ],
+ "Close-Grip_Front_Lat_Pulldown": [
+  "gpt-Close-Grip_Front_Lat_Pulldown-1.svg",
+  "gpt-Close-Grip_Front_Lat_Pulldown-2.svg"
+ ],
+ "Wide-Grip_Lat_Pulldown": [
+  "gpt-Wide-Grip_Lat_Pulldown-1.svg",
+  "gpt-Wide-Grip_Lat_Pulldown-2.svg"
+ ],
+ "EZ-Bar_Skullcrusher": [
+  "gpt-EZ-Bar_Skullcrusher-1.svg",
+  "gpt-EZ-Bar_Skullcrusher-2.svg"
+ ],
+ "Standing_Dumbbell_Triceps_Extension": [
+  "gpt-Standing_Dumbbell_Triceps_Extension-1.svg",
+  "gpt-Standing_Dumbbell_Triceps_Extension-2.svg"
+ ],
+ "Sumo_Deadlift": [
+  "gpt-Sumo_Deadlift-1.svg",
+  "gpt-Sumo_Deadlift-2.svg"
+ ],
+ "Dumbbell_Shrug": [
+  "gpt-Dumbbell_Shrug-1.svg",
+  "gpt-Dumbbell_Shrug-2.svg"
+ ],
+ "Reverse_Flyes": [
+  "gpt-Reverse_Flyes-1.svg",
+  "gpt-Reverse_Flyes-2.svg"
+ ],
+ "Russian_Twist": [
+  "gpt-Russian_Twist-1.svg",
+  "gpt-Russian_Twist-2.svg"
+ ],
+ "Mountain_Climbers": [
+  "gpt-Mountain_Climbers-1.svg",
+  "gpt-Mountain_Climbers-2.svg"
+ ],
+ "Box_Jump_Multiple_Response": [
+  "gpt-Box_Jump_Multiple_Response-1.svg",
+  "gpt-Box_Jump_Multiple_Response-2.svg"
+ ],
+ "Glute_Kickback": [
+  "gpt-Glute_Kickback-1.svg",
+  "gpt-Glute_Kickback-2.svg"
+ ],
+ "Bent_Over_Two-Dumbbell_Row": [
+  "gpt-Bent_Over_Two-Dumbbell_Row-1.svg",
+  "gpt-Bent_Over_Two-Dumbbell_Row-2.svg"
+ ],
+ "T-Bar_Row_with_Handle": [
+  "gpt-T-Bar_Row_with_Handle-1.svg",
+  "gpt-T-Bar_Row_with_Handle-2.svg"
+ ],
+ "Alternating_Deltoid_Raise": [
+  "gpt-Alternating_Deltoid_Raise-1.svg",
+  "gpt-Alternating_Deltoid_Raise-2.svg"
+ ],
+ "Bent_Over_Two-Dumbbell_Row_With_Palms_In": [
+  "gpt-Bent_Over_Two-Dumbbell_Row_With_Palms_In-1.svg",
+  "gpt-Bent_Over_Two-Dumbbell_Row_With_Palms_In-2.svg"
+ ],
+ "Close-Grip_Dumbbell_Press": [
+  "gpt-Close-Grip_Dumbbell_Press-1.svg",
+  "gpt-Close-Grip_Dumbbell_Press-2.svg"
+ ],
+ "Dumbbell_Bench_Press_with_Neutral_Grip": [
+  "gpt-Dumbbell_Bench_Press_with_Neutral_Grip-1.svg",
+  "gpt-Dumbbell_Bench_Press_with_Neutral_Grip-2.svg"
+ ],
+ "Dumbbell_Incline_Row": [
+  "gpt-Dumbbell_Incline_Row-1.svg",
+  "gpt-Dumbbell_Incline_Row-2.svg"
  ]
 }

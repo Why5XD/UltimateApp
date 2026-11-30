@@ -18,6 +18,50 @@ EXTRA = os.path.join(ROOT, 'data', 'exercises', 'extra-drawings.json')
 WHITE = 225   # lighter than this counts as background
 
 
+def drop_edge_bits(half, side, share=0.25):
+    """Remove loose pieces of the OTHER figure that the cut left at one edge ('left' or 'right'): every ink blob that
+    touches that edge and is small (< share of this half's ink) is painted white. Works on an 'L' image."""
+    from PIL import ImageDraw
+    m = half.point(lambda v: 0 if v < WHITE else 255)          # ink = 0
+    total = m.histogram()[0] or 1
+    x = 0 if side == 'left' else m.width - 1
+    out = half.copy()
+    for y in range(m.height):
+        if m.getpixel((x, y)) != 0: continue
+        probe = m.copy(); ImageDraw.floodfill(probe, (x, y), 128)
+        size = probe.histogram()[128]
+        blob = probe.point(lambda v: 255 if v == 128 else 0)
+        m.paste(255, mask=blob)                                 # do not visit this blob again
+        if size < total * share: out.paste(255, mask=blob)
+    return out
+
+
+def drop_specks(half, share=0.02, margin=6):
+    """Remove small loose marks that lie OUTSIDE the main figure (stray bits of a neighbouring drawing): ink blobs
+    smaller than `share` of all ink whose box is not inside the box of the big blobs (+ margin). Details inside the
+    figure (eyes, small lines) are kept."""
+    from PIL import ImageDraw
+    m = half.point(lambda v: 0 if v < WHITE else 255)
+    total = m.histogram()[0] or 1
+    blobs, work = [], m.copy()
+    px = work.load()
+    for y in range(work.height):
+        for x in range(work.width):
+            if px[x, y] != 0: continue
+            ImageDraw.floodfill(work, (x, y), 128)
+            mask = work.point(lambda v: 255 if v == 128 else 0)
+            blobs.append((mask.histogram()[255], mask.getbbox(), mask))
+            work.paste(255, mask=mask); px = work.load()
+    big = [b for n, b, _ in blobs if n >= total * share]
+    if not big: return half
+    bx = (min(b[0] for b in big) - margin, min(b[1] for b in big) - margin, max(b[2] for b in big) + margin, max(b[3] for b in big) + margin)
+    out = half.copy()
+    for n, b, mask in blobs:
+        inside = b[0] >= bx[0] and b[1] >= bx[1] and b[2] <= bx[2] and b[3] <= bx[3]
+        if n < total * share and not inside: out.paste(255, mask=mask)
+    return out
+
+
 def split_and_crop(path, im=None):
     """path: a file, or im: an already loaded PIL image (one row cut from a grid picture)."""
     rgb = im if im is not None else Image.open(path)
@@ -35,7 +79,7 @@ def split_and_crop(path, im=None):
             if x - run_start > best[0]: best = (x - run_start, run_start, x)
             run_start = None
     cut = (best[1] + best[2]) // 2
-    halves = [im.crop((0, 0, cut, h)), im.crop((cut, 0, w, h))]
+    halves = [drop_specks(drop_edge_bits(im.crop((0, 0, cut, h)), 'right')), drop_specks(drop_edge_bits(im.crop((cut, 0, w, h)), 'left'))]
     # Line the two men up by what usually stays still: the feet / floor contact. Anchor = centre of the ink in the
     # lowest 15% of each figure, at the figure's bottom edge. Both positions are pasted so their anchors meet.
     info = []

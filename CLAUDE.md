@@ -116,6 +116,9 @@ phone's data is tied to the web address and database name, so never rename those
   `add_picture.check()` (colour, missing figure, size mismatch, tiny, identical frames), traces each into clean SVG
   lines (`trace.py`, `pip install potracer`) → `gpt-<id>-1/2.svg`, writes `<image>-review.png` — always LOOK at it:
   the checks can't tell a wrong exercise.
+  The cutter also removes stray bits of the neighbouring figure (`drop_edge_bits`: blobs touching the cut;
+  `drop_specks`: small blobs outside the main figure). Imported so far: Picture 1 (0.9.10). Pictures sent in the
+  middle of a running turn are NOT saved as files (only shown inline): ask the owner to send them again in a new message.
 - `data/exercises/exercises-extra.json` — 876 more exercises, text only (81 cable, 170 barbell, 123
   dumbbell, 67 machine...). Source: github.com/yuhonas/free-exercise-db (public domain). It also has
   photos (`https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/<id>/0.jpg`), but
@@ -137,7 +140,7 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.9.9)
+## The app (version 0.9.10)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.
