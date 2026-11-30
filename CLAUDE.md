@@ -71,7 +71,7 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.7.0)
+## The app (version 0.7.1)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.
@@ -79,6 +79,7 @@ Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `js/ui.js` — screen header, cards, bottom sheets, toasts, pop-ups, bars, sparklines, ring, charts.
 - `js/view-progress.js` (+ weigh-in, first-launch goals), `view-food.js`, `view-train.js`, `view-settings.js`;
   `js/app.js` = shell (tabs, theme, running-workout bar, rest timer, updates, widget actions).
+- After an update the app shows "LifeStyle updated to version X" once (setting `seenVersion`).
 - `js/native.js` — bridge to the Android app (`window.LifeStyleNative`); does nothing in a normal browser.
 
 ### Android app + home-screen widgets (since 0.7.0)

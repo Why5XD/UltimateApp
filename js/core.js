@@ -1,5 +1,5 @@
 // Shared helpers: DOM, dates, local database, settings, nutrition and training maths.
-export const APP_VERSION = '0.7.0';
+export const APP_VERSION = '0.7.1';
 
 /* ---------- DOM ---------- */
 export const $ = (s, r = document) => r.querySelector(s);
@@ -110,6 +110,7 @@ export const DEFAULTS = {
   rest: 90, lang: 'en', showRare: false, onboarded: false,
   theme: 'light', // 'light' | 'dark' | 'auto' (follow the phone)
   style: 'clean', // 'clean' | 'logbook'
+  seenVersion: '', // last app version opened (shows "updated to ..." once after an update)
 };
 export let settings = { ...DEFAULTS };
 export async function loadSettings() { settings = { ...DEFAULTS, ...(await db.kv('settings', {})) }; return settings; }

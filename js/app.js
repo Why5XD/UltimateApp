@@ -1,5 +1,5 @@
 // App shell: start-up, navigation (Progress | Food | Train, Settings behind the gear), theme, rest timer, updates.
-import { h, $, db, today, loadSettings, settings, APP_VERSION } from './core.js';
+import { h, $, db, today, loadSettings, saveSettings, settings, APP_VERSION } from './core.js';
 import { loadData, warmDrawings } from './data.js';
 import { toast } from './ui.js';
 import { progressView, onboarding, weighSheet } from './view-progress.js';
@@ -143,7 +143,10 @@ async function boot() {
   $('#boot').remove();
   await refresh();
   registerSW();
+  const updated = settings.onboarded && settings.seenVersion !== APP_VERSION;
   if (!settings.onboarded) { await onboarding(); await refresh(); }
+  if (settings.seenVersion !== APP_VERSION) await saveSettings({ seenVersion: APP_VERSION });
+  if (updated) toast(`LifeStyle updated to version ${APP_VERSION} ✓`);
   const act = actionFromHash();
   if (act) await runAction(act);
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
