@@ -57,6 +57,18 @@ phone's data is tied to the web address and database name, so never rename those
   No XP/levels (still dropped).
   Research, usability check and sketches behind this: `docs/layout-research.md`, `docs/layout/`.
   Screenshots of 0.5.0: `docs/app-0.5-light.jpg`, `docs/app-0.5-dark.jpg`.
+- **Water & supplements (owner, 0.10.0):** optional tracker (each item switched on/off in Settings → Water &
+  supplements, or the "Set up" card on Progress): Water in GLASSES (goal, glass size 250/330/500/typed ml, litres shown),
+  Creatine, Vitamins (times a day), plus ANY NUMBER of the user's own items (typed name, times a day, picked pixel icon).
+  NO reminders/notifications (owner chose "just tracking"). Small tiles on Progress (tap = +1 glass / tick off), full
+  card on Food (− / +, Take/Taken) for the Food day. No toast per glass (nothing may cover the screen); the glass fills.
+  Cute 16x16 pixel art with faces: `tools/habit-icons/build.py` → `data/habit-icons.json` (glass has a "fill" char that
+  fills with water by level) + widget PNGs `android/res/drawable-nodpi/h_*.png`. Code: `js/habits.js`; counts per day
+  in IndexedDB store `habitLog` {date, c:{id:n}} (DB_VERSION 3); definitions in `settings.habits`.
+  Android widget "Water & supplements" (app 1.2, versionCode 3): water / creatine / vitamins only; a tap logs on the
+  phone without opening the app (prefs "taps" {date:{id:change}}; water +1, supplements +1 until the goal, then back
+  to 0); the page collects them with `LifeStyleNative.takeHabitTaps()` at start and when the app comes back
+  (`syncWidgetTaps`). Snapshot field `habits` [{id,name,n,goal,ml}]. Widget title tap → action `habits` (Food).
 - **Progress week charts (0.9.2):** Calories + Training show THIS week Monday→Sunday (owner: Monday on the left); every
   day is a button (Calories → Food on that day, Training → that day's workouts/activities). Food has ‹ Today › centred on top.
 - **Food search:** shows a short "everyday foods" list by default (what Danes normally buy), with an
@@ -180,7 +192,7 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.9.17)
+## The app (version 0.10.0)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.
@@ -192,12 +204,13 @@ Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `js/activity.js` — sports list (MET values), burn estimates, Add activity sheet, celebration pop-up.
 - `js/scan.js` — barcode scanner, Open Food Facts lookup, own-food form, icon picker.
 - `js/native.js` — bridge to the Android app (`window.LifeStyleNative`); does nothing in a normal browser.
+- `js/habits.js` — water & supplements tracker (pixel art, Progress tiles, Food card, setup sheet, widget taps).
 
 ### Android app + home-screen widgets (since 0.7.0)
 PWAs cannot have Android widgets, so `android/` is a tiny native app (package `io.github.why5xd.lifestyle`):
 a full-screen WebView that loads the live website (screen changes still arrive by pushing to `main`) plus six
 widgets the owner approved: Calories left, Macros today, Quick buttons (4x1), Next workout, Body weight, Last 7
-days (4x2). No steps widget (owner said no). Downloaded once from `download/LifeStyle.apk` (link in Settings →
+days (4x2), Water & supplements (3x2, 0.10.0). No steps widget (owner said no). Downloaded once from `download/LifeStyle.apk` (link in Settings →
 About, hidden inside the app); data moved over once with Export/Import backup (WebView has its own IndexedDB).
 - Page → app: `LifeStyleNative.updateWidgets(json)` (snapshot from `widgetSnapshot()` in `js/native.js`, read by
   `android/src/.../Widgets.java` — keep field names in sync), `setBars(dark, hex)` (status + bottom button bar
@@ -207,8 +220,8 @@ About, hidden inside the app); data moved over once with Export/Import backup (W
 - Build: `android/build.sh` (no Gradle; aapt2/javac/d8/apksigner). SDK at `$ANDROID_SDK` (default
   `/home/user/android-sdk`, NOT kept between sessions: install cmdline-tools then
   `sdkmanager "platforms;android-34" "build-tools;34.0.0"`; needs a JDK 17+). Java 8 syntax only (no lambdas).
-- Android app version is 1.1 (versionCode 2: camera permission for the scanner + download links open the
-  browser). `NATIVE_LATEST` in `js/native.js` = latest versionCode; older apps get an "Update the Android app"
+- Android app version is 1.2 (versionCode 3: water & supplements widget; 2 = camera permission for the scanner +
+  download links open the browser). `NATIVE_LATEST` in `js/native.js` = latest versionCode; older apps get an "Update the Android app"
   button in Settings → About (links to github.com/.../raw/main/download/LifeStyle.apk, opens in the browser).
 - Widget/native changes need a new APK: bump `versionCode` in `android/version.properties`, run build.sh,
   commit `download/LifeStyle.apk`, and tell the owner to download + install it over the old one.
@@ -221,7 +234,7 @@ About, hidden inside the app); data moved over once with Export/Import backup (W
 ### Rules when changing it
 - **Never lose user data.** IndexedDB database `ultimateapp`: never delete or rename a store or field;
   add new stores in a higher `DB_VERSION` inside `onupgradeneeded`. Keep old backup files importable.
-  DB_VERSION 2 (0.9.0) added `activities`. Workouts gained optional `kcal`, `bonus`, `cur` and per-set
+  DB_VERSION 2 (0.9.0) added `activities`; DB_VERSION 3 (0.10.0) added `habitLog`. Workouts gained optional `kcal`, `bonus`, `cur` and per-set
   `pw`/`pr` (planned kg/reps).
 - **Every release:** bump `VERSION` in `sw.js` and `APP_VERSION` in `js/core.js` (same number), and add
   any new file to `CORE` in `sw.js`, otherwise phones keep the old version or miss files offline.

@@ -6,6 +6,7 @@ import { sheet, field, numInput, toast, header, card, spark } from './ui.js';
 import { refresh, openSettings, go, state } from './app.js';
 import { sportIcon, activityLabel, loadSportIcons } from './activity.js';
 import { exerciseSheet } from './view-train.js';
+import { habitsMini } from './habits.js';
 
 // This week, Monday to Sunday (owner, 0.9.2: Monday always on the left; the week fills up day by day).
 const thisWeek = () => { const t = today(), mon = addDays(t, -((parseIso(t).getDay() + 6) % 7)); return [0, 1, 2, 3, 4, 5, 6].map(i => addDays(mon, i)); };
@@ -38,6 +39,10 @@ export async function progressView(root) {
     h('div', { class: 'row gap' },
       h('button', { class: 'btn soft grow', onclick: () => weighSheet() }, weights.some(w => w.date === t) ? 'Update today' : '+ Weigh in'),
       weights.length ? h('button', { class: 'btn ghost', onclick: () => weightList() }, 'History') : null)));
+
+  // ----- water & supplements (small version; full version on Food)
+  const hm = await habitsMini(t);
+  if (hm) add(root, hm);
 
   // ----- this week: calories + training (tap a day to see it)
   // average over finished days that have food logged (today is still in progress, so it is left out)

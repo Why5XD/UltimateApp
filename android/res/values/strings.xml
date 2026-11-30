@@ -7,6 +7,8 @@
     <string name="w_next">Next workout</string>
     <string name="w_weight">Body weight</string>
     <string name="w_week">Last 7 days</string>
+    <string name="w_habits">Water &amp; supplements</string>
+    <string name="d_habits">Tap to add a glass of water or tick off creatine and vitamins</string>
     <string name="d_calories">How many calories you have left today</string>
     <string name="d_macros">Protein, carbs and fat against your goals</string>
     <string name="d_quick">Add food, weigh in, start your next workout, re-log your last meal</string>

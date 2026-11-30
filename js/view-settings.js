@@ -5,6 +5,7 @@ import { sheet, field, numInput, toast, confirmBox, header, card } from './ui.js
 import { refresh, closeSettings, applyTheme } from './app.js';
 import { onboarding } from './view-progress.js';
 import { native, saveFile, nativeVersion, NATIVE_LATEST, APK_URL } from './native.js';
+import { habitsSheet, activeHabits } from './habits.js';
 
 export async function settingsView(root) {
   const persisted = navigator.storage && navigator.storage.persisted ? await navigator.storage.persisted() : false;
@@ -34,6 +35,9 @@ export async function settingsView(root) {
     card('Daily goals', null,
       h('div', { class: 'grid2' }, field('Calories (kcal)', mk('kcal')), field('Protein (g)', mk('protein')), field('Carbs (g)', mk('carbs')), field('Fat (g)', mk('fat'))),
       h('button', { class: 'link', onclick: async () => { await onboarding(); refresh(); } }, 'Work out my goals from age, height and weight ›')),
+    card('Water & supplements', null,
+      h('p', { class: 'muted small' }, activeHabits().length ? 'Tracking: ' + activeHabits().map(x => x.name).join(', ') + '.' : 'Count glasses of water, tick off creatine and vitamins, or add your own.'),
+      h('button', { class: 'link', onclick: () => habitsSheet() }, 'Choose what to track ›')),
     card('Preferences', null,
       field('Rest timer between sets (seconds)', mk('rest')), field('Food names', lang),
       h('label', { class: 'check-row' }, rare, h('span', {}, 'Also show unusual foods (offal, game, baby food…)'))),
@@ -47,7 +51,7 @@ export async function settingsView(root) {
     card('About', null,
       h('p', { class: 'muted small' }, `LifeStyle version ${APP_VERSION}` + (native ? ' · Android app' : '')),
       native ? null : h('a', { class: 'link', href: 'download/LifeStyle.apk', download: 'LifeStyle.apk' }, 'Get the Android app (home-screen widgets) ›'),
-      native && nativeVersion() < NATIVE_LATEST ? h('p', { class: 'note' }, 'A new version of the Android app is ready (needed for the barcode scanner). Tap below, let it download, open the file and tap Update. Your data stays.') : null,
+      native && nativeVersion() < NATIVE_LATEST ? h('p', { class: 'note' }, 'A new version of the Android app is ready (needed for the water & supplements widget). Tap below, let it download, open the file and tap Update. Your data stays.') : null,
       native && nativeVersion() < NATIVE_LATEST ? h('a', { class: 'btn primary block', href: APK_URL }, 'Update the Android app') : null,
       h('button', { class: 'link', onclick: checkUpdate }, 'Check for update ›'),
       h('button', { class: 'link', onclick: credits }, 'Credits & data sources ›')));

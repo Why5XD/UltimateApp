@@ -5,6 +5,7 @@ import { sheet, bar, field, numInput, toast, header, ring } from './ui.js';
 import { refresh, state, openSettings } from './app.js';
 import { scanFood, foodForm, editOwnFood } from './scan.js';
 import { dayBonus, loadSportIcons, sportIcon, activityLabel } from './activity.js';
+import { habitsCard } from './habits.js';
 
 const MEALS = ['Breakfast', 'Lunch', 'Dinner', 'Snacks'];
 // EU reference daily intakes for adults
@@ -28,6 +29,7 @@ export async function foodView(root) {
   const goal = settings.kcal + act.bonus; // activities and gym workouts earn half of what they burn
   const left = goal - (tot.kcal || 0);
   const startMeal = date === today() ? mealNow() : 'Breakfast';
+  const habits = await habitsCard(date); // water & supplements (null when none are switched on)
 
   add(root,
     h('div', { class: 'daybar' },
@@ -50,6 +52,7 @@ export async function foodView(root) {
         h('button', { class: 'btn primary grow', onclick: () => searchSheet(startMeal, date) }, '+ Add food'),
         h('button', { class: 'btn ghost', 'aria-label': 'Scan a barcode', onclick: async () => { const f = await scanFood(); if (f) amountSheet({ food: f, meal: startMeal, date }); refresh(); } }, 'Scan')),
       h('button', { class: 'link small', onclick: () => microSheet(tot) }, 'Vitamins & minerals ›')),
+    habits,
     MEALS.map(meal => {
       const list = entries.filter(e => e.meal === meal);
       const kc = sumNutrients(list).kcal || 0;

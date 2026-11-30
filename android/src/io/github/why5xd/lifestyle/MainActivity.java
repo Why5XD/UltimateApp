@@ -194,7 +194,11 @@ public class MainActivity extends Activity {
     /** Methods the web page can call as window.LifeStyleNative.xxx(...). They run on a background thread. */
     class Bridge {
         @JavascriptInterface
-        public int version() { return 2; } // keep in sync with NATIVE_LATEST in js/native.js
+        public int version() { return 3; } // keep in sync with NATIVE_LATEST in js/native.js
+
+        /** Taps made on the water & supplements widget since the app last asked ({date:{id:change}}); clears them. */
+        @JavascriptInterface
+        public String takeHabitTaps() { return Widgets.takeTaps(MainActivity.this); }
 
         @JavascriptInterface
         public void updateWidgets(String json) {

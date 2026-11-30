@@ -3,10 +3,12 @@
 import { db, today, addDays, parseIso, niceDate, settings, sumNutrients, workoutVolume } from './core.js';
 import { nextRoutine } from './view-train.js';
 import { dayBonus } from './activity.js';
+import { activeHabits, habitDay } from './habits.js';
 
 export const native = typeof window !== 'undefined' && window.LifeStyleNative ? window.LifeStyleNative : null;
-// Newest Android app version (android/version.properties versionCode). 2 = camera for the barcode scanner.
-export const NATIVE_LATEST = 2;
+// Newest Android app version (android/version.properties versionCode). 2 = camera for the barcode scanner,
+// 3 = water & supplements widget.
+export const NATIVE_LATEST = 3;
 export const nativeVersion = () => { try { return native && native.version ? native.version() : 0; } catch { return 0; } };
 // Opens in the phone's browser even from app version 1 (which can't download files itself).
 export const APK_URL = 'https://github.com/Why5XD/UltimateApp/raw/main/download/LifeStyle.apk';
@@ -43,8 +45,14 @@ export async function widgetSnapshot() {
   const finished = week.filter(d => d.date < t && d.kcal > 0);
   const weekW = done.filter(w => w.date >= days[0] && w.date <= t);
 
+  // water & supplements widget: only water, creatine and vitamins (when switched on); taps are logged by the widget itself
+  const hc = await habitDay(t);
+  const habits = activeHabits().filter(x => ['water', 'creatine', 'vitamins'].includes(x.id))
+    .map(x => ({ id: x.id, name: x.name, n: hc[x.id] || 0, goal: x.goal, ml: x.ml || 0 }));
+
   return {
     date: t,
+    habits,
     kcal: { eaten: r(tot.kcal), goal: settings.kcal + (await dayBonus(t)).bonus }, // + half of what activities burned
     macros: { p: [r(tot.protein), settings.protein], c: [r(tot.carbs), settings.carbs], f: [r(tot.fat), settings.fat] },
     weight: last ? { kg: last.kg, change, today: last.date === t, spark: (recent.length > 1 ? recent : weights.slice(-12)).map(w => w.kg) } : null,

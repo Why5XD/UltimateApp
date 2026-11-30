@@ -30,9 +30,9 @@ import java.util.Locale;
 final class Widgets {
     private Widgets() { }
 
-    static final int CALORIES = 0, MACROS = 1, QUICK = 2, NEXT = 3, WEIGHT = 4, WEEK = 5;
+    static final int CALORIES = 0, MACROS = 1, QUICK = 2, NEXT = 3, WEIGHT = 4, WEEK = 5, HABITS = 6;
     private static final Class<?>[] PROVIDERS = {
-        CaloriesWidget.class, MacrosWidget.class, QuickWidget.class, NextWorkoutWidget.class, WeightWidget.class, WeekWidget.class };
+        CaloriesWidget.class, MacrosWidget.class, QuickWidget.class, NextWorkoutWidget.class, WeightWidget.class, WeekWidget.class, HabitsWidget.class };
     private static final String PREFS = "widgets", KEY = "snapshot";
 
     static void save(Context ctx, String json) {
@@ -62,6 +62,7 @@ final class Widgets {
                 case QUICK: v = quick(ctx, s); break;
                 case NEXT: v = next(ctx, s); break;
                 case WEIGHT: v = weight(ctx, s); break;
+                case HABITS: v = habits(ctx, s); break;
                 default: v = week(ctx, s); break;
             }
         } catch (Exception e) {
@@ -263,5 +264,96 @@ final class Widgets {
             c.drawRoundRect(new RectF(i * w + gap / 2, 0, (i + 1) * w - gap / 2, 100), 18, 18, p);
         }
         return b;
+    }
+
+    // ---------- 7 water & supplements ----------
+    // Taps are saved here first ({date:{id:change}} in prefs "taps") so the widget works without opening the app;
+    // the app collects them with LifeStyleNative.takeHabitTaps() when it opens and sends a fresh snapshot.
+    private static final String TAPS = "taps";
+    private static final String[] HABIT_IDS = { "water", "creatine", "vitamins" };
+
+    private static JSONObject taps(Context ctx) {
+        try { return new JSONObject(ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(TAPS, "{}")); } catch (Exception e) { return new JSONObject(); }
+    }
+
+    static synchronized String takeTaps(Context ctx) {
+        SharedPreferences p = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        String t = p.getString(TAPS, "{}");
+        p.edit().putString(TAPS, "{}").commit();
+        return t;
+    }
+
+    /** Today's count for a habit as the widget should show it: last snapshot (if from today) + taps not yet collected. */
+    private static int habitCount(JSONObject s, JSONObject taps, JSONObject h) {
+        int n = fresh(s) ? h.optInt("n", 0) : 0;
+        JSONObject day = taps.optJSONObject(today());
+        return Math.max(0, n + (day == null ? 0 : day.optInt(h.optString("id"), 0)));
+    }
+
+    private static JSONObject habit(JSONObject s, String id) {
+        JSONArray a = s.optJSONArray("habits");
+        if (a == null) return null;
+        for (int i = 0; i < a.length(); i++) { JSONObject h = a.optJSONObject(i); if (h != null && id.equals(h.optString("id"))) return h; }
+        return null;
+    }
+
+    /** Water: one more glass. Creatine / vitamins: one more until the goal, a tap when done takes them back to 0. */
+    static synchronized void habitTap(Context ctx, String id) {
+        if (id == null) return;
+        JSONObject s = load(ctx), h = habit(s, id);
+        if (h == null) return;
+        JSONObject t = taps(ctx);
+        int n = habitCount(s, t, h), goal = Math.max(1, h.optInt("goal", 1));
+        int delta = "water".equals(id) ? (n < 99 ? 1 : 0) : (n < goal ? 1 : -n);
+        try {
+            JSONObject day = t.optJSONObject(today());
+            if (day == null) { day = new JSONObject(); t.put(today(), day); }
+            day.put(id, day.optInt(id, 0) + delta);
+        } catch (Exception ignored) { }
+        ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(TAPS, t.toString()).commit();
+    }
+
+    private static PendingIntent tap(Context ctx, String id) {
+        Intent i = new Intent(ctx, HabitsWidget.class).setAction(HabitsWidget.TAP).putExtra("id", id)
+            .setData(Uri.parse("lifestyle://habit/" + id)); // makes each button's intent unique
+        return PendingIntent.getBroadcast(ctx, ("habit" + id).hashCode(), i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+    }
+
+    private static RemoteViews habits(Context ctx, JSONObject s) {
+        RemoteViews v = new RemoteViews(ctx.getPackageName(), R.layout.w_habits);
+        JSONObject t = taps(ctx);
+        int[][] ids = { { R.id.s_water, R.id.i_water, R.id.t_water }, { R.id.s_creatine, R.id.i_creatine, R.id.t_creatine }, { R.id.s_vitamins, R.id.i_vitamins, R.id.t_vitamins } };
+        int shown = 0, done = 0;
+        for (int k = 0; k < HABIT_IDS.length; k++) {
+            JSONObject h = habit(s, HABIT_IDS[k]);
+            if (h == null) { v.setViewVisibility(ids[k][0], View.GONE); continue; }
+            shown++;
+            v.setViewVisibility(ids[k][0], View.VISIBLE);
+            int n = habitCount(s, t, h), goal = Math.max(1, h.optInt("goal", 1));
+            if (n >= goal) done++;
+            int img;
+            String label;
+            if (k == 0) {
+                int lvl = (int) Math.round(Math.min(1.0, n / (double) goal) * 8);
+                int[] glass = { R.drawable.h_glass_0, R.drawable.h_glass_1, R.drawable.h_glass_2, R.drawable.h_glass_3, R.drawable.h_glass_4,
+                    R.drawable.h_glass_5, R.drawable.h_glass_6, R.drawable.h_glass_7, R.drawable.h_glass_8 };
+                img = glass[lvl];
+                label = n + " / " + goal;
+            } else {
+                boolean ok = n >= goal;
+                img = k == 1 ? (ok ? R.drawable.h_creatine_on : R.drawable.h_creatine_off) : (ok ? R.drawable.h_vitamins_on : R.drawable.h_vitamins_off);
+                String name = h.optString("name", k == 1 ? "Creatine" : "Vitamins");
+                label = ok ? "✓ " + name : (goal > 1 ? name + " " + n + "/" + goal : name);
+            }
+            v.setImageViewResource(ids[k][1], img);
+            v.setTextViewText(ids[k][2], label);
+            v.setOnClickPendingIntent(ids[k][0], tap(ctx, HABIT_IDS[k]));
+        }
+        v.setViewVisibility(R.id.slots, shown > 0 ? View.VISIBLE : View.GONE);
+        v.setViewVisibility(R.id.empty, shown > 0 ? View.GONE : View.VISIBLE);
+        v.setTextViewText(R.id.title, shown > 0 && done == shown ? "All done today ✨" : "Water & supplements");
+        v.setOnClickPendingIntent(R.id.title, open(ctx, "habits"));
+        if (shown == 0) v.setOnClickPendingIntent(R.id.root, open(ctx, "habits"));
+        return v;
     }
 }

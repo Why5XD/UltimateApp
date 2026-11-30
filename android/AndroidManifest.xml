@@ -51,5 +51,9 @@
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/w_week_info" />
         </receiver>
+        <receiver android:name=".HabitsWidget" android:exported="false" android:label="@string/w_habits">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/w_habits_info" />
+        </receiver>
     </application>
 </manifest>

@@ -1,5 +1,5 @@
 // Shared helpers: DOM, dates, local database, settings, nutrition and training maths.
-export const APP_VERSION = '0.9.17';
+export const APP_VERSION = '0.10.0';
 // Must match DRAW_VERSION in sw.js: bump both when exercise drawing files change (new cache = phones re-download them).
 export const DRAW_VERSION = '3';
 
@@ -50,8 +50,8 @@ export function niceDate(s) {
 const DB_NAME = 'ultimateapp'; // the app was called UltimateApp before; never rename (data lives here)
 // backup files: 'LifeStyle' since 0.6.0, 'UltimateApp' before
 export const BACKUP_APPS = ['LifeStyle', 'UltimateApp'];
-const DB_VERSION = 2; // 2 (0.9.0): + activities
-const STORES = ['kv', 'foodLog', 'customFoods', 'workouts', 'weights', 'xp', 'routines', 'customExercises', 'activities'];
+const DB_VERSION = 3; // 2 (0.9.0): + activities · 3 (0.10.0): + habitLog (water & supplements)
+const STORES = ['kv', 'foodLog', 'customFoods', 'workouts', 'weights', 'xp', 'routines', 'customExercises', 'activities', 'habitLog'];
 let dbp;
 function open() {
   if (dbp) return dbp;
@@ -71,6 +71,7 @@ function open() {
         d.createObjectStore('customExercises', { keyPath: 'id', autoIncrement: true });
       }
       if (old < 2) d.createObjectStore('activities', { keyPath: 'id', autoIncrement: true }).createIndex('date', 'date'); // sports: running, basketball...
+      if (old < 3) d.createObjectStore('habitLog', { keyPath: 'date' }); // { date, c: { water: 5, creatine: 1, <own id>: n } }
     };
     rq.onsuccess = () => res(rq.result);
     rq.onerror = () => rej(rq.error);
@@ -114,6 +115,14 @@ export const DEFAULTS = {
   theme: 'light', // 'light' | 'dark' | 'auto' (follow the phone)
   style: 'clean', // 'clean' | 'logbook'
   seenVersion: '', // last app version opened (shows "updated to ..." once after an update)
+  // Water & supplements tracker (0.10.0). Each item can be switched on/off; "own" items are typed by the user.
+  // goal = glasses (water) or times a day; ml = glass size. Counts per day live in the habitLog store.
+  habits: [
+    { id: 'water', name: 'Water', on: false, goal: 8, ml: 250, icon: 'glass' },
+    { id: 'creatine', name: 'Creatine', on: false, goal: 1, icon: 'creatine' },
+    { id: 'vitamins', name: 'Vitamins', on: false, goal: 1, icon: 'vitamins' },
+  ],
+  habitsSetUp: false, // the Progress screen offers to set the tracker up until this is true
 };
 export let settings = { ...DEFAULTS };
 export async function loadSettings() { settings = { ...DEFAULTS, ...(await db.kv('settings', {})) }; return settings; }

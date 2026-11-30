@@ -6,6 +6,7 @@ import { progressView, onboarding, weighSheet } from './view-progress.js';
 import { foodView, openAddFood, openScan, relogSheet } from './view-food.js';
 import { trainView, startNext } from './view-train.js';
 import { native, pushWidgets, setBars } from './native.js';
+import { syncWidgetTaps } from './habits.js';
 import { settingsView } from './view-settings.js';
 
 export const state = { tab: 'progress', back: 'progress', foodDate: today() };
@@ -135,6 +136,7 @@ export async function runAction(a) {
     case 'relog': state.foodDate = today(); await go('food'); return relogSheet();
     case 'weigh': await go('progress'); return weighSheet();
     case 'start-next': await go('train'); return startNext();
+    case 'habits': state.foodDate = today(); return go('food');
   }
 }
 window.lifestyleAction = a => { runAction(a).catch(e => console.error(e)); };
@@ -158,6 +160,7 @@ async function boot() {
     return;
   }
   $('#boot').remove();
+  await syncWidgetTaps().catch(() => {}); // glasses / supplements ticked off on the home-screen widget
   await refresh();
   registerSW();
   const updated = settings.onboarded && settings.seenVersion !== APP_VERSION;
@@ -172,7 +175,7 @@ async function boot() {
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) return;
     if (today() !== lastDay) { if (state.foodDate === lastDay) state.foodDate = today(); lastDay = today(); }
-    refresh();
+    syncWidgetTaps().catch(() => {}).then(refresh);
   });
 }
 const fullHeight = window.innerHeight;
