@@ -1,6 +1,9 @@
-# UltimateApp — project brief
+# LifeStyle — project brief
 
-Calorie tracking + gym progress tracking app for the owner's Android phone.
+Calorie tracking + gym progress tracking app for the owner's Android phone. Named **LifeStyle** (written
+exactly like that) since 0.6.0; it was "UltimateApp" before. The repo, the web address
+(https://why5xd.github.io/UltimateApp/) and the IndexedDB name `ultimateapp` keep the old name: the
+phone's data is tied to the web address and database name, so never rename those.
 
 ## Decisions made so far
 - **Form:** installable PWA (web app added to the Android home screen), works fully offline.
@@ -9,16 +12,24 @@ Calorie tracking + gym progress tracking app for the owner's Android phone.
 - **Hosting:** GitHub Pages from this repo.
 - **Look ("Clean"):** Solo Leveling / game concept DROPPED entirely (owner, 30 Nov 2026): no XP, levels,
   ranks, quests, stats, "hunter/system" words. Style = "Clean light" (soft grey background, white rounded
-  cards, one indigo accent, black main buttons) with a dark mode. Settings → Appearance: Light (default) /
-  Dark / Follow phone. All colours are CSS variables in `css/app.css` (`:root` = light, `[data-theme="dark"]`).
-  Other styles that were mocked up and NOT chosen: logbook, sci-fi HUD, athletic dark, pixel retro
+  cards, one indigo accent, black main buttons) with a dark mode. Since 0.6.0 there is a second style,
+  "Logbook" (paper notebook: ruled lines, red margin, Caveat headings, Courier Prime text; dark = "night
+  notebook"). Settings → Appearance: Style Clean/Logbook × Light/Dark/Follow phone. `<html>` gets
+  `data-style` and `data-theme`; all colours are CSS variables in `css/app.css`. Fonts are bundled in
+  `fonts/` (OFL). Styles mocked up and NOT chosen: sci-fi HUD, athletic dark, pixel retro
   (`docs/layout/themes/`). Do not add game features back.
+- **Android bottom button bar (back/home/recents):** for an installed app Chrome colours it from the
+  manifest `theme_color`, fixed at install time; a page cannot change it. `theme_color` was removed from the
+  manifest in 0.6.0 so the bar follows the PHONE's light/dark mode (not the app's switch). Phones only pick
+  this up when Chrome refreshes the installed app or the app is reinstalled. Don't add `theme_color` back.
 - **Food icons:** pixel art (e.g. a pixel apple for apples), 257 icons hand-drawn as 16x16 grids in
   `data/food-icons.json` (icons + food-group map + keyword list).
-- **Exercise pictures:** drawn muscular figure (not photos; black on white, inverted in dark mode), shown with a
+- **Exercise pictures:** drawn muscular figure (not photos; black on white, inverted in dark mode with a CSS
+  filter, so a filtered `img.draw` must have a WHITE background or it shows white bars in dark mode), shown with a
   front/back body diagram that highlights worked muscles in red. See `docs/exercise-style-preview.png`.
-- **Logo:** `icons/icon.svg`: indigo rounded square with a white rising progress line (made by hand as SVG;
-  PNGs rendered from it). If Canva is ever used, use normal Canva tools only — no Canva AI.
+- **Logo (owner's pick, 0.6.0):** `icons/icon.svg`: indigo rounded square with a white notebook, orange
+  bookmark and a heartbeat line ("your daily log"). Made by hand as SVG; PNGs rendered from it (maskable
+  version has the artwork inside the central 80%). If Canva is ever used, use normal Canva tools only — no Canva AI.
 - **Layout / navigation (chosen by the owner, 0.5.0):** three tabs Progress | Food | Train; the app opens on
   Progress (the owner mostly opens it to check progress). Settings behind the gear on every screen header.
   Each tab has one floating main button bottom-right (Food: "+ Add food", Train: "+ Empty workout").
@@ -58,7 +69,7 @@ Calorie tracking + gym progress tracking app for the owner's Android phone.
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.5.0)
+## The app (version 0.6.0)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.

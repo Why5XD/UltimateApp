@@ -1,4 +1,4 @@
-/* UltimateApp — "Clean" design. Light by default, dark via [data-theme="dark"] (Settings → Appearance). */
+/* LifeStyle — "Clean" and "Logbook" styles. Light by default, dark via [data-theme="dark"] (Settings → Appearance). */
 :root, [data-theme="light"] {
   --bg: #f2f3f7; --card: #ffffff; --card2: #f6f7fa; --ink: #16181d; --dim: #6b7180; --faint: #a3a8b4;
   --line: #eceef2; --chip: #eef0f5; --acc: #5b5bf0; --acc-ink: #ffffff; --acc-soft: #ececfd;
@@ -244,3 +244,69 @@ body.typing #view { padding-bottom: 24px; }
 .toast { pointer-events: auto; max-width: 520px; padding: 11px 16px; background: var(--primary); color: var(--primary-ink); border-radius: 14px; font-size: 14px; font-weight: 550; box-shadow: var(--fab-shadow); animation: pop .2s; transition: opacity .35s; }
 .toast.warn { background: var(--warn); color: #fff; } .toast.out { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } .anim .b { opacity: 0; } }
+
+/* Drawings are inverted in dark mode with a CSS filter. The filter also flips the element's own background,
+   so a filtered <img> gets a WHITE background (which turns black when inverted). Unfiltered boxes around
+   the drawings (.anim, .draw-pair figure) use --draw-bg. */
+img.draw { background: #fff; }
+[data-theme="dark"] .draw-pair figure, [data-theme="dark"] .anim { background: #000; }
+
+/* ==================== Logbook style ==================== */
+@font-face { font-family: 'Caveat'; src: url(../fonts/caveat.woff2) format('woff2'); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: 'Courier Prime'; src: url(../fonts/courier-prime.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Courier Prime'; src: url(../fonts/courier-prime-bold.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+
+[data-style="logbook"] {
+  --bg: #f3ecdc; --card: #fbf7ec; --card2: #f6efde; --ink: #22304d; --dim: #6b6a63; --faint: #a59f8f;
+  --line: #d8ccb0; --chip: #ece3cd; --acc: #2a4a8a; --acc-soft: #e3e8f2; --acc-ink: #fbf7ec;
+  --good: #2f7a46; --good-soft: #e4efe2; --warn: #c0392b; --warn-soft: #f6e0dc; --gold: #b8862b;
+  --p: #c0392b; --c: #2a4a8a; --f: #b8862b;
+  --primary: #22304d; --primary-ink: #fbf7ec;
+  --shadow: 2px 3px 0 #d6c9ab; --fab-shadow: 3px 3px 0 #b9ab8c;
+  --nav: #efe6d2; --scrim: #2a241a8c; --sheet: #fbf7ec;
+  --rule: #d9e3ee; --margin: #e3a0a0; --head: #c0392b;
+  --draw-bg: #fffdf6;
+  --mm-cold: #ddd3bd; --mm-warm: #e8a49a; --mm-hot: #c0392b;
+}
+[data-style="logbook"][data-theme="dark"] {
+  /* "night notebook": dark paper, chalk-cream ink */
+  --bg: #1d1b17; --card: #26231d; --card2: #2c2822; --ink: #ece3cf; --dim: #a89f8c; --faint: #776f60;
+  --line: #3d372d; --chip: #353027; --acc: #9db8ea; --acc-soft: #2c3447; --acc-ink: #1d1b17;
+  --good: #8fcf9c; --good-soft: #24331f; --warn: #ef8a7a; --warn-soft: #3d2420; --gold: #e2bd6b;
+  --p: #ef8a7a; --c: #9db8ea; --f: #e2bd6b;
+  --primary: #ece3cf; --primary-ink: #1d1b17;
+  --shadow: 2px 3px 0 #0f0e0c; --fab-shadow: 3px 3px 0 #0f0e0c;
+  --nav: #1a1814; --scrim: #000000b3; --sheet: #26231d;
+  --rule: #2b2721; --margin: #7a3f3a; --head: #ef8a7a;
+  --draw-bg: #000;
+  --mm-cold: #3d372d; --mm-warm: #8a4f47; --mm-hot: #ef8a7a;
+}
+[data-style="logbook"] body { font-family: 'Courier Prime', 'Courier New', monospace; font-size: 14.5px;
+  background: repeating-linear-gradient(var(--bg) 0 27px, var(--rule) 27px 28px); background-attachment: local; }
+[data-style="logbook"] html, html[data-style="logbook"] { background: var(--bg); }
+[data-style="logbook"] .hd h1 { font-family: 'Caveat', cursive; font-weight: 700; font-size: 46px; letter-spacing: 0; transform: rotate(-1.5deg); transform-origin: left bottom; }
+[data-style="logbook"] .card { border-radius: 4px; border: 1px solid var(--line); padding-left: 28px; position: relative;
+  background: repeating-linear-gradient(var(--card) 0 27px, var(--rule) 27px 28px); }
+[data-style="logbook"] .card::before { content: ""; position: absolute; left: 15px; top: 0; bottom: 0; width: 2px; background: var(--margin); }
+[data-style="logbook"] .lbl { font-family: 'Caveat', cursive; font-size: 25px; font-weight: 700; color: var(--head); line-height: 1.1; }
+[data-style="logbook"] .lbl small { font-family: 'Courier Prime', monospace; font-size: 12px; }
+[data-style="logbook"] h3, [data-style="logbook"] .tag { font-family: 'Caveat', cursive; font-size: 22px; font-weight: 700; color: var(--head); letter-spacing: 0; }
+[data-style="logbook"] .nm { font-weight: 700; }
+[data-style="logbook"] .big, [data-style="logbook"] .mid, [data-style="logbook"] .rc b { font-family: 'Courier Prime', monospace; font-weight: 700; letter-spacing: -1px; }
+[data-style="logbook"] .btn, [data-style="logbook"] .fab, [data-style="logbook"] .chip, [data-style="logbook"] .seg, [data-style="logbook"] .seg button,
+[data-style="logbook"] input[type=text], [data-style="logbook"] input[type=search], [data-style="logbook"] select, [data-style="logbook"] .check,
+[data-style="logbook"] .toast, [data-style="logbook"] .running, [data-style="logbook"] #rest, [data-style="logbook"] .preview div, [data-style="logbook"] .daylabel { border-radius: 4px; }
+[data-style="logbook"] .btn.primary, [data-style="logbook"] .fab { box-shadow: var(--fab-shadow); }
+[data-style="logbook"] .round { border-radius: 4px; }
+[data-style="logbook"] .delta { background: none !important; border: 1.5px solid currentColor; border-radius: 20px; transform: rotate(-3deg); }
+[data-style="logbook"] .delta.flat { border-color: transparent; }
+[data-style="logbook"] .ring .val { stroke-linecap: butt; }
+[data-style="logbook"] .bars i, [data-style="logbook"] .week i, [data-style="logbook"] .bar, [data-style="logbook"] .bar i { border-radius: 1px; }
+[data-style="logbook"] #nav { border-top: 2px solid var(--ink); backdrop-filter: none; -webkit-backdrop-filter: none; }
+[data-style="logbook"] #nav button { font-family: 'Courier Prime', monospace; font-weight: 700; }
+[data-style="logbook"] .sheet { border-radius: 6px 6px 0 0; border-top: 2px solid var(--ink); }
+[data-style="logbook"] .popup { border-radius: 6px; border: 2px solid var(--ink); }
+[data-style="logbook"] .popup h2 { font-family: 'Caveat', cursive; font-size: 34px; }
+[data-style="logbook"] .ex-title { font-family: 'Caveat', cursive; font-size: 32px; }
+[data-style="logbook"] .anim, [data-style="logbook"] .draw-pair figure, [data-style="logbook"] .thumb { border-radius: 4px; border: 1px solid var(--line); }
+[data-style="logbook"] img.draw { background: #fffdf6; }

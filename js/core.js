@@ -1,5 +1,5 @@
 // Shared helpers: DOM, dates, local database, settings, nutrition and training maths.
-export const APP_VERSION = '0.5.0';
+export const APP_VERSION = '0.6.0';
 
 /* ---------- DOM ---------- */
 export const $ = (s, r = document) => r.querySelector(s);
@@ -45,7 +45,9 @@ export function niceDate(s) {
 /* ---------- Local database (IndexedDB) ----------
    All user data lives here, on the phone. App updates only replace code.
    RULE: never delete or rename a store; only add new ones in a higher version. */
-const DB_NAME = 'ultimateapp';
+const DB_NAME = 'ultimateapp'; // the app was called UltimateApp before; never rename (data lives here)
+// backup files: 'LifeStyle' since 0.6.0, 'UltimateApp' before
+export const BACKUP_APPS = ['LifeStyle', 'UltimateApp'];
 const DB_VERSION = 1;
 const STORES = ['kv', 'foodLog', 'customFoods', 'workouts', 'weights', 'xp', 'routines', 'customExercises'];
 let dbp;
@@ -83,12 +85,12 @@ export const db = {
   async kv(key, fallback) { const r = await this.get('kv', key); return r ? r.value : fallback; },
   async setKv(key, value) { return this.put('kv', { key, value }); },
   async exportAll() {
-    const out = { app: 'UltimateApp', format: 1, exported: new Date().toISOString(), stores: {} };
+    const out = { app: 'LifeStyle', format: 1, exported: new Date().toISOString(), stores: {} };
     for (const s of STORES) out.stores[s] = await this.all(s);
     return out;
   },
   async importAll(obj) {
-    if (!obj || obj.app !== 'UltimateApp' || !obj.stores) throw new Error('This is not an UltimateApp backup file.');
+    if (!obj || !BACKUP_APPS.includes(obj.app) || !obj.stores) throw new Error('This is not a LifeStyle backup file.');
     const d = await open();
     await new Promise((res, rej) => {
       const tx = d.transaction(STORES, 'readwrite');
@@ -107,6 +109,7 @@ export const DEFAULTS = {
   name: '', kcal: 2200, protein: 130, carbs: 250, fat: 70,
   rest: 90, lang: 'en', showRare: false, onboarded: false,
   theme: 'light', // 'light' | 'dark' | 'auto' (follow the phone)
+  style: 'clean', // 'clean' | 'logbook'
 };
 export let settings = { ...DEFAULTS };
 export async function loadSettings() { settings = { ...DEFAULTS, ...(await db.kv('settings', {})) }; return settings; }
