@@ -296,7 +296,7 @@ function routineSheet(r) {
 export function pickExercise(onPick, { browse = false } = {}) {
   sheet(browse ? 'Exercises' : 'Choose exercise', (b, close) => {
     let part = 'All', equip = 'All';
-    const q = h('input', { type: 'search', placeholder: `Search ${data.exercises.length} exercises`, autocomplete: 'off' });
+    const q = h('input', { type: 'search', placeholder: `Search ${data.exercises.filter(e => !e.hidden).length} exercises`, autocomplete: 'off' });
     const chipRow = (items, get, set) => { const row = h('div', { class: 'chips scroll' }); const d = () => row.replaceChildren(...items.map(v => h('button', { class: 'chip' + (get() === v ? ' on' : ''), onclick: () => { set(v); d(); draw(); } }, v))); d(); return row; };
     const list = h('div', { class: 'results' });
     const draw = () => {

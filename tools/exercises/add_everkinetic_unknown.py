@@ -8,29 +8,27 @@ Writes data/exercises/drawings/eku-<file>.png (greyscale, both positions cropped
 and data/exercises/extra-drawings.json  { "<exercises-extra id>": ["eku-...png", ...] }."""
 import json, os, sys
 from PIL import Image, ImageChops
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import add_picture as ap
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 SRC = os.path.join(sys.argv[1], 'src', 'images-png-unknown')
 mapping = json.load(open(sys.argv[2]))
-extra_ids = {e['id'] for e in json.load(open(os.path.join(ROOT, 'data', 'exercises', 'exercises-extra.json')))}
+extra_ids = {e['id'] for e in json.load(open(os.path.join(ROOT, 'data', 'exercises', 'exercises-extra.json'))) if e.get('category') != 'stretching'}  # the app hides stretches
 OUT = os.path.join(ROOT, 'data', 'exercises', 'drawings')
 # keep pictures added by add_picture.py (ChatGPT, gpt-*.png); this script only (re)writes the Everkinetic ones
 EXTRA = os.path.join(ROOT, 'data', 'exercises', 'extra-drawings.json')
-result = {k: v for k, v in (json.load(open(EXTRA)) if os.path.exists(EXTRA) else {}).items() if any(f.startswith('gpt-') for f in v)}
+result = {k: v for k, v in (json.load(open(EXTRA)) if os.path.exists(EXTRA) else {}).items() if not any(f.startswith('eku-') for f in v)}  # keep ChatGPT (gpt-) and moved ekw- pictures
 for m in mapping:
     if m.get('confidence') not in ('high', 'medium') or not m.get('match') or m.get('alreadyDrawn') or m['group'] == '405': continue
     if m['match'] not in extra_ids or m['match'] in result: continue  # a ChatGPT picture wins
     ims = [Image.open(os.path.join(SRC, f)).convert('L') for f in m['use']]
-    # one crop box for both positions so the animation does not jump
-    box = None
-    for im in ims:
-        b = ImageChops.invert(im).point(lambda v: 255 if v > 20 else 0).getbbox() or (0, 0, im.width, im.height)
-        box = b if box is None else (min(box[0], b[0]), min(box[1], b[1]), max(box[2], b[2]), max(box[3], b[3]))
-    pad = 20
+    # per-group fixes found by the picture check: stray marks at an edge, a frame drawn at another size, hanging = bar stays still
+    for k, side, px in m.get('blank', []):
+        im = ims[k]; im.paste(255, (im.width - px, 0, im.width, im.height) if side == 'right' else (0, 0, px, im.height))
     names = []
-    for f, im in zip(m['use'], ims):
-        c = im.crop((max(0, box[0] - pad), max(0, box[1] - pad), min(im.width, box[2] + pad), min(im.height, box[3] + pad)))
-        c = c.resize((max(1, round(c.width * 640 / c.height)), 640), Image.LANCZOS) if c.height > 640 else c
-        c = c.point(lambda v: 255 if v > 235 else v).quantize(colors=16, dither=Image.Dither.NONE)
+    parts = ap.align_pair(ims, anchor=m.get('anchor', 'bottom'), scale2=m.get('scale2', 1.0)) if len(ims) == 2 else \
+        [ap.align_pair([ims[0], ims[0]])[0]]
+    for f, c in zip(m['use'], parts):
         name = 'eku-' + f.replace('.svg.png', '.png')
         c.save(os.path.join(OUT, name), optimize=True)
         names.append(name)

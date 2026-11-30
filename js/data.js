@@ -1,5 +1,5 @@
 // Bundled offline data: foods (Frida), exercises + drawings, muscle map, pixel food icons.
-import { db, settings } from './core.js';
+import { db, settings, DRAW_VERSION } from './core.js';
 
 export const data = { foods: [], foodByKey: new Map(), everyday: [], categories: [], foodSource: '', units: {}, exercises: [], exById: new Map(), muscleMap: null, icons: null };
 
@@ -233,13 +233,16 @@ export function muscleSvg(primary = [], secondary = [], height = 150) {
 // Quietly download all exercise drawings once so they work offline later.
 export async function warmDrawings() {
   if (!('caches' in window) || !navigator.onLine) return;
-  if (await db.kv('drawingsCached') === data.exercises.length) return;
-  const urls = data.exercises.flatMap(e => e.drawings);
+  const urls = [...new Set(data.exercises.flatMap(e => e.drawings))];
+  // "already downloaded?" key: changes when a drawing is added, renamed or replaced (DRAW_VERSION), not only the count
+  let sum = 0; for (const u of urls) for (let i = 0; i < u.length; i++) sum = (sum * 31 + u.charCodeAt(i)) | 0;
+  const key = `${DRAW_VERSION}:${urls.length}:${sum}`;
+  if (await db.kv('drawingsCached') === key) return;
   try {
-    const cache = await caches.open('ua-drawings');
+    const cache = await caches.open('ua-drawings-' + DRAW_VERSION);
     for (let i = 0; i < urls.length; i += 8) {
       await Promise.all(urls.slice(i, i + 8).map(async u => { if (!(await cache.match(u))) await cache.add(u); }));
     }
-    await db.setKv('drawingsCached', data.exercises.length);
+    await db.setKv('drawingsCached', key);
   } catch { /* try again next launch */ }
 }

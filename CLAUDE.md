@@ -102,6 +102,16 @@ phone's data is tied to the web address and database name, so never rename those
   appear twice (empty copy + drawn copy → keep the drawn one); 0-drawing drawn entries are `hidden` from lists but
   kept in `exById` (saved routines use them); `tate-press` reuses the band rear-fly drawing 0020 → treated as no drawing.
   Drawings that fail to load (offline before first download) fall back to the muscle picture.
+  Picture check (0.9.9, 3 checker agents): ekw "Standing Triceps Extension" really shows a low-pulley ROPE overhead
+  extension → moved to extra `Triceps_Overhead_Extension_with_Rope`; ekw "Wide Grip Lat Pull Down" is behind-the-neck →
+  moved (reversed) to `Wide-Grip_Pulldown_Behind_The_Neck`; balance board, eku 444 and 566 use one frame (second frame
+  at another size/angle); order swapped for front raises, dumbbell raise, one-arm standing triceps ext., eku 553, 740.
+  eku-384 (floor press) was fixed with `tools/exercises/fix_pair.py eku-384a.png eku-384b.png 1.45 0 40` (stray arc +
+  size) — re-run it after any re-import. `add_everkinetic_unknown.py` keeps non-eku entries (gpt-, moved ekw-).
+  ChatGPT GRID prompts (owner's idea, 4 exercises per picture, one per ROW, LEFT start/RIGHT end):
+  `make_grid_prompts.py` → `chatgpt-grid-prompts.json` (115 groups); `add_grid_picture.py <image> <group> [--dry]`
+  cuts rows, runs `add_picture.check()` (colour, missing figure, size mismatch, tiny, identical frames) and writes
+  `<image>-review.png` — always LOOK at it too: the checks can't tell a wrong exercise.
 - `data/exercises/exercises-extra.json` — 876 more exercises, text only (81 cable, 170 barbell, 123
   dumbbell, 67 machine...). Source: github.com/yuhonas/free-exercise-db (public domain). It also has
   photos (`https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/<id>/0.jpg`), but
@@ -123,7 +133,7 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.9.8)
+## The app (version 0.9.9)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.
@@ -168,6 +178,11 @@ About, hidden inside the app); data moved over once with Export/Import backup (W
   `pw`/`pr` (planned kg/reps).
 - **Every release:** bump `VERSION` in `sw.js` and `APP_VERSION` in `js/core.js` (same number), and add
   any new file to `CORE` in `sw.js`, otherwise phones keep the old version or miss files offline.
+- **Changed exercise drawings:** drawings live in their own cache `ua-drawings-<DRAW_VERSION>` (cache-first). When a
+  drawing file is replaced or changed under the same name, bump `DRAW_VERSION` in BOTH `sw.js` and `js/core.js`, or
+  phones keep the old picture. `warmDrawings()` re-downloads when the set of drawing URLs or DRAW_VERSION changes.
+  Drawing pairs are aligned with `add_picture.align_pair()` (same scale, anchored at the feet, or the bar if hanging);
+  `realign_ekw.py` did the ekw pairs.
 - The `xp` store and the `seenLevel` key are leftovers from the removed game (versions up to 0.4.1). Keep
   them (never delete stores) but don't use them.
 - All paths are relative (the app is hosted in a sub-folder on GitHub Pages).

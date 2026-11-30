@@ -1,7 +1,10 @@
 // Offline support. Bump VERSION on every release so phones pick up the update.
-const VERSION = '0.9.8';
+const VERSION = '0.9.9';
 const SHELL = 'ua-shell-' + VERSION;
-const DRAWINGS = 'ua-drawings';
+// Exercise drawings have their own cache (big, kept across app versions). Bump DRAW_VERSION (here AND in js/core.js)
+// whenever drawing files are changed or replaced under the same name, or phones keep showing the old picture.
+const DRAW_VERSION = '2';
+const DRAWINGS = 'ua-drawings-' + DRAW_VERSION;
 const CORE = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/core.js', 'js/data.js', 'js/ui.js', 'js/view-progress.js', 'js/view-food.js', 'js/view-train.js', 'js/view-settings.js', 'js/native.js', 'js/scan.js', 'js/activity.js', 'js/lib/zxing.min.js',
@@ -13,7 +16,7 @@ self.addEventListener('install', e => {
   e.waitUntil(caches.open(SHELL).then(c => Promise.all(CORE.map(u => c.add(new Request(u, { cache: 'reload' })).catch(() => {})))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('ua-shell-') && k !== SHELL).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => (k.startsWith('ua-shell-') && k !== SHELL) || (k.startsWith('ua-drawings') && k !== DRAWINGS)).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);

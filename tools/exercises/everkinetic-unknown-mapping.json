@@ -412,7 +412,14 @@
   "match": "One-Arm_Kettlebell_Floor_Press",
   "matchName": "One-Arm Kettlebell Floor Press",
   "confidence": "high",
-  "note": "Legs are straight, so not the leg-over or extended-range versions."
+  "note": "Legs are straight, so not the leg-over or extended-range versions.",
+  "blank": [
+   [
+    0,
+    "right",
+    479
+   ]
+  ]
  },
  {
   "group": "386",
@@ -790,14 +797,13 @@
    "444b.svg.png"
   ],
   "use": [
-   "444a.svg.png",
-   "444b.svg.png"
+   "444a.svg.png"
   ],
   "what": "Kettlebell push-up switching sides (one hand on the bell)",
   "match": "Plyo_Kettlebell_Pushups",
   "matchName": "Plyo Kettlebell Pushups",
   "confidence": "medium",
-  "note": "The second frame hides the bell; matches the side-to-side switch."
+  "note": "The second frame hides the bell; matches the side-to-side switch. Only one frame used: the second is drawn at another size/angle, so the animation jumped."
  },
  {
   "group": "465",
@@ -983,14 +989,14 @@
    "553b.svg.png"
   ],
   "use": [
-   "553a.svg.png",
-   "553b.svg.png"
+   "553b.svg.png",
+   "553a.svg.png"
   ],
   "what": "Renegade row with two kettlebells (push-up position, row one bell)",
   "match": "Alternating_Renegade_Row",
   "matchName": "Alternating Renegade Row",
   "confidence": "high",
-  "note": ""
+  "note": " Order swapped after the picture check (start first)."
  },
  {
   "group": "554",
@@ -1063,14 +1069,13 @@
    "566b.svg.png"
   ],
   "use": [
-   "566a.svg.png",
-   "566b.svg.png"
+   "566a.svg.png"
   ],
   "what": "Reverse crunch (knees pulled over the chest, hips lifted, arms at sides)",
   "match": "Reverse_Crunch",
   "matchName": "Reverse Crunch",
   "confidence": "medium",
-  "note": "Could also be Bottoms_Up (see 698)."
+  "note": "Could also be Bottoms_Up (see 698). Only one frame used: the second is drawn at another size/angle, so the animation jumped."
  },
  {
   "group": "569",
@@ -1296,7 +1301,8 @@
   "match": "Hanging_Pike",
   "matchName": "Hanging Pike",
   "confidence": "medium",
-  "note": ""
+  "note": "",
+  "anchor": "top"
  },
  {
   "group": "698",
@@ -1418,14 +1424,14 @@
    "740b.svg.png"
   ],
   "use": [
-   "740a.svg.png",
-   "740b.svg.png"
+   "740b.svg.png",
+   "740a.svg.png"
   ],
   "what": "Seated twist with a weight plate",
   "match": "Plate_Twist",
   "matchName": "Plate Twist",
   "confidence": "medium",
-  "note": "Object looks like a plate; feet position is unclear."
+  "note": "Object looks like a plate; feet position is unclear. Order swapped after the picture check (start first)."
  },
  {
   "group": "745",
@@ -1491,7 +1497,8 @@
   "match": "Hanging_Leg_Raise",
   "matchName": "Hanging Leg Raise",
   "confidence": "high",
-  "note": ""
+  "note": "",
+  "anchor": "top"
  },
  {
   "group": "767",

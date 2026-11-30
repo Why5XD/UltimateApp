@@ -1,4 +1,16 @@
 {
+ "Lateral_Raise_-_With_Bands": [
+  "gpt-Lateral_Raise_-_With_Bands-1.png",
+  "gpt-Lateral_Raise_-_With_Bands-2.png"
+ ],
+ "Triceps_Overhead_Extension_with_Rope": [
+  "ekw-standing-triceps-extension-1.png",
+  "ekw-standing-triceps-extension-2.png"
+ ],
+ "Wide-Grip_Pulldown_Behind_The_Neck": [
+  "ekw-wide-grip-lat-pull-down-2.png",
+  "ekw-wide-grip-lat-pull-down-1.png"
+ ],
  "Alternating_Kettlebell_Row": [
   "eku-285a.png",
   "eku-285b.png"
@@ -10,10 +22,6 @@
  "Hang_Snatch": [
   "eku-313a.png",
   "eku-313c.png"
- ],
- "Side_Leg_Raises": [
-  "eku-318a.png",
-  "eku-318b.png"
  ],
  "Snatch": [
   "eku-320a.png",
@@ -160,8 +168,7 @@
   "eku-443d.png"
  ],
  "Plyo_Kettlebell_Pushups": [
-  "eku-444a.png",
-  "eku-444b.png"
+  "eku-444a.png"
  ],
  "Kettlebell_Windmill": [
   "eku-465a.png",
@@ -194,8 +201,8 @@
   "eku-540b.png"
  ],
  "Alternating_Renegade_Row": [
-  "eku-553a.png",
-  "eku-553b.png"
+  "eku-553b.png",
+  "eku-553a.png"
  ],
  "Butt-Ups": [
   "eku-554a.png",
@@ -214,28 +221,15 @@
   "eku-564b.png"
  ],
  "Reverse_Crunch": [
-  "eku-566a.png",
-  "eku-566b.png"
+  "eku-566a.png"
  ],
  "External_Rotation": [
   "eku-575a.png",
   "eku-575b.png"
  ],
- "Scissor_Kick": [
-  "eku-581a.png",
-  "eku-581b.png"
- ],
- "Arm_Circles": [
-  "eku-589a.png",
-  "eku-589b.png"
- ],
  "Press_Sit-Up": [
   "eku-602b.png",
   "eku-602a.png"
- ],
- "Toe_Touchers": [
-  "eku-607a.png",
-  "eku-607b.png"
  ],
  "Seated_Flat_Bench_Leg_Pull-In": [
   "eku-618a.png",
@@ -286,12 +280,8 @@
   "eku-735b.png"
  ],
  "Plate_Twist": [
-  "eku-740a.png",
-  "eku-740b.png"
- ],
- "Stomach_Vacuum": [
-  "eku-745a.png",
-  "eku-745b.png"
+  "eku-740b.png",
+  "eku-740a.png"
  ],
  "Hanging_Leg_Raise": [
   "eku-753a.png",
@@ -311,9 +301,5 @@
  "Standing_Cable_Wood_Chop": [
   "eku-949a.png",
   "eku-949b.png"
- ],
- "Lateral_Raise_-_With_Bands": [
-  "gpt-Lateral_Raise_-_With_Bands-1.png",
-  "gpt-Lateral_Raise_-_With_Bands-2.png"
  ]
 }

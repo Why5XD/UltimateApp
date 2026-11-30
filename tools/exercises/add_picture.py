@@ -18,8 +18,10 @@ EXTRA = os.path.join(ROOT, 'data', 'exercises', 'extra-drawings.json')
 WHITE = 225   # lighter than this counts as background
 
 
-def split_and_crop(path):
-    im = Image.open(path).convert('L')
+def split_and_crop(path, im=None):
+    """path: a file, or im: an already loaded PIL image (one row cut from a grid picture)."""
+    rgb = im if im is not None else Image.open(path)
+    im = rgb.convert('L')
     im = im.point(lambda v: 255 if v > WHITE else v)
     w, h = im.size
     px = im.load()
@@ -58,6 +60,56 @@ def split_and_crop(path):
     return out
 
 
+def align_pair(frames, anchor='bottom', scale2=1.0, pad=24, height=640):
+    """Two drawings of one exercise at the SAME scale (source pixels), each cropped to its ink, pasted on one canvas so
+    the part that stays still lines up: anchor='bottom' = centre of the lowest ink (feet / floor / bench), 'top' = the
+    highest ink (a pull-up bar). scale2 resizes frame 2 when the artist drew it at another size. Returns 2 images."""
+    imgs = []
+    for k, f in enumerate(frames):
+        g = f.convert('L').point(lambda v: 255 if v > WHITE else v)
+        b = g.point(lambda v: 255 if v < 160 else 0).getbbox()
+        if not b: raise SystemExit('a frame has no drawing')
+        g = g.crop(b)
+        if k == 1 and scale2 != 1.0: g = g.resize((round(g.width * scale2), round(g.height * scale2)), Image.LANCZOS)
+        imgs.append(g)
+    def anchor_of(g):
+        m = g.point(lambda v: 255 if v < 160 else 0); h = max(4, g.height * 15 // 100)
+        band = m.crop((0, g.height - h if anchor == 'bottom' else 0, g.width, g.height if anchor == 'bottom' else h))
+        xs = [x for x in range(0, band.width, 2) for y in range(0, band.height, 2) if band.getpixel((x, y))]
+        return (sum(xs) / len(xs) if xs else g.width / 2), (g.height if anchor == 'bottom' else 0)
+    an = [anchor_of(g) for g in imgs]
+    left = max(ax for ax, _ in an); right = max(g.width - ax for g, (ax, _) in zip(imgs, an))
+    if anchor == 'bottom':
+        up = max(g.height for g in imgs); W, H = int(left + right) + 2 * pad, int(up) + 2 * pad
+        pos = [(int(pad + left - ax), int(pad + up - g.height)) for g, (ax, _) in zip(imgs, an)]
+    else:
+        down = max(g.height for g in imgs); W, H = int(left + right) + 2 * pad, int(down) + 2 * pad
+        pos = [(int(pad + left - ax), pad) for g, (ax, _) in zip(imgs, an)]
+    out = []
+    for g, xy in zip(imgs, pos):
+        c = Image.new('L', (W, H), 255); c.paste(g, xy)
+        if c.height > height: c = c.resize((round(c.width * height / c.height), height), Image.LANCZOS)
+        out.append(c.point(lambda v: 255 if v > WHITE else v).quantize(colors=16, dither=Image.Dither.NONE))
+    return out
+
+
+def check(rgb, parts):
+    """Automatic checks on one exercise picture. Returns a list of problems ([] = looks fine)."""
+    issues = []
+    small = rgb.convert('RGB').resize((max(1, rgb.width // 4), max(1, rgb.height // 4)))
+    coloured = sum(1 for r, g, b in small.getdata() if max(r, g, b) - min(r, g, b) > 45)
+    if coloured > small.width * small.height * 0.003: issues.append('has colour')
+    boxes = [p.convert('L').point(lambda v: 255 if v < 160 else 0).getbbox() for p in parts]
+    if not all(boxes): return issues + ['a figure is missing']
+    hs = [b[3] - b[1] for b in boxes]; ws = [b[2] - b[0] for b in boxes]
+    if max(hs) / max(1, min(hs)) > 1.6 and max(ws) / max(1, min(ws)) > 1.6: issues.append('the two figures are very different sizes')
+    if min(hs) < 120: issues.append('drawing is very small')
+    a, b = [p.convert('L').resize((64, 64)) for p in parts]
+    diff = sum(abs(x - y) for x, y in zip(a.getdata(), b.getdata())) / (64 * 64)
+    if diff < 3: issues.append('the two positions look the same')
+    return issues
+
+
 def main(args):
     if len(args) < 2 or len(args) % 2: raise SystemExit(__doc__)
     extra = json.load(open(EXTRA))
@@ -69,7 +121,10 @@ def main(args):
         if drawn_id is None and ex_id not in extra_ids: raise SystemExit(f'unknown exercise id: {ex_id}')
         slug = re.sub(r'[^A-Za-z0-9_-]+', '_', drawn_id or ex_id)
         names = []
-        for n, part in enumerate(split_and_crop(img), 1):
+        parts = split_and_crop(img)
+        problems = check(Image.open(img), parts)
+        if problems: print('CHECK', ex_id, '->', '; '.join(problems))
+        for n, part in enumerate(parts, 1):
             name = f'gpt-{slug}-{n}.png'
             part.save(os.path.join(DRAW, name), optimize=True)
             names.append(name)

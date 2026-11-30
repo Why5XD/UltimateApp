@@ -18,6 +18,12 @@
   "prompt": "Make a new exercise illustration in EXACTLY the same style as the attached picture: black line art on a pure white background, no shading, no grey, no colour, no text, no shadows, no floor line. The same kind of muscular man with a plain face, wearing only shorts, barefoot, with muscles drawn as thin contour lines, and the same line thickness.\n\nExercise: Close-Grip Front Lat Pulldown (equipment: a cable).\nHow it is done: Sit down on a pull-down machine with a wide bar attached to the top pulley. Make sure that you adjust the knee pad of the machine to fit your height. These pads will prevent your body from being raised by the resistance attached to the bar.\n\nDraw the SAME man TWICE, side by side, in one wide picture, at the same size and from the same camera angle (pick the angle that shows the movement most clearly, e.g. a side view for lying, rowing and bending exercises):\nLEFT: the starting position.\nRIGHT: the end position (the hardest point of the movement).\n\nDraw any equipment as simple black line art. Both men must stand (or lie) on the same height level, with plenty of white space around them."
  },
  {
+  "id": "Wide-Grip_Lat_Pulldown",
+  "name": "Wide-Grip Lat Pulldown",
+  "batch": 1,
+  "prompt": "Make a new exercise illustration in EXACTLY the same style as the attached picture: black line art on a pure white background, no shading, no grey, no colour, no text, no shadows, no floor line. The same kind of muscular man with a plain face, wearing only shorts, barefoot, with muscles drawn as thin contour lines, and the same line thickness.\n\nExercise: Wide-Grip Lat Pulldown (equipment: a cable).\nHow it is done: Sit down on a pull-down machine with a wide bar attached to the top pulley. Make sure that you adjust the knee pad of the machine to fit your height. These pads will prevent your body from being raised by the resistance attached to the bar.\n\nDraw the SAME man TWICE, side by side, in one wide picture, at the same size and from the same camera angle (pick the angle that shows the movement most clearly, e.g. a side view for lying, rowing and bending exercises):\nLEFT: the starting position.\nRIGHT: the end position (the hardest point of the movement).\n\nDraw any equipment as simple black line art. Both men must stand (or lie) on the same height level, with plenty of white space around them."
+ },
+ {
   "id": "EZ-Bar_Skullcrusher",
   "name": "EZ-Bar Skullcrusher",
   "batch": 1,
@@ -116,7 +122,7 @@
  {
   "id": "Dumbbell_Incline_Shoulder_Raise",
   "name": "Dumbbell Incline Shoulder Raise",
-  "batch": 1,
+  "batch": 2,
   "prompt": "Make a new exercise illustration in EXACTLY the same style as the attached picture: black line art on a pure white background, no shading, no grey, no colour, no text, no shadows, no floor line. The same kind of muscular man with a plain face, wearing only shorts, barefoot, with muscles drawn as thin contour lines, and the same line thickness.\n\nExercise: Dumbbell Incline Shoulder Raise (equipment: a dumbbell).\nHow it is done: Sit on an Incline Bench while holding a dumbbell on each hand on top of your thighs. Lift your legs up to kick the weights to your shoulders and lean back. Position the dumbbells above your shoulders with your arms extended. The arms should be perpendicular to the floor with your palms facing forward and knuckles pointing towards the ceiling. This will be your starting position. While keeping the arms straight and locked, lift the dumbbells by raising the shoulders from the bench as you breathe out.\n\nDraw the SAME man TWICE, side by side, in one wide picture, at the same size and from the same camera angle (pick the angle that shows the movement most clearly, e.g. a side view for lying, rowing and bending exercises):\nLEFT: the starting position.\nRIGHT: the end position (the hardest point of the movement).\n\nDraw any equipment as simple black line art. Both men must stand (or lie) on the same height level, with plenty of white space around them."
  },
  {
@@ -236,7 +242,7 @@
  {
   "id": "Spell_Caster",
   "name": "Spell Caster",
-  "batch": 2,
+  "batch": 3,
   "prompt": "Make a new exercise illustration in EXACTLY the same style as the attached picture: black line art on a pure white background, no shading, no grey, no colour, no text, no shadows, no floor line. The same kind of muscular man with a plain face, wearing only shorts, barefoot, with muscles drawn as thin contour lines, and the same line thickness.\n\nExercise: Spell Caster (equipment: a dumbbell).\nHow it is done: Hold a dumbbell in each hand with a pronated grip. Your feet should be wide with your hips and knees extended. This will be your starting position. Begin the movement by pulling both of the dumbbells to one side next to your hip, rotating your torso. Keeping your arms straight and the dumbbells parallel to the ground, rotate your torso to swing the weights to your opposite side. Continue alternating, rotating from one side to the other until the set is complete.\n\nDraw the SAME man TWICE, side by side, in one wide picture, at the same size and from the same camera angle (pick the angle that shows the movement most clearly, e.g. a side view for lying, rowing and bending exercises):\nLEFT: the starting position.\nRIGHT: the end position (the hardest point of the movement).\n\nDraw any equipment as simple black line art. Both men must stand (or lie) on the same height level, with plenty of white space around them."
  },
  {
@@ -356,7 +362,7 @@
  {
   "id": "Standing_Dumbbell_Calf_Raise",
   "name": "Standing Dumbbell Calf Raise",
-  "batch": 3,
+  "batch": 4,
   "prompt": "Make a new exercise illustration in EXACTLY the same style as the attached picture: black line art on a pure white background, no shading, no grey, no colour, no text, no shadows, no floor line. The same kind of muscular man with a plain face, wearing only shorts, barefoot, with muscles drawn as thin contour lines, and the same line thickness.\n\nExercise: Standing Dumbbell Calf Raise (equipment: a dumbbell).\nHow it is done: Stand with your torso upright holding two dumbbells in your hands by your sides. Place the ball of the foot on a sturdy and stable wooden board (that is around 2-3 inches tall) while your heels extend off and touch the floor. This will be your starting position.\n\nDraw the SAME man TWICE, side by side, in one wide picture, at the same size and from the same camera angle (pick the angle that shows the movement most clearly, e.g. a side view for lying, rowing and bending exercises):\nLEFT: the starting position.\nRIGHT: the end position (the hardest point of the movement).\n\nDraw any equipment as simple black line art. Both men must stand (or lie) on the same height level, with plenty of white space around them."
  },
  {
@@ -476,7 +482,7 @@
  {
   "id": "Seated_Barbell_Twist",
   "name": "Seated Barbell Twist",
-  "batch": 4,
+  "batch": 5,
   "prompt": "Make a new exercise illustration in EXACTLY the same style as the attached picture: black line art on a pure white background, no shading, no grey, no colour, no text, no shadows, no floor line. The same kind of muscular man with a plain face, wearing only shorts, barefoot, with muscles drawn as thin contour lines, and the same line thickness.\n\nExercise: Seated Barbell Twist (equipment: a barbell).\nHow it is done: Start out by sitting at the end of a flat bench with a barbell placed on top of your thighs. Your feet should be shoulder width apart from each other. Grip the bar with your palms facing down and make sure your hands are wider than shoulder width apart from each other. Begin to lift the barbell up over your head until your arms are fully extended. Now lower the barbell behind your head until it is resting along the base of your neck. This is the starting position.\n\nDraw the SAME man TWICE, side by side, in one wide picture, at the same size and from the same camera angle (pick the angle that shows the movement most clearly, e.g. a side view for lying, rowing and bending exercises):\nLEFT: the starting position.\nRIGHT: the end position (the hardest point of the movement).\n\nDraw any equipment as simple black line art. Both men must stand (or lie) on the same height level, with plenty of white space around them."
  },
  {
@@ -596,7 +602,7 @@
  {
   "id": "Single-Arm_Linear_Jammer",
   "name": "Single-Arm Linear Jammer",
-  "batch": 5,
+  "batch": 6,
   "prompt": "Make a new exercise illustration in EXACTLY the same style as the attached picture: black line art on a pure white background, no shading, no grey, no colour, no text, no shadows, no floor line. The same kind of muscular man with a plain face, wearing only shorts, barefoot, with muscles drawn as thin contour lines, and the same line thickness.\n\nExercise: Single-Arm Linear Jammer (equipment: a barbell).\nHow it is done: Position a bar into a landmine or securely anchor it in a corner. Load the bar to an appropriate weight. Raise the bar from the floor, taking it to your shoulders with one or both hands. Adopt a wide stance. This will be your starting position. Perform the movement by extending the elbow, pressing the weight up. Move explosively, extending the hips and knees fully to produce maximal force. Return to the starting position.\n\nDraw the SAME man TWICE, side by side, in one wide picture, at the same size and from the same camera angle (pick the angle that shows the movement most clearly, e.g. a side view for lying, rowing and bending exercises):\nLEFT: the starting position.\nRIGHT: the end position (the hardest point of the movement).\n\nDraw any equipment as simple black line art. Both men must stand (or lie) on the same height level, with plenty of white space around them."
  },
  {
@@ -716,7 +722,7 @@
  {
   "id": "Cable_Rope_Rear-Delt_Rows",
   "name": "Cable Rope Rear-Delt Rows",
-  "batch": 6,
+  "batch": 7,
   "prompt": "Make a new exercise illustration in EXACTLY the same style as the attached picture: black line art on a pure white background, no shading, no grey, no colour, no text, no shadows, no floor line. The same kind of muscular man with a plain face, wearing only shorts, barefoot, with muscles drawn as thin contour lines, and the same line thickness.\n\nExercise: Cable Rope Rear-Delt Rows (equipment: a cable).\nHow it is done: Sit in the same position on a low pulley row station as you would if you were doing seated cable rows for the back. Attach a rope to the pulley and grasp it with an overhand grip. Your arms should be extended and parallel to the floor with the elbows flared out. Keep your lower back upright and slide your hips back so that your knees are slightly bent. This will be your starting position.\n\nDraw the SAME man TWICE, side by side, in one wide picture, at the same size and from the same camera angle (pick the angle that shows the movement most clearly, e.g. a side view for lying, rowing and bending exercises):\nLEFT: the starting position.\nRIGHT: the end position (the hardest point of the movement).\n\nDraw any equipment as simple black line art. Both men must stand (or lie) on the same height level, with plenty of white space around them."
  },
  {
@@ -836,7 +842,7 @@
  {
   "id": "Rope_Straight-Arm_Pulldown",
   "name": "Rope Straight-Arm Pulldown",
-  "batch": 7,
+  "batch": 8,
   "prompt": "Make a new exercise illustration in EXACTLY the same style as the attached picture: black line art on a pure white background, no shading, no grey, no colour, no text, no shadows, no floor line. The same kind of muscular man with a plain face, wearing only shorts, barefoot, with muscles drawn as thin contour lines, and the same line thickness.\n\nExercise: Rope Straight-Arm Pulldown (equipment: a cable).\nHow it is done: Attach a rope to a high pulley and make your weight selection. Stand a couple feet back from the pulley with your feet staggered and take the rope with both hands. Lean forward from the hip, keeping your back straight, with your arms extended up in front of you. This will be your starting position. Keeping your arms straight, extend the shoulder to pull the rope down to your thighs. Pause at the bottom of the motion, squeezing your lats.\n\nDraw the SAME man TWICE, side by side, in one wide picture, at the same size and from the same camera angle (pick the angle that shows the movement most clearly, e.g. a side view for lying, rowing and bending exercises):\nLEFT: the starting position.\nRIGHT: the end position (the hardest point of the movement).\n\nDraw any equipment as simple black line art. Both men must stand (or lie) on the same height level, with plenty of white space around them."
  },
  {
@@ -888,12 +894,6 @@
   "prompt": "Make a new exercise illustration in EXACTLY the same style as the attached picture: black line art on a pure white background, no shading, no grey, no colour, no text, no shadows, no floor line. The same kind of muscular man with a plain face, wearing only shorts, barefoot, with muscles drawn as thin contour lines, and the same line thickness.\n\nExercise: Standing Rope Crunch (equipment: a cable).\nHow it is done: Attach a rope to a high pulley and select an appropriate weight. Stand with your back to the cable tower. Take the rope with both hands over your shoulders, holding it to your upper chest. This will be your starting position. Perform the movement by flexing the spine, crunching the weight down as far as you can. Hold the peak contraction for a moment before returning to the starting position.\n\nDraw the SAME man TWICE, side by side, in one wide picture, at the same size and from the same camera angle (pick the angle that shows the movement most clearly, e.g. a side view for lying, rowing and bending exercises):\nLEFT: the starting position.\nRIGHT: the end position (the hardest point of the movement).\n\nDraw any equipment as simple black line art. Both men must stand (or lie) on the same height level, with plenty of white space around them."
  },
  {
-  "id": "Triceps_Overhead_Extension_with_Rope",
-  "name": "Triceps Overhead Extension with Rope",
-  "batch": 8,
-  "prompt": "Make a new exercise illustration in EXACTLY the same style as the attached picture: black line art on a pure white background, no shading, no grey, no colour, no text, no shadows, no floor line. The same kind of muscular man with a plain face, wearing only shorts, barefoot, with muscles drawn as thin contour lines, and the same line thickness.\n\nExercise: Triceps Overhead Extension with Rope (equipment: a cable).\nHow it is done: Attach a rope to a low pulley. After selecting an appropriate weight, grasp the rope with both hands and face away from the cable. Position your hands behind your head with your elbows point straight up. Your elbows should start out flexed, and you can stagger your stance and lean gently away from the machine to create greater stability. This will be your starting position. To perform the movement, extend through the elbow while keeping the upper arm in position, raising your hands above your head.\n\nDraw the SAME man TWICE, side by side, in one wide picture, at the same size and from the same camera angle (pick the angle that shows the movement most clearly, e.g. a side view for lying, rowing and bending exercises):\nLEFT: the starting position.\nRIGHT: the end position (the hardest point of the movement).\n\nDraw any equipment as simple black line art. Both men must stand (or lie) on the same height level, with plenty of white space around them."
- },
- {
   "id": "Elevated_Cable_Rows",
   "name": "Elevated Cable Rows",
   "batch": 8,
@@ -910,12 +910,6 @@
   "name": "Seated One-arm Cable Pulley Rows",
   "batch": 8,
   "prompt": "Make a new exercise illustration in EXACTLY the same style as the attached picture: black line art on a pure white background, no shading, no grey, no colour, no text, no shadows, no floor line. The same kind of muscular man with a plain face, wearing only shorts, barefoot, with muscles drawn as thin contour lines, and the same line thickness.\n\nExercise: Seated One-arm Cable Pulley Rows (equipment: a cable).\nHow it is done: To get into the starting position, first sit down on the machine and place your feet on the front platform or crossbar provided making sure that your knees are slightly bent and not locked. Lean over as you keep the natural alignment of your back and grab the single handle attachment with your left arm using a palms-down grip.\n\nDraw the SAME man TWICE, side by side, in one wide picture, at the same size and from the same camera angle (pick the angle that shows the movement most clearly, e.g. a side view for lying, rowing and bending exercises):\nLEFT: the starting position.\nRIGHT: the end position (the hardest point of the movement).\n\nDraw any equipment as simple black line art. Both men must stand (or lie) on the same height level, with plenty of white space around them."
- },
- {
-  "id": "Wide-Grip_Pulldown_Behind_The_Neck",
-  "name": "Wide-Grip Pulldown Behind The Neck",
-  "batch": 8,
-  "prompt": "Make a new exercise illustration in EXACTLY the same style as the attached picture: black line art on a pure white background, no shading, no grey, no colour, no text, no shadows, no floor line. The same kind of muscular man with a plain face, wearing only shorts, barefoot, with muscles drawn as thin contour lines, and the same line thickness.\n\nExercise: Wide-Grip Pulldown Behind The Neck (equipment: a cable).\nHow it is done: Sit down on a pull-down machine with a wide bar attached to the top pulley. Make sure that you adjust the knee pad of the machine to fit your height. These pads will prevent your body from being raised by the resistance attached to the bar.\n\nDraw the SAME man TWICE, side by side, in one wide picture, at the same size and from the same camera angle (pick the angle that shows the movement most clearly, e.g. a side view for lying, rowing and bending exercises):\nLEFT: the starting position.\nRIGHT: the end position (the hardest point of the movement).\n\nDraw any equipment as simple black line art. Both men must stand (or lie) on the same height level, with plenty of white space around them."
  },
  {
   "id": "Calf_Press",
@@ -962,7 +956,7 @@
  {
   "id": "Leverage_High_Row",
   "name": "Leverage High Row",
-  "batch": 9,
+  "batch": 8,
   "prompt": "Make a new exercise illustration in EXACTLY the same style as the attached picture: black line art on a pure white background, no shading, no grey, no colour, no text, no shadows, no floor line. The same kind of muscular man with a plain face, wearing only shorts, barefoot, with muscles drawn as thin contour lines, and the same line thickness.\n\nExercise: Leverage High Row (equipment: a machine).\nHow it is done: Load an appropriate weight onto the pins and adjust the seat height so that you can just reach the handles above you. Adjust the knee pad to help keep you down. Grasp the handles with a pronated grip. This will be your starting position. Pull the handles towards your torso, retracting your shoulder blades as you flex the elbow. Pause at the bottom of the motion, and then slowly return the handles to the starting position.\n\nDraw the SAME man TWICE, side by side, in one wide picture, at the same size and from the same camera angle (pick the angle that shows the movement most clearly, e.g. a side view for lying, rowing and bending exercises):\nLEFT: the starting position.\nRIGHT: the end position (the hardest point of the movement).\n\nDraw any equipment as simple black line art. Both men must stand (or lie) on the same height level, with plenty of white space around them."
  },
  {
@@ -1082,7 +1076,7 @@
  {
   "id": "Reverse_Hyperextension",
   "name": "Reverse Hyperextension",
-  "batch": 10,
+  "batch": 9,
   "prompt": "Make a new exercise illustration in EXACTLY the same style as the attached picture: black line art on a pure white background, no shading, no grey, no colour, no text, no shadows, no floor line. The same kind of muscular man with a plain face, wearing only shorts, barefoot, with muscles drawn as thin contour lines, and the same line thickness.\n\nExercise: Reverse Hyperextension (equipment: a machine).\nHow it is done: Place your feet between the pads after loading an appropriate weight. Lay on the top pad, allowing your hips to hang off the back, while grasping the handles to hold your position. To begin the movement, flex the hips, pulling the legs forward. Reverse the motion by extending the hips, kicking the leg back. It is very important not to over-extend the hip on this movement, stopping short of your full range of motion. Return by again flexing the hip, pulling the carriage forward as far as you can.\n\nDraw the SAME man TWICE, side by side, in one wide picture, at the same size and from the same camera angle (pick the angle that shows the movement most clearly, e.g. a side view for lying, rowing and bending exercises):\nLEFT: the starting position.\nRIGHT: the end position (the hardest point of the movement).\n\nDraw any equipment as simple black line art. Both men must stand (or lie) on the same height level, with plenty of white space around them."
  },
  {
@@ -1202,7 +1196,7 @@
  {
   "id": "Janda_Sit-Up",
   "name": "Janda Sit-Up",
-  "batch": 11,
+  "batch": 10,
   "prompt": "Make a new exercise illustration in EXACTLY the same style as the attached picture: black line art on a pure white background, no shading, no grey, no colour, no text, no shadows, no floor line. The same kind of muscular man with a plain face, wearing only shorts, barefoot, with muscles drawn as thin contour lines, and the same line thickness.\n\nExercise: Janda Sit-Up (equipment: no equipment).\nHow it is done: Position your body on the floor in the basic sit-up position; knees to a ninety degree angle with feet flat on the floor and arms either crossed over your chest or to the sides. This will be your starting position.\n\nDraw the SAME man TWICE, side by side, in one wide picture, at the same size and from the same camera angle (pick the angle that shows the movement most clearly, e.g. a side view for lying, rowing and bending exercises):\nLEFT: the starting position.\nRIGHT: the end position (the hardest point of the movement).\n\nDraw any equipment as simple black line art. Both men must stand (or lie) on the same height level, with plenty of white space around them."
  },
  {
@@ -1322,7 +1316,7 @@
  {
   "id": "Hyperextensions_With_No_Hyperextension_Bench",
   "name": "Hyperextensions With No Hyperextension Bench",
-  "batch": 12,
+  "batch": 11,
   "prompt": "Make a new exercise illustration in EXACTLY the same style as the attached picture: black line art on a pure white background, no shading, no grey, no colour, no text, no shadows, no floor line. The same kind of muscular man with a plain face, wearing only shorts, barefoot, with muscles drawn as thin contour lines, and the same line thickness.\n\nExercise: Hyperextensions With No Hyperextension Bench (equipment: no equipment).\nHow it is done: With someone holding down your legs, slide yourself down to the edge a flat bench until your hips hang off the end of the bench. Tip: Your entire upper body should be hanging down towards the floor. Also, you will be in the same position as if you were on a hyperextension bench but the range of motion will be shorter due to the height of the flat bench vs. that of the hyperextension bench.\n\nDraw the SAME man TWICE, side by side, in one wide picture, at the same size and from the same camera angle (pick the angle that shows the movement most clearly, e.g. a side view for lying, rowing and bending exercises):\nLEFT: the starting position.\nRIGHT: the end position (the hardest point of the movement).\n\nDraw any equipment as simple black line art. Both men must stand (or lie) on the same height level, with plenty of white space around them."
  },
  {
@@ -1442,7 +1436,7 @@
  {
   "id": "Band_Hip_Adductions",
   "name": "Band Hip Adductions",
-  "batch": 13,
+  "batch": 12,
   "prompt": "Make a new exercise illustration in EXACTLY the same style as the attached picture: black line art on a pure white background, no shading, no grey, no colour, no text, no shadows, no floor line. The same kind of muscular man with a plain face, wearing only shorts, barefoot, with muscles drawn as thin contour lines, and the same line thickness.\n\nExercise: Band Hip Adductions (equipment: a resistance band).\nHow it is done: Anchor a band around a solid post or other object. Stand with your left side to the post, and put your right foot through the band, getting it around the ankle. Stand up straight and hold onto the post if needed. This will be your starting position. Keeping the knee straight, raise your right legs out to the side as far as you can. Return to the starting position and repeat for the desired rep count. Switch sides.\n\nDraw the SAME man TWICE, side by side, in one wide picture, at the same size and from the same camera angle (pick the angle that shows the movement most clearly, e.g. a side view for lying, rowing and bending exercises):\nLEFT: the starting position.\nRIGHT: the end position (the hardest point of the movement).\n\nDraw any equipment as simple black line art. Both men must stand (or lie) on the same height level, with plenty of white space around them."
  },
  {
@@ -1562,7 +1556,7 @@
  {
   "id": "Knee_Hip_Raise_On_Parallel_Bars",
   "name": "Knee/Hip Raise On Parallel Bars",
-  "batch": 14,
+  "batch": 13,
   "prompt": "Make a new exercise illustration in EXACTLY the same style as the attached picture: black line art on a pure white background, no shading, no grey, no colour, no text, no shadows, no floor line. The same kind of muscular man with a plain face, wearing only shorts, barefoot, with muscles drawn as thin contour lines, and the same line thickness.\n\nExercise: Knee/Hip Raise On Parallel Bars (equipment: the equipment named in the exercise).\nHow it is done: Position your body on the vertical leg raise bench so that your forearms are resting on the pads next to the torso and holding on to the handles. Your arms will be bent at a 90 degree angle. The torso should be straight with the lower back pressed against the pad of the machine and the legs extended pointing towards the floor. This will be your starting position.\n\nDraw the SAME man TWICE, side by side, in one wide picture, at the same size and from the same camera angle (pick the angle that shows the movement most clearly, e.g. a side view for lying, rowing and bending exercises):\nLEFT: the starting position.\nRIGHT: the end position (the hardest point of the movement).\n\nDraw any equipment as simple black line art. Both men must stand (or lie) on the same height level, with plenty of white space around them."
  },
  {
@@ -1682,7 +1676,7 @@
  {
   "id": "Lying_Face_Down_Plate_Neck_Resistance",
   "name": "Lying Face Down Plate Neck Resistance",
-  "batch": 15,
+  "batch": 14,
   "prompt": "Make a new exercise illustration in EXACTLY the same style as the attached picture: black line art on a pure white background, no shading, no grey, no colour, no text, no shadows, no floor line. The same kind of muscular man with a plain face, wearing only shorts, barefoot, with muscles drawn as thin contour lines, and the same line thickness.\n\nExercise: Lying Face Down Plate Neck Resistance (equipment: the equipment named in the exercise).\nHow it is done: Lie face down with your whole body straight on a flat bench while holding a weight plate behind your head. Tip: You will need to position yourself so that your shoulders are slightly above the end of a flat bench in order for the upper chest, neck and face to be off the bench. This will be your starting position. While keeping the plate secure on the back of your head slowly lower your head (as in saying \"yes\") as you breathe in.\n\nDraw the SAME man TWICE, side by side, in one wide picture, at the same size and from the same camera angle (pick the angle that shows the movement most clearly, e.g. a side view for lying, rowing and bending exercises):\nLEFT: the starting position.\nRIGHT: the end position (the hardest point of the movement).\n\nDraw any equipment as simple black line art. Both men must stand (or lie) on the same height level, with plenty of white space around them."
  },
  {
@@ -1802,7 +1796,7 @@
  {
   "id": "Scapular_Pull-Up",
   "name": "Scapular Pull-Up",
-  "batch": 16,
+  "batch": 15,
   "prompt": "Make a new exercise illustration in EXACTLY the same style as the attached picture: black line art on a pure white background, no shading, no grey, no colour, no text, no shadows, no floor line. The same kind of muscular man with a plain face, wearing only shorts, barefoot, with muscles drawn as thin contour lines, and the same line thickness.\n\nExercise: Scapular Pull-Up (equipment: the equipment named in the exercise).\nHow it is done: Take a pronated grip on a pull-up bar. From a hanging position, raise yourself a few inches without using your arms. Do this by depressing your shoulder girdle in a reverse shrugging motion. Pause at the completion of the movement, and then slowly return to the starting position before performing more repetitions.\n\nDraw the SAME man TWICE, side by side, in one wide picture, at the same size and from the same camera angle (pick the angle that shows the movement most clearly, e.g. a side view for lying, rowing and bending exercises):\nLEFT: the starting position.\nRIGHT: the end position (the hardest point of the movement).\n\nDraw any equipment as simple black line art. Both men must stand (or lie) on the same height level, with plenty of white space around them."
  },
  {
@@ -1922,7 +1916,7 @@
  {
   "id": "Speed_Box_Squat",
   "name": "Speed Box Squat",
-  "batch": 17,
+  "batch": 16,
   "prompt": "Make a new exercise illustration in EXACTLY the same style as the attached picture: black line art on a pure white background, no shading, no grey, no colour, no text, no shadows, no floor line. The same kind of muscular man with a plain face, wearing only shorts, barefoot, with muscles drawn as thin contour lines, and the same line thickness.\n\nExercise: Speed Box Squat (equipment: a barbell).\nHow it is done: Attach bands to the bar that are securely anchored near the ground. You may need to choke the bands to get adequate tension. Use a box of an appropriate height for this exercise. Load the bar to a weight that still requires effort, but isn't so heavy that speed is compromised. Typically, that will be between 50-70% of your one rep max. Position the bar on your upper back, shoulder blades retracted, back arched and everything tight head to toe. This will be the starting position.\n\nDraw the SAME man TWICE, side by side, in one wide picture, at the same size and from the same camera angle (pick the angle that shows the movement most clearly, e.g. a side view for lying, rowing and bending exercises):\nLEFT: the starting position.\nRIGHT: the end position (the hardest point of the movement).\n\nDraw any equipment as simple black line art. Both men must stand (or lie) on the same height level, with plenty of white space around them."
  },
  {
@@ -2042,7 +2036,7 @@
  {
   "id": "Double_Leg_Butt_Kick",
   "name": "Double Leg Butt Kick",
-  "batch": 18,
+  "batch": 17,
   "prompt": "Make a new exercise illustration in EXACTLY the same style as the attached picture: black line art on a pure white background, no shading, no grey, no colour, no text, no shadows, no floor line. The same kind of muscular man with a plain face, wearing only shorts, barefoot, with muscles drawn as thin contour lines, and the same line thickness.\n\nExercise: Double Leg Butt Kick (equipment: no equipment).\nHow it is done: Begin standing with your knees slightly bent. Quickly squat a short distance, flexing the hips and knees, and immediately extend to jump for maximum vertical height. As you go up, tuck your heels by flexing the knees, attempting to touch the buttocks. Finish the motion by landing with the knees only partially bent, using your legs to absorb the impact.\n\nDraw the SAME man TWICE, side by side, in one wide picture, at the same size and from the same camera angle (pick the angle that shows the movement most clearly, e.g. a side view for lying, rowing and bending exercises):\nLEFT: the starting position.\nRIGHT: the end position (the hardest point of the movement).\n\nDraw any equipment as simple black line art. Both men must stand (or lie) on the same height level, with plenty of white space around them."
  },
  {
@@ -2162,7 +2156,7 @@
  {
   "id": "Medicine_Ball_Full_Twist",
   "name": "Medicine Ball Full Twist",
-  "batch": 19,
+  "batch": 18,
   "prompt": "Make a new exercise illustration in EXACTLY the same style as the attached picture: black line art on a pure white background, no shading, no grey, no colour, no text, no shadows, no floor line. The same kind of muscular man with a plain face, wearing only shorts, barefoot, with muscles drawn as thin contour lines, and the same line thickness.\n\nExercise: Medicine Ball Full Twist (equipment: a medicine ball).\nHow it is done: For this exercise you will need a medicine ball and a partner. Stand back to back with your partner, spaced 2-3 feet apart. This will be your starting position. Hold the ball in front of the trunk. Open the hips and turn the shoulders at the same time as your partner. For full rotation, you and your partner should twist in the same direction, i.e. counter-clockwise. Pass the ball to your partner, and both of you can now twist in the opposite direction to repeat the procedure.\n\nDraw the SAME man TWICE, side by side, in one wide picture, at the same size and from the same camera angle (pick the angle that shows the movement most clearly, e.g. a side view for lying, rowing and bending exercises):\nLEFT: the starting position.\nRIGHT: the end position (the hardest point of the movement).\n\nDraw any equipment as simple black line art. Both men must stand (or lie) on the same height level, with plenty of white space around them."
  },
  {
@@ -2282,7 +2276,7 @@
  {
   "id": "Side_to_Side_Box_Shuffle",
   "name": "Side to Side Box Shuffle",
-  "batch": 20,
+  "batch": 19,
   "prompt": "Make a new exercise illustration in EXACTLY the same style as the attached picture: black line art on a pure white background, no shading, no grey, no colour, no text, no shadows, no floor line. The same kind of muscular man with a plain face, wearing only shorts, barefoot, with muscles drawn as thin contour lines, and the same line thickness.\n\nExercise: Side to Side Box Shuffle (equipment: the equipment named in the exercise).\nHow it is done: Stand to one side of the box with your left foot resting on the middle of it. To begin, jump up and over to the other side of the box, landing with your right foot on top of the box and your left foot on the floor. Swing your arms to aid your movement. Continue shuffling back and forth across the box.\n\nDraw the SAME man TWICE, side by side, in one wide picture, at the same size and from the same camera angle (pick the angle that shows the movement most clearly, e.g. a side view for lying, rowing and bending exercises):\nLEFT: the starting position.\nRIGHT: the end position (the hardest point of the movement).\n\nDraw any equipment as simple black line art. Both men must stand (or lie) on the same height level, with plenty of white space around them."
  },
  {
@@ -2402,7 +2396,7 @@
  {
   "id": "Clean_Pull",
   "name": "Clean Pull",
-  "batch": 21,
+  "batch": 20,
   "prompt": "Make a new exercise illustration in EXACTLY the same style as the attached picture: black line art on a pure white background, no shading, no grey, no colour, no text, no shadows, no floor line. The same kind of muscular man with a plain face, wearing only shorts, barefoot, with muscles drawn as thin contour lines, and the same line thickness.\n\nExercise: Clean Pull (equipment: a barbell).\nHow it is done: With a barbell on the floor close to the shins, take an overhand or hook grip just outside the legs. Lower your hips with the weight focused on the heels, back straight, head facing forward, chest up, with your shoulders just in front of the bar. This will be your starting position. Begin the first pull by driving through the heels, extending your knees. Your back angle should stay the same, and your arms should remain straight and elbows out. Move the weight with control as you continue to above the knees.\n\nDraw the SAME man TWICE, side by side, in one wide picture, at the same size and from the same camera angle (pick the angle that shows the movement most clearly, e.g. a side view for lying, rowing and bending exercises):\nLEFT: the starting position.\nRIGHT: the end position (the hardest point of the movement).\n\nDraw any equipment as simple black line art. Both men must stand (or lie) on the same height level, with plenty of white space around them."
  },
  {
@@ -2522,7 +2516,7 @@
  {
   "id": "Clean_and_Jerk",
   "name": "Clean and Jerk",
-  "batch": 22,
+  "batch": 21,
   "prompt": "Make a new exercise illustration in EXACTLY the same style as the attached picture: black line art on a pure white background, no shading, no grey, no colour, no text, no shadows, no floor line. The same kind of muscular man with a plain face, wearing only shorts, barefoot, with muscles drawn as thin contour lines, and the same line thickness.\n\nExercise: Clean and Jerk (equipment: a barbell).\nHow it is done: With a barbell on the floor close to the shins, take an overhand or hook grip just outside the legs. Lower your hips with the weight focused on the heels, back straight, head facing forward, chest up, with your shoulders just in front of the bar. This will be your starting position. Begin the first pull by driving through the heels, extending your knees. Your back angle should stay the same, and your arms should remain straight. Move the weight with control as you continue to above the knees.\n\nDraw the SAME man TWICE, side by side, in one wide picture, at the same size and from the same camera angle (pick the angle that shows the movement most clearly, e.g. a side view for lying, rowing and bending exercises):\nLEFT: the starting position.\nRIGHT: the end position (the hardest point of the movement).\n\nDraw any equipment as simple black line art. Both men must stand (or lie) on the same height level, with plenty of white space around them."
  },
  {
@@ -2642,7 +2636,7 @@
  {
   "id": "Backward_Drag",
   "name": "Backward Drag",
-  "batch": 23,
+  "batch": 22,
   "prompt": "Make a new exercise illustration in EXACTLY the same style as the attached picture: black line art on a pure white background, no shading, no grey, no colour, no text, no shadows, no floor line. The same kind of muscular man with a plain face, wearing only shorts, barefoot, with muscles drawn as thin contour lines, and the same line thickness.\n\nExercise: Backward Drag (equipment: the equipment named in the exercise).\nHow it is done: Load a sled with the desired weight, attaching a rope or straps to the sled that you can hold onto. Begin the exercise by moving backwards for a given distance. Leaning back, extend through the legs for short steps to move as quickly as possible.\n\nDraw the SAME man TWICE, side by side, in one wide picture, at the same size and from the same camera angle (pick the angle that shows the movement most clearly, e.g. a side view for lying, rowing and bending exercises):\nLEFT: the starting position.\nRIGHT: the end position (the hardest point of the movement).\n\nDraw any equipment as simple black line art. Both men must stand (or lie) on the same height level, with plenty of white space around them."
  },
  {
@@ -2762,7 +2756,7 @@
  {
   "id": "Circus_Bell",
   "name": "Circus Bell",
-  "batch": 24,
+  "batch": 23,
   "prompt": "Make a new exercise illustration in EXACTLY the same style as the attached picture: black line art on a pure white background, no shading, no grey, no colour, no text, no shadows, no floor line. The same kind of muscular man with a plain face, wearing only shorts, barefoot, with muscles drawn as thin contour lines, and the same line thickness.\n\nExercise: Circus Bell (equipment: the equipment named in the exercise).\nHow it is done: The circus bell is an oversized dumbbell with a thick handle. Begin with the dumbbell between your feet, and grip the handle with both hands. Clean the dumbbell by extending through your hips and knees to deliver the implement to the desired shoulder, letting go with the extra hand.\n\nDraw the SAME man TWICE, side by side, in one wide picture, at the same size and from the same camera angle (pick the angle that shows the movement most clearly, e.g. a side view for lying, rowing and bending exercises):\nLEFT: the starting position.\nRIGHT: the end position (the hardest point of the movement).\n\nDraw any equipment as simple black line art. Both men must stand (or lie) on the same height level, with plenty of white space around them."
  }
 ]
