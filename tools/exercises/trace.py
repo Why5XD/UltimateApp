@@ -17,10 +17,10 @@ def trace(img, height=640):
     W, H = big.size
     parts = []
     for curve in path:
-        sp = curve.start_point; d = [f'M{sp.x:.1f},{sp.y:.1f}']
+        sp = curve.start_point; d = [f'M{sp.x:.0f},{sp.y:.0f}']
         for seg in curve.segments:
-            if seg.is_corner: d.append(f'L{seg.c.x:.1f},{seg.c.y:.1f}L{seg.end_point.x:.1f},{seg.end_point.y:.1f}')
-            else: d.append(f'C{seg.c1.x:.1f},{seg.c1.y:.1f} {seg.c2.x:.1f},{seg.c2.y:.1f} {seg.end_point.x:.1f},{seg.end_point.y:.1f}')
+            if seg.is_corner: d.append(f'L{seg.c.x:.0f},{seg.c.y:.0f}L{seg.end_point.x:.0f},{seg.end_point.y:.0f}')
+            else: d.append(f'C{seg.c1.x:.0f},{seg.c1.y:.0f} {seg.c2.x:.0f},{seg.c2.y:.0f} {seg.end_point.x:.0f},{seg.end_point.y:.0f}')
         parts.append(''.join(d) + 'Z')
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}"><rect width="{W}" height="{H}" fill="#fff"/>'
            f'<path fill="#000" fill-rule="evenodd" d="{" ".join(parts)}"/></svg>')

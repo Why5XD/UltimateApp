@@ -79,7 +79,11 @@ def split_and_crop(path, im=None):
             if x - run_start > best[0]: best = (x - run_start, run_start, x)
             run_start = None
     cut = (best[1] + best[2]) // 2
-    halves = [drop_specks(drop_edge_bits(im.crop((0, 0, cut, h)), 'right')), drop_specks(drop_edge_bits(im.crop((cut, 0, w, h)), 'left'))]
+    # stray bits: at the cut between the two men (share 25%) and at the outer edges of the cell (bits of the
+    # neighbouring exercise, share 15%), then loose specks outside the figure
+    left_half = drop_edge_bits(drop_edge_bits(im.crop((0, 0, cut, h)), 'right'), 'left', 0.15)
+    right_half = drop_edge_bits(drop_edge_bits(im.crop((cut, 0, w, h)), 'left'), 'right', 0.15)
+    halves = [drop_specks(left_half), drop_specks(right_half)]
     # Line the two men up by what usually stays still: the feet / floor contact. Anchor = centre of the ink in the
     # lowest 15% of each figure, at the figure's bottom edge. Both positions are pasted so their anchors meet.
     info = []

@@ -1,0 +1,7 @@
+{
+ "_about": "Exercises whose ChatGPT drawing showed the WRONG movement (skipped with add_grid_picture.py --skip). When all grid pictures are done, they go into one fix-up picture with these clearer descriptions (START = left, END = right).",
+ "Dumbbell_Incline_Shoulder_Raise": "Lying on his back on a bench tilted up about 30 degrees, arms straight up holding two dumbbells above his chest. END: arms still perfectly straight, but the shoulders pushed up off the bench so the dumbbells are a few centimetres higher.",
+ "Standing_Palm-In_One-Arm_Dumbbell_Press": "Standing, one dumbbell held at the front of the shoulder with the palm facing in, the other hand on the hip. END: that arm pressed straight up overhead, palm still facing in.",
+ "Dumbbell_Clean": "Squatting low with two dumbbells on the floor beside his feet, hands on them. END: standing tall with the two dumbbells resting on the front of his shoulders, elbows pointing forward.",
+ "See-Saw_Press_Alternating_Side_Press": "Standing, both dumbbells held at shoulder height. END: one arm pressed straight up overhead while the other dumbbell stays at the shoulder, body leaning slightly away from the pressing arm."
+}
