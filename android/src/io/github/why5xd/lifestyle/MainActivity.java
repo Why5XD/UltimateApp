@@ -1,8 +1,10 @@
 package io.github.why5xd.lifestyle;
 
+import android.Manifest;
 import android.app.Activity;
 import android.content.ContentValues;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
@@ -12,7 +14,9 @@ import android.provider.MediaStore;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowInsetsController;
+import android.webkit.DownloadListener;
 import android.webkit.JavascriptInterface;
+import android.webkit.PermissionRequest;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
@@ -33,11 +37,14 @@ import java.nio.charset.StandardCharsets;
  * - send its numbers to the home-screen widgets,
  * - colour the phone's status bar and bottom button bar to match light/dark,
  * - save backup files to Downloads.
+ * The page may also use the camera (barcode scanner); Android asks the user once.
  * Widget buttons open this activity with an "action" (e.g. add-food) that is passed on to the page.
  */
 public class MainActivity extends Activity {
     static final String BASE = "https://why5xd.github.io/UltimateApp/";
     private static final int PICK_FILE = 41;
+    private static final int ASK_CAMERA = 42;
+    private PermissionRequest cameraRequest; // the page's camera request, waiting for the user's answer
 
     private WebView web;
     private ValueCallback<Uri[]> fileCallback;
@@ -95,10 +102,47 @@ public class MainActivity extends Activity {
                 }
                 return true;
             }
+
+            @Override
+            public void onPermissionRequest(final PermissionRequest req) {
+                runOnUiThread(new Runnable() { @Override public void run() { handleCamera(req); } });
+            }
+        });
+        // Links to files (e.g. a new version of this app) open in the phone's browser, which can download them.
+        web.setDownloadListener(new DownloadListener() {
+            @Override
+            public void onDownloadStart(String url, String ua, String disposition, String mime, long length) {
+                try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); } catch (Exception ignored) { }
+            }
         });
 
         if (saved != null) web.restoreState(saved);
         else web.loadUrl(BASE + actionHash(getIntent()));
+    }
+
+    /** Only our own page may use the camera, and only for video (the barcode scanner). */
+    private void handleCamera(PermissionRequest req) {
+        Uri origin = req.getOrigin();
+        boolean ours = origin != null && "why5xd.github.io".equals(origin.getHost());
+        boolean video = false;
+        for (String r : req.getResources()) if (PermissionRequest.RESOURCE_VIDEO_CAPTURE.equals(r)) video = true;
+        if (!ours || !video) { req.deny(); return; }
+        if (checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+            req.grant(new String[] { PermissionRequest.RESOURCE_VIDEO_CAPTURE });
+        } else {
+            if (cameraRequest != null) cameraRequest.deny();
+            cameraRequest = req;
+            requestPermissions(new String[] { Manifest.permission.CAMERA }, ASK_CAMERA);
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int code, String[] perms, int[] results) {
+        super.onRequestPermissionsResult(code, perms, results);
+        if (code != ASK_CAMERA || cameraRequest == null) return;
+        if (results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED) cameraRequest.grant(new String[] { PermissionRequest.RESOURCE_VIDEO_CAPTURE });
+        else cameraRequest.deny();
+        cameraRequest = null;
     }
 
     private static String actionHash(Intent i) {
@@ -150,7 +194,7 @@ public class MainActivity extends Activity {
     /** Methods the web page can call as window.LifeStyleNative.xxx(...). They run on a background thread. */
     class Bridge {
         @JavascriptInterface
-        public int version() { return 1; }
+        public int version() { return 2; } // keep in sync with NATIVE_LATEST in js/native.js
 
         @JavascriptInterface
         public void updateWidgets(String json) {

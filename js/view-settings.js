@@ -4,7 +4,7 @@ import { data } from './data.js';
 import { sheet, field, numInput, toast, confirmBox, header, card } from './ui.js';
 import { refresh, closeSettings, applyTheme } from './app.js';
 import { onboarding } from './view-progress.js';
-import { native, saveFile } from './native.js';
+import { native, saveFile, nativeVersion, NATIVE_LATEST, APK_URL } from './native.js';
 
 export async function settingsView(root) {
   const persisted = navigator.storage && navigator.storage.persisted ? await navigator.storage.persisted() : false;
@@ -47,6 +47,8 @@ export async function settingsView(root) {
     card('About', null,
       h('p', { class: 'muted small' }, `LifeStyle version ${APP_VERSION}` + (native ? ' · Android app' : '')),
       native ? null : h('a', { class: 'link', href: 'download/LifeStyle.apk', download: 'LifeStyle.apk' }, 'Get the Android app (home-screen widgets) ›'),
+      native && nativeVersion() < NATIVE_LATEST ? h('p', { class: 'note' }, 'A new version of the Android app is ready (needed for the barcode scanner). Tap below, let it download, open the file and tap Update. Your data stays.') : null,
+      native && nativeVersion() < NATIVE_LATEST ? h('a', { class: 'btn primary block', href: APK_URL }, 'Update the Android app') : null,
       h('button', { class: 'link', onclick: checkUpdate }, 'Check for update ›'),
       h('button', { class: 'link', onclick: credits }, 'Credits & data sources ›')));
 }
@@ -82,6 +84,8 @@ function credits() {
       h('h3', {}, 'Exercise drawings'), h('p', { class: 'muted' }, 'Everkinetic (github.com/everkinetic/data), created by Greg Priday. Licensed CC BY-SA 4.0. In dark mode the drawings are shown with inverted colours.'),
       h('h3', {}, 'Extra exercise list'), h('p', { class: 'muted' }, 'free-exercise-db by yuhonas (public domain).'),
       h('h3', {}, 'Muscle diagram'), h('p', { class: 'muted' }, 'Shapes from react-body-highlighter by GV79 (MIT licence).'),
+      h('h3', {}, 'Scanned products'), h('p', { class: 'muted' }, 'Product data from Open Food Facts (openfoodfacts.org), Open Database License (ODbL). Only the barcode number is sent to look a product up.'),
+      h('h3', {}, 'Barcode reader'), h('p', { class: 'muted' }, 'ZXing for JavaScript (github.com/zxing-js/library), Apache License 2.0, used on phones without a built-in barcode reader.'),
       h('h3', {}, 'Fonts (Logbook style)'), h('p', { class: 'muted' }, 'Caveat and Courier Prime, SIL Open Font License 1.1.'),
       h('h3', {}, 'Note'), h('p', { class: 'muted' }, 'Nutrition values are for general information and are not medical advice.'));
   }, { full: true });

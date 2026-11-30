@@ -3,7 +3,7 @@ import { h, $, db, today, loadSettings, saveSettings, settings, APP_VERSION } fr
 import { loadData, warmDrawings } from './data.js';
 import { toast } from './ui.js';
 import { progressView, onboarding, weighSheet } from './view-progress.js';
-import { foodView, openAddFood, relogSheet } from './view-food.js';
+import { foodView, openAddFood, openScan, relogSheet } from './view-food.js';
 import { trainView, startNext } from './view-train.js';
 import { native, pushWidgets, setBars } from './native.js';
 import { settingsView } from './view-settings.js';
@@ -115,6 +115,7 @@ export async function runAction(a) {
   switch (a) {
     case 'progress': case 'food': case 'train': return go(a);
     case 'add-food': state.foodDate = today(); await go('food'); return openAddFood();
+    case 'scan': state.foodDate = today(); await go('food'); return openScan();
     case 'relog': state.foodDate = today(); await go('food'); return relogSheet();
     case 'weigh': await go('progress'); return weighSheet();
     case 'start-next': await go('train'); return startNext();

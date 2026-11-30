@@ -81,7 +81,15 @@ export async function loadData() {
   list.sort((a, b) => (b.drawings.length > 0) - (a.drawings.length > 0) || a.name.localeCompare(b.name));
   data.exercises = list; data.exById = new Map(list.map(e => [e.id, e]));
 }
-export const customFoodRow = c => ({ key: 'c:' + c.id, en: c.name, da: c.name, group: 'My foods', common: true, custom: true, everyday: true, cat: 'mine', n: c.per100g, s: c.name.toLowerCase() });
+// The user's own foods (typed in or scanned). Optional fields: brand, barcode, icon (pixel icon name), pack (grams).
+export const customFoodRow = c => ({
+  key: 'c:' + c.id, id: c.id, en: c.name, da: c.name, group: 'My foods', common: true, custom: true, everyday: true, cat: 'mine',
+  n: c.per100g, brand: c.brand || '', barcode: c.barcode || '', icon: c.icon || '', pack: c.pack || 0,
+  s: [c.name, c.brand || '', c.barcode || ''].join(' | ').toLowerCase(),
+});
+// Same barcode written as 12 (UPC-A) or 13 (EAN-13) digits counts as the same product.
+export const sameCode = (a, b) => !!a && !!b && a.replace(/^0+/, '') === b.replace(/^0+/, '');
+export const findByBarcode = code => data.foods.find(f => f.custom && sameCode(f.barcode, code)) || null;
 export const customExRow = c => ({ id: 'c:' + c.id, name: c.name, primary: c.primary || [], secondary: [], equipment: c.equipment || 'Other', steps: [], tips: [], drawings: [], custom: true });
 
 export const foodName = f => (settings.lang === 'da' ? f.niceDa || f.da : f.niceEn || f.en);
@@ -163,15 +171,17 @@ export function searchExercises(q, part, equip, limit = 80) {
 
 /* ---------- Pixel-art food icons ---------- */
 const iconCache = new Map();
-function iconNameFor(f) {
+export function iconNameFor(f) {
   const ic = data.icons; if (!ic) return null;
+  if (f.icon && ic.icons[f.icon]) return f.icon; // chosen by the user for their own food
   const n = f.en.toLowerCase();
   for (const [word, name] of ic.keywords || []) if (n.includes(word)) return name;
   return (ic.groupMap || {})[f.group] || ic.default;
 }
-export function foodIconUrl(f) {
+export function foodIconUrl(f) { return iconUrl(iconNameFor(f)); }
+export function iconUrl(name) {
   const ic = data.icons; if (!ic) return '';
-  let name = iconNameFor(f); if (!ic.icons[name]) name = ic.default;
+  if (!ic.icons[name]) name = ic.default;
   if (iconCache.has(name)) return iconCache.get(name);
   const def = ic.icons[name]; if (!def) return '';
   const size = ic.size || 16, c = document.createElement('canvas'); c.width = c.height = size;

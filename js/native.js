@@ -4,6 +4,11 @@ import { db, today, addDays, parseIso, niceDate, settings, sumNutrients, workout
 import { nextRoutine } from './view-train.js';
 
 export const native = typeof window !== 'undefined' && window.LifeStyleNative ? window.LifeStyleNative : null;
+// Newest Android app version (android/version.properties versionCode). 2 = camera for the barcode scanner.
+export const NATIVE_LATEST = 2;
+export const nativeVersion = () => { try { return native && native.version ? native.version() : 0; } catch { return 0; } };
+// Opens in the phone's browser even from app version 1 (which can't download files itself).
+export const APK_URL = 'https://github.com/Why5XD/UltimateApp/raw/main/download/LifeStyle.apk';
 
 // The numbers the widgets show (read by android/src/.../Widgets.java — keep the field names in sync).
 export async function widgetSnapshot() {

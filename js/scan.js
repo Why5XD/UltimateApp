@@ -1,0 +1,321 @@
+// Barcode scanner + "my own food" form (numbers from the package label, per 100 g).
+// Scanning: the camera reads the barcode (the phone's built-in BarcodeDetector, or the bundled ZXing library
+// when the phone has none). The barcode is only a product number, so it is looked up in the user's own foods
+// first (works offline), then in Open Food Facts (free product database, needs internet). If it is not there,
+// the user types the numbers from the label once and the barcode is remembered with the food.
+import { h, add, db, fmt, num } from './core.js';
+import { data, customFoodRow, findByBarcode, iconUrl, iconNameFor, searchFoods } from './data.js';
+import { sheet, numInput, toast, confirmBox } from './ui.js';
+import { nativeVersion, NATIVE_LATEST } from './native.js';
+
+// The lines of a Danish varedeklaration ("næringsdeklaration"), in the same order.
+export const LABEL = [
+  ['kcal', 'Energy', 'Energi', 'kcal'],
+  ['fat', 'Fat', 'Fedt', 'g'],
+  ['satFat', 'of which saturates', 'heraf mættede fedtsyrer', 'g'],
+  ['carbs', 'Carbohydrate', 'Kulhydrat', 'g'],
+  ['sugar', 'of which sugars', 'heraf sukkerarter', 'g'],
+  ['fibre', 'Fibre', 'Kostfibre', 'g'],
+  ['protein', 'Protein', 'Protein', 'g'],
+  ['salt', 'Salt', 'Salt', 'g'],
+];
+const OFF_FIELDS = 'product_name,product_name_da,product_name_en,generic_name,brands,product_quantity,product_quantity_unit,categories_tags,nutriments';
+const OFF_CREDIT = 'Product data from Open Food Facts (openfoodfacts.org, ODbL).';
+
+/* ---------- Camera scanner ---------- */
+const loadScript = src => new Promise((res, rej) => {
+  if (window.ZXing) return res();
+  const s = h('script', { src }); s.onload = res; s.onerror = rej; document.head.append(s);
+});
+
+// Returns a function frame -> barcode text ('' when none is seen).
+async function makeReader(video) {
+  if ('BarcodeDetector' in window) {
+    try {
+      const have = await window.BarcodeDetector.getSupportedFormats();
+      const formats = ['ean_13', 'ean_8', 'upc_a', 'upc_e'].filter(f => have.includes(f));
+      if (formats.length) {
+        const d = new window.BarcodeDetector({ formats });
+        return async () => { const r = await d.detect(video); return r.length ? r[0].rawValue : ''; };
+      }
+    } catch { /* fall back to ZXing */ }
+  }
+  await loadScript('js/lib/zxing.min.js');
+  const Z = window.ZXing;
+  const hints = new Map();
+  hints.set(Z.DecodeHintType.POSSIBLE_FORMATS, [Z.BarcodeFormat.EAN_13, Z.BarcodeFormat.EAN_8, Z.BarcodeFormat.UPC_A, Z.BarcodeFormat.UPC_E]);
+  hints.set(Z.DecodeHintType.TRY_HARDER, true);
+  const reader = new Z.MultiFormatReader(); reader.setHints(hints);
+  const cv = document.createElement('canvas'), g = cv.getContext('2d', { willReadFrequently: true });
+  return async () => {
+    const vw = video.videoWidth, vh = video.videoHeight;
+    if (!vw) return '';
+    // the middle band of the picture, where the aiming box is
+    const sh = vh * 0.5, w = Math.min(vw, 960);
+    cv.width = w; cv.height = Math.round(sh * w / vw);
+    g.drawImage(video, 0, (vh - sh) / 2, vw, sh, 0, 0, cv.width, cv.height);
+    try { return reader.decode(new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.HTMLCanvasElementLuminanceSource(cv)))).getText(); } catch { return ''; }
+  };
+}
+
+// Opens the camera; resolves with the barcode digits, or null when closed.
+export function scanSheet() {
+  return new Promise(resolve => {
+    let stream = null, timer = 0, finished = false, closeSheet = () => {};
+    const stop = () => { clearTimeout(timer); if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; };
+    const finish = code => { if (finished) return; finished = true; stop(); resolve(code); closeSheet(); };
+
+    closeSheet = sheet('Scan barcode', b => {
+      const video = h('video', { muted: true, autoplay: true, playsInline: true });
+      video.setAttribute('playsinline', '');
+      const box = h('div', { class: 'scanbox' }, video, h('i', { class: 'aim' }));
+      const msg = h('p', { class: 'muted center' }, 'Starting the camera…');
+      const tools = h('div', { class: 'row gap center-row' });
+      add(b, box, msg, tools,
+        h('button', { class: 'btn ghost block', onclick: () => typeCode(finish) }, 'Type the barcode numbers instead'));
+
+      const fail = text => { box.classList.add('off'); msg.className = 'warnline center'; msg.textContent = text; };
+      (async () => {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return fail('This browser cannot use the camera. Type the barcode numbers instead.');
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } } });
+        } catch (e) {
+          if (nativeVersion() && nativeVersion() < NATIVE_LATEST) return fail('To scan inside the LifeStyle app, install the newest version of the app first: gear icon → About → "Update the Android app". Until then you can type the barcode numbers.');
+          return fail(e && e.name === 'NotAllowedError'
+            ? 'LifeStyle may not use the camera. Allow the camera in your phone\'s settings for this app, then try again. Or type the barcode numbers.'
+            : 'The camera could not start. Close other apps that use the camera and try again, or type the barcode numbers.');
+        }
+        if (finished) return stop();
+        video.srcObject = stream;
+        await video.play().catch(() => {});
+        const track = stream.getVideoTracks()[0];
+        const caps = track.getCapabilities ? track.getCapabilities() : {};
+        if (caps.focusMode && caps.focusMode.includes('continuous')) track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }).catch(() => {});
+        if (caps.torch) {
+          let on = false;
+          const t = h('button', { class: 'chip', onclick: () => { on = !on; track.applyConstraints({ advanced: [{ torch: on }] }).catch(() => {}); t.classList.toggle('on', on); } }, 'Flashlight');
+          tools.append(t);
+        }
+        msg.textContent = 'Point the camera at the barcode on the package.';
+        let read;
+        try { read = await makeReader(video); } catch { return fail('The barcode reader could not load. Type the barcode numbers instead.'); }
+        // the same number twice in a row before accepting it, so a blurry frame can't give a wrong product
+        let last = '';
+        const tick = async () => {
+          if (finished) return;
+          let code = '';
+          try { code = await read(); } catch { /* next frame */ }
+          if (code && /^\d{8,14}$/.test(code)) {
+            if (code === last) { if (navigator.vibrate) navigator.vibrate(60); return finish(code); }
+            last = code;
+          }
+          timer = setTimeout(tick, 120);
+        };
+        tick();
+      })();
+    }, { full: true, onClose: () => { stop(); if (!finished) { finished = true; resolve(null); } } });
+  });
+}
+
+function typeCode(finish) {
+  sheet('Type the barcode', (b, close) => {
+    const inp = h('input', { type: 'text', inputMode: 'numeric', autocomplete: 'off', placeholder: 'e.g. 5701234567890', maxLength: 14 });
+    const go = () => {
+      const code = inp.value.replace(/\D/g, '');
+      if (code.length < 8) return toast('A barcode has 8 or 13 digits (the numbers under the stripes).', 'warn');
+      close(); finish(code);
+    };
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+    add(b, h('p', { class: 'muted' }, 'Type the numbers printed under the stripes.'), inp, h('button', { class: 'btn primary block', onclick: go }, 'Find product'));
+    setTimeout(() => inp.focus(), 250);
+  });
+}
+
+/* ---------- Looking a barcode up ---------- */
+const round = (v, d = 1) => Math.round(v * 10 ** d) / 10 ** d;
+
+// Turns an Open Food Facts product into our fields. Only per-100 g values are used.
+export function fromOff(p) {
+  const n = p.nutriments || {};
+  const get = k => { const v = n[k + '_100g']; return v === '' || v == null || !Number.isFinite(+v) ? null : +v; };
+  const per100g = {};
+  let kcal = get('energy-kcal');
+  if (kcal == null) { const kj = get('energy-kj') ?? get('energy'); if (kj != null) kcal = kj / 4.184; }
+  if (kcal != null) per100g.kcal = Math.round(kcal);
+  const map = { fat: 'fat', satFat: 'saturated-fat', carbs: 'carbohydrates', sugar: 'sugars', fibre: 'fiber', protein: 'proteins', salt: 'salt' };
+  for (const [k, off] of Object.entries(map)) { const v = get(off); if (v != null) per100g[k] = round(v, k === 'salt' ? 2 : 1); }
+  if (per100g.salt == null && get('sodium') != null) per100g.salt = round(get('sodium') * 2.5, 2);
+  const unit = String(p.product_quantity_unit || 'g').toLowerCase(), q = +p.product_quantity;
+  return {
+    name: String(p.product_name_da || p.product_name || p.product_name_en || p.generic_name || '').trim().slice(0, 60),
+    brand: String(p.brands || '').split(',')[0].trim().slice(0, 40),
+    per100g,
+    pack: (unit === 'g' || unit === 'ml') && q > 0 && q <= 5000 ? Math.round(q) : 0,
+    cats: (p.categories_tags || []).map(t => t.replace(/^[a-z]{2}:/, '').replace(/-/g, ' ')),
+  };
+}
+
+// { mine } (already saved), { off } (found online), or { missing | offline | error: true }
+export async function lookupBarcode(code) {
+  const mine = findByBarcode(code);
+  if (mine) return { mine };
+  if (navigator.onLine === false) return { offline: true };
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 10000);
+  try {
+    const r = await fetch(`https://world.openfoodfacts.org/api/v2/product/${code}.json?fields=${OFF_FIELDS}`, { signal: ctl.signal });
+    if (r.status === 404) return { missing: true };
+    if (!r.ok) return { error: true };
+    const j = await r.json();
+    if (j.status !== 1 || !j.product) return { missing: true };
+    return { off: fromOff(j.product) };
+  } catch { return { error: true }; } finally { clearTimeout(t); }
+}
+
+/* ---------- Icons ---------- */
+// A pixel icon that fits the food: from the product's categories (most specific first), then from a
+// matching everyday food (understands Danish names like "skyr"), then from English words in the name.
+export function suggestIcon(name, cats = []) {
+  const ic = data.icons; if (!ic) return '';
+  const fromText = text => {
+    for (const [w, icon] of ic.keywords || []) if (text.includes(w) && ic.icons[icon]) return icon;
+    const words = text.split(/[^a-z]+/);
+    return Object.keys(ic.icons).find(n => words.includes(n) || words.includes(n + 's')) || '';
+  };
+  for (const c of [...cats].reverse()) { const hit = fromText(c.toLowerCase()); if (hit) return hit; }
+  const toks = String(name).toLowerCase().split(/[^a-z0-9æøåé]+/).filter(t => t.length > 3).sort((a, b) => b.length - a.length);
+  for (const t of toks) { const f = searchFoods(t, 3, true).find(x => !x.custom); if (f) return iconNameFor(f); }
+  return fromText(String(name).toLowerCase()) || ic.default;
+}
+
+function pickIcon(current, done) {
+  sheet('Choose icon', (b, close) => {
+    const q = h('input', { type: 'search', placeholder: 'Search icons (in English, e.g. milk)', autocomplete: 'off' });
+    const grid = h('div', { class: 'icongrid' });
+    const names = Object.keys(data.icons.icons).sort();
+    const draw = () => {
+      const t = q.value.trim().toLowerCase();
+      const list = names.filter(n => !t || n.includes(t));
+      grid.replaceChildren(...list.map(n => h('button', { class: 'ic' + (n === current ? ' on' : ''), 'aria-label': n, onclick: () => { close(); done(n); } },
+        h('img', { class: 'px', src: iconUrl(n), alt: '' }), h('small', {}, n))));
+      if (!list.length) grid.append(h('p', { class: 'muted' }, 'No icon with that name.'));
+    };
+    q.addEventListener('input', draw);
+    add(b, q, grid); draw();
+  }, { full: true });
+}
+
+/* ---------- The own-food form ---------- */
+// rec: a saved customFoods record to edit. start: values to begin with (from Open Food Facts).
+// done(row) runs after saving (row = the food) or deleting (row = null); onCancel when closed without saving.
+export function foodForm({ rec = null, start = {}, barcode = '', note = '', onCancel } = {}, done) {
+  const v = rec ? { ...rec, per100g: { ...rec.per100g } } : { name: start.name || '', brand: start.brand || '', per100g: { ...(start.per100g || {}) }, pack: start.pack || 0, barcode, icon: '' };
+  let icon = v.icon || suggestIcon(v.name, start.cats || []), iconChosen = !!v.icon, saved = false;
+  sheet(rec ? 'Edit my food' : 'My own food', (b, close) => {
+    const nm = h('input', { type: 'text', value: v.name, placeholder: 'e.g. Skyr vanilla', maxLength: 60 });
+    const br = h('input', { type: 'text', value: v.brand || '', placeholder: 'Optional, e.g. Arla', maxLength: 40 });
+    const img = h('img', { class: 'px big', alt: '' });
+    const drawIcon = () => { img.src = iconUrl(icon); };
+    nm.addEventListener('change', () => { if (!iconChosen) { icon = suggestIcon(nm.value, start.cats || []); drawIcon(); } });
+    const inputs = {};
+    const lines = LABEL.map(([k, en, da, unit]) => {
+      inputs[k] = numInput(v.per100g[k] ?? '', { 'aria-label': `${en} (${unit} per 100 g)` });
+      return h('label', { class: 'lrow' + (en.startsWith('of which') ? ' sub' : '') },
+        h('span', {}, en, h('small', {}, da)), inputs[k], h('em', {}, unit));
+    });
+    const pack = numInput(v.pack || '', { placeholder: 'optional', 'aria-label': 'Package size in grams' });
+    const warn = h('p', { class: 'warnline' });
+    const codeLine = h('p', { class: 'muted small' });
+    const drawCode = () => { codeLine.textContent = v.barcode ? `Barcode ${v.barcode}` : ''; };
+    const check = () => {
+      const g = k => num(inputs[k].value);
+      const kc = g('kcal'), est = 4 * g('protein') + 4 * g('carbs') + 9 * g('fat') + 2 * g('fibre');
+      let w = '';
+      if (g('satFat') > g('fat') + 0.05) w = 'Saturated fat is part of the fat, so it can\'t be bigger than the fat.';
+      else if (g('sugar') > g('carbs') + 0.05) w = 'Sugars are part of the carbohydrate, so they can\'t be bigger than the carbohydrate.';
+      else if (kc && est > 20 && Math.abs(kc - est) > Math.max(30, est * 0.25)) w = `Check the numbers: the fat, carbs and protein add up to about ${fmt(est)} kcal, not ${fmt(kc)}.` + (kc > est * 3 ? ' Did you type the kJ number? Use the kcal number.' : '');
+      warn.textContent = w;
+    };
+    Object.values(inputs).forEach(i => i.addEventListener('input', check));
+
+    const save = async () => {
+      const name = nm.value.trim();
+      if (!name) return toast('Give the food a name.', 'warn');
+      if (!inputs.kcal.value.trim()) return toast('Type the energy (kcal) from the label.', 'warn');
+      const per100g = {};
+      for (const [k] of LABEL) { const t = inputs[k].value.trim(); if (t !== '') per100g[k] = num(t); } // empty = "no data", not 0
+      const out = { ...(rec || {}), name, brand: br.value.trim(), per100g, pack: Math.round(num(pack.value)) || 0, barcode: v.barcode || '', icon };
+      out.id = await db.put('customFoods', out);
+      const row = customFoodRow(out);
+      const i = data.foods.findIndex(f => f.key === row.key);
+      if (i >= 0) data.foods[i] = row; else data.foods.push(row);
+      data.foodByKey.set(row.key, row);
+      saved = true; close(); toast(rec ? 'Food saved' : `Saved "${name}" to My own foods`);
+      done && done(row);
+    };
+    const del = async () => {
+      if (!await confirmBox(`Delete "${rec.name}" from your own foods? Food you already logged stays in your diary.`)) return;
+      await db.del('customFoods', rec.id);
+      data.foods = data.foods.filter(f => f.key !== 'c:' + rec.id);
+      data.foodByKey.delete('c:' + rec.id);
+      saved = true; close(); toast('Food deleted');
+      done && done(null);
+    };
+    const linkCode = async () => {
+      const code = await scanSheet(); if (!code) return;
+      const other = findByBarcode(code);
+      if (other && (!rec || other.id !== rec.id)) return toast(`That barcode already belongs to "${other.en}".`, 'warn');
+      v.barcode = code; drawCode(); toast('Barcode added. Save to keep it.');
+    };
+
+    drawIcon(); drawCode();
+    add(b,
+      note ? h('p', { class: 'note' }, note) : null,
+      h('div', { class: 'row gap' },
+        h('button', { class: 'iconpick', 'aria-label': 'Change icon', onclick: () => pickIcon(icon, n => { icon = n; iconChosen = true; drawIcon(); }) }, img, h('small', {}, 'Change')),
+        h('div', { class: 'grow' }, h('label', { class: 'field' }, h('span', {}, 'Name'), nm))),
+      h('label', { class: 'field' }, h('span', {}, 'Brand'), br),
+      h('h3', {}, 'Per 100 g (from the label)'),
+      h('div', { class: 'label-box' }, lines),
+      warn,
+      h('label', { class: 'lrow' }, h('span', {}, 'Package size', h('small', {}, 'Nettovægt / Indhold')), pack, h('em', {}, 'g')),
+      codeLine,
+      h('div', { class: 'row gap' },
+        rec ? h('button', { class: 'btn danger', onclick: del }, 'Delete') : null,
+        h('button', { class: 'btn primary grow', onclick: save }, rec ? 'Save' : 'Save food')),
+      v.barcode ? null : h('button', { class: 'link', onclick: linkCode }, 'Add a barcode, so scanning finds this food ›'),
+      start.fromOff ? h('p', { class: 'muted small' }, OFF_CREDIT) : null);
+    check();
+  }, { full: true, onClose: () => { if (!saved && onCancel) onCancel(); } });
+}
+
+/* ---------- Whole flow: scan → find → check/type the numbers ---------- */
+// Resolves with the food row to log, or null.
+export async function scanFood() {
+  const code = await scanSheet();
+  if (!code) return null;
+  const mine = findByBarcode(code);
+  if (mine) return mine;
+  let cancelled = false;
+  const closeBusy = sheet('Looking up', b => add(b,
+    h('p', { class: 'lead center' }, 'Looking up the barcode…'), h('p', { class: 'muted center' }, code)), { onClose: () => { cancelled = true; } });
+  const r = await lookupBarcode(code);
+  if (cancelled) return null;
+  closeBusy();
+  let start = {}, note;
+  if (r.off) {
+    start = { ...r.off, fromOff: true };
+    const has = Object.keys(r.off.per100g).length;
+    note = has ? `Found${r.off.name ? ` "${r.off.name}"` : ''}. Check the numbers against the label on the package, fix any that are wrong, then save.`
+      : `Found${r.off.name ? ` "${r.off.name}"` : ' the product'}, but without nutrition numbers. Type them from the label (per 100 g).`;
+  } else if (r.offline) note = 'No internet right now, so the barcode can\'t be looked up. Type the numbers from the label (per 100 g). Next time you scan it, it is found straight away.';
+  else if (r.error) note = 'The product database didn\'t answer. Type the numbers from the label (per 100 g), or close this and scan again later.';
+  else note = 'This product isn\'t in the database yet. Type the numbers from the label (per 100 g) once. Next time you scan it, it is found straight away.';
+  return new Promise(res => foodForm({ start, barcode: code, note, onCancel: () => res(null) }, row => res(row)));
+}
+
+// Edit a saved own food (by its food row).
+export async function editOwnFood(row, done) {
+  const rec = await db.get('customFoods', row.id);
+  if (!rec) return toast('This food was deleted.', 'warn');
+  foodForm({ rec }, done);
+}

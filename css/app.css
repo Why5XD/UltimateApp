@@ -310,3 +310,36 @@ img.draw { background: #fff; }
 [data-style="logbook"] .ex-title { font-family: 'Caveat', cursive; font-size: 32px; }
 [data-style="logbook"] .anim, [data-style="logbook"] .draw-pair figure, [data-style="logbook"] .thumb { border-radius: 4px; border: 1px solid var(--line); }
 [data-style="logbook"] img.draw { background: #fffdf6; }
+
+/* ---------- Barcode scanner + own-food form (0.8.0) ---------- */
+.searchrow { display: flex; gap: 8px; align-items: stretch; }
+.searchrow input { flex: 1; min-width: 0; }
+.scanbtn { flex: none; display: flex; align-items: center; gap: 6px; padding: 0 14px; border-radius: 14px; background: var(--primary); color: var(--primary-ink); font-weight: 650; font-size: 14px; }
+.scanbtn svg { width: 20px; height: 20px; }
+.scanbox { position: relative; width: 100%; aspect-ratio: 4 / 3; max-height: 52vh; border-radius: 18px; overflow: hidden; background: #000; }
+.scanbox video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.scanbox .aim { position: absolute; left: 9%; right: 9%; top: 30%; height: 40%; border: 3px solid #fff; border-radius: 14px; box-shadow: 0 0 0 999px #00000059; }
+.scanbox .aim::after { content: ''; position: absolute; left: 6%; right: 6%; top: 50%; height: 2px; background: #ff4d4d; box-shadow: 0 0 8px #ff4d4d; animation: scanline 1.6s ease-in-out infinite alternate; }
+@keyframes scanline { from { transform: translateY(-34px); } to { transform: translateY(34px); } }
+@media (prefers-reduced-motion: reduce) { .scanbox .aim::after { animation: none; } }
+.scanbox.off { aspect-ratio: 4 / 1.2; } .scanbox.off .aim { display: none; }
+.center { text-align: center; } .center-row { justify-content: center; margin: 4px 0; }
+.note { background: var(--acc-soft); color: var(--ink); border-radius: 14px; padding: 10px 12px; font-size: 14px; margin: 0 0 10px; }
+.warnline { color: var(--warn); font-size: 13.5px; margin: 6px 0; } .warnline:empty { display: none; }
+.label-box { border: 1.5px solid var(--ink); border-radius: 12px; padding: 4px 12px; }
+.lrow { display: grid; grid-template-columns: 1fr 92px 34px; align-items: center; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--line); }
+.label-box .lrow:last-child { border-bottom: 0; }
+.lrow > span { font-weight: 600; font-size: 14.5px; line-height: 1.2; }
+.lrow > span small { display: block; font-weight: 400; font-size: 12px; color: var(--dim); }
+.lrow.sub > span { padding-left: 14px; font-weight: 400; }
+.lrow input { text-align: right; padding: 8px 10px; min-height: 40px; }
+.lrow em { font-style: normal; color: var(--dim); font-size: 13px; }
+.label-box + .warnline + .lrow, .warnline + .lrow { border-bottom: 0; margin-top: 4px; }
+.px.big { width: 48px; height: 48px; }
+.iconpick { flex: none; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px; border-radius: 14px; background: var(--card2); align-self: flex-end; margin-bottom: 10px; }
+.iconpick small { font-size: 11px; color: var(--acc); font-weight: 600; }
+.icongrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 6px; margin-top: 10px; }
+.icongrid .ic { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 2px 6px; border-radius: 12px; background: var(--card2); min-width: 0; }
+.icongrid .ic.on { outline: 2px solid var(--acc); }
+.icongrid .ic small { font-size: 10.5px; color: var(--dim); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+[data-style="logbook"] .scanbtn, [data-style="logbook"] .note, [data-style="logbook"] .label-box, [data-style="logbook"] .iconpick, [data-style="logbook"] .icongrid .ic { border-radius: 4px; }

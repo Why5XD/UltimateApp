@@ -40,6 +40,12 @@ phone's data is tied to the web address and database name, so never rename those
   Screenshots of 0.5.0: `docs/app-0.5-light.jpg`, `docs/app-0.5-dark.jpg`.
 - **Food search:** shows a short "everyday foods" list by default (what Danes normally buy), with an
   "All foods" switch for the full Frida database and an automatic fallback when nothing matches.
+- **Barcode scanner (owner's choices, 0.8.0):** Add food → "Scan". Camera reads EAN/UPC (phone's
+  BarcodeDetector, else bundled ZXing `js/lib/zxing.min.js`, Apache 2.0) → own foods first (offline) → Open
+  Food Facts API (ODbL, credited; only the barcode is sent) → form to check/type the Danish label lines per
+  100 g (Energi kcal, Fedt, heraf mættede, Kulhydrat, heraf sukkerarter, Kostfibre, Protein, Salt) + package
+  size + suggested pixel icon (changeable) → saved in `customFoods` with `barcode`, `brand`, `icon`, `pack` →
+  amount in grams with ½/1 package buttons. Not found = type once, barcode remembered. Empty field = no data.
 - **Exercise animations:** the two drawings loop as an animation (tap to pause). They are "muscle relaxed"/"muscle tensed", NOT reliably start/end (squat: relaxed = bottom), so never label them start/end. Only exercises with
   two drawings can animate; the rest show the muscle diagram.
 - The owner is not a programmer: explain in plain language; give how-to steps for Android (or
@@ -71,7 +77,7 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.7.1)
+## The app (version 0.8.0)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.
@@ -80,6 +86,7 @@ Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `js/view-progress.js` (+ weigh-in, first-launch goals), `view-food.js`, `view-train.js`, `view-settings.js`;
   `js/app.js` = shell (tabs, theme, running-workout bar, rest timer, updates, widget actions).
 - After an update the app shows "LifeStyle updated to version X" once (setting `seenVersion`).
+- `js/scan.js` — barcode scanner, Open Food Facts lookup, own-food form, icon picker.
 - `js/native.js` — bridge to the Android app (`window.LifeStyleNative`); does nothing in a normal browser.
 
 ### Android app + home-screen widgets (since 0.7.0)
@@ -96,6 +103,9 @@ About, hidden inside the app); data moved over once with Export/Import backup (W
 - Build: `android/build.sh` (no Gradle; aapt2/javac/d8/apksigner). SDK at `$ANDROID_SDK` (default
   `/home/user/android-sdk`, NOT kept between sessions: install cmdline-tools then
   `sdkmanager "platforms;android-34" "build-tools;34.0.0"`; needs a JDK 17+). Java 8 syntax only (no lambdas).
+- Android app version is 1.1 (versionCode 2: camera permission for the scanner + download links open the
+  browser). `NATIVE_LATEST` in `js/native.js` = latest versionCode; older apps get an "Update the Android app"
+  button in Settings → About (links to github.com/.../raw/main/download/LifeStyle.apk, opens in the browser).
 - Widget/native changes need a new APK: bump `versionCode` in `android/version.properties`, run build.sh,
   commit `download/LifeStyle.apk`, and tell the owner to download + install it over the old one.
 - Signing key `android/lifestyle.jks` is NOT committed (gitignored; the owner was sent a copy to keep). The same
