@@ -19,7 +19,7 @@ const reduceMotion = () => window.matchMedia && window.matchMedia('(prefers-redu
 // so they are not labelled start/end.
 // Tap to pause. With "reduce motion" switched on in the phone settings, both positions show side by side.
 function animation(ex, { small = false } = {}) {
-  if (ex.drawings.length < 2 && ex.stick) return stickAnimation(ex, small);
+  if (!ex.drawings.length && ex.stick) return stickAnimation(ex, small); // one drawing = still picture (shown by the caller)
   if (ex.drawings.length < 2) return null;
   if (reduceMotion() && !small) return h('div', { class: 'draw-pair' }, ex.drawings.map((d, i) => h('figure', {}, h('img', { class: 'draw', src: d, alt: `${ex.name}, position ${i + 1}` }), h('figcaption', {}, `Position ${i + 1}`))));
   const box = h('div', { class: 'anim' + (small ? ' small' : ''), role: 'img', 'aria-label': `${ex.name}, animated between its two positions` },

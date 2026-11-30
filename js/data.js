@@ -43,7 +43,7 @@ function equipmentClass(s) {
 const normName = s => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
 export async function loadData() {
-  const [foods, everyday, drawn, extra, mm, icons, customFoods, customEx] = await Promise.all([
+  const [foods, everyday, drawn, extra, mm, icons, customFoods, customEx, extraDrawings] = await Promise.all([
     getJson('data/foods/foods.json', { foods: [], units: {}, source: '' }),
     getJson('data/foods/everyday.json', { foods: [], categories: [] }),
     getJson('data/exercises/exercises-drawn.json', []),
@@ -51,6 +51,7 @@ export async function loadData() {
     getJson('data/muscle-map/muscle-map.json', null),
     getJson('data/food-icons.json', null),
     db.all('customFoods'), db.all('customExercises'),
+    getJson('data/exercises/extra-drawings.json', {}), // Everkinetic drawings matched by hand to exercises-extra (tools/exercises)
   ]);
   data.foodSource = foods.source; data.units = foods.units;
   data.foods = foods.foods.map(f => ({ key: 'f:' + f.id, en: f.en, da: f.da, group: f.group, common: f.common, n: f.per100g, s: (f.en + ' | ' + f.da).toLowerCase() }));
@@ -88,8 +89,9 @@ export async function loadData() {
   }
   for (const e of extra) {
     if (seen.has(normName(e.name)) || e.category === 'stretching') continue;
-    // no drawing: an animated stick figure (js/stick.js) shows the movement instead
-    list.push({ id: 'x:' + e.id, name: e.name, primary: muscleKeys(e.primaryMuscles), secondary: muscleKeys(e.secondaryMuscles), equipment: equipmentClass(e.equipment), steps: e.instructions, tips: [], drawings: [], stick: stickSpec(e), stickMuscles: e.primaryMuscles || [] });
+    // drawing matched from Everkinetic's unnamed groups, else an animated stick figure (js/stick.js) for now
+    const dr = (extraDrawings[e.id] || []).map(d => 'data/exercises/drawings/' + d);
+    list.push({ id: 'x:' + e.id, name: e.name, primary: muscleKeys(e.primaryMuscles), secondary: muscleKeys(e.secondaryMuscles), equipment: equipmentClass(e.equipment), steps: e.instructions, tips: [], drawings: dr, stick: stickSpec(e), stickMuscles: e.primaryMuscles || [] });
   }
   for (const c of customEx) list.push(customExRow(c));
   // drawn exercises first, then alphabetical

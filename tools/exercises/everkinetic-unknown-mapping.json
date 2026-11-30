@@ -1,0 +1,1627 @@
+[
+ {
+  "group": "279",
+  "files": [
+   "279a.svg.png",
+   "279b.svg.png"
+  ],
+  "use": [
+   "279a.svg.png",
+   "279b.svg.png"
+  ],
+  "what": "Barbell deadlift (conventional, from the floor)",
+  "match": "Barbell_Deadlift",
+  "matchName": "Barbell Deadlift",
+  "confidence": "high",
+  "note": "",
+  "alreadyDrawn": "Barbell Dead Lifts"
+ },
+ {
+  "group": "285",
+  "files": [
+   "285a.svg.png",
+   "285b.svg.png",
+   "285c.svg.png"
+  ],
+  "use": [
+   "285a.svg.png",
+   "285b.svg.png"
+  ],
+  "what": "Alternating kettlebell row (two kettlebells, one rows at a time)",
+  "match": "Alternating_Kettlebell_Row",
+  "matchName": "Alternating Kettlebell Row",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "group": "293",
+  "files": [
+   "293a.svg.png",
+   "293b.svg.png",
+   "293c.svg.png",
+   "293d.svg.png"
+  ],
+  "use": [
+   "293b.svg.png",
+   "293d.svg.png"
+  ],
+  "what": "Barbell hang clean (bar at knees -> caught on the shoulders, standing)",
+  "match": "Hang_Clean",
+  "matchName": "Hang Clean",
+  "confidence": "medium",
+  "note": "Start height is around the knee; could also be \"Hang Clean - Below the Knees\"."
+ },
+ {
+  "group": "300",
+  "files": [
+   "300a.svg.png",
+   "300b.svg.png"
+  ],
+  "use": [
+   "300a.svg.png",
+   "300b.svg.png"
+  ],
+  "what": "Foam roller under the upper back (lying on back, hands behind head)",
+  "match": "Rhomboids-SMR",
+  "matchName": "Rhomboids-SMR",
+  "confidence": "low",
+  "note": "Upper/middle-back foam rolling; the listed instructions cross the arms in front instead of hands behind head. No exact match."
+ },
+ {
+  "group": "313",
+  "files": [
+   "313a.svg.png",
+   "313b.svg.png",
+   "313c.svg.png",
+   "313d.svg.png"
+  ],
+  "use": [
+   "313a.svg.png",
+   "313c.svg.png"
+  ],
+  "what": "Barbell hang snatch (bar at knee height -> caught overhead in a squat)",
+  "match": "Hang_Snatch",
+  "matchName": "Hang Snatch",
+  "confidence": "medium",
+  "note": "Bar starts around knee height; could be \"Hang Snatch - Below Knees\" or \"Snatch from Blocks\"."
+ },
+ {
+  "group": "318",
+  "files": [
+   "318a.svg.png",
+   "318b.svg.png"
+  ],
+  "use": [
+   "318a.svg.png",
+   "318b.svg.png"
+  ],
+  "what": "Standing side leg swing holding a chair (leg crosses in front, then swings out)",
+  "match": "Side_Leg_Raises",
+  "matchName": "Side Leg Raises",
+  "confidence": "high",
+  "note": "Instructions match exactly (chair, swing out, cross the other leg)."
+ },
+ {
+  "group": "320",
+  "files": [
+   "320a.svg.png",
+   "320b.svg.png",
+   "320c.svg.png",
+   "320d.svg.png"
+  ],
+  "use": [
+   "320a.svg.png",
+   "320c.svg.png"
+  ],
+  "what": "Barbell snatch from the floor (caught in a full overhead squat)",
+  "match": "Snatch",
+  "matchName": "Snatch",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "group": "327",
+  "files": [
+   "327a.svg.png",
+   "327b.svg.png"
+  ],
+  "use": [
+   "327a.svg.png",
+   "327b.svg.png"
+  ],
+  "what": "Cable face pull with rope (high pulley, pulled to the face, elbows high)",
+  "match": "Face_Pull",
+  "matchName": "Face Pull",
+  "confidence": "medium",
+  "note": "Seen from behind; arms finish beside the head with elbows high and wide."
+ },
+ {
+  "group": "334",
+  "files": [
+   "334a.svg.png",
+   "334b.svg.png"
+  ],
+  "use": [
+   "334a.svg.png",
+   "334b.svg.png"
+  ],
+  "what": "One-arm kettlebell swing (swung up to above head height)",
+  "match": "One-Arm_Kettlebell_Swings",
+  "matchName": "One-Arm Kettlebell Swings",
+  "confidence": "medium",
+  "note": "Arm ends straight and diagonal with the bell hanging from the hand (swing), not locked out vertically (snatch = group 377). The matched entry has no instructions."
+ },
+ {
+  "group": "340",
+  "files": [
+   "340a.svg.png",
+   "340b.svg.png"
+  ],
+  "use": [
+   "340a.svg.png",
+   "340b.svg.png"
+  ],
+  "what": "Double kettlebell split jerk (two bells from shoulders to overhead into a split lunge)",
+  "match": "Double_Kettlebell_Jerk",
+  "matchName": "Double Kettlebell Jerk",
+  "confidence": "low",
+  "note": "Neither double-kettlebell jerk entry mentions the split stance; could also be Two-Arm_Kettlebell_Jerk."
+ },
+ {
+  "group": "343",
+  "files": [
+   "343a.svg.png",
+   "343b.svg.png"
+  ],
+  "use": [
+   "343a.svg.png",
+   "343b.svg.png"
+  ],
+  "what": "Seated kettlebell press on the floor (one arm, legs spread, free arm out)",
+  "match": "Kettlebell_Seated_Press",
+  "matchName": "Kettlebell Seated Press",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "group": "344",
+  "files": [
+   "344a.svg.png",
+   "344b.svg.png",
+   "344c.svg.png"
+  ],
+  "use": [
+   "344b.svg.png",
+   "344c.svg.png"
+  ],
+  "what": "Double kettlebell snatch (both bells between the legs -> both locked out overhead)",
+  "match": "Double_Kettlebell_Snatch",
+  "matchName": "Double Kettlebell Snatch",
+  "confidence": "high",
+  "note": "Frame a is just standing holding the bells."
+ },
+ {
+  "group": "345",
+  "files": [
+   "345a.svg.png",
+   "345b.svg.png"
+  ],
+  "use": [
+   "345b.svg.png",
+   "345a.svg.png"
+  ],
+  "what": "One-arm kettlebell press with elbow out to the side (front view)",
+  "match": "One-Arm_Kettlebell_Para_Press",
+  "matchName": "One-Arm Kettlebell Para Press",
+  "confidence": "medium",
+  "note": "Rack has the elbow pointing out to the side, palm forward, which is the \"para press\". 404 and 388 are similar one-arm presses."
+ },
+ {
+  "group": "351",
+  "files": [
+   "351a.svg.png",
+   "351b.svg.png"
+  ],
+  "use": [
+   "351a.svg.png",
+   "351b.svg.png"
+  ],
+  "what": "Front squat holding two kettlebells at the shoulders",
+  "match": "Front_Squats_With_Two_Kettlebells",
+  "matchName": "Front Squats With Two Kettlebells",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "group": "353",
+  "files": [
+   "353a.svg.png",
+   "353b.svg.png",
+   "353c.svg.png",
+   "353d.svg.png"
+  ],
+  "use": [
+   "353a.svg.png",
+   "353d.svg.png"
+  ],
+  "what": "One-arm kettlebell jerk (dip, drive, re-dip under the bell, stand)",
+  "match": "One-Arm_Kettlebell_Jerk",
+  "matchName": "One-Arm Kettlebell Jerk",
+  "confidence": "high",
+  "note": "Frame c shows the receiving squat, which the instructions describe."
+ },
+ {
+  "group": "354",
+  "files": [
+   "354a.svg.png",
+   "354b.svg.png",
+   "354c.svg.png"
+  ],
+  "use": [
+   "354a.svg.png",
+   "354b.svg.png"
+  ],
+  "what": "Alternating kettlebell hang clean (two bells, clean one at a time from a hang)",
+  "match": "Alternating_Hang_Clean",
+  "matchName": "Alternating Hang Clean",
+  "confidence": "medium",
+  "note": "Starts with both bells hanging; group 437 (one up while the other goes down) fits Double_Kettlebell_Alternating_Hang_Clean. The two entries are very similar."
+ },
+ {
+  "group": "361",
+  "files": [
+   "361a.svg.png",
+   "361b.svg.png"
+  ],
+  "use": [
+   "361a.svg.png",
+   "361b.svg.png"
+  ],
+  "what": "One-arm kettlebell row (staggered stance, free hand on knee)",
+  "match": "One-Arm_Kettlebell_Row",
+  "matchName": "One-Arm Kettlebell Row",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "group": "362",
+  "files": [
+   "362a.svg.png",
+   "362b.svg.png",
+   "362c.svg.png"
+  ],
+  "use": [
+   "362a.svg.png",
+   "362c.svg.png"
+  ],
+  "what": "One-arm open-palm kettlebell clean (bell flips and lands in the open palm)",
+  "match": "One-Arm_Open_Palm_Kettlebell_Clean",
+  "matchName": "One-Arm Open Palm Kettlebell Clean",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "group": "364",
+  "files": [
+   "364a.svg.png",
+   "364b.svg.png"
+  ],
+  "use": [
+   "364a.svg.png",
+   "364b.svg.png"
+  ],
+  "what": "Seated kettlebell press seen from behind (free arm out to the side)",
+  "match": "Kettlebell_Seated_Press",
+  "matchName": "Kettlebell Seated Press",
+  "confidence": "low",
+  "note": "Looks like the back view of group 343 (same pose, free arm out); the leg position is hard to read. Could also be part of a bent press."
+ },
+ {
+  "group": "370",
+  "files": [
+   "370a.svg.png",
+   "370b.svg.png"
+  ],
+  "use": [
+   "370a.svg.png",
+   "370b.svg.png"
+  ],
+  "what": "Kettlebell windmill, free hand behind the back (small side bend)",
+  "match": "Advanced_Kettlebell_Windmill",
+  "matchName": "Advanced Kettlebell Windmill",
+  "confidence": "medium",
+  "note": "Free arm is hidden behind the back, which is what the \"advanced\" version says; the bend shown is shallow."
+ },
+ {
+  "group": "377",
+  "files": [
+   "377a.svg.png",
+   "377b.svg.png",
+   "377c.svg.png"
+  ],
+  "use": [
+   "377b.svg.png",
+   "377c.svg.png"
+  ],
+  "what": "One-arm kettlebell snatch (swing between the legs -> locked out overhead)",
+  "match": "One-Arm_Kettlebell_Snatch",
+  "matchName": "One-Arm Kettlebell Snatch",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "group": "379",
+  "files": [
+   "379a.svg.png",
+   "379b.svg.png"
+  ],
+  "use": [
+   "379a.svg.png",
+   "379b.svg.png"
+  ],
+  "what": "Two-arm kettlebell row (both bells rowed together)",
+  "match": "Two-Arm_Kettlebell_Row",
+  "matchName": "Two-Arm Kettlebell Row",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "group": "381",
+  "files": [
+   "381a.svg.png",
+   "381b.svg.png",
+   "381c.svg.png"
+  ],
+  "use": [
+   "381a.svg.png",
+   "381c.svg.png"
+  ],
+  "what": "One-arm kettlebell split jerk (shoulder -> overhead into a split lunge)",
+  "match": "One-Arm_Kettlebell_Split_Jerk",
+  "matchName": "One-Arm Kettlebell Split Jerk",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "group": "383",
+  "files": [
+   "383a.svg.png",
+   "383b.svg.png"
+  ],
+  "use": [
+   "383a.svg.png",
+   "383b.svg.png"
+  ],
+  "what": "Kettlebell pistol squat (one-leg squat holding the bell by the horns)",
+  "match": "Kettlebell_Pistol_Squat",
+  "matchName": "Kettlebell Pistol Squat",
+  "confidence": "high",
+  "note": "Free leg is held straight forward off the floor."
+ },
+ {
+  "group": "384",
+  "files": [
+   "384a.svg.png",
+   "384b.svg.png"
+  ],
+  "use": [
+   "384a.svg.png",
+   "384b.svg.png"
+  ],
+  "what": "One-arm kettlebell floor press (lying, legs straight)",
+  "match": "One-Arm_Kettlebell_Floor_Press",
+  "matchName": "One-Arm Kettlebell Floor Press",
+  "confidence": "high",
+  "note": "Legs are straight, so not the leg-over or extended-range versions."
+ },
+ {
+  "group": "386",
+  "files": [
+   "386a.svg.png",
+   "386b.svg.png"
+  ],
+  "use": [
+   "386a.svg.png",
+   "386b.svg.png"
+  ],
+  "what": "Two-arm kettlebell clean (both bells from between the legs to the shoulders)",
+  "match": "Two-Arm_Kettlebell_Clean",
+  "matchName": "Two-Arm Kettlebell Clean",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "group": "388",
+  "files": [
+   "388a.svg.png",
+   "388b.svg.png"
+  ],
+  "use": [
+   "388a.svg.png",
+   "388b.svg.png"
+  ],
+  "what": "One-arm kettlebell overhead press (side view, no dip)",
+  "match": "One-Arm_Kettlebell_Military_Press_To_The_Side",
+  "matchName": "One-Arm Kettlebell Military Press To The Side",
+  "confidence": "low",
+  "note": "Plain one-arm press; same idea as 404 (front view). Could equally be Kettlebell_Arnold_Press - the drawing cannot show the wrist turn."
+ },
+ {
+  "group": "391",
+  "files": [
+   "391a.svg.png",
+   "391b.svg.png",
+   "391c.svg.png"
+  ],
+  "use": [
+   "391b.svg.png",
+   "391c.svg.png"
+  ],
+  "what": "One-arm kettlebell clean (hang -> swing back -> rack at shoulder)",
+  "match": "One-Arm_Kettlebell_Clean",
+  "matchName": "One-Arm Kettlebell Clean",
+  "confidence": "medium",
+  "note": "Drawings are practically the same as group 485; the two could be swapped (485 matched to Kettlebell_Hang_Clean)."
+ },
+ {
+  "group": "396",
+  "files": [
+   "396a.svg.png",
+   "396b.svg.png",
+   "396c.svg.png"
+  ],
+  "use": [
+   "396b.svg.png",
+   "396c.svg.png"
+  ],
+  "what": "One-arm kettlebell split snatch (swing -> overhead into a split lunge)",
+  "match": "One-Arm_Kettlebell_Split_Snatch",
+  "matchName": "One-Arm Kettlebell Split Snatch",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "group": "398",
+  "files": [
+   "398a.svg.png",
+   "398b.svg.png",
+   "398c.svg.png"
+  ],
+  "use": [
+   "398a.svg.png",
+   "398c.svg.png"
+  ],
+  "what": "One-arm kettlebell push press (small dip, then drive overhead, no re-dip)",
+  "match": "One-Arm_Kettlebell_Push_Press",
+  "matchName": "One-Arm Kettlebell Push Press",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "group": "404",
+  "files": [
+   "404a.svg.png",
+   "404b.svg.png"
+  ],
+  "use": [
+   "404a.svg.png",
+   "404b.svg.png"
+  ],
+  "what": "One-arm kettlebell overhead press, elbow tucked (front view)",
+  "match": "One-Arm_Kettlebell_Military_Press_To_The_Side",
+  "matchName": "One-Arm Kettlebell Military Press To The Side",
+  "confidence": "medium",
+  "note": "Strict press from a palm-in rack; see 345 (para press) and 388."
+ },
+ {
+  "group": "405",
+  "files": [
+   "405a.svg.png",
+   "405b.svg.png"
+  ],
+  "use": [
+   "405a.svg.png",
+   "405b.svg.png"
+  ],
+  "what": "Two kettlebells held at the shoulders, elbows out (no movement shown)",
+  "match": "Two-Arm_Kettlebell_Military_Press",
+  "matchName": "Two-Arm Kettlebell Military Press",
+  "confidence": "low",
+  "note": "The two frames are almost pixel-identical (start position only), so they cannot show a movement. Best left out."
+ },
+ {
+  "group": "408",
+  "files": [
+   "408a.svg.png",
+   "408b.svg.png"
+  ],
+  "use": [
+   "408a.svg.png",
+   "408b.svg.png"
+  ],
+  "what": "Two-kettlebell overhead press (both bells from the shoulders to overhead)",
+  "match": "Two-Arm_Kettlebell_Military_Press",
+  "matchName": "Two-Arm Kettlebell Military Press",
+  "confidence": "medium",
+  "note": "No dip is drawn so a strict press fits best; 414 is a near-identical drawing."
+ },
+ {
+  "group": "413",
+  "files": [
+   "413a.svg.png",
+   "413b.svg.png",
+   "413c.svg.png"
+  ],
+  "use": [
+   "413a.svg.png",
+   "413b.svg.png"
+  ],
+  "what": "Alternating two-kettlebell press (side view: both racked, then one up, then the other)",
+  "match": "Alternating_Kettlebell_Press",
+  "matchName": "Alternating Kettlebell Press",
+  "confidence": "medium",
+  "note": "Kettlebell_Seesaw_Press is essentially the same movement; 439 is the front view of the same thing."
+ },
+ {
+  "group": "414",
+  "files": [
+   "414a.svg.png",
+   "414b.svg.png"
+  ],
+  "use": [
+   "414a.svg.png",
+   "414b.svg.png"
+  ],
+  "what": "Two-kettlebell overhead press (near-identical redraw of 408)",
+  "match": "Double_Kettlebell_Push_Press",
+  "matchName": "Double Kettlebell Push Press",
+  "confidence": "low",
+  "note": "Same pictures as 408 with no dip drawn; assigned to the double push press only because 408 already took the strict press. Could be any double press/jerk."
+ },
+ {
+  "group": "415",
+  "files": [
+   "415a.svg.png",
+   "415b.svg.png"
+  ],
+  "use": [
+   "415a.svg.png",
+   "415b.svg.png"
+  ],
+  "what": "One-arm overhead kettlebell squat",
+  "match": "One-Arm_Overhead_Kettlebell_Squats",
+  "matchName": "One-Arm Overhead Kettlebell Squats",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "group": "417",
+  "files": [
+   "417a.svg.png",
+   "417b.svg.png",
+   "417c.svg.png",
+   "417d.svg.png"
+  ],
+  "use": [
+   "417a.svg.png",
+   "417d.svg.png"
+  ],
+  "what": "Kettlebell Turkish get-up, squat style (lying -> sitting -> squat -> standing)",
+  "match": "Kettlebell_Turkish_Get-Up_Squat_style",
+  "matchName": "Kettlebell Turkish Get-Up (Squat style)",
+  "confidence": "high",
+  "note": "Frame c shows the feet-under squat transition."
+ },
+ {
+  "group": "418",
+  "files": [
+   "418a.svg.png",
+   "418b.svg.png",
+   "418c.svg.png"
+  ],
+  "use": [
+   "418a.svg.png",
+   "418c.svg.png"
+  ],
+  "what": "Kettlebell bottoms-up clean from the hang (bell held upside down at the shoulder)",
+  "match": "Bottoms-Up_Clean_From_The_Hang_Position",
+  "matchName": "Bottoms-Up Clean From The Hang Position",
+  "confidence": "medium",
+  "note": ""
+ },
+ {
+  "group": "420",
+  "files": [
+   "420a.svg.png",
+   "420b.svg.png"
+  ],
+  "use": [
+   "420a.svg.png",
+   "420b.svg.png"
+  ],
+  "what": "Kettlebell sumo high pull (wide stance, bell pulled to the chest, elbows high)",
+  "match": "Kettlebell_Sumo_High_Pull",
+  "matchName": "Kettlebell Sumo High Pull",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "group": "422",
+  "files": [
+   "422a.svg.png",
+   "422b.svg.png",
+   "422c.svg.png",
+   "422d.svg.png"
+  ],
+  "use": [
+   "422a.svg.png",
+   "422d.svg.png"
+  ],
+  "what": "Kettlebell Turkish get-up, lunge style (lying -> sitting -> kneeling lunge -> standing)",
+  "match": "Kettlebell_Turkish_Get-Up_Lunge_style",
+  "matchName": "Kettlebell Turkish Get-Up (Lunge style)",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "group": "428",
+  "files": [
+   "428a.svg.png",
+   "428b.svg.png"
+  ],
+  "use": [
+   "428a.svg.png",
+   "428b.svg.png"
+  ],
+  "what": "Double kettlebell windmill (one bell overhead, other bell lowered toward the floor)",
+  "match": "Double_Kettlebell_Windmill",
+  "matchName": "Double Kettlebell Windmill",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "group": "430",
+  "files": [
+   "430a.svg.png",
+   "430b.svg.png",
+   "430c.svg.png"
+  ],
+  "use": [
+   "430a.svg.png",
+   "430c.svg.png"
+  ],
+  "what": "Two-hand open-palm kettlebell clean (high pull, bell caught in both palms at the chest)",
+  "match": "Open_Palm_Kettlebell_Clean",
+  "matchName": "Open Palm Kettlebell Clean",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "group": "435",
+  "files": [
+   "435a.svg.png",
+   "435b.svg.png",
+   "435c.svg.png",
+   "435d.svg.png",
+   "435e.svg.png"
+  ],
+  "use": [
+   "435a.svg.png",
+   "435e.svg.png"
+  ],
+  "what": "Kettlebell figure 8 (bell passed around the legs, bent over)",
+  "match": "Kettlebell_Figure_8",
+  "matchName": "Kettlebell Figure 8",
+  "confidence": "high",
+  "note": "5 positions; a and e show the bell on opposite sides."
+ },
+ {
+  "group": "437",
+  "files": [
+   "437a.svg.png",
+   "437b.svg.png"
+  ],
+  "use": [
+   "437a.svg.png",
+   "437b.svg.png"
+  ],
+  "what": "Double kettlebell alternating hang clean (one bell up while the other drops)",
+  "match": "Double_Kettlebell_Alternating_Hang_Clean",
+  "matchName": "Double Kettlebell Alternating Hang Clean",
+  "confidence": "medium",
+  "note": "See 354; the two entries are near-identical."
+ },
+ {
+  "group": "439",
+  "files": [
+   "439a.svg.png",
+   "439b.svg.png",
+   "439c.svg.png"
+  ],
+  "use": [
+   "439b.svg.png",
+   "439c.svg.png"
+  ],
+  "what": "Alternating two-kettlebell press (front view)",
+  "match": "Kettlebell_Seesaw_Press",
+  "matchName": "Kettlebell Seesaw Press",
+  "confidence": "medium",
+  "note": "Same movement as 413; the two entries (Seesaw / Alternating press) are interchangeable."
+ },
+ {
+  "group": "440",
+  "files": [
+   "440a.svg.png",
+   "440b.svg.png",
+   "440c.svg.png"
+  ],
+  "use": [
+   "440a.svg.png",
+   "440b.svg.png"
+  ],
+  "what": "Alternating kettlebell floor press (lying, both bells up, one lowered at a time)",
+  "match": "Alternating_Floor_Press",
+  "matchName": "Alternating Floor Press",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "group": "443",
+  "files": [
+   "443a.svg.png",
+   "443b.svg.png",
+   "443c.svg.png",
+   "443d.svg.png"
+  ],
+  "use": [
+   "443a.svg.png",
+   "443d.svg.png"
+  ],
+  "what": "One-arm kettlebell clean and jerk (hang -> rack -> split jerk -> stand)",
+  "match": "One-Arm_Kettlebell_Clean_and_Jerk",
+  "matchName": "One-Arm Kettlebell Clean and Jerk",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "group": "444",
+  "files": [
+   "444a.svg.png",
+   "444b.svg.png"
+  ],
+  "use": [
+   "444a.svg.png",
+   "444b.svg.png"
+  ],
+  "what": "Kettlebell push-up switching sides (one hand on the bell)",
+  "match": "Plyo_Kettlebell_Pushups",
+  "matchName": "Plyo Kettlebell Pushups",
+  "confidence": "medium",
+  "note": "The second frame hides the bell; matches the side-to-side switch."
+ },
+ {
+  "group": "465",
+  "files": [
+   "465a.svg.png",
+   "465b.svg.png",
+   "465c.svg.png"
+  ],
+  "use": [
+   "465a.svg.png",
+   "465b.svg.png"
+  ],
+  "what": "Kettlebell windmill (press overhead, then bend sideways reaching the floor)",
+  "match": "Kettlebell_Windmill",
+  "matchName": "Kettlebell Windmill",
+  "confidence": "medium",
+  "note": "Starts from the rack, as the instructions describe."
+ },
+ {
+  "group": "473",
+  "files": [
+   "473a.svg.png",
+   "473b.svg.png"
+  ],
+  "use": [
+   "473a.svg.png",
+   "473b.svg.png"
+  ],
+  "what": "Goblet squat (kettlebell held by the horns at the chest)",
+  "match": "Goblet_Squat",
+  "matchName": "Goblet Squat",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "group": "479",
+  "files": [
+   "479.svg.png"
+  ],
+  "use": [
+   "479.svg.png"
+  ],
+  "what": "Inline/roller skating (single picture)",
+  "match": "Skating",
+  "matchName": "Skating",
+  "confidence": "high",
+  "note": "Only one picture, cannot animate."
+ },
+ {
+  "group": "482",
+  "files": [
+   "482a.svg.png",
+   "482b.svg.png"
+  ],
+  "use": [
+   "482a.svg.png",
+   "482b.svg.png"
+  ],
+  "what": "Double kettlebell windmill (one overhead, other hand reaching down)",
+  "match": "Double_Kettlebell_Windmill",
+  "matchName": "Double Kettlebell Windmill",
+  "confidence": "medium",
+  "note": "Near-duplicate of 428; in frame b the second bell is not drawn."
+ },
+ {
+  "group": "483",
+  "files": [
+   "483.svg.png"
+  ],
+  "use": [
+   "483.svg.png"
+  ],
+  "what": "Jump rope (single picture)",
+  "match": "Rope_Jumping",
+  "matchName": "Rope Jumping",
+  "confidence": "high",
+  "note": "Only one picture, cannot animate."
+ },
+ {
+  "group": "485",
+  "files": [
+   "485a.svg.png",
+   "485b.svg.png",
+   "485c.svg.png"
+  ],
+  "use": [
+   "485b.svg.png",
+   "485c.svg.png"
+  ],
+  "what": "Kettlebell hang clean (hang -> swing back -> rack at shoulder)",
+  "match": "Kettlebell_Hang_Clean",
+  "matchName": "Kettlebell Hang Clean",
+  "confidence": "low",
+  "note": "Practically the same drawings as 391 (One-Arm Kettlebell Clean); assignment between the two is a guess."
+ },
+ {
+  "group": "488",
+  "files": [
+   "488a.svg.png",
+   "488b.svg.png"
+  ],
+  "use": [
+   "488a.svg.png",
+   "488b.svg.png"
+  ],
+  "what": "Side-lying leg raise (top leg lifted, hand behind head)",
+  "match": null,
+  "matchName": null,
+  "confidence": "low",
+  "note": "Side-lying hip abduction is not in the list. Side_Jackknife (no instructions in our data) is the nearest, but the upper body barely moves here."
+ },
+ {
+  "group": "494",
+  "files": [
+   "494a.svg.png",
+   "494b.svg.png"
+  ],
+  "use": [
+   "494a.svg.png",
+   "494b.svg.png"
+  ],
+  "what": "Kettlebell dead clean (from the floor in a squat to the shoulder)",
+  "match": "Kettlebell_Dead_Clean",
+  "matchName": "Kettlebell Dead Clean",
+  "confidence": "medium",
+  "note": ""
+ },
+ {
+  "group": "506",
+  "files": [
+   "506a.svg.png",
+   "506b.svg.png",
+   "506c.svg.png"
+  ],
+  "use": [
+   "506b.svg.png",
+   "506c.svg.png"
+  ],
+  "what": "Kettlebell thruster (two bells: front squat then press overhead)",
+  "match": "Kettlebell_Thruster",
+  "matchName": "Kettlebell Thruster",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "group": "521",
+  "files": [
+   "521a.svg.png",
+   "521b.svg.png",
+   "521c.svg.png",
+   "521d.svg.png"
+  ],
+  "use": [
+   "521a.svg.png",
+   "521b.svg.png"
+  ],
+  "what": "Kettlebell pass between the legs (hand to hand, bent over)",
+  "match": "Kettlebell_Pass_Between_The_Legs",
+  "matchName": "Kettlebell Pass Between The Legs",
+  "confidence": "high",
+  "note": "Different from the figure 8 (group 435)."
+ },
+ {
+  "group": "540",
+  "files": [
+   "540a.svg.png",
+   "540b.svg.png"
+  ],
+  "use": [
+   "540a.svg.png",
+   "540b.svg.png"
+  ],
+  "what": "Kettlebell bent press (wide stance, leaning away while pressing; seen from behind)",
+  "match": "Bent_Press",
+  "matchName": "Bent Press",
+  "confidence": "medium",
+  "note": "The lean is moderate; free hand does not reach the floor."
+ },
+ {
+  "group": "553",
+  "files": [
+   "553a.svg.png",
+   "553b.svg.png"
+  ],
+  "use": [
+   "553a.svg.png",
+   "553b.svg.png"
+  ],
+  "what": "Renegade row with two kettlebells (push-up position, row one bell)",
+  "match": "Alternating_Renegade_Row",
+  "matchName": "Alternating Renegade Row",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "group": "554",
+  "files": [
+   "554a.svg.png",
+   "554b.svg.png"
+  ],
+  "use": [
+   "554a.svg.png",
+   "554b.svg.png"
+  ],
+  "what": "Forearm plank -> hips raised high",
+  "match": "Butt-Ups",
+  "matchName": "Butt-Ups",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "group": "555",
+  "files": [
+   "555a.svg.png",
+   "555b.svg.png"
+  ],
+  "use": [
+   "555a.svg.png",
+   "555b.svg.png"
+  ],
+  "what": "Single-leg kettlebell deadlift",
+  "match": "Kettlebell_One-Legged_Deadlift",
+  "matchName": "Kettlebell One-Legged Deadlift",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "group": "559",
+  "files": [
+   "559a.svg.png",
+   "559b.svg.png"
+  ],
+  "use": [
+   "559a.svg.png",
+   "559b.svg.png"
+  ],
+  "what": "Handstand push-up",
+  "match": "Handstand_Push-Ups",
+  "matchName": "Handstand Push-Ups",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "group": "564",
+  "files": [
+   "564a.svg.png",
+   "564b.svg.png"
+  ],
+  "use": [
+   "564a.svg.png",
+   "564b.svg.png"
+  ],
+  "what": "Tuck crunch (knees up, arms crossed on chest, small crunch)",
+  "match": "Tuck_Crunch",
+  "matchName": "Tuck Crunch",
+  "confidence": "medium",
+  "note": "Frames differ only a little (head/shoulders lift)."
+ },
+ {
+  "group": "566",
+  "files": [
+   "566a.svg.png",
+   "566b.svg.png"
+  ],
+  "use": [
+   "566a.svg.png",
+   "566b.svg.png"
+  ],
+  "what": "Reverse crunch (knees pulled over the chest, hips lifted, arms at sides)",
+  "match": "Reverse_Crunch",
+  "matchName": "Reverse Crunch",
+  "confidence": "medium",
+  "note": "Could also be Bottoms_Up (see 698)."
+ },
+ {
+  "group": "569",
+  "files": [
+   "569a.svg.png",
+   "569b.svg.png"
+  ],
+  "use": [
+   "569a.svg.png",
+   "569b.svg.png"
+  ],
+  "what": "Crunch, hands behind head, feet on the floor",
+  "match": "Crunches",
+  "matchName": "Crunches",
+  "confidence": "medium",
+  "note": "Our drawn \"Crunches\" has feet up on a bench, so this is a variant; check before using.",
+  "alreadyDrawn": "Crunches (possible)"
+ },
+ {
+  "group": "575",
+  "files": [
+   "575a.svg.png",
+   "575b.svg.png"
+  ],
+  "use": [
+   "575a.svg.png",
+   "575b.svg.png"
+  ],
+  "what": "Side-lying dumbbell external rotation on a flat bench (elbow bent 90 degrees, forearm rotates up)",
+  "match": "External_Rotation",
+  "matchName": "External Rotation",
+  "confidence": "medium",
+  "note": "Lying on the side on a flat bench with the elbow at 90 degrees, as the instructions say; in frame b the elbow seems to lift a little, so it could also be read as a bent-arm side-lying raise."
+ },
+ {
+  "group": "581",
+  "files": [
+   "581a.svg.png",
+   "581b.svg.png"
+  ],
+  "use": [
+   "581a.svg.png",
+   "581b.svg.png"
+  ],
+  "what": "Seated scissor kicks (leaning back on the hands, legs alternate up/down)",
+  "match": "Scissor_Kick",
+  "matchName": "Scissor Kick",
+  "confidence": "medium",
+  "note": "Listed version lies flat; drawing has the torso propped up."
+ },
+ {
+  "group": "589",
+  "files": [
+   "589a.svg.png",
+   "589b.svg.png"
+  ],
+  "use": [
+   "589a.svg.png",
+   "589b.svg.png"
+  ],
+  "what": "Arm circles (arms straight out to the sides)",
+  "match": "Arm_Circles",
+  "matchName": "Arm Circles",
+  "confidence": "medium",
+  "note": "Frames differ only slightly in arm angle."
+ },
+ {
+  "group": "602",
+  "files": [
+   "602a.svg.png",
+   "602b.svg.png"
+  ],
+  "use": [
+   "602b.svg.png",
+   "602a.svg.png"
+  ],
+  "what": "Press sit-up with barbell (lying with bar on chest -> sitting up, bar overhead)",
+  "match": "Press_Sit-Up",
+  "matchName": "Press Sit-Up",
+  "confidence": "medium",
+  "note": ""
+ },
+ {
+  "group": "607",
+  "files": [
+   "607a.svg.png",
+   "607b.svg.png"
+  ],
+  "use": [
+   "607a.svg.png",
+   "607b.svg.png"
+  ],
+  "what": "Toe touchers (lying, legs straight up, reach for the toes)",
+  "match": "Toe_Touchers",
+  "matchName": "Toe Touchers",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "group": "616",
+  "files": [
+   "616a.svg.png",
+   "616b.svg.png"
+  ],
+  "use": [
+   "616a.svg.png",
+   "616b.svg.png"
+  ],
+  "what": "Seated twist holding a ball (feet down, small rotation)",
+  "match": "Russian_Twist",
+  "matchName": "Russian Twist",
+  "confidence": "low",
+  "note": "Little visible rotation; first frame has clasped hands, second holds a ball. 740 is a clearer twist."
+ },
+ {
+  "group": "618",
+  "files": [
+   "618a.svg.png",
+   "618b.svg.png"
+  ],
+  "use": [
+   "618a.svg.png",
+   "618b.svg.png"
+  ],
+  "what": "Seated flat-bench leg pull-in",
+  "match": "Seated_Flat_Bench_Leg_Pull-In",
+  "matchName": "Seated Flat Bench Leg Pull-In",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "group": "620",
+  "files": [
+   "620a.svg.png",
+   "620b.svg.png"
+  ],
+  "use": [
+   "620a.svg.png",
+   "620b.svg.png"
+  ],
+  "what": "Sit-up with arms crossed on the chest",
+  "match": "Sit-Up",
+  "matchName": "Sit-Up",
+  "confidence": "medium",
+  "note": "Listed instructions put the hands behind the head."
+ },
+ {
+  "group": "630",
+  "files": [
+   "630a.svg.png",
+   "630b.svg.png"
+  ],
+  "use": [
+   "630a.svg.png",
+   "630b.svg.png"
+  ],
+  "what": "Barbell curl, overhand (reverse) grip, standing",
+  "match": "Reverse_Barbell_Curl",
+  "matchName": "Reverse Barbell Curl",
+  "confidence": "medium",
+  "note": "Grip looks pronated but is hard to read; if it is a normal palms-up curl it duplicates our drawn \"Biceps Curls with Barbell\"."
+ },
+ {
+  "group": "639",
+  "files": [
+   "639a.svg.png",
+   "639b.svg.png"
+  ],
+  "use": [
+   "639a.svg.png",
+   "639b.svg.png"
+  ],
+  "what": "Alternate heel touchers (lying, reaching side to side to the heels)",
+  "match": "Alternate_Heel_Touchers",
+  "matchName": "Alternate Heel Touchers",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "group": "640",
+  "files": [
+   "640a.svg.png",
+   "640b.svg.png",
+   "640c.svg.png"
+  ],
+  "use": [
+   "640b.svg.png",
+   "640c.svg.png"
+  ],
+  "what": "Standing barbell twist (bar across the shoulders, rotate the torso)",
+  "match": "Seated_Barbell_Twist",
+  "matchName": "Seated Barbell Twist",
+  "confidence": "low",
+  "note": "Only a seated version is in the list; this one is standing."
+ },
+ {
+  "group": "651",
+  "files": [
+   "651a.svg.png",
+   "651b.svg.png"
+  ],
+  "use": [
+   "651a.svg.png",
+   "651b.svg.png"
+  ],
+  "what": "Wrist roller",
+  "match": "Wrist_Roller",
+  "matchName": "Wrist Roller",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "group": "690",
+  "files": [
+   "690a.svg.png",
+   "690b.svg.png"
+  ],
+  "use": [
+   "690a.svg.png",
+   "690b.svg.png"
+  ],
+  "what": "Hanging toes-to-bar (straight legs raised all the way to the bar)",
+  "match": "Hanging_Pike",
+  "matchName": "Hanging Pike",
+  "confidence": "medium",
+  "note": ""
+ },
+ {
+  "group": "698",
+  "files": [
+   "698a.svg.png",
+   "698b.svg.png"
+  ],
+  "use": [
+   "698a.svg.png",
+   "698b.svg.png"
+  ],
+  "what": "Bottoms up (lying, legs straight up, hips lifted off the floor)",
+  "match": "Bottoms_Up",
+  "matchName": "Bottoms Up",
+  "confidence": "medium",
+  "note": ""
+ },
+ {
+  "group": "719",
+  "files": [
+   "719a.svg.png",
+   "719b.svg.png"
+  ],
+  "use": [
+   "719a.svg.png",
+   "719b.svg.png"
+  ],
+  "what": "Ab crunch machine",
+  "match": "Ab_Crunch_Machine",
+  "matchName": "Ab Crunch Machine",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "group": "723",
+  "files": [
+   "723a.svg.png",
+   "723b.svg.png"
+  ],
+  "use": [
+   "723a.svg.png",
+   "723b.svg.png"
+  ],
+  "what": "Air bike / bicycle crunch",
+  "match": "Air_Bike",
+  "matchName": "Air Bike",
+  "confidence": "high",
+  "note": "We already have \"Air Bike\" drawn.",
+  "alreadyDrawn": "Air Bike"
+ },
+ {
+  "group": "724",
+  "files": [
+   "724a.svg.png",
+   "724b.svg.png"
+  ],
+  "use": [
+   "724a.svg.png",
+   "724b.svg.png"
+  ],
+  "what": "Decline/incline bench reverse crunch (holding the bench, legs up, hips lifted)",
+  "match": "Decline_Reverse_Crunch",
+  "matchName": "Decline Reverse Crunch",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "group": "728",
+  "files": [
+   "728a.svg.png",
+   "728b.svg.png"
+  ],
+  "use": [
+   "728a.svg.png",
+   "728b.svg.png"
+  ],
+  "what": "Ab wheel rollout from the knees",
+  "match": "Ab_Roller",
+  "matchName": "Ab Roller",
+  "confidence": "high",
+  "note": "Our drawn rollouts use a barbell; this one is the ab wheel."
+ },
+ {
+  "group": "732",
+  "files": [
+   "732a.svg.png",
+   "732b.svg.png"
+  ],
+  "use": [
+   "732a.svg.png",
+   "732b.svg.png"
+  ],
+  "what": "Kneeling cable crunch with rope",
+  "match": "Cable_Crunch",
+  "matchName": "Cable Crunch",
+  "confidence": "high",
+  "note": "Our drawn \"Seated Ab Crunch with Cable\" is seated; this is kneeling."
+ },
+ {
+  "group": "735",
+  "files": [
+   "735a.svg.png",
+   "735b.svg.png"
+  ],
+  "use": [
+   "735a.svg.png",
+   "735b.svg.png"
+  ],
+  "what": "Jackknife sit-up / V-up",
+  "match": "Jackknife_Sit-Up",
+  "matchName": "Jackknife Sit-Up",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "group": "740",
+  "files": [
+   "740a.svg.png",
+   "740b.svg.png"
+  ],
+  "use": [
+   "740a.svg.png",
+   "740b.svg.png"
+  ],
+  "what": "Seated twist with a weight plate",
+  "match": "Plate_Twist",
+  "matchName": "Plate Twist",
+  "confidence": "medium",
+  "note": "Object looks like a plate; feet position is unclear."
+ },
+ {
+  "group": "745",
+  "files": [
+   "745a.svg.png",
+   "745b.svg.png"
+  ],
+  "use": [
+   "745a.svg.png",
+   "745b.svg.png"
+  ],
+  "what": "Stomach vacuum (standing, belly drawn in)",
+  "match": "Stomach_Vacuum",
+  "matchName": "Stomach Vacuum",
+  "confidence": "medium",
+  "note": "Frames differ only at the waist. Our drawn \"Stationary Abdominal Draw In\" is on hands and knees, so not a duplicate."
+ },
+ {
+  "group": "749",
+  "files": [
+   "749a.svg.png",
+   "749b.svg.png"
+  ],
+  "use": [
+   "749a.svg.png",
+   "749b.svg.png"
+  ],
+  "what": "Dumbbell hammer curl, both arms together",
+  "match": "Hammer_Curls",
+  "matchName": "Hammer Curls",
+  "confidence": "high",
+  "note": "We already have \"Biceps Hammer Curl with Dumbbell\" drawn.",
+  "alreadyDrawn": "Biceps Hammer Curl with Dumbbell"
+ },
+ {
+  "group": "751",
+  "files": [
+   "751a.svg.png",
+   "751b.svg.png"
+  ],
+  "use": [
+   "751a.svg.png",
+   "751b.svg.png"
+  ],
+  "what": "Pull-up, overhand grip (seen from behind)",
+  "match": "Pullups",
+  "matchName": "Pullups",
+  "confidence": "high",
+  "note": "We already have \"Pull Ups\" drawn.",
+  "alreadyDrawn": "Pull Ups"
+ },
+ {
+  "group": "753",
+  "files": [
+   "753a.svg.png",
+   "753b.svg.png"
+  ],
+  "use": [
+   "753a.svg.png",
+   "753b.svg.png"
+  ],
+  "what": "Hanging leg raise (legs to about 90 degrees)",
+  "match": "Hanging_Leg_Raise",
+  "matchName": "Hanging Leg Raise",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "group": "767",
+  "files": [
+   "767a.svg.png",
+   "767b.svg.png"
+  ],
+  "use": [
+   "767a.svg.png",
+   "767b.svg.png"
+  ],
+  "what": "Standing barbell overhead press",
+  "match": "Standing_Military_Press",
+  "matchName": "Standing Military Press",
+  "confidence": "high",
+  "note": "No dip drawn, so strict press rather than push press."
+ },
+ {
+  "group": "786",
+  "files": [
+   "786a.svg.png",
+   "786b.svg.png"
+  ],
+  "use": [
+   "786a.svg.png",
+   "786b.svg.png"
+  ],
+  "what": "Incline barbell bench press",
+  "match": "Barbell_Incline_Bench_Press_-_Medium_Grip",
+  "matchName": "Barbell Incline Bench Press - Medium Grip",
+  "confidence": "high",
+  "note": "We already have \"Incline Bench Press\" drawn.",
+  "alreadyDrawn": "Incline Bench Press"
+ },
+ {
+  "group": "798",
+  "files": [
+   "798a.svg.png",
+   "798b.svg.png"
+  ],
+  "use": [
+   "798a.svg.png",
+   "798b.svg.png"
+  ],
+  "what": "Inverted row under a bar in a rack",
+  "match": "Inverted_Row",
+  "matchName": "Inverted Row",
+  "confidence": "high",
+  "note": "We already have \"Body Row\" drawn (same exercise).",
+  "alreadyDrawn": "Body Row"
+ },
+ {
+  "group": "809",
+  "files": [
+   "809a.svg.png",
+   "809b.svg.png"
+  ],
+  "use": [
+   "809a.svg.png",
+   "809b.svg.png"
+  ],
+  "what": "Bent-over barbell row",
+  "match": "Bent_Over_Barbell_Row",
+  "matchName": "Bent Over Barbell Row",
+  "confidence": "high",
+  "note": "We already have \"Bent Over Row with Barbell\" drawn.",
+  "alreadyDrawn": "Bent Over Row with Barbell"
+ },
+ {
+  "group": "848",
+  "files": [
+   "848.svg.png"
+  ],
+  "use": [
+   "848.svg.png"
+  ],
+  "what": "Forearm plank (single picture)",
+  "match": "Plank",
+  "matchName": "Plank",
+  "confidence": "high",
+  "note": "Only one picture, cannot animate (same pose as 554a)."
+ },
+ {
+  "group": "867",
+  "files": [
+   "867a.svg.png",
+   "867b.svg.png"
+  ],
+  "use": [
+   "867a.svg.png",
+   "867b.svg.png"
+  ],
+  "what": "Lying leg curl machine",
+  "match": "Lying_Leg_Curls",
+  "matchName": "Lying Leg Curls",
+  "confidence": "high",
+  "note": "We already have \"Lying Leg Curl Machine\" drawn.",
+  "alreadyDrawn": "Lying Leg Curl Machine"
+ },
+ {
+  "group": "935",
+  "files": [
+   "935a.svg.png",
+   "935b.svg.png"
+  ],
+  "use": [
+   "935a.svg.png",
+   "935b.svg.png"
+  ],
+  "what": "Standing cable curl with straight bar (low pulley)",
+  "match": "Standing_Biceps_Cable_Curl",
+  "matchName": "Standing Biceps Cable Curl",
+  "confidence": "medium",
+  "note": "Grip hard to read (could be Reverse_Cable_Curl). If palms-up, it duplicates our drawn \"Standing Biceps Curl with Cable\".",
+  "alreadyDrawn": "Standing Biceps Curl with Cable (likely)"
+ },
+ {
+  "group": "949",
+  "files": [
+   "949a.svg.png",
+   "949b.svg.png"
+  ],
+  "use": [
+   "949a.svg.png",
+   "949b.svg.png"
+  ],
+  "what": "Cable wood chop, high to low",
+  "match": "Standing_Cable_Wood_Chop",
+  "matchName": "Standing Cable Wood Chop",
+  "confidence": "high",
+  "note": ""
+ }
+]
