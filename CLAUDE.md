@@ -145,7 +145,16 @@ phone's data is tied to the web address and database name, so never rename those
   after the highest group). After 28: only exercises whose drawing failed twice+ remain; they keep the muscle picture.
   0.9.15: Picture 28 imported (15 of 17). `--keep 3,5` keeps each man's height as drawn (jumps stay in the air instead of
   being put down at the feet). The ChatGPT drawing project is DONE: every exercise has a drawing except Plyo_Push-up and
-  Bear_Crawl_Sled_Drags (failed twice; they keep the muscle picture; redo.json still has their descriptions). Pictures sent in the middle of a
+  Bear_Crawl_Sled_Drags (failed twice; they keep the muscle picture; redo.json still has their descriptions).
+  Picture audit 0.9.16 (owner asked): every visible exercise with a drawing (820) rendered on labelled sheets
+  (`scratchpad` script: name + id + first how-to step + both drawings), split over 6 checker agents so no exercise is
+  checked twice; every file was also load-tested in the browser (0 broken). 59 flagged; Claude looked at all 59:
+  26 really wrong/same -> removed from extra-drawings.json (gpt files deleted; eku Tuck_Crunch set to confidence "low" in
+  the mapping) and added to redo.json -> fix-up pictures 29 (20) + 30 (9, with Tate Press, Plyo Push-up, Bear Crawl);
+  5 reversed -> order swapped in extra-drawings.json (no DRAW_VERSION bump needed: no file content changed);
+  d:pullover-stability-ball-weight's original 0098 is really a lat pulldown behind the neck -> WRONG_DRAWING, but
+  KEEP_LISTED in js/data.js keeps it in the lists (no twin) with the muscle picture. 26 minor flags kept on purpose
+  (original artist's plates cut at the edge, equipment popping in one frame, small view changes). Pictures sent in the middle of a
   running turn are NOT saved as files (only shown inline): ask the owner to send them again in a new message.
 - `data/exercises/exercises-extra.json` — 876 more exercises, text only (81 cable, 170 barbell, 123
   dumbbell, 67 machine...). Source: github.com/yuhonas/free-exercise-db (public domain). It also has
@@ -168,7 +177,7 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.9.15)
+## The app (version 0.9.16)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.

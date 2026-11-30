@@ -1362,13 +1362,75 @@
   "ids": [
    "Plyo_Push-up",
    "Bear_Crawl_Sled_Drags",
-   "Tate_Press"
+   "Tate_Press",
+   "Dumbbell_Lying_Supination",
+   "Oblique_Crunches_-_On_The_Floor",
+   "Smith_Machine_Behind_the_Back_Shrug",
+   "Weighted_Jump_Squat",
+   "Body_Tricep_Press",
+   "Pallof_Press",
+   "Single-Arm_Cable_Crossover",
+   "Anti-Gravity_Press",
+   "Clean_and_Press",
+   "Gorilla_Chin_Crunch",
+   "Scissors_Jump",
+   "Seated_Bent-Over_Rear_Delt_Raise",
+   "Around_The_Worlds",
+   "External_Rotation_with_Cable",
+   "Linear_Depth_Jump",
+   "Sled_Drag_-_Harness",
+   "Snatch_Shrug"
   ],
   "names": [
    "Plyo Push-up",
    "Bear Crawl Sled Drags",
-   "Tate Press"
+   "Tate Press",
+   "Dumbbell Lying Supination",
+   "Oblique Crunches - On The Floor",
+   "Smith Machine Behind the Back Shrug",
+   "Weighted Jump Squat",
+   "Body Tricep Press",
+   "Pallof Press",
+   "Single-Arm Cable Crossover",
+   "Anti-Gravity Press",
+   "Clean and Press",
+   "Gorilla Chin/Crunch",
+   "Scissors Jump",
+   "Seated Bent-Over Rear Delt Raise",
+   "Around The Worlds",
+   "External Rotation with Cable",
+   "Linear Depth Jump",
+   "Sled Drag - Harness",
+   "Snatch Shrug"
   ],
-  "prompt": "Make ONE new illustration in EXACTLY the same style as the attached picture: black line art on a pure white background, no shading, no grey, no colour, no shadows, no floor lines, NO text, NO numbers, NO labels. The same muscular man with a plain face, wearing only shorts, barefoot, muscles drawn as thin contour lines, the same line thickness.\n\nMake it a large WIDE (landscape) picture: a grid of 3 cells, 1 row x 3 columns, evenly spaced, with clear white space between cells and NO borders, lines, numbers or text. Read the cells left to right, top to bottom, in the order of the list below. In EVERY cell draw the same man TWICE SIDE BY SIDE (never one above the other), small but complete and the same size: LEFT = START, RIGHT = END, exactly as described. Every figure and its equipment must stay fully inside its own cell and must not touch the next cell. Draw equipment as simple black line art. Make the men as big as the cells allow.\n\n1. Plyo Push-up. START (left): Seen from the SIDE. Push-up position on the floor, chest lowered close to the floor, elbows bent. END (right): the whole upper body thrown up in the air, BOTH hands clearly off the floor (a gap between hands and floor), body straight, only the toes touching the floor.\n2. Bear Crawl Sled Drags. START (left): Seen from the SIDE. On hands and feet with knees just off the floor, a harness on his chest tied by a long strap to a sled loaded with plates behind him; RIGHT hand far forward, LEFT knee pulled forward. END (right): one crawl step later: LEFT hand far forward, RIGHT knee pulled forward, the sled a bit closer.\n3. Tate Press. START (left): Lying on his back on a flat bench, a dumbbell in each hand held straight up above his chest, arms straight, palms facing his feet. END (right): elbows bent and pointing OUT to the sides, the two dumbbells lowered inwards until they touch each other on the middle of his chest, upper arms still where they were."
+  "prompt": "Make ONE new illustration in EXACTLY the same style as the attached picture: black line art on a pure white background, no shading, no grey, no colour, no shadows, no floor lines, NO text, NO numbers, NO labels. The same muscular man with a plain face, wearing only shorts, barefoot, muscles drawn as thin contour lines, the same line thickness.\n\nMake it a large PORTRAIT picture: a grid of 20 cells, 5 rows x 4 columns, evenly spaced, with clear white space between cells and NO borders, lines, numbers or text. Read the cells left to right, top to bottom, in the order of the list below. In EVERY cell draw the same man TWICE SIDE BY SIDE (never one above the other), small but complete and the same size: LEFT = START, RIGHT = END, exactly as described. Every figure and its equipment must stay fully inside its own cell and must not touch the next cell. Draw equipment as simple black line art. Make the men as big as the cells allow.\n\n1. Plyo Push-up. START (left): Seen from the SIDE. Push-up position on the floor, chest lowered close to the floor, elbows bent. END (right): the whole upper body thrown up in the air, BOTH hands clearly off the floor (a gap between hands and floor), body straight, only the toes touching the floor.\n2. Bear Crawl Sled Drags. START (left): Seen from the SIDE. On hands and feet with knees just off the floor, a harness on his chest tied by a long strap to a sled loaded with plates behind him; RIGHT hand far forward, LEFT knee pulled forward. END (right): one crawl step later: LEFT hand far forward, RIGHT knee pulled forward, the sled a bit closer.\n3. Tate Press. START (left): Lying on his back on a flat bench, a dumbbell in each hand held straight up above his chest, arms straight, palms facing his feet. END (right): elbows bent and pointing OUT to the sides, the two dumbbells lowered inwards until they touch each other on the middle of his chest, upper arms still where they were.\n4. Dumbbell Lying Supination. START (left): Lying on his SIDE on a flat bench, head resting on his lower arm. Top arm: upper arm along his side, elbow bent 90 degrees, forearm pointing up, a dumbbell in the hand with the palm facing DOWN. END (right): same arm position, forearm turned so the palm faces UP (only the wrist/forearm turns).\n5. Oblique Crunches - On The Floor. START (left): Lying on his RIGHT side on the floor, knees a little bent, legs on top of each other, left hand behind his head. END (right): upper body curled sideways up off the floor, left elbow pulled down towards the left hip.\n6. Smith Machine Behind the Back Shrug. START (left): Seen from the SIDE. Standing in a Smith machine with the bar BEHIND him, held at the back of the thighs with straight arms. END (right): shoulders shrugged high up to the ears, arms still straight, bar a few centimetres higher.\n7. Weighted Jump Squat. START (left): Barbell across the back of his shoulders, deep squat, thighs parallel to the floor. END (right): jumping in the AIR, legs straight, feet clearly off the ground, bar still on his shoulders.\n8. Body Tricep Press. START (left): Seen from the SIDE. Leaning forward with straight arms on a bar set at chest height in a rack, feet a step back, body straight like a standing push-up. END (right): elbows bent, forehead lowered down close to the bar, body still straight.\n9. Pallof Press. START (left): Seen from ABOVE-FRONT at an angle. Standing side-on to a cable tower, holding one handle with both hands against the middle of his chest, cable going sideways to the tower. END (right): both arms pushed STRAIGHT forward in front of the chest, cable tight, body not turning.\n10. Single-Arm Cable Crossover. START (left): Standing between two high cable pulleys, leaning forward a little. ONE arm reaches up and out to the side holding a handle; the OTHER hand rests on his hip. END (right): only that one arm swept down and across in front of his body to the opposite hip.\n11. Anti-Gravity Press. START (left): Lying FACE DOWN on an incline bench, holding a barbell with both hands just in front of his chest/shoulders, elbows bent. END (right): both arms pressed straight forward in front of his head, the bar out in front of him, still lying on the bench.\n12. Clean and Press. START (left): Squatting with a flat back, gripping a barbell on the floor. END (right): standing tall with the barbell pressed straight up OVERHEAD, arms locked.\n13. Gorilla Chin/Crunch. START (left): Hanging from a chin-up bar with palms facing him, arms straight, knees bent 90 degrees (shins level). END (right): pulled up with the chin over the bar AND knees pulled up to the chest.\n14. Scissors Jump. START (left): Lunge with the LEFT foot forward, back knee close to the floor. END (right): in the AIR mid-jump, the legs switched: RIGHT foot forward, LEFT leg back, arms swinging.\n15. Seated Bent-Over Rear Delt Raise. START (left): Sitting on the end of a bench, chest bent forward over his knees, back flat, a dumbbell in each hand hanging down beside his calves. END (right): still bent over, both arms raised out to the SIDES to shoulder height (like wings).\n16. Around The Worlds. START (left): Lying on his back on a flat bench, arms straight out low beside his thighs, a dumbbell in each hand, palms up. END (right): arms swept in a wide half-circle out to the sides and up until the dumbbells are together behind his head, arms still level with the floor.\n17. External Rotation with Cable. START (left): Seen from the FRONT. A cable tower to his LEFT, cable at elbow height. Right elbow bent 90 degrees and pressed to his side, right hand holding the handle in front of his stomach (forearm pointing left). END (right): same elbow position, forearm swung OUT to the right side, cable stretched across his body to the tower.\n18. Linear Depth Jump. START (left): Standing on top of a box, a second box in front of him a few steps away. END (right): jumping in the AIR between the two boxes, knees tucked, both boxes still there.\n19. Sled Drag - Harness. START (left): Wearing a harness, a long strap from the harness to a loaded sled behind him, standing upright with the strap slack. END (right): leaning far forward walking away from the sled, strap tight, sled being dragged (the sled and strap in BOTH halves).\n20. Snatch Shrug. START (left): Standing with a WIDE grip on a barbell at mid-thigh, arms straight, leaning slightly forward. END (right): up on his toes, shoulders shrugged high to the ears, arms still straight."
+ },
+ {
+  "group": 30,
+  "batch": "fix-up",
+  "cols": 4,
+  "ids": [
+   "Tuck_Crunch",
+   "Leverage_Shrug",
+   "One_Arm_Chin-Up",
+   "Smith_Machine_One-Arm_Upright_Row",
+   "Barbell_Incline_Shoulder_Raise",
+   "Cable_Rope_Overhead_Triceps_Extension",
+   "Seated_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension",
+   "Sled_Row",
+   "Squat_with_Plate_Movers"
+  ],
+  "names": [
+   "Tuck Crunch",
+   "Leverage Shrug",
+   "One Arm Chin-Up",
+   "Smith Machine One-Arm Upright Row",
+   "Barbell Incline Shoulder Raise",
+   "Cable Rope Overhead Triceps Extension",
+   "Seated Bent-Over Two-Arm Dumbbell Triceps Extension",
+   "Sled Row",
+   "Squat with Plate Movers"
+  ],
+  "prompt": "Make ONE new illustration in EXACTLY the same style as the attached picture: black line art on a pure white background, no shading, no grey, no colour, no shadows, no floor lines, NO text, NO numbers, NO labels. The same muscular man with a plain face, wearing only shorts, barefoot, muscles drawn as thin contour lines, the same line thickness.\n\nMake it a large PORTRAIT picture: a grid of 9 cells, 3 rows x 4 columns, evenly spaced, with clear white space between cells and NO borders, lines, numbers or text. Read the cells left to right, top to bottom, in the order of the list below. In EVERY cell draw the same man TWICE SIDE BY SIDE (never one above the other), small but complete and the same size: LEFT = START, RIGHT = END, exactly as described. Every figure and its equipment must stay fully inside its own cell and must not touch the next cell. Draw equipment as simple black line art. Make the men as big as the cells allow.\n\n1. Tuck Crunch. START (left): Lying on his back, knees bent and pulled up so the thighs point straight up, arms crossed on the chest. END (right): head and shoulders curled clearly up off the floor towards the knees.\n2. Leverage Shrug. START (left): Standing in a leverage shrug machine holding its two handles at his sides, arms straight, shoulders LOW. END (right): shoulders shrugged high up to the ears, arms still straight, handles a bit higher.\n3. One Arm Chin-Up. START (left): Hanging straight down from a chin-up bar with ONE hand (palm facing him), the other hand holding a towel hanging from the bar. END (right): pulled straight up so his chin is ABOVE the bar.\n4. Smith Machine One-Arm Upright Row. START (left): Standing in a Smith machine holding the bar in the middle with ONE hand at his thigh, arm straight, other hand on his hip. END (right): that elbow pulled up high and out to the side, the bar raised level to his chest, bar still level.\n5. Barbell Incline Shoulder Raise. START (left): Lying back on an incline bench, holding a barbell straight up above his chest with straight arms. END (right): arms still straight, shoulders pushed up off the bench so the bar is a few centimetres higher.\n6. Cable Rope Overhead Triceps Extension. START (left): Seen from the SIDE. Standing facing AWAY from a low cable, holding a rope behind his head with both hands, elbows bent and pointing up. END (right): arms straightened straight up overhead, rope above his head.\n7. Seated Bent-Over Two-Arm Dumbbell Triceps Extension. START (left): Sitting on the end of a bench, chest bent forward almost level with the floor, upper arms tight against his sides, elbows bent 90 degrees with the dumbbells hanging down. END (right): same upper-arm position, both forearms straightened back so the arms are straight behind him.\n8. Sled Row. START (left): FACING a loaded sled a few steps away, knees slightly bent, holding two strap handles with straight arms in front. END (right): elbows pulled back, hands at the sides of his chest, still facing the sled, straps tight.\n9. Squat with Plate Movers. START (left): Standing tall with a barbell on his upper back, a weight plate on the floor behind him. END (right): deep squat with the bar still on his back."
  }
 ]

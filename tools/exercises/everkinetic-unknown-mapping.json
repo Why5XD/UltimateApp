@@ -1059,8 +1059,8 @@
   "what": "Tuck crunch (knees up, arms crossed on chest, small crunch)",
   "match": "Tuck_Crunch",
   "matchName": "Tuck Crunch",
-  "confidence": "medium",
-  "note": "Frames differ only a little (head/shoulders lift)."
+  "confidence": "low",
+  "note": "Frames differ only a little (head/shoulders lift). Picture audit 0.9.16: the two frames look the same -> not used."
  },
  {
   "group": "566",

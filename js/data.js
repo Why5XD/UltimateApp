@@ -70,7 +70,10 @@ export async function loadData() {
   data.muscleMap = mm; data.icons = icons;
 
   const list = [], seen = new Set(), byId = new Map();
-  const WRONG_DRAWING = new Set(['tate-press']); // Tate Press reuses the band rear-fly drawing (0020): wrong picture
+  // Drawings that show another exercise: Tate Press reuses the band rear-fly drawing (0020); "Pullover On Stability Ball
+  // With Weight" (0098) is really a lat pulldown behind the neck (picture audit 0.9.16). They get the muscle picture.
+  const WRONG_DRAWING = new Set(['tate-press', 'pullover-stability-ball-weight']);
+  const KEEP_LISTED = new Set(['pullover-stability-ball-weight']); // no twin with a picture: stays in the lists
   for (const e of drawn) {
     if (WRONG_DRAWING.has(e.id)) e.drawings = [];
     const row = { id: 'd:' + e.id, name: e.name, primary: muscleKeys(e.primaryMuscle), secondary: muscleKeys(e.secondaryMuscles), equipment: equipmentClass((e.equipment || []).join(' ')), steps: e.steps, tips: e.tips, drawings: e.drawings.map(d => 'data/exercises/drawings/' + d) };
@@ -80,7 +83,7 @@ export async function loadData() {
     if (prev) list.splice(list.indexOf(prev), 1);
     byId.set(row.id, row);
     if (row.drawings.length) seen.add(normName(e.name));
-    else {
+    else if (!KEEP_LISTED.has(e.id)) {
       // no drawing at all: hidden from lists (the same exercise usually exists below with its own picture), but kept
       // so routines and workouts that saved this id still work (they show the muscle picture)
       row.hidden = true;
