@@ -84,7 +84,7 @@ def main(args):
     img, group = args[0], int(args[1])
     g = next(x for x in json.load(open(os.path.join(HERE, 'chatgpt-grid-prompts.json'))) if x['group'] == group)
     pic = Image.open(img).convert('RGB')
-    cols = g.get('cols', 1)
+    cols = min(g.get('cols', 1), len(g['ids']))   # a last picture with fewer exercises than one row
     n_rows = (len(g['ids']) + cols - 1) // cols
     cells = [c for row in rows_of(pic, n_rows) for c in (cells_of(row, cols) if cols > 1 else [row])][:len(g['ids'])]
     review, ok = [], []

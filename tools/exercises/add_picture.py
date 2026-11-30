@@ -121,9 +121,19 @@ def split_and_crop(path, im=None, mode=None, anchor='bottom'):
         c = (bl[1][1] + bl[1][3]) / 2 if stacked else (bl[1][0] + bl[1][2]) / 2
         (first if c < cut else second).append(bl)
     total = sum(n for n, _, _ in blobs) or 1
-    if mode != 'stack' and min(sum(n for n, _, _ in first), sum(n for n, _, _ in second)) < total * 0.2 and len(blobs) > 1:
+    big = sorted(blobs, key=lambda bl: -bl[0])[:2] + [(0, None, None)]
+    if mode != 'stack' and min(sum(n for n, _, _ in first), sum(n for n, _, _ in second)) < total * 0.2 and len(blobs) > 1 \
+            and big[1][0] < total * 0.2:
+        # the two men are JOINED into one piece (a band, cable or bar touches both): cut on the straight line with the
+        # least ink and drop the loose bits each side keeps of the other man
+        if stacked:
+            a = drop_edge_bits(im.crop((0, 0, w, cut)), 'bottom'); b = drop_edge_bits(im.crop((0, cut, w, h)), 'top')
+        else:
+            a = drop_edge_bits(im.crop((0, 0, cut, h)), 'right'); b = drop_edge_bits(im.crop((cut, 0, w, h)), 'left')
+        first = second = None
+    elif mode != 'stack' and min(sum(n for n, _, _ in first), sum(n for n, _, _ in second)) < total * 0.2 and len(blobs) > 1:
         # the "gap" was a thin spot inside one man: split around the two biggest pieces (= the two men) instead
-        big = sorted(blobs, key=lambda bl: -bl[0])[:2]
+        big = big[:2]
         ctr = [((b[0] + b[2]) / 2, (b[1] + b[3]) / 2) for _, b, _ in big]
         if big[0][1][0] > big[1][1][0] and abs(ctr[0][0] - ctr[1][0]) >= abs(ctr[0][1] - ctr[1][1]): big, ctr = big[::-1], ctr[::-1]
         axis = 0 if abs(ctr[0][0] - ctr[1][0]) >= abs(ctr[0][1] - ctr[1][1]) else 1
@@ -133,7 +143,7 @@ def split_and_crop(path, im=None, mode=None, anchor='bottom'):
         for bl in blobs:
             c = (bl[1][axis] + bl[1][axis + 2]) / 2
             (first if c < mid else second).append(bl)
-    a, b = keep_blobs(im, first), keep_blobs(im, second)
+    if first is not None: a, b = keep_blobs(im, first), keep_blobs(im, second)
     halves = [drop_specks(a), drop_specks(b)]
     # Line the two men up by what usually stays still: the feet / floor contact (anchor='bottom': centre of the ink in
     # the lowest 15% of each figure, at its bottom edge) or, for hanging exercises, the bar (anchor='top': the highest
