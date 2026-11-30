@@ -2,12 +2,13 @@
 man twice, LEFT start / RIGHT end) into separate exercises, lines both positions up, traces them into clean sharp
 SVG lines (trace.py), runs the automatic checks, and adds the ones that pass (drawings/gpt-<id>-1.svg / -2.svg).
 Usage: python3 add_grid_picture.py <image> <picture number from chatgpt-grid-prompts.json> [--dry]
-        [--skip 0,5] [--reverse 17] [--stack 4,19] [--force 3]
+        [--skip 0,5] [--reverse 17] [--stack 4,19] [--force 3] [--top 2,16]
 --dry only cuts, checks and writes the review sheet (nothing is added).
 --skip: cells (0-19) that show the WRONG movement: not added (make a new prompt for them).
 --reverse: cells drawn in the wrong order (end position on the left): the two positions are swapped.
 --force: cells flagged by a check that were LOOKED AT and are fine (e.g. a lying man: small, or lying -> sitting:
          different sizes); trace them anyway and look at the result.
+--top: hanging exercises (pull-ups, rings, rope): line the two positions up by the BAR, not the feet.
 --stack: cells where the two positions are stacked (top = start) but so close that the automatic guess splits them
          side by side.
 A review sheet (all rows, both positions, problems in red) is written next to the image as <image>-review.png:
@@ -79,7 +80,7 @@ def main(args):
         if flag not in args: return set()
         i = args.index(flag); v = args[i + 1]; del args[i:i + 2]
         return {int(x) for x in v.split(',') if x}
-    skip, reverse, stack, force = opt('--skip'), opt('--reverse'), opt('--stack'), opt('--force')
+    skip, reverse, stack, force, top = opt('--skip'), opt('--reverse'), opt('--stack'), opt('--force'), opt('--top')
     img, group = args[0], int(args[1])
     g = next(x for x in json.load(open(os.path.join(HERE, 'chatgpt-grid-prompts.json'))) if x['group'] == group)
     pic = Image.open(img).convert('RGB')
@@ -89,7 +90,7 @@ def main(args):
     review, ok = [], []
     for i, (ex_id, name, cell) in enumerate(zip(g['ids'], g['names'], cells)):
         try:
-            parts = ap.split_and_crop(None, cell, 'stack' if i in stack else None)
+            parts = ap.split_and_crop(None, cell, 'stack' if i in stack else None, 'top' if i in top else 'bottom')
             problems = ap.check(cell, parts)
             if i in reverse: parts = parts[::-1]
         except SystemExit as e:

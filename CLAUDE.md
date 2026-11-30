@@ -127,8 +127,17 @@ phone's data is tied to the web address and database name, so never rename those
   the two biggest pieces when a "gap" was a thin spot inside one man. `--force 3` adds a cell flagged by a check after
   you looked at it (lying men are "very small"; lying -> sitting is "different sizes").
   Before importing, build a labelled pair sheet and compare EVERY cell with its name (wrong movements: ~4 per 100).
-  Imported so far: Pictures 1-11 (0.9.10-0.9.12; 211 exercises; 8 in redo.json). Pictures 1-6 were cut with the older
-  cutter; they were checked and are fine, so they were not re-cut (re-cutting changes shipped files = DRAW_VERSION bump). Pictures sent in the middle of a
+  `--top 2,16` = hanging exercises (pull-ups, rings, rope): the pair is lined up on the BAR (longest horizontal ink line
+  in the top 40%), not the feet, otherwise the bar jumps and the man stays still.
+  Checking (0.9.13): big labelled sheets per picture (START blue / END green + how-to text) -> one checker agent per 2
+  pictures, then Claude looks at every flagged cell. ChatGPT gets Olympic lifts (clean, snatch, jerk) and band/chain
+  powerlifting variants wrong very often (draws a deadlift or "standing empty-handed").
+  Imported so far: Pictures 1-17, 19-22 (0.9.10-0.9.13; 358 exercises). The owner's batch "17-21" really was groups 17,
+  19, 20, 21, 22 (picture 18 and 23 were never made; checked by content, not by the owner's numbers: ALWAYS match a
+  picture to its group by what is drawn). 61 wrong ones are in redo.json; `make_redo_prompts.py 18,23` turns them into
+  fix-up pictures 24-27 (added to chatgpt-grid-prompts.json, same 5x4 grid) and writes docs/chatgpt-last-prompts.txt
+  (18, 23, 24-27). Pictures 1-10 were cut with older cutter versions and checked; only Picture 11's three hanging
+  exercises were re-cut (DRAW_VERSION 3). Pictures sent in the middle of a
   running turn are NOT saved as files (only shown inline): ask the owner to send them again in a new message.
 - `data/exercises/exercises-extra.json` — 876 more exercises, text only (81 cable, 170 barbell, 123
   dumbbell, 67 machine...). Source: github.com/yuhonas/free-exercise-db (public domain). It also has
@@ -151,7 +160,7 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.9.12)
+## The app (version 0.9.13)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.

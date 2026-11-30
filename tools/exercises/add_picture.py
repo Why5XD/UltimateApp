@@ -86,9 +86,10 @@ def drop_specks(half, share=0.02, margin=6):
     return out
 
 
-def split_and_crop(path, im=None, mode=None):
+def split_and_crop(path, im=None, mode=None, anchor='bottom'):
     """path: a file, or im: an already loaded PIL image (one cell cut from a grid picture).
-    mode: None = find out (side by side or stacked), 'stack' = force TOP = start / BOTTOM = end."""
+    mode: None = find out (side by side or stacked), 'stack' = force TOP = start / BOTTOM = end.
+    anchor: 'bottom' = line the two positions up by the feet, 'top' = by the highest ink (the bar / rings of a hang)."""
     rgb = im if im is not None else Image.open(path)
     im = rgb.convert('L')
     im = im.point(lambda v: 255 if v > WHITE else v)
@@ -134,21 +135,28 @@ def split_and_crop(path, im=None, mode=None):
             (first if c < mid else second).append(bl)
     a, b = keep_blobs(im, first), keep_blobs(im, second)
     halves = [drop_specks(a), drop_specks(b)]
-    # Line the two men up by what usually stays still: the feet / floor contact. Anchor = centre of the ink in the
-    # lowest 15% of each figure, at the figure's bottom edge. Both positions are pasted so their anchors meet.
+    # Line the two men up by what usually stays still: the feet / floor contact (anchor='bottom': centre of the ink in
+    # the lowest 15% of each figure, at its bottom edge) or, for hanging exercises, the bar (anchor='top': the highest
+    # 15%, at the top edge). Both positions are pasted so their anchors meet.
     info = []
     for hf in halves:
         mask = hf.point(lambda v: 255 if v < 160 else 0)
         b = mask.getbbox()
         if not b: raise SystemExit(f'{path}: could not find two figures')
-        band = mask.crop((b[0], b[3] - max(4, (b[3] - b[1]) * 15 // 100), b[2], b[3]))
+        if anchor == 'top':   # the bar = the longest horizontal line of ink in the top 40% (the head may be above it)
+            mp = mask.load()
+            rows = [(sum(1 for x in range(b[0], b[2]) if mp[x, y]), y) for y in range(b[1], b[1] + max(4, (b[3] - b[1]) * 40 // 100))]
+            ay = max(rows)[1]; xs = [x for x in range(b[0], b[2]) if mp[x, ay]]
+            info.append((hf, b, (min(xs) + max(xs)) / 2, ay)); continue
+        bh = max(4, (b[3] - b[1]) * 15 // 100)
+        band = mask.crop((b[0], b[3] - bh, b[2], b[3]))
         xs = [x for x in range(band.width) for y in range(band.height) if band.getpixel((x, y))]
         ax = b[0] + (sum(xs) / len(xs) if xs else band.width / 2)
         info.append((hf, b, ax, b[3]))
     left = max(ax - b[0] for _, b, ax, _ in info); right = max(b[2] - ax for _, b, ax, _ in info)
-    up = max(ay - b[1] for _, b, _, ay in info)
+    up = max(ay - b[1] for _, b, _, ay in info); down = max(b[3] - ay for _, b, _, ay in info)
     pad = 24
-    W, H = int(left + right) + 2 * pad, int(up) + 2 * pad
+    W, H = int(left + right) + 2 * pad, int(up + down) + 2 * pad
     out = []
     for hf, b, ax, ay in info:
         canvas = Image.new('L', (W, H), 255)

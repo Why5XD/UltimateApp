@@ -1,7 +1,7 @@
 // Shared helpers: DOM, dates, local database, settings, nutrition and training maths.
-export const APP_VERSION = '0.9.12';
+export const APP_VERSION = '0.9.13';
 // Must match DRAW_VERSION in sw.js: bump both when exercise drawing files change (new cache = phones re-download them).
-export const DRAW_VERSION = '2';
+export const DRAW_VERSION = '3';
 
 /* ---------- DOM ---------- */
 export const $ = (s, r = document) => r.querySelector(s);

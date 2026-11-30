@@ -1145,5 +1145,593 @@
  "Frog_Sit-Ups": [
   "gpt-Frog_Sit-Ups-1.svg",
   "gpt-Frog_Sit-Ups-2.svg"
+ ],
+ "Natural_Glute_Ham_Raise": [
+  "gpt-Natural_Glute_Ham_Raise-1.svg",
+  "gpt-Natural_Glute_Ham_Raise-2.svg"
+ ],
+ "Single-Arm_Push-Up": [
+  "gpt-Single-Arm_Push-Up-1.svg",
+  "gpt-Single-Arm_Push-Up-2.svg"
+ ],
+ "Close-Grip_EZ-Bar_Curl_with_Band": [
+  "gpt-Close-Grip_EZ-Bar_Curl_with_Band-1.svg",
+  "gpt-Close-Grip_EZ-Bar_Curl_with_Band-2.svg"
+ ],
+ "Close-Grip_EZ-Bar_Press": [
+  "gpt-Close-Grip_EZ-Bar_Press-1.svg",
+  "gpt-Close-Grip_EZ-Bar_Press-2.svg"
+ ],
+ "Reverse_Barbell_Preacher_Curls": [
+  "gpt-Reverse_Barbell_Preacher_Curls-1.svg",
+  "gpt-Reverse_Barbell_Preacher_Curls-2.svg"
+ ],
+ "Extended_Range_One-Arm_Kettlebell_Floor_Press": [
+  "gpt-Extended_Range_One-Arm_Kettlebell_Floor_Press-1.svg",
+  "gpt-Extended_Range_One-Arm_Kettlebell_Floor_Press-2.svg"
+ ],
+ "Kettlebell_Halo": [
+  "gpt-Kettlebell_Halo-1.svg",
+  "gpt-Kettlebell_Halo-2.svg"
+ ],
+ "Kettlebell_Overhead_Triceps_Extension": [
+  "gpt-Kettlebell_Overhead_Triceps_Extension-1.svg",
+  "gpt-Kettlebell_Overhead_Triceps_Extension-2.svg"
+ ],
+ "Kettlebell_Pirate_Ships": [
+  "gpt-Kettlebell_Pirate_Ships-1.svg",
+  "gpt-Kettlebell_Pirate_Ships-2.svg"
+ ],
+ "Double_Kettlebell_Push_Press": [
+  "gpt-Double_Kettlebell_Push_Press-1.svg",
+  "gpt-Double_Kettlebell_Push_Press-2.svg"
+ ],
+ "Kettlebell_Arnold_Press": [
+  "gpt-Kettlebell_Arnold_Press-1.svg",
+  "gpt-Kettlebell_Arnold_Press-2.svg"
+ ],
+ "Kettlebell_Halo_With_Overhead_Extension": [
+  "gpt-Kettlebell_Halo_With_Overhead_Extension-1.svg",
+  "gpt-Kettlebell_Halo_With_Overhead_Extension-2.svg"
+ ],
+ "Kettlebell_Hang_Clean": [
+  "gpt-Kettlebell_Hang_Clean-1.svg",
+  "gpt-Kettlebell_Hang_Clean-2.svg"
+ ],
+ "Leg-Over_Floor_Press": [
+  "gpt-Leg-Over_Floor_Press-1.svg",
+  "gpt-Leg-Over_Floor_Press-2.svg"
+ ],
+ "Lunge_Pass_Through": [
+  "gpt-Lunge_Pass_Through-1.svg",
+  "gpt-Lunge_Pass_Through-2.svg"
+ ],
+ "Two-Arm_Kettlebell_Jerk": [
+  "gpt-Two-Arm_Kettlebell_Jerk-1.svg",
+  "gpt-Two-Arm_Kettlebell_Jerk-2.svg"
+ ],
+ "Band_Hip_Adductions": [
+  "gpt-Band_Hip_Adductions-1.svg",
+  "gpt-Band_Hip_Adductions-2.svg"
+ ],
+ "Band_Pull_Apart": [
+  "gpt-Band_Pull_Apart-1.svg",
+  "gpt-Band_Pull_Apart-2.svg"
+ ],
+ "Bench_Press_-_With_Bands": [
+  "gpt-Bench_Press_-_With_Bands-1.svg",
+  "gpt-Bench_Press_-_With_Bands-2.svg"
+ ],
+ "External_Rotation_with_Band": [
+  "gpt-External_Rotation_with_Band-1.svg",
+  "gpt-External_Rotation_with_Band-2.svg"
+ ],
+ "Hip_Extension_with_Bands": [
+  "gpt-Hip_Extension_with_Bands-1.svg",
+  "gpt-Hip_Extension_with_Bands-2.svg"
+ ],
+ "Hip_Flexion_with_Band": [
+  "gpt-Hip_Flexion_with_Band-1.svg",
+  "gpt-Hip_Flexion_with_Band-2.svg"
+ ],
+ "Monster_Walk": [
+  "gpt-Monster_Walk-1.svg",
+  "gpt-Monster_Walk-2.svg"
+ ],
+ "Speed_Band_Overhead_Triceps": [
+  "gpt-Speed_Band_Overhead_Triceps-1.svg",
+  "gpt-Speed_Band_Overhead_Triceps-2.svg"
+ ],
+ "One-Arm_Medicine_Ball_Slam": [
+  "gpt-One-Arm_Medicine_Ball_Slam-1.svg",
+  "gpt-One-Arm_Medicine_Ball_Slam-2.svg"
+ ],
+ "Weighted_Crunches": [
+  "gpt-Weighted_Crunches-1.svg",
+  "gpt-Weighted_Crunches-2.svg"
+ ],
+ "Ball_Leg_Curl": [
+  "gpt-Ball_Leg_Curl-1.svg",
+  "gpt-Ball_Leg_Curl-2.svg"
+ ],
+ "Physioball_Hip_Bridge": [
+  "gpt-Physioball_Hip_Bridge-1.svg",
+  "gpt-Physioball_Hip_Bridge-2.svg"
+ ],
+ "Downward_Facing_Balance": [
+  "gpt-Downward_Facing_Balance-1.svg",
+  "gpt-Downward_Facing_Balance-2.svg"
+ ],
+ "Weighted_Ball_Hyperextension": [
+  "gpt-Weighted_Ball_Hyperextension-1.svg",
+  "gpt-Weighted_Ball_Hyperextension-2.svg"
+ ],
+ "Band_Assisted_Pull-Up": [
+  "gpt-Band_Assisted_Pull-Up-1.svg",
+  "gpt-Band_Assisted_Pull-Up-2.svg"
+ ],
+ "Battling_Ropes": [
+  "gpt-Battling_Ropes-1.svg",
+  "gpt-Battling_Ropes-2.svg"
+ ],
+ "Inverted_Row_with_Straps": [
+  "gpt-Inverted_Row_with_Straps-1.svg",
+  "gpt-Inverted_Row_with_Straps-2.svg"
+ ],
+ "Knee_Hip_Raise_On_Parallel_Bars": [
+  "gpt-Knee_Hip_Raise_On_Parallel_Bars-1.svg",
+  "gpt-Knee_Hip_Raise_On_Parallel_Bars-2.svg"
+ ],
+ "Parallel_Bar_Dip": [
+  "gpt-Parallel_Bar_Dip-1.svg",
+  "gpt-Parallel_Bar_Dip-2.svg"
+ ],
+ "Seated_Band_Hamstring_Curl": [
+  "gpt-Seated_Band_Hamstring_Curl-1.svg",
+  "gpt-Seated_Band_Hamstring_Curl-2.svg"
+ ],
+ "Single-Leg_High_Box_Squat": [
+  "gpt-Single-Leg_High_Box_Squat-1.svg",
+  "gpt-Single-Leg_High_Box_Squat-2.svg"
+ ],
+ "Sled_Overhead_Triceps_Extension": [
+  "gpt-Sled_Overhead_Triceps_Extension-1.svg",
+  "gpt-Sled_Overhead_Triceps_Extension-2.svg"
+ ],
+ "Sled_Reverse_Flye": [
+  "gpt-Sled_Reverse_Flye-1.svg",
+  "gpt-Sled_Reverse_Flye-2.svg"
+ ],
+ "Sled_Row": [
+  "gpt-Sled_Row-1.svg",
+  "gpt-Sled_Row-2.svg"
+ ],
+ "Standing_Olympic_Plate_Hand_Squeeze": [
+  "gpt-Standing_Olympic_Plate_Hand_Squeeze-1.svg",
+  "gpt-Standing_Olympic_Plate_Hand_Squeeze-2.svg"
+ ],
+ "Suspended_Push-Up": [
+  "gpt-Suspended_Push-Up-1.svg",
+  "gpt-Suspended_Push-Up-2.svg"
+ ],
+ "Suspended_Reverse_Crunch": [
+  "gpt-Suspended_Reverse_Crunch-1.svg",
+  "gpt-Suspended_Reverse_Crunch-2.svg"
+ ],
+ "Suspended_Row": [
+  "gpt-Suspended_Row-1.svg",
+  "gpt-Suspended_Row-2.svg"
+ ],
+ "Trap_Bar_Deadlift": [
+  "gpt-Trap_Bar_Deadlift-1.svg",
+  "gpt-Trap_Bar_Deadlift-2.svg"
+ ],
+ "Bodyweight_Mid_Row": [
+  "gpt-Bodyweight_Mid_Row-1.svg",
+  "gpt-Bodyweight_Mid_Row-2.svg"
+ ],
+ "Front_Plate_Raise": [
+  "gpt-Front_Plate_Raise-1.svg",
+  "gpt-Front_Plate_Raise-2.svg"
+ ],
+ "Kipping_Muscle_Up": [
+  "gpt-Kipping_Muscle_Up-1.svg",
+  "gpt-Kipping_Muscle_Up-2.svg"
+ ],
+ "London_Bridges": [
+  "gpt-London_Bridges-1.svg",
+  "gpt-London_Bridges-2.svg"
+ ],
+ "Lying_Face_Down_Plate_Neck_Resistance": [
+  "gpt-Lying_Face_Down_Plate_Neck_Resistance-1.svg",
+  "gpt-Lying_Face_Down_Plate_Neck_Resistance-2.svg"
+ ],
+ "Lying_Face_Up_Plate_Neck_Resistance": [
+  "gpt-Lying_Face_Up_Plate_Neck_Resistance-1.svg",
+  "gpt-Lying_Face_Up_Plate_Neck_Resistance-2.svg"
+ ],
+ "Muscle_Up": [
+  "gpt-Muscle_Up-1.svg",
+  "gpt-Muscle_Up-2.svg"
+ ],
+ "Plate_Pinch": [
+  "gpt-Plate_Pinch-1.svg",
+  "gpt-Plate_Pinch-2.svg"
+ ],
+ "Ring_Dips": [
+  "gpt-Ring_Dips-1.svg",
+  "gpt-Ring_Dips-2.svg"
+ ],
+ "Rope_Climb": [
+  "gpt-Rope_Climb-1.svg",
+  "gpt-Rope_Climb-2.svg"
+ ],
+ "Seated_Head_Harness_Neck_Resistance": [
+  "gpt-Seated_Head_Harness_Neck_Resistance-1.svg",
+  "gpt-Seated_Head_Harness_Neck_Resistance-2.svg"
+ ],
+ "Side_To_Side_Chins": [
+  "gpt-Side_To_Side_Chins-1.svg",
+  "gpt-Side_To_Side_Chins-2.svg"
+ ],
+ "Suspended_Split_Squat": [
+  "gpt-Suspended_Split_Squat-1.svg",
+  "gpt-Suspended_Split_Squat-2.svg"
+ ],
+ "Weighted_Bench_Dip": [
+  "gpt-Weighted_Bench_Dip-1.svg",
+  "gpt-Weighted_Bench_Dip-2.svg"
+ ],
+ "Weighted_Pull_Ups": [
+  "gpt-Weighted_Pull_Ups-1.svg",
+  "gpt-Weighted_Pull_Ups-2.svg"
+ ],
+ "Weighted_Squat": [
+  "gpt-Weighted_Squat-1.svg",
+  "gpt-Weighted_Squat-2.svg"
+ ],
+ "Mixed_Grip_Chin": [
+  "gpt-Mixed_Grip_Chin-1.svg",
+  "gpt-Mixed_Grip_Chin-2.svg"
+ ],
+ "One_Arm_Chin-Up": [
+  "gpt-One_Arm_Chin-Up-1.svg",
+  "gpt-One_Arm_Chin-Up-2.svg"
+ ],
+ "Bodyweight_Walking_Lunge": [
+  "gpt-Bodyweight_Walking_Lunge-1.svg",
+  "gpt-Bodyweight_Walking_Lunge-2.svg"
+ ],
+ "Decline_Push-Up": [
+  "gpt-Decline_Push-Up-1.svg",
+  "gpt-Decline_Push-Up-2.svg"
+ ],
+ "Prone_Manual_Hamstring": [
+  "gpt-Prone_Manual_Hamstring-1.svg",
+  "gpt-Prone_Manual_Hamstring-2.svg"
+ ],
+ "Scapular_Pull-Up": [
+  "gpt-Scapular_Pull-Up-1.svg",
+  "gpt-Scapular_Pull-Up-2.svg"
+ ],
+ "Floor_Glute-Ham_Raise": [
+  "gpt-Floor_Glute-Ham_Raise-1.svg",
+  "gpt-Floor_Glute-Ham_Raise-2.svg"
+ ],
+ "Dumbbell_Floor_Press": [
+  "gpt-Dumbbell_Floor_Press-1.svg",
+  "gpt-Dumbbell_Floor_Press-2.svg"
+ ],
+ "Bench_Press_-_Powerlifting": [
+  "gpt-Bench_Press_-_Powerlifting-1.svg",
+  "gpt-Bench_Press_-_Powerlifting-2.svg"
+ ],
+ "Board_Press": [
+  "gpt-Board_Press-1.svg",
+  "gpt-Board_Press-2.svg"
+ ],
+ "Box_Squat": [
+  "gpt-Box_Squat-1.svg",
+  "gpt-Box_Squat-2.svg"
+ ],
+ "Floor_Press": [
+  "gpt-Floor_Press-1.svg",
+  "gpt-Floor_Press-2.svg"
+ ],
+ "Floor_Press_with_Chains": [
+  "gpt-Floor_Press_with_Chains-1.svg",
+  "gpt-Floor_Press_with_Chains-2.svg"
+ ],
+ "Good_Morning": [
+  "gpt-Good_Morning-1.svg",
+  "gpt-Good_Morning-2.svg"
+ ],
+ "Kneeling_Squat": [
+  "gpt-Kneeling_Squat-1.svg",
+  "gpt-Kneeling_Squat-2.svg"
+ ],
+ "Pin_Presses": [
+  "gpt-Pin_Presses-1.svg",
+  "gpt-Pin_Presses-2.svg"
+ ],
+ "Rack_Pull_with_Bands": [
+  "gpt-Rack_Pull_with_Bands-1.svg",
+  "gpt-Rack_Pull_with_Bands-2.svg"
+ ],
+ "Rack_Pulls": [
+  "gpt-Rack_Pulls-1.svg",
+  "gpt-Rack_Pulls-2.svg"
+ ],
+ "Reverse_Band_Bench_Press": [
+  "gpt-Reverse_Band_Bench_Press-1.svg",
+  "gpt-Reverse_Band_Bench_Press-2.svg"
+ ],
+ "Reverse_Band_Box_Squat": [
+  "gpt-Reverse_Band_Box_Squat-1.svg",
+  "gpt-Reverse_Band_Box_Squat-2.svg"
+ ],
+ "Seated_Good_Mornings": [
+  "gpt-Seated_Good_Mornings-1.svg",
+  "gpt-Seated_Good_Mornings-2.svg"
+ ],
+ "Speed_Box_Squat": [
+  "gpt-Speed_Box_Squat-1.svg",
+  "gpt-Speed_Box_Squat-2.svg"
+ ],
+ "Bench_Press_with_Chains": [
+  "gpt-Bench_Press_with_Chains-1.svg",
+  "gpt-Bench_Press_with_Chains-2.svg"
+ ],
+ "Glute_Ham_Raise": [
+  "gpt-Glute_Ham_Raise-1.svg",
+  "gpt-Glute_Ham_Raise-2.svg"
+ ],
+ "Band_Good_Morning": [
+  "gpt-Band_Good_Morning-1.svg",
+  "gpt-Band_Good_Morning-2.svg"
+ ],
+ "Band_Good_Morning_Pull_Through": [
+  "gpt-Band_Good_Morning_Pull_Through-1.svg",
+  "gpt-Band_Good_Morning_Pull_Through-2.svg"
+ ],
+ "Hip_Lift_with_Band": [
+  "gpt-Hip_Lift_with_Band-1.svg",
+  "gpt-Hip_Lift_with_Band-2.svg"
+ ],
+ "Dumbbell_Seated_Box_Jump": [
+  "gpt-Dumbbell_Seated_Box_Jump-1.svg",
+  "gpt-Dumbbell_Seated_Box_Jump-2.svg"
+ ],
+ "Medicine_Ball_Scoop_Throw": [
+  "gpt-Medicine_Ball_Scoop_Throw-1.svg",
+  "gpt-Medicine_Ball_Scoop_Throw-2.svg"
+ ],
+ "Return_Push_from_Stance": [
+  "gpt-Return_Push_from_Stance-1.svg",
+  "gpt-Return_Push_from_Stance-2.svg"
+ ],
+ "Supine_Chest_Throw": [
+  "gpt-Supine_Chest_Throw-1.svg",
+  "gpt-Supine_Chest_Throw-2.svg"
+ ],
+ "Bench_Sprint": [
+  "gpt-Bench_Sprint-1.svg",
+  "gpt-Bench_Sprint-2.svg"
+ ],
+ "Box_Skip": [
+  "gpt-Box_Skip-1.svg",
+  "gpt-Box_Skip-2.svg"
+ ],
+ "Depth_Jump_Leap": [
+  "gpt-Depth_Jump_Leap-1.svg",
+  "gpt-Depth_Jump_Leap-2.svg"
+ ],
+ "Front_Box_Jump": [
+  "gpt-Front_Box_Jump-1.svg",
+  "gpt-Front_Box_Jump-2.svg"
+ ],
+ "Front_Cone_Hops_or_hurdle_hops": [
+  "gpt-Front_Cone_Hops_or_hurdle_hops-1.svg",
+  "gpt-Front_Cone_Hops_or_hurdle_hops-2.svg"
+ ],
+ "Hurdle_Hops": [
+  "gpt-Hurdle_Hops-1.svg",
+  "gpt-Hurdle_Hops-2.svg"
+ ],
+ "Incline_Push-Up_Depth_Jump": [
+  "gpt-Incline_Push-Up_Depth_Jump-1.svg",
+  "gpt-Incline_Push-Up_Depth_Jump-2.svg"
+ ],
+ "Lateral_Box_Jump": [
+  "gpt-Lateral_Box_Jump-1.svg",
+  "gpt-Lateral_Box_Jump-2.svg"
+ ],
+ "Lateral_Cone_Hops": [
+  "gpt-Lateral_Cone_Hops-1.svg",
+  "gpt-Lateral_Cone_Hops-2.svg"
+ ],
+ "Side_Hop-Sprint": [
+  "gpt-Side_Hop-Sprint-1.svg",
+  "gpt-Side_Hop-Sprint-2.svg"
+ ],
+ "Side_to_Side_Box_Shuffle": [
+  "gpt-Side_to_Side_Box_Shuffle-1.svg",
+  "gpt-Side_to_Side_Box_Shuffle-2.svg"
+ ],
+ "Single_Leg_Push-off": [
+  "gpt-Single_Leg_Push-off-1.svg",
+  "gpt-Single_Leg_Push-off-2.svg"
+ ],
+ "Single-Cone_Sprint_Drill": [
+  "gpt-Single-Cone_Sprint_Drill-1.svg",
+  "gpt-Single-Cone_Sprint_Drill-2.svg"
+ ],
+ "Single-Leg_Hop_Progression": [
+  "gpt-Single-Leg_Hop_Progression-1.svg",
+  "gpt-Single-Leg_Hop_Progression-2.svg"
+ ],
+ "Single-Leg_Lateral_Hop": [
+  "gpt-Single-Leg_Lateral_Hop-1.svg",
+  "gpt-Single-Leg_Lateral_Hop-2.svg"
+ ],
+ "Single-Leg_Stride_Jump": [
+  "gpt-Single-Leg_Stride_Jump-1.svg",
+  "gpt-Single-Leg_Stride_Jump-2.svg"
+ ],
+ "Sledgehammer_Swings": [
+  "gpt-Sledgehammer_Swings-1.svg",
+  "gpt-Sledgehammer_Swings-2.svg"
+ ],
+ "Stride_Jump_Crossover": [
+  "gpt-Stride_Jump_Crossover-1.svg",
+  "gpt-Stride_Jump_Crossover-2.svg"
+ ],
+ "Drop_Push": [
+  "gpt-Drop_Push-1.svg",
+  "gpt-Drop_Push-2.svg"
+ ],
+ "Linear_Depth_Jump": [
+  "gpt-Linear_Depth_Jump-1.svg",
+  "gpt-Linear_Depth_Jump-2.svg"
+ ],
+ "Alternate_Leg_Diagonal_Bound": [
+  "gpt-Alternate_Leg_Diagonal_Bound-1.svg",
+  "gpt-Alternate_Leg_Diagonal_Bound-2.svg"
+ ],
+ "Carioca_Quick_Step": [
+  "gpt-Carioca_Quick_Step-1.svg",
+  "gpt-Carioca_Quick_Step-2.svg"
+ ],
+ "Kneeling_Arm_Drill": [
+  "gpt-Kneeling_Arm_Drill-1.svg",
+  "gpt-Kneeling_Arm_Drill-2.svg"
+ ],
+ "Linear_3-Part_Start_Technique": [
+  "gpt-Linear_3-Part_Start_Technique-1.svg",
+  "gpt-Linear_3-Part_Start_Technique-2.svg"
+ ],
+ "Linear_Acceleration_Wall_Drill": [
+  "gpt-Linear_Acceleration_Wall_Drill-1.svg",
+  "gpt-Linear_Acceleration_Wall_Drill-2.svg"
+ ],
+ "Moving_Claw_Series": [
+  "gpt-Moving_Claw_Series-1.svg",
+  "gpt-Moving_Claw_Series-2.svg"
+ ],
+ "Side_Standing_Long_Jump": [
+  "gpt-Side_Standing_Long_Jump-1.svg",
+  "gpt-Side_Standing_Long_Jump-2.svg"
+ ],
+ "Clean_Deadlift": [
+  "gpt-Clean_Deadlift-1.svg",
+  "gpt-Clean_Deadlift-2.svg"
+ ],
+ "Clean_Pull": [
+  "gpt-Clean_Pull-1.svg",
+  "gpt-Clean_Pull-2.svg"
+ ],
+ "Jerk_Dip_Squat": [
+  "gpt-Jerk_Dip_Squat-1.svg",
+  "gpt-Jerk_Dip_Squat-2.svg"
+ ],
+ "Olympic_Squat": [
+  "gpt-Olympic_Squat-1.svg",
+  "gpt-Olympic_Squat-2.svg"
+ ],
+ "Push_Press_-_Behind_the_Neck": [
+  "gpt-Push_Press_-_Behind_the_Neck-1.svg",
+  "gpt-Push_Press_-_Behind_the_Neck-2.svg"
+ ],
+ "Romanian_Deadlift_from_Deficit": [
+  "gpt-Romanian_Deadlift_from_Deficit-1.svg",
+  "gpt-Romanian_Deadlift_from_Deficit-2.svg"
+ ],
+ "Snatch_Balance": [
+  "gpt-Snatch_Balance-1.svg",
+  "gpt-Snatch_Balance-2.svg"
+ ],
+ "Snatch_Deadlift": [
+  "gpt-Snatch_Deadlift-1.svg",
+  "gpt-Snatch_Deadlift-2.svg"
+ ],
+ "Snatch_Shrug": [
+  "gpt-Snatch_Shrug-1.svg",
+  "gpt-Snatch_Shrug-2.svg"
+ ],
+ "Split_Jerk": [
+  "gpt-Split_Jerk-1.svg",
+  "gpt-Split_Jerk-2.svg"
+ ],
+ "Hang_Snatch_-_Below_Knees": [
+  "gpt-Hang_Snatch_-_Below_Knees-1.svg",
+  "gpt-Hang_Snatch_-_Below_Knees-2.svg"
+ ],
+ "Kneeling_Jump_Squat": [
+  "gpt-Kneeling_Jump_Squat-1.svg",
+  "gpt-Kneeling_Jump_Squat-2.svg"
+ ],
+ "Power_Jerk": [
+  "gpt-Power_Jerk-1.svg",
+  "gpt-Power_Jerk-2.svg"
+ ],
+ "Push_Press": [
+  "gpt-Push_Press-1.svg",
+  "gpt-Push_Press-2.svg"
+ ],
+ "Split_Snatch": [
+  "gpt-Split_Snatch-1.svg",
+  "gpt-Split_Snatch-2.svg"
+ ],
+ "Bicycling_Stationary": [
+  "gpt-Bicycling_Stationary-1.svg",
+  "gpt-Bicycling_Stationary-2.svg"
+ ],
+ "Jogging_Treadmill": [
+  "gpt-Jogging_Treadmill-1.svg",
+  "gpt-Jogging_Treadmill-2.svg"
+ ],
+ "Recumbent_Bike": [
+  "gpt-Recumbent_Bike-1.svg",
+  "gpt-Recumbent_Bike-2.svg"
+ ],
+ "Running_Treadmill": [
+  "gpt-Running_Treadmill-1.svg",
+  "gpt-Running_Treadmill-2.svg"
+ ],
+ "Walking_Treadmill": [
+  "gpt-Walking_Treadmill-1.svg",
+  "gpt-Walking_Treadmill-2.svg"
+ ],
+ "Elliptical_Trainer": [
+  "gpt-Elliptical_Trainer-1.svg",
+  "gpt-Elliptical_Trainer-2.svg"
+ ],
+ "Rowing_Stationary": [
+  "gpt-Rowing_Stationary-1.svg",
+  "gpt-Rowing_Stationary-2.svg"
+ ],
+ "Stairmaster": [
+  "gpt-Stairmaster-1.svg",
+  "gpt-Stairmaster-2.svg"
+ ],
+ "Step_Mill": [
+  "gpt-Step_Mill-1.svg",
+  "gpt-Step_Mill-2.svg"
+ ],
+ "Bicycling": [
+  "gpt-Bicycling-1.svg",
+  "gpt-Bicycling-2.svg"
+ ],
+ "Prowler_Sprint": [
+  "gpt-Prowler_Sprint-1.svg",
+  "gpt-Prowler_Sprint-2.svg"
+ ],
+ "Trail_Running_Walking": [
+  "gpt-Trail_Running_Walking-1.svg",
+  "gpt-Trail_Running_Walking-2.svg"
+ ],
+ "Backward_Drag": [
+  "gpt-Backward_Drag-1.svg",
+  "gpt-Backward_Drag-2.svg"
  ]
 }
