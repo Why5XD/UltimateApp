@@ -1,5 +1,5 @@
 // Offline support. Bump VERSION on every release so phones pick up the update.
-const VERSION = '0.9.7';
+const VERSION = '0.9.8';
 const SHELL = 'ua-shell-' + VERSION;
 const DRAWINGS = 'ua-drawings';
 const CORE = [

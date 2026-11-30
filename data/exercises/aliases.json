@@ -52,7 +52,6 @@
  "Dumbbell_Side_Bend": "side-bend-with-dumbbell",
  "Dumbbell_Squat": "squats-using-dumbbells",
  "Flexor_Incline_Dumbbell_Curls": "flexor-incline-curls-with-dumbbell",
- "Front_Two-Dumbbell_Raise": "front-dumbbell-raise",
  "Hammer_Grip_Incline_DB_Bench_Press": "hammer-grip-incline-bench-press",
  "Incline_Dumbbell_Bench_With_Palms_Facing_In": "hammer-grip-incline-bench-press",
  "Incline_Inner_Biceps_Curl": "incline-inner-biceps-curl-with-dumbbell-2",
@@ -70,7 +69,7 @@
  "Standing_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension": "bent-over-two-arm-triceps-extension-with-dumbbell",
  "Standing_One-Arm_Dumbbell_Curl_Over_Incline_Bench": "standing-one-arm-curl-over-incline-bench-with-dumbbell",
  "Standing_One-Arm_Dumbbell_Triceps_Extension": "standing-one-arm-triceps-extension-with-dumbbell",
- "Tricep_Dumbbell_Kickback": "triceps-kickback-with-dumbbell",
+ "Tricep_Dumbbell_Kickback": "bent-over-two-arm-triceps-extension-with-dumbbell",
  "Two-Arm_Dumbbell_Preacher_Curl": "two-arm-preacher-curl-with-dumbbell",
  "Arnold_Dumbbell_Press": "arnold-press",
  "Bent-Arm_Dumbbell_Pullover": "dumbbell-bent-arm-pullover",
@@ -84,7 +83,7 @@
  "Dumbbell_Rear_Lunge": "rear-lunges-with-dumbbell",
  "Dumbbell_Squat_To_A_Bench": "squat-to-bench-with-dumbbells",
  "Iron_Cross": "iron-cross-with-dumbbells",
- "Lying_Dumbbell_Tricep_Extension": "lying-triceps-extension-with-dumbbells",
+ "Lying_Dumbbell_Tricep_Extension": "lying-two-arm-triceps-extension-with-dumbbell",
  "Bent_Over_Dumbbell_Rear_Delt_Raise_With_Head_On_Bench": "bent-over-rear-deltoid-raise-with-head-on-bench",
  "Standing_Inner-Biceps_Curl": "standing-inner-biceps-curl-with-dumbbell",
  "Zottman_Curl": "zottman-curl-with-dumbbells",
@@ -168,7 +167,5 @@
  "Inverted_Row": "body-row",
  "Reverse_Plate_Curls": "reverse-plate-curls-with-weight",
  "Overhead_Squat": "overhead-squat-with-barbell",
- "Side_Bridge": "side-plank",
- "T-Bar_Row_with_Handle": "t-bar-rows",
- "Bodyweight_Walking_Lunge": "walking-lunges"
+ "Side_Bridge": "side-plank"
 }
