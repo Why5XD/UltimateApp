@@ -121,8 +121,14 @@ phone's data is tied to the web address and database name, so never rename those
   go in the middle of the widest empty gap (full-resolution ink). `--skip 0,5` = cells with the WRONG movement (not added;
   put them in `tools/exercises/redo.json` with a clear START/END description → one fix-up picture at the end);
   `--reverse 17` = end position drawn on the left. SVG coordinates are whole numbers (~19 KB each, ~9 KB gzipped).
-  Before importing, build a labelled pair sheet and compare EVERY cell with its name (wrong movements happen: 4 of 100).
-  Imported so far: Pictures 1-6 (0.9.10-0.9.11; 115 exercises; 4 in redo.json). Pictures sent in the middle of a
+  ChatGPT sometimes STACKS a pair (top = start, bottom = end): detected automatically (gap search inside the ink box);
+  `--stack 4` forces it when the two men nearly touch. Neighbouring drawings may overlap (no straight empty line): every
+  connected ink piece goes to the cell / position where its CENTRE is (`blobs_of`), with a fallback that splits around
+  the two biggest pieces when a "gap" was a thin spot inside one man. `--force 3` adds a cell flagged by a check after
+  you looked at it (lying men are "very small"; lying -> sitting is "different sizes").
+  Before importing, build a labelled pair sheet and compare EVERY cell with its name (wrong movements: ~4 per 100).
+  Imported so far: Pictures 1-11 (0.9.10-0.9.12; 211 exercises; 8 in redo.json). Pictures 1-6 were cut with the older
+  cutter; they were checked and are fine, so they were not re-cut (re-cutting changes shipped files = DRAW_VERSION bump). Pictures sent in the middle of a
   running turn are NOT saved as files (only shown inline): ask the owner to send them again in a new message.
 - `data/exercises/exercises-extra.json` — 876 more exercises, text only (81 cable, 170 barbell, 123
   dumbbell, 67 machine...). Source: github.com/yuhonas/free-exercise-db (public domain). It also has
@@ -145,7 +151,7 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.9.11)
+## The app (version 0.9.12)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.

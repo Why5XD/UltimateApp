@@ -19,20 +19,44 @@ WHITE = 225   # lighter than this counts as background
 
 
 def drop_edge_bits(half, side, share=0.25):
-    """Remove loose pieces of the OTHER figure that the cut left at one edge ('left' or 'right'): every ink blob that
-    touches that edge and is small (< share of this half's ink) is painted white. Works on an 'L' image."""
+    """Remove loose pieces of the OTHER figure that the cut left at one edge ('left', 'right', 'top', 'bottom'): every
+    ink blob that touches that edge and is small (< share of this half's ink) is painted white. Works on an 'L' image."""
     from PIL import ImageDraw
     m = half.point(lambda v: 0 if v < WHITE else 255)          # ink = 0
     total = m.histogram()[0] or 1
-    x = 0 if side == 'left' else m.width - 1
+    W, H = m.size
+    edge = {'left': [(0, y) for y in range(H)], 'right': [(W - 1, y) for y in range(H)],
+            'top': [(x, 0) for x in range(W)], 'bottom': [(x, H - 1) for x in range(W)]}[side]
     out = half.copy()
-    for y in range(m.height):
-        if m.getpixel((x, y)) != 0: continue
-        probe = m.copy(); ImageDraw.floodfill(probe, (x, y), 128)
+    for xy in edge:
+        if m.getpixel(xy) != 0: continue
+        probe = m.copy(); ImageDraw.floodfill(probe, xy, 128)
         size = probe.histogram()[128]
         blob = probe.point(lambda v: 255 if v == 128 else 0)
         m.paste(255, mask=blob)                                 # do not visit this blob again
         if size < total * share: out.paste(255, mask=blob)
+    return out
+
+
+def blobs_of(g):
+    """Connected pieces of ink in an 'L' image: [(pixel count, bbox, mask)]."""
+    from PIL import ImageDraw
+    work = g.point(lambda v: 0 if v < WHITE else 255)
+    out = []
+    while True:
+        bb = work.point(lambda v: 255 if v == 0 else 0).getbbox()
+        if not bb: return out
+        y = bb[1]; x = next(x for x in range(bb[0], bb[2]) if work.getpixel((x, y)) == 0)
+        ImageDraw.floodfill(work, (x, y), 128)
+        mask = work.point(lambda v: 255 if v == 128 else 0)
+        out.append((mask.histogram()[255], mask.getbbox(), mask))
+        work.paste(255, mask=mask)
+
+
+def keep_blobs(img, blobs):
+    """img with only the given blobs (everything else white)."""
+    out = Image.new(img.mode, img.size, 255 if img.mode == 'L' else (255, 255, 255))
+    for _, _, mask in blobs: out.paste(img, mask=mask)
     return out
 
 
@@ -62,28 +86,54 @@ def drop_specks(half, share=0.02, margin=6):
     return out
 
 
-def split_and_crop(path, im=None):
-    """path: a file, or im: an already loaded PIL image (one row cut from a grid picture)."""
+def split_and_crop(path, im=None, mode=None):
+    """path: a file, or im: an already loaded PIL image (one cell cut from a grid picture).
+    mode: None = find out (side by side or stacked), 'stack' = force TOP = start / BOTTOM = end."""
     rgb = im if im is not None else Image.open(path)
     im = rgb.convert('L')
     im = im.point(lambda v: 255 if v > WHITE else v)
+    box = im.point(lambda v: 255 if v < 160 else 0).getbbox()   # look for the gap inside the drawn area only
+    if box: im = im.crop((max(0, box[0] - 2), max(0, box[1] - 2), min(im.width, box[2] + 2), min(im.height, box[3] + 2)))
     w, h = im.size
     px = im.load()
-    ink_col = [sum(1 for y in range(h) if px[x, y] < 160) for x in range(w)]
-    # widest run of (almost) empty columns in the middle half of the picture = the gap between the two men
-    best, run_start = (0, w // 2, w // 2), None
-    for x in range(w // 4, 3 * w // 4 + 1):
-        empty = x < 3 * w // 4 and ink_col[x] <= 1
-        if empty and run_start is None: run_start = x
-        if not empty and run_start is not None:
-            if x - run_start > best[0]: best = (x - run_start, run_start, x)
-            run_start = None
-    cut = (best[1] + best[2]) // 2
-    # stray bits: at the cut between the two men (share 25%) and at the outer edges of the cell (bits of the
-    # neighbouring exercise, share 15%), then loose specks outside the figure
-    left_half = drop_edge_bits(drop_edge_bits(im.crop((0, 0, cut, h)), 'right'), 'left', 0.15)
-    right_half = drop_edge_bits(drop_edge_bits(im.crop((cut, 0, w, h)), 'left'), 'right', 0.15)
-    halves = [drop_specks(left_half), drop_specks(right_half)]
+    def widest_gap(ink, n):
+        """widest run of (almost) empty lines in the middle half = the gap between the two men: (width, start, end)"""
+        best, run_start = (0, n // 2, n // 2), None
+        for i in range(n // 4, 3 * n // 4 + 1):
+            empty = i < 3 * n // 4 and ink[i] <= 1
+            if empty and run_start is None: run_start = i
+            if not empty and run_start is not None:
+                if i - run_start > best[0]: best = (i - run_start, run_start, i)
+                run_start = None
+        if best[0] == 0:   # no empty line at all: cut where the least ink is
+            i = min(range(n // 4, 3 * n // 4), key=lambda j: ink[j]); best = (0, i, i)
+        return best
+    col = widest_gap([sum(1 for y in range(h) if px[x, y] < 160) for x in range(w)], w)
+    row = widest_gap([sum(1 for x in range(w) if px[x, y] < 160) for y in range(h)], h)
+    # Every connected piece of ink goes to the position where its CENTRE is, so two men that overlap a little (no
+    # straight empty line between them) are not cut apart; then loose specks outside each figure are removed.
+    stacked = mode == 'stack' or row[0] > col[0]     # ChatGPT sometimes stacks the positions: TOP = start, BOTTOM = end
+    cut = (row[1] + row[2]) // 2 if stacked else (col[1] + col[2]) // 2
+    first, second = [], []
+    blobs = blobs_of(im)
+    for bl in blobs:
+        c = (bl[1][1] + bl[1][3]) / 2 if stacked else (bl[1][0] + bl[1][2]) / 2
+        (first if c < cut else second).append(bl)
+    total = sum(n for n, _, _ in blobs) or 1
+    if mode != 'stack' and min(sum(n for n, _, _ in first), sum(n for n, _, _ in second)) < total * 0.2 and len(blobs) > 1:
+        # the "gap" was a thin spot inside one man: split around the two biggest pieces (= the two men) instead
+        big = sorted(blobs, key=lambda bl: -bl[0])[:2]
+        ctr = [((b[0] + b[2]) / 2, (b[1] + b[3]) / 2) for _, b, _ in big]
+        if big[0][1][0] > big[1][1][0] and abs(ctr[0][0] - ctr[1][0]) >= abs(ctr[0][1] - ctr[1][1]): big, ctr = big[::-1], ctr[::-1]
+        axis = 0 if abs(ctr[0][0] - ctr[1][0]) >= abs(ctr[0][1] - ctr[1][1]) else 1
+        if ctr[0][axis] > ctr[1][axis]: big, ctr = big[::-1], ctr[::-1]
+        mid = (ctr[0][axis] + ctr[1][axis]) / 2
+        first, second = [], []
+        for bl in blobs:
+            c = (bl[1][axis] + bl[1][axis + 2]) / 2
+            (first if c < mid else second).append(bl)
+    a, b = keep_blobs(im, first), keep_blobs(im, second)
+    halves = [drop_specks(a), drop_specks(b)]
     # Line the two men up by what usually stays still: the feet / floor contact. Anchor = centre of the ink in the
     # lowest 15% of each figure, at the figure's bottom edge. Both positions are pasted so their anchors meet.
     info = []

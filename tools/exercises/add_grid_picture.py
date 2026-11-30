@@ -2,10 +2,14 @@
 man twice, LEFT start / RIGHT end) into separate exercises, lines both positions up, traces them into clean sharp
 SVG lines (trace.py), runs the automatic checks, and adds the ones that pass (drawings/gpt-<id>-1.svg / -2.svg).
 Usage: python3 add_grid_picture.py <image> <picture number from chatgpt-grid-prompts.json> [--dry]
-        [--skip 0,5] [--reverse 17]
+        [--skip 0,5] [--reverse 17] [--stack 4,19] [--force 3]
 --dry only cuts, checks and writes the review sheet (nothing is added).
 --skip: cells (0-19) that show the WRONG movement: not added (make a new prompt for them).
 --reverse: cells drawn in the wrong order (end position on the left): the two positions are swapped.
+--force: cells flagged by a check that were LOOKED AT and are fine (e.g. a lying man: small, or lying -> sitting:
+         different sizes); trace them anyway and look at the result.
+--stack: cells where the two positions are stacked (top = start) but so close that the automatic guess splits them
+         side by side.
 A review sheet (all rows, both positions, problems in red) is written next to the image as <image>-review.png:
 LOOK AT IT before publishing: the checks catch broken cuts, not a wrong exercise."""
 import json, os, sys
@@ -50,9 +54,22 @@ def cells_of(row, n):
             empty = x < hi and ink[x] == 0
             if empty and start is None: start = x
             if not empty and start is not None: runs.append((x - start, -abs((start + x) // 2 - c), (start + x) // 2)); start = None
-        cuts.append(max(runs)[2] if runs else min(range(lo, hi), key=lambda x: (ink[x], abs(x - c))))
+        # an empty gap at least 4 px wide, the one nearest to the equal cut (the widest can be the gap INSIDE a cell)
+        good = [r for r in runs if r[0] >= 4]
+        cuts.append(max(good, key=lambda r: r[1])[2] if good else max(runs)[2] if runs else
+                    min(range(lo, hi), key=lambda x: (ink[x], abs(x - c))))
     edges = [0] + cuts + [w]
-    return [row.crop((edges[i], 0, edges[i + 1], h)) for i in range(n)]
+    # Each connected piece of ink belongs to the cell where its CENTRE is: a drawing that reaches over the cut (no
+    # straight empty line between two cells) stays whole and leaves nothing behind in the neighbour.
+    groups = [[] for _ in range(n)]
+    for bl in ap.blobs_of(g.point(lambda v: 255 if v > ap.WHITE else v)):
+        cx = (bl[1][0] + bl[1][2]) / 2
+        groups[next(i for i in range(n) if cx < edges[i + 1] or i == n - 1)].append(bl)
+    cells = []
+    for i, grp in enumerate(groups):
+        x0 = min([edges[i]] + [b[1][0] for b in grp]); x1 = max([edges[i + 1]] + [b[1][2] for b in grp])
+        cells.append(ap.keep_blobs(row, grp).crop((x0, 0, x1, h)))
+    return cells
 
 
 def main(args):
@@ -62,7 +79,7 @@ def main(args):
         if flag not in args: return set()
         i = args.index(flag); v = args[i + 1]; del args[i:i + 2]
         return {int(x) for x in v.split(',') if x}
-    skip, reverse = opt('--skip'), opt('--reverse')
+    skip, reverse, stack, force = opt('--skip'), opt('--reverse'), opt('--stack'), opt('--force')
     img, group = args[0], int(args[1])
     g = next(x for x in json.load(open(os.path.join(HERE, 'chatgpt-grid-prompts.json'))) if x['group'] == group)
     pic = Image.open(img).convert('RGB')
@@ -72,12 +89,13 @@ def main(args):
     review, ok = [], []
     for i, (ex_id, name, cell) in enumerate(zip(g['ids'], g['names'], cells)):
         try:
-            parts = ap.split_and_crop(None, cell)
+            parts = ap.split_and_crop(None, cell, 'stack' if i in stack else None)
             problems = ap.check(cell, parts)
             if i in reverse: parts = parts[::-1]
         except SystemExit as e:
             parts, problems = [], [str(e)]
         if i in skip: problems = ['skipped: wrong movement'] + problems
+        if i in force and parts and not (i in skip): problems = []
         review.append((name, parts, problems))
         if not problems: ok.append((ex_id, parts))
         print(('OK    ' if not problems else 'CHECK ') + name + ('' if not problems else '  -> ' + '; '.join(problems)))
