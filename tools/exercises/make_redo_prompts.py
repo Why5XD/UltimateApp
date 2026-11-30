@@ -1,14 +1,21 @@
 """Fix-up prompts: exercises whose ChatGPT drawing came out wrong (tools/exercises/redo.json: {id: "START ... END: ..."}),
-drawn again with descriptions written by hand. Adds them to chatgpt-grid-prompts.json as extra pictures numbered from 24
-(20 per picture, same 5 x 4 grid, so add_grid_picture.py cuts them the same way) and writes all prompts the owner still
-has to make (missing pictures + fix-ups) to docs/chatgpt-last-prompts.txt.
-Usage: python3 make_redo_prompts.py <missing picture numbers, e.g. 18,23>"""
+drawn again with descriptions written by hand. Only ids that still have no drawing are used. They are added to
+chatgpt-grid-prompts.json as NEW pictures numbered after the highest existing one (earlier fix-up pictures 24-27 stay,
+so their cell lists are kept for re-cutting); 20 per picture, same 5 x 4 grid. Writes all prompts the owner still has
+to make (missing pictures + the new fix-ups) to docs/chatgpt-last-prompts.txt.
+Usage: python3 make_redo_prompts.py [<picture numbers never made, e.g. 18,23>]"""
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..', '..')
-PER, COLS, FIRST = 20, 4, 24
-groups = [g for g in json.load(open(os.path.join(HERE, 'chatgpt-grid-prompts.json'))) if g['group'] < FIRST]
-redo = {k: v for k, v in json.load(open(os.path.join(HERE, 'redo.json'))).items() if not k.startswith('_')}
+PER, COLS = 20, 4
+groups = json.load(open(os.path.join(HERE, 'chatgpt-grid-prompts.json')))
+drawn = json.load(open(os.path.join(ROOT, 'data', 'exercises', 'extra-drawings.json')))
+planned = {i for g in groups if g['batch'] == 'fix-up' for i in g['ids']}
+redo = {k: v for k, v in json.load(open(os.path.join(HERE, 'redo.json'))).items() if not k.startswith('_') and k not in drawn}
+# ids already in a fix-up picture that was never sent stay there; the rest get a new picture
+sent = {g['group'] for g in groups if g['batch'] == 'fix-up' and any(i in drawn for i in g['ids'])}
+groups = [g for g in groups if g['batch'] != 'fix-up' or g['group'] in sent]
+FIRST = max(g['group'] for g in groups) + 1
 names = {e['id']: e['name'] for e in json.load(open(os.path.join(ROOT, 'data', 'exercises', 'exercises-extra.json')))}
 STYLE = ('Make ONE new illustration in EXACTLY the same style as the attached picture: black line art on a pure white background, '
          'no shading, no grey, no colour, no shadows, no floor lines, NO text, NO numbers, NO labels. The same muscular man with a plain '
@@ -29,6 +36,7 @@ for k, i in enumerate(range(0, len(items), PER)):
 json.dump(groups, open(os.path.join(HERE, 'chatgpt-grid-prompts.json'), 'w'), indent=1, ensure_ascii=False)
 missing = [int(x) for x in (sys.argv[1].split(',') if len(sys.argv) > 1 and sys.argv[1] else [])]
 todo = [g for g in groups if g['group'] in missing or g['group'] >= FIRST]
+assert all(i not in drawn for g in todo if g['group'] >= FIRST for i in g['ids'])
 out = ['LifeStyle - the last ChatGPT pictures to make',
        '',
        'Same as before: new chat in ChatGPT, attach the style picture (docs/layout/0.8/chatgpt-style-reference.png),',
