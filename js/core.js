@@ -1,5 +1,5 @@
-// Shared helpers: DOM, dates, local database, XP engine.
-export const APP_VERSION = '0.4.1';
+// Shared helpers: DOM, dates, local database, settings, nutrition and training maths.
+export const APP_VERSION = '0.5.0';
 
 /* ---------- DOM ---------- */
 export const $ = (s, r = document) => r.querySelector(s);
@@ -104,48 +104,17 @@ export const db = {
 
 /* ---------- Settings ---------- */
 export const DEFAULTS = {
-  name: 'Player', kcal: 2200, protein: 130, carbs: 250, fat: 70,
+  name: '', kcal: 2200, protein: 130, carbs: 250, fat: 70,
   rest: 90, lang: 'en', showRare: false, onboarded: false,
+  theme: 'light', // 'light' | 'dark' | 'auto' (follow the phone)
 };
 export let settings = { ...DEFAULTS };
 export async function loadSettings() { settings = { ...DEFAULTS, ...(await db.kv('settings', {})) }; return settings; }
 export async function saveSettings(patch) { Object.assign(settings, patch); await db.setKv('settings', settings); }
 
-/* ---------- XP / levels / ranks ---------- */
-export const xpForLevel = n => Math.round(40 * Math.pow(n, 1.15) + 60); // XP needed to go from level n to n+1
-export function levelInfo(total) {
-  let level = 1, left = total;
-  while (left >= xpForLevel(level)) { left -= xpForLevel(level); level++; }
-  return { level, into: left, need: xpForLevel(level), total };
-}
-export const RANKS = [
-  { min: 1, letter: 'E', title: 'Unranked Rookie', color: '#8fa3c7' },
-  { min: 8, letter: 'D', title: 'Initiate', color: '#5fd4ff' },
-  { min: 18, letter: 'C', title: 'Striker', color: '#4ade80' },
-  { min: 30, letter: 'B', title: 'Vanguard', color: '#8b7bff' },
-  { min: 45, letter: 'A', title: 'Elite', color: '#ffc857' },
-  { min: 65, letter: 'S', title: 'Apex', color: '#ff5d73' },
-];
-export const rankFor = level => [...RANKS].reverse().find(r => level >= r.min);
-export const nextRank = level => RANKS.find(r => r.min > level);
-
-// One row per ref: if a duplicate ever slips in, it is ignored rather than counted twice.
-export async function xpRows() { const m = new Map(); for (const x of await db.all('xp')) if (!m.has(x.ref)) m.set(x.ref, x); return [...m.values()]; }
-export async function totalXp() { return (await xpRows()).reduce((a, x) => a + x.amount, 0); }
-let xpQueue = Promise.resolve();
-const queued = fn => { const p = xpQueue.then(fn, fn); xpQueue = p.catch(() => {}); return p; };
-async function awardNow(ref, amount, label, date) {
-  if ((await db.by('xp', 'ref', ref)).length) return false;
-  await db.put('xp', { ref, amount, label, date, ts: Date.now() });
-  return true;
-}
-async function revokeNow(ref) {
-  const rows = await db.by('xp', 'ref', ref);
-  for (const r of rows) await db.del('xp', r.id);
-  return rows.length > 0;
-}
-export const award = (ref, amount, label, date = today()) => queued(() => awardNow(ref, amount, label, date));
-export const revoke = ref => queued(() => revokeNow(ref));
+/* ---------- Old game data ----------
+   Versions up to 0.4.1 had XP, levels and daily quests. That was removed in 0.5.0. The "xp" store and
+   the "seenLevel" key stay in the database (stores are never deleted) but are no longer used. */
 
 /* ---------- Nutrition maths ---------- */
 export const MACROS = ['kcal', 'protein', 'carbs', 'fat'];
@@ -158,46 +127,6 @@ export function sumNutrients(entries) {
   const t = {};
   for (const e of entries) for (const [k, v] of Object.entries(entryNutrients(e))) t[k] = (t[k] || 0) + v;
   return t;
-}
-
-/* ---------- Daily quests ---------- */
-export const QUESTS = [
-  { key: 'log', xp: 30, title: 'Fuel log', desc: 'Log 3 foods', progress: c => [Math.min(c.entries, 3), 3] },
-  { key: 'protein', xp: 40, title: 'Protein target', desc: 'Reach your protein goal', progress: c => [Math.min(Math.round(c.tot.protein || 0), settings.protein), settings.protein] },
-  { key: 'kcal', xp: 40, title: 'Calorie discipline', desc: 'Land within 10% of your calorie goal', progress: c => [Math.round(c.tot.kcal || 0), settings.kcal], done: c => { const k = c.tot.kcal || 0; return k >= settings.kcal * 0.9 && k <= settings.kcal * 1.1; } },
-  { key: 'train', xp: 60, title: 'Training', desc: 'Finish a workout', progress: c => [Math.min(c.workouts, 1), 1] },
-  { key: 'weigh', xp: 15, title: 'Weigh-in', desc: 'Log your body weight', progress: c => [c.weighed ? 1 : 0, 1] },
-];
-export const DAILY_BONUS = 50;
-export async function questState(date) {
-  const entries = await db.by('foodLog', 'date', date);
-  const workouts = (await db.by('workouts', 'date', date)).filter(w => w.finished).length;
-  const weighed = !!(await db.get('weights', date));
-  const ctx = { entries: entries.length, tot: sumNutrients(entries), workouts, weighed };
-  const list = QUESTS.map(q => {
-    const [cur, goal] = q.progress(ctx);
-    const done = q.done ? q.done(ctx) : cur >= goal;
-    return { ...q, cur, goal, done };
-  });
-  return { list, allDone: list.every(q => q.done), ctx };
-}
-// Makes XP match reality for that day: quests done -> XP given, undone -> XP taken back.
-export const syncQuests = date => queued(async () => {
-  const s = await questState(date);
-  for (const q of s.list) {
-    const ref = `q:${date}:${q.key}`;
-    if (q.done) await awardNow(ref, q.xp, `Quest: ${q.title}`, date); else await revokeNow(ref);
-  }
-  const bref = `q:${date}:all`;
-  if (s.allDone) await awardNow(bref, DAILY_BONUS, 'All daily quests cleared', date); else await revokeNow(bref);
-  return s;
-});
-export async function streak() {
-  const days = new Set((await xpRows()).filter(x => x.ref.startsWith('q:')).map(x => x.date));
-  let d = today(), n = 0;
-  if (!days.has(d)) d = addDays(d, -1); // today not done yet doesn't break the streak
-  while (days.has(d)) { n++; d = addDays(d, -1); }
-  return n;
 }
 
 /* ---------- Training maths ---------- */
@@ -217,20 +146,4 @@ export async function exerciseHistory(exId) {
     if (sets.length) out.push({ date: w.date, workoutId: w.id, sets, score: Math.max(...sets.map(setScore)), best: Math.max(...sets.map(s => est1rm(num(s.w), num(s.r)))), top: Math.max(...sets.map(s => num(s.w))), reps: Math.max(...sets.map(s => num(s.r))) });
   }
   return out;
-}
-
-export async function playerStats() {
-  const ws = (await db.all('workouts')).filter(w => w.finished);
-  const xp = await xpRows();
-  let volume = 0; for (const w of ws) volume += workoutVolume(w).volume;
-  const prs = xp.filter(x => x.ref.startsWith('pr:')).length;
-  const q = k => xp.filter(x => x.ref.startsWith('q:') && x.ref.endsWith(':' + k)).length;
-  const sk = await streak();
-  return {
-    STR: Math.round(10 + prs * 2 + Math.sqrt(volume) / 12),
-    END: Math.round(10 + ws.length * 2),
-    VIT: Math.round(10 + q('protein') * 2 + q('kcal') * 2 + q('log')),
-    DIS: Math.round(10 + sk * 3 + q('all') * 2 + q('weigh')),
-    workouts: ws.length, volume, prs, streak: sk,
-  };
 }

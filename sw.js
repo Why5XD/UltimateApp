@@ -1,10 +1,10 @@
 // Offline support. Bump VERSION on every release so phones pick up the update.
-const VERSION = '0.4.1';
+const VERSION = '0.5.0';
 const SHELL = 'ua-shell-' + VERSION;
 const DRAWINGS = 'ua-drawings';
 const CORE = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
-  'js/app.js', 'js/core.js', 'js/data.js', 'js/ui.js', 'js/view-status.js', 'js/view-food.js', 'js/view-train.js', 'js/view-more.js',
+  'js/app.js', 'js/core.js', 'js/data.js', 'js/ui.js', 'js/view-progress.js', 'js/view-food.js', 'js/view-train.js', 'js/view-settings.js',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
   'data/foods/foods.json', 'data/foods/everyday.json', 'data/food-icons.json', 'data/exercises/exercises-drawn.json', 'data/exercises/exercises-extra.json', 'data/muscle-map/muscle-map.json',
 ];

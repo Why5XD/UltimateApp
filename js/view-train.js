@@ -1,8 +1,8 @@
-// Training screen: live workout logging, routines, exercise library, history.
-import { h, add, db, fmt, num, today, niceDate, settings, award, revoke, syncQuests, setScore, workoutVolume, exerciseHistory } from './core.js';
+// Train screen: next routine, routines, history, live workout logging, exercise library.
+import { h, add, db, fmt, num, today, niceDate, settings, setScore, workoutVolume, exerciseHistory } from './core.js';
 import { data, searchExercises, BODY_PARTS, MUSCLE_LABEL, muscleSvg, customExRow } from './data.js';
-import { sheet, field, numInput, toast, confirmBox, lineChart, systemPopup } from './ui.js';
-import { refresh, startRest } from './app.js';
+import { sheet, field, numInput, toast, confirmBox, lineChart, popup, header, card } from './ui.js';
+import { refresh, startRest, openSettings } from './app.js';
 
 const exOf = it => data.exById.get(it.exId) || { id: it.exId, name: it.name, primary: [], secondary: [], drawings: [], steps: [], tips: [], equipment: '' };
 const thumb = ex => ex.drawings.length ? h('img', { class: 'draw thumb', src: ex.drawings[ex.drawings.length - 1], alt: '', loading: 'lazy' }) : h('div', { class: 'thumb mini', html: muscleSvg(ex.primary, ex.secondary, 44) });
@@ -14,11 +14,11 @@ const reduceMotion = () => window.matchMedia && window.matchMedia('(prefers-redu
 // Tap to pause. With "reduce motion" switched on in the phone settings, both positions show side by side.
 function animation(ex, { small = false } = {}) {
   if (ex.drawings.length < 2) return null;
-  if (reduceMotion() && !small) return h('div', { class: 'draw-pair' }, ex.drawings.map((d, i) => h('figure', {}, h('img', { class: 'draw', src: d, alt: `${ex.name}, position ${i + 1}` }), h('figcaption', {}, `POSITION ${i + 1}`))));
+  if (reduceMotion() && !small) return h('div', { class: 'draw-pair' }, ex.drawings.map((d, i) => h('figure', {}, h('img', { class: 'draw', src: d, alt: `${ex.name}, position ${i + 1}` }), h('figcaption', {}, `Position ${i + 1}`))));
   const box = h('div', { class: 'anim' + (small ? ' small' : ''), role: 'img', 'aria-label': `${ex.name}, animated between its two positions` },
     h('img', { class: 'draw a', src: ex.drawings[0], alt: '' }),
     h('img', { class: 'draw b', src: ex.drawings[1], alt: '' }),
-    small ? null : h('div', { class: 'paused-tag' }, 'PAUSED · TAP TO PLAY'));
+    small ? null : h('div', { class: 'paused-tag' }, 'Paused · tap to play'));
   if (!small) box.addEventListener('click', () => box.classList.toggle('paused'));
   return box;
 }
@@ -37,40 +37,58 @@ async function startWorkout(name, exIds = []) {
   await save(w); refresh();
 }
 
+// The routine you have not done for the longest time is "next up".
+function nextRoutine(routines, done) {
+  const lastDone = r => { const w = done.find(x => x.name === r.name); return w ? w.date : ''; };
+  return [...routines].sort((a, b) => lastDone(a).localeCompare(lastDone(b)) || a.id - b.id)[0];
+}
+
 export async function trainView(root) {
   const all = await db.all('workouts');
   const active = all.find(w => !w.finished);
   if (active) return activeView(root, active);
   const routines = await db.all('routines');
   const done = all.filter(w => w.finished).sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id);
+  const next = nextRoutine(routines, done);
+  const nextEx = next ? next.exIds.map(id => data.exById.get(id)).filter(Boolean) : [];
 
-  add(root, 
-    h('section', { class: 'panel' },
-      h('div', { class: 'ptag' }, 'TRAINING'),
-      h('button', { class: 'btn primary block', onclick: () => startWorkout('Workout') }, 'Start empty workout'),
-      h('button', { class: 'btn block', onclick: () => pickExercise(null, { browse: true }) }, 'Exercise library')),
-    h('section', { class: 'panel' },
-      h('div', { class: 'ptag' }, 'ROUTINES'),
-      routines.length ? routines.map(r => h('div', { class: 'item flat' },
-        h('div', { class: 'grow' }, h('div', { class: 'iname' }, r.name), h('div', { class: 'isub' }, r.exIds.map(id => (data.exById.get(id) || {}).name).filter(Boolean).join(' · '))),
-        h('button', { class: 'ibtn', 'aria-label': 'Edit routine', onclick: () => routineSheet(r) }, '✎'),
-        h('button', { class: 'btn primary small', onclick: () => startWorkout(r.name, r.exIds) }, 'Start')))
-        : h('div', { class: 'empty small' }, 'A routine is a saved list of exercises, like "Push day". Make one to start workouts with one tap.'),
-      h('button', { class: 'add', onclick: () => routineSheet() }, '+ New routine')),
-    h('section', { class: 'panel' },
-      h('div', { class: 'ptag' }, 'HISTORY'),
-      done.length ? done.slice(0, 30).map(w => { const v = workoutVolume(w); return h('button', { class: 'item', onclick: () => workoutSheet(w) },
-        h('div', { class: 'grow' }, h('div', { class: 'iname' }, w.name), h('div', { class: 'isub' }, `${niceDate(w.date)} · ${w.items.length} exercises · ${v.sets} sets`)),
-        h('b', { class: 'ikcal' }, fmt(v.volume), h('small', {}, ' kg'))); })
-        : h('div', { class: 'empty small' }, 'No workouts yet. Finish your first one to earn XP.')));
+  add(root,
+    header('Train', done.length ? `Last workout: ${niceDate(done[0].date)}` : 'No workouts yet', { gear: openSettings }),
+    next ? h('section', { class: 'card next' },
+      h('div', { class: 'lbl' }, h('span', {}, 'Next up')),
+      h('div', { class: 'nextrow' },
+        nextEx[0] ? (animation(nextEx[0], { small: true }) || thumb(nextEx[0])) : null,
+        h('div', { class: 'grow' }, h('div', { class: 'nm big2' }, next.name), h('div', { class: 'muted small' }, nextEx.map(e => e.name).join(' · ')))),
+      h('button', { class: 'btn primary block', onclick: () => startWorkout(next.name, next.exIds) }, `▶ Start ${next.name}`))
+      : h('section', { class: 'card next' },
+        h('div', { class: 'lbl' }, h('span', {}, 'Get started')),
+        h('p', { class: 'muted' }, 'A routine is a saved list of exercises, like "Push day". Make one and every workout starts with one tap.'),
+        h('button', { class: 'btn primary block', onclick: () => routineSheet() }, '+ Make a routine')),
+    card('Routines', null,
+      routines.map(r => h('div', { class: 'row' },
+        h('button', { class: 'grow tap left', onclick: () => routineSheet(r) }, h('div', { class: 'nm' }, r.name), h('div', { class: 'muted small' }, `${r.exIds.length} exercise${r.exIds.length === 1 ? '' : 's'} · tap to edit`)),
+        h('button', { class: 'round play', 'aria-label': `Start ${r.name}`, onclick: () => startWorkout(r.name, r.exIds) }, '▶'))),
+      h('div', { class: 'row gap' },
+        h('button', { class: 'btn ghost grow', onclick: () => routineSheet() }, '+ New routine'),
+        h('button', { class: 'btn ghost grow', onclick: () => pickExercise(null, { browse: true }) }, 'Browse exercises'))),
+    card('History', done.length > 6 ? `${done.length} workouts` : '',
+      done.length ? done.slice(0, 6).map(w => historyRow(w)) : h('p', { class: 'muted' }, 'Your finished workouts show up here.'),
+      done.length > 6 ? h('button', { class: 'link', onclick: () => sheet('All workouts', b => add(b, done.map(historyRow)), { full: true }) }, `See all ${done.length} workouts ›`) : null));
+  root.fab = h('button', { class: 'fab', onclick: () => startWorkout('Workout') }, '＋ Empty workout');
+}
+
+function historyRow(w) {
+  const v = workoutVolume(w);
+  return h('button', { class: 'row tap', onclick: () => workoutSheet(w) },
+    h('div', { class: 'grow' }, h('div', { class: 'nm' }, w.name), h('div', { class: 'muted small' }, `${niceDate(w.date)} · ${v.sets} sets`)),
+    h('b', { class: 'num kc' }, `${fmt(v.volume)} kg`));
 }
 
 function activeView(root, w) {
   const mins = Math.max(0, Math.round((Date.now() - w.start) / 60000));
-  const nameInp = h('input', { class: 'wname', type: 'text', value: w.name, maxLength: 40, 'aria-label': 'Workout name', onchange: e => { w.name = e.target.value.trim() || 'Workout'; save(w); } });
-  add(root, h('section', { class: 'panel live' },
-    h('div', { class: 'ptag' }, 'WORKOUT IN PROGRESS', h('span', { class: 'mk' }, `${mins} min`)),
-    nameInp,
+  const nameInp = h('input', { type: 'text', value: w.name, maxLength: 40, 'aria-label': 'Workout name', onchange: e => { w.name = e.target.value.trim() || 'Workout'; save(w); } });
+  add(root, header('Workout', `In progress · ${mins} min`), h('section', { class: 'card live' },
+    field('Name', nameInp),
     h('div', { class: 'row gap' },
       h('button', { class: 'btn danger', onclick: async () => { if (await confirmBox('Discard this workout? Nothing from it will be saved.', 'Discard')) { await db.del('workouts', w.id); refresh(); } } }, 'Discard'),
       h('button', { class: 'btn primary grow', onclick: () => finish(w) }, 'Finish workout'))));
@@ -79,7 +97,7 @@ function activeView(root, w) {
     const ex = exOf(it);
     const rows = h('div', { class: 'sets' });
     const drawRows = () => rows.replaceChildren(
-      h('div', { class: 'set head' }, h('span', {}, 'SET'), h('span', {}, 'KG'), h('span', {}, 'REPS'), h('span', {}, '')),
+      h('div', { class: 'set head' }, h('span', {}, 'Set'), h('span', {}, 'kg'), h('span', {}, 'Reps'), h('span', {}, '')),
       ...it.sets.map((s, i) => h('div', { class: 'set' + (s.done ? ' done' : '') },
         h('span', { class: 'sn' }, i + 1),
         numInput(s.w, { 'aria-label': `Set ${i + 1} weight`, placeholder: '0', oninput: e => { s.w = e.target.value; save(w); } }),
@@ -89,16 +107,16 @@ function activeView(root, w) {
           s.done = !s.done; save(w); drawRows(); if (s.done) startRest(settings.rest);
         } }, '✓'))));
     drawRows();
-    add(root, h('section', { class: 'panel exercise' },
+    add(root, h('section', { class: 'card exercise' },
       h('div', { class: 'ex-head' },
-        h('button', { class: 'ex-open', onclick: () => exerciseSheet(ex) }, animation(ex, { small: true }) || thumb(ex), h('div', { class: 'grow' }, h('div', { class: 'iname' }, ex.name), h('div', { class: 'isub' }, muscles(ex)))),
-        h('button', { class: 'ibtn', 'aria-label': 'Remove exercise', onclick: async () => { if (await confirmBox(`Remove ${ex.name} from this workout?`, 'Remove')) { w.items.splice(idx, 1); await save(w); refresh(); } } }, '✕')),
+        h('button', { class: 'ex-open', onclick: () => exerciseSheet(ex) }, animation(ex, { small: true }) || thumb(ex), h('div', { class: 'grow' }, h('div', { class: 'nm' }, ex.name), h('div', { class: 'muted small' }, muscles(ex)))),
+        h('button', { class: 'round small', 'aria-label': 'Remove exercise', onclick: async () => { if (await confirmBox(`Remove ${ex.name} from this workout?`, 'Remove')) { w.items.splice(idx, 1); await save(w); refresh(); } } }, '✕')),
       rows,
       h('div', { class: 'row gap' },
-        h('button', { class: 'add grow', onclick: () => { const l = it.sets[it.sets.length - 1] || {}; it.sets.push({ w: l.w || '', r: l.r || '', done: false }); save(w); drawRows(); } }, '+ Add set'),
-        h('button', { class: 'add', onclick: () => { if (it.sets.length < 2) return toast('An exercise needs at least one set. Use ✕ to remove the exercise.', 'warn'); it.sets.pop(); save(w); drawRows(); } }, '− Remove set'))));
+        h('button', { class: 'btn ghost grow', onclick: () => { const l = it.sets[it.sets.length - 1] || {}; it.sets.push({ w: l.w || '', r: l.r || '', done: false }); save(w); drawRows(); } }, '+ Add set'),
+        h('button', { class: 'btn ghost', onclick: () => { if (it.sets.length < 2) return toast('An exercise needs at least one set. Use ✕ to remove the exercise.', 'warn'); it.sets.pop(); save(w); drawRows(); } }, '− Remove set'))));
   });
-  add(root, h('button', { class: 'btn block', onclick: () => pickExercise(async ex => { w.items.push(await newItem(ex.id)); await save(w); refresh(); }) }, '+ Add exercise'));
+  add(root, h('button', { class: 'btn ghost block', onclick: () => pickExercise(async ex => { w.items.push(await newItem(ex.id)); await save(w); refresh(); }) }, '+ Add exercise'));
 }
 
 async function finish(w) {
@@ -114,30 +132,24 @@ async function finish(w) {
   }
   w.finished = true; w.end = Date.now();
   await save(w);
-  const xp = Math.min(140, 20 + sets * 3);
-  await award(`w:${w.id}`, xp, `Workout: ${w.name}`, w.date);
-  for (const it of prs) await award(`pr:${w.id}:${it.exId}`, 25, `New record: ${it.name}`, w.date);
-  await syncQuests(w.date);
-  await systemPopup('Workout complete', [
-    `${w.items.length} exercises · ${sets} sets · ${fmt(volume)} kg lifted`,
-    `+${xp} XP` + (prs.length ? ` · +${prs.length * 25} XP for ${prs.length} new record${prs.length > 1 ? 's' : ''}` : ''),
-    ...prs.map(it => `★ New record: ${it.name}`),
-  ]);
+  const mins = Math.max(1, Math.round((w.end - w.start) / 60000));
+  await popup('Workout saved', [
+    `${w.items.length} exercise${w.items.length === 1 ? '' : 's'} · ${sets} sets · ${fmt(volume)} kg lifted · ${mins} min`,
+    ...prs.map(it => `★ New personal best: ${it.name}`),
+  ], 'Done', prs.length ? '★' : '✓');
   refresh();
 }
 
 function workoutSheet(w) {
   sheet(w.name, (b, close) => {
     const v = workoutVolume(w);
-    add(b, h('p', { class: 'hint' }, `${niceDate(w.date)} · ${v.sets} sets · ${fmt(v.volume)} kg lifted`),
-      w.items.map(it => h('div', { class: 'hist' }, h('div', { class: 'iname' }, it.name), h('div', { class: 'isub' }, it.sets.map(s => `${fmt(num(s.w), 1)}×${s.r}`).join('   ')))),
+    add(b, h('p', { class: 'muted' }, `${niceDate(w.date)} · ${v.sets} sets · ${fmt(v.volume)} kg lifted`),
+      w.items.map(it => h('div', { class: 'row col' }, h('div', { class: 'nm' }, it.name), h('div', { class: 'muted small num' }, it.sets.map(s => `${fmt(num(s.w), 1)} × ${s.r}`).join('   ')))),
       h('div', { class: 'row gap' },
-        h('button', { class: 'btn', onclick: async () => { await db.put('routines', { name: w.name, exIds: w.items.map(i => i.exId) }); close(); toast('Saved as a routine.'); refresh(); } }, 'Save as routine'),
+        h('button', { class: 'btn ghost grow', onclick: async () => { await db.put('routines', { name: w.name, exIds: w.items.map(i => i.exId) }); close(); toast('Saved as a routine.'); refresh(); } }, 'Save as routine'),
         h('button', { class: 'btn danger', onclick: async () => {
-          if (!(await confirmBox('Delete this workout? Its XP is removed too.'))) return;
-          await db.del('workouts', w.id); await revoke(`w:${w.id}`);
-          for (const x of await db.all('xp')) if (x.ref.startsWith(`pr:${w.id}:`)) await db.del('xp', x.id);
-          await syncQuests(w.date); close(); refresh();
+          if (!(await confirmBox('Delete this workout? This cannot be undone.'))) return;
+          await db.del('workouts', w.id); close(); refresh();
         } }, 'Delete')));
   });
 }
@@ -147,10 +159,10 @@ function routineSheet(r) {
   sheet(r ? 'Edit routine' : 'New routine', (b, close) => {
     const nm = h('input', { type: 'text', value: cur.name, placeholder: 'e.g. Push day', maxLength: 40 });
     const list = h('div');
-    const draw = () => list.replaceChildren(...cur.exIds.map((id, i) => { const ex = data.exById.get(id); return ex ? h('div', { class: 'item flat' }, thumb(ex), h('div', { class: 'grow' }, h('div', { class: 'iname' }, ex.name)), h('button', { class: 'ibtn', 'aria-label': 'Remove', onclick: () => { cur.exIds.splice(i, 1); draw(); } }, '✕')) : null; }).filter(Boolean));
+    const draw = () => list.replaceChildren(...cur.exIds.map((id, i) => { const ex = data.exById.get(id); return ex ? h('div', { class: 'row' }, thumb(ex), h('div', { class: 'grow' }, h('div', { class: 'nm' }, ex.name)), h('button', { class: 'round small', 'aria-label': `Remove ${ex.name}`, onclick: () => { cur.exIds.splice(i, 1); draw(); } }, '✕')) : null; }).filter(Boolean));
     draw();
     add(b, field('Name', nm), list,
-      h('button', { class: 'add', onclick: () => pickExercise(ex => { cur.exIds.push(ex.id); draw(); }) }, '+ Add exercise'),
+      h('button', { class: 'btn ghost block', onclick: () => pickExercise(ex => { cur.exIds.push(ex.id); draw(); }) }, '+ Add exercise'),
       h('div', { class: 'row gap' },
         r ? h('button', { class: 'btn danger', onclick: async () => { await db.del('routines', r.id); close(); refresh(); } }, 'Delete') : null,
         h('button', { class: 'btn primary grow', onclick: async () => {
@@ -161,18 +173,18 @@ function routineSheet(r) {
 }
 
 export function pickExercise(onPick, { browse = false } = {}) {
-  sheet(browse ? 'Exercise library' : 'Choose exercise', (b, close) => {
+  sheet(browse ? 'Exercises' : 'Choose exercise', (b, close) => {
     let part = 'All', equip = 'All';
     const q = h('input', { type: 'search', placeholder: `Search ${data.exercises.length} exercises`, autocomplete: 'off' });
     const chipRow = (items, get, set) => { const row = h('div', { class: 'chips scroll' }); const d = () => row.replaceChildren(...items.map(v => h('button', { class: 'chip' + (get() === v ? ' on' : ''), onclick: () => { set(v); d(); draw(); } }, v))); d(); return row; };
     const list = h('div', { class: 'results' });
     const draw = () => {
       const res = searchExercises(q.value.trim(), part, equip);
-      list.replaceChildren(...(res.length ? res.map(ex => h('div', { class: 'item flat' },
-        h('button', { class: 'ex-open', onclick: () => { if (browse) exerciseSheet(ex); else { close(); onPick(ex); } } }, thumb(ex), h('div', { class: 'grow' }, h('div', { class: 'iname' }, ex.name), h('div', { class: 'isub' }, `${muscles(ex)} · ${ex.equipment}`))),
-        browse ? null : h('button', { class: 'ibtn', 'aria-label': 'How to do it', onclick: () => exerciseSheet(ex) }, 'ⓘ')))
-        : [h('div', { class: 'empty' }, 'No exercise matches.')]),
-        h('button', { class: 'add', onclick: () => customExSheet(q.value.trim(), ex => { if (browse) draw(); else { close(); onPick(ex); } }) }, '+ Create my own exercise'));
+      list.replaceChildren(...(res.length ? res.map(ex => h('div', { class: 'row' },
+        h('button', { class: 'ex-open', onclick: () => { if (browse) exerciseSheet(ex); else { close(); onPick(ex); } } }, thumb(ex), h('div', { class: 'grow' }, h('div', { class: 'nm' }, ex.name), h('div', { class: 'muted small' }, `${muscles(ex)} · ${ex.equipment}`))),
+        browse ? null : h('button', { class: 'round small', 'aria-label': `How to do ${ex.name}`, onclick: () => exerciseSheet(ex) }, 'i')))
+        : [h('p', { class: 'muted' }, 'No exercise matches.')]),
+        h('button', { class: 'btn ghost block', onclick: () => customExSheet(q.value.trim(), ex => { if (browse) draw(); else { close(); onPick(ex); } }) }, '+ Create my own exercise'));
     };
     q.addEventListener('input', draw);
     add(b, q, chipRow(['All', ...Object.keys(BODY_PARTS)], () => part, v => part = v), chipRow(['All', 'Barbell', 'Dumbbell', 'Cable', 'Machine', 'Bodyweight', 'Kettlebell', 'Bands'], () => equip, v => equip = v), list);
@@ -199,9 +211,9 @@ function customExSheet(name, done) {
 export function exerciseSheet(ex) {
   sheet('Exercise', async b => {
     const hist = await exerciseHistory(ex.id);
-    add(b, 
+    add(b,
       h('h2', { class: 'ex-title' }, ex.name),
-      h('div', { class: 'isub' }, `${ex.equipment}`),
+      h('div', { class: 'muted' }, `${ex.equipment}`),
       animation(ex) || (ex.drawings.length ? h('div', { class: 'draw-pair one' }, h('figure', {}, h('img', { class: 'draw', src: ex.drawings[0], alt: ex.name }))) : null),
       h('div', { class: 'mm-row' },
         h('div', { class: 'mm-pair', html: muscleSvg(ex.primary, ex.secondary, 170) }),
@@ -209,13 +221,13 @@ export function exerciseSheet(ex) {
           h('div', {}, h('i', { class: 'dot hot' }), 'Main: ', ex.primary.map(m => MUSCLE_LABEL[m] || m).join(', ') || '—'),
           ex.secondary.length ? h('div', {}, h('i', { class: 'dot warm' }), 'Also: ', ex.secondary.map(m => MUSCLE_LABEL[m] || m).join(', ')) : null)),
       hist.length ? (hist.some(x => x.top > 0)
-        ? h('div', {}, h('div', { class: 'sub' }, 'YOUR PROGRESS · ESTIMATED 1-REP MAX'),
+        ? h('div', {}, h('h3', {}, 'Your progress · estimated 1-rep max'),
           lineChart(hist.map(x => ({ label: niceDate(x.date), y: x.best })), { unit: 'kg' }),
-          h('div', { class: 'isub' }, `Heaviest set: ${fmt(Math.max(...hist.map(x => x.top)), 1)} kg · logged ${hist.length} time${hist.length > 1 ? 's' : ''}`))
-        : h('div', {}, h('div', { class: 'sub' }, 'YOUR PROGRESS · MOST REPS IN A SET'),
+          h('div', { class: 'muted small' }, `Heaviest set: ${fmt(Math.max(...hist.map(x => x.top)), 1)} kg · logged ${hist.length} time${hist.length > 1 ? 's' : ''}`))
+        : h('div', {}, h('h3', {}, 'Your progress · most reps in a set'),
           lineChart(hist.map(x => ({ label: niceDate(x.date), y: x.reps })), { unit: 'reps' }),
-          h('div', { class: 'isub' }, `Best set: ${fmt(Math.max(...hist.map(x => x.reps)))} reps · logged ${hist.length} time${hist.length > 1 ? 's' : ''}`))) : null,
-      ex.steps.length ? h('div', {}, h('div', { class: 'sub' }, 'HOW TO DO IT'), h('ol', { class: 'steps' }, ex.steps.map(s => h('li', {}, s)))) : null,
-      ex.tips && ex.tips.length ? h('div', {}, h('div', { class: 'sub' }, 'TIPS'), h('ul', { class: 'steps' }, ex.tips.map(s => h('li', {}, s)))) : null);
+          h('div', { class: 'muted small' }, `Best set: ${fmt(Math.max(...hist.map(x => x.reps)))} reps · logged ${hist.length} time${hist.length > 1 ? 's' : ''}`))) : null,
+      ex.steps.length ? h('div', {}, h('h3', {}, 'How to do it'), h('ol', { class: 'steps' }, ex.steps.map(s => h('li', {}, s)))) : null,
+      ex.tips && ex.tips.length ? h('div', {}, h('h3', {}, 'Tips'), h('ul', { class: 'steps' }, ex.tips.map(s => h('li', {}, s)))) : null);
   }, { full: true });
 }

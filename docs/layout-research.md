@@ -65,5 +65,10 @@ The owner dropped the Solo Leveling concept while this round was in progress, so
 Ideas to keep whichever direction wins: running-workout bar on every screen, plain tab names,
 main buttons low on the screen, one place for body weight, keep "last time" next to sets.
 
-## 4. Open questions for the owner
-See the chat (round 1). Answers go here when they come in.
+## 4. Decisions (owner, 30 Nov 2026)
+- Drop the Solo Leveling concept completely: no XP, levels, ranks, quests or stats.
+- Layout B: tabs Progress | Food | Train, Settings behind a gear.
+- Main reason to open the app: checking progress, so the app opens on Progress.
+- Style: "Clean light" (out of 5 mocked-up styles in `docs/layout/themes/`), with a dark mode; switch in
+  Settings (Light / Dark / Follow phone).
+- Built in version 0.5.0; screenshots `docs/app-0.5-light.jpg`, `docs/app-0.5-dark.jpg`.

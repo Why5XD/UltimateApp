@@ -7,19 +7,24 @@ Calorie tracking + gym progress tracking app for the owner's Android phone.
 - **Storage:** all user data stays on the phone (IndexedDB). App updates must never wipe it; include
   Export backup / Import backup.
 - **Hosting:** GitHub Pages from this repo.
-- **Theme:** the owner DROPPED the Solo Leveling / "hunter system" concept (round 1 of the layout work).
-  The current app (0.4.1) still has it: glowing-blue look, XP, levels, ranks E–S, daily quests, STR/END/
-  VIT/DIS. How much of that to remove (look only vs. all game mechanics) is an open question: see
-  `docs/layout-research.md`. Do not add new game features.
+- **Look ("Clean"):** Solo Leveling / game concept DROPPED entirely (owner, 30 Nov 2026): no XP, levels,
+  ranks, quests, stats, "hunter/system" words. Style = "Clean light" (soft grey background, white rounded
+  cards, one indigo accent, black main buttons) with a dark mode. Settings → Appearance: Light (default) /
+  Dark / Follow phone. All colours are CSS variables in `css/app.css` (`:root` = light, `[data-theme="dark"]`).
+  Other styles that were mocked up and NOT chosen: logbook, sci-fi HUD, athletic dark, pixel retro
+  (`docs/layout/themes/`). Do not add game features back.
 - **Food icons:** pixel art (e.g. a pixel apple for apples), 257 icons hand-drawn as 16x16 grids in
   `data/food-icons.json` (icons + food-group map + keyword list).
-- **Exercise pictures:** drawn muscular figure (not photos), recolored light-on-dark, shown with a
+- **Exercise pictures:** drawn muscular figure (not photos; black on white, inverted in dark mode), shown with a
   front/back body diagram that highlights worked muscles in red. See `docs/exercise-style-preview.png`.
-- **Logo:** `icons/icon.svg` (hexagon with double level-up chevron), made by hand as SVG; the PNGs are
-  rendered from it. If Canva is ever used, use normal Canva tools only — no Canva AI.
-- **Layout / navigation:** the owner finds it hard to get around. A layout redesign is in progress with the
-  owner: research, usability check and sketches are in `docs/layout-research.md` and `docs/layout/`.
-  Do not change the app's layout until the owner has picked a direction and seen the final mockups.
+- **Logo:** `icons/icon.svg`: indigo rounded square with a white rising progress line (made by hand as SVG;
+  PNGs rendered from it). If Canva is ever used, use normal Canva tools only — no Canva AI.
+- **Layout / navigation (chosen by the owner, 0.5.0):** three tabs Progress | Food | Train; the app opens on
+  Progress (the owner mostly opens it to check progress). Settings behind the gear on every screen header.
+  Each tab has one floating main button bottom-right (Food: "+ Add food", Train: "+ Empty workout").
+  A running workout shows as a green bar on every other screen (rest countdown inside it).
+  Research, usability check and sketches behind this: `docs/layout-research.md`, `docs/layout/`.
+  Screenshots of 0.5.0: `docs/app-0.5-light.jpg`, `docs/app-0.5-dark.jpg`.
 - **Food search:** shows a short "everyday foods" list by default (what Danes normally buy), with an
   "All foods" switch for the full Frida database and an automatic fallback when nothing matches.
 - **Exercise animations:** the two drawings loop as an animation (tap to pause). They are "muscle relaxed"/"muscle tensed", NOT reliably start/end (squat: relaxed = bottom), so never label them start/end. Only exercises with
@@ -53,21 +58,22 @@ Calorie tracking + gym progress tracking app for the owner's Android phone.
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.4.1)
+## The app (version 0.5.0)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
-- `js/core.js` — helpers, IndexedDB wrapper, settings, XP/levels/ranks, daily quests, training maths.
+- `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.
 - `js/data.js` — loads bundled foods/exercises/muscle map/pixel icons; search.
-- `js/ui.js` — bottom sheets, toasts, pop-ups, bars, charts.
-- `js/view-status.js`, `view-food.js`, `view-train.js`, `view-more.js` (Progress + System), `js/app.js` (shell).
+- `js/ui.js` — screen header, cards, bottom sheets, toasts, pop-ups, bars, sparklines, ring, charts.
+- `js/view-progress.js` (+ weigh-in, first-launch goals), `view-food.js`, `view-train.js`, `view-settings.js`;
+  `js/app.js` = shell (tabs, theme, running-workout bar, rest timer, updates).
 
 ### Rules when changing it
 - **Never lose user data.** IndexedDB database `ultimateapp`: never delete or rename a store or field;
   add new stores in a higher `DB_VERSION` inside `onupgradeneeded`. Keep old backup files importable.
 - **Every release:** bump `VERSION` in `sw.js` and `APP_VERSION` in `js/core.js` (same number), and add
   any new file to `CORE` in `sw.js`, otherwise phones keep the old version or miss files offline.
-- XP is a ledger (`xp` store) keyed by `ref`; quests are re-synced from real data, so deleting an entry
-  takes its XP back. Ranks: E (lvl 1), D (8), C (18), B (30), A (45), S (65).
+- The `xp` store and the `seenLevel` key are leftovers from the removed game (versions up to 0.4.1). Keep
+  them (never delete stores) but don't use them.
 - All paths are relative (the app is hosted in a sub-folder on GitHub Pages).
 - Test with a local server (`python3 -m http.server`) and Playwright at phone size before pushing.
 

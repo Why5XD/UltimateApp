@@ -1,4 +1,4 @@
-// UI building blocks: bottom sheets, toasts, system pop-ups, bars and charts.
+// UI building blocks: screen headers, bottom sheets, toasts, pop-ups, bars and charts.
 import { h, $, fmt } from './core.js';
 
 // Android back button: closes the top sheet instead of leaving the app.
@@ -32,21 +32,21 @@ export function sheet(title, build, opts = {}) {
 }
 
 export function toast(msg, kind = '') {
-  const t = h('div', { class: 'toast ' + kind }, h('b', {}, '[SYSTEM] '), msg);
+  const t = h('div', { class: 'toast ' + kind, role: 'status' }, msg);
   $('#toasts').append(t);
   setTimeout(() => t.classList.add('out'), 2600);
   setTimeout(() => t.remove(), 3000);
 }
 
-export function systemPopup(title, lines, btn = 'Accept') {
+export function popup(title, lines, btn = 'Done', icon = '') {
   return new Promise(res => {
     const wrap = h('div', { class: 'popup-wrap' });
     const done = () => { wrap.remove(); res(); };
-    wrap.append(h('div', { class: 'popup panel' },
-      h('div', { class: 'popup-tag' }, '! NOTIFICATION'),
+    wrap.append(h('div', { class: 'popup', role: 'dialog', 'aria-label': title },
+      icon ? h('div', { class: 'popup-icon' }, icon) : null,
       h('h2', {}, title),
       lines.map(l => h('p', {}, l)),
-      h('button', { class: 'btn primary', onclick: done }, btn)));
+      h('button', { class: 'btn primary block', onclick: done }, btn)));
     $('#sheets').append(wrap);
   });
 }
@@ -64,7 +64,37 @@ export function confirmBox(text, yes = 'Delete') {
 
 export function bar(cur, goal, cls = '') {
   const pct = goal > 0 ? Math.min(100, (cur / goal) * 100) : 0;
-  return h('div', { class: 'bar ' + cls + (goal > 0 && cur > goal * 1.1 && cls !== 'p' && cls !== 'ok' && cls !== 'xp' ? ' over' : '') }, h('i', { style: { width: pct + '%' } }));
+  return h('div', { class: 'bar ' + cls + (goal > 0 && cur > goal * 1.1 && cls !== 'p' && cls !== 'ok' ? ' over' : '') }, h('i', { style: { width: pct + '%' } }));
+}
+
+// Screen header: small line above a big title, settings gear on the right (or a back arrow for Settings).
+export function header(title, eyebrow, { back, gear } = {}) {
+  return h('header', { class: 'hd' },
+    back ? h('button', { class: 'round', 'aria-label': 'Back', onclick: back }, '‹') : null,
+    h('div', { class: 'grow' }, eyebrow ? h('div', { class: 'eyebrow' }, eyebrow) : null, h('h1', {}, title)),
+    gear ? h('button', { class: 'round', 'aria-label': 'Settings', onclick: gear, html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>' }) : null);
+}
+
+// A card with a label line. extra = small grey text on the right of the label.
+export function card(label, extra, ...kids) {
+  return h('section', { class: 'card' }, label ? h('div', { class: 'lbl' }, h('span', {}, label), extra ? h('small', {}, extra) : null) : null, ...kids);
+}
+
+// Small trend line without axes (for cards). values: numbers, oldest first.
+export function spark(values, { w = 300, hgt = 64, fill = true, cls = '' } = {}) {
+  if (values.length < 2) return null;
+  let lo = Math.min(...values), hi = Math.max(...values);
+  if (hi === lo) { hi += 1; lo -= 1; }
+  const xs = values.map((_, i) => (i * w) / (values.length - 1)), ys = values.map(v => hgt - 6 - ((v - lo) / (hi - lo)) * (hgt - 12));
+  const d = 'M' + xs.map((x, i) => `${x.toFixed(1)} ${ys[i].toFixed(1)}`).join(' L');
+  return h('div', { class: 'spark ' + cls, html: `<svg viewBox="0 0 ${w} ${hgt}" preserveAspectRatio="none" aria-hidden="true">${fill ? `<path class="area" d="${d} L${w} ${hgt} L0 ${hgt} Z"/>` : ''}<path class="line" d="${d}"/></svg><i class="dot" style="left:${(xs[xs.length - 1] / w) * 100}%;top:${(ys[ys.length - 1] / hgt) * 100}%"></i>` });
+}
+
+// Progress ring for calories. part 0..1
+export function ring(part, big, small) {
+  const c = 2 * Math.PI * 50, p = Math.max(0, Math.min(1, part));
+  return h('div', { class: 'ring' + (part > 1.1 ? ' over' : ''), html: `<svg viewBox="0 0 120 120" aria-hidden="true"><circle class="trk" cx="60" cy="60" r="50"/><circle class="val" cx="60" cy="60" r="50" stroke-dasharray="${(p * c).toFixed(1)} ${c.toFixed(1)}"/></svg>` },
+    h('div', { class: 'rc' }, h('b', {}, big), h('span', {}, small)));
 }
 
 export function field(label, input, hint) {

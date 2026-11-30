@@ -1,0 +1,75 @@
+// Settings (opened with the gear on any screen): appearance, goals, preferences, backup, about.
+import { h, add, db, num, today, settings, saveSettings, APP_VERSION } from './core.js';
+import { data } from './data.js';
+import { sheet, field, numInput, toast, confirmBox, header, card } from './ui.js';
+import { refresh, closeSettings, applyTheme } from './app.js';
+import { onboarding } from './view-progress.js';
+
+export async function settingsView(root) {
+  const persisted = navigator.storage && navigator.storage.persisted ? await navigator.storage.persisted() : false;
+  const mk = key => numInput(settings[key], { onchange: async e => { const v = Math.round(num(e.target.value)); if (v > 0) { await saveSettings({ [key]: v }); toast('Saved'); } else e.target.value = settings[key]; } });
+  const lang = h('select', { onchange: async e => { await saveSettings({ lang: e.target.value }); toast('Saved'); } }, [['en', 'English'], ['da', 'Dansk']].map(([v, l]) => h('option', { value: v, selected: settings.lang === v }, l)));
+  const rare = h('input', { type: 'checkbox', checked: settings.showRare, onchange: async e => { await saveSettings({ showRare: e.target.checked }); } });
+  const file = h('input', { type: 'file', accept: 'application/json,.json', hidden: true, onchange: async e => {
+    const f = e.target.files[0]; if (!f) return;
+    e.target.value = '';
+    try {
+      let obj; try { obj = JSON.parse(await f.text()); } catch { obj = null; }
+      if (!obj || obj.app !== 'UltimateApp' || !obj.stores) throw new Error('This is not an UltimateApp backup file.');
+      if (!(await confirmBox('Replace everything in the app with this backup? Current data on this phone is overwritten.', 'Restore'))) return;
+      await db.importAll(obj); location.reload();
+    } catch (err) { toast(err.message || 'Could not read that file.', 'warn'); }
+  } });
+  const themeBtn = (v, label) => h('button', { class: settings.theme === v ? 'on' : '', 'aria-pressed': settings.theme === v ? 'true' : 'false', onclick: async () => { await saveSettings({ theme: v }); applyTheme(); refresh(); } }, label);
+
+  add(root,
+    header('Settings', null, { back: closeSettings }),
+    card('Appearance', null,
+      h('div', { class: 'seg', role: 'group', 'aria-label': 'Appearance' }, themeBtn('light', 'Light'), themeBtn('dark', 'Dark'), themeBtn('auto', 'Follow phone'))),
+    card('Daily goals', null,
+      h('div', { class: 'grid2' }, field('Calories (kcal)', mk('kcal')), field('Protein (g)', mk('protein')), field('Carbs (g)', mk('carbs')), field('Fat (g)', mk('fat'))),
+      h('button', { class: 'link', onclick: async () => { await onboarding(); refresh(); } }, 'Work out my goals from age, height and weight ›')),
+    card('Preferences', null,
+      field('Rest timer between sets (seconds)', mk('rest')), field('Food names', lang),
+      h('label', { class: 'check-row' }, rare, h('span', {}, 'Also show unusual foods (offal, game, baby food…)'))),
+    card('Your data', null,
+      h('p', { class: 'muted' }, 'Everything you log is stored only on this phone. App updates never touch it. Save a backup file now and then in case the phone is lost or the browser data is cleared.'),
+      h('div', { class: 'row gap' },
+        h('button', { class: 'btn primary grow', onclick: exportBackup }, 'Export backup'),
+        h('button', { class: 'btn ghost grow', onclick: () => file.click() }, 'Import backup')), file,
+      h('p', { class: 'muted small' }, persisted ? '● Storage is protected from automatic clean-up.' : '○ Storage is not yet protected from automatic clean-up.'),
+      persisted || !(navigator.storage && navigator.storage.persist) ? null : h('button', { class: 'link', onclick: async () => { const ok = await navigator.storage.persist(); toast(ok ? 'Storage is now protected.' : 'The browser said no for now. Installing the app to the home screen usually fixes this.', ok ? '' : 'warn'); refresh(); } }, 'Protect my data ›')),
+    card('About', null,
+      h('p', { class: 'muted small' }, `UltimateApp version ${APP_VERSION}`),
+      h('button', { class: 'link', onclick: checkUpdate }, 'Check for update ›'),
+      h('button', { class: 'link', onclick: credits }, 'Credits & data sources ›')));
+}
+
+async function exportBackup() {
+  const blob = new Blob([JSON.stringify(await db.exportAll())], { type: 'application/json' });
+  const name = `ultimateapp-backup-${today()}.json`;
+  const a = h('a', { href: URL.createObjectURL(blob), download: name });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  await db.setKv('lastBackup', today());
+  toast(`Backup saved to Downloads as ${name}`);
+}
+
+async function checkUpdate() {
+  if (!('serviceWorker' in navigator)) return toast('Updates need the installed app.', 'warn');
+  const reg = await navigator.serviceWorker.getRegistration();
+  if (!reg) return toast('Not installed yet.', 'warn');
+  await reg.update().catch(() => {});
+  toast(reg.waiting || reg.installing ? 'Update found. It installs in a moment.' : 'You have the latest version.');
+}
+
+function credits() {
+  sheet('Credits', b => {
+    add(b,
+      h('h3', {}, 'Food data'), h('p', { class: 'muted' }, data.foodSource),
+      h('h3', {}, 'Exercise drawings'), h('p', { class: 'muted' }, 'Everkinetic (github.com/everkinetic/data), created by Greg Priday. Licensed CC BY-SA 4.0. In dark mode the drawings are shown with inverted colours.'),
+      h('h3', {}, 'Extra exercise list'), h('p', { class: 'muted' }, 'free-exercise-db by yuhonas (public domain).'),
+      h('h3', {}, 'Muscle diagram'), h('p', { class: 'muted' }, 'Shapes from react-body-highlighter by GV79 (MIT licence).'),
+      h('h3', {}, 'Note'), h('p', { class: 'muted' }, 'Nutrition values are for general information and are not medical advice.'));
+  }, { full: true });
+}
