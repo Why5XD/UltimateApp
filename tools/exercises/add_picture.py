@@ -86,10 +86,12 @@ def drop_specks(half, share=0.02, margin=6):
     return out
 
 
-def split_and_crop(path, im=None, mode=None, anchor='bottom'):
+def split_and_crop(path, im=None, mode=None, anchor='bottom', solo=False):
     """path: a file, or im: an already loaded PIL image (one cell cut from a grid picture).
     mode: None = find out (side by side or stacked), 'stack' = force TOP = start / BOTTOM = end.
-    anchor: 'bottom' = line the two positions up by the feet, 'top' = by the highest ink (the bar / rings of a hang)."""
+    anchor: 'bottom' = line the two positions up by the feet, 'top' = by the highest ink (the bar / rings of a hang).
+    solo: keep only the biggest piece of ink per position and pieces whose box overlaps it (drops a stray ball or
+    object that ChatGPT drew between two cells)."""
     rgb = im if im is not None else Image.open(path)
     im = rgb.convert('L')
     im = im.point(lambda v: 255 if v > WHITE else v)
@@ -145,6 +147,14 @@ def split_and_crop(path, im=None, mode=None, anchor='bottom'):
             (first if c < mid else second).append(bl)
     if first is not None: a, b = keep_blobs(im, first), keep_blobs(im, second)
     halves = [drop_specks(a), drop_specks(b)]
+    if solo:
+        def only_main(g):
+            bl = blobs_of(g)
+            if not bl: return g
+            m = max(bl, key=lambda x: x[0])[1]
+            keep = [x for x in bl if x[1][0] < m[2] and x[1][2] > m[0] and x[1][1] < m[3] and x[1][3] > m[1]]
+            return keep_blobs(g, keep)
+        halves = [only_main(x) for x in halves]
     # Line the two men up by what usually stays still: the feet / floor contact (anchor='bottom': centre of the ink in
     # the lowest 15% of each figure, at its bottom edge) or, for hanging exercises, the bar (anchor='top': the highest
     # 15%, at the top edge). Both positions are pasted so their anchors meet.
