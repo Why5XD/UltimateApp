@@ -154,7 +154,10 @@ phone's data is tied to the web address and database name, so never rename those
   5 reversed -> order swapped in extra-drawings.json (no DRAW_VERSION bump needed: no file content changed);
   d:pullover-stability-ball-weight's original 0098 is really a lat pulldown behind the neck -> WRONG_DRAWING, but
   KEEP_LISTED in js/data.js keeps it in the lists (no twin) with the muscle picture. 26 minor flags kept on purpose
-  (original artist's plates cut at the edge, equipment popping in one frame, small view changes). Pictures sent in the middle of a
+  (original artist's plates cut at the edge, equipment popping in one frame, small view changes).
+  0.9.17: fix-up pictures 29 + 30 imported (25 of 29; checked by 2 agents + Claude). Only 5 exercises without a drawing:
+  Dumbbell_Lying_Supination, Pallof_Press, Around_The_Worlds, Snatch_Shrug (in optional fix-up PICTURE 31) and
+  d:pullover-stability-ball-weight (no x: entry to draw for). Pictures sent in the middle of a
   running turn are NOT saved as files (only shown inline): ask the owner to send them again in a new message.
 - `data/exercises/exercises-extra.json` — 876 more exercises, text only (81 cable, 170 barbell, 123
   dumbbell, 67 machine...). Source: github.com/yuhonas/free-exercise-db (public domain). It also has
@@ -177,7 +180,7 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.9.16)
+## The app (version 0.9.17)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.
