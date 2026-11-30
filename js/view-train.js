@@ -1,12 +1,15 @@
 // Train screen: routine tiles, activities, recent workouts, the running workout ("Now & Next"), exercise library.
 import { h, add, db, fmt, num, today, addDays, niceDate, settings, setScore, workoutVolume, exerciseHistory } from './core.js';
 import { data, searchExercises, BODY_PARTS, MUSCLE_LABEL, muscleSvg, customExRow } from './data.js';
+import { stickUrl } from './stick.js';
 import { sheet, field, numInput, toast, confirmBox, lineChart, popup, header, card } from './ui.js';
 import { refresh, startRest, openSettings } from './app.js';
 import { activitySheet, activityDetail, celebrate, sportIcon, sportById, loadSportIcons, workoutBurn, bonusOf, currentWeight } from './activity.js';
 
 const exOf = it => data.exById.get(it.exId) || { id: it.exId, name: it.name, primary: [], secondary: [], drawings: [], steps: [], tips: [], equipment: '' };
-const thumb = ex => ex.drawings.length ? h('img', { class: 'draw thumb', src: ex.drawings[ex.drawings.length - 1], alt: '', loading: 'lazy' }) : h('div', { class: 'thumb mini', html: muscleSvg(ex.primary, ex.secondary, 44) });
+const thumb = ex => ex.drawings.length ? h('img', { class: 'draw thumb', src: ex.drawings[ex.drawings.length - 1], alt: '', loading: 'lazy' })
+  : ex.stick ? h('img', { class: 'draw stick thumb', src: stickUrl(ex.stick, ex.stickMuscles, false), alt: '' })
+  : h('div', { class: 'thumb mini', html: muscleSvg(ex.primary, ex.secondary, 44) });
 const reduceMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Exercise animation: the two drawings play as a loop. The source marks them as "muscle relaxed" and
@@ -14,6 +17,7 @@ const reduceMotion = () => window.matchMedia && window.matchMedia('(prefers-redu
 // so they are not labelled start/end.
 // Tap to pause. With "reduce motion" switched on in the phone settings, both positions show side by side.
 function animation(ex, { small = false } = {}) {
+  if (ex.drawings.length < 2 && ex.stick) return stickAnimation(ex, small);
   if (ex.drawings.length < 2) return null;
   if (reduceMotion() && !small) return h('div', { class: 'draw-pair' }, ex.drawings.map((d, i) => h('figure', {}, h('img', { class: 'draw', src: d, alt: `${ex.name}, position ${i + 1}` }), h('figcaption', {}, `Position ${i + 1}`))));
   const box = h('div', { class: 'anim' + (small ? ' small' : ''), role: 'img', 'aria-label': `${ex.name}, animated between its two positions` },
@@ -21,6 +25,15 @@ function animation(ex, { small = false } = {}) {
     h('img', { class: 'draw b', src: ex.drawings[1], alt: '' }),
     small ? null : h('div', { class: 'paused-tag' }, 'Paused · tap to play'));
   if (!small) box.addEventListener('click', () => box.classList.toggle('paused'));
+  return box;
+}
+// Stick figure (exercises without a drawing): one animated SVG; tap swaps to the still pose (pause).
+function stickAnimation(ex, small) {
+  const still = reduceMotion();
+  const img = h('img', { class: 'draw stick', src: stickUrl(ex.stick, ex.stickMuscles, !still), alt: `${ex.name}, stick figure` + (still ? '' : ' (animated)') });
+  const box = h('div', { class: 'anim stick-anim' + (small ? ' small' : ''), role: 'img', 'aria-label': `${ex.name}, stick figure showing the movement` }, img,
+    small ? null : h('div', { class: 'paused-tag' }, 'Paused · tap to play'));
+  if (!small && !still) box.addEventListener('click', () => { const p = box.classList.toggle('paused'); img.src = stickUrl(ex.stick, ex.stickMuscles, !p); });
   return box;
 }
 const muscles = ex => ex.primary.map(m => MUSCLE_LABEL[m] || m).join(', ') || 'General';
@@ -326,6 +339,24 @@ function customExSheet(name, done) {
   });
 }
 
+// Where each muscle is, in plain words (shown under the body diagram).
+const WHERE = { chest: 'the chest', abs: 'the belly (six-pack)', obliques: 'the sides of the belly', biceps: 'front of the upper arm', triceps: 'back of the upper arm',
+  forearm: 'lower arm and grip', front_deltoids: 'front of the shoulder', back_deltoids: 'back of the shoulder', upper_back: 'upper back and lats (the "wings")',
+  lower_back: 'lower back', trapezius: 'between neck and shoulders', quadriceps: 'front of the thigh', hamstring: 'back of the thigh', gluteal: 'the bum (glutes)',
+  calves: 'back of the lower leg', adductor: 'inner thigh', abductors: 'outer hip', neck: 'the neck' };
+// Front + back body with the worked muscles in red, and a list of them (every exercise, drawing or stick figure).
+function musclesSection(ex) {
+  const row = (m, cls, kind) => h('div', { class: 'mm-item' }, h('i', { class: 'dot ' + cls }),
+    h('div', {}, h('b', {}, MUSCLE_LABEL[m] || m), h('span', { class: 'muted small' }, ` · ${kind} · ${WHERE[m] || ''}`)));
+  return h('section', { class: 'mm-section' },
+    h('h3', {}, 'Muscles worked'),
+    h('div', { class: 'mm-big', html: muscleSvg(ex.primary, ex.secondary, 230) }),
+    h('div', { class: 'mm-caps' }, h('span', {}, 'Front'), h('span', {}, 'Back')),
+    h('div', { class: 'mm-list' },
+      ex.primary.length ? ex.primary.map(m => row(m, 'hot', 'main')) : h('p', { class: 'muted small' }, 'Works the whole body.'),
+      ex.secondary.filter(m => !ex.primary.includes(m)).map(m => row(m, 'warm', 'helps'))));
+}
+
 export function exerciseSheet(ex) {
   sheet('Exercise', async b => {
     const hist = await exerciseHistory(ex.id);
@@ -333,11 +364,7 @@ export function exerciseSheet(ex) {
       h('h2', { class: 'ex-title' }, ex.name),
       h('div', { class: 'muted' }, `${ex.equipment}`),
       animation(ex) || (ex.drawings.length ? h('div', { class: 'draw-pair one' }, h('figure', {}, h('img', { class: 'draw', src: ex.drawings[0], alt: ex.name }))) : null),
-      h('div', { class: 'mm-row' },
-        h('div', { class: 'mm-pair', html: muscleSvg(ex.primary, ex.secondary, 170) }),
-        h('div', { class: 'mm-legend' },
-          h('div', {}, h('i', { class: 'dot hot' }), 'Main: ', ex.primary.map(m => MUSCLE_LABEL[m] || m).join(', ') || '—'),
-          ex.secondary.length ? h('div', {}, h('i', { class: 'dot warm' }), 'Also: ', ex.secondary.map(m => MUSCLE_LABEL[m] || m).join(', ')) : null)),
+      musclesSection(ex),
       hist.length ? (hist.some(x => x.top > 0)
         ? h('div', {}, h('h3', {}, 'Your progress · estimated 1-rep max'),
           lineChart(hist.map(x => ({ label: niceDate(x.date), y: x.best })), { unit: 'kg' }),

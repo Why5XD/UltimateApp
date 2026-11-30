@@ -441,3 +441,14 @@ body.has-running #view { padding-bottom: calc(150px + env(safe-area-inset-bottom
 [data-style="logbook"] .tile, [data-style="logbook"] .sport, [data-style="logbook"] .setpill, [data-style="logbook"] .numbox, [data-style="logbook"] .pm,
 [data-style="logbook"] .restbox, [data-style="logbook"] .addq, [data-style="logbook"] .badge, [data-style="logbook"] .meal-select { border-radius: 4px; }
 [data-style="logbook"] .tile { border: 1px solid var(--line); }
+/* stick figures (0.9.1): black + red on white; in dark mode invert, then turn the hue back so red stays red */
+[data-theme="dark"] img.draw.stick { filter: invert(1) hue-rotate(180deg); }
+.stick-anim img { object-position: center; }
+.mm-section { margin: 6px 0 4px; }
+.mm-big { display: flex; justify-content: center; gap: 18px; padding: 12px 8px 4px; background: var(--card2); border-radius: 16px 16px 0 0; }
+.mm-big svg { height: 230px; width: auto; }
+.mm-caps { display: flex; justify-content: center; gap: 18px; padding: 0 0 10px; background: var(--card2); border-radius: 0 0 16px 16px; font-size: 13px; color: var(--dim); font-weight: 600; }
+.mm-caps span { width: 110px; text-align: center; }
+.mm-list { display: grid; gap: 8px; margin-top: 10px; }
+.mm-item { display: flex; align-items: baseline; gap: 2px; font-size: 15px; }
+.mm-item .dot { flex: none; transform: translateY(1px); }

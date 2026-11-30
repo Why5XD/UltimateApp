@@ -1,5 +1,6 @@
 // Bundled offline data: foods (Frida), exercises + drawings, muscle map, pixel food icons.
 import { db, settings } from './core.js';
+import { stickSpec } from './stick.js';
 
 export const data = { foods: [], foodByKey: new Map(), everyday: [], categories: [], foodSource: '', units: {}, exercises: [], exById: new Map(), muscleMap: null, icons: null };
 
@@ -74,7 +75,8 @@ export async function loadData() {
   }
   for (const e of extra) {
     if (seen.has(normName(e.name)) || e.category === 'stretching') continue;
-    list.push({ id: 'x:' + e.id, name: e.name, primary: muscleKeys(e.primaryMuscles), secondary: muscleKeys(e.secondaryMuscles), equipment: equipmentClass(e.equipment), steps: e.instructions, tips: [], drawings: [] });
+    // no drawing: an animated stick figure (js/stick.js) shows the movement instead
+    list.push({ id: 'x:' + e.id, name: e.name, primary: muscleKeys(e.primaryMuscles), secondary: muscleKeys(e.secondaryMuscles), equipment: equipmentClass(e.equipment), steps: e.instructions, tips: [], drawings: [], stick: stickSpec(e), stickMuscles: e.primaryMuscles || [] });
   }
   for (const c of customEx) list.push(customExRow(c));
   // drawn exercises first, then alphabetical
@@ -90,7 +92,8 @@ export const customFoodRow = c => ({
 // Same barcode written as 12 (UPC-A) or 13 (EAN-13) digits counts as the same product.
 export const sameCode = (a, b) => !!a && !!b && a.replace(/^0+/, '') === b.replace(/^0+/, '');
 export const findByBarcode = code => data.foods.find(f => f.custom && sameCode(f.barcode, code)) || null;
-export const customExRow = c => ({ id: 'c:' + c.id, name: c.name, primary: c.primary || [], secondary: [], equipment: c.equipment || 'Other', steps: [], tips: [], drawings: [], custom: true });
+export const customExRow = c => ({ id: 'c:' + c.id, name: c.name, primary: c.primary || [], secondary: [], equipment: c.equipment || 'Other', steps: [], tips: [], drawings: [], custom: true,
+  stick: stickSpec({ name: c.name, equipment: String(c.equipment || '').toLowerCase() }), stickMuscles: c.primary || [] });
 
 export const foodName = f => (settings.lang === 'da' ? f.niceDa || f.da : f.niceEn || f.en);
 // Second line under a name: the other language for database foods; nothing for everyday foods.

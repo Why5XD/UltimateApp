@@ -67,6 +67,12 @@ phone's data is tied to the web address and database name, so never rename those
   amount in grams with ½/1 package buttons. Not found = type once, barcode remembered. Empty field = no data.
 - **Exercise animations:** the two drawings loop as an animation (tap to pause). They are "muscle relaxed"/"muscle tensed", NOT reliably start/end (squat: relaxed = bottom), so never label them start/end. Only exercises with
   two drawings can animate; the rest show the muscle diagram.
+- **Stickmen for exercises without drawings (owner approved the sample, 0.9.1):** `js/stick.js` sorts each
+  exercise into a movement pattern (squat, bench, curl, row...; regex on the name, then category, then main
+  muscle) and draws an animated side-view stick figure (two-bone IK, SVG `<animate>`, works inside `<img>`) with
+  equipment and the worked body parts in red. Black/red on white; dark mode uses `invert(1) hue-rotate(180deg)`
+  so red stays red. Thumbnails use the still (tensed) pose. Sample: `docs/layout/0.8/stickmen-sample.gif`.
+  Every exercise info shows the bigger "Muscles worked" front/back body + list with plain-words locations.
 - The owner is not a programmer: explain in plain language; give how-to steps for Android (or
   Windows/Mac), never as a presentation.
 
@@ -96,7 +102,7 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.9.0)
+## The app (version 0.9.1)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.
@@ -105,6 +111,7 @@ Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `js/view-progress.js` (+ weigh-in, first-launch goals), `view-food.js`, `view-train.js`, `view-settings.js`;
   `js/app.js` = shell (tabs, theme, running-workout bar, rest timer, updates, widget actions).
 - After an update the app shows "LifeStyle updated to version X" once (setting `seenVersion`).
+- `js/stick.js` — stick-figure animations for exercises without drawings.
 - `js/activity.js` — sports list (MET values), burn estimates, Add activity sheet, celebration pop-up.
 - `js/scan.js` — barcode scanner, Open Food Facts lookup, own-food form, icon picker.
 - `js/native.js` — bridge to the Android app (`window.LifeStyleNative`); does nothing in a normal browser.
