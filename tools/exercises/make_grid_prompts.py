@@ -1,10 +1,12 @@
 """ChatGPT prompts that draw SEVERAL exercises in one picture (owner's idea, to make fewer pictures).
-Each picture is a grid: one ROW per exercise, the same man twice in each row (LEFT start, RIGHT end).
+Each picture is a grid of cells (5 rows x 4 columns, left to right, top to bottom): the same man twice per cell (LEFT start, RIGHT end).
 Output: tools/exercises/chatgpt-grid-prompts.json  [{group, ids:[...], names:[...], prompt}]
 Cut the picture apart again with:  python3 add_grid_picture.py <image> <group number>"""
 import json, os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
-PER = 4  # exercises per picture: more makes each drawing too small and ChatGPT starts mixing them up
+PER = 20      # exercises per picture (owner wanted few, big pictures; at ~100 px per man tracing breaks, ~220 px works)
+COLS = 4      # grid: 5 rows x 4 columns, read left to right, top to bottom
+BATCH = 5     # pictures per batch on the prompt page (owner: 5 batches)
 items = json.load(open(os.path.join(HERE, 'chatgpt-prompts.json')))
 extra = {e['id']: e for e in json.load(open(os.path.join(HERE, '..', '..', 'data', 'exercises', 'exercises-extra.json')))}
 EQUIP = {'body only': 'no equipment', 'e-z curl bar': 'EZ curl bar', 'kettlebells': 'kettlebell', 'bands': 'resistance band', 'foam roll': 'foam roller', None: 'see name'}
@@ -27,15 +29,15 @@ STYLE = ('Make ONE new illustration in EXACTLY the same style as the attached pi
 groups = []
 for g, i in enumerate(range(0, len(items), PER), 1):
     chunk = items[i:i + PER]
-    rows = []
-    for r, it in enumerate(chunk, 1):
-        e = extra[it['id']]
-        rows.append(f"Row {r}: {it['name']} (equipment: {EQUIP.get(e.get('equipment'), e.get('equipment'))}). {how(e)}")
-    prompt = (f"{STYLE}\n\nThe picture is a grid with {len(chunk)} ROWS, one exercise per row, rows clearly separated by white space. "
-              "In EVERY row draw the same man TWICE side by side, at the same size and from the same camera angle: LEFT = the starting "
-              "position, RIGHT = the end position (hardest point). Keep every figure fully inside its own row; nothing may overlap the "
-              "next row. Draw equipment as simple black line art.\n\n" + '\n'.join(rows))
-    groups.append({'group': g, 'ids': [x['id'] for x in chunk], 'names': [x['name'] for x in chunk], 'prompt': prompt})
+    rows_n = (len(chunk) + COLS - 1) // COLS
+    lines = [f"{n}. {it['name']} (equipment: {EQUIP.get(extra[it['id']].get('equipment'), extra[it['id']].get('equipment'))}). {how(extra[it['id']])}"
+             for n, it in enumerate(chunk, 1)]
+    prompt = (f"{STYLE}\n\nMake it a large PORTRAIT picture: a grid of {len(chunk)} cells, {rows_n} rows x {COLS} columns, evenly spaced, "
+              "with clear white space between cells and NO borders, lines, numbers or text. Read the cells left to right, top to bottom, "
+              "in the order of the list below. In EVERY cell draw the same man TWICE side by side, small but complete and the same size: "
+              "LEFT = the starting position, RIGHT = the end position (hardest point). Every figure must stay fully inside its own cell. "
+              "Draw equipment as simple black line art. Use the whole picture; make the men as big as the cells allow.\n\n" + '\n'.join(lines))
+    groups.append({'group': g, 'batch': (g - 1) // BATCH + 1, 'cols': COLS, 'ids': [x['id'] for x in chunk], 'names': [x['name'] for x in chunk], 'prompt': prompt})
 json.dump(groups, open(os.path.join(HERE, 'chatgpt-grid-prompts.json'), 'w'), indent=1, ensure_ascii=False)
 print(len(groups), 'grid prompts for', len(items), 'exercises')
-print(groups[0]['prompt'])
+print(groups[0]['prompt'][:1600])

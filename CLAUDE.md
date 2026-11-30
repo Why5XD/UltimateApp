@@ -108,10 +108,14 @@ phone's data is tied to the web address and database name, so never rename those
   at another size/angle); order swapped for front raises, dumbbell raise, one-arm standing triceps ext., eku 553, 740.
   eku-384 (floor press) was fixed with `tools/exercises/fix_pair.py eku-384a.png eku-384b.png 1.45 0 40` (stray arc +
   size) — re-run it after any re-import. `add_everkinetic_unknown.py` keeps non-eku entries (gpt-, moved ekw-).
-  ChatGPT GRID prompts (owner's idea, 4 exercises per picture, one per ROW, LEFT start/RIGHT end):
-  `make_grid_prompts.py` → `chatgpt-grid-prompts.json` (115 groups); `add_grid_picture.py <image> <group> [--dry]`
-  cuts rows, runs `add_picture.check()` (colour, missing figure, size mismatch, tiny, identical frames) and writes
-  `<image>-review.png` — always LOOK at it too: the checks can't tell a wrong exercise.
+  ChatGPT GRID prompts (owner's idea: few big pictures): 20 exercises per picture (5 rows x 4 cells, left→right,
+  top→bottom; man twice per cell, LEFT start/RIGHT end) → 23 pictures in 5 batches, all in
+  `docs/chatgpt-picture-prompts.txt`. 92 per picture was tested and rejected: ~100 px men trace into broken blobs
+  (`docs/layout/0.8/picture-size-test.png`); ~220-300 px trace cleanly. `make_grid_prompts.py` → `chatgpt-grid-prompts.json`;
+  `add_grid_picture.py <image> <picture nr> [--dry]` cuts rows + cells, aligns both positions by the feet, runs
+  `add_picture.check()` (colour, missing figure, size mismatch, tiny, identical frames), traces each into clean SVG
+  lines (`trace.py`, `pip install potracer`) → `gpt-<id>-1/2.svg`, writes `<image>-review.png` — always LOOK at it:
+  the checks can't tell a wrong exercise.
 - `data/exercises/exercises-extra.json` — 876 more exercises, text only (81 cable, 170 barbell, 123
   dumbbell, 67 machine...). Source: github.com/yuhonas/free-exercise-db (public domain). It also has
   photos (`https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/<id>/0.jpg`), but

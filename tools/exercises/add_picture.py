@@ -103,7 +103,7 @@ def check(rgb, parts):
     if not all(boxes): return issues + ['a figure is missing']
     hs = [b[3] - b[1] for b in boxes]; ws = [b[2] - b[0] for b in boxes]
     if max(hs) / max(1, min(hs)) > 1.6 and max(ws) / max(1, min(ws)) > 1.6: issues.append('the two figures are very different sizes')
-    if min(hs) < 120: issues.append('drawing is very small')
+    if min(max(b[2] - b[0], b[3] - b[1]) for b in boxes) < 120: issues.append('drawing is very small')
     a, b = [p.convert('L').resize((64, 64)) for p in parts]
     diff = sum(abs(x - y) for x, y in zip(a.getdata(), b.getdata())) / (64 * 64)
     if diff < 3: issues.append('the two positions look the same')
