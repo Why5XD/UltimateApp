@@ -1,6 +1,5 @@
 // Bundled offline data: foods (Frida), exercises + drawings, muscle map, pixel food icons.
 import { db, settings } from './core.js';
-import { stickSpec } from './stick.js';
 
 export const data = { foods: [], foodByKey: new Map(), everyday: [], categories: [], foodSource: '', units: {}, exercises: [], exById: new Map(), muscleMap: null, icons: null };
 
@@ -82,16 +81,16 @@ export async function loadData() {
     if (row.drawings.length) seen.add(normName(e.name));
     else {
       // no drawing at all: hidden from lists (the same exercise usually exists below with its own picture), but kept
-      // so routines and workouts that saved this id still work, with a stick figure
-      Object.assign(row, { hidden: true, stick: stickSpec({ name: e.name, equipment: (e.equipment || []).join(' ').toLowerCase() }), stickMuscles: [] });
+      // so routines and workouts that saved this id still work (they show the muscle picture)
+      row.hidden = true;
     }
     list.push(row);
   }
   for (const e of extra) {
     if (seen.has(normName(e.name)) || e.category === 'stretching') continue;
-    // drawing matched from Everkinetic's unnamed groups, else an animated stick figure (js/stick.js) for now
+    // drawing matched from Everkinetic's unnamed groups; without one the muscle picture is shown (stick figures dropped, owner 0.9.6)
     const dr = (extraDrawings[e.id] || []).map(d => 'data/exercises/drawings/' + d);
-    list.push({ id: 'x:' + e.id, name: e.name, primary: muscleKeys(e.primaryMuscles), secondary: muscleKeys(e.secondaryMuscles), equipment: equipmentClass(e.equipment), steps: e.instructions, tips: [], drawings: dr, stick: stickSpec(e), stickMuscles: e.primaryMuscles || [] });
+    list.push({ id: 'x:' + e.id, name: e.name, primary: muscleKeys(e.primaryMuscles), secondary: muscleKeys(e.secondaryMuscles), equipment: equipmentClass(e.equipment), steps: e.instructions, tips: [], drawings: dr });
   }
   for (const c of customEx) list.push(customExRow(c));
   // drawn exercises first, then alphabetical
@@ -107,8 +106,7 @@ export const customFoodRow = c => ({
 // Same barcode written as 12 (UPC-A) or 13 (EAN-13) digits counts as the same product.
 export const sameCode = (a, b) => !!a && !!b && a.replace(/^0+/, '') === b.replace(/^0+/, '');
 export const findByBarcode = code => data.foods.find(f => f.custom && sameCode(f.barcode, code)) || null;
-export const customExRow = c => ({ id: 'c:' + c.id, name: c.name, primary: c.primary || [], secondary: [], equipment: c.equipment || 'Other', steps: [], tips: [], drawings: [], custom: true,
-  stick: stickSpec({ name: c.name, equipment: String(c.equipment || '').toLowerCase() }), stickMuscles: c.primary || [] });
+export const customExRow = c => ({ id: 'c:' + c.id, name: c.name, primary: c.primary || [], secondary: [], equipment: c.equipment || 'Other', steps: [], tips: [], drawings: [], custom: true });
 
 export const foodName = f => (settings.lang === 'da' ? f.niceDa || f.da : f.niceEn || f.en);
 // Second line under a name: the other language for database foods; nothing for everyday foods.

@@ -1,10 +1,10 @@
 // Offline support. Bump VERSION on every release so phones pick up the update.
-const VERSION = '0.9.5';
+const VERSION = '0.9.6';
 const SHELL = 'ua-shell-' + VERSION;
 const DRAWINGS = 'ua-drawings';
 const CORE = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
-  'js/app.js', 'js/core.js', 'js/data.js', 'js/ui.js', 'js/view-progress.js', 'js/view-food.js', 'js/view-train.js', 'js/view-settings.js', 'js/native.js', 'js/scan.js', 'js/activity.js', 'js/stick.js', 'js/lib/zxing.min.js',
+  'js/app.js', 'js/core.js', 'js/data.js', 'js/ui.js', 'js/view-progress.js', 'js/view-food.js', 'js/view-train.js', 'js/view-settings.js', 'js/native.js', 'js/scan.js', 'js/activity.js', 'js/lib/zxing.min.js',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
   'fonts/caveat.woff2', 'fonts/courier-prime.woff2', 'fonts/courier-prime-bold.woff2',
   'data/foods/foods.json', 'data/foods/everyday.json', 'data/food-icons.json', 'data/sport-icons.json', 'data/exercises/extra-drawings.json', 'data/exercises/exercises-drawn.json', 'data/exercises/exercises-extra.json', 'data/muscle-map/muscle-map.json',

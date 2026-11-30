@@ -1,16 +1,14 @@
 // Train screen: routine tiles, activities, recent workouts, the running workout ("Now & Next"), exercise library.
 import { h, add, db, fmt, num, today, addDays, niceDate, settings, setScore, workoutVolume, exerciseHistory } from './core.js';
 import { data, searchExercises, BODY_PARTS, MUSCLE_LABEL, muscleSvg, customExRow } from './data.js';
-import { stickUrl, stickSpec } from './stick.js';
 import { sheet, field, numInput, toast, confirmBox, lineChart, popup, header, card } from './ui.js';
 import { refresh, startRest, openSettings } from './app.js';
 import { activitySheet, activityDetail, celebrate, sportIcon, sportById, loadSportIcons, workoutBurn, bonusOf, currentWeight } from './activity.js';
 
 const exOf = it => data.exById.get(it.exId) || { id: it.exId, name: it.name, primary: [], secondary: [], drawings: [], steps: [], tips: [], equipment: '' };
-// If a drawing cannot load (e.g. offline before it was ever downloaded), show the stick figure instead.
-const drawFallback = ex => e => { const img = e.target; img.onerror = null; img.classList.add('stick'); img.src = stickUrl(ex.stick || stickSpec({ name: ex.name, equipment: String(ex.equipment || '').toLowerCase() }), ex.stickMuscles || [], false); };
+// If a drawing cannot load (e.g. offline before it was ever downloaded), show the muscle picture instead.
+const drawFallback = ex => e => { e.target.replaceWith(h('div', { class: 'thumb mini', html: muscleSvg(ex.primary, ex.secondary, 44) })); };
 const thumb = ex => ex.drawings.length ? h('img', { class: 'draw thumb', src: ex.drawings[ex.drawings.length - 1], alt: '', loading: 'lazy', onerror: drawFallback(ex) })
-  : ex.stick ? h('img', { class: 'draw stick thumb', src: stickUrl(ex.stick, ex.stickMuscles, false), alt: '' })
   : h('div', { class: 'thumb mini', html: muscleSvg(ex.primary, ex.secondary, 44) });
 const reduceMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -19,7 +17,6 @@ const reduceMotion = () => window.matchMedia && window.matchMedia('(prefers-redu
 // so they are not labelled start/end.
 // Tap to pause. With "reduce motion" switched on in the phone settings, both positions show side by side.
 function animation(ex, { small = false } = {}) {
-  if (!ex.drawings.length && ex.stick) return stickAnimation(ex, small); // one drawing = still picture (shown by the caller)
   if (ex.drawings.length < 2) return null;
   if (reduceMotion() && !small) return h('div', { class: 'draw-pair' }, ex.drawings.map((d, i) => h('figure', {}, h('img', { class: 'draw', src: d, alt: `${ex.name}, position ${i + 1}` }), h('figcaption', {}, `Position ${i + 1}`))));
   const box = h('div', { class: 'anim' + (small ? ' small' : ''), role: 'img', 'aria-label': `${ex.name}, animated between its two positions` },
@@ -27,15 +24,6 @@ function animation(ex, { small = false } = {}) {
     h('img', { class: 'draw b', src: ex.drawings[1], alt: '' }),
     small ? null : h('div', { class: 'paused-tag' }, 'Paused · tap to play'));
   if (!small) box.addEventListener('click', () => box.classList.toggle('paused'));
-  return box;
-}
-// Stick figure (exercises without a drawing): one animated SVG; tap swaps to the still pose (pause).
-function stickAnimation(ex, small) {
-  const still = reduceMotion();
-  const img = h('img', { class: 'draw stick', src: stickUrl(ex.stick, ex.stickMuscles, !still), alt: `${ex.name}, stick figure` + (still ? '' : ' (animated)') });
-  const box = h('div', { class: 'anim stick-anim' + (small ? ' small' : ''), role: 'img', 'aria-label': `${ex.name}, stick figure showing the movement` }, img,
-    small ? null : h('div', { class: 'paused-tag' }, 'Paused · tap to play'));
-  if (!small && !still) box.addEventListener('click', () => { const p = box.classList.toggle('paused'); img.src = stickUrl(ex.stick, ex.stickMuscles, !p); });
   return box;
 }
 const muscles = ex => ex.primary.map(m => MUSCLE_LABEL[m] || m).join(', ') || 'General';
@@ -346,7 +334,7 @@ const WHERE = { chest: 'the chest', abs: 'the belly (six-pack)', obliques: 'the 
   forearm: 'lower arm and grip', front_deltoids: 'front of the shoulder', back_deltoids: 'back of the shoulder', upper_back: 'upper back and lats (the "wings")',
   lower_back: 'lower back', trapezius: 'between neck and shoulders', quadriceps: 'front of the thigh', hamstring: 'back of the thigh', gluteal: 'the bum (glutes)',
   calves: 'back of the lower leg', adductor: 'inner thigh', abductors: 'outer hip', neck: 'the neck' };
-// Front + back body with the worked muscles in red, and a list of them (every exercise, drawing or stick figure).
+// Front + back body with the worked muscles in red, and a list of them (every exercise, with or without a drawing).
 function musclesSection(ex) {
   const row = (m, cls, kind) => h('div', { class: 'mm-item' }, h('i', { class: 'dot ' + cls }),
     h('div', {}, h('b', {}, MUSCLE_LABEL[m] || m), h('span', { class: 'muted small' }, ` · ${kind} · ${WHERE[m] || ''}`)));
