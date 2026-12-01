@@ -109,6 +109,12 @@ phone's data is tied to the web address and database name, so never rename those
   (Recent | My foods | Persian | Browse) + Browse category "Persian food"; a dish's amount sheet has "Where these numbers
   come from ›" (note + source links). Pixel icons `skewer` + `joojeh` (tools/food-icons/icons_more.py). Search now
   splits on any non-letter (Unicode), so typing قورمه works.
+- **STANDING TO-DO (owner, after 0.12.0): with EVERY next update, also add more Persian foods** ("a whole lot of fun
+  Persian foods"), same quality bar: real sources per dish, Atwater check, typical portion, spelling variants + Persian
+  script, plain note. First in line: kashk-e bademjan, breads (barbari, sangak, lavash, taftoon), sabzi polo ba mahi,
+  baghali polo, adas polo, lubia polo, abgoosht/dizi, halim, kotlet, kashk, olivieh salad, sholeh zard,
+  faloodeh, bastani sonnati, zoolbia/bamieh, gaz, sohan, nan-e berenji, chai with nabat, sour cherry rice (albaloo polo),
+  khoresh bademjan, khoresh karafs, gheymeh bademjan, kuku sibzamini, dolmeh, tahchin. Add a few each release; tell the owner which.
 - **Small fixes 0.11.1 (owner said yes to the bug-check leftovers):** every delete asks first (`confirmBox`: weigh-in,
   food entry, routine, workout, activity, own food, own exercise). Week charts on Progress are full width, one under the
   other (day buttons ~40 px wide x 52+ px tall at 360 px; side by side they were ~15 px wide). Own exercises: the info sheet
