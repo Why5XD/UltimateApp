@@ -1,0 +1,36 @@
+// App language (owner 0.16.0: "the whole app in Persian" + "make a Danish one as well").
+// English text IS the key: t('Add food') looks the text up in data/i18n/<lang>.json and falls back to English, so a
+// missing translation never breaks anything. Placeholders: t('{n} of {goal} glasses', { n: 3, goal: 8 }); numbers in vars
+// are formatted for the language (Persian digits, Danish decimal comma). Plurals: tn(n, '{n} food', '{n} foods').
+// Never put fmt()/t() output into an <input> value: inputs keep plain numbers (String(n)) so they read back correctly.
+export const LANGS = [['en', 'English'], ['da', 'Dansk'], ['fa', 'فارسی']];
+let code = 'en', dict = {};
+const LOCALE = { en: 'en-GB', da: 'da-DK', fa: 'fa-IR-u-ca-gregory-nu-arabext' }; // Persian words + digits, Gregorian dates
+export const lang = () => code;
+export const locale = () => LOCALE[code] || 'en-GB';
+export const rtl = () => code === 'fa';
+
+export async function setLang(c) {
+  code = LANGS.some(([k]) => k === c) ? c : 'en';
+  dict = {};
+  if (code !== 'en') {
+    try { const r = await fetch(`data/i18n/${code}.json`); if (r.ok) dict = await r.json(); } catch { /* offline + not cached: English */ }
+  }
+  const html = document.documentElement;
+  html.lang = code; html.dir = rtl() ? 'rtl' : 'ltr';
+  return code;
+}
+
+const numFmt = (v, d) => (Math.round(v * 10 ** d) / 10 ** d).toLocaleString(locale(), { maximumFractionDigits: d });
+// t('Hello {name}', { name }) — numbers are formatted (whole numbers; pass a string for decimals you formatted yourself)
+export function t(s, vars) {
+  let out = (code !== 'en' && dict[s]) || s;
+  if (vars) out = out.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? (typeof vars[k] === 'number' ? numFmt(vars[k], 0) : String(vars[k])) : m));
+  return out;
+}
+// plural: English needs it; Danish has one/many too; Persian uses the singular after numbers (the translation decides)
+export const tn = (n, one, many, vars = {}) => t(n === 1 ? one : many, { n, ...vars });
+// Persian/Arabic digits and separators typed on a Persian keyboard → plain digits, so every number field understands them
+export const normDigits = s => String(s ?? '')
+  .replace(/[۰-۹]/g, c => String(c.charCodeAt(0) - 0x06F0)).replace(/[٠-٩]/g, c => String(c.charCodeAt(0) - 0x0660))
+  .replace(/[٫،]/g, m => (m === '٫' ? '.' : ',')).replace(/٬/g, '');

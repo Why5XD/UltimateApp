@@ -79,7 +79,7 @@ for it in src:
     icon = next((v for k, v in ICON.items() if k in it['slug']), 'plate')
     words = ' '.join([it.get('fa_latin', ''), it.get('fa', '')] + it.get('search_words', []) + ['persian iransk persisk'])
     kind = next(k for k, words in KIND if any(w in it['slug'] for w in words))
-    items.append({'id': it['slug'], 'kind': kind, 'en': it['en'], 'da': it.get('da') or it['en'], 'n': n, 'icon': icon, 'kw': words,
+    items.append({'id': it['slug'], 'kind': kind, 'en': it['en'], 'da': it.get('da') or it['en'], 'fa': it.get('fa', ''), 'n': n, 'icon': icon, 'kw': words,
                   'portion': {'g': it['portion']['g'], 'en': it['portion'].get('label_en', '1 portion'), 'da': it['portion'].get('label_da', '1 portion')},
                   'method': it.get('method', ''), 'note': it.get('note_short', ''), 'microNote': (MICROS.get(it['slug']) or {}).get('note', ''), 'sources': [s['url'] for s in it.get('sources', []) if s.get('url')]})
 for x in items:

@@ -1,4 +1,5 @@
 // Shared helpers: DOM, dates, local database, settings, nutrition and training maths.
+import { locale, normDigits, t as tr } from './i18n.js';
 export const APP_VERSION = '0.15.0';
 // Must match DRAW_VERSION in sw.js: bump both when exercise drawing files change (new cache = phones re-download them).
 export const DRAW_VERSION = '3';
@@ -28,8 +29,8 @@ export function add(el, ...kids) {
   return el;
 }
 export const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-export const num = v => { const n = parseFloat(String(v).replace(',', '.')); return Number.isFinite(n) ? n : 0; };
-export const fmt = (n, d = 0) => (Math.round(n * 10 ** d) / 10 ** d).toLocaleString('en-GB', { maximumFractionDigits: d });
+export const num = v => { const n = parseFloat(normDigits(v).replace(',', '.')); return Number.isFinite(n) ? n : 0; }; // Persian digits too
+export const fmt = (n, d = 0) => (Math.round(n * 10 ** d) / 10 ** d).toLocaleString(locale(), { maximumFractionDigits: d }); // for SHOWING only, never input values
 
 /* ---------- Dates ---------- */
 export const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -38,10 +39,10 @@ export const parseIso = s => { const [y, m, d] = s.split('-').map(Number); retur
 export const addDays = (s, n) => { const d = parseIso(s); d.setDate(d.getDate() + n); return iso(d); };
 export function niceDate(s) {
   const t = today();
-  if (s === t) return 'Today';
-  if (s === addDays(t, -1)) return 'Yesterday';
-  if (s === addDays(t, 1)) return 'Tomorrow';
-  return parseIso(s).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+  if (s === t) return tr('Today');
+  if (s === addDays(t, -1)) return tr('Yesterday');
+  if (s === addDays(t, 1)) return tr('Tomorrow');
+  return parseIso(s).toLocaleDateString(locale(), { weekday: 'short', day: 'numeric', month: 'short' });
 }
 
 /* ---------- Local database (IndexedDB) ----------
@@ -138,6 +139,7 @@ export const db = {
 export const DEFAULTS = {
   name: '', kcal: 2200, protein: 130, carbs: 250, fat: 70,
   rest: 90, lang: 'en', showRare: false, onboarded: false,
+  ui: 'en', // app language (0.16.0): 'en' | 'da' | 'fa' (Persian, right-to-left); `lang` = food names (Danish/English)
   theme: 'light', // 'light' | 'dark' | 'auto' (follow the phone)
   style: 'clean', // 'clean' | 'logbook'
   seenVersion: '', // last app version opened (shows "updated to ..." once after an update)

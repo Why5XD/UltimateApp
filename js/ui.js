@@ -1,5 +1,6 @@
 // UI building blocks: screen headers, bottom sheets, toasts, pop-ups, bars and charts.
 import { h, $, fmt } from './core.js';
+import { t } from './i18n.js';
 
 // Android back button: closes the top sheet instead of leaving the app.
 // One spare history entry (the "guard") is kept while sheets are open. When the last sheet is closed by a tap we go
@@ -37,7 +38,7 @@ export function sheet(title, build, opts = {}) {
   arm();
   const body = h('div', { class: 'sheet-body' });
   const box = h('div', { class: 'sheet' + (opts.full ? ' full' : '') },
-    h('div', { class: 'sheet-head' }, h('span', { class: 'tag' }, title), h('button', { class: 'x', onclick: close, 'aria-label': 'Close' }, '✕')),
+    h('div', { class: 'sheet-head' }, h('span', { class: 'tag' }, title), h('button', { class: 'x', onclick: close, 'aria-label': t('Close') }, '✕')),
     body);
   wrap.append(h('div', { class: 'scrim', onclick: close }), box);
   $('#sheets').append(wrap);
@@ -50,15 +51,15 @@ export function sheet(title, build, opts = {}) {
 export function toast(msg, kind = '', action = null) {
   // one message at a time (a new one replaces the old), so they never pile up over the screen
   document.querySelectorAll('#toasts .toast:not(.update)').forEach(x => x.remove());
-  const t = h('div', { class: 'toast ' + kind + (action ? ' has-action' : ''), role: 'status' }, h('span', {}, msg),
-    action ? h('button', { class: 'toast-act', onclick: () => { t.remove(); action.fn(); } }, action.label) : null);
-  $('#toasts').append(t);
+  const el = h('div', { class: 'toast ' + kind + (action ? ' has-action' : ''), role: 'status' }, h('span', {}, msg),
+    action ? h('button', { class: 'toast-act', onclick: () => { el.remove(); action.fn(); } }, action.label) : null);
+  $('#toasts').append(el);
   const ms = action ? 4500 : 2600;
-  setTimeout(() => t.classList.add('out'), ms);
-  setTimeout(() => t.remove(), ms + 400);
+  setTimeout(() => el.classList.add('out'), ms);
+  setTimeout(() => el.remove(), ms + 400);
 }
 
-export function popup(title, lines, btn = 'Done', icon = '') {
+export function popup(title, lines, btn = t('Done'), icon = '') {
   return new Promise(res => {
     const wrap = h('div', { class: 'popup-wrap' });
     const done = () => { wrap.remove(); res(); };
@@ -71,12 +72,12 @@ export function popup(title, lines, btn = 'Done', icon = '') {
   });
 }
 
-export function confirmBox(text, yes = 'Delete') {
+export function confirmBox(text, yes = t('Delete')) {
   return new Promise(res => {
-    const close = sheet('Confirm', (b, c) => { // closing with ✕ or Back counts as Cancel
+    const close = sheet(t('Confirm'), (b, c) => { // closing with ✕ or Back counts as Cancel
       b.append(h('p', { class: 'lead' }, text),
         h('div', { class: 'row gap' },
-          h('button', { class: 'btn', onclick: () => { res(false); c(); } }, 'Cancel'),
+          h('button', { class: 'btn', onclick: () => { res(false); c(); } }, t('Cancel')),
           h('button', { class: 'btn danger', onclick: () => { res(true); c(); } }, yes)));
     }, { onClose: () => res(false) });
   });
@@ -90,9 +91,9 @@ export function bar(cur, goal, cls = '') {
 // Screen header: small line above a big title, settings gear on the right (or a back arrow for Settings).
 export function header(title, eyebrow, { back, gear } = {}) {
   return h('header', { class: 'hd' },
-    back ? h('button', { class: 'round', 'aria-label': 'Back', onclick: back }, '‹') : null,
+    back ? h('button', { class: 'round', 'aria-label': t('Back'), onclick: back }, '‹') : null,
     h('div', { class: 'grow' }, eyebrow ? h('div', { class: 'eyebrow' }, eyebrow) : null, h('h1', {}, title)),
-    gear ? h('button', { class: 'round', 'aria-label': 'Settings', onclick: gear, html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>' }) : null);
+    gear ? h('button', { class: 'round', 'aria-label': t('Settings'), onclick: gear, html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>' }) : null);
 }
 
 // A card with a label line. extra = small grey text on the right of the label.
@@ -124,7 +125,7 @@ export const numInput = (value, attrs = {}) => h('input', { type: 'text', inputM
 
 // Simple line chart. points: [{label, y}]
 export function lineChart(points, { unit = '', height = 150 } = {}) {
-  if (points.length < 2) return h('div', { class: 'empty small' }, points.length ? 'One entry so far. Add another to see a trend line.' : 'No data yet.');
+  if (points.length < 2) return h('div', { class: 'empty small' }, points.length ? t('One entry so far. Add another to see a trend line.') : t('No data yet.'));
   const W = 320, H = height, pl = 34, pr = 8, pt = 10, pb = 20;
   const ys = points.map(p => p.y); let lo = Math.min(...ys), hi = Math.max(...ys);
   if (hi === lo) { hi += 1; lo -= 1; }
@@ -133,7 +134,7 @@ export function lineChart(points, { unit = '', height = 150 } = {}) {
   const d = points.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(p.y).toFixed(1)}`).join(' ');
   const grid = [0, 0.5, 1].map(f => { const v = lo + (hi - lo) * f; return `<line x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}" class="grid"/><text x="${pl - 5}" y="${y(v) + 3}" text-anchor="end">${fmt(v, hi - lo < 10 ? 1 : 0)}</text>`; }).join('');
   const last = points[points.length - 1];
-  return h('div', { class: 'chart', html: `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Trend chart">${grid}
+  return h('div', { class: 'chart', html: `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${t('Trend chart')}">${grid}
     <path d="${d} L${x(points.length - 1)} ${H - pb} L${pl} ${H - pb} Z" class="area"/><path d="${d}" class="line"/>
     <circle cx="${x(points.length - 1)}" cy="${y(last.y)}" r="3.5" class="dot"/>
     <text x="${pl}" y="${H - 5}">${points[0].label}</text><text x="${W - pr}" y="${H - 5}" text-anchor="end">${last.label}</text></svg>
@@ -147,5 +148,5 @@ export function barChart(bars, { goal = 0, height = 130 } = {}) {
   const bw = (W - pl - pr) / bars.length, y = v => pt + (1 - v / hi) * (H - pt - pb);
   const rects = bars.map((b, i) => `<rect x="${pl + i * bw + 2}" y="${y(b.y)}" width="${bw - 4}" height="${Math.max(0, H - pb - y(b.y))}" rx="2" class="${goal && b.y > goal * 1.1 ? 'over' : b.y > 0 ? 'on' : ''}"/>${bars.length <= 14 ? `<text x="${pl + i * bw + bw / 2}" y="${H - 5}" text-anchor="middle">${b.label}</text>` : ''}`).join('');
   const g = goal ? `<line x1="${pl}" x2="${W - pr}" y1="${y(goal)}" y2="${y(goal)}" class="goal"/>` : '';
-  return h('div', { class: 'chart', html: `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Bar chart">${rects}${g}</svg>` });
+  return h('div', { class: 'chart', html: `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${t('Bar chart')}">${rects}${g}</svg>` });
 }

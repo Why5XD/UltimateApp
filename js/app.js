@@ -1,5 +1,6 @@
 // App shell: start-up, navigation (Progress | Food | Train, Settings behind the gear), theme, rest timer, updates.
 import { autoBackup } from './native.js';
+import { setLang, t } from './i18n.js';
 import { h, $, db, today, loadSettings, saveSettings, settings, APP_VERSION } from './core.js';
 import { loadData, warmDrawings } from './data.js';
 import { toast, closeAllSheets } from './ui.js';
@@ -165,6 +166,7 @@ window.addEventListener('hashchange', () => { const a = actionFromHash(); if (a)
 async function boot() {
   try {
     await loadSettings();
+    await setLang(settings.ui); // English / Dansk / فارسی (right-to-left)
     applyTheme();
     await loadData();
   } catch (e) {

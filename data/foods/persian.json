@@ -6,6 +6,7 @@
 "kind": "kebab",
 "en": "Kabab koobideh (grilled minced lamb/beef kebab)",
 "da": "Kabab koobideh – grillet hakket lam/okse-kebab på spyd",
+"fa": "کباب کوبیده",
 "n": {
 "kcal": 256,
 "protein": 21.8,
@@ -61,6 +62,7 @@
 "kind": "kebab",
 "en": "Joojeh kabab (saffron chicken kebab)",
 "da": "Joojeh kabab – grillet safran-kylling på spyd",
+"fa": "جوجه کباب",
 "n": {
 "kcal": 199,
 "protein": 23.9,
@@ -115,6 +117,7 @@
 "kind": "kebab",
 "en": "Kabab barg (grilled thin lamb/beef fillet kebab)",
 "da": "Kabab barg – grillet tynd okse-/lammefilet på spyd",
+"fa": "کباب برگ",
 "n": {
 "kcal": 290,
 "protein": 25.1,
@@ -167,6 +170,7 @@
 "kind": "kebab",
 "en": "Chelo kabab koobideh (plate: rice + 2 koobideh skewers)",
 "da": "Chelo kabab – tallerken med ris og 2 koobideh-spyd",
+"fa": "چلو کباب کوبیده",
 "n": {
 "kcal": 198,
 "protein": 9.7,
@@ -219,6 +223,7 @@
 "kind": "kebab",
 "en": "Kotlet (Persian fried meat patty)",
 "da": "Kotlet – persisk stegt kødfrikadelle",
+"fa": "کتلت",
 "n": {
 "kcal": 236,
 "protein": 16.0,
@@ -272,6 +277,7 @@
 "kind": "kebab",
 "en": "Kabab torsh (sour kebab: beef in pomegranate-walnut marinade)",
 "da": "Kabab torsh – grillspyd af oksekød i granatæble-valnøddemarinade",
+"fa": "کباب ترش",
 "n": {
 "kcal": 378,
 "protein": 17.7,
@@ -325,6 +331,7 @@
 "kind": "kebab",
 "en": "Kufteh berenji (big rice-and-herb meatball in tomato broth)",
 "da": "Kufteh berenji – stor kødbolle med ris og krydderurter i tomatsuppe",
+"fa": "کوفته برنجی",
 "n": {
 "kcal": 162,
 "protein": 6.9,
@@ -378,6 +385,7 @@
 "kind": "kebab",
 "en": "Mahi sorkh kardeh (pan-fried white fish, lightly floured, the fish for sabzi polo ba mahi)",
 "da": "Mahi sorkh kardeh – stegt hvid fisk, let meleret (fisken til sabzi polo ba mahi)",
+"fa": "ماهی سرخ کرده",
 "n": {
 "kcal": 165,
 "protein": 20.3,
@@ -433,6 +441,7 @@
 "kind": "kebab",
 "en": "Kabab tabei (pan kebab: minced beef or lamb with grated onion, fried in strips)",
 "da": "Kabab tabei – persisk pandekebab af hakket oksekød/lam med revet løg, stegt i strimler",
+"fa": "کباب تابه‌ای",
 "n": {
 "kcal": 230,
 "protein": 18.9,
@@ -486,6 +495,7 @@
 "kind": "kebab",
 "en": "Kufteh tabrizi (giant Tabriz meatball of beef, rice, split peas and herbs, stuffed with dried fruit and walnut, with sauce)",
 "da": "Kufteh tabrizi – stor persisk kødbolle fra Tabriz med ris, flækærter og urter, fyldt med tørret frugt og valnød, med sovs",
+"fa": "کوفته تبریزی",
 "n": {
 "kcal": 197,
 "protein": 9.4,
@@ -540,6 +550,7 @@
 "kind": "kebab",
 "en": "Jigar (grilled lamb liver skewers)",
 "da": "Jigar – grillede lammeleverspyd",
+"fa": "جگر",
 "n": {
 "kcal": 220,
 "protein": 30.6,
@@ -589,6 +600,7 @@
 "kind": "stew",
 "en": "Ghormeh sabzi (herb stew with meat and kidney beans, stew only)",
 "da": "Ghormeh sabzi – persisk grøn urtegryde med lam/okse og kidneybønner (kun gryderet)",
+"fa": "قورمه سبزی",
 "n": {
 "kcal": 134,
 "protein": 6.8,
@@ -643,6 +655,7 @@
 "kind": "stew",
 "en": "Fesenjan (walnut-pomegranate stew with chicken)",
 "da": "Fesenjan – gryderet med kylling, valnødder og granatæble",
+"fa": "فسنجان",
 "n": {
 "kcal": 258,
 "protein": 10.9,
@@ -698,6 +711,7 @@
 "kind": "stew",
 "en": "Gheymeh (split-pea and meat stew with fried potatoes)",
 "da": "Gheymeh – gryderet med kød, gule flækærter og pommes frites på toppen",
+"fa": "قیمه",
 "n": {
 "kcal": 187,
 "protein": 8.5,
@@ -751,6 +765,7 @@
 "kind": "stew",
 "en": "Ash reshteh (herb, bean and noodle soup with kashk)",
 "da": "Ash reshteh – tyk suppe med urter, bønner, nudler og kashk",
+"fa": "آش رشته",
 "n": {
 "kcal": 99,
 "protein": 4.5,
@@ -804,6 +819,7 @@
 "kind": "stew",
 "en": "Khoresh bademjan (eggplant stew with lamb and tomato, stew only)",
 "da": "Khoresh bademjan – persisk auberginegryde med lam og tomat (kun gryderet)",
+"fa": "خورش بادمجان",
 "n": {
 "kcal": 142,
 "protein": 6.9,
@@ -856,6 +872,7 @@
 "kind": "stew",
 "en": "Abgoosht / dizi (lamb, chickpea, bean and potato stew)",
 "da": "Abgoosht/dizi – lammegryde med kikærter, bønner og kartofler",
+"fa": "آبگوشت (دیزی)",
 "n": {
 "kcal": 88,
 "protein": 6.0,
@@ -908,6 +925,7 @@
 "kind": "stew",
 "en": "Khoresh beh (quince stew with beef)",
 "da": "Khoresh beh – persisk gryderet med kvæde og oksekød",
+"fa": "خورش به",
 "n": {
 "kcal": 132,
 "protein": 8.8,
@@ -961,6 +979,7 @@
 "kind": "stew",
 "en": "Adasi (thick Persian lentil soup)",
 "da": "Adasi – tyk persisk linsesuppe",
+"fa": "عدسی",
 "n": {
 "kcal": 85,
 "protein": 4.7,
@@ -1015,6 +1034,7 @@
 "kind": "stew",
 "en": "Gheymeh bademjan (split-pea and lamb stew with fried eggplant, stew only)",
 "da": "Gheymeh bademjan – persisk gryderet med gule flækærter, lam og stegt aubergine (kun gryderet)",
+"fa": "قیمه بادمجان",
 "n": {
 "kcal": 159,
 "protein": 7.5,
@@ -1069,6 +1089,7 @@
 "kind": "stew",
 "en": "Khoresh karafs (celery stew with lamb, parsley and mint, stew only)",
 "da": "Khoresh karafs – persisk selleri-gryderet med lam, persille og mynte (kun gryderet)",
+"fa": "خورش کرفس",
 "n": {
 "kcal": 160,
 "protein": 7.5,
@@ -1121,6 +1142,7 @@
 "kind": "stew",
 "en": "Halim (wheat and turkey/meat porridge, without the butter, sugar and cinnamon topping)",
 "da": "Halim – persisk hvede- og kalkun/kødgrød (uden smør, sukker og kanel på toppen)",
+"fa": "حلیم",
 "n": {
 "kcal": 96,
 "protein": 8.2,
@@ -1174,6 +1196,7 @@
 "kind": "stew",
 "en": "Ash-e jo (thick barley, bean and herb soup with kashk)",
 "da": "Ash-e jo – tyk persisk bygsuppe med bønner, krydderurter og kashk",
+"fa": "آش جو",
 "n": {
 "kcal": 57,
 "protein": 2.0,
@@ -1228,6 +1251,7 @@
 "kind": "stew",
 "en": "Ash anar (pomegranate soup with split peas, rice and small meatballs)",
 "da": "Ash anar – persisk granatæblesuppe med flækærter, ris og små kødboller",
+"fa": "آش انار",
 "n": {
 "kcal": 104,
 "protein": 4.7,
@@ -1283,6 +1307,7 @@
 "kind": "stew",
 "en": "Soup-e jo (creamy barley soup with chicken stock, milk and carrot - the restaurant starter)",
 "da": "Soup-e jo – cremet persisk bygsuppe med hønsefond, mælk og gulerod (restaurant-forret)",
+"fa": "سوپ جو",
 "n": {
 "kcal": 114,
 "protein": 4.8,
@@ -1337,6 +1362,7 @@
 "kind": "rice",
 "en": "Chelo (Persian steamed white rice with butter/oil)",
 "da": "Chelo – persisk dampet hvid basmatiris med smør",
+"fa": "چلو",
 "n": {
 "kcal": 164,
 "protein": 2.4,
@@ -1392,6 +1418,7 @@
 "kind": "rice",
 "en": "Zereshk polo ba morgh (barberry saffron rice with chicken, plate)",
 "da": "Zereshk polo ba morgh – safranris med berberis og kylling (tallerken)",
+"fa": "زرشک پلو با مرغ",
 "n": {
 "kcal": 198,
 "protein": 10.9,
@@ -1446,6 +1473,7 @@
 "kind": "rice",
 "en": "Tahdig (crispy rice crust from the pot)",
 "da": "Tahdig – sprød risbund fra gryden",
+"fa": "ته دیگ",
 "n": {
 "kcal": 293,
 "protein": 3.1,
@@ -1499,6 +1527,7 @@
 "kind": "rice",
 "en": "Tahchin (baked saffron rice cake with chicken)",
 "da": "Tahchin – ovnbagt safranris med kylling og sprød bund",
+"fa": "ته‌چین مرغ",
 "n": {
 "kcal": 181,
 "protein": 8.6,
@@ -1552,6 +1581,7 @@
 "kind": "rice",
 "en": "Baghali polo (dill and broad-bean rice, plain – no lamb)",
 "da": "Baghali polo – ris med dild og hestebønner (uden lam)",
+"fa": "باقالی پلو",
 "n": {
 "kcal": 142,
 "protein": 3.3,
@@ -1605,6 +1635,7 @@
 "kind": "rice",
 "en": "Adas polo (lentil rice with dates; this recipe also has roasted squash)",
 "da": "Adas polo – ris med linser og dadler (her også med bagt squash)",
+"fa": "عدس پلو",
 "n": {
 "kcal": 152,
 "protein": 3.0,
@@ -1657,6 +1688,7 @@
 "kind": "rice",
 "en": "Lubia polo (green bean and minced lamb rice with tomato)",
 "da": "Lubia polo – ris med grønne bønner, hakket lam og tomat",
+"fa": "لوبیا پلو",
 "n": {
 "kcal": 140,
 "protein": 6.5,
@@ -1709,6 +1741,7 @@
 "kind": "rice",
 "en": "Albaloo polo (sour cherry rice with small meatballs)",
 "da": "Albaloo polo – persiske ris med surkirsebær og små kødboller",
+"fa": "آلبالو پلو",
 "n": {
 "kcal": 214,
 "protein": 5.9,
@@ -1763,6 +1796,7 @@
 "kind": "rice",
 "en": "Reshteh polo (rice with toasted noodles, fried onion and raisins)",
 "da": "Reshteh polo – ris med ristede nudler, stegte løg og rosiner",
+"fa": "رشته پلو",
 "n": {
 "kcal": 201,
 "protein": 3.0,
@@ -1817,6 +1851,7 @@
 "kind": "rice",
 "en": "Kalam polo (Shirazi cabbage rice with small meatballs and herbs, meat included)",
 "da": "Kalam polo – persisk ris med hvidkål, små kødboller og krydderurter (kød inkluderet)",
+"fa": "کلم پلو",
 "n": {
 "kcal": 175,
 "protein": 5.7,
@@ -1871,6 +1906,7 @@
 "kind": "rice",
 "en": "Morasa polo / javaher polo (jewelled rice with orange peel, carrot, barberries, nuts and raisins, rice only)",
 "da": "Morasa polo – persisk \"juvelris\" med appelsinskal, gulerod, berberis, nødder og rosiner (kun ris)",
+"fa": "مرصع پلو",
 "n": {
 "kcal": 184,
 "protein": 2.7,
@@ -1923,6 +1959,7 @@
 "kind": "rice",
 "en": "Shirin polo (sweet rice with candied orange peel, carrot, pistachio, almond and raisins, rice only)",
 "da": "Shirin polo – persisk sød ris med kandiseret appelsinskal, gulerod, pistacie, mandler og rosiner (kun ris)",
+"fa": "شیرین پلو",
 "n": {
 "kcal": 198,
 "protein": 2.9,
@@ -1976,6 +2013,7 @@
 "kind": "rice",
 "en": "Sabzi polo (herb rice with dill, parsley, cilantro and green onion, rice only)",
 "da": "Sabzi polo – persisk ris med dild, persille, koriander og forårsløg (kun ris)",
+"fa": "سبزی پلو",
 "n": {
 "kcal": 148,
 "protein": 2.5,
@@ -2030,6 +2068,7 @@
 "kind": "rice",
 "en": "Dami gojeh (tomato rice with bell pepper and fried onion, no meat)",
 "da": "Dami gojeh – persisk tomatris med peberfrugt og stegte løg (uden kød)",
+"fa": "دمی گوجه",
 "n": {
 "kcal": 206,
 "protein": 2.6,
@@ -2083,6 +2122,7 @@
 "kind": "side",
 "en": "Mirza ghasemi (smoky eggplant, garlic, tomato and egg)",
 "da": "Mirza ghasemi – røget aubergine med hvidløg, tomat og æg (fra Gilan)",
+"fa": "میرزا قاسمی",
 "n": {
 "kcal": 106,
 "protein": 3.9,
@@ -2136,6 +2176,7 @@
 "kind": "side",
 "en": "Kuku sabzi (herb frittata)",
 "da": "Kuku sabzi – persisk urteomelet/frittata",
+"fa": "کوکو سبزی",
 "n": {
 "kcal": 252,
 "protein": 10.2,
@@ -2192,6 +2233,7 @@
 "kind": "side",
 "en": "Mast-o-khiar (yogurt with cucumber and herbs)",
 "da": "Mast-o-khiar – yoghurt med agurk og mynte",
+"fa": "ماست و خیار",
 "n": {
 "kcal": 86,
 "protein": 6.8,
@@ -2244,6 +2286,7 @@
 "kind": "side",
 "en": "Salad shirazi (cucumber, tomato and onion salad)",
 "da": "Salad shirazi – agurk-, tomat- og løgsalat med lime og mynte",
+"fa": "سالاد شیرازی",
 "n": {
 "kcal": 51,
 "protein": 0.8,
@@ -2296,6 +2339,7 @@
 "kind": "side",
 "en": "Kashk-e bademjan (warm eggplant dip with fried onion, walnut and mint)",
 "da": "Kashk-e bademjan – lun auberginedip med stegte løg, valnødder og mynte",
+"fa": "کشک بادمجان",
 "n": {
 "kcal": 192,
 "protein": 3.9,
@@ -2349,6 +2393,7 @@
 "kind": "side",
 "en": "Salad olivieh (Persian chicken, potato and egg salad)",
 "da": "Salad olivieh – persisk kartoffel-kyllingesalat med æg og mayonnaise",
+"fa": "سالاد الویه",
 "n": {
 "kcal": 128,
 "protein": 5.2,
@@ -2401,6 +2446,7 @@
 "kind": "side",
 "en": "Mast-o-musir (yogurt with Persian shallots)",
 "da": "Mast-o-musir – persisk yoghurt med skalotteløg (musir)",
+"fa": "ماست و موسیر",
 "n": {
 "kcal": 79,
 "protein": 4.6,
@@ -2453,6 +2499,7 @@
 "kind": "side",
 "en": "Dolmeh barg (grape leaves stuffed with minced meat, rice and herbs)",
 "da": "Dolmeh barg – vinblade fyldt med hakket kød, ris og krydderurter",
+"fa": "دلمه برگ",
 "n": {
 "kcal": 228,
 "protein": 8.2,
@@ -2508,6 +2555,7 @@
 "kind": "side",
 "en": "Dolmeh felfel (bell pepper stuffed with minced meat and rice)",
 "da": "Dolmeh felfel – peberfrugt fyldt med hakket kød og ris",
+"fa": "دلمه فلفل",
 "n": {
 "kcal": 178,
 "protein": 7.8,
@@ -2560,6 +2608,7 @@
 "kind": "side",
 "en": "Kuku sibzamini (potato and egg patty/frittata)",
 "da": "Kuku sibzamini – persisk kartoffel-æggekage",
+"fa": "کوکو سیب‌زمینی",
 "n": {
 "kcal": 128,
 "protein": 6.0,
@@ -2614,6 +2663,7 @@
 "kind": "side",
 "en": "Kuku bademjan (eggplant, potato and zucchini frittata)",
 "da": "Kuku bademjan – persisk æggekage med aubergine, kartoffel og squash",
+"fa": "کوکو بادمجان",
 "n": {
 "kcal": 132,
 "protein": 3.4,
@@ -2667,6 +2717,7 @@
 "kind": "side",
 "en": "Omlet-e gojeh farangi (Persian tomato omelette, eggs scrambled into cooked tomatoes)",
 "da": "Persisk tomatomelet (æg rørt sammen med stegte tomater)",
+"fa": "املت گوجه‌فرنگی",
 "n": {
 "kcal": 165,
 "protein": 10.3,
@@ -2718,6 +2769,7 @@
 "kind": "side",
 "en": "Nimroo (eggs fried in butter, sunny side up)",
 "da": "Nimroo – spejlæg stegt i smør",
+"fa": "نیمرو",
 "n": {
 "kcal": 182,
 "protein": 11.6,
@@ -2770,6 +2822,7 @@
 "kind": "side",
 "en": "Borani esfenaj (spinach yogurt dip with fried onion and walnuts)",
 "da": "Borani esfenaj – yoghurtdip med spinat, stegte løg og valnødder",
+"fa": "بورانی اسفناج",
 "n": {
 "kcal": 170,
 "protein": 6.7,
@@ -2823,6 +2876,7 @@
 "kind": "side",
 "en": "Borani bademjan (mashed eggplant in tomato-onion sauce, topped with yogurt and walnuts)",
 "da": "Borani bademjan – moset aubergine i tomat-løgsauce med yoghurt og valnødder",
+"fa": "بورانی بادمجان",
 "n": {
 "kcal": 154,
 "protein": 2.7,
@@ -2876,6 +2930,7 @@
 "kind": "side",
 "en": "Kashk (liquid whey / fermented yogurt sauce, used as a topping)",
 "da": "Kashk – persisk flydende valle/surmælksost (bruges som topping)",
+"fa": "کشک",
 "n": {
 "kcal": 88,
 "protein": 10.9,
@@ -2930,6 +2985,7 @@
 "kind": "side",
 "en": "Zeytoon parvardeh (green olives marinated with walnuts, pomegranate molasses and mint)",
 "da": "Zeytoon parvardeh – grønne oliven med valnødder, granatæblesirup og mynte",
+"fa": "زیتون پرورده",
 "n": {
 "kcal": 258,
 "protein": 3.5,
@@ -2985,6 +3041,7 @@
 "kind": "side",
 "en": "Sabzi khordan (plate of fresh herbs and radishes)",
 "da": "Sabzi khordan – fad med friske krydderurter og radiser",
+"fa": "سبزی خوردن",
 "n": {
 "kcal": 41,
 "protein": 2.3,
@@ -3038,6 +3095,7 @@
 "kind": "side",
 "en": "Panir (Iranian white cheese in brine, e.g. Lighvan/UF white cheese)",
 "da": "Panir – iransk hvid ost i lage (fx Lighvan), ligner feta",
+"fa": "پنیر",
 "n": {
 "kcal": 287,
 "protein": 17.4,
@@ -3091,6 +3149,7 @@
 "kind": "side",
 "en": "Panir sabzi (white cheese with fresh herbs and walnuts, without bread)",
 "da": "Panir sabzi – hvid ost med friske krydderurter og valnødder (uden brød)",
+"fa": "نان و پنیر و سبزی",
 "n": {
 "kcal": 257,
 "protein": 11.0,
@@ -3144,6 +3203,7 @@
 "kind": "side",
 "en": "Torshi (mixed Persian pickled vegetables)",
 "da": "Torshi – persiske blandede syltede grøntsager",
+"fa": "ترشی مخلوط",
 "n": {
 "kcal": 46,
 "protein": 0.9,
@@ -3197,6 +3257,7 @@
 "kind": "bread",
 "en": "Barbari bread (Persian flatbread)",
 "da": "Barbari – persisk fladbrød (langt, med sesam/nigella)",
+"fa": "نان بربری",
 "n": {
 "kcal": 272,
 "protein": 8.4,
@@ -3245,6 +3306,7 @@
 "kind": "bread",
 "en": "Sangak bread (stone-baked wholewheat flatbread)",
 "da": "Sangak – persisk fuldkornsfladbrød bagt på varme sten",
+"fa": "نان سنگک",
 "n": {
 "kcal": 237,
 "protein": 8.9,
@@ -3299,6 +3361,7 @@
 "kind": "bread",
 "en": "Lavash bread (thin flatbread)",
 "da": "Lavash – tyndt fladbrød",
+"fa": "نان لواش",
 "n": {
 "kcal": 295,
 "protein": 9.9,
@@ -3348,6 +3411,7 @@
 "kind": "bread",
 "en": "Taftoon bread (round Persian flatbread)",
 "da": "Taftoon – rundt persisk fladbrød",
+"fa": "نان تافتون",
 "n": {
 "kcal": 240,
 "protein": 7.6,
@@ -3394,6 +3458,7 @@
 "kind": "sweet",
 "en": "Doogh (salted yogurt drink with mint)",
 "da": "Doogh – saltet yoghurtdrik med mynte",
+"fa": "دوغ",
 "n": {
 "kcal": 28,
 "protein": 1.6,
@@ -3447,6 +3512,7 @@
 "kind": "sweet",
 "en": "Sholeh zard (saffron rice pudding)",
 "da": "Sholeh zard – safran-risengrød med rosenvand",
+"fa": "شله‌زرد",
 "n": {
 "kcal": 148,
 "protein": 0.9,
@@ -3500,6 +3566,7 @@
 "kind": "sweet",
 "en": "Bastani sonnati (Persian saffron ice cream with pistachio)",
 "da": "Bastani sonnati – persisk safran-is med rosenvand og pistacie",
+"fa": "بستنی سنتی",
 "n": {
 "kcal": 246,
 "protein": 2.8,
@@ -3552,6 +3619,7 @@
 "kind": "sweet",
 "en": "Faloodeh (frozen rose-water noodle sorbet)",
 "da": "Faloodeh – frossen sorbet med tynde risnudler og rosenvand",
+"fa": "فالوده شیرازی",
 "n": {
 "kcal": 97,
 "protein": 0.0,
@@ -3581,6 +3649,7 @@
 "kind": "sweet",
 "en": "Zoolbia & bamieh (fried dough sweets in syrup)",
 "da": "Zoolbia og bamieh – friturestegt dej i sirup (ramadan-kager)",
+"fa": "زولبیا و بامیه",
 "n": {
 "kcal": 361,
 "protein": 4.4,
@@ -3627,6 +3696,7 @@
 "kind": "sweet",
 "en": "Yakh dar behesht (rose-water rice-flour pudding, \"ice in paradise\")",
 "da": "Yakh dar behesht – persisk rosenvandsbudding af rismel og mælk",
+"fa": "یخ در بهشت",
 "n": {
 "kcal": 160,
 "protein": 2.5,
@@ -3680,6 +3750,7 @@
 "kind": "sweet",
 "en": "Sohan (Qom saffron brittle with pistachio and almond)",
 "da": "Sohan – persisk safran-krokant fra Qom med pistacie og mandel",
+"fa": "سوهان قم",
 "n": {
 "kcal": 488,
 "protein": 5.2,
@@ -3733,6 +3804,7 @@
 "kind": "sweet",
 "en": "Nan-e berenji (Persian rice-flour cookies with rose water and cardamom)",
 "da": "Nan-e berenji – persiske småkager af rismel med rosenvand og kardemomme",
+"fa": "نان برنجی",
 "n": {
 "kcal": 482,
 "protein": 4.1,
@@ -3787,6 +3859,7 @@
 "kind": "sweet",
 "en": "Nan-e nokhodchi (Persian chickpea-flour cookies with cardamom)",
 "da": "Nan-e nokhodchi – persiske småkager af kikærtemel med kardemomme",
+"fa": "نان نخودچی",
 "n": {
 "kcal": 550,
 "protein": 10.9,
@@ -3841,6 +3914,7 @@
 "kind": "sweet",
 "en": "Koloocheh (Persian filled cookie, walnut or date, e.g. Fuman style)",
 "da": "Koloocheh – persisk fyldt kage med valnød eller dadler (fx Fuman)",
+"fa": "کلوچه",
 "n": {
 "kcal": 420,
 "protein": 6.5,
@@ -3888,6 +3962,7 @@
 "kind": "sweet",
 "en": "Baghlava (Persian baklava with almond, walnut, cardamom and rose-water syrup)",
 "da": "Baghlava – persisk baklava med mandler, valnødder, kardemomme og rosenvandssirup",
+"fa": "باقلوا",
 "n": {
 "kcal": 501,
 "protein": 7.5,
@@ -3943,6 +4018,7 @@
 "kind": "sweet",
 "en": "Halva (Persian flour halva with saffron and rose water — not sesame halva)",
 "da": "Halva – persisk halva af ristet hvedemel, smør, sukker, safran og rosenvand (ikke sesam-halva)",
+"fa": "حلوا",
 "n": {
 "kcal": 439,
 "protein": 2.4,
@@ -3997,6 +4073,7 @@
 "kind": "sweet",
 "en": "Fereni (rice-flour milk pudding with rose water)",
 "da": "Fereni – persisk mælkebudding af rismel med rosenvand",
+"fa": "فرنی",
 "n": {
 "kcal": 125,
 "protein": 3.5,
@@ -4050,6 +4127,7 @@
 "kind": "sweet",
 "en": "Shir berenj (rice pudding with milk, no sugar — toppings extra)",
 "da": "Shir berenj – persisk risengrød med mælk, uden sukker (fyld ovenpå tælles ikke med)",
+"fa": "شیر برنج",
 "n": {
 "kcal": 96,
 "protein": 3.6,
@@ -4097,6 +4175,7 @@
 "kind": "sweet",
 "en": "Ranginak (dates stuffed with walnuts under toasted flour-butter)",
 "da": "Ranginak – dadler med valnødder under ristet mel og smør",
+"fa": "رنگینک",
 "n": {
 "kcal": 425,
 "protein": 5.2,
@@ -4148,6 +4227,7 @@
 "kind": "sweet",
 "en": "Noghl (sugar-coated almonds, Persian wedding sweet)",
 "da": "Noghl – sukkerovertrukne mandler (persisk bryllupsslik)",
+"fa": "نقل",
 "n": {
 "kcal": 433,
 "protein": 3.3,
@@ -4200,6 +4280,7 @@
 "kind": "sweet",
 "en": "Ajil-e shoor (Persian salted mixed nuts: pistachio, almond, hazelnut, pumpkin seed)",
 "da": "Ajil – persisk blanding af saltede, ristede nødder og kerner",
+"fa": "آجیل شور",
 "n": {
 "kcal": 597,
 "protein": 21.7,
@@ -4255,6 +4336,7 @@
 "kind": "sweet",
 "en": "Tokhmeh (roasted salted sunflower seeds, kernels without shell)",
 "da": "Tokhmeh – ristede, saltede solsikkekerner (vægt uden skal)",
+"fa": "تخمه آفتابگردان",
 "n": {
 "kcal": 582,
 "protein": 19.3,
@@ -4307,6 +4389,7 @@
 "kind": "sweet",
 "en": "Sharbat-e sekanjabin (mint-vinegar syrup drink, diluted as served)",
 "da": "Sekanjabin – persisk drik af mynte-eddikesirup blandet med koldt vand",
+"fa": "شربت سکنجبین",
 "n": {
 "kcal": 27,
 "protein": 0.0,
@@ -4359,6 +4442,7 @@
 "kind": "sweet",
 "en": "Nabat (saffron rock candy)",
 "da": "Nabat – persisk kandissukker med safran",
+"fa": "نبات",
 "n": {
 "kcal": 413,
 "protein": 0.0,
@@ -4412,6 +4496,7 @@
 "kind": "sweet",
 "en": "Chai with nabat (black tea with one saffron rock-candy stick)",
 "da": "Te med nabat – sort te med én pind safran-kandissukker",
+"fa": "چای با نبات",
 "n": {
 "kcal": 55,
 "protein": 0.0,
