@@ -1,0 +1,753 @@
+[
+ {
+  "slug": "sohan",
+  "en": "Sohan (Qom saffron brittle with pistachio and almond)",
+  "fa_latin": "Sohan-e Qom",
+  "fa": "سوهان قم",
+  "da": "Sohan – persisk safran-krokant fra Qom med pistacie og mandel",
+  "per100g": {
+   "kcal": 488,
+   "protein": 5.2,
+   "carbs": 45.7,
+   "fat": 34.4
+  },
+  "portion": {
+   "g": 10.5,
+   "label_en": "3 small pieces (habbeh sohan, 3.5 g each)",
+   "label_da": "3 små stykker (habbeh sohan, 3,5 g pr. stk.)"
+  },
+  "method": "label",
+  "sources": [
+   {
+    "url": "https://world.openfoodfacts.org/product/6260860705512",
+    "what": "Product label (Open Food Facts): Habbeh Sohan, Mohammad Saedi Nia (Iran)",
+    "values": "476 kcal, P3.2, C41.3, F33.1 per 100 g; serving 1 piece = 3.5 g (16.7 kcal)"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/0091122101027",
+    "what": "Product label (Open Food Facts): Sohan, 16 oz tin",
+    "values": "500 kcal, P7.1, C50, F35.7 per 100 g"
+   }
+  ],
+  "notes": "Mean of 2 labels. Atwater 4×5.2+4×45.7+9×34.4 = 513 vs 488 (5 %) OK. The 16 oz label alone checks 550 vs 500 (10 %, borderline; US labels round per serving). Classic round sohan discs are bigger than habbeh drops; weigh them if you can. The same maker's 'Gold Saffron Brittle' (0091122101102) has identical numbers, so it was not counted twice.",
+  "note_short": "From two shop labels. Very rich: butter, sugar and nuts.",
+  "search_words": [
+   "sohan",
+   "sohan-e qom",
+   "sohan qom",
+   "sohun",
+   "sohan asali",
+   "habbeh sohan",
+   "sohan gol",
+   "saffron brittle",
+   "brittle",
+   "krokant",
+   "سوهان"
+  ]
+ },
+ {
+  "slug": "nan-e-berenji",
+  "en": "Nan-e berenji (Persian rice-flour cookies with rose water and cardamom)",
+  "fa_latin": "Nan-e berenji",
+  "fa": "نان برنجی",
+  "da": "Nan-e berenji – persiske småkager af rismel med rosenvand og kardemomme",
+  "per100g": {
+   "kcal": 482,
+   "protein": 4.1,
+   "carbs": 58.3,
+   "fat": 26.0,
+   "fibre": 1.4
+  },
+  "portion": {
+   "g": 25,
+   "label_en": "1 cookie",
+   "label_da": "1 småkage"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.thedeliciouscrescent.com/persian-rice-cookies/",
+    "what": "Recipe (The Delicious Crescent), 24 cookies; site nutrition 149 kcal, P1, C17, F9 per cookie",
+    "values": "1/2 cup of syrup (from 1 cup sugar + 1/3 cup water), 2 egg yolks, 2 tsp sugar, 2/3 cup ghee (142 g), 1/3 cup oil (72 g), cardamom, 2 cups rice flour (316 g), poppy seeds. Our calc: 516 kcal/100 g, 29 g per cookie"
+   },
+   {
+    "url": "https://www.unicornsinthekitchen.com/nan-e-berenji-persian-rice-cookies/",
+    "what": "Recipe (Unicorns in the Kitchen), 24 cookies; site nutrition 102 kcal per cookie",
+    "values": "8 tbsp butter (113 g), 2/3 cup powdered sugar (80 g), 2 egg yolks, rose water, cardamom, 2 cups rice flour (316 g), 1 tbsp poppy seeds. Our calc: 447 kcal/100 g, 22 g per cookie"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (each at https://fdc.nal.usda.gov/food-details/<id>/nutrients)",
+    "values": "sugar, powdered sugar, egg yolk, ghee (butter oil), butter, oil, white rice flour, cardamom: 169655, 169656, 172184, 173412, 173430, 172336, 169714, 170919"
+   }
+  ],
+  "notes": "Mean of 2 recipes per 100 g (516 and 447; one uses ghee + oil, the other only butter). Our batch for The Delicious Crescent 3629 kcal vs site 3576 (24×149) OK. Baked weight = ingredients minus syrup/butter water (assumed). Atwater 4×4.1+4×58.3+9×26+2×1.4 = 486 vs 482 OK. Cookie weight 25 g = mean of the two recipes (29 and 22 g); bakery cookies vary, many are 15-25 g.",
+  "note_short": "Average of two home recipes. Bakery cookies can be smaller; one cookie ≈ 120 kcal.",
+  "search_words": [
+   "nan berenji",
+   "nan-e berenji",
+   "naan berenji",
+   "nane berenji",
+   "nan berendji",
+   "rice cookies",
+   "rice flour cookies",
+   "persian cookies",
+   "shirini",
+   "småkager",
+   "rismel",
+   "نان برنجی"
+  ]
+ },
+ {
+  "slug": "nan-e-nokhodchi",
+  "en": "Nan-e nokhodchi (Persian chickpea-flour cookies with cardamom)",
+  "fa_latin": "Nan-e nokhodchi",
+  "fa": "نان نخودچی",
+  "da": "Nan-e nokhodchi – persiske småkager af kikærtemel med kardemomme",
+  "per100g": {
+   "kcal": 550,
+   "protein": 10.9,
+   "carbs": 49.0,
+   "fat": 35.3,
+   "fibre": 5.4
+  },
+  "portion": {
+   "g": 13,
+   "label_en": "1 small cookie (clover shape)",
+   "label_da": "1 lille småkage (kløverform)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.thedeliciouscrescent.com/cardamom-chickpea-cookies-with-pistachios/",
+    "what": "Recipe (The Delicious Crescent), 25 cookies; site nutrition 88 kcal, P2, C9, F5 per cookie",
+    "values": "1/4 cup ghee (51 g), 1/4 cup light olive oil (54 g), 3/4 cup powdered sugar (90 g), cardamom, rose water, 2 cups chickpea flour (184 g), 1 tbsp pistachios. Our calc: 529 kcal/100 g, 15 g per cookie"
+   },
+   {
+    "url": "https://www.unicornsinthekitchen.com/persian-chickpea-cookies-nan-nokhodchi/",
+    "what": "Recipe (Unicorns in the Kitchen), 30 cookies",
+    "values": "1/2 cup canola oil (109 g), 1/2 cup powdered sugar (60 g), cardamom, rose water, 1 1/2 cups roasted chickpea flour (138 g), pistachios. Our calc: 571 kcal/100 g, 10 g per cookie"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (each at https://fdc.nal.usda.gov/food-details/<id>/nutrients)",
+    "values": "ghee, olive oil, canola oil, powdered sugar, chickpea flour (besan), pistachios, cardamom: 173412, 171413, 172336, 169656, 174288, 170184, 170919"
+   }
+  ],
+  "notes": "Mean of 2 recipes per 100 g (529 and 571). Our batch for The Delicious Crescent 2044 kcal vs site 2200 (25×88), 7 % lower. 3 % baking loss assumed. Atwater 4×10.9+4×49+9×35.3+2×5.4 = 568 vs 550 OK. Cookie 13 g = mean of the two recipes (15 and 10 g).",
+  "note_short": "Average of two home recipes. Small but rich: one cookie ≈ 70 kcal.",
+  "search_words": [
+   "nokhodchi",
+   "nan nokhodchi",
+   "nan-e nokhodchi",
+   "naan nokhodchi",
+   "nane nokhodchi",
+   "shirini nokhodchi",
+   "chickpea cookies",
+   "chickpea flour cookies",
+   "kikærtesmåkager",
+   "نان نخودچی",
+   "نخودچی"
+  ]
+ },
+ {
+  "slug": "koloocheh",
+  "en": "Koloocheh (Persian filled cookie, walnut or date, e.g. Fuman style)",
+  "fa_latin": "Koloocheh",
+  "fa": "کلوچه",
+  "da": "Koloocheh – persisk fyldt kage med valnød eller dadler (fx Fuman)",
+  "per100g": {
+   "kcal": 420,
+   "protein": 6.5,
+   "carbs": 61.5,
+   "fat": 15.7,
+   "fibre": 1.9
+  },
+  "portion": {
+   "g": 50,
+   "label_en": "1 koloocheh (label serving)",
+   "label_da": "1 koloocheh (etikettens portion)"
+  },
+  "method": "label",
+  "sources": [
+   {
+    "url": "https://world.openfoodfacts.org/product/6260197400012",
+    "what": "Product label (Open Food Facts): Walnut koloocheh, Noushin (Iran)",
+    "values": "440 kcal, P7, C63, F17.4, fibre 1.8 per 100 g; serving 50 g = 220 kcal"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/0052851749065",
+    "what": "Product label (Open Food Facts): Koloocheh walnut filled cookies (Soofer)",
+    "values": "400 kcal, P6, C60, F14, fibre 2 per 100 g; 1 cookie = 50 g = 200 kcal"
+   }
+  ],
+  "notes": "Mean of 2 labels. Atwater 4×6.5+4×61.5+9×15.7+2×1.9 = 417 vs 420 OK. A third label (6260197400081) has the same macros but 220 kcal/100 g (a typo: the macros give 437) and was dropped. Soofer's date-filled koloocheh (0052851749089) has the same numbers as its walnut one.",
+  "note_short": "From two shop labels; one cookie (50 g) is about 210 kcal.",
+  "search_words": [
+   "koloocheh",
+   "kolucheh",
+   "kolooche",
+   "koluche",
+   "kloocheh",
+   "koloocheh fuman",
+   "koloocheh fumani",
+   "kolompeh",
+   "filled cookie",
+   "walnut cookie",
+   "date cookie",
+   "fyldt kage",
+   "کلوچه",
+   "کلوچه فومن"
+  ]
+ },
+ {
+  "slug": "baghlava",
+  "en": "Baghlava (Persian baklava with almond, walnut, cardamom and rose-water syrup)",
+  "fa_latin": "Baghlava",
+  "fa": "باقلوا",
+  "da": "Baghlava – persisk baklava med mandler, valnødder, kardemomme og rosenvandssirup",
+  "per100g": {
+   "kcal": 501,
+   "protein": 7.5,
+   "carbs": 38.5,
+   "fat": 37.4,
+   "fibre": 3.6
+  },
+  "portion": {
+   "g": 27,
+   "label_en": "1 piece (diamond)",
+   "label_da": "1 stykke (rombe)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.thedeliciouscrescent.com/baklava/",
+    "what": "Recipe 'Baklava (Persian Style)' (The Delicious Crescent), 70 pieces; site nutrition 126 kcal, P2, C10, F9 per piece",
+    "values": "16 oz phyllo (454 g), 1 1/2 cups ghee (340 g), 2/3 lb walnuts (302 g), 2/3 lb almonds (302 g), 1/4 cup sugar, cardamom; syrup 1 1/2 cups sugar, 1 cup water, lemon juice, 2 tbsp honey, 2 tbsp rose water"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (each at https://fdc.nal.usda.gov/food-details/<id>/nutrients)",
+    "values": "phyllo dough, ghee, walnuts, almonds, sugar, honey, lemon juice, cardamom: 172791, 173412, 170187, 170567, 169655, 169640, 167747, 170919"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/food-details/2708044/nutrients",
+    "what": "USDA FNDDS 'Baklava' (cross-check)",
+    "values": "440 kcal, P6.6, C37.6, F29.3, fibre 2.5 per 100 g"
+   }
+  ],
+  "notes": "Batch 9557 kcal (site 8820 = 70×126, 8 % lower). Baked weight 1906 g assumed: phyllo loses ~110 g water, syrup loses ~60 g while simmering, all syrup soaks in → 27 g per piece. Atwater 4×7.5+4×38.5+9×37.4+2×3.6 = 528 vs 501 (5 %) OK. Higher than the US FNDDS average (440) because this recipe uses a lot of nuts and ghee. Yazdi baghlava is often thinner and more almond/pistachio-heavy; shop pieces vary in size.",
+  "note_short": "Home recipe with lots of nuts and ghee; one piece ≈ 135 kcal. Shop pieces can be bigger.",
+  "search_words": [
+   "baghlava",
+   "baklava",
+   "baghlava yazdi",
+   "yazdi baklava",
+   "persian baklava",
+   "baqlava",
+   "baghlava-ye yazd",
+   "sweets",
+   "باقلوا",
+   "باقلوا یزدی"
+  ]
+ },
+ {
+  "slug": "halva",
+  "en": "Halva (Persian flour halva with saffron and rose water — not sesame halva)",
+  "fa_latin": "Halva-ye ard",
+  "fa": "حلوا",
+  "da": "Halva – persisk halva af ristet hvedemel, smør, sukker, safran og rosenvand (ikke sesam-halva)",
+  "per100g": {
+   "kcal": 439,
+   "protein": 2.4,
+   "carbs": 52.4,
+   "fat": 25.2,
+   "fibre": 0.6
+  },
+  "portion": {
+   "g": 70,
+   "label_en": "1 serving (1/8 of the recipe)",
+   "label_da": "1 portion (1/8 af opskriften)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.unicornsinthekitchen.com/persian-halva-recipe/",
+    "what": "Recipe (Unicorns in the Kitchen), 8 servings; site nutrition 309 kcal, P2, C37, F18 per serving",
+    "values": "1 cup sugar (200 g), 1 1/2 cups water, 2 tbsp rose water, saffron, 1 cup all-purpose flour (125 g), 6 tbsp butter (85 g), 1/3 cup vegetable oil (72 g)"
+   },
+   {
+    "url": "https://persianmama.com/tar-halva/",
+    "what": "Recipe (Persian Mama) Tar halva, rice-flour version, serves 4-6 (cross-check of the ratios)",
+    "values": "2/3 cup sugar, 1/2 cup water, saffron, 2 tbsp rose water, 1 cup rice flour, 2 1/2 oz butter"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (each at https://fdc.nal.usda.gov/food-details/<id>/nutrients)",
+    "values": "sugar, all-purpose flour, butter, oil: 169655, 168894, 173430, 172336"
+   }
+  ],
+  "notes": "Batch 2475 kcal = site 2472 (8×309). The finished weight is not given: assumed dry ingredients (451 g) + 20 % moisture left from the syrup → 564 g, 70 g per serving. Atwater 4×2.4+4×52.4+9×25.2+2×0.6 = 447 vs 439 OK.",
+  "note_short": "Less sure: the finished weight is our estimate. One serving (1/8 of a pan) ≈ 310 kcal.",
+  "search_words": [
+   "halva",
+   "halwa",
+   "halvah",
+   "halva-ye ard",
+   "halva ard",
+   "persian halva",
+   "tar halva",
+   "halva arde",
+   "flour halva",
+   "حلوا",
+   "حلوای آرد"
+  ]
+ },
+ {
+  "slug": "fereni",
+  "en": "Fereni (rice-flour milk pudding with rose water)",
+  "fa_latin": "Fereni",
+  "fa": "فرنی",
+  "da": "Fereni – persisk mælkebudding af rismel med rosenvand",
+  "per100g": {
+   "kcal": 125,
+   "protein": 3.5,
+   "carbs": 20.3,
+   "fat": 3.5,
+   "fibre": 0.2
+  },
+  "portion": {
+   "g": 256,
+   "label_en": "1 ramekin (8 oz, 1/7 of the recipe)",
+   "label_da": "1 skål (ca. 240 ml, 1/7 af opskriften)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://persianmama.com/creamy-rice-custard-fereni/",
+    "what": "Recipe (Persian Mama), yields seven 8-ounce ramekins",
+    "values": "1/2 cup + 2 tbsp rice flour (99 g), 2/3 cup water, 7 cups whole milk (1708 g), 1 cup sugar (200 g), 3 tbsp rose water, 1-2 tbsp pistachios"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (each at https://fdc.nal.usda.gov/food-details/<id>/nutrients)",
+    "values": "white rice flour, whole milk, sugar, pistachios: 169714, 171265, 169655, 170184"
+   }
+  ],
+  "notes": "Batch 2245 kcal. Cooked weight = 7 ramekins × 237 ml × 1.08 g/ml = 1792 g (assumes full ramekins; ~20 % water cooks off). Atwater 4×3.5+4×20.3+9×3.5+2×0.2 = 127 vs 125 OK. Made with whole milk; with low-fat milk it is lower.",
+  "note_short": "Home recipe with whole milk and sugar. A big ramekin is about 320 kcal.",
+  "search_words": [
+   "fereni",
+   "ferni",
+   "firni",
+   "phirni",
+   "fereny",
+   "rice pudding",
+   "rice custard",
+   "rismelsbudding",
+   "budding",
+   "فرنی"
+  ]
+ },
+ {
+  "slug": "shir-berenj",
+  "en": "Shir berenj (rice pudding with milk, no sugar — toppings extra)",
+  "fa_latin": "Shir berenj",
+  "fa": "شیر برنج",
+  "da": "Shir berenj – persisk risengrød med mælk, uden sukker (fyld ovenpå tælles ikke med)",
+  "per100g": {
+   "kcal": 96,
+   "protein": 3.6,
+   "carbs": 13.3,
+   "fat": 3.0,
+   "fibre": 0.0
+  },
+  "portion": {
+   "g": 186,
+   "label_en": "1 bowl (6 oz, 1/10 of the recipe)",
+   "label_da": "1 skål (ca. 180 ml, 1/10 af opskriften)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://persianmama.com/shir-berenj/",
+    "what": "Recipe (Persian Mama), ten 6-ounce bowls; cooked without sugar",
+    "values": "1 cup + 2 tbsp jasmine/short-grain rice (208 g), 4 cups water (mostly cooked off), 7 cups whole milk (1708 g), 3 tbsp rose water, salt"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (each at https://fdc.nal.usda.gov/food-details/<id>/nutrients)",
+    "values": "short-grain white rice (raw), whole milk: 168931, 171265"
+   }
+  ],
+  "notes": "Batch 1787 kcal. Cooked weight = 10 bowls × 177 ml × 1.05 g/ml = 1858 g. Atwater 4×3.6+4×13.3+9×3.0 = 95 vs 96 OK. NO sugar: Persian Mama serves it plain with honey, jam, maple syrup or sugar on top; log those separately (1 tbsp honey ≈ 64 kcal). Many families cook it with sugar — then it is closer to 120 kcal/100 g.",
+  "note_short": "Plain rice pudding without sugar. Honey, jam or sugar on top are extra.",
+  "search_words": [
+   "shir berenj",
+   "shirberenj",
+   "sheer berenj",
+   "shir brenj",
+   "shir-berenj",
+   "rice pudding",
+   "milk rice",
+   "risengrød",
+   "risalamande",
+   "شیر برنج",
+   "شیربرنج"
+  ]
+ },
+ {
+  "slug": "ranginak",
+  "en": "Ranginak (dates stuffed with walnuts under toasted flour-butter)",
+  "fa_latin": "Ranginak",
+  "fa": "رنگینک",
+  "da": "Ranginak – dadler med valnødder under ristet mel og smør",
+  "per100g": {
+   "kcal": 425,
+   "protein": 5.2,
+   "carbs": 56.7,
+   "fat": 22.5,
+   "fibre": 5.2
+  },
+  "portion": {
+   "g": 37,
+   "label_en": "1 piece (square)",
+   "label_da": "1 stykke (firkant)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.thedeliciouscrescent.com/date-walnut-dessert-ranginak/",
+    "what": "Recipe (The Delicious Crescent), 40 pieces; site nutrition 153 kcal, P2, C18, F9 per piece",
+    "values": "4 cups Medjool dates (~30, 720 g), 1 1/2 cups walnuts (175 g), 1 cup butter (227 g), 1 3/4 cups flour (219 g), 1/2 cup powdered sugar, cinnamon, cardamom, 1 cup ground pistachios (123 g). Our calc: 436 kcal/100 g, 37 g per piece"
+   },
+   {
+    "url": "https://www.unicornsinthekitchen.com/ranginak-persian-date-walnut-dessert/",
+    "what": "Recipe (Unicorns in the Kitchen), 8 servings; site 416 kcal per serving",
+    "values": "20 Medjool dates (480 g), 3/4 cup walnuts (88 g), 6 tbsp butter, 3 tbsp oil, 1 cup flour (125 g), cinnamon. Our calc: 413 kcal/100 g (3332 kcal = 8×416)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (each at https://fdc.nal.usda.gov/food-details/<id>/nutrients)",
+    "values": "Medjool dates, walnuts, butter, oil, flour, powdered sugar, pistachios: 168191, 170187, 173430, 172336, 168894, 169656, 170184"
+   }
+  ],
+  "notes": "Mean of 2 recipes per 100 g (436 and 413). Our batches: The Delicious Crescent 6486 kcal vs site 6120 (6 % higher); Unicorns 3332 = site. Weight = ingredients minus butter water. Atwater 4×5.2+4×56.7+9×22.5+2×5.2 = 460 vs 425 (8 %) OK — USDA uses lower factors for dates and nuts. Piece = The Delicious Crescent's 1/40 (37 g).",
+  "note_short": "Average of two home recipes; one square ≈ 160 kcal.",
+  "search_words": [
+   "ranginak",
+   "rangeenak",
+   "ranginak khorma",
+   "date walnut dessert",
+   "dates",
+   "dadler",
+   "dadelkage",
+   "رنگینک"
+  ]
+ },
+ {
+  "slug": "noghl",
+  "en": "Noghl (sugar-coated almonds, Persian wedding sweet)",
+  "fa_latin": "Noghl",
+  "fa": "نقل",
+  "da": "Noghl – sukkerovertrukne mandler (persisk bryllupsslik)",
+  "per100g": {
+   "kcal": 433,
+   "protein": 3.3,
+   "carbs": 83.3,
+   "fat": 10.0,
+   "fibre": 3.3
+  },
+  "portion": {
+   "g": 15,
+   "label_en": "a small handful (our estimate)",
+   "label_da": "en lille håndfuld (vores skøn)"
+  },
+  "method": "label",
+  "sources": [
+   {
+    "url": "https://world.openfoodfacts.org/product/0030603208244",
+    "what": "Product label (Open Food Facts): Sugar coated California almonds",
+    "values": "433 kcal, P3.3, C83.3, F10, fibre 3.3 per 100 g"
+   }
+  ],
+  "notes": "Only one label found (no Persian-brand noghl with nutrition on Open Food Facts). Atwater 4×3.3+4×83.3+9×10+2×3.3 = 443 vs 433 OK. Persian noghl often has thin almond slivers in a thick sugar shell, so it is mostly sugar like this label; noghl with whole almonds has more fat. Portion is an estimate (no piece weight on the label).",
+  "note_short": "Less sure: from one shop label of sugar-coated almonds. Mostly sugar.",
+  "search_words": [
+   "noghl",
+   "noql",
+   "nokl",
+   "noghl-e badam",
+   "sugar coated almonds",
+   "sugared almonds",
+   "jordan almonds",
+   "dragée",
+   "mandeldragé",
+   "wedding sweets",
+   "نقل",
+   "نقل بادامی"
+  ]
+ },
+ {
+  "slug": "ajil",
+  "en": "Ajil-e shoor (Persian salted mixed nuts: pistachio, almond, hazelnut, pumpkin seed)",
+  "fa_latin": "Ajil-e shoor",
+  "fa": "آجیل شور",
+  "da": "Ajil – persisk blanding af saltede, ristede nødder og kerner",
+  "per100g": {
+   "kcal": 597,
+   "protein": 21.7,
+   "carbs": 20.2,
+   "fat": 52.5,
+   "fibre": 9.3
+  },
+  "portion": {
+   "g": 30,
+   "label_en": "1 handful",
+   "label_da": "1 håndfuld"
+  },
+  "method": "database",
+  "sources": [
+   {
+    "url": "https://fdc.nal.usda.gov/food-details/169426/nutrients",
+    "what": "USDA SR Legacy: pistachios, dry roasted, salted",
+    "values": "569 kcal, P21.1, C27.6, F45.8, fibre 10.3"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/food-details/168596/nutrients",
+    "what": "USDA SR Legacy: almonds, dry roasted, salted",
+    "values": "598 kcal, P21.0, C21.0, F52.5, fibre 10.9"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/food-details/170583/nutrients",
+    "what": "USDA SR Legacy: hazelnuts, dry roasted",
+    "values": "646 kcal, P15.0, C17.6, F62.4, fibre 9.4"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/food-details/169415/nutrients",
+    "what": "USDA SR Legacy: pumpkin seed kernels, roasted, salted",
+    "values": "574 kcal, P29.8, C14.7, F49.1, fibre 6.5"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/food-details/2707509/nutrients",
+    "what": "USDA FNDDS 'Mixed nuts, without peanuts, salted' (cross-check)",
+    "values": "620 kcal, P16.3, C22.0, F55.5"
+   }
+  ],
+  "notes": "Equal parts of the four usual ajil-e shoor nuts (assumed mix; roasted chickpeas 'nokhodchi' left out — no USDA roasted-chickpea entry). Any mix of these lands at 570-650 kcal, so the mix matters little. Atwater 4×21.7+4×20.2+9×52.5 = 640 vs 597 (7 %, without the fibre term; USDA uses lower nut-specific factors). Ajil-e shirin (with raisins, dried mulberries, figs) is lower, about 450-500 kcal/100 g — not calculated here.",
+  "note_short": "Salted nut mix, about 180 kcal per handful. Sweet ajil with dried fruit is lower.",
+  "search_words": [
+   "ajil",
+   "ajeel",
+   "aajil",
+   "ajil shoor",
+   "ajil-e shoor",
+   "ajil e shoor",
+   "mixed nuts",
+   "persian nuts",
+   "nuts",
+   "nødder",
+   "nøddeblanding",
+   "yalda",
+   "nowruz",
+   "آجیل",
+   "آجیل شور"
+  ]
+ },
+ {
+  "slug": "tokhmeh",
+  "en": "Tokhmeh (roasted salted sunflower seeds, kernels without shell)",
+  "fa_latin": "Tokhmeh aftabgardan",
+  "fa": "تخمه آفتابگردان",
+  "da": "Tokhmeh – ristede, saltede solsikkekerner (vægt uden skal)",
+  "per100g": {
+   "kcal": 582,
+   "protein": 19.3,
+   "carbs": 24.1,
+   "fat": 49.8,
+   "fibre": 9.0
+  },
+  "portion": {
+   "g": 28,
+   "label_en": "1 handful of kernels (1 oz; about twice that weight in the shell)",
+   "label_da": "1 håndfuld kerner (28 g; ca. dobbelt så meget med skal)"
+  },
+  "method": "database",
+  "sources": [
+   {
+    "url": "https://fdc.nal.usda.gov/food-details/169418/nutrients",
+    "what": "USDA SR Legacy: sunflower seed kernels, dry roasted, with salt added",
+    "values": "582 kcal, P19.3, C24.1, F49.8, fibre 9.0 per 100 g; serving 1 oz = 28 g"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/food-details/169407/nutrients",
+    "what": "USDA SR Legacy: watermelon seed kernels, dried (for tokhmeh hendevaneh)",
+    "values": "557 kcal, P28.3, C15.3, F47.4 per 100 g"
+   }
+  ],
+  "notes": "Weight is the eaten kernel, not the seeds in shell. Watermelon-seed tokhmeh (tokhmeh hendevaneh) is similar (557 kcal). Atwater 4×19.3+4×24.1+9×49.8 = 622 vs 582 (7 %, without the fibre term; USDA uses seed-specific factors).",
+  "note_short": "Counts the kernels only, not the shells. A handful of kernels ≈ 160 kcal.",
+  "search_words": [
+   "tokhmeh",
+   "tokhme",
+   "tokhmeh aftabgardan",
+   "tokhmeh hendevaneh",
+   "sunflower seeds",
+   "watermelon seeds",
+   "seeds",
+   "solsikkekerner",
+   "kerner",
+   "تخمه",
+   "تخمه آفتابگردان"
+  ]
+ },
+ {
+  "slug": "sharbat-sekanjabin",
+  "en": "Sharbat-e sekanjabin (mint-vinegar syrup drink, diluted as served)",
+  "fa_latin": "Sharbat-e sekanjabin",
+  "fa": "شربت سکنجبین",
+  "da": "Sekanjabin – persisk drik af mynte-eddikesirup blandet med koldt vand",
+  "per100g": {
+   "kcal": 27,
+   "protein": 0.0,
+   "carbs": 6.9,
+   "fat": 0.0
+  },
+  "portion": {
+   "g": 287,
+   "label_en": "1 glass (2 tbsp syrup + 250 ml water)",
+   "label_da": "1 glas (2 spsk. sirup + 250 ml vand)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.unicornsinthekitchen.com/sekanjabin/",
+    "what": "Recipe (Unicorns in the Kitchen): syrup + serving advice '1 to 2 tablespoons of syrup per large glass of water and ice'",
+    "values": "2 cups sugar (400 g), 2 cups water, 1/2 cup distilled white vinegar (120 g), 1 cup mint; simmered ~20 min"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (each at https://fdc.nal.usda.gov/food-details/<id>/nutrients)",
+    "values": "sugar, distilled vinegar: 169655, 172237"
+   }
+  ],
+  "notes": "Syrup: 1570 kcal; finished syrup weight not given — assumed half the water simmers off → 757 g syrup, 207 kcal/100 g (53 % sugar). 2 tbsp syrup = 30 ml × 1.25 g/ml = 37 g = 77 kcal; with 250 ml water the glass weighs 287 g → 27 kcal/100 g. Grated cucumber adds ~10 kcal. Many Iranians make it sweeter (3-4 tbsp per glass = double). Atwater 4×6.9 = 28 vs 27 OK.",
+  "note_short": "Less sure: depends on how much syrup you pour. 2 tablespoons in a glass ≈ 75 kcal.",
+  "search_words": [
+   "sekanjabin",
+   "sekanjebin",
+   "sekanjabeen",
+   "sekanjabin syrup",
+   "sharbat sekanjabin",
+   "sharbat",
+   "oxymel",
+   "mint vinegar drink",
+   "mint syrup",
+   "saft",
+   "sirup",
+   "سکنجبین",
+   "شربت سکنجبین"
+  ]
+ },
+ {
+  "slug": "nabat",
+  "en": "Nabat (saffron rock candy)",
+  "fa_latin": "Nabat",
+  "fa": "نبات",
+  "da": "Nabat – persisk kandissukker med safran",
+  "per100g": {
+   "kcal": 413,
+   "protein": 0.0,
+   "carbs": 99.4,
+   "fat": 0.0
+  },
+  "portion": {
+   "g": 18,
+   "label_en": "1 stick (label)",
+   "label_da": "1 pind (etiket)"
+  },
+  "method": "label",
+  "sources": [
+   {
+    "url": "https://world.openfoodfacts.org/product/0628942324857",
+    "what": "Product label (Open Food Facts): Saffron Rock Candy Sticks, Eupherbia",
+    "values": "406 kcal, C98.9 per 100 g; 1 stick = 18 g (73 kcal)"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/0691027387917",
+    "what": "Product label (Open Food Facts): Saffron Rock Candy, Majlesi",
+    "values": "421 kcal, C100 per 100 g; 1 portion = 19 g (80 kcal)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/food-details/2710258/nutrients",
+    "what": "USDA FNDDS 'Sugar, white, granulated or lump' (cross-check)",
+    "values": "401 kcal, C99.6 per 100 g"
+   }
+  ],
+  "notes": "Mean of 2 labels; nabat is pure sugar, so it matches table sugar (401). Atwater 4×99.4 = 398 vs 413 (4 %) OK — US label rounding per serving.",
+  "note_short": "Pure sugar. One stick ≈ 75 kcal if it all dissolves.",
+  "search_words": [
+   "nabat",
+   "nabaat",
+   "saffron nabat",
+   "nabat zafrani",
+   "rock candy",
+   "rock sugar",
+   "saffron rock candy",
+   "kandis",
+   "kandissukker",
+   "نبات",
+   "نبات زعفرانی"
+  ]
+ },
+ {
+  "slug": "chai-nabat",
+  "en": "Chai with nabat (black tea with one saffron rock-candy stick)",
+  "fa_latin": "Chai ba nabat",
+  "fa": "چای با نبات",
+  "da": "Te med nabat – sort te med én pind safran-kandissukker",
+  "per100g": {
+   "kcal": 55,
+   "protein": 0.0,
+   "carbs": 13.2,
+   "fat": 0.0
+  },
+  "portion": {
+   "g": 138,
+   "label_en": "1 tea glass (120 ml) + 1 nabat stick",
+   "label_da": "1 teglas (120 ml) + 1 pind nabat"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://fdc.nal.usda.gov/food-details/173227/nutrients",
+    "what": "USDA SR Legacy: tea, black, brewed",
+    "values": "1 kcal, C0.3 per 100 g"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/0628942324857",
+    "what": "Product label (Open Food Facts): Saffron Rock Candy Sticks, Eupherbia",
+    "values": "1 stick = 18 g, 406 kcal/100 g"
+   },
+   {
+    "url": "https://www.unicornsinthekitchen.com/how-to-brew-persian-tea-at-home/",
+    "what": "Recipe (Unicorns in the Kitchen): Persian tea, 2 cups water for 4 servings",
+    "values": "→ 120 ml per glass (estekan)"
+   }
+  ],
+  "notes": "120 g tea (1 kcal) + 18 g nabat at 413 kcal/100 g (74 kcal) = 75 kcal per glass → 55 kcal/100 g. Assumes the whole stick dissolves; if the stick is taken out half-used, count about half. Plain tea without sugar is ~1 kcal.",
+  "note_short": "Almost all calories come from the nabat stick (≈ 75 kcal if it fully dissolves).",
+  "search_words": [
+   "chai nabat",
+   "chai ba nabat",
+   "chay nabat",
+   "persian tea",
+   "tea with nabat",
+   "black tea",
+   "chai",
+   "te",
+   "چای نبات",
+   "چای با نبات"
+  ]
+ }
+]

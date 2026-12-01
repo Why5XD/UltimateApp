@@ -1227,6 +1227,401 @@
 "https://fdc.nal.usda.gov/food-details/2708035/nutrients",
 "https://world.openfoodfacts.org/product/0684834003125"
 ]
+},
+{
+"id": "sohan",
+"kind": "sweet",
+"en": "Sohan (Qom saffron brittle with pistachio and almond)",
+"da": "Sohan – persisk safran-krokant fra Qom med pistacie og mandel",
+"n": {
+"kcal": 488,
+"protein": 5.2,
+"carbs": 45.7,
+"fat": 34.4
+},
+"icon": "candy",
+"kw": "Sohan-e Qom سوهان قم sohan sohan-e qom sohan qom sohun sohan asali habbeh sohan sohan gol saffron brittle brittle krokant سوهان persian iransk persisk",
+"portion": {
+"g": 10.5,
+"en": "3 small pieces (habbeh sohan, 3.5 g each)",
+"da": "3 små stykker (habbeh sohan, 3,5 g pr. stk.)"
+},
+"method": "label",
+"note": "From two shop labels. Very rich: butter, sugar and nuts.",
+"sources": [
+"https://world.openfoodfacts.org/product/6260860705512",
+"https://world.openfoodfacts.org/product/0091122101027"
+]
+},
+{
+"id": "nan-e-berenji",
+"kind": "sweet",
+"en": "Nan-e berenji (Persian rice-flour cookies with rose water and cardamom)",
+"da": "Nan-e berenji – persiske småkager af rismel med rosenvand og kardemomme",
+"n": {
+"kcal": 482,
+"protein": 4.1,
+"carbs": 58.3,
+"fat": 26.0,
+"fibre": 1.4
+},
+"icon": "cookie",
+"kw": "Nan-e berenji نان برنجی nan berenji nan-e berenji naan berenji nane berenji nan berendji rice cookies rice flour cookies persian cookies shirini småkager rismel نان برنجی persian iransk persisk",
+"portion": {
+"g": 25,
+"en": "1 cookie",
+"da": "1 småkage"
+},
+"method": "calculated from recipe",
+"note": "Average of two home recipes. Bakery cookies can be smaller; one cookie ≈ 120 kcal.",
+"sources": [
+"https://www.thedeliciouscrescent.com/persian-rice-cookies/",
+"https://www.unicornsinthekitchen.com/nan-e-berenji-persian-rice-cookies/",
+"https://fdc.nal.usda.gov/"
+]
+},
+{
+"id": "nan-e-nokhodchi",
+"kind": "sweet",
+"en": "Nan-e nokhodchi (Persian chickpea-flour cookies with cardamom)",
+"da": "Nan-e nokhodchi – persiske småkager af kikærtemel med kardemomme",
+"n": {
+"kcal": 550,
+"protein": 10.9,
+"carbs": 49.0,
+"fat": 35.3,
+"fibre": 5.4
+},
+"icon": "cookie",
+"kw": "Nan-e nokhodchi نان نخودچی nokhodchi nan nokhodchi nan-e nokhodchi naan nokhodchi nane nokhodchi shirini nokhodchi chickpea cookies chickpea flour cookies kikærtesmåkager نان نخودچی نخودچی persian iransk persisk",
+"portion": {
+"g": 13,
+"en": "1 small cookie (clover shape)",
+"da": "1 lille småkage (kløverform)"
+},
+"method": "calculated from recipe",
+"note": "Average of two home recipes. Small but rich: one cookie ≈ 70 kcal.",
+"sources": [
+"https://www.thedeliciouscrescent.com/cardamom-chickpea-cookies-with-pistachios/",
+"https://www.unicornsinthekitchen.com/persian-chickpea-cookies-nan-nokhodchi/",
+"https://fdc.nal.usda.gov/"
+]
+},
+{
+"id": "koloocheh",
+"kind": "sweet",
+"en": "Koloocheh (Persian filled cookie, walnut or date, e.g. Fuman style)",
+"da": "Koloocheh – persisk fyldt kage med valnød eller dadler (fx Fuman)",
+"n": {
+"kcal": 420,
+"protein": 6.5,
+"carbs": 61.5,
+"fat": 15.7,
+"fibre": 1.9
+},
+"icon": "cookie",
+"kw": "Koloocheh کلوچه koloocheh kolucheh kolooche koluche kloocheh koloocheh fuman koloocheh fumani kolompeh filled cookie walnut cookie date cookie fyldt kage کلوچه کلوچه فومن persian iransk persisk",
+"portion": {
+"g": 50,
+"en": "1 koloocheh (label serving)",
+"da": "1 koloocheh (etikettens portion)"
+},
+"method": "label",
+"note": "From two shop labels; one cookie (50 g) is about 210 kcal.",
+"sources": [
+"https://world.openfoodfacts.org/product/6260197400012",
+"https://world.openfoodfacts.org/product/0052851749065"
+]
+},
+{
+"id": "baghlava",
+"kind": "sweet",
+"en": "Baghlava (Persian baklava with almond, walnut, cardamom and rose-water syrup)",
+"da": "Baghlava – persisk baklava med mandler, valnødder, kardemomme og rosenvandssirup",
+"n": {
+"kcal": 501,
+"protein": 7.5,
+"carbs": 38.5,
+"fat": 37.4,
+"fibre": 3.6
+},
+"icon": "cake",
+"kw": "Baghlava باقلوا baghlava baklava baghlava yazdi yazdi baklava persian baklava baqlava baghlava-ye yazd sweets باقلوا باقلوا یزدی persian iransk persisk",
+"portion": {
+"g": 27,
+"en": "1 piece (diamond)",
+"da": "1 stykke (rombe)"
+},
+"method": "calculated from recipe",
+"note": "Home recipe with lots of nuts and ghee; one piece ≈ 135 kcal. Shop pieces can be bigger.",
+"sources": [
+"https://www.thedeliciouscrescent.com/baklava/",
+"https://fdc.nal.usda.gov/",
+"https://fdc.nal.usda.gov/food-details/2708044/nutrients"
+]
+},
+{
+"id": "halva",
+"kind": "sweet",
+"en": "Halva (Persian flour halva with saffron and rose water — not sesame halva)",
+"da": "Halva – persisk halva af ristet hvedemel, smør, sukker, safran og rosenvand (ikke sesam-halva)",
+"n": {
+"kcal": 439,
+"protein": 2.4,
+"carbs": 52.4,
+"fat": 25.2,
+"fibre": 0.6
+},
+"icon": "pudding",
+"kw": "Halva-ye ard حلوا halva halwa halvah halva-ye ard halva ard persian halva tar halva halva arde flour halva حلوا حلوای آرد persian iransk persisk",
+"portion": {
+"g": 70,
+"en": "1 serving (1/8 of the recipe)",
+"da": "1 portion (1/8 af opskriften)"
+},
+"method": "calculated from recipe",
+"note": "Less sure: the finished weight is our estimate. One serving (1/8 of a pan) ≈ 310 kcal.",
+"sources": [
+"https://www.unicornsinthekitchen.com/persian-halva-recipe/",
+"https://persianmama.com/tar-halva/",
+"https://fdc.nal.usda.gov/"
+]
+},
+{
+"id": "fereni",
+"kind": "sweet",
+"en": "Fereni (rice-flour milk pudding with rose water)",
+"da": "Fereni – persisk mælkebudding af rismel med rosenvand",
+"n": {
+"kcal": 125,
+"protein": 3.5,
+"carbs": 20.3,
+"fat": 3.5,
+"fibre": 0.2
+},
+"icon": "pudding",
+"kw": "Fereni فرنی fereni ferni firni phirni fereny rice pudding rice custard rismelsbudding budding فرنی persian iransk persisk",
+"portion": {
+"g": 256,
+"en": "1 ramekin (8 oz, 1/7 of the recipe)",
+"da": "1 skål (ca. 240 ml, 1/7 af opskriften)"
+},
+"method": "calculated from recipe",
+"note": "Home recipe with whole milk and sugar. A big ramekin is about 320 kcal.",
+"sources": [
+"https://persianmama.com/creamy-rice-custard-fereni/",
+"https://fdc.nal.usda.gov/"
+]
+},
+{
+"id": "shir-berenj",
+"kind": "sweet",
+"en": "Shir berenj (rice pudding with milk, no sugar — toppings extra)",
+"da": "Shir berenj – persisk risengrød med mælk, uden sukker (fyld ovenpå tælles ikke med)",
+"n": {
+"kcal": 96,
+"protein": 3.6,
+"carbs": 13.3,
+"fat": 3.0,
+"fibre": 0.0
+},
+"icon": "pudding",
+"kw": "Shir berenj شیر برنج shir berenj shirberenj sheer berenj shir brenj shir-berenj rice pudding milk rice risengrød risalamande شیر برنج شیربرنج persian iransk persisk",
+"portion": {
+"g": 186,
+"en": "1 bowl (6 oz, 1/10 of the recipe)",
+"da": "1 skål (ca. 180 ml, 1/10 af opskriften)"
+},
+"method": "calculated from recipe",
+"note": "Plain rice pudding without sugar. Honey, jam or sugar on top are extra.",
+"sources": [
+"https://persianmama.com/shir-berenj/",
+"https://fdc.nal.usda.gov/"
+]
+},
+{
+"id": "ranginak",
+"kind": "sweet",
+"en": "Ranginak (dates stuffed with walnuts under toasted flour-butter)",
+"da": "Ranginak – dadler med valnødder under ristet mel og smør",
+"n": {
+"kcal": 425,
+"protein": 5.2,
+"carbs": 56.7,
+"fat": 22.5,
+"fibre": 5.2
+},
+"icon": "date",
+"kw": "Ranginak رنگینک ranginak rangeenak ranginak khorma date walnut dessert dates dadler dadelkage رنگینک persian iransk persisk",
+"portion": {
+"g": 37,
+"en": "1 piece (square)",
+"da": "1 stykke (firkant)"
+},
+"method": "calculated from recipe",
+"note": "Average of two home recipes; one square ≈ 160 kcal.",
+"sources": [
+"https://www.thedeliciouscrescent.com/date-walnut-dessert-ranginak/",
+"https://www.unicornsinthekitchen.com/ranginak-persian-date-walnut-dessert/",
+"https://fdc.nal.usda.gov/"
+]
+},
+{
+"id": "noghl",
+"kind": "sweet",
+"en": "Noghl (sugar-coated almonds, Persian wedding sweet)",
+"da": "Noghl – sukkerovertrukne mandler (persisk bryllupsslik)",
+"n": {
+"kcal": 433,
+"protein": 3.3,
+"carbs": 83.3,
+"fat": 10.0,
+"fibre": 3.3
+},
+"icon": "almond",
+"kw": "Noghl نقل noghl noql nokl noghl-e badam sugar coated almonds sugared almonds jordan almonds dragée mandeldragé wedding sweets نقل نقل بادامی persian iransk persisk",
+"portion": {
+"g": 15,
+"en": "a small handful (our estimate)",
+"da": "en lille håndfuld (vores skøn)"
+},
+"method": "label",
+"note": "Less sure: from one shop label of sugar-coated almonds. Mostly sugar.",
+"sources": [
+"https://world.openfoodfacts.org/product/0030603208244"
+]
+},
+{
+"id": "ajil",
+"kind": "sweet",
+"en": "Ajil-e shoor (Persian salted mixed nuts: pistachio, almond, hazelnut, pumpkin seed)",
+"da": "Ajil – persisk blanding af saltede, ristede nødder og kerner",
+"n": {
+"kcal": 597,
+"protein": 21.7,
+"carbs": 20.2,
+"fat": 52.5,
+"fibre": 9.3
+},
+"icon": "nuts",
+"kw": "Ajil-e shoor آجیل شور ajil ajeel aajil ajil shoor ajil-e shoor ajil e shoor mixed nuts persian nuts nuts nødder nøddeblanding yalda nowruz آجیل آجیل شور persian iransk persisk",
+"portion": {
+"g": 30,
+"en": "1 handful",
+"da": "1 håndfuld"
+},
+"method": "database",
+"note": "Salted nut mix, about 180 kcal per handful. Sweet ajil with dried fruit is lower.",
+"sources": [
+"https://fdc.nal.usda.gov/food-details/169426/nutrients",
+"https://fdc.nal.usda.gov/food-details/168596/nutrients",
+"https://fdc.nal.usda.gov/food-details/170583/nutrients",
+"https://fdc.nal.usda.gov/food-details/169415/nutrients",
+"https://fdc.nal.usda.gov/food-details/2707509/nutrients"
+]
+},
+{
+"id": "tokhmeh",
+"kind": "sweet",
+"en": "Tokhmeh (roasted salted sunflower seeds, kernels without shell)",
+"da": "Tokhmeh – ristede, saltede solsikkekerner (vægt uden skal)",
+"n": {
+"kcal": 582,
+"protein": 19.3,
+"carbs": 24.1,
+"fat": 49.8,
+"fibre": 9.0
+},
+"icon": "seeds",
+"kw": "Tokhmeh aftabgardan تخمه آفتابگردان tokhmeh tokhme tokhmeh aftabgardan tokhmeh hendevaneh sunflower seeds watermelon seeds seeds solsikkekerner kerner تخمه تخمه آفتابگردان persian iransk persisk",
+"portion": {
+"g": 28,
+"en": "1 handful of kernels (1 oz; about twice that weight in the shell)",
+"da": "1 håndfuld kerner (28 g; ca. dobbelt så meget med skal)"
+},
+"method": "database",
+"note": "Counts the kernels only, not the shells. A handful of kernels ≈ 160 kcal.",
+"sources": [
+"https://fdc.nal.usda.gov/food-details/169418/nutrients",
+"https://fdc.nal.usda.gov/food-details/169407/nutrients"
+]
+},
+{
+"id": "sharbat-sekanjabin",
+"kind": "sweet",
+"en": "Sharbat-e sekanjabin (mint-vinegar syrup drink, diluted as served)",
+"da": "Sekanjabin – persisk drik af mynte-eddikesirup blandet med koldt vand",
+"n": {
+"kcal": 27,
+"protein": 0.0,
+"carbs": 6.9,
+"fat": 0.0
+},
+"icon": "juice",
+"kw": "Sharbat-e sekanjabin شربت سکنجبین sekanjabin sekanjebin sekanjabeen sekanjabin syrup sharbat sekanjabin sharbat oxymel mint vinegar drink mint syrup saft sirup سکنجبین شربت سکنجبین persian iransk persisk",
+"portion": {
+"g": 287,
+"en": "1 glass (2 tbsp syrup + 250 ml water)",
+"da": "1 glas (2 spsk. sirup + 250 ml vand)"
+},
+"method": "calculated from recipe",
+"note": "Less sure: depends on how much syrup you pour. 2 tablespoons in a glass ≈ 75 kcal.",
+"sources": [
+"https://www.unicornsinthekitchen.com/sekanjabin/",
+"https://fdc.nal.usda.gov/"
+]
+},
+{
+"id": "nabat",
+"kind": "sweet",
+"en": "Nabat (saffron rock candy)",
+"da": "Nabat – persisk kandissukker med safran",
+"n": {
+"kcal": 413,
+"protein": 0.0,
+"carbs": 99.4,
+"fat": 0.0
+},
+"icon": "sugar",
+"kw": "Nabat نبات nabat nabaat saffron nabat nabat zafrani rock candy rock sugar saffron rock candy kandis kandissukker نبات نبات زعفرانی persian iransk persisk",
+"portion": {
+"g": 18,
+"en": "1 stick (label)",
+"da": "1 pind (etiket)"
+},
+"method": "label",
+"note": "Pure sugar. One stick ≈ 75 kcal if it all dissolves.",
+"sources": [
+"https://world.openfoodfacts.org/product/0628942324857",
+"https://world.openfoodfacts.org/product/0691027387917",
+"https://fdc.nal.usda.gov/food-details/2710258/nutrients"
+]
+},
+{
+"id": "chai-nabat",
+"kind": "sweet",
+"en": "Chai with nabat (black tea with one saffron rock-candy stick)",
+"da": "Te med nabat – sort te med én pind safran-kandissukker",
+"n": {
+"kcal": 55,
+"protein": 0.0,
+"carbs": 13.2,
+"fat": 0.0
+},
+"icon": "tea",
+"kw": "Chai ba nabat چای با نبات chai nabat chai ba nabat chay nabat persian tea tea with nabat black tea chai te چای نبات چای با نبات persian iransk persisk",
+"portion": {
+"g": 138,
+"en": "1 tea glass (120 ml) + 1 nabat stick",
+"da": "1 teglas (120 ml) + 1 pind nabat"
+},
+"method": "calculated from recipe",
+"note": "Almost all calories come from the nabat stick (≈ 75 kcal if it fully dissolves).",
+"sources": [
+"https://fdc.nal.usda.gov/food-details/173227/nutrients",
+"https://world.openfoodfacts.org/product/0628942324857",
+"https://www.unicornsinthekitchen.com/how-to-brew-persian-tea-at-home/"
+]
 }
 ]
 }
