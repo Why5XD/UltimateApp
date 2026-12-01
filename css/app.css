@@ -540,3 +540,6 @@ body.has-running #view { padding-bottom: calc(150px + env(safe-area-inset-bottom
 .good-text { color: var(--good); } .warn-text { color: var(--warn); }
 .trend-line { margin-top: 6px; } .trend-line .forecast { color: var(--ink); font-weight: 600; margin-top: 2px; }
 .seg.col { flex-direction: column; } .seg.col button { min-height: 44px; }
+/* 0.15.0: automatic backup block in Settings */
+.autob { margin-top: 10px; padding-top: 6px; border-top: 1px solid var(--line); }
+.autob small { font-size: 13.5px; }

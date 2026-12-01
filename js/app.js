@@ -1,4 +1,5 @@
 // App shell: start-up, navigation (Progress | Food | Train, Settings behind the gear), theme, rest timer, updates.
+import { autoBackup } from './native.js';
 import { h, $, db, today, loadSettings, saveSettings, settings, APP_VERSION } from './core.js';
 import { loadData, warmDrawings } from './data.js';
 import { toast, closeAllSheets } from './ui.js';
@@ -183,11 +184,14 @@ async function boot() {
   if (act) await runAction(act);
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   setTimeout(warmDrawings, 4000);
+  setTimeout(() => autoBackup().catch(() => {}), 6000); // Android app 1.6+: weekly backup file, quietly
+
   setTimeout(() => loadShop(), 2500); // Danish shop products (barcode foods), ready before Add food is opened
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) return;
     if (today() !== lastDay) { if (state.foodDate === lastDay) state.foodDate = today(); lastDay = today(); }
     syncWidgetTaps().catch(() => {}).then(refresh);
+    setTimeout(() => autoBackup().catch(() => {}), 3000);
   });
 }
 const fullHeight = window.innerHeight;

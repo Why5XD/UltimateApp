@@ -1,11 +1,11 @@
 // Settings (opened with the gear on any screen): appearance, goals, preferences, backup, about.
 import { coachSheet } from './coach.js';
-import { h, add, db, num, today, settings, saveSettings, APP_VERSION, BACKUP_APPS } from './core.js';
+import { h, add, db, num, today, niceDate, settings, saveSettings, APP_VERSION, BACKUP_APPS } from './core.js';
 import { data } from './data.js';
 import { sheet, field, numInput, toast, confirmBox, header, card } from './ui.js';
 import { refresh, closeSettings, applyTheme } from './app.js';
 import { onboarding } from './view-progress.js';
-import { native, saveFile, nativeVersion, NATIVE_LATEST, APK_URL } from './native.js';
+import { native, saveFile, nativeVersion, NATIVE_LATEST, APK_URL, canAutoBackup, lastAutoBackup, autoBackup } from './native.js';
 import { habitsSheet, activeHabits } from './habits.js';
 
 export async function settingsView(root) {
@@ -49,15 +49,36 @@ export async function settingsView(root) {
       h('div', { class: 'row gap' },
         h('button', { class: 'btn primary grow', onclick: exportBackup }, 'Export backup'),
         h('button', { class: 'btn ghost grow', onclick: () => file.click() }, 'Import backup')), file,
+      autoBackupBlock(),
       h('p', { class: 'muted small' }, persisted ? '● Storage is protected from automatic clean-up.' : '○ Storage is not yet protected from automatic clean-up.'),
       persisted || !(navigator.storage && navigator.storage.persist) ? null : h('button', { class: 'link', onclick: async () => { const ok = await navigator.storage.persist(); toast(ok ? 'Storage is now protected.' : 'The browser said no for now. Installing the app to the home screen usually fixes this.', ok ? '' : 'warn'); refresh(); } }, 'Protect my data ›')),
     card('About', null,
       h('p', { class: 'muted small' }, `LifeStyle version ${APP_VERSION}` + (native ? ' · Android app' : '')),
       native ? null : h('a', { class: 'link', href: 'download/LifeStyle.apk', download: 'LifeStyle.apk' }, 'Get the Android app (home-screen widgets) ›'),
-      native && nativeVersion() < NATIVE_LATEST ? h('p', { class: 'note' }, 'A new version of the Android app is ready (new widget sizes and a Food widget). Tap below, let it download, open the file and tap Update. Your data stays.') : null,
+      native && nativeVersion() < NATIVE_LATEST ? h('p', { class: 'note' }, 'A new version of the Android app is ready (automatic weekly backup). Tap below, let it download, open the file and tap Update. Your data stays.') : null,
       native && nativeVersion() < NATIVE_LATEST ? h('a', { class: 'btn primary block', href: APK_URL }, 'Update the Android app') : null,
       h('button', { class: 'link', onclick: checkUpdate }, 'Check for update ›'),
       h('button', { class: 'link', onclick: credits }, 'Credits & data sources ›')));
+}
+
+// Automatic weekly backup (Android app 1.6+): switch, last date, "Back up now".
+function autoBackupBlock() {
+  const box = h('div', { class: 'autob' });
+  const draw = () => {
+    const last = lastAutoBackup(), on = settings.autoBackup !== false;
+    if (!native) return box.replaceChildren(h('p', { class: 'muted small' }, 'Automatic weekly backup works in the LifeStyle Android app. Here in the browser, use Export backup now and then.'));
+    if (!canAutoBackup()) return box.replaceChildren(h('p', { class: 'muted small' }, 'Automatic weekly backup needs the newest Android app: Settings → About → Update the Android app.'));
+    const sw = h('input', { type: 'checkbox', checked: on, 'aria-label': 'Automatic weekly backup', onchange: async e => { await saveSettings({ autoBackup: e.target.checked }); draw(); } });
+    box.replaceChildren(
+      h('label', { class: 'check-row' }, sw, h('span', {}, h('b', {}, 'Automatic weekly backup'), h('br'), h('small', { class: 'muted' }, 'Saved to Downloads/LifeStyle when you open the app. The last 4 are kept.'))),
+      h('p', { class: 'muted small' }, last ? `Last automatic backup: ${niceDate(last.date)} · ${last.where}` : on ? 'No automatic backup yet: the first one is saved within a minute of opening the app.' : 'Automatic backup is off.'),
+      h('button', { class: 'link', onclick: async () => {
+        const r = await autoBackup(true);
+        toast(r && r.ok ? `Backup saved to ${r.where}` : 'Could not save the backup.', r && r.ok ? '' : 'warn'); draw();
+      } }, 'Back up now ›'));
+  };
+  draw();
+  return box;
 }
 
 async function exportBackup() {

@@ -201,7 +201,7 @@ public class MainActivity extends Activity {
     /** Methods the web page can call as window.LifeStyleNative.xxx(...). They run on a background thread. */
     class Bridge {
         @JavascriptInterface
-        public int version() { return 6; } // keep in sync with NATIVE_LATEST in js/native.js
+        public int version() { return 7; } // keep in sync with NATIVE_LATEST in js/native.js
 
         /** Taps made on the water & supplements widget since the app last asked ({date:{id:change}}); clears them. */
         @JavascriptInterface
@@ -224,6 +224,63 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void setBars(final boolean dark, final String hex) {
             runOnUiThread(new Runnable() { @Override public void run() { applyBars(dark, hex); } });
+        }
+
+        // Automatic weekly backup (app 1.6, page 0.15.0): Downloads/LifeStyle/LifeStyle-auto-YYYY-MM-DD.json, same day =
+        // overwritten, only the newest KEEP files are kept (older automatic ones made by this app are deleted).
+        // Returns where it was saved, or "" on failure. Runs on the WebView's background thread (file work is fine here).
+        @JavascriptInterface
+        public String saveAutoBackup(String date, String text) {
+            final int KEEP = 4;
+            try {
+                if (date == null || !date.matches("\\d{4}-\\d{2}-\\d{2}")) return "";
+                String name = "LifeStyle-auto-" + date + ".json";
+                byte[] bytes = text.getBytes(StandardCharsets.UTF_8);
+                if (Build.VERSION.SDK_INT >= 29) {
+                    String rel = Environment.DIRECTORY_DOWNLOADS + "/LifeStyle/";
+                    Uri base = MediaStore.Downloads.EXTERNAL_CONTENT_URI;
+                    android.content.ContentResolver cr = getContentResolver();
+                    String[] cols = new String[] { MediaStore.MediaColumns._ID, MediaStore.MediaColumns.DISPLAY_NAME };
+                    String sel = MediaStore.MediaColumns.RELATIVE_PATH + "=? AND " + MediaStore.MediaColumns.DISPLAY_NAME + " LIKE ?";
+                    // today's file already there: overwrite it
+                    Uri uri = null;
+                    android.database.Cursor c = cr.query(base, cols, sel, new String[] { rel, name }, null);
+                    if (c != null) { try { if (c.moveToFirst()) uri = android.content.ContentUris.withAppendedId(base, c.getLong(0)); } finally { c.close(); } }
+                    if (uri == null) {
+                        ContentValues v = new ContentValues();
+                        v.put(MediaStore.MediaColumns.DISPLAY_NAME, name);
+                        v.put(MediaStore.MediaColumns.MIME_TYPE, "application/json");
+                        v.put(MediaStore.MediaColumns.RELATIVE_PATH, rel);
+                        uri = cr.insert(base, v);
+                    }
+                    if (uri == null) return "";
+                    OutputStream os = cr.openOutputStream(uri, "wt");
+                    try { os.write(bytes); } finally { os.close(); }
+                    // keep the newest KEEP automatic backups (names sort by date)
+                    c = cr.query(base, cols, sel, new String[] { rel, "LifeStyle-auto-%" }, MediaStore.MediaColumns.DISPLAY_NAME + " DESC");
+                    if (c != null) {
+                        try { int i = 0; while (c.moveToNext()) { if (i++ >= KEEP) cr.delete(android.content.ContentUris.withAppendedId(base, c.getLong(0)), null, null); } }
+                        finally { c.close(); }
+                    }
+                    return "Downloads/LifeStyle/" + name;
+                } else {
+                    File dir = new File(getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), "LifeStyle");
+                    if (!dir.exists() && !dir.mkdirs()) return "";
+                    File f = new File(dir, name);
+                    FileOutputStream os = new FileOutputStream(f);
+                    try { os.write(bytes); } finally { os.close(); }
+                    File[] all = dir.listFiles();
+                    if (all != null) {
+                        java.util.List<String> names = new java.util.ArrayList<String>();
+                        for (File x : all) if (x.getName().startsWith("LifeStyle-auto-")) names.add(x.getName());
+                        java.util.Collections.sort(names, java.util.Collections.reverseOrder());
+                        for (int i = KEEP; i < names.size(); i++) new File(dir, names.get(i)).delete();
+                    }
+                    return f.getAbsolutePath();
+                }
+            } catch (Exception e) {
+                return "";
+            }
         }
 
         @JavascriptInterface

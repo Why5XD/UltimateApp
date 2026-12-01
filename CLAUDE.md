@@ -329,7 +329,7 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.14.0)
+## The app (version 0.15.0)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.
@@ -361,7 +361,13 @@ About, hidden inside the app); data moved over once with Export/Import backup (W
 - Build: `android/build.sh` (no Gradle; aapt2/javac/d8/apksigner). SDK at `$ANDROID_SDK` (default
   `/home/user/android-sdk`, NOT kept between sessions: install cmdline-tools then
   `sdkmanager "platforms;android-34" "build-tools;34.0.0"`; needs a JDK 17+). Java 8 syntax only (no lambdas).
-- Android app version is 1.5 (versionCode 6, 0.12.4: Body weight widget shows "· since last" when there are not 2
+- Android app version is 1.6 (versionCode 7, 0.15.0: `saveAutoBackup(date, json)` → Downloads/LifeStyle/LifeStyle-auto-
+  <date>.json via MediaStore (same day overwritten, newest 4 kept, older ones this app made deleted; API < 29: app-specific
+  Downloads/LifeStyle). Page: `autoBackup()` in js/native.js runs 6 s after start and 3 s after coming back, when the last
+  automatic backup (localStorage 'autoBackup' {date, where}; per phone, NOT in the database/backups) is ≥ 7 days old and
+  there is data; `settings.autoBackup === false` switches it off. Settings → Your data: switch, last date + place,
+  "Back up now"; older app / browser get a one-line explanation. Test t39 fakes the native bridge.)
+  Before: 1.5 (versionCode 6, 0.12.4: Body weight widget shows "· since last" when there are not 2
   weigh-ins in 4 weeks; the snapshot sends `change` (really 4 weeks, so older apps never mislabel) + `changeLast`).
   Before: 1.4 (versionCode 5: widget sizes + Food widget; 4 = widget fixes; 3 = water & supplements
   widget; 2 = camera permission for the scanner + download links open the browser). `NATIVE_LATEST` in `js/native.js` = latest versionCode; older apps get an "Update the Android app"

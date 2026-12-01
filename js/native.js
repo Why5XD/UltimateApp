@@ -8,8 +8,9 @@ import { activeHabits, habitDay } from './habits.js';
 export const native = typeof window !== 'undefined' && window.LifeStyleNative ? window.LifeStyleNative : null;
 // Newest Android app version (android/version.properties versionCode). 2 = camera for the barcode scanner,
 // 3 = water & supplements widget, 4 = widget fixes (taps confirmed one by one, midnight refresh),
-// 5 = widget sizes (1x1 calories / weight, 2x2 water, 1x4 quick buttons) + 1x1 Food widget.
-export const NATIVE_LATEST = 6;
+// 5 = widget sizes (1x1 calories / weight, 2x2 water, 1x4 quick buttons) + 1x1 Food widget, 6 = weight widget "since last",
+// 7 = automatic weekly backup (saveAutoBackup).
+export const NATIVE_LATEST = 7;
 export const nativeVersion = () => { try { return native && native.version ? native.version() : 0; } catch { return 0; } };
 // Opens in the phone's browser even from app version 1 (which can't download files itself).
 export const APK_URL = 'https://github.com/Why5XD/UltimateApp/raw/main/download/LifeStyle.apk';
@@ -84,3 +85,30 @@ export function setBars(dark, colour) { try { if (native && native.setBars) nati
 
 // Returns where the file was saved ("Downloads/name.json"), '' if it failed, or null outside the Android app.
 export function saveFile(name, text) { return native && native.saveFile ? native.saveFile(name, text) : null; }
+
+/* ---------- automatic weekly backup (app 1.6+, page 0.15.0) ---------- */
+// The Android app saves Downloads/LifeStyle/LifeStyle-auto-<date>.json and keeps the newest 4. When it last happened is
+// remembered in THIS browser (localStorage, like the drawings marker): the database goes into the backups themselves,
+// and a backup restored on a new phone must not claim that phone was already backed up.
+export const AUTO_EVERY_DAYS = 7;
+export const canAutoBackup = () => !!(native && native.saveAutoBackup);
+export function lastAutoBackup() { try { return JSON.parse(localStorage.getItem('autoBackup') || 'null'); } catch { return null; } }
+let backingUp = false;
+// force: "Back up now". Returns { ok, where } or null when nothing was done.
+export async function autoBackup(force = false) {
+  if (!canAutoBackup() || backingUp) return null;
+  if (!force && settings.autoBackup === false) return null;
+  const last = lastAutoBackup(), t = today();
+  if (!force && last && last.date && (parseIso(t) - parseIso(last.date)) / 864e5 < AUTO_EVERY_DAYS) return null;
+  backingUp = true;
+  try {
+    const dump = await db.exportAll();
+    const stores = dump.stores || {};
+    const hasData = ['foodLog', 'weights', 'workouts', 'activities', 'habitLog'].some(k => (stores[k] || []).length);
+    if (!force && !hasData) return null; // nothing worth saving yet (fresh install)
+    let where = '';
+    try { where = native.saveAutoBackup(t, JSON.stringify(dump)) || ''; } catch { where = ''; }
+    if (where) { try { localStorage.setItem('autoBackup', JSON.stringify({ date: t, where })); } catch { /* fine */ } }
+    return { ok: !!where, where };
+  } finally { backingUp = false; }
+}
