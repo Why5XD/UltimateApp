@@ -119,10 +119,21 @@ phone's data is tied to the web address and database name, so never rename those
   sangak, lavash, taftoon (breads = averages of Open Food Facts labels from Iranian bakeries abroad; the Iranian bread
   papers only measure contaminants), tahchin, baghali polo, adas polo, lubia polo, abgoosht/dizi, kotlet, salad olivieh,
   sholeh zard, bastani sonnati, faloodeh, zoolbia & bamieh (single OFF label had 5.5 g fat: rejected; USDA FNDDS 2708035
-  fried dough with syrup used). STILL TO DO: gheymeh bademjan, albaloo polo, kuku sibzamini, gaz, nan-e berenji, sohan,
-  sabzi polo ba mahi, halim, kashk, dolmeh, khoresh karafs, chai with nabat (no recipe with amounts found yet).
+  fried dough with syrup used).
+  DONE in 0.12.2 (owner: "just make the rest"; 3 researchers in parallel, 44 more → 77 dishes):
+  3a mains/rice (13): gheymeh bademjan, khoresh karafs, kalam polo, morasa polo, shirin polo, sabzi polo, mahi sorkh kardeh,
+  kabab tabei, kufteh tabrizi, dami gojeh, jigar, dolmeh barg, dolmeh felfel. 3b soups/sides/breakfast (16): halim, ash-e jo,
+  ash anar, soup-e jo, kuku sibzamini, kuku bademjan, omlet-e gojeh farangi, nimroo, borani esfenaj, borani bademjan, kashk,
+  zeytoon parvardeh, sabzi khordan (kcal 41 from macros, not USDA's 29), panir, panir sabzi, torshi. 3c sweets/snacks/
+  drinks (15): sohan, nan-e berenji, nan-e nokhodchi, koloocheh, baghlava, halva (flour), fereni, shir berenj, ranginak,
+  noghl, ajil, tokhmeh, sharbat sekanjabin, nabat, chai with nabat. Rejected on review: canned khoresh karafs label
+  (0.4 g protein), lavashak labels (60 kcal), a koloocheh label typo, two Sadaf kashk labels.
+  STILL TO DO (no recipe with amounts / no trustworthy label found): khoresh aloo esfenaj, khoresh beh, albaloo polo,
+  estamboli polo, reshteh polo, kabab torsh, kabab digi, kufteh berenji, halim bademjan, adasi, kaleh pacheh, mast-o-musir,
+  gaz (OFF products have no nutrition), poolaki, pashmak, masghati, yakh dar behesht, sharbat khakshir, lavashak, sweet ajil.
   Batches: `persian.py` reads every `persian-research*.json` (batch 1 first; a slug may not repeat) and sorts dishes into
-  sections (`kind`: kebab, stew, rice, side, bread, sweet) shown as headings in the Persian tab. The USDA tables used
+  sections (`kind`: kebab, stew, rice, side, bread, sweet) shown as headings in the Persian tab (Kebabs, meat & fish |
+  Stews & soups | Rice (polo) | Starters, sides & breakfast | Bread | Sweets, snacks & drinks). The USDA tables used
   for recipe maths were downloaded to the scratchpad (`fdc/`, `fdcl.py`, `calc.py`, `calc2.py`); they are NOT kept
   between sessions: download FDC SR Legacy + FNDDS CSVs again if needed. Search word scoring (`wordsOf`) now splits on
   any non-letter too (Unicode), so short Persian words like کتلت score.
@@ -252,7 +263,7 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.12.1)
+## The app (version 0.12.2)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.

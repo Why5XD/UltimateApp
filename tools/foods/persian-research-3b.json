@@ -1,0 +1,817 @@
+[
+ {
+  "slug": "halim",
+  "en": "Halim (wheat and turkey/meat porridge, without the butter, sugar and cinnamon topping)",
+  "fa_latin": "Halim",
+  "fa": "حلیم",
+  "da": "Halim – persisk hvede- og kalkun/kødgrød (uden smør, sukker og kanel på toppen)",
+  "per100g": {
+   "kcal": 96,
+   "protein": 8.2,
+   "carbs": 14.1,
+   "fat": 1.1,
+   "fibre": 2.4
+  },
+  "portion": {
+   "g": 300,
+   "label_en": "1 bowl (no topping)",
+   "label_da": "1 skål (uden topping)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://figandquince.com/haleem-persian-recipe-wheat-turkey/",
+    "what": "Recipe 'Halim-e Gandom' (Fig & Quince), serves 6-8",
+    "values": "1 lb (454 g) pelted wheat, 1 lb (454 g) cooked turkey, 10 cups water; topping: 1/4-1/2 cup melted butter, sugar, cinnamon to taste"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (each at https://fdc.nal.usda.gov/food-details/<id>/nutrients)",
+    "values": "wheat hard red winter 168890, turkey whole meat only roasted 171481"
+   }
+  ],
+  "notes": "Atwater 4P+4C+9F+2×fibre = 104 vs 96 kcal OK (within 10 %). Batch 2206 kcal / assumed 2300 g cooked (the recipe gives no yield weight; 7 bowls of ~330 g, i.e. about 24 % solids - a thick porridge). Topping NOT included: 1 tbsp melted butter (14 g) = ~100 kcal, 1 tbsp sugar (12.5 g) = ~48 kcal. Many Iranian halim shops use lamb/beef instead of turkey, which adds fat. The DC 'Haleem' recipe is the Hyderabadi dish (lentils, fried onions, 342 kcal/cup) - a different dish, not used. No label or lab value for Persian halim found (OFF 'haleem' hits are South Asian spice mixes).",
+  "note_short": "Wheat and meat porridge only - add the butter and sugar on top separately (1 tbsp butter ≈ 100 kcal, 1 tbsp sugar ≈ 50 kcal). Less sure: the cooked weight is estimated.",
+  "search_words": [
+   "halim",
+   "haleem",
+   "halim gandom",
+   "halim-e gandom",
+   "halim bouqalamoon",
+   "haleem bogalamoon",
+   "wheat porridge",
+   "persian porridge",
+   "hvedegrød",
+   "grød",
+   "breakfast"
+  ]
+ },
+ {
+  "slug": "ash-e-jo",
+  "en": "Ash-e jo (thick barley, bean and herb soup with kashk)",
+  "fa_latin": "Ash-e jo",
+  "fa": "آش جو",
+  "da": "Ash-e jo – tyk persisk bygsuppe med bønner, krydderurter og kashk",
+  "per100g": {
+   "kcal": 57,
+   "protein": 2.0,
+   "carbs": 7.7,
+   "fat": 2.2,
+   "fibre": 1.7
+  },
+  "portion": {
+   "g": 300,
+   "label_en": "1 bowl (about 1¼ cups)",
+   "label_da": "1 skål (ca. 3 dl)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.thedeliciouscrescent.com/barley-soup-ash-jow/",
+    "what": "Recipe 'Vegetarian Barley Soup (Ash-e Jow)' (The Delicious Crescent), yield 18 cups; site nutrition per cup",
+    "values": "Site: 128 kcal, P3, C18, F5, fibre 4 per 1 cup. Ingredients: 1/4 cup dried chickpeas (50 g), 1/4 cup dried kidney beans (46 g), 1½ cups pearl barley (300 g), 1 cup each parsley (60 g), cilantro (16 g), dill (9 g), spinach (30 g), 1/2 cup leeks (45 g), 1/2 cup green onions (50 g), 1 cup kashk (245 g), 6 tbsp olive oil (81 g), 1 large onion (150 g), 1 tbsp dried mint"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (each at https://fdc.nal.usda.gov/food-details/<id>/nutrients)",
+    "values": "chickpeas raw 173756, kidney beans raw 175193, pearl barley raw 170284, parsley 170416, cilantro 169997, dill 172233, spinach 168462, leeks 169246, green onion 170005, olive oil 171413, onion 170000, dried spearmint 172239"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/8720299935334",
+    "what": "Product label (Open Food Facts): Kashk, Kambiz",
+    "values": "86 kcal, P7.9, C5.8, F3.5 per 100 g"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/6260142540305",
+    "what": "Product label (Open Food Facts): Whey (Kashk), Somayeh (Iran)",
+    "values": "89 kcal, P13.8, C2.9, F2.5, salt 2.75 per 100 g"
+   }
+  ],
+  "notes": "Atwater 4P+4C+9F+2×fibre = 62 vs 57 kcal OK. Batch 2473 kcal = 137 kcal per cup (site says 128). Cooked weight from the recipe's own yield: 18 cups × ~240 g = 4320 g. If you cook it thicker (less water) the values per 100 g go up, but a bowl has the same total. Kashk = mean of two labels (Kambiz, Somayeh).",
+  "note_short": "Includes the kashk, fried onion and mint topping as in the recipe. A thinner or thicker pot changes per-100 g values; a normal bowl is about 170 kcal.",
+  "search_words": [
+   "ash e jo",
+   "ash-e jo",
+   "aash e jo",
+   "ash jo",
+   "ash-e jow",
+   "aash jow",
+   "barley soup",
+   "persian barley soup",
+   "bygsuppe",
+   "suppe",
+   "ash"
+  ]
+ },
+ {
+  "slug": "ash-anar",
+  "en": "Ash anar (pomegranate soup with split peas, rice and small meatballs)",
+  "fa_latin": "Ash-e anar",
+  "fa": "آش انار",
+  "da": "Ash anar – persisk granatæblesuppe med flækærter, ris og små kødboller",
+  "per100g": {
+   "kcal": 104,
+   "protein": 4.7,
+   "carbs": 10.9,
+   "fat": 4.5,
+   "fibre": 1.1
+  },
+  "portion": {
+   "g": 400,
+   "label_en": "1 bowl (1/6 of the pot)",
+   "label_da": "1 skål (1/6 af gryden)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://bottomofthepot.com/a-winters-tale-and-a-pomegranate-soup-shab-e-yalda-aash-e-anar/",
+    "what": "Recipe 'Aash-e Anar' (Bottom of the Pot, Naz Deravian), serves 6",
+    "values": "3 tbsp olive oil, 1 medium onion, 2 garlic cloves, 1/2 cup yellow split peas (98 g), 8 cups water, 1/2 cup basmati rice (93 g), 1/2 cup pomegranate molasses (~160 g), 1 small beet (80 g), herbs; meatballs: 1/2 small onion, 2 garlic cloves, 6 tbsp chopped herbs, 1 lb ground beef/lamb (454 g)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (each at https://fdc.nal.usda.gov/food-details/<id>/nutrients)",
+    "values": "olive oil 171413, onion 170000, garlic 169230, split peas raw 172428, white long-grain rice raw 168877, beet 169145, parsley 170416, ground beef 85 % lean raw 171796"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/8376542708103",
+    "what": "Pomegranate molasses labels (Open Food Facts): Green Leaf, Sandhurst, Levamare",
+    "values": "300 / 275 / 300 kcal, C70 / 67 / 75, fat 0-0.5 per 100 g; mean 292 kcal used"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/9313839014355",
+    "what": "Pomegranate molasses labels (Open Food Facts): Green Leaf, Sandhurst, Levamare",
+    "values": "300 / 275 / 300 kcal, C70 / 67 / 75, fat 0-0.5 per 100 g; mean 292 kcal used"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/8684523222006",
+    "what": "Pomegranate molasses labels (Open Food Facts): Green Leaf, Sandhurst, Levamare",
+    "values": "300 / 275 / 300 kcal, C70 / 67 / 75, fat 0-0.5 per 100 g; mean 292 kcal used"
+   }
+  ],
+  "notes": "Atwater 4P+4C+9F+2×fibre = 105 vs 104 kcal OK. Batch 2612 kcal / assumed 2500 g (8 cups water + ~1.1 kg solids, partly covered simmer ~70 min; 6 bowls of ~415 g). 85 % lean beef assumed (fat stays in the soup). Optional sugar not included. Pomegranate molasses not in USDA: mean of three OFF labels.",
+  "note_short": "Includes the little meatballs. Less sure: the final pot weight is estimated; optional sugar is not included.",
+  "search_words": [
+   "ash anar",
+   "ash-e anar",
+   "aash e anar",
+   "aash-e anar",
+   "pomegranate soup",
+   "granatæblesuppe",
+   "suppe",
+   "yalda",
+   "ash"
+  ]
+ },
+ {
+  "slug": "soup-e-jo",
+  "en": "Soup-e jo (creamy barley soup with chicken stock, milk and carrot - the restaurant starter)",
+  "fa_latin": "Soup-e jo",
+  "fa": "سوپ جو",
+  "da": "Soup-e jo – cremet persisk bygsuppe med hønsefond, mælk og gulerod (restaurant-forret)",
+  "per100g": {
+   "kcal": 114,
+   "protein": 4.8,
+   "carbs": 15.2,
+   "fat": 3.9,
+   "fibre": 1.9
+  },
+  "portion": {
+   "g": 245,
+   "label_en": "1 bowl (1 cup)",
+   "label_da": "1 skål (ca. 2½ dl)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://persianmama.com/cream-of-barley-soup-soup-jo/",
+    "what": "Recipe 'Cream of barley soup (Soup-e jo)' (Persian Mama), serves 6 cups",
+    "values": "2 medium shallots (80 g), 1 tbsp + 2 tbsp butter (42 g), 16 oz cooked barley from 3/4 cup dry (150 g), 3 + 2⅔ cups chicken stock (1360 g), 1 carrot (61 g), 2 tbsp flour (16 g), 2 cups 1 % milk (488 g), 2 tbsp lemon juice, 2 tbsp parsley"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (each at https://fdc.nal.usda.gov/food-details/<id>/nutrients)",
+    "values": "shallots 170499, butter 173410, pearl barley raw 170284, chicken stock home-prepared 172884, carrot 170393, flour 168894, 1 % milk 170872, lemon juice 167747, parsley 170416"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/0052851628155",
+    "what": "Product label (Open Food Facts): Barley Soup, Sadaf (canned, with potato and carrot, no milk)",
+    "values": "48 kcal, P1.19, C7.14, F1.79, fibre 1.6 per 100 g; serving 1 cup 252 g"
+   }
+  ],
+  "notes": "Atwater 4P+4C+9F+2×fibre = 119 vs 114 kcal OK. Batch 1674 kcal / 6 cups × 245 g = 1470 g (the recipe's yield). Homemade stock (USDA 172884, 36 kcal/100 g) assumed; with low-fat canned stock it is ~10 % lighter. The canned Sadaf barley soup (no milk/butter) is much lighter (48 kcal/100 g) - restaurant soup-e jo is usually the creamy kind.",
+  "note_short": "The creamy restaurant-style barley soup with milk and butter. A thin canned barley soup is about half this.",
+  "search_words": [
+   "soup e jo",
+   "soup-e jo",
+   "soupe jo",
+   "sup jo",
+   "soop jo",
+   "barley soup",
+   "cream of barley",
+   "persian soup",
+   "bygsuppe",
+   "suppe",
+   "starter"
+  ]
+ },
+ {
+  "slug": "kuku-sibzamini",
+  "en": "Kuku sibzamini (potato and egg patty/frittata)",
+  "fa_latin": "Kuku sibzamini",
+  "fa": "کوکو سیب‌زمینی",
+  "da": "Kuku sibzamini – persisk kartoffel-æggekage",
+  "per100g": {
+   "kcal": 128,
+   "protein": 6.0,
+   "carbs": 12.4,
+   "fat": 6.0,
+   "fibre": 1.5
+  },
+  "portion": {
+   "g": 100,
+   "label_en": "1 piece (a wedge or patty)",
+   "label_da": "1 stykke"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://figandquince.com/persian-kookoo-sib-zamini-potato-kuky-candied-turnips-moraba-shalgham/",
+    "what": "Recipe 'Kookoo-ye Sibzamini' (Fig & Quince)",
+    "values": "2 medium potatoes boiled in skin, peeled, grated (~380 g); 4 eggs (200 g); saffron, baking powder; 1 tbsp oil for the pan; 1/3 cup walnuts optional (left out)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (each at https://fdc.nal.usda.gov/food-details/<id>/nutrients)",
+    "values": "potato raw 170026 (boiled in skin: weight and nutrients about the same), egg whole raw 171287, vegetable oil 172370"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/food-details/2709510/nutrients",
+    "what": "USDA FNDDS 'Potato patty' (cross-check)",
+    "values": "171 kcal, P3.9, C13.5, F11.3 per 100 g"
+   }
+  ],
+  "notes": "Atwater 4P+4C+9F+2×fibre = 131 vs 128 kcal OK. Batch 698 kcal / ~546 g (8 % pan loss assumed). This recipe uses only 1 tbsp oil; patty-style kuku sibzamini fried in more oil is closer to the FNDDS potato patty (171 kcal). With the optional walnuts add ~40 kcal per piece.",
+  "note_short": "Pan-cooked with little oil. Deep-fried patties soak up more oil - log a bit more if yours are shiny.",
+  "search_words": [
+   "kuku sibzamini",
+   "kookoo sibzamini",
+   "kookoo sib zamini",
+   "kuku sib zamini",
+   "koukou sibzamini",
+   "kotlet sibzamini",
+   "potato kuku",
+   "potato frittata",
+   "potato patty",
+   "kartoffel",
+   "æggekage",
+   "kuku"
+  ]
+ },
+ {
+  "slug": "kuku-bademjan",
+  "en": "Kuku bademjan (eggplant, potato and zucchini frittata)",
+  "fa_latin": "Kuku bademjan",
+  "fa": "کوکو بادمجان",
+  "da": "Kuku bademjan – persisk æggekage med aubergine, kartoffel og squash",
+  "per100g": {
+   "kcal": 132,
+   "protein": 3.4,
+   "carbs": 12.0,
+   "fat": 8.3,
+   "fibre": 2.5
+  },
+  "portion": {
+   "g": 190,
+   "label_en": "½ wedge (1/12 of the pan)",
+   "label_da": "½ stykke (1/12 af panden)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://persianmama.com/kuku-bademjan-eggplant-frittata/",
+    "what": "Recipe 'Kuku bademjan' (Persian Mama), serves 6",
+    "values": "3 Italian eggplants (peeled, ~840 g assumed), 3 medium zucchini (588 g), 5 medium potatoes (1065 g), 1 large onion (150 g), about 3/4 cup oil for frying ('might have some left over'), 1 Roma tomato, 6 large eggs, 1 tbsp oil + 1 tbsp butter"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (each at https://fdc.nal.usda.gov/food-details/<id>/nutrients)",
+    "values": "eggplant 169228, zucchini 169291, potato 170026, onion 170000, vegetable oil 172370, butter 173410, tomato 170457, egg 171287"
+   }
+  ],
+  "notes": "Atwater 4P+4C+9F+2×fibre = 141 vs 132 kcal OK. Batch 3004 kcal / ~2274 g. Assumptions: ~130 g of the 3/4 cup frying oil is absorbed; frying losses eggplant/zucchini ×0.6, potato ×0.8, onion ×0.5, eggs ×0.9. A 1/6 wedge is ~380 g (~500 kcal) - a main meal; portion here is half a wedge as a side.",
+  "note_short": "Fried vegetables soak up oil, so this is richer than it looks. Less sure: eggplant size and oil absorbed are estimated.",
+  "search_words": [
+   "kuku bademjan",
+   "kookoo bademjan",
+   "kuku bademjoon",
+   "kookoo bademjoon",
+   "eggplant kuku",
+   "eggplant frittata",
+   "aubergine",
+   "æggekage",
+   "kuku"
+  ]
+ },
+ {
+  "slug": "omlet-gojeh-farangi",
+  "en": "Omlet-e gojeh farangi (Persian tomato omelette, eggs scrambled into cooked tomatoes)",
+  "fa_latin": "Omlet-e gojeh farangi",
+  "fa": "املت گوجه‌فرنگی",
+  "da": "Persisk tomatomelet (æg rørt sammen med stegte tomater)",
+  "per100g": {
+   "kcal": 165,
+   "protein": 10.29,
+   "carbs": 1.47,
+   "fat": 13.19,
+   "fibre": 0.2
+  },
+  "portion": {
+   "g": 200,
+   "label_en": "1 pan for one (2 eggs + 1-2 tomatoes)",
+   "label_da": "1 pande til én (2 æg + 1-2 tomater)"
+  },
+  "method": "database",
+  "sources": [
+   {
+    "url": "https://fdc.nal.usda.gov/food-details/2707229/nutrients",
+    "what": "USDA FNDDS 2021-2023 'Egg omelet or scrambled egg, with tomatoes, fat added'",
+    "values": "165 kcal, P10.29, C1.47, F13.19, fibre 0.2 per 100 g"
+   }
+  ],
+  "notes": "Atwater 4×10.29+4×1.47+9×13.19+2×0.2 = 166 vs 165 OK. No Persian recipe with amounts was opened in time; FNDDS is the closest match. Persian omlet often has MORE tomato (lighter per 100 g) but is cooked in more oil/butter (richer) - the two roughly cancel. Portion is our estimate (2 eggs ~100 g + tomato ~100 g).",
+  "note_short": "US database value for eggs scrambled with tomatoes and fat. Bread is not included.",
+  "search_words": [
+   "omlet",
+   "omlet gojeh",
+   "omlet-e gojeh farangi",
+   "omlet gojeh farangi",
+   "omlette",
+   "tomato omelette",
+   "tomato eggs",
+   "eggs with tomato",
+   "omelet",
+   "tomatomelet",
+   "æg",
+   "breakfast"
+  ]
+ },
+ {
+  "slug": "nimroo",
+  "en": "Nimroo (eggs fried in butter, sunny side up)",
+  "fa_latin": "Nimroo",
+  "fa": "نیمرو",
+  "da": "Nimroo – spejlæg stegt i smør",
+  "per100g": {
+   "kcal": 182,
+   "protein": 11.61,
+   "carbs": 0.9,
+   "fat": 14.64,
+   "fibre": 0
+  },
+  "portion": {
+   "g": 92,
+   "label_en": "2 fried eggs",
+   "label_da": "2 spejlæg"
+  },
+  "method": "database",
+  "sources": [
+   {
+    "url": "https://fdc.nal.usda.gov/food-details/2707159/nutrients",
+    "what": "USDA FNDDS 'Egg, whole, fried with butter'",
+    "values": "182 kcal, P11.61, C0.9, F14.64 per 100 g; 1 large fried egg = 46 g"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/food-details/2707158/nutrients",
+    "what": "USDA FNDDS 'Egg, whole, fried with oil' (alternative)",
+    "values": "192 kcal, P11.56, C0.9, F15.81 per 100 g"
+   }
+  ],
+  "notes": "Atwater 4×11.61+4×0.9+9×14.64 = 182 OK. Portion: 2 large eggs, 46 g each (FNDDS portion weight). Fried in oil: 192 kcal/100 g. Bread not included.",
+  "note_short": "Two eggs fried in butter, without bread.",
+  "search_words": [
+   "nimroo",
+   "nimrou",
+   "nimru",
+   "nimroo eggs",
+   "fried eggs",
+   "sunny side up",
+   "spejlæg",
+   "æg",
+   "breakfast"
+  ]
+ },
+ {
+  "slug": "borani-esfenaj",
+  "en": "Borani esfenaj (spinach yogurt dip with fried onion and walnuts)",
+  "fa_latin": "Borani-ye esfenaj",
+  "fa": "بورانی اسفناج",
+  "da": "Borani esfenaj – yoghurtdip med spinat, stegte løg og valnødder",
+  "per100g": {
+   "kcal": 170,
+   "protein": 6.7,
+   "carbs": 8.2,
+   "fat": 13.5,
+   "fibre": 2.4
+  },
+  "portion": {
+   "g": 100,
+   "label_en": "1 small bowl (about ⅓ cup)",
+   "label_da": "1 lille skål (ca. 1 dl)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://persianmama.com/spinach-yogurt-dip-with-walnuts/",
+    "what": "Recipe 'Spinach yogurt dip with walnuts' (Persian Mama), yield about 3 cups",
+    "values": "1 lb baby spinach (454 g), 2 tbsp oil, 1 large onion fried (4 oz fried), 3/4 cup chopped walnuts (88 g), 1 cup low-fat yogurt (245 g), 1/2 cup nonfat Greek yogurt (113 g)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (each at https://fdc.nal.usda.gov/food-details/<id>/nutrients)",
+    "values": "spinach 168462, vegetable oil 172370, onion 170000, walnuts 170187, low-fat yogurt 170886, nonfat Greek yogurt 170894"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/food-details/2705447/nutrients",
+    "what": "USDA FNDDS 'Spinach dip, yogurt based' (cross-check)",
+    "values": "159 kcal, P7.0, C3.6, F13.0 per 100 g"
+   }
+  ],
+  "notes": "Atwater 4P+4C+9F+2×fibre = 186 vs 170 kcal OK (9 %). Batch 1332 kcal / ~783 g (spinach cooked dry ×0.4; ~15 g oil assumed for frying the onion, not given). Matches the yield 'about 3 cups' and the FNDDS yogurt spinach dip (159). Without walnuts (many home versions) it is ~120 kcal/100 g.",
+  "note_short": "With walnuts and fried onion as in the recipe; without walnuts it is about a third lighter. Bread not included.",
+  "search_words": [
+   "borani esfenaj",
+   "borani-ye esfenaj",
+   "borani esfenaaj",
+   "boorani esfenaj",
+   "spinach yogurt",
+   "spinach dip",
+   "yogurt dip",
+   "borani",
+   "spinat",
+   "yoghurtdip"
+  ]
+ },
+ {
+  "slug": "borani-bademjan",
+  "en": "Borani bademjan (mashed eggplant in tomato-onion sauce, topped with yogurt and walnuts)",
+  "fa_latin": "Borani-ye bademjan",
+  "fa": "بورانی بادمجان",
+  "da": "Borani bademjan – moset aubergine i tomat-løgsauce med yoghurt og valnødder",
+  "per100g": {
+   "kcal": 154,
+   "protein": 2.7,
+   "carbs": 11.0,
+   "fat": 12.1,
+   "fibre": 4.4
+  },
+  "portion": {
+   "g": 150,
+   "label_en": "1 side dish (about ⅔ cup)",
+   "label_da": "1 tilbehør (ca. 1½ dl)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://persianmama.com/eggplant-yogurt-with-toasted-walnuts-borani-bademjan/",
+    "what": "Recipe 'Borani bademjan' (Persian Mama), appetizer for 5-7",
+    "values": "7 Italian eggplants peeled (~1785 g assumed), 1/3 cup + 1 tbsp oil, 1 large onion fried in 3 tbsp oil, garlic, 3 tbsp tomato paste, 3/4 cup low-fat yogurt (184 g), 1 small red onion in 1 tbsp olive oil, 1/3 cup walnuts (39 g)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (each at https://fdc.nal.usda.gov/food-details/<id>/nutrients)",
+    "values": "eggplant 169228, vegetable oil 172370, onion 170000, garlic 169230, tomato paste 170459, low-fat yogurt 170886, olive oil 171413, walnuts 170187"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/food-details/2710049/nutrients",
+    "what": "USDA FNDDS 'Eggplant dip' (cross-check)",
+    "values": "183 kcal, P4.8, C8.2, F15.0 per 100 g"
+   }
+  ],
+  "notes": "Atwater 4P+4C+9F+2×fibre = 172 vs 154 kcal: 11.7 % off only because fibre is counted twice (USDA carbs already include fibre); 4P+4C+9F = 164, within 10 %. Batch 2196 kcal / ~1422 g (eggplant baked + simmered ×0.5, fried onion ×0.5). Italian eggplant size assumed ~255 g peeled each. Many home versions instead STIR yogurt into fried eggplant (no tomato) - similar range (FNDDS eggplant dip 183).",
+  "note_short": "Eggplant cooked in oil with tomato, topped with yogurt and walnuts. Less sure: eggplant size and oil soaked up are estimated.",
+  "search_words": [
+   "borani bademjan",
+   "borani-ye bademjan",
+   "boorani bademjan",
+   "borani bademjoon",
+   "eggplant yogurt",
+   "aubergine yogurt",
+   "eggplant dip",
+   "borani",
+   "aubergine",
+   "yoghurtdip"
+  ]
+ },
+ {
+  "slug": "kashk",
+  "en": "Kashk (liquid whey / fermented yogurt sauce, used as a topping)",
+  "fa_latin": "Kashk",
+  "fa": "کشک",
+  "da": "Kashk – persisk flydende valle/surmælksost (bruges som topping)",
+  "per100g": {
+   "kcal": 88,
+   "protein": 10.9,
+   "carbs": 4.3,
+   "fat": 3.0
+  },
+  "portion": {
+   "g": 15,
+   "label_en": "1 tablespoon",
+   "label_da": "1 spiseske"
+  },
+  "method": "label",
+  "sources": [
+   {
+    "url": "https://world.openfoodfacts.org/product/8720299935334",
+    "what": "Product label (Open Food Facts): Kashk, Kambiz",
+    "values": "86 kcal, P7.9, C5.8, F3.5 per 100 g"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/6260142540305",
+    "what": "Product label (Open Food Facts): Whey (Kashk), Somayeh (Iran)",
+    "values": "89 kcal, P13.8, C2.9, F2.5, salt 2.75 per 100 g"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/0052851935222",
+    "what": "Product label (Open Food Facts): Kashk, Sadaf - NOT used",
+    "values": "121 kcal, P3.6, C7.1, F8.9 per 100 g (from a 14 g tablespoon: rounding of tiny numbers)"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/0052851935246",
+    "what": "Product label (Open Food Facts): Kashk - Persian Style Whey, Sadaf - NOT used",
+    "values": "61 kcal, P0, C3.6, F4.5 per 100 g (0 g protein is impossible for kashk)"
+   }
+  ],
+  "notes": "Mean of two labels: Kambiz 86 kcal (P7.9 C5.8 F3.5) and Somayeh 89 kcal (P13.8 C2.9 F2.5). Atwater 4×10.9+4×4.3+9×3.0 = 88 OK. Sadaf labels rejected: one is scaled up from a 14 g tablespoon (rounding error), the other lists 0 g protein. Brands differ a lot in protein (thicker kashk = more). Portion: 1 tbsp ≈ 14-15 g (Sadaf serving size).",
+  "note_short": "Average of two shop labels for liquid kashk. Use it for the kashk you pour on ash or bademjan.",
+  "search_words": [
+   "kashk",
+   "kashk-e",
+   "kashke",
+   "kashk mayeh",
+   "liquid whey",
+   "whey",
+   "persian whey",
+   "valle",
+   "topping"
+  ]
+ },
+ {
+  "slug": "zeytoon-parvardeh",
+  "en": "Zeytoon parvardeh (green olives marinated with walnuts, pomegranate molasses and mint)",
+  "fa_latin": "Zeytoon parvardeh",
+  "fa": "زیتون پرورده",
+  "da": "Zeytoon parvardeh – grønne oliven med valnødder, granatæblesirup og mynte",
+  "per100g": {
+   "kcal": 258,
+   "protein": 3.5,
+   "carbs": 18.8,
+   "fat": 20.4,
+   "fibre": 3.2
+  },
+  "portion": {
+   "g": 50,
+   "label_en": "1 small dish (about 3 tablespoons)",
+   "label_da": "1 lille skål (ca. 3 spiseskeer)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://figandquince.com/vegan-persian-appetizer-olive-walnut-pomegranate-zaytoon/",
+    "what": "Recipe 'Zaytoon Parvardeh' (Fig & Quince), 6-8 servings",
+    "values": "1/2 kg pitted green olives, 3-6 garlic cloves, 150 g ground walnuts, 1/2 cup pomegranate molasses (~160 g), 2 tbsp lemon juice, 1 tbsp dried mint"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (each at https://fdc.nal.usda.gov/food-details/<id>/nutrients)",
+    "values": "green olives bottled 169096, garlic 169230, walnuts 170187, lemon juice 167747, dried spearmint 172239"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/8376542708103",
+    "what": "Pomegranate molasses labels (Open Food Facts): Green Leaf, Sandhurst, Levamare",
+    "values": "300 / 275 / 300 kcal, C70 / 67 / 75, fat 0-0.5 per 100 g; mean 292 kcal used"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/9313839014355",
+    "what": "Pomegranate molasses labels (Open Food Facts): Green Leaf, Sandhurst, Levamare",
+    "values": "300 / 275 / 300 kcal, C70 / 67 / 75, fat 0-0.5 per 100 g; mean 292 kcal used"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/8684523222006",
+    "what": "Pomegranate molasses labels (Open Food Facts): Green Leaf, Sandhurst, Levamare",
+    "values": "300 / 275 / 300 kcal, C70 / 67 / 75, fat 0-0.5 per 100 g; mean 292 kcal used"
+   }
+  ],
+  "notes": "Atwater 4P+4C+9F+2×fibre = 279 vs 258 kcal OK (8 %). No cooking: batch 2206 kcal / 857 g. Uncured green olives in the recipe; USDA bottled green olives used (145 kcal, 15 % fat). Recipe's 1/8 is ~105 g; our portion is a smaller side (50 g) - our estimate.",
+  "note_short": "Olives, walnuts and pomegranate syrup: tasty but rich - about 130 kcal in 3 tablespoons.",
+  "search_words": [
+   "zeytoon parvardeh",
+   "zeytun parvardeh",
+   "zeitoon parvardeh",
+   "zaytoon parvardeh",
+   "zeytoon parvarde",
+   "olive walnut pomegranate",
+   "marinated olives",
+   "persian olives",
+   "oliven",
+   "olives"
+  ]
+ },
+ {
+  "slug": "sabzi-khordan",
+  "en": "Sabzi khordan (plate of fresh herbs and radishes)",
+  "fa_latin": "Sabzi khordan",
+  "fa": "سبزی خوردن",
+  "da": "Sabzi khordan – fad med friske krydderurter og radiser",
+  "per100g": {
+   "kcal": 41,
+   "protein": 2.3,
+   "carbs": 5.3,
+   "fat": 0.5,
+   "fibre": 3.1
+  },
+  "portion": {
+   "g": 40,
+   "label_en": "1 handful (side plate)",
+   "label_da": "1 håndfuld"
+  },
+  "method": "database",
+  "sources": [
+   {
+    "url": "https://persianmama.com/sabzi-khordan-fresh-herbs/",
+    "what": "Persian Mama: which herbs go on the plate",
+    "values": "basil, mint, tarragon, cilantro, parsley, green onions, radishes (and others)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (each at https://fdc.nal.usda.gov/food-details/<id>/nutrients)",
+    "values": "equal weights of basil 172232, spearmint 173475, cilantro 169997, parsley 170416, green onion 170005, radish 169276 (fresh tarragon is not in USDA)"
+   }
+  ],
+  "notes": "Average of six USDA herbs/vegetables. Atwater gives 41 vs 29 kcal: herbs are mostly fibre and water and USDA uses lower specific energy factors; difference is ~5 kcal per handful, harmless. Feta, walnuts and bread usually eaten with it are NOT included (see panir / panir sabzi). Portion is our estimate. | Reviewer: kcal set to the standard-factor value from the macros (41 instead of USDA 29, whose herb-specific energy factors and fibre-in-carbs make the two disagree); the higher value is kept on purpose for a weight-loss app (about +5 kcal per handful).",
+  "note_short": "Fresh herbs only - almost no calories. Cheese, walnuts and bread are logged separately.",
+  "search_words": [
+   "sabzi khordan",
+   "sabzi",
+   "fresh herbs",
+   "herb plate",
+   "herbs",
+   "krydderurter",
+   "radiser",
+   "greens"
+  ]
+ },
+ {
+  "slug": "panir",
+  "en": "Panir (Iranian white cheese in brine, e.g. Lighvan/UF white cheese)",
+  "fa_latin": "Panir",
+  "fa": "پنیر",
+  "da": "Panir – iransk hvid ost i lage (fx Lighvan), ligner feta",
+  "per100g": {
+   "kcal": 287,
+   "protein": 17.4,
+   "carbs": 4.9,
+   "fat": 22.8
+  },
+  "portion": {
+   "g": 30,
+   "label_en": "1 piece (breakfast slice, ~matchbox size)",
+   "label_da": "1 stykke (ca. tændstikæske-størrelse)"
+  },
+  "method": "label",
+  "sources": [
+   {
+    "url": "https://world.openfoodfacts.org/product/6260161559814",
+    "what": "Product label (Open Food Facts): Panir, Kalah (Iran)",
+    "values": "253 kcal, P17, C8, F17, salt 0.8 per 100 g"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/0763961999775",
+    "what": "Product label (Open Food Facts): Lighvan feta cheese in brine",
+    "values": "321 kcal, P17.9, C1.8, F28.6, salt 2.6 per 100 g"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/food-details/173420/nutrients",
+    "what": "USDA SR Legacy 'Cheese, feta' (cross-check)",
+    "values": "265 kcal, P14.2, C3.9, F21.5 per 100 g"
+   }
+  ],
+  "notes": "Mean of two Iranian cheese labels. Atwater 4×17.4+4×4.9+9×22.8 = 294 vs 287 OK. Iranian 'UF' white cheese (Kalah type, softer, lower fat) and sheep's Lighvan (firmer, fattier) differ a lot - range 253-321. Australian 'Persian feta' (marinated in oil, 271-348 kcal on OFF) is a different product. Portion = our estimate for a breakfast piece.",
+  "note_short": "Average of two Iranian white cheese labels. Lighvan (sheep) is richer than the soft UF cheese.",
+  "search_words": [
+   "panir",
+   "paneer iranian",
+   "iranian cheese",
+   "persian cheese",
+   "lighvan",
+   "liqvan",
+   "white cheese",
+   "feta",
+   "panir lighvan",
+   "hvid ost",
+   "ost",
+   "breakfast"
+  ]
+ },
+ {
+  "slug": "panir-sabzi",
+  "en": "Panir sabzi (white cheese with fresh herbs and walnuts, without bread)",
+  "fa_latin": "Nan-o panir-o sabzi",
+  "fa": "نان و پنیر و سبزی",
+  "da": "Panir sabzi – hvid ost med friske krydderurter og valnødder (uden brød)",
+  "per100g": {
+   "kcal": 257,
+   "protein": 11.0,
+   "carbs": 6.8,
+   "fat": 22.4,
+   "fibre": 2.6
+  },
+  "portion": {
+   "g": 75,
+   "label_en": "1 breakfast plate (30 g cheese, 30 g herbs, 15 g walnuts)",
+   "label_da": "1 morgenmadstallerken (30 g ost, 30 g urter, 15 g valnødder)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://world.openfoodfacts.org/product/6260161559814",
+    "what": "Iranian white cheese labels (Kalah, Lighvan), mean used",
+    "values": "253 / 321 kcal per 100 g"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/0763961999775",
+    "what": "Iranian white cheese labels (Kalah, Lighvan), mean used",
+    "values": "253 / 321 kcal per 100 g"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (each at https://fdc.nal.usda.gov/food-details/<id>/nutrients)",
+    "values": "herbs as sabzi khordan (172232, 173475, 169997, 170416, 170005, 169276), walnuts 170187"
+   }
+  ],
+  "notes": "Atwater 4P+4C+9F+2×fibre = 278 vs 257 kcal OK (8 %). Mix is our own typical breakfast plate (30 g cheese + 30 g herbs + 15 g walnuts = 193 kcal), not a published recipe - change the amounts by logging panir and walnuts separately if your plate differs. Bread NOT included (log barbari/sangak/lavash).",
+  "note_short": "Cheese, herbs and a few walnuts - without bread. Less sure: the mix is a typical plate, not a measured one.",
+  "search_words": [
+   "panir sabzi",
+   "nan panir sabzi",
+   "noon panir sabzi",
+   "nan-o panir-o sabzi",
+   "panir o sabzi",
+   "cheese and herbs",
+   "persian breakfast",
+   "feta herbs walnuts",
+   "breakfast",
+   "ost"
+  ]
+ },
+ {
+  "slug": "torshi",
+  "en": "Torshi (mixed Persian pickled vegetables)",
+  "fa_latin": "Torshi makhloot",
+  "fa": "ترشی مخلوط",
+  "da": "Torshi – persiske blandede syltede grøntsager",
+  "per100g": {
+   "kcal": 46,
+   "protein": 0.94,
+   "carbs": 10.18,
+   "fat": 0.21,
+   "fibre": 1.6
+  },
+  "portion": {
+   "g": 30,
+   "label_en": "2 tablespoons",
+   "label_da": "2 spiseskeer"
+  },
+  "method": "database",
+  "sources": [
+   {
+    "url": "https://fdc.nal.usda.gov/food-details/2710101/nutrients",
+    "what": "USDA FNDDS 'Vegetables, pickled'",
+    "values": "46 kcal, P0.94, C10.18, F0.21, fibre 1.6 per 100 g"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/food-details/2710074/nutrients",
+    "what": "USDA FNDDS 'Cauliflower, pickled'",
+    "values": "41 kcal, P1.6, C9.0, F0.25 per 100 g"
+   },
+   {
+    "url": "https://figandquince.com/torshi-persian-pickle/",
+    "what": "Fig & Quince torshi makhloot recipe (no amounts: eggplant cooked in vinegar + cauliflower, cabbage, carrot, celery, herbs, spices)",
+    "values": "ingredients only"
+   }
+  ],
+  "notes": "Atwater 4×0.94+4×10.18+9×0.21+2×1.6 = 50 vs 46 OK. No Persian torshi label or recipe with amounts found; FNDDS mixed pickled vegetables used. Persian torshi is usually unsweetened vinegar pickle with eggplant, so it may be a bit lower; either way 2 tbsp is ~15 kcal. Very salty.",
+  "note_short": "Almost no calories (about 15 kcal in 2 tablespoons), but a lot of salt. Less sure: US value for mixed pickles.",
+  "search_words": [
+   "torshi",
+   "torshi makhloot",
+   "torshi liteh",
+   "litteh",
+   "persian pickle",
+   "pickles",
+   "pickled vegetables",
+   "syltede grøntsager"
+  ]
+ }
+]

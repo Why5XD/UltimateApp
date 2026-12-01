@@ -461,6 +461,116 @@
 ]
 },
 {
+"id": "halim",
+"kind": "stew",
+"en": "Halim (wheat and turkey/meat porridge, without the butter, sugar and cinnamon topping)",
+"da": "Halim – persisk hvede- og kalkun/kødgrød (uden smør, sukker og kanel på toppen)",
+"n": {
+"kcal": 96,
+"protein": 8.2,
+"carbs": 14.1,
+"fat": 1.1,
+"fibre": 2.4
+},
+"icon": "soup",
+"kw": "Halim حلیم halim haleem halim gandom halim-e gandom halim bouqalamoon haleem bogalamoon wheat porridge persian porridge hvedegrød grød breakfast persian iransk persisk",
+"portion": {
+"g": 300,
+"en": "1 bowl (no topping)",
+"da": "1 skål (uden topping)"
+},
+"method": "calculated from recipe",
+"note": "Wheat and meat porridge only - add the butter and sugar on top separately (1 tbsp butter ≈ 100 kcal, 1 tbsp sugar ≈ 50 kcal). Less sure: the cooked weight is estimated.",
+"sources": [
+"https://figandquince.com/haleem-persian-recipe-wheat-turkey/",
+"https://fdc.nal.usda.gov/"
+]
+},
+{
+"id": "ash-e-jo",
+"kind": "stew",
+"en": "Ash-e jo (thick barley, bean and herb soup with kashk)",
+"da": "Ash-e jo – tyk persisk bygsuppe med bønner, krydderurter og kashk",
+"n": {
+"kcal": 57,
+"protein": 2.0,
+"carbs": 7.7,
+"fat": 2.2,
+"fibre": 1.7
+},
+"icon": "soup",
+"kw": "Ash-e jo آش جو ash e jo ash-e jo aash e jo ash jo ash-e jow aash jow barley soup persian barley soup bygsuppe suppe ash persian iransk persisk",
+"portion": {
+"g": 300,
+"en": "1 bowl (about 1¼ cups)",
+"da": "1 skål (ca. 3 dl)"
+},
+"method": "calculated from recipe",
+"note": "Includes the kashk, fried onion and mint topping as in the recipe. A thinner or thicker pot changes per-100 g values; a normal bowl is about 170 kcal.",
+"sources": [
+"https://www.thedeliciouscrescent.com/barley-soup-ash-jow/",
+"https://fdc.nal.usda.gov/",
+"https://world.openfoodfacts.org/product/8720299935334",
+"https://world.openfoodfacts.org/product/6260142540305"
+]
+},
+{
+"id": "ash-anar",
+"kind": "stew",
+"en": "Ash anar (pomegranate soup with split peas, rice and small meatballs)",
+"da": "Ash anar – persisk granatæblesuppe med flækærter, ris og små kødboller",
+"n": {
+"kcal": 104,
+"protein": 4.7,
+"carbs": 10.9,
+"fat": 4.5,
+"fibre": 1.1
+},
+"icon": "soup",
+"kw": "Ash-e anar آش انار ash anar ash-e anar aash e anar aash-e anar pomegranate soup granatæblesuppe suppe yalda ash persian iransk persisk",
+"portion": {
+"g": 400,
+"en": "1 bowl (1/6 of the pot)",
+"da": "1 skål (1/6 af gryden)"
+},
+"method": "calculated from recipe",
+"note": "Includes the little meatballs. Less sure: the final pot weight is estimated; optional sugar is not included.",
+"sources": [
+"https://bottomofthepot.com/a-winters-tale-and-a-pomegranate-soup-shab-e-yalda-aash-e-anar/",
+"https://fdc.nal.usda.gov/",
+"https://world.openfoodfacts.org/product/8376542708103",
+"https://world.openfoodfacts.org/product/9313839014355",
+"https://world.openfoodfacts.org/product/8684523222006"
+]
+},
+{
+"id": "soup-e-jo",
+"kind": "stew",
+"en": "Soup-e jo (creamy barley soup with chicken stock, milk and carrot - the restaurant starter)",
+"da": "Soup-e jo – cremet persisk bygsuppe med hønsefond, mælk og gulerod (restaurant-forret)",
+"n": {
+"kcal": 114,
+"protein": 4.8,
+"carbs": 15.2,
+"fat": 3.9,
+"fibre": 1.9
+},
+"icon": "soup",
+"kw": "Soup-e jo سوپ جو soup e jo soup-e jo soupe jo sup jo soop jo barley soup cream of barley persian soup bygsuppe suppe starter persian iransk persisk",
+"portion": {
+"g": 245,
+"en": "1 bowl (1 cup)",
+"da": "1 skål (ca. 2½ dl)"
+},
+"method": "calculated from recipe",
+"note": "The creamy restaurant-style barley soup with milk and butter. A thin canned barley soup is about half this.",
+"sources": [
+"https://persianmama.com/cream-of-barley-soup-soup-jo/",
+"https://fdc.nal.usda.gov/",
+"https://world.openfoodfacts.org/product/0052851628155"
+]
+},
+{
 "id": "chelo",
 "kind": "rice",
 "en": "Chelo (Persian steamed white rice with butter/oil)",
@@ -990,6 +1100,326 @@
 "sources": [
 "https://fdc.nal.usda.gov/food-details/2709073/nutrients",
 "https://fdc.nal.usda.gov/food-details/2709074/nutrients"
+]
+},
+{
+"id": "kuku-sibzamini",
+"kind": "side",
+"en": "Kuku sibzamini (potato and egg patty/frittata)",
+"da": "Kuku sibzamini – persisk kartoffel-æggekage",
+"n": {
+"kcal": 128,
+"protein": 6.0,
+"carbs": 12.4,
+"fat": 6.0,
+"fibre": 1.5
+},
+"icon": "potato",
+"kw": "Kuku sibzamini کوکو سیب‌زمینی kuku sibzamini kookoo sibzamini kookoo sib zamini kuku sib zamini koukou sibzamini kotlet sibzamini potato kuku potato frittata potato patty kartoffel æggekage kuku persian iransk persisk",
+"portion": {
+"g": 100,
+"en": "1 piece (a wedge or patty)",
+"da": "1 stykke"
+},
+"method": "calculated from recipe",
+"note": "Pan-cooked with little oil. Deep-fried patties soak up more oil - log a bit more if yours are shiny.",
+"sources": [
+"https://figandquince.com/persian-kookoo-sib-zamini-potato-kuky-candied-turnips-moraba-shalgham/",
+"https://fdc.nal.usda.gov/",
+"https://fdc.nal.usda.gov/food-details/2709510/nutrients"
+]
+},
+{
+"id": "kuku-bademjan",
+"kind": "side",
+"en": "Kuku bademjan (eggplant, potato and zucchini frittata)",
+"da": "Kuku bademjan – persisk æggekage med aubergine, kartoffel og squash",
+"n": {
+"kcal": 132,
+"protein": 3.4,
+"carbs": 12.0,
+"fat": 8.3,
+"fibre": 2.5
+},
+"icon": "aubergine",
+"kw": "Kuku bademjan کوکو بادمجان kuku bademjan kookoo bademjan kuku bademjoon kookoo bademjoon eggplant kuku eggplant frittata aubergine æggekage kuku persian iransk persisk",
+"portion": {
+"g": 190,
+"en": "½ wedge (1/12 of the pan)",
+"da": "½ stykke (1/12 af panden)"
+},
+"method": "calculated from recipe",
+"note": "Fried vegetables soak up oil, so this is richer than it looks. Less sure: eggplant size and oil absorbed are estimated.",
+"sources": [
+"https://persianmama.com/kuku-bademjan-eggplant-frittata/",
+"https://fdc.nal.usda.gov/"
+]
+},
+{
+"id": "omlet-gojeh-farangi",
+"kind": "side",
+"en": "Omlet-e gojeh farangi (Persian tomato omelette, eggs scrambled into cooked tomatoes)",
+"da": "Persisk tomatomelet (æg rørt sammen med stegte tomater)",
+"n": {
+"kcal": 165,
+"protein": 10.3,
+"carbs": 1.5,
+"fat": 13.2,
+"fibre": 0.2
+},
+"icon": "egg",
+"kw": "Omlet-e gojeh farangi املت گوجه‌فرنگی omlet omlet gojeh omlet-e gojeh farangi omlet gojeh farangi omlette tomato omelette tomato eggs eggs with tomato omelet tomatomelet æg breakfast persian iransk persisk",
+"portion": {
+"g": 200,
+"en": "1 pan for one (2 eggs + 1-2 tomatoes)",
+"da": "1 pande til én (2 æg + 1-2 tomater)"
+},
+"method": "database",
+"note": "US database value for eggs scrambled with tomatoes and fat. Bread is not included.",
+"sources": [
+"https://fdc.nal.usda.gov/food-details/2707229/nutrients"
+]
+},
+{
+"id": "nimroo",
+"kind": "side",
+"en": "Nimroo (eggs fried in butter, sunny side up)",
+"da": "Nimroo – spejlæg stegt i smør",
+"n": {
+"kcal": 182,
+"protein": 11.6,
+"carbs": 0.9,
+"fat": 14.6,
+"fibre": 0.0
+},
+"icon": "egg",
+"kw": "Nimroo نیمرو nimroo nimrou nimru nimroo eggs fried eggs sunny side up spejlæg æg breakfast persian iransk persisk",
+"portion": {
+"g": 92,
+"en": "2 fried eggs",
+"da": "2 spejlæg"
+},
+"method": "database",
+"note": "Two eggs fried in butter, without bread.",
+"sources": [
+"https://fdc.nal.usda.gov/food-details/2707159/nutrients",
+"https://fdc.nal.usda.gov/food-details/2707158/nutrients"
+]
+},
+{
+"id": "borani-esfenaj",
+"kind": "side",
+"en": "Borani esfenaj (spinach yogurt dip with fried onion and walnuts)",
+"da": "Borani esfenaj – yoghurtdip med spinat, stegte løg og valnødder",
+"n": {
+"kcal": 170,
+"protein": 6.7,
+"carbs": 8.2,
+"fat": 13.5,
+"fibre": 2.4
+},
+"icon": "yogurt",
+"kw": "Borani-ye esfenaj بورانی اسفناج borani esfenaj borani-ye esfenaj borani esfenaaj boorani esfenaj spinach yogurt spinach dip yogurt dip borani spinat yoghurtdip persian iransk persisk",
+"portion": {
+"g": 100,
+"en": "1 small bowl (about ⅓ cup)",
+"da": "1 lille skål (ca. 1 dl)"
+},
+"method": "calculated from recipe",
+"note": "With walnuts and fried onion as in the recipe; without walnuts it is about a third lighter. Bread not included.",
+"sources": [
+"https://persianmama.com/spinach-yogurt-dip-with-walnuts/",
+"https://fdc.nal.usda.gov/",
+"https://fdc.nal.usda.gov/food-details/2705447/nutrients"
+]
+},
+{
+"id": "borani-bademjan",
+"kind": "side",
+"en": "Borani bademjan (mashed eggplant in tomato-onion sauce, topped with yogurt and walnuts)",
+"da": "Borani bademjan – moset aubergine i tomat-løgsauce med yoghurt og valnødder",
+"n": {
+"kcal": 154,
+"protein": 2.7,
+"carbs": 11.0,
+"fat": 12.1,
+"fibre": 4.4
+},
+"icon": "yogurt",
+"kw": "Borani-ye bademjan بورانی بادمجان borani bademjan borani-ye bademjan boorani bademjan borani bademjoon eggplant yogurt aubergine yogurt eggplant dip borani aubergine yoghurtdip persian iransk persisk",
+"portion": {
+"g": 150,
+"en": "1 side dish (about ⅔ cup)",
+"da": "1 tilbehør (ca. 1½ dl)"
+},
+"method": "calculated from recipe",
+"note": "Eggplant cooked in oil with tomato, topped with yogurt and walnuts. Less sure: eggplant size and oil soaked up are estimated.",
+"sources": [
+"https://persianmama.com/eggplant-yogurt-with-toasted-walnuts-borani-bademjan/",
+"https://fdc.nal.usda.gov/",
+"https://fdc.nal.usda.gov/food-details/2710049/nutrients"
+]
+},
+{
+"id": "kashk",
+"kind": "side",
+"en": "Kashk (liquid whey / fermented yogurt sauce, used as a topping)",
+"da": "Kashk – persisk flydende valle/surmælksost (bruges som topping)",
+"n": {
+"kcal": 88,
+"protein": 10.9,
+"carbs": 4.3,
+"fat": 3.0
+},
+"icon": "yogurt",
+"kw": "Kashk کشک kashk kashk-e kashke kashk mayeh liquid whey whey persian whey valle topping persian iransk persisk",
+"portion": {
+"g": 15,
+"en": "1 tablespoon",
+"da": "1 spiseske"
+},
+"method": "label",
+"note": "Average of two shop labels for liquid kashk. Use it for the kashk you pour on ash or bademjan.",
+"sources": [
+"https://world.openfoodfacts.org/product/8720299935334",
+"https://world.openfoodfacts.org/product/6260142540305",
+"https://world.openfoodfacts.org/product/0052851935222",
+"https://world.openfoodfacts.org/product/0052851935246"
+]
+},
+{
+"id": "zeytoon-parvardeh",
+"kind": "side",
+"en": "Zeytoon parvardeh (green olives marinated with walnuts, pomegranate molasses and mint)",
+"da": "Zeytoon parvardeh – grønne oliven med valnødder, granatæblesirup og mynte",
+"n": {
+"kcal": 258,
+"protein": 3.5,
+"carbs": 18.8,
+"fat": 20.4,
+"fibre": 3.2
+},
+"icon": "olive",
+"kw": "Zeytoon parvardeh زیتون پرورده zeytoon parvardeh zeytun parvardeh zeitoon parvardeh zaytoon parvardeh zeytoon parvarde olive walnut pomegranate marinated olives persian olives oliven olives persian iransk persisk",
+"portion": {
+"g": 50,
+"en": "1 small dish (about 3 tablespoons)",
+"da": "1 lille skål (ca. 3 spiseskeer)"
+},
+"method": "calculated from recipe",
+"note": "Olives, walnuts and pomegranate syrup: tasty but rich - about 130 kcal in 3 tablespoons.",
+"sources": [
+"https://figandquince.com/vegan-persian-appetizer-olive-walnut-pomegranate-zaytoon/",
+"https://fdc.nal.usda.gov/",
+"https://world.openfoodfacts.org/product/8376542708103",
+"https://world.openfoodfacts.org/product/9313839014355",
+"https://world.openfoodfacts.org/product/8684523222006"
+]
+},
+{
+"id": "sabzi-khordan",
+"kind": "side",
+"en": "Sabzi khordan (plate of fresh herbs and radishes)",
+"da": "Sabzi khordan – fad med friske krydderurter og radiser",
+"n": {
+"kcal": 41,
+"protein": 2.3,
+"carbs": 5.3,
+"fat": 0.5,
+"fibre": 3.1
+},
+"icon": "herbs",
+"kw": "Sabzi khordan سبزی خوردن sabzi khordan sabzi fresh herbs herb plate herbs krydderurter radiser greens persian iransk persisk",
+"portion": {
+"g": 40,
+"en": "1 handful (side plate)",
+"da": "1 håndfuld"
+},
+"method": "database",
+"note": "Fresh herbs only - almost no calories. Cheese, walnuts and bread are logged separately.",
+"sources": [
+"https://persianmama.com/sabzi-khordan-fresh-herbs/",
+"https://fdc.nal.usda.gov/"
+]
+},
+{
+"id": "panir",
+"kind": "side",
+"en": "Panir (Iranian white cheese in brine, e.g. Lighvan/UF white cheese)",
+"da": "Panir – iransk hvid ost i lage (fx Lighvan), ligner feta",
+"n": {
+"kcal": 287,
+"protein": 17.4,
+"carbs": 4.9,
+"fat": 22.8
+},
+"icon": "feta",
+"kw": "Panir پنیر panir paneer iranian iranian cheese persian cheese lighvan liqvan white cheese feta panir lighvan hvid ost ost breakfast persian iransk persisk",
+"portion": {
+"g": 30,
+"en": "1 piece (breakfast slice, ~matchbox size)",
+"da": "1 stykke (ca. tændstikæske-størrelse)"
+},
+"method": "label",
+"note": "Average of two Iranian white cheese labels. Lighvan (sheep) is richer than the soft UF cheese.",
+"sources": [
+"https://world.openfoodfacts.org/product/6260161559814",
+"https://world.openfoodfacts.org/product/0763961999775",
+"https://fdc.nal.usda.gov/food-details/173420/nutrients"
+]
+},
+{
+"id": "panir-sabzi",
+"kind": "side",
+"en": "Panir sabzi (white cheese with fresh herbs and walnuts, without bread)",
+"da": "Panir sabzi – hvid ost med friske krydderurter og valnødder (uden brød)",
+"n": {
+"kcal": 257,
+"protein": 11.0,
+"carbs": 6.8,
+"fat": 22.4,
+"fibre": 2.6
+},
+"icon": "feta",
+"kw": "Nan-o panir-o sabzi نان و پنیر و سبزی panir sabzi nan panir sabzi noon panir sabzi nan-o panir-o sabzi panir o sabzi cheese and herbs persian breakfast feta herbs walnuts breakfast ost persian iransk persisk",
+"portion": {
+"g": 75,
+"en": "1 breakfast plate (30 g cheese, 30 g herbs, 15 g walnuts)",
+"da": "1 morgenmadstallerken (30 g ost, 30 g urter, 15 g valnødder)"
+},
+"method": "calculated from recipe",
+"note": "Cheese, herbs and a few walnuts - without bread. Less sure: the mix is a typical plate, not a measured one.",
+"sources": [
+"https://world.openfoodfacts.org/product/6260161559814",
+"https://world.openfoodfacts.org/product/0763961999775",
+"https://fdc.nal.usda.gov/"
+]
+},
+{
+"id": "torshi",
+"kind": "side",
+"en": "Torshi (mixed Persian pickled vegetables)",
+"da": "Torshi – persiske blandede syltede grøntsager",
+"n": {
+"kcal": 46,
+"protein": 0.9,
+"carbs": 10.2,
+"fat": 0.2,
+"fibre": 1.6
+},
+"icon": "jar",
+"kw": "Torshi makhloot ترشی مخلوط torshi torshi makhloot torshi liteh litteh persian pickle pickles pickled vegetables syltede grøntsager persian iransk persisk",
+"portion": {
+"g": 30,
+"en": "2 tablespoons",
+"da": "2 spiseskeer"
+},
+"method": "database",
+"note": "Almost no calories (about 15 kcal in 2 tablespoons), but a lot of salt. Less sure: US value for mixed pickles.",
+"sources": [
+"https://fdc.nal.usda.gov/food-details/2710101/nutrients",
+"https://fdc.nal.usda.gov/food-details/2710074/nutrients",
+"https://figandquince.com/torshi-persian-pickle/"
 ]
 },
 {
