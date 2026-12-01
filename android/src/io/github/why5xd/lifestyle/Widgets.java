@@ -30,9 +30,9 @@ import java.util.Locale;
 final class Widgets {
     private Widgets() { }
 
-    static final int CALORIES = 0, MACROS = 1, QUICK = 2, NEXT = 3, WEIGHT = 4, WEEK = 5, HABITS = 6;
+    static final int CALORIES = 0, MACROS = 1, QUICK = 2, NEXT = 3, WEIGHT = 4, WEEK = 5, HABITS = 6, FOOD = 7;
     private static final Class<?>[] PROVIDERS = {
-        CaloriesWidget.class, MacrosWidget.class, QuickWidget.class, NextWorkoutWidget.class, WeightWidget.class, WeekWidget.class, HabitsWidget.class };
+        CaloriesWidget.class, MacrosWidget.class, QuickWidget.class, NextWorkoutWidget.class, WeightWidget.class, WeekWidget.class, HabitsWidget.class, FoodWidget.class };
     private static final String PREFS = "widgets", KEY = "snapshot";
 
     static synchronized void save(Context ctx, String json) {
@@ -69,28 +69,43 @@ final class Widgets {
         } catch (Exception ignored) { }
     }
 
-    private static final int[] LAYOUTS = { R.layout.w_calories, R.layout.w_macros, R.layout.w_quick, R.layout.w_next, R.layout.w_weight, R.layout.w_week, R.layout.w_habits };
-    private static final String[] TAP_ACTION = { "food", "food", "add-food", "train", "progress", "progress", "habits" };
+    private static final int[] LAYOUTS = { R.layout.w_calories, R.layout.w_macros, R.layout.w_quick, R.layout.w_next, R.layout.w_weight, R.layout.w_week, R.layout.w_habits, R.layout.w_food };
+    private static final String[] TAP_ACTION = { "food", "food", "add-food", "train", "progress", "progress", "habits", "add-food" };
 
+    /**
+     * Each widget is drawn for its own size (owner, 0.10.2): Calories left and Body weight get a compact 1x1 look,
+     * Water & supplements a 2x2 look, Quick buttons stand up (1x4) unless the widget is wider than tall.
+     * Sizes come from the launcher's widget options (dp); onAppWidgetOptionsChanged redraws after a resize.
+     */
     static synchronized void update(Context ctx, AppWidgetManager m, int[] ids, int type) {
         JSONObject s = load(ctx);
-        RemoteViews v;
-        try {
-            switch (type) {
-                case CALORIES: v = calories(ctx, s); break;
-                case MACROS: v = macros(ctx, s); break;
-                case QUICK: v = quick(ctx, s); break;
-                case NEXT: v = next(ctx, s); break;
-                case WEIGHT: v = weight(ctx, s); break;
-                case HABITS: v = habits(ctx, s); break;
-                default: v = week(ctx, s); break;
+        for (int id : ids) {
+            int w = 0, hgt = 0;
+            try {
+                android.os.Bundle o = m.getAppWidgetOptions(id);
+                w = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0);   // portrait width
+                hgt = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0); // portrait height
+            } catch (Exception ignored) { }
+            boolean known = w > 0 && hgt > 0;
+            RemoteViews v;
+            try {
+                switch (type) {
+                    case CALORIES: v = calories(ctx, s, known && (w < 100 || hgt < 100)); break;
+                    case MACROS: v = macros(ctx, s); break;
+                    case QUICK: v = quick(ctx, s, !known || hgt >= w); break;
+                    case NEXT: v = next(ctx, s); break;
+                    case WEIGHT: v = weight(ctx, s, known && (w < 100 || hgt < 100)); break;
+                    case HABITS: v = habits(ctx, s, known && (w < 170 || hgt < 100)); break;
+                    case FOOD: v = food(ctx); break;
+                    default: v = week(ctx, s); break;
+                }
+            } catch (Exception e) {
+                // a drawing problem shows this widget's own empty layout (never another widget) and still opens the app
+                v = new RemoteViews(ctx.getPackageName(), LAYOUTS[type]);
+                v.setOnClickPendingIntent(R.id.root, open(ctx, TAP_ACTION[type]));
             }
-        } catch (Exception e) {
-            // a drawing problem shows this widget's own empty layout (never another widget) and still opens the app
-            v = new RemoteViews(ctx.getPackageName(), LAYOUTS[type]);
-            v.setOnClickPendingIntent(R.id.root, open(ctx, TAP_ACTION[type]));
+            m.updateAppWidget(id, v);
         }
-        for (int id : ids) m.updateAppWidget(id, v);
     }
 
     // ---------- helpers ----------
@@ -110,15 +125,15 @@ final class Widgets {
     }
 
     // ---------- 1 calories left ----------
-    private static RemoteViews calories(Context ctx, JSONObject s) {
-        RemoteViews v = new RemoteViews(ctx.getPackageName(), R.layout.w_calories);
+    private static RemoteViews calories(Context ctx, JSONObject s, boolean small) {
+        RemoteViews v = new RemoteViews(ctx.getPackageName(), small ? R.layout.w_calories_s : R.layout.w_calories);
         JSONObject k = s.optJSONObject("kcal");
         double goal = k == null ? 0 : k.optDouble("goal", 0), eaten = (k == null || !fresh(s)) ? 0 : k.optDouble("eaten", 0);
         if (k == null) { v.setTextViewText(R.id.big, "–"); v.setTextViewText(R.id.small, "open the app"); }
         else {
             double left = goal - eaten;
             v.setTextViewText(R.id.big, n(Math.abs(left)));
-            v.setTextViewText(R.id.small, left >= 0 ? "kcal left" : "kcal over");
+            v.setTextViewText(R.id.small, left >= 0 ? (small ? "left" : "kcal left") : (small ? "over" : "kcal over"));
         }
         v.setProgressBar(R.id.ring, 1000, per1000(eaten, goal), false);
         v.setOnClickPendingIntent(R.id.root, open(ctx, "food"));
@@ -146,8 +161,8 @@ final class Widgets {
     }
 
     // ---------- 3 quick buttons ----------
-    private static RemoteViews quick(Context ctx, JSONObject s) {
-        RemoteViews v = new RemoteViews(ctx.getPackageName(), R.layout.w_quick);
+    private static RemoteViews quick(Context ctx, JSONObject s, boolean standing) {
+        RemoteViews v = new RemoteViews(ctx.getPackageName(), standing ? R.layout.w_quick_v : R.layout.w_quick);
         JSONObject nx = s.optJSONObject("next");
         v.setTextViewText(R.id.q_start_label, nx != null ? nx.optString("name", "Workout") : "Workout");
         v.setOnClickPendingIntent(R.id.q_food, open(ctx, "add-food"));
@@ -177,26 +192,26 @@ final class Widgets {
     }
 
     // ---------- 5 body weight ----------
-    private static RemoteViews weight(Context ctx, JSONObject s) {
-        RemoteViews v = new RemoteViews(ctx.getPackageName(), R.layout.w_weight);
+    private static RemoteViews weight(Context ctx, JSONObject s, boolean small) {
+        RemoteViews v = new RemoteViews(ctx.getPackageName(), small ? R.layout.w_weight_s : R.layout.w_weight);
         JSONObject w = s.optJSONObject("weight");
         double kg = w == null ? Double.NaN : w.optDouble("kg", Double.NaN);
         if (Double.isNaN(kg)) {
             v.setTextViewText(R.id.kg, "–");
             v.setViewVisibility(R.id.change_good, View.GONE);
             v.setViewVisibility(R.id.change_flat, View.VISIBLE);
-            v.setTextViewText(R.id.change_flat, "Tap to weigh in");
+            v.setTextViewText(R.id.change_flat, small ? "Weigh in" : "Tap to weigh in");
         } else {
             v.setTextViewText(R.id.kg, String.format(Locale.UK, "%.1f", kg));
             double ch = w.optDouble("change", Double.NaN);
             boolean show = !Double.isNaN(ch) && Math.abs(ch) >= 0.05;
-            String txt = show ? (ch < 0 ? "▼ " : "▲ ") + String.format(Locale.UK, "%.1f", Math.abs(ch)) + " kg · 4 weeks" : (w.optBoolean("today") ? "Weighed today" : "Tap to weigh in");
+            String txt = show ? (ch < 0 ? "▼ " : "▲ ") + String.format(Locale.UK, "%.1f", Math.abs(ch)) + (small ? "" : " kg · 4 weeks") : (w.optBoolean("today") ? (small ? "today ✓" : "Weighed today") : (small ? "Weigh in" : "Tap to weigh in"));
             boolean good = show && ch < 0;
             v.setViewVisibility(R.id.change_good, good ? View.VISIBLE : View.GONE);
             v.setViewVisibility(R.id.change_flat, good ? View.GONE : View.VISIBLE);
             v.setTextViewText(good ? R.id.change_good : R.id.change_flat, txt);
         }
-        v.setImageViewBitmap(R.id.spark, spark(w == null ? null : w.optJSONArray("spark")));
+        if (!small) v.setImageViewBitmap(R.id.spark, spark(w == null ? null : w.optJSONArray("spark")));
         v.setOnClickPendingIntent(R.id.root, open(ctx, "weigh"));
         return v;
     }
@@ -370,8 +385,8 @@ final class Widgets {
         return PendingIntent.getBroadcast(ctx, ("habit" + id).hashCode(), i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
-    private static RemoteViews habits(Context ctx, JSONObject s) {
-        RemoteViews v = new RemoteViews(ctx.getPackageName(), R.layout.w_habits);
+    private static RemoteViews habits(Context ctx, JSONObject s, boolean small) {
+        RemoteViews v = new RemoteViews(ctx.getPackageName(), small ? R.layout.w_habits_s : R.layout.w_habits);
         int[][] ids = { { R.id.s_water, R.id.i_water, R.id.t_water }, { R.id.s_creatine, R.id.i_creatine, R.id.t_creatine }, { R.id.s_vitamins, R.id.i_vitamins, R.id.t_vitamins } };
         int shown = 0, done = 0;
         for (int k = 0; k < HABIT_IDS.length; k++) {
@@ -405,6 +420,13 @@ final class Widgets {
         v.setViewVisibility(R.id.empty, shown > 0 ? View.GONE : View.VISIBLE);
         v.setTextViewText(R.id.title, shown > 0 && done == shown ? "All done today ✨" : "Water & supplements");
         v.setOnClickPendingIntent(R.id.root, open(ctx, "habits")); // title and empty space open the app
+        return v;
+    }
+
+    // ---------- 8 food (1x1) ----------
+    private static RemoteViews food(Context ctx) {
+        RemoteViews v = new RemoteViews(ctx.getPackageName(), R.layout.w_food);
+        v.setOnClickPendingIntent(R.id.root, open(ctx, "add-food")); // straight to the food search
         return v;
     }
 }

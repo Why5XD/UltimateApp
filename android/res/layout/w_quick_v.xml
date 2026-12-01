@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Quick buttons standing up (1x4, owner 0.10.2). Same ids as w_quick (lying down, used when the widget is wider than tall). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@drawable/w_bg" android:padding="5dp">
+    <LinearLayout android:id="@+id/q_food" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_margin="3dp"
+        android:orientation="vertical" android:gravity="center" android:background="@drawable/w_tile">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="＋" android:textColor="@color/w_acc" android:textSize="19sp" android:textStyle="bold" />
+        <TextView android:id="@+id/q_food_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Food" android:textColor="@color/w_ink" android:textSize="12sp" android:textStyle="bold" android:maxLines="1" android:ellipsize="end" android:paddingStart="4dp" android:paddingEnd="4dp" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/q_weigh" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_margin="3dp"
+        android:orientation="vertical" android:gravity="center" android:background="@drawable/w_tile">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="⚖" android:textColor="@color/w_acc" android:textSize="19sp" android:textStyle="bold" />
+        <TextView android:id="@+id/q_weigh_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Weigh in" android:textColor="@color/w_ink" android:textSize="12sp" android:textStyle="bold" android:maxLines="1" android:ellipsize="end" android:paddingStart="4dp" android:paddingEnd="4dp" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/q_start" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_margin="3dp"
+        android:orientation="vertical" android:gravity="center" android:background="@drawable/w_tile">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="▶" android:textColor="@color/w_acc" android:textSize="19sp" android:textStyle="bold" />
+        <TextView android:id="@+id/q_start_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Workout" android:textColor="@color/w_ink" android:textSize="12sp" android:textStyle="bold" android:maxLines="1" android:ellipsize="end" android:paddingStart="4dp" android:paddingEnd="4dp" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/q_relog" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_margin="3dp"
+        android:orientation="vertical" android:gravity="center" android:background="@drawable/w_tile">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="↻" android:textColor="@color/w_acc" android:textSize="19sp" android:textStyle="bold" />
+        <TextView android:id="@+id/q_relog_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Last meal" android:textColor="@color/w_ink" android:textSize="12sp" android:textStyle="bold" android:maxLines="1" android:ellipsize="end" android:paddingStart="4dp" android:paddingEnd="4dp" />
+    </LinearLayout>
+</LinearLayout>

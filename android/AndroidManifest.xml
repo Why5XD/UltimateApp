@@ -55,5 +55,9 @@
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/w_habits_info" />
         </receiver>
+        <receiver android:name=".FoodWidget" android:exported="false" android:label="@string/w_food">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/w_food_info" />
+        </receiver>
     </application>
 </manifest>

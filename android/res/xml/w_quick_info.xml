@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
-    android:minWidth="250dp" android:minHeight="50dp"
-    android:targetCellWidth="4" android:targetCellHeight="1"
-    android:minResizeWidth="250dp" android:minResizeHeight="50dp"
+    android:minWidth="40dp" android:minHeight="250dp" android:targetCellWidth="1" android:targetCellHeight="4"
+    android:minResizeWidth="40dp" android:minResizeHeight="40dp"
     android:resizeMode="horizontal|vertical"
     android:updatePeriodMillis="1800000"
-    android:initialLayout="@layout/w_quick"
-    android:previewLayout="@layout/w_quick"
+    android:initialLayout="@layout/w_quick_v"
+    android:previewLayout="@layout/w_quick_v"
     android:description="@string/d_quick"
     android:widgetCategory="home_screen" />

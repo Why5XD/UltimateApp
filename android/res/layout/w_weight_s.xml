@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Body weight, 1x1: the number and the change. Same ids as w_weight (spark hidden). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:gravity="center" android:background="@drawable/w_bg" android:padding="4dp">
+    <TextView android:id="@+id/kg" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="–"
+        android:textColor="@color/w_ink" android:textSize="18sp" android:textStyle="bold" android:maxLines="1" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="kg"
+        android:textColor="@color/w_dim" android:textSize="10sp" />
+    <TextView android:id="@+id/change_good" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=""
+        android:textColor="@color/w_good" android:textSize="10sp" android:textStyle="bold" android:visibility="gone" android:maxLines="1" />
+    <TextView android:id="@+id/change_flat" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Weigh in"
+        android:textColor="@color/w_dim" android:textSize="10sp" android:maxLines="1" />
+    <ImageView android:id="@+id/spark" android:layout_width="1dp" android:layout_height="1dp" android:visibility="gone" />
+</LinearLayout>

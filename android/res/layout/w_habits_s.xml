@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Water & supplements widget, 2x2 size: no title, smaller pictures. Same ids as w_habits. Water & supplements widget: tap a picture to add a glass / tick off creatine or vitamins (no need to open the app). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@drawable/w_bg" android:padding="5dp">
+    <TextView android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Water &amp; supplements"
+        android:textColor="@color/w_ink" android:textSize="14sp" android:textStyle="bold" android:maxLines="1" android:ellipsize="end" android:paddingStart="4dp" android:paddingBottom="4dp" android:visibility="gone" />
+    <TextView android:id="@+id/empty" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:gravity="center" android:visibility="gone"
+        android:text="Tap to set up water &amp; supplements" android:textColor="@color/w_dim" android:textSize="13sp" />
+    <LinearLayout android:id="@+id/slots" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
+        <LinearLayout android:id="@+id/s_water" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="2dp"
+            android:orientation="vertical" android:gravity="center" android:background="@drawable/w_htile">
+            <ImageView android:id="@+id/i_water" android:layout_width="34dp" android:layout_height="34dp" android:src="@drawable/h_glass_3" android:scaleType="fitCenter" android:contentDescription="Water" />
+            <TextView android:id="@+id/t_water" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="3 / 8" android:textColor="@color/w_ink" android:textSize="12sp" android:textStyle="bold" android:maxLines="1" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/s_creatine" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="2dp"
+            android:orientation="vertical" android:gravity="center" android:background="@drawable/w_htile">
+            <ImageView android:id="@+id/i_creatine" android:layout_width="34dp" android:layout_height="34dp" android:src="@drawable/h_creatine_on" android:scaleType="fitCenter" android:contentDescription="Creatine" />
+            <TextView android:id="@+id/t_creatine" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="✓ Done" android:textColor="@color/w_ink" android:textSize="12sp" android:textStyle="bold" android:maxLines="1" android:ellipsize="end" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/s_vitamins" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="2dp"
+            android:orientation="vertical" android:gravity="center" android:background="@drawable/w_htile">
+            <ImageView android:id="@+id/i_vitamins" android:layout_width="34dp" android:layout_height="34dp" android:src="@drawable/h_vitamins_off" android:scaleType="fitCenter" android:contentDescription="Vitamins" />
+            <TextView android:id="@+id/t_vitamins" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Tap" android:textColor="@color/w_ink" android:textSize="12sp" android:textStyle="bold" android:maxLines="1" android:ellipsize="end" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

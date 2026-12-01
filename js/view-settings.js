@@ -52,7 +52,7 @@ export async function settingsView(root) {
     card('About', null,
       h('p', { class: 'muted small' }, `LifeStyle version ${APP_VERSION}` + (native ? ' · Android app' : '')),
       native ? null : h('a', { class: 'link', href: 'download/LifeStyle.apk', download: 'LifeStyle.apk' }, 'Get the Android app (home-screen widgets) ›'),
-      native && nativeVersion() < NATIVE_LATEST ? h('p', { class: 'note' }, 'A new version of the Android app is ready (needed for the water & supplements widget). Tap below, let it download, open the file and tap Update. Your data stays.') : null,
+      native && nativeVersion() < NATIVE_LATEST ? h('p', { class: 'note' }, 'A new version of the Android app is ready (new widget sizes and a Food widget). Tap below, let it download, open the file and tap Update. Your data stays.') : null,
       native && nativeVersion() < NATIVE_LATEST ? h('a', { class: 'btn primary block', href: APK_URL }, 'Update the Android app') : null,
       h('button', { class: 'link', onclick: checkUpdate }, 'Check for update ›'),
       h('button', { class: 'link', onclick: credits }, 'Credits & data sources ›')));

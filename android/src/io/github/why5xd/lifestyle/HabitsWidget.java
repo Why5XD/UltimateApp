@@ -3,6 +3,7 @@ package io.github.why5xd.lifestyle;
 import android.appwidget.AppWidgetManager;
 import android.appwidget.AppWidgetProvider;
 import android.content.Context;
+import android.os.Bundle;
 import android.content.Intent;
 
 /** Water & supplements widget; drawing and tap logic live in {@link Widgets}. */
@@ -23,5 +24,10 @@ public class HabitsWidget extends AppWidgetProvider {
         }
         if (REFRESH.equals(intent.getAction())) { Widgets.updateAll(ctx); return; } // just after midnight
         super.onReceive(ctx, intent);
+    }
+
+    @Override
+    public void onAppWidgetOptionsChanged(Context ctx, AppWidgetManager m, int id, Bundle options) {
+        Widgets.update(ctx, m, new int[] { id }, Widgets.HABITS); // resized: pick the layout for the new size
     }
 }

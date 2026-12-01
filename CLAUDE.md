@@ -202,7 +202,7 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.10.1)
+## The app (version 0.10.2)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.
@@ -220,7 +220,11 @@ Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 PWAs cannot have Android widgets, so `android/` is a tiny native app (package `io.github.why5xd.lifestyle`):
 a full-screen WebView that loads the live website (screen changes still arrive by pushing to `main`) plus six
 widgets the owner approved: Calories left, Macros today, Quick buttons (4x1), Next workout, Body weight, Last 7
-days (4x2), Water & supplements (3x2, 0.10.0). No steps widget (owner said no). Downloaded once from `download/LifeStyle.apk` (link in Settings →
+days (4x2), Water & supplements (3x2, 0.10.0), Food (1x1: tap → Add food, 0.10.2). No steps widget (owner said no).
+  Sizes (owner, 0.10.2): Calories left and Body weight shrink to 1x1 (`w_calories_s`, `w_weight_s`), Water &
+  supplements to 2x2 (`w_habits_s`), Quick buttons are 1x4 standing (`w_quick_v`; lying `w_quick` when wider than
+  tall). `Widgets.update` reads each widget's size from the launcher options (dp) and picks the layout; providers
+  redraw in `onAppWidgetOptionsChanged`. Compact layouts keep the same view ids as the full ones. Downloaded once from `download/LifeStyle.apk` (link in Settings →
 About, hidden inside the app); data moved over once with Export/Import backup (WebView has its own IndexedDB).
 - Page → app: `LifeStyleNative.updateWidgets(json)` (snapshot from `widgetSnapshot()` in `js/native.js`, read by
   `android/src/.../Widgets.java` — keep field names in sync), `setBars(dark, hex)` (status + bottom button bar
@@ -230,8 +234,8 @@ About, hidden inside the app); data moved over once with Export/Import backup (W
 - Build: `android/build.sh` (no Gradle; aapt2/javac/d8/apksigner). SDK at `$ANDROID_SDK` (default
   `/home/user/android-sdk`, NOT kept between sessions: install cmdline-tools then
   `sdkmanager "platforms;android-34" "build-tools;34.0.0"`; needs a JDK 17+). Java 8 syntax only (no lambdas).
-- Android app version is 1.3 (versionCode 4: widget fixes; 3 = water & supplements widget; 2 = camera permission
-  for the scanner + download links open the browser). `NATIVE_LATEST` in `js/native.js` = latest versionCode; older apps get an "Update the Android app"
+- Android app version is 1.4 (versionCode 5: widget sizes + Food widget; 4 = widget fixes; 3 = water & supplements
+  widget; 2 = camera permission for the scanner + download links open the browser). `NATIVE_LATEST` in `js/native.js` = latest versionCode; older apps get an "Update the Android app"
   button in Settings → About (links to github.com/.../raw/main/download/LifeStyle.apk, opens in the browser).
 - Widget/native changes need a new APK: bump `versionCode` in `android/version.properties`, run build.sh,
   commit `download/LifeStyle.apk`, and tell the owner to download + install it over the old one.

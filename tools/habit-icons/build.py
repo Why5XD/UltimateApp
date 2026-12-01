@@ -216,6 +216,13 @@ big = lambda im: im.resize((192, 192), Image.NEAREST)  # sharp after the launche
 for i in range(9): big(render('glass', i / 8)).save(os.path.join(drw, f'h_glass_{i}.png'))
 for n in ('creatine', 'vitamins'):
     big(render(n)).save(os.path.join(drw, f'h_{n}_on.png')); big(render(n, grey=True)).save(os.path.join(drw, f'h_{n}_off.png'))
+# the 1x1 "Food" widget (0.10.2): the app's own pixel apple from data/food-icons.json
+_fi = json.load(open(os.path.join(ROOT, 'data', 'food-icons.json')))['icons']['apple']
+_im = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+for _y, _r in enumerate(_fi['rows']):
+    for _x, _c in enumerate(_r):
+        if _c in _fi['palette']: _im.putpixel((_x, _y), hexrgb(_fi['palette'][_c]) + (255,))
+big(_im).save(os.path.join(drw, 'h_food.png'))
 tiles = [render('glass', i / 8) for i in range(0, 9, 2)] + [render(n, grey=g) for n in ('creatine', 'vitamins') for g in (True, False)] + [render(n) for n in ('pill', 'drop', 'shaker', 'heart', 'star', 'leaf', 'tooth')]
 sheet = Image.new('RGB', (len(tiles) * 90 + 10, 110), (40, 42, 48))
 for i, im in enumerate(tiles): sheet.paste(im.resize((80, 80), Image.NEAREST), (10 + i * 90, 15), im.resize((80, 80), Image.NEAREST))
