@@ -8,6 +8,10 @@ Only products with a name, a barcode and kcal + protein + carbs + fat are kept, 
 by volunteers and has typos.
 
 Run:  python3 tools/foods/off_dk.py   -> writes data/foods/off-dk.json   (takes a few minutes, polite to OFF)
+When OFF's search is overloaded (HTTP 503, happens often), use the full data export instead, filtered while it
+downloads (1.5 GB gzip, nothing big is stored):
+  curl -sL https://static.openfoodfacts.org/data/en.openfoodfacts.org.products.csv.gz | gunzip \
+    | awk 'NR==1 || index($0, "en:denmark")' | python3 tools/foods/off_dk.py --dump
 """
 import json, os, re, sys, time, urllib.request, urllib.parse
 
@@ -81,7 +85,38 @@ def keep(p):
     return row
 
 
+def from_dump(lines):
+    """Rows of OFF's tab-separated export (header first) -> the same dicts the search API gives."""
+    import csv
+    csv.field_size_limit(10 ** 8)
+    rd = csv.reader(lines, delimiter='\t', quoting=csv.QUOTE_NONE)
+    head = next(rd); ix = {k: i for i, k in enumerate(head)}
+    get_ = lambda r, k: r[ix[k]] if k in ix and ix[k] < len(r) else ''
+    nut = [k for k in head if k.endswith('_100g')]
+    for r in rd:
+        if 'en:denmark' not in get_(r, 'countries_tags').split(','): continue
+        yield {'code': get_(r, 'code'), 'product_name': get_(r, 'product_name'), 'brands': get_(r, 'brands'),
+               'product_quantity': get_(r, 'product_quantity'), 'serving_quantity': get_(r, 'serving_quantity'),
+               'stores_tags': [t.strip() for t in (get_(r, 'stores_tags') or '').split(',') if t.strip()],
+               'unique_scans_n': get_(r, 'unique_scans_n'), 'nutriments': {k: get_(r, k) for k in nut if get_(r, k) != ''}}
+
+
+def write(out):
+    json.dump({'source': 'Open Food Facts (openfoodfacts.org), Open Database License (ODbL). Products sold in Denmark.',
+               'fetched': time.strftime('%Y-%m-%d'), 'count': len(out), 'products': out},
+              open(OUT, 'w'), ensure_ascii=False, separators=(',', ':'))
+    print(f'wrote {OUT}: {len(out)} products, {os.path.getsize(OUT) // 1024} KB')
+
+
 def main():
+    if '--dump' in sys.argv:
+        rows = sorted(from_dump(sys.stdin), key=lambda p: -(num(p.get('unique_scans_n')) or 0))  # most scanned first
+        out, seen = [], set()
+        for p in rows:
+            r = keep(p)
+            if r and r['c'] not in seen: seen.add(r['c']); out.append(r)
+        print(f'{len(rows)} Danish rows in the export, kept {len(out)}')
+        return write(out)
     first = get(1)
     total = int(first.get('count') or 0)
     pages = (total + PAGE - 1) // PAGE
@@ -97,10 +132,7 @@ def main():
         print(f'  page {page}/{pages}: kept {len(out)} of {raw}')
         if not prods: break
         time.sleep(7)   # OFF asks for at most ~10 search requests a minute
-    json.dump({'source': 'Open Food Facts (openfoodfacts.org), Open Database License (ODbL). Products sold in Denmark.',
-               'fetched': time.strftime('%Y-%m-%d'), 'count': len(out), 'products': out},
-              open(OUT, 'w'), ensure_ascii=False, separators=(',', ':'))
-    print(f'wrote {OUT}: {len(out)} products, {os.path.getsize(OUT) // 1024} KB')
+    write(out)
 
 
 if __name__ == '__main__':
