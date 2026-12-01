@@ -153,6 +153,19 @@ phone's data is tied to the web address and database name, so never rename those
   kabab torsh nutrition box, a Persian site's mast-o-musir (0 g fat). STILL TO DO: gaz, poolaki, pashmak, masghati,
   lavashak, sweet ajil, sharbat khakshir, estamboli polo (meat version), khoresh aloo esfenaj, halim bademjan, kabab digi,
   kaleh pacheh.
+- **Vitamins & minerals for Persian + takeaway dishes, 0.13.1 (owner: "calculate the vitamins of the things that do not
+  have vitamins... find what the Persians are made of"):** `tools/foods/persian-micros-A.json` (batches 1-2) and `-B.json`
+  (3a/3b/3c/4), merged by persian.py (`setdefault`: macros are never changed; `microNote` shown in the dish's Sources
+  sheet). Computed by re-running the SAME recipes/grams/cooked weights as the macros with full USDA SR Legacy/FNDDS
+  nutrients (scratchpad `micros_A.py`, `micros_B.py`); US-enriched flour/rice/pasta swapped for unenriched twins; added
+  cooking salt NOT counted (no recipe states it; notes say real sodium is higher). Gaps filled with stand-ins only for the
+  missing nutrients (lamb shoulder 172496, ground lamb 174370, cooked lima 169956, rib-eye 173393, basil 172232 for mint,
+  apple for quince); pomegranate molasses = USDA pomegranate juice 167787 × sugar ratio (5.6–6.0, "estimate"). A
+  nutrient is left out (no data, not zero) when > ~10 % of the dish lacks it. 84 of 85 dishes (faloodeh: no close food).
+  Takeaway: `tools/foods/takeaway-micros.json` (73 of 74 weighed items) = closest Frida dish, scaled by energy density
+  (0.75-1.33), some built from 2-4 Frida parts (kebab mix, plates, hotdogs); merged by takeaway.py. Chain items per
+  portion have none (no weight). Also: the Vitamins row says "💊 Solaray Spektro added to the vitamins" once ticked and
+  Food's link reads "Vitamins & minerals · incl. Spektro ›" (owner thought ticking "didn't work": it was invisible).
 - **Owner's multivitamin, 0.12.5 ("this is my vitamin... when I click the vitamin, in the widget and in the app, put it in
   the vitamins"):** `PILLS.spektro` in js/habits.js = Solaray Multi-Vita-Min Spektro, 1 capsule, read from the owner's label
   photo (minerals matched to names by %RI because the photo's columns were shifted). Every tick of the built-in Vitamins
@@ -304,7 +317,7 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.13.0)
+## The app (version 0.13.1)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.
