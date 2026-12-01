@@ -36,7 +36,7 @@ export async function settingsView(root) {
       h('div', { class: 'field' }, h('span', {}, t('Style')),
         h('div', { class: 'seg', role: 'group', 'aria-label': t('Style') }, pick('style', 'clean', t('Clean')), pick('style', 'logbook', t('Logbook')))),
       h('div', { class: 'field' }, h('span', {}, t('Light or dark')),
-        h('div', { class: 'seg', role: 'group', 'aria-label': t('Light or dark') }, pick('theme', 'light', t('Light')), pick('theme', 'dark', t('Dark')), pick('theme', 'auto', t('Follow phone')))),
+        h('div', { class: 'seg', role: 'group', 'aria-label': t('Light or dark') }, pick('theme', 'light', t('Light|theme')), pick('theme', 'dark', t('Dark')), pick('theme', 'auto', t('Follow phone')))),
       h('p', { class: 'muted small' }, t('The phone\'s own button bar at the very bottom follows your phone\'s dark mode setting, not this one.'))),
     card(t('Daily goals'), null,
       h('div', { class: 'grid2' }, field(t('Calories (kcal)'), mk('kcal')), field(t('Protein (g)'), mk('protein')), field(t('Carbs (g)'), mk('carbs')), field(t('Fat (g)'), mk('fat'))),

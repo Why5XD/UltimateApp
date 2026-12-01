@@ -23,8 +23,10 @@ export async function setLang(c) {
 
 const numFmt = (v, d) => (Math.round(v * 10 ** d) / 10 ** d).toLocaleString(locale(), { maximumFractionDigits: d });
 // t('Hello {name}', { name }) — numbers are formatted (whole numbers; pass a string for decimals you formatted yourself)
+// A key may carry a context after "|" when one English word has two meanings ('Back|button' vs 'Back' = body part):
+// English shows the part before "|".
 export function t(s, vars) {
-  let out = (code !== 'en' && dict[s]) || s;
+  let out = (code !== 'en' && dict[s]) || (s.includes('|') ? s.slice(0, s.indexOf('|')) : s);
   if (vars) out = out.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? (typeof vars[k] === 'number' ? numFmt(vars[k], 0) : String(vars[k])) : m));
   return out;
 }
