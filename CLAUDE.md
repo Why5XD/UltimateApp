@@ -97,6 +97,11 @@ phone's data is tied to the web address and database name, so never rename those
   - Portions: `tools/foods/everyday-dtu.json` (DTU "Mål, vægt og portionsstørrelser" 2013 + DTU takeaway 2024 +
     Sundhedsstyrelsen "genstand", source per row) merged by everyday.py: 95 missing portions, 56 corrected, 98 new
     everyday foods (bakery, sweets, chips, cold cuts, sausage stand, drinks). Everyday list now 365 + 94 takeaway.
+- **Small fixes 0.11.1 (owner said yes to the bug-check leftovers):** every delete asks first (`confirmBox`: weigh-in,
+  food entry, routine, workout, activity, own food, own exercise). Week charts on Progress are full width, one under the
+  other (day buttons ~40 px wide x 52+ px tall at 360 px; side by side they were ~15 px wide). Own exercises: the info sheet
+  has "Change" (name, body part, equipment; same record, so history follows the new name) and "Delete" (soft delete:
+  `deleted: true` on the customExercises record → `hidden`; past workouts keep it; it is taken out of routines).
 - **Food search:** shows a short "everyday foods" list by default (what Danes normally buy), with an
   "All foods" switch for the full Frida database and an automatic fallback when nothing matches.
 - **Barcode scanner (owner's choices, 0.8.0):** Add food → "Scan". Camera reads EAN/UPC (phone's
@@ -218,7 +223,7 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.11.0)
+## The app (version 0.11.1)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.

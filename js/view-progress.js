@@ -2,7 +2,7 @@
 // Also: weigh-in sheet, weigh-in history, and the first-launch goal setup.
 import { h, add, db, fmt, num, today, addDays, parseIso, niceDate, settings, saveSettings, sumNutrients, exerciseHistory, workoutVolume } from './core.js';
 import { data } from './data.js';
-import { sheet, field, numInput, toast, header, card, spark } from './ui.js';
+import { sheet, field, numInput, toast, header, card, spark, confirmBox } from './ui.js';
 import { refresh, openSettings, go, state } from './app.js';
 import { sportIcon, activityLabel, loadSportIcons } from './activity.js';
 import { exerciseSheet } from './view-train.js';
@@ -53,7 +53,8 @@ export async function progressView(root) {
   const trainedDays = new Set(weekW.map(w => w.date));
   const acts = (await db.all('activities')).filter(a => a.date >= week[0] && a.date <= week[6]), actDays = new Set(acts.map(a => a.date));
   const dayBtn = (d, kids, onclick, label) => h('button', { class: 'wkd' + (d === t ? ' on' : '') + (d > t ? ' future' : ''), 'aria-label': label, onclick }, kids, h('span', { class: 'lt' }, dayLetter(d)));
-  add(root, h('div', { class: 'duo' },
+  // full width each (0.11.1): a day button is about as wide as a finger (was ~15 px side by side)
+  add(root, h('div', { class: 'wkcards' },
     h('section', { class: 'card' },
       h('div', { class: 'lbl col' }, h('span', {}, 'Calories'), h('small', {}, 'this week · tap a day')),
       h('div', { class: 'num mid' }, avg ? fmt(avg) : kcalByDay[week.indexOf(t)] ? fmt(kcalByDay[week.indexOf(t)]) : '–'),
@@ -111,7 +112,7 @@ async function weightList() {
       return h('div', { class: 'row' },
         h('div', { class: 'grow' }, h('div', { class: 'nm' }, `${kg1(w.kg)} kg`), h('div', { class: 'muted small' }, niceDate(w.date))),
         prev ? h('span', { class: 'muted small' }, `${d > 0 ? '+' : ''}${fmt(d, 1)}`) : null,
-        h('button', { class: 'round small', 'aria-label': `Delete ${niceDate(w.date)}`, onclick: async () => { await db.del('weights', w.date); close(); refresh(); } }, '✕'));
+        h('button', { class: 'round small', 'aria-label': `Delete ${niceDate(w.date)}`, onclick: async () => { if (!await confirmBox(`Delete the weigh-in from ${niceDate(w.date)} (${fmt(w.kg, 1)} kg)?`)) return; await db.del('weights', w.date); close(); toast('Weigh-in deleted'); refresh(); } }, '✕'));
     }));
   }, { full: true });
 }

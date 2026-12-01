@@ -149,7 +149,7 @@ export function loadShop() {
 }
 export const findShopBarcode = code => (data.shopByCode && data.shopByCode.get(String(code).replace(/^0+/, ''))) || null;
 export const searchShop = (q, limit = 30) => searchFoods(q, limit, false, data.shop);
-export const customExRow = c => ({ id: 'c:' + c.id, name: c.name, primary: c.primary || [], secondary: [], equipment: c.equipment || 'Other', steps: [], tips: [], drawings: [], custom: true });
+export const customExRow = c => ({ id: 'c:' + c.id, name: c.name, primary: c.primary || [], secondary: [], equipment: c.equipment || 'Other', steps: [], tips: [], drawings: [], custom: true, hidden: !!c.deleted });
 
 export const foodName = f => (settings.lang === 'da' ? f.niceDa || f.da : f.niceEn || f.en);
 // Second line under a name: the other language for database foods; nothing for everyday foods.

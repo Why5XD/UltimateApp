@@ -1,7 +1,7 @@
 // Food screen: daily calorie + macro tracking, food search, vitamins and minerals.
 import { h, add, db, fmt, num, today, addDays, niceDate, settings, sumNutrients, entryNutrients } from './core.js';
 import { data, searchFoods, searchShop, loadShop, foodName, foodAlt, fridaName, portionLabel, foodIconUrl, amountText } from './data.js';
-import { sheet, bar, field, numInput, toast, header, ring } from './ui.js';
+import { sheet, bar, field, numInput, toast, header, ring, confirmBox } from './ui.js';
 import { refresh, state, openSettings } from './app.js';
 import { scanFood, foodForm, editOwnFood } from './scan.js';
 import { dayBonus, loadSportIcons, sportIcon, activityLabel } from './activity.js';
@@ -230,7 +230,7 @@ function amountSheet({ food, entry, meal, date, grams, after }) {
       out,
       f.custom && !entry ? h('button', { class: 'link', onclick: () => { close(); editOwnFood(f, row => { if (row) amountSheet({ food: row, meal, date, grams: num(g.value), after }); }); } }, 'Edit this food (name, icon, numbers, barcode) ›') : null,
       h('div', { class: 'row gap' },
-        entry ? h('button', { class: 'btn danger', onclick: async () => { await db.del('foodLog', entry.id); close(); refresh(); } }, 'Delete') : null,
+        entry ? h('button', { class: 'btn danger', onclick: async () => { if (!await confirmBox(`Remove ${entry.name || foodName(f)} (${amountText(entry.unit === 'portion' ? entry : f, entry.grams)}) from your diary?`, 'Remove')) return; await db.del('foodLog', entry.id); close(); toast('Removed from your diary'); refresh(); } }, 'Delete') : null,
         h('button', { class: 'btn primary grow', onclick: save }, entry ? 'Save' : 'Add')));
     upd();
     setTimeout(() => { g.focus(); g.select(); }, 250);

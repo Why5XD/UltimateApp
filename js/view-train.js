@@ -312,7 +312,7 @@ function routineSheet(r) {
     add(b, field('Name', nm), list,
       h('button', { class: 'btn ghost block', onclick: () => pickExercise(ex => { cur.exIds.push(ex.id); draw(); }) }, '+ Add exercise'),
       h('div', { class: 'row gap' },
-        r ? h('button', { class: 'btn danger', onclick: async () => { await db.del('routines', r.id); close(); refresh(); } }, 'Delete') : null,
+        r ? h('button', { class: 'btn danger', onclick: async () => { if (!await confirmBox(`Delete the routine "${r.name}"? Workouts you already did stay in your history.`)) return; await db.del('routines', r.id); close(); toast('Routine deleted'); refresh(); } }, 'Delete') : null,
         h('button', { class: 'btn primary grow', onclick: async () => {
           if (!nm.value.trim() || !cur.exIds.length) return toast('Add a name and at least one exercise.', 'warn');
           cur.name = nm.value.trim(); await db.put('routines', cur); close(); refresh();
@@ -329,8 +329,8 @@ export function pickExercise(onPick, { browse = false } = {}) {
     const draw = () => {
       const res = searchExercises(q.value.trim(), part, equip);
       list.replaceChildren(...(res.length ? res.map(ex => h('div', { class: 'row' },
-        h('button', { class: 'ex-open', onclick: () => { if (browse) exerciseSheet(ex); else { close(); onPick(ex); } } }, thumb(ex), h('div', { class: 'grow' }, h('div', { class: 'nm' }, ex.name), h('div', { class: 'muted small' }, `${muscles(ex)} · ${ex.equipment}`))),
-        browse ? null : h('button', { class: 'round small', 'aria-label': `How to do ${ex.name}`, onclick: () => exerciseSheet(ex) }, 'i')))
+        h('button', { class: 'ex-open', onclick: () => { if (browse) exerciseSheet(ex, draw); else { close(); onPick(ex); } } }, thumb(ex), h('div', { class: 'grow' }, h('div', { class: 'nm' }, ex.name), h('div', { class: 'muted small' }, `${muscles(ex)} · ${ex.equipment}`))),
+        browse ? null : h('button', { class: 'round small', 'aria-label': `How to do ${ex.name}`, onclick: () => exerciseSheet(ex, draw) }, 'i')))
         : [h('p', { class: 'muted' }, 'No exercise matches.')]),
         h('button', { class: 'btn ghost block', onclick: () => customExSheet(q.value.trim(), ex => { if (browse) draw(); else { close(); onPick(ex); } }) }, '+ Create my own exercise'));
     };
@@ -340,20 +340,40 @@ export function pickExercise(onPick, { browse = false } = {}) {
   }, { full: true });
 }
 
-function customExSheet(name, done) {
-  sheet('My own exercise', (b, close) => {
-    const nm = h('input', { type: 'text', value: name || '', placeholder: 'Exercise name', maxLength: 50 });
-    const part = h('select', {}, Object.keys(BODY_PARTS).map(p => h('option', { value: p }, p)));
-    const eq = h('select', {}, ['Barbell', 'Dumbbell', 'Cable', 'Machine', 'Bodyweight', 'Other'].map(p => h('option', { value: p }, p)));
+// Create an own exercise, or change one (old = its customExercises record). Body part is stored as its muscle list.
+function customExSheet(name, done, old) {
+  sheet(old ? 'Change my exercise' : 'My own exercise', (b, close) => {
+    const nm = h('input', { type: 'text', value: old ? old.name : name || '', placeholder: 'Exercise name', maxLength: 50 });
+    const partNow = old ? Object.keys(BODY_PARTS).find(p => BODY_PARTS[p].join() === (old.primary || []).join()) : null;
+    const part = h('select', {}, Object.keys(BODY_PARTS).map(p => h('option', { value: p, selected: p === partNow }, p)));
+    const eqs = ['Barbell', 'Dumbbell', 'Cable', 'Machine', 'Bodyweight', 'Other'];
+    const eq = h('select', {}, eqs.map(p => h('option', { value: p, selected: old && old.equipment === p }, p)));
     add(b, field('Name', nm), field('Body part', part), field('Equipment', eq),
       h('button', { class: 'btn primary block', onclick: async () => {
         if (!nm.value.trim()) return toast('Give the exercise a name.', 'warn');
-        const rec = { name: nm.value.trim(), primary: BODY_PARTS[part.value], equipment: eq.value };
+        const rec = { ...(old || {}), name: nm.value.trim(), primary: BODY_PARTS[part.value], equipment: eq.value };
         rec.id = await db.put('customExercises', rec);
-        const row = customExRow(rec); data.exercises.unshift(row); data.exById.set(row.id, row);
-        close(); done(row);
-      } }, 'Save exercise'));
+        const row = customExRow(rec), had = data.exById.get(row.id);
+        if (had) Object.assign(had, row); else { data.exercises.unshift(row); data.exById.set(row.id, row); }
+        close(); done(had || row);
+      } }, old ? 'Save changes' : 'Save exercise'));
   });
+}
+
+// Own exercises: change or delete. Deleting only hides it: past workouts keep their sets and name; it is taken out of routines.
+async function customExButtons(ex, closeInfo, changed) {
+  const id = Number(ex.id.slice(2)), rec = await db.get('customExercises', id);
+  if (!rec || rec.deleted) return null;
+  return h('div', { class: 'row gap' },
+    h('button', { class: 'btn', onclick: () => customExSheet('', () => { closeInfo(); toast('Exercise changed'); refresh(); changed && changed(); }, rec) }, 'Change'),
+    h('button', { class: 'btn danger', onclick: async () => {
+      const routines = (await db.all('routines')).filter(r => r.exIds.includes(ex.id));
+      const inR = routines.length ? ` It is also taken out of ${routines.length === 1 ? 'your routine "' + routines[0].name + '"' : routines.length + ' routines'}.` : '';
+      if (!await confirmBox(`Delete "${ex.name}"? Workouts you already did keep it.${inR}`)) return;
+      await db.put('customExercises', { ...rec, deleted: true });
+      for (const r of routines) await db.put('routines', { ...r, exIds: r.exIds.filter(x => x !== ex.id) });
+      ex.hidden = true; closeInfo(); toast('Exercise deleted'); refresh(); changed && changed();
+    } }, 'Delete'));
 }
 
 // Where each muscle is, in plain words (shown under the body diagram).
@@ -374,8 +394,8 @@ function musclesSection(ex) {
       ex.secondary.filter(m => !ex.primary.includes(m)).map(m => row(m, 'warm', 'helps'))));
 }
 
-export function exerciseSheet(ex) {
-  sheet('Exercise', async b => {
+export function exerciseSheet(ex, changed) {
+  sheet('Exercise', async (b, close) => {
     const hist = await exerciseHistory(ex.id);
     add(b,
       h('h2', { class: 'ex-title' }, ex.name),
@@ -390,6 +410,7 @@ export function exerciseSheet(ex) {
           lineChart(hist.map(x => ({ label: niceDate(x.date), y: x.reps })), { unit: 'reps' }),
           h('div', { class: 'muted small' }, `Best set: ${fmt(Math.max(...hist.map(x => x.reps)))} reps · logged ${hist.length} time${hist.length > 1 ? 's' : ''}`))) : null,
       ex.steps.length ? h('div', {}, h('h3', {}, 'How to do it'), h('ol', { class: 'steps' }, ex.steps.map(s => h('li', {}, s)))) : null,
-      ex.tips && ex.tips.length ? h('div', {}, h('h3', {}, 'Tips'), h('ul', { class: 'steps' }, ex.tips.map(s => h('li', {}, s)))) : null);
+      ex.tips && ex.tips.length ? h('div', {}, h('h3', {}, 'Tips'), h('ul', { class: 'steps' }, ex.tips.map(s => h('li', {}, s)))) : null,
+      ex.custom ? h('div', {}, h('h3', {}, 'Your own exercise'), await customExButtons(ex, close, changed)) : null);
   }, { full: true });
 }
