@@ -281,7 +281,7 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.12.3)
+## The app (version 0.12.4)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.
@@ -313,7 +313,9 @@ About, hidden inside the app); data moved over once with Export/Import backup (W
 - Build: `android/build.sh` (no Gradle; aapt2/javac/d8/apksigner). SDK at `$ANDROID_SDK` (default
   `/home/user/android-sdk`, NOT kept between sessions: install cmdline-tools then
   `sdkmanager "platforms;android-34" "build-tools;34.0.0"`; needs a JDK 17+). Java 8 syntax only (no lambdas).
-- Android app version is 1.4 (versionCode 5: widget sizes + Food widget; 4 = widget fixes; 3 = water & supplements
+- Android app version is 1.5 (versionCode 6, 0.12.4: Body weight widget shows "· since last" when there are not 2
+  weigh-ins in 4 weeks; the snapshot sends `change` (really 4 weeks, so older apps never mislabel) + `changeLast`).
+  Before: 1.4 (versionCode 5: widget sizes + Food widget; 4 = widget fixes; 3 = water & supplements
   widget; 2 = camera permission for the scanner + download links open the browser). `NATIVE_LATEST` in `js/native.js` = latest versionCode; older apps get an "Update the Android app"
   button in Settings → About (links to github.com/.../raw/main/download/LifeStyle.apk, opens in the browser).
 - Widget/native changes need a new APK: bump `versionCode` in `android/version.properties`, run build.sh,

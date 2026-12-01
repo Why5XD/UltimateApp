@@ -9,7 +9,7 @@ export const native = typeof window !== 'undefined' && window.LifeStyleNative ? 
 // Newest Android app version (android/version.properties versionCode). 2 = camera for the barcode scanner,
 // 3 = water & supplements widget, 4 = widget fixes (taps confirmed one by one, midnight refresh),
 // 5 = widget sizes (1x1 calories / weight, 2x2 water, 1x4 quick buttons) + 1x1 Food widget.
-export const NATIVE_LATEST = 5;
+export const NATIVE_LATEST = 6;
 export const nativeVersion = () => { try { return native && native.version ? native.version() : 0; } catch { return 0; } };
 // Opens in the phone's browser even from app version 1 (which can't download files itself).
 export const APK_URL = 'https://github.com/Why5XD/UltimateApp/raw/main/download/LifeStyle.apk';
@@ -26,6 +26,9 @@ export async function widgetSnapshot() {
   // the widget labels the change "· 4 weeks", so only send one that really is over the last 4 weeks
   const base = recent.length > 1 ? recent[0] : null;
   const change = last && base ? Math.round((last.kg - base.kg) * 10) / 10 : null;
+  // app 1.5+: when there are not 2 weigh-ins in 4 weeks, show the change since the weigh-in before ("· since last")
+  const prev = weights[weights.length - 2];
+  const changeLast = change == null && last && prev ? Math.round((last.kg - prev.kg) * 10) / 10 : null;
 
   const all = await db.all('workouts');
   const done = all.filter(w => w.finished).sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id);
@@ -57,7 +60,7 @@ export async function widgetSnapshot() {
     habits,
     kcal: { eaten: r(tot.kcal), goal: settings.kcal + (await dayBonus(t)).bonus }, // + half of what activities burned
     macros: { p: [r(tot.protein), settings.protein], c: [r(tot.carbs), settings.carbs], f: [r(tot.fat), settings.fat] },
-    weight: last ? { kg: last.kg, change, today: last.date === t, spark: (recent.length > 1 ? recent : weights.slice(-12)).map(w => w.kg) } : null,
+    weight: last ? { kg: last.kg, change, changeLast, today: last.date === t, spark: (recent.length > 1 ? recent : weights.slice(-12)).map(w => w.kg) } : null,
     next: nextOut,
     week: {
       days: week, goal: settings.kcal, workouts: weekW.length,

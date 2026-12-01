@@ -203,9 +203,12 @@ final class Widgets {
             v.setTextViewText(R.id.change_flat, small ? "Weigh in" : "Tap to weigh in");
         } else {
             v.setTextViewText(R.id.kg, String.format(Locale.UK, "%.1f", kg));
+            // "change" really spans the last 4 weeks; otherwise the page sends "changeLast" (since the weigh-in before)
             double ch = w.optDouble("change", Double.NaN);
+            String span = " kg · 4 weeks";
+            if (Double.isNaN(ch)) { ch = w.optDouble("changeLast", Double.NaN); span = " kg · since last"; }
             boolean show = !Double.isNaN(ch) && Math.abs(ch) >= 0.05;
-            String txt = show ? (ch < 0 ? "▼ " : "▲ ") + String.format(Locale.UK, "%.1f", Math.abs(ch)) + (small ? "" : " kg · 4 weeks") : (w.optBoolean("today") ? (small ? "today ✓" : "Weighed today") : (small ? "Weigh in" : "Tap to weigh in"));
+            String txt = show ? (ch < 0 ? "▼ " : "▲ ") + String.format(Locale.UK, "%.1f", Math.abs(ch)) + (small ? "" : span) : (w.optBoolean("today") ? (small ? "today ✓" : "Weighed today") : (small ? "Weigh in" : "Tap to weigh in"));
             boolean good = show && ch < 0;
             v.setViewVisibility(R.id.change_good, good ? View.VISIBLE : View.GONE);
             v.setViewVisibility(R.id.change_flat, good ? View.GONE : View.VISIBLE);
