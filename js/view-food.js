@@ -1,6 +1,6 @@
 // Food screen: daily calorie + macro tracking, food search, vitamins and minerals.
 import { h, add, db, fmt, num, today, addDays, niceDate, settings, sumNutrients, entryNutrients } from './core.js';
-import { data, searchFoods, searchShop, loadShop, foodName, foodAlt, fridaName, portionLabel, foodIconUrl } from './data.js';
+import { data, searchFoods, searchShop, loadShop, foodName, foodAlt, fridaName, portionLabel, foodIconUrl, amountText } from './data.js';
 import { sheet, bar, field, numInput, toast, header, ring } from './ui.js';
 import { refresh, state, openSettings } from './app.js';
 import { scanFood, foodForm, editOwnFood } from './scan.js';
@@ -63,7 +63,7 @@ export async function foodView(root) {
           const n = entryNutrients(e);
           return h('button', { class: 'row tap', onclick: () => amountSheet({ entry: e }) },
             icon(data.foodByKey.get(e.foodKey) || { en: e.name, group: '' }),
-            h('div', { class: 'grow' }, h('div', { class: 'nm' }, e.name), h('div', { class: 'muted small' }, `${fmt(e.grams)} g · protein ${fmt(n.protein || 0)} g`)),
+            h('div', { class: 'grow' }, h('div', { class: 'nm' }, e.name), h('div', { class: 'muted small' }, `${amountText(e, e.grams)} · protein ${fmt(n.protein || 0)} g`)),
             h('b', { class: 'num kc' }, fmt(n.kcal || 0), h('small', { class: 'muted' }, ' kcal')));
         }) : h('p', { class: 'muted small empty-meal' }, 'Nothing yet'));
     }));
@@ -100,13 +100,13 @@ export async function relogSheet(date = today(), startMeal = mealNow()) {
     const draw = () => { seg.replaceChildren(...MEALS.map(m => h('button', { class: m === meal ? 'on' : '', 'aria-pressed': m === meal ? 'true' : 'false', onclick: () => { meal = m; draw(); } }, m))); btn.textContent = `Add all to ${meal}`; };
     draw();
     btn.onclick = async () => {
-      for (const e of lastMeal) await db.put('foodLog', { date, meal, foodKey: e.foodKey, name: e.name, grams: e.grams, n: e.n });
+      for (const e of lastMeal) await db.put('foodLog', { date, meal, foodKey: e.foodKey, name: e.name, grams: e.grams, n: e.n, ...(e.unit ? { unit: e.unit } : {}) });
       close(); toast(`Added ${lastMeal.length} food${lastMeal.length === 1 ? '' : 's'} to ${meal}`); state.foodDate = date; refresh();
     };
     const kc = Math.round(sumNutrients(lastMeal).kcal || 0);
     add(b, h('p', { class: 'muted' }, `${all[0].meal}, ${niceDate(all[0].date).toLowerCase()} · ${fmt(kc)} kcal`),
       lastMeal.map(e => h('div', { class: 'row' }, icon(data.foodByKey.get(e.foodKey) || { en: e.name, group: '' }),
-        h('div', { class: 'grow' }, h('div', { class: 'nm' }, e.name), h('div', { class: 'muted small' }, `${fmt(e.grams)} g`)),
+        h('div', { class: 'grow' }, h('div', { class: 'nm' }, e.name), h('div', { class: 'muted small' }, amountText(e, e.grams))),
         h('b', { class: 'num kc' }, fmt(entryNutrients(e).kcal || 0)))),
       h('h3', {}, 'Add to'), seg, btn);
   });
@@ -131,23 +131,23 @@ function searchSheet(meal, date) {
     const kcalFor = (f, g) => fmt((f.n.kcal || 0) * g / 100);
     // A food row: tap = choose the amount. In Recent the round + adds last time's amount in one tap.
     const row = (f, grams) => {
-      const quick = grams ? h('button', { class: 'addq', 'aria-label': `Add ${foodName(f)}, ${fmt(grams)} g`, onclick: async e => {
+      const quick = grams ? h('button', { class: 'addq', 'aria-label': `Add ${foodName(f)}, ${amountText(f, grams)}`, onclick: async e => {
         e.stopPropagation();
         if (quick.classList.contains('added')) return; // already added (Undo is in the message)
         quick.classList.add('added');
-        const id = await db.put('foodLog', { date, meal, foodKey: f.key, name: foodName(f), grams, n: f.n });
+        const id = await db.put('foodLog', { date, meal, foodKey: f.key, name: foodName(f), grams, n: f.n, ...(f.perPortion ? { unit: 'portion' } : {}) });
         quick.classList.add('added'); quick.textContent = '✓';
-        toast(`Added ${foodName(f)} · ${fmt(grams)} g to ${meal}`, '', { label: 'Undo', fn: async () => { await db.del('foodLog', id); quick.classList.remove('added'); quick.textContent = '+'; refresh(); } });
+        toast(`Added ${foodName(f)} · ${amountText(f, grams)} to ${meal}`, '', { label: 'Undo', fn: async () => { await db.del('foodLog', id); quick.classList.remove('added'); quick.textContent = '+'; refresh(); } });
         refresh();
       } }, '+') : null;
       return h('div', { class: 'row food-row' },
         h('button', { class: 'row tap grow', onclick: () => amountSheet({ food: f, meal, date, grams, after: close }) },
           icon(f),
           h('div', { class: 'grow' }, h('div', { class: 'nm' }, foodName(f)),
-            h('div', { class: 'muted small' }, grams ? [f.brand, `${fmt(grams)} g · last time`].filter(Boolean).join(' · ')
+            h('div', { class: 'muted small' }, grams ? [f.brand, `${amountText(f, grams)} · last time`].filter(Boolean).join(' · ')
               : [f.brand || foodAlt(f), `P ${fmt(f.n.protein || 0, 1)} · C ${fmt(f.n.carbs || 0, 1)} · F ${fmt(f.n.fat || 0, 1)}`].filter(Boolean).join(' · '))),
           grams ? h('b', { class: 'num kc' }, kcalFor(f, grams), h('small', { class: 'muted' }, ' kcal'))
-            : h('b', { class: 'num kc' }, fmt(f.n.kcal || 0), h('small', { class: 'muted' }, ' /100 g'))),
+            : h('b', { class: 'num kc' }, fmt(f.n.kcal || 0), h('small', { class: 'muted' }, f.perPortion ? ' /portion' : ' /100 g'))),
         quick);
     };
     const createBtn = () => h('button', { class: 'add', onclick: () => foodForm({ start: { name: q.value.trim() } }, f => { draw(); if (f) amountSheet({ food: f, meal, date, after: close }); }) }, '+ Create my own food (type from the label)');
@@ -199,27 +199,32 @@ function searchSheet(meal, date) {
 function amountSheet({ food, entry, meal, date, grams, after }) {
   const f = food || data.foodByKey.get(entry.foodKey) || { en: entry.name, da: entry.name, n: entry.n, group: '' };
   const per = entry ? entry.n : f.n;
+  // chain items without a published weight are counted in portions (stored as grams = portions × 100)
+  const pp = !!(f.perPortion || (entry && entry.unit === 'portion'));
   sheet(entry ? 'Edit entry' : 'Amount', (b, close) => {
-    const g = numInput(entry ? entry.grams : grams || (f.portion ? f.portion.g : 100));
+    const start = entry ? entry.grams : grams || (f.portion ? f.portion.g : 100);
+    const g = numInput(pp ? fmt(start / 100, 2) : start);
     const out = h('div', { class: 'preview' });
     const upd = () => {
-      const k = Math.max(0, num(g.value)) / 100;
-      out.replaceChildren(...[['kcal', 'kcal', ''], ['protein', 'Protein', 'g'], ['carbs', 'Carbs', 'g'], ['fat', 'Fat', 'g']].map(([key, label, u]) => h('div', {}, h('b', {}, fmt((per[key] || 0) * k, key === 'kcal' ? 0 : 1) + u), h('span', {}, label))));
+      const k = Math.max(0, num(g.value)) / (pp ? 1 : 100);
+      out.replaceChildren(...[['kcal', 'kcal', ''], ['protein', 'Protein', 'g'], ['carbs', 'Carbs', 'g'], ['fat', 'Fat', 'g']].map(([key, label, u]) => h('div', {}, h('b', {}, per[key] == null ? '–' : fmt(per[key] * k, key === 'kcal' ? 0 : 1) + u), h('span', {}, label))));
     };
     g.addEventListener('input', upd);
     const save = async () => {
-      const grams = num(g.value);
-      if (!(grams >= 1 && grams <= 5000)) return toast('Enter an amount between 1 and 5000 g.', 'warn');
+      const v = num(g.value);
+      if (pp ? !(v >= 0.25 && v <= 20) : !(v >= 1 && v <= 5000)) return toast(pp ? 'Enter between ¼ and 20 portions.' : 'Enter an amount between 1 and 5000 g.', 'warn');
+      const grams = pp ? Math.round(v * 100) : v;
       if (entry) await db.put('foodLog', { ...entry, grams });
-      else await db.put('foodLog', { date, meal, foodKey: f.key, name: foodName(f), grams, n: per });
+      else await db.put('foodLog', { date, meal, foodKey: f.key, name: foodName(f), grams, n: per, ...(pp ? { unit: 'portion' } : {}) });
       close(); after && after(); if (!entry) toast(`Added to ${meal}`); refresh();
     };
     add(b, 
-      h('div', { class: 'row' }, icon(f), h('div', { class: 'grow' }, h('div', { class: 'nm' }, entry ? entry.name : foodName(f)), h('div', { class: 'muted small' }, `${fmt(per.kcal || 0)} kcal per 100 g`), f.n ? h('div', { class: 'muted small' }, 'Data: ' + fridaName(f)) : null,
+      h('div', { class: 'row' }, icon(f), h('div', { class: 'grow' }, h('div', { class: 'nm' }, entry ? entry.name : foodName(f)), h('div', { class: 'muted small' }, pp ? `${fmt(per.kcal || 0)} kcal per portion` : `${fmt(per.kcal || 0)} kcal per 100 g`), f.n ? h('div', { class: 'muted small' }, 'Data: ' + fridaName(f)) : null,
         // shop products come from volunteers: if the label says something else, save a corrected copy (found first next time)
         f.shop && !entry ? h('button', { class: 'link small', onclick: () => { close(); foodForm({ start: { name: f.en, brand: f.brand, per100g: { ...f.n }, pack: f.pack }, barcode: f.barcode, note: 'Fix any number that differs from the label (per 100 g), then save. Next time this barcode is scanned, your version is used.' }, row => { if (row) amountSheet({ food: row, meal, date }); }); } }, 'Numbers wrong? Save my own copy ›') : null)),
-      field('Amount (grams)', g),
-      h('div', { class: 'chips' }, f.portion ? h('button', { class: 'chip on', onclick: () => { g.value = f.portion.g; upd(); } }, portionLabel(f)) : null,
+      field(pp ? 'Amount (portions)' : 'Amount (grams)', g),
+      pp ? h('div', { class: 'chips' }, [[0.5, '½'], [1, '1'], [1.5, '1½'], [2, '2'], [3, '3']].map(([v, l]) => h('button', { class: 'chip' + (v === 1 ? ' on' : ''), onclick: () => { g.value = v; upd(); } }, `${l} ${v === 1 ? (settings.lang === 'da' ? f.portion?.da || 'portion' : f.portion?.en || 'portion') : 'portions'}`))) :
+      h('div', { class: 'chips' }, f.portion && f.portion.g ? h('button', { class: 'chip on', onclick: () => { g.value = f.portion.g; upd(); } }, portionLabel(f)) : null,
         f.pack ? [[0.5, '½ package'], [1, '1 package']].map(([k, label]) => h('button', { class: 'chip on', onclick: () => { g.value = Math.round(f.pack * k); upd(); } }, `${label} (${fmt(f.pack * k)} g)`)) : null,
         [50, 100, 150, 200, 250, 500].map(v => h('button', { class: 'chip', onclick: () => { g.value = v; upd(); } }, v + ' g'))),
       out,

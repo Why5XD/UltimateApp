@@ -1,0 +1,1835 @@
+{
+ "generated": "2026-12-01",
+ "items": [
+  {
+   "name_da": "Dürüm med kebab/shawarma (normal)",
+   "name_en": "Dürüm wrap with kebab/shawarma (regular)",
+   "place": "kebab shop",
+   "portion_label_da": "1 dürüm (normal)",
+   "portion_label_en": "1 dürüm wrap (regular)",
+   "portion_g": 451,
+   "kcal_per_portion": 955,
+   "protein_g": 52.3,
+   "carbs_g": 72.2,
+   "fat_g": 48.7,
+   "kcal_per_100g": 212,
+   "source_urls": [
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2025/energi-og-naeringsstofindhold-i-takeaway-maaltider-i-danmark.pdf",
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2024/sammensaetningen-af-takeaway-maaltider-i-danmark-final.pdf",
+    "https://www.dr.dk/nyheder/indland/ny-rapport-afsloerer-saa-mange-kalorier-er-der-i-din-takeaway"
+   ],
+   "confidence": "measured",
+   "note": "DTU 2022 sampling: 18 wraps from 6 shops, average 451 g (single wraps 360-568 g; shop averages 380-546 g, i.e. ~810-1160 kcal). Analysed 886 kJ/100 g (212 kcal) x 451 g = 3995 kJ = 955 kcal (DR: 956 kcal). Avg content: bread 188 g, kebab 172 g, veg 97 g, dressing ~4-6 %.",
+   "frida_id": 1638
+  },
+  {
+   "name_da": "Dürüm med kebab/shawarma (stor)",
+   "name_en": "Dürüm wrap with kebab/shawarma (large)",
+   "place": "kebab shop",
+   "portion_label_da": "1 stor dürüm",
+   "portion_label_en": "1 large dürüm wrap",
+   "portion_g": 600,
+   "kcal_per_portion": 1270,
+   "protein_g": 69.6,
+   "carbs_g": 96,
+   "fat_g": 64.8,
+   "kcal_per_100g": 212,
+   "source_urls": [
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2025/energi-og-naeringsstofindhold-i-takeaway-maaltider-i-danmark.pdf",
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2024/sammensaetningen-af-takeaway-maaltider-i-danmark-final.pdf"
+   ],
+   "confidence": "estimate",
+   "note": "Large/'maxi' size is not measured anywhere; DTU's biggest single dürüm weighed 568 g. Estimated as ~600 g at the DTU-analysed 212 kcal/100 g (= 4/3 of a normal dürüm). Weigh it once if you eat it often."
+  },
+  {
+   "name_da": "Dürüm med kyllingeshawarma",
+   "name_en": "Dürüm wrap with chicken shawarma",
+   "place": "kebab shop",
+   "portion_label_da": "1 dürüm (normal)",
+   "portion_label_en": "1 dürüm wrap (regular)",
+   "portion_g": 451,
+   "kcal_per_portion": 809,
+   "protein_g": 56.1,
+   "carbs_g": 67.0,
+   "fat_g": 34.6,
+   "kcal_per_100g": 179,
+   "source_urls": [
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2024/sammensaetningen-af-takeaway-maaltider-i-danmark-final.pdf",
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2025/energi-og-naeringsstofindhold-i-takeaway-maaltider-i-danmark.pdf"
+   ],
+   "confidence": "estimate",
+   "note": "DTU-measured kebab dürüm (451 g, 955 kcal) with its 172 g kebab meat (270 kcal/100 g, analysed) swapped for chicken shawarma meat (~185 kcal/100 g, est.). About 150 kcal lighter; no Danish measurement of chicken shawarma exists."
+  },
+  {
+   "name_da": "Pitabrød med kebab/shawarma",
+   "name_en": "Pita sandwich with kebab/shawarma",
+   "place": "kebab shop",
+   "portion_label_da": "1 pita",
+   "portion_label_en": "1 pita sandwich",
+   "portion_g": 388,
+   "kcal_per_portion": 860,
+   "protein_g": 41.9,
+   "carbs_g": 77.6,
+   "fat_g": 40.7,
+   "kcal_per_100g": 222,
+   "source_urls": [
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2025/energi-og-naeringsstofindhold-i-takeaway-maaltider-i-danmark.pdf",
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2024/sammensaetningen-af-takeaway-maaltider-i-danmark-final.pdf",
+    "https://www.dr.dk/nyheder/indland/ny-rapport-afsloerer-saa-mange-kalorier-er-der-i-din-takeaway"
+   ],
+   "confidence": "measured",
+   "note": "DTU 2022: 24 pitas from 7 shops, average 388 g (single 287-496 g; shop averages 302-478 g, i.e. ~670-1060 kcal). Analysed 928 kJ/100 g (222 kcal) -> 860 kcal (DR: 860). Avg content: bread 181 g, kebab 113 g, veg 71 g, dressing 8-11 % (~35 g).",
+   "frida_id": 1633
+  },
+  {
+   "name_da": "Pitabrød med kyllingeshawarma",
+   "name_en": "Pita sandwich with chicken shawarma",
+   "place": "kebab shop",
+   "portion_label_da": "1 pita",
+   "portion_label_en": "1 pita sandwich",
+   "portion_g": 388,
+   "kcal_per_portion": 765,
+   "protein_g": 44.4,
+   "carbs_g": 74.2,
+   "fat_g": 31.5,
+   "kcal_per_100g": 197,
+   "source_urls": [
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2024/sammensaetningen-af-takeaway-maaltider-i-danmark-final.pdf",
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2025/energi-og-naeringsstofindhold-i-takeaway-maaltider-i-danmark.pdf",
+    "https://frida.fooddata.dk/"
+   ],
+   "confidence": "estimate",
+   "note": "DTU-measured kebab pita (388 g, 860 kcal) with its 113 g kebab meat swapped for chicken shawarma meat (~185 kcal/100 g, est.). Frida 1634 'Pita sandwich with chicken' (165 kcal/100 g, older analysis) x 388 g = 640 kcal, so ~640-770 kcal is the likely range.",
+   "frida_id": 1634
+  },
+  {
+   "name_da": "Pitabrød med falafel",
+   "name_en": "Pita sandwich with falafel",
+   "place": "kebab shop",
+   "portion_label_da": "1 pita",
+   "portion_label_en": "1 pita sandwich",
+   "portion_g": 373,
+   "kcal_per_portion": 886,
+   "protein_g": 22.4,
+   "carbs_g": 100.7,
+   "fat_g": 40.3,
+   "kcal_per_100g": 238,
+   "source_urls": [
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2025/energi-og-naeringsstofindhold-i-takeaway-maaltider-i-danmark.pdf",
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2024/sammensaetningen-af-takeaway-maaltider-i-danmark-final.pdf",
+    "https://www.dr.dk/nyheder/indland/ny-rapport-afsloerer-saa-mange-kalorier-er-der-i-din-takeaway"
+   ],
+   "confidence": "measured",
+   "note": "DTU 2022: 24 pitas from 7 shops, average 373 g (233-497 g). Analysed 994 kJ/100 g (238 kcal) -> 886 kcal (DR: 884). Avg content: bread 180 g, falafel 88 g (~4 balls), veg 68 g, dressing 11-17 % (~50 g). Falafel is NOT lighter than kebab here.",
+   "frida_id": 1636
+  },
+  {
+   "name_da": "Dürüm med falafel",
+   "name_en": "Dürüm wrap with falafel",
+   "place": "kebab shop",
+   "portion_label_da": "1 dürüm (normal)",
+   "portion_label_en": "1 dürüm wrap (regular)",
+   "portion_g": 425,
+   "kcal_per_portion": 856,
+   "protein_g": 27.7,
+   "carbs_g": 112.2,
+   "fat_g": 33.0,
+   "kcal_per_100g": 201,
+   "source_urls": [
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2024/sammensaetningen-af-takeaway-maaltider-i-danmark-final.pdf",
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2025/energi-og-naeringsstofindhold-i-takeaway-maaltider-i-danmark.pdf"
+   ],
+   "confidence": "estimate",
+   "note": "Not measured. DTU dürüm bread (188 g) + ~100 g falafel (~5 balls, est. 330 kcal/100 g fried) + 97 g veg + 40 g dressing."
+  },
+  {
+   "name_da": "Kebabmix (kebab med pommes frites og dressing), normal",
+   "name_en": "Kebab mix (kebab with fries and dressing), regular",
+   "place": "kebab shop",
+   "portion_label_da": "1 portion kebabmix",
+   "portion_label_en": "1 kebab mix box",
+   "portion_g": 403,
+   "kcal_per_portion": 1161,
+   "protein_g": 46.9,
+   "carbs_g": 91.0,
+   "fat_g": 65.3,
+   "kcal_per_100g": 288,
+   "source_urls": [
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2025/energi-og-naeringsstofindhold-i-takeaway-maaltider-i-danmark.pdf",
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2024/sammensaetningen-af-takeaway-maaltider-i-danmark-final.pdf",
+    "https://www.dr.dk/nyheder/indland/ny-rapport-afsloerer-saa-mange-kalorier-er-der-i-din-takeaway"
+   ],
+   "confidence": "measured",
+   "note": "DTU 2022: 44 portions from 6 shops: kebab avg 169 g (78-419 g!) + fries avg 199 g (130-309 g) = 373 g (262-629 g); DTU 2025 adds 35 g dressing -> 403 g, 4857 kJ = 1161 kcal. BUT the 2022 meals came with on average 93 g dressing/dip (+ a small salad in most) - with all of it eaten, ~1300-1350 kcal. Macros = sum of analysed parts. Frida 1643 (294 kcal/100 g) agrees.",
+   "frida_id": 1643
+  },
+  {
+   "name_da": "Kebabmix, lille",
+   "name_en": "Kebab mix, small",
+   "place": "kebab shop",
+   "portion_label_da": "1 lille kebabmix",
+   "portion_label_en": "1 small kebab mix",
+   "portion_g": 300,
+   "kcal_per_portion": 869,
+   "protein_g": 33.7,
+   "carbs_g": 68.7,
+   "fat_g": 49.2,
+   "kcal_per_100g": 290,
+   "source_urls": [
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2024/sammensaetningen-af-takeaway-maaltider-i-danmark-final.pdf",
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2025/energi-og-naeringsstofindhold-i-takeaway-maaltider-i-danmark.pdf"
+   ],
+   "confidence": "estimate",
+   "note": "Small size not measured. ~120 g kebab + 150 g fries + 30 g dressing at DTU-analysed densities (DTU's lightest normal portions were ~260-300 g)."
+  },
+  {
+   "name_da": "Kebabmix, stor",
+   "name_en": "Kebab mix, large",
+   "place": "kebab shop",
+   "portion_label_da": "1 stor kebabmix",
+   "portion_label_en": "1 large kebab mix",
+   "portion_g": 580,
+   "kcal_per_portion": 1669,
+   "protein_g": 68.8,
+   "carbs_g": 128.7,
+   "fat_g": 94.2,
+   "kcal_per_100g": 288,
+   "source_urls": [
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2024/sammensaetningen-af-takeaway-maaltider-i-danmark-final.pdf",
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2025/energi-og-naeringsstofindhold-i-takeaway-maaltider-i-danmark.pdf"
+   ],
+   "confidence": "estimate",
+   "note": "Large size not measured. ~250 g kebab + 280 g fries + 50 g dressing (DTU's biggest single portion was 629 g without dressing)."
+  },
+  {
+   "name_da": "Shawarma-tallerken/menu med pommes frites, salat og dressing",
+   "name_en": "Shawarma plate with fries, salad and dressing",
+   "place": "kebab shop",
+   "portion_label_da": "1 tallerken",
+   "portion_label_en": "1 plate",
+   "portion_g": 521,
+   "kcal_per_portion": 1195,
+   "protein_g": 48.1,
+   "carbs_g": 94.1,
+   "fat_g": 66.7,
+   "kcal_per_100g": 229,
+   "source_urls": [
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2024/sammensaetningen-af-takeaway-maaltider-i-danmark-final.pdf",
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2025/energi-og-naeringsstofindhold-i-takeaway-maaltider-i-danmark.pdf"
+   ],
+   "confidence": "estimate",
+   "note": "Built from DTU-measured kebab-mix parts: kebab 169 g + fries 199 g + salad 93 g (DTU avg) + 60 g garlic dressing."
+  },
+  {
+   "name_da": "Shawarma-tallerken med ris, salat og dressing",
+   "name_en": "Shawarma plate with rice, salad and dressing",
+   "place": "kebab shop",
+   "portion_label_da": "1 tallerken",
+   "portion_label_en": "1 plate",
+   "portion_g": 605,
+   "kcal_per_portion": 1114,
+   "protein_g": 50.0,
+   "carbs_g": 124.0,
+   "fat_g": 44.0,
+   "kcal_per_100g": 184,
+   "source_urls": [
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2024/sammensaetningen-af-takeaway-maaltider-i-danmark-final.pdf",
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2025/energi-og-naeringsstofindhold-i-takeaway-maaltider-i-danmark.pdf"
+   ],
+   "confidence": "estimate",
+   "note": "Kebab 169 g (DTU avg in kebab mix) + rice 283 g (DTU avg takeaway rice portion, 174 kcal/100 g analysed) + salad 93 g + 60 g garlic dressing."
+  },
+  {
+   "name_da": "Shawarma-/kebabkød alene",
+   "name_en": "Shawarma/kebab meat only",
+   "place": "kebab shop",
+   "portion_label_da": "1 portion kød (som i kebabmix)",
+   "portion_label_en": "1 portion of meat (as in kebab mix)",
+   "portion_g": 169,
+   "kcal_per_portion": 456,
+   "protein_g": 38.5,
+   "carbs_g": 8.4,
+   "fat_g": 29.1,
+   "kcal_per_100g": 270,
+   "source_urls": [
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2024/sammensaetningen-af-takeaway-maaltider-i-danmark-final.pdf",
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2025/energi-og-naeringsstofindhold-i-takeaway-maaltider-i-danmark.pdf"
+   ],
+   "confidence": "measured",
+   "note": "DTU 2022: meat in kebab mix averaged 169 g; analysed 1129 kJ/100 g (270 kcal; Frida 1974 'Shawarma kebab meat, takeaway' 271).",
+   "frida_id": 1974
+  },
+  {
+   "name_da": "Hvidløgsdressing, ekstra bøtte",
+   "name_en": "Garlic dressing, extra tub",
+   "place": "kebab shop",
+   "portion_label_da": "1 bøtte (ca. 50 g)",
+   "portion_label_en": "1 tub (~50 g)",
+   "portion_g": 50,
+   "kcal_per_portion": 126,
+   "protein_g": 0.7,
+   "carbs_g": 5.2,
+   "fat_g": 11.4,
+   "kcal_per_100g": 252,
+   "source_urls": [
+    "https://frida.fooddata.dk/",
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2024/sammensaetningen-af-takeaway-maaltider-i-danmark-final.pdf"
+   ],
+   "confidence": "estimate",
+   "note": "Frida 1954 garlic dressing 252 kcal/100 g x ~50 g. DTU found 93 g dressing/dip on average with a kebab mix; inside a dürüm only ~25 g, in a pita ~35 g.",
+   "frida_id": 1954
+  },
+  {
+   "name_da": "Hvidløgsdressing i en dürüm/pita",
+   "name_en": "Garlic dressing inside a dürüm/pita",
+   "place": "kebab shop",
+   "portion_label_da": "mængden i 1 dürüm (ca. 25 g)",
+   "portion_label_en": "amount in 1 wrap (~25 g)",
+   "portion_g": 25,
+   "kcal_per_portion": 63,
+   "protein_g": 0.3,
+   "carbs_g": 2.6,
+   "fat_g": 5.7,
+   "kcal_per_100g": 252,
+   "source_urls": [
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2024/sammensaetningen-af-takeaway-maaltider-i-danmark-final.pdf",
+    "https://frida.fooddata.dk/"
+   ],
+   "confidence": "measured",
+   "note": "DTU 2022: dressing was 4-6 % of a dürüm (~25 g) and 8-11 % of a kebab pita (~35 g); Frida 252 kcal/100 g. Already included in the dürüm/pita values.",
+   "frida_id": 1954
+  },
+  {
+   "name_da": "Pizza Margherita (pizzeria, normal)",
+   "name_en": "Pizza Margherita (pizzeria, regular)",
+   "place": "pizzeria",
+   "portion_label_da": "1 hel pizza (normal, ca. 28-30 cm)",
+   "portion_label_en": "1 whole pizza (regular, ~28-30 cm)",
+   "portion_g": 349,
+   "kcal_per_portion": 1109,
+   "protein_g": 50.3,
+   "carbs_g": 122.2,
+   "fat_g": 45.0,
+   "kcal_per_100g": 318,
+   "source_urls": [
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2025/energi-og-naeringsstofindhold-i-takeaway-maaltider-i-danmark.pdf",
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2024/sammensaetningen-af-takeaway-maaltider-i-danmark-final.pdf",
+    "https://www.dr.dk/nyheder/indland/ny-rapport-afsloerer-saa-mange-kalorier-er-der-i-din-takeaway"
+   ],
+   "confidence": "measured",
+   "note": "DTU 2022: 8 pizzerias, average 349 g (single pizzas 248-486 g). Analysed 1329 kJ/100 g -> 1109 kcal. Diameter not stated by DTU; a normal Danish pizzeria pizza is ~28-30 cm.",
+   "frida_id": 1646
+  },
+  {
+   "name_da": "Pizza Margherita - 1 stykke",
+   "name_en": "Pizza Margherita - 1 slice",
+   "place": "pizzeria",
+   "portion_label_da": "1 stykke (1/8 af en normal pizza)",
+   "portion_label_en": "1 slice (1/8 of a regular pizza)",
+   "portion_g": 44,
+   "kcal_per_portion": 139,
+   "protein_g": 6.3,
+   "carbs_g": 15.3,
+   "fat_g": 5.6,
+   "kcal_per_100g": 318,
+   "source_urls": [
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2025/energi-og-naeringsstofindhold-i-takeaway-maaltider-i-danmark.pdf",
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2024/sammensaetningen-af-takeaway-maaltider-i-danmark-final.pdf"
+   ],
+   "confidence": "measured",
+   "note": "1/8 of the DTU-measured whole pizza (349 g). If the pizza was cut in 6, log 1.33 slices.",
+   "frida_id": 1646
+  },
+  {
+   "name_da": "Pizza med pepperoni (pizzeria, normal)",
+   "name_en": "Pepperoni pizza (pizzeria, regular)",
+   "place": "pizzeria",
+   "portion_label_da": "1 hel pizza (normal, ca. 28-30 cm)",
+   "portion_label_en": "1 whole pizza (regular, ~28-30 cm)",
+   "portion_g": 365,
+   "kcal_per_portion": 1172,
+   "protein_g": 47.5,
+   "carbs_g": 124.1,
+   "fat_g": 52.2,
+   "kcal_per_100g": 321,
+   "source_urls": [
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2025/energi-og-naeringsstofindhold-i-takeaway-maaltider-i-danmark.pdf",
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2024/sammensaetningen-af-takeaway-maaltider-i-danmark-final.pdf",
+    "https://www.dr.dk/nyheder/indland/ny-rapport-afsloerer-saa-mange-kalorier-er-der-i-din-takeaway"
+   ],
+   "confidence": "measured",
+   "note": "DTU 2022: 8 pizzerias, average 365 g (single pizzas 312-464 g). Analysed 1343 kJ/100 g -> 1172 kcal. Diameter not stated by DTU; a normal Danish pizzeria pizza is ~28-30 cm.",
+   "frida_id": 1648
+  },
+  {
+   "name_da": "Pizza med pepperoni - 1 stykke",
+   "name_en": "Pepperoni pizza - 1 slice",
+   "place": "pizzeria",
+   "portion_label_da": "1 stykke (1/8 af en normal pizza)",
+   "portion_label_en": "1 slice (1/8 of a regular pizza)",
+   "portion_g": 46,
+   "kcal_per_portion": 146,
+   "protein_g": 5.9,
+   "carbs_g": 15.5,
+   "fat_g": 6.5,
+   "kcal_per_100g": 321,
+   "source_urls": [
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2025/energi-og-naeringsstofindhold-i-takeaway-maaltider-i-danmark.pdf",
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2024/sammensaetningen-af-takeaway-maaltider-i-danmark-final.pdf"
+   ],
+   "confidence": "measured",
+   "note": "1/8 of the DTU-measured whole pizza (365 g). If the pizza was cut in 6, log 1.33 slices.",
+   "frida_id": 1648
+  },
+  {
+   "name_da": "Pizza Hawaii, skinke og ananas (pizzeria, normal)",
+   "name_en": "Hawaii pizza, ham and pineapple (pizzeria, regular)",
+   "place": "pizzeria",
+   "portion_label_da": "1 hel pizza (normal, ca. 28-30 cm)",
+   "portion_label_en": "1 whole pizza (regular, ~28-30 cm)",
+   "portion_g": 470,
+   "kcal_per_portion": 1211,
+   "protein_g": 52.6,
+   "carbs_g": 145.7,
+   "fat_g": 44.2,
+   "kcal_per_100g": 258,
+   "source_urls": [
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2025/energi-og-naeringsstofindhold-i-takeaway-maaltider-i-danmark.pdf",
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2024/sammensaetningen-af-takeaway-maaltider-i-danmark-final.pdf",
+    "https://www.dr.dk/nyheder/indland/ny-rapport-afsloerer-saa-mange-kalorier-er-der-i-din-takeaway"
+   ],
+   "confidence": "measured",
+   "note": "DTU 2022: 8 pizzerias, average 470 g (single pizzas 356-549 g). Analysed 1078 kJ/100 g -> 1211 kcal. Diameter not stated by DTU; a normal Danish pizzeria pizza is ~28-30 cm.",
+   "frida_id": 1970
+  },
+  {
+   "name_da": "Pizza Hawaii, skinke og ananas - 1 stykke",
+   "name_en": "Hawaii pizza, ham and pineapple - 1 slice",
+   "place": "pizzeria",
+   "portion_label_da": "1 stykke (1/8 af en normal pizza)",
+   "portion_label_en": "1 slice (1/8 of a regular pizza)",
+   "portion_g": 59,
+   "kcal_per_portion": 151,
+   "protein_g": 6.6,
+   "carbs_g": 18.2,
+   "fat_g": 5.5,
+   "kcal_per_100g": 258,
+   "source_urls": [
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2025/energi-og-naeringsstofindhold-i-takeaway-maaltider-i-danmark.pdf",
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2024/sammensaetningen-af-takeaway-maaltider-i-danmark-final.pdf"
+   ],
+   "confidence": "measured",
+   "note": "1/8 of the DTU-measured whole pizza (470 g). If the pizza was cut in 6, log 1.33 slices.",
+   "frida_id": 1970
+  },
+  {
+   "name_da": "Kebabpizza med salat og dressing (pizzeria, normal)",
+   "name_en": "Kebab pizza with salad and dressing (pizzeria, regular)",
+   "place": "pizzeria",
+   "portion_label_da": "1 hel pizza (normal, ca. 28-30 cm)",
+   "portion_label_en": "1 whole pizza (regular, ~28-30 cm)",
+   "portion_g": 635,
+   "kcal_per_portion": 1600,
+   "protein_g": 69.2,
+   "carbs_g": 139.7,
+   "fat_g": 81.9,
+   "kcal_per_100g": 252,
+   "source_urls": [
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2025/energi-og-naeringsstofindhold-i-takeaway-maaltider-i-danmark.pdf",
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2024/sammensaetningen-af-takeaway-maaltider-i-danmark-final.pdf",
+    "https://www.dr.dk/nyheder/indland/ny-rapport-afsloerer-saa-mange-kalorier-er-der-i-din-takeaway"
+   ],
+   "confidence": "measured",
+   "note": "DTU 2022: 8 pizzerias, average 635 g (single pizzas 480-752 g). Analysed 1054 kJ/100 g -> 1600 kcal. Diameter not stated by DTU; a normal Danish pizzeria pizza is ~28-30 cm.",
+   "frida_id": 1971
+  },
+  {
+   "name_da": "Kebabpizza med salat og dressing - 1 stykke",
+   "name_en": "Kebab pizza with salad and dressing - 1 slice",
+   "place": "pizzeria",
+   "portion_label_da": "1 stykke (1/8 af en normal pizza)",
+   "portion_label_en": "1 slice (1/8 of a regular pizza)",
+   "portion_g": 79,
+   "kcal_per_portion": 200,
+   "protein_g": 8.7,
+   "carbs_g": 17.5,
+   "fat_g": 10.2,
+   "kcal_per_100g": 252,
+   "source_urls": [
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2025/energi-og-naeringsstofindhold-i-takeaway-maaltider-i-danmark.pdf",
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2024/sammensaetningen-af-takeaway-maaltider-i-danmark-final.pdf"
+   ],
+   "confidence": "measured",
+   "note": "1/8 of the DTU-measured whole pizza (635 g). If the pizza was cut in 6, log 1.33 slices.",
+   "frida_id": 1971
+  },
+  {
+   "name_da": "Familiepizza Margherita",
+   "name_en": "Family-size pizza Margherita",
+   "place": "pizzeria",
+   "portion_label_da": "1 hel familiepizza",
+   "portion_label_en": "1 whole family pizza",
+   "portion_g": 1050,
+   "kcal_per_portion": 3326,
+   "protein_g": 151.2,
+   "carbs_g": 367.5,
+   "fat_g": 135.5,
+   "kcal_per_100g": 317,
+   "source_urls": [
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2025/energi-og-naeringsstofindhold-i-takeaway-maaltider-i-danmark.pdf"
+   ],
+   "confidence": "estimate",
+   "note": "No measurement found. Danish family pizzas vary a lot (often ~3 regular pizzas, 40x60 cm or 45-50 cm round); estimated as 3 x the DTU regular Margherita. Better: log slices (1 family slice ~ 1.5 regular slices) or weigh."
+  },
+  {
+   "name_da": "Pizzasnegl (bager)",
+   "name_en": "Pizza scroll (bakery 'pizzasnegl')",
+   "place": "bakery / kiosk",
+   "portion_label_da": "1 stk (ca. 100 g)",
+   "portion_label_en": "1 piece (~100 g)",
+   "portion_g": 100,
+   "kcal_per_portion": 260,
+   "protein_g": 10,
+   "carbs_g": 30,
+   "fat_g": 11,
+   "kcal_per_100g": 260,
+   "source_urls": [
+    "https://www.matoppskrift.no/kalorier-i-pizzasnurrer-3",
+    "https://www.matoppskrift.no/ingrediens-utvidet/grandiosa-pizzasnurrer"
+   ],
+   "confidence": "estimate",
+   "note": "Not in Frida. Norwegian 'pizzasnurrer' 219-247 kcal/100 g; Danish bakery ones are usually bigger and cheesier, so ~260 kcal/100 g x ~100 g (weights 80-130 g)."
+  },
+  {
+   "name_da": "Burger med oksekød (burgerbar)",
+   "name_en": "Beef burger (Danish burger bar)",
+   "place": "burger bar",
+   "portion_label_da": "1 burger",
+   "portion_label_en": "1 burger",
+   "portion_g": 303,
+   "kcal_per_portion": 689,
+   "protein_g": 35.5,
+   "carbs_g": 54.5,
+   "fat_g": 35.8,
+   "kcal_per_100g": 227,
+   "source_urls": [
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2025/energi-og-naeringsstofindhold-i-takeaway-maaltider-i-danmark.pdf",
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2024/sammensaetningen-af-takeaway-maaltider-i-danmark-final.pdf",
+    "https://www.dr.dk/nyheder/indland/ny-rapport-afsloerer-saa-mange-kalorier-er-der-i-din-takeaway"
+   ],
+   "confidence": "measured",
+   "note": "DTU 2022: 32 burgers from 8 burger bars, average 303 g (211-392 g). Analysed 953 kJ/100 g -> 689 kcal (DR: 693). Beef patty avg ~95-100 g.",
+   "frida_id": 1616
+  },
+  {
+   "name_da": "Cheeseburger (burgerbar)",
+   "name_en": "Cheeseburger (Danish burger bar)",
+   "place": "burger bar",
+   "portion_label_da": "1 burger",
+   "portion_label_en": "1 burger",
+   "portion_g": 291,
+   "kcal_per_portion": 667,
+   "protein_g": 33.5,
+   "carbs_g": 52.4,
+   "fat_g": 34.3,
+   "kcal_per_100g": 229,
+   "source_urls": [
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2025/energi-og-naeringsstofindhold-i-takeaway-maaltider-i-danmark.pdf",
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2024/sammensaetningen-af-takeaway-maaltider-i-danmark-final.pdf",
+    "https://www.dr.dk/nyheder/indland/ny-rapport-afsloerer-saa-mange-kalorier-er-der-i-din-takeaway"
+   ],
+   "confidence": "measured",
+   "note": "DTU 2022: 62 burgers from 8 burger bars, average 291 g (226-363 g). 958 kJ/100 g -> 667 kcal. Beef 94 g, cheese 19-29 g.",
+   "frida_id": 1619
+  },
+  {
+   "name_da": "Kyllingeburger med ost (burgerbar)",
+   "name_en": "Chicken burger with cheese (Danish burger bar)",
+   "place": "burger bar",
+   "portion_label_da": "1 burger",
+   "portion_label_en": "1 burger",
+   "portion_g": 297,
+   "kcal_per_portion": 707,
+   "protein_g": 26.7,
+   "carbs_g": 65.3,
+   "fat_g": 36.8,
+   "kcal_per_100g": 238,
+   "source_urls": [
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2025/energi-og-naeringsstofindhold-i-takeaway-maaltider-i-danmark.pdf",
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2024/sammensaetningen-af-takeaway-maaltider-i-danmark-final.pdf",
+    "https://www.dr.dk/nyheder/indland/ny-rapport-afsloerer-saa-mange-kalorier-er-der-i-din-takeaway"
+   ],
+   "confidence": "measured",
+   "note": "DTU 2022: 24 burgers from 6 burger bars, average 297 g (188-366 g). Breaded chicken. 996 kJ/100 g -> 706 kcal (DR: 717).",
+   "frida_id": 1621
+  },
+  {
+   "name_da": "Dobbelt bacon-cheeseburger (burgerbar)",
+   "name_en": "Double bacon cheeseburger (Danish burger bar)",
+   "place": "burger bar",
+   "portion_label_da": "1 burger",
+   "portion_label_en": "1 burger",
+   "portion_g": 478,
+   "kcal_per_portion": 1148,
+   "protein_g": 77.0,
+   "carbs_g": 66.9,
+   "fat_g": 63.6,
+   "kcal_per_100g": 240,
+   "source_urls": [
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2025/energi-og-naeringsstofindhold-i-takeaway-maaltider-i-danmark.pdf",
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2024/sammensaetningen-af-takeaway-maaltider-i-danmark-final.pdf",
+    "https://www.dr.dk/nyheder/indland/ny-rapport-afsloerer-saa-mange-kalorier-er-der-i-din-takeaway"
+   ],
+   "confidence": "measured",
+   "note": "DTU 2022: 20 burgers from 8 burger bars, average 478 g (368-630 g). Beef 189 g + bacon 23 g. 1004 kJ/100 g -> 1148 kcal.",
+   "frida_id": 1620
+  },
+  {
+   "name_da": "Burger med lille pommes frites og ketchup (burgerbar-menu)",
+   "name_en": "Burger with small fries and ketchup (burger bar meal)",
+   "place": "burger bar",
+   "portion_label_da": "1 burger + 1 lille pommes frites",
+   "portion_label_en": "1 burger + 1 small fries",
+   "portion_g": 573,
+   "kcal_per_portion": 1421,
+   "protein_g": 45.8,
+   "carbs_g": 154.4,
+   "fat_g": 65.6,
+   "kcal_per_100g": 248,
+   "source_urls": [
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2025/energi-og-naeringsstofindhold-i-takeaway-maaltider-i-danmark.pdf",
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2024/sammensaetningen-af-takeaway-maaltider-i-danmark-final.pdf"
+   ],
+   "confidence": "measured",
+   "note": "Sum of two DTU-measured portions: beef burger 303 g (689 kcal) + small fries 243 g with 27 g ketchup (732 kcal). No drink."
+  },
+  {
+   "name_da": "Pommes frites, lille (grillbar) med ketchup",
+   "name_en": "French fries, small (grill/burger bar) with ketchup",
+   "place": "burger bar / grill bar",
+   "portion_label_da": "1 lille portion + ketchup",
+   "portion_label_en": "1 small portion + ketchup",
+   "portion_g": 270,
+   "kcal_per_portion": 732,
+   "protein_g": 10.4,
+   "carbs_g": 99.9,
+   "fat_g": 29.7,
+   "kcal_per_100g": 271,
+   "source_urls": [
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2025/energi-og-naeringsstofindhold-i-takeaway-maaltider-i-danmark.pdf",
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2024/sammensaetningen-af-takeaway-maaltider-i-danmark-final.pdf",
+    "https://www.dr.dk/nyheder/indland/ny-rapport-afsloerer-saa-mange-kalorier-er-der-i-din-takeaway"
+   ],
+   "confidence": "measured",
+   "note": "DTU 2022: small fries averaged 243 g (167-376 g!) + 27 g ketchup = 732 kcal. Fries alone 243 g x 288 kcal/100 g = ~700 kcal. 'Small' at one bar was often bigger than 'large' at another.",
+   "frida_id": 1209
+  },
+  {
+   "name_da": "Pommes frites, mellem (grillbar)",
+   "name_en": "French fries, medium (grill/burger bar)",
+   "place": "burger bar / grill bar",
+   "portion_label_da": "1 mellem portion (uden dip)",
+   "portion_label_en": "1 medium portion (no dip)",
+   "portion_g": 282,
+   "kcal_per_portion": 814,
+   "protein_g": 11.3,
+   "carbs_g": 110.0,
+   "fat_g": 33.8,
+   "kcal_per_100g": 288,
+   "source_urls": [
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2024/sammensaetningen-af-takeaway-maaltider-i-danmark-final.pdf",
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2025/energi-og-naeringsstofindhold-i-takeaway-maaltider-i-danmark.pdf"
+   ],
+   "confidence": "estimate",
+   "note": "Medium not measured; midway between DTU small (243 g) and large (321 g) at the analysed 288 kcal/100 g.",
+   "frida_id": 1209
+  },
+  {
+   "name_da": "Pommes frites, stor (grillbar) med ketchup",
+   "name_en": "French fries, large (grill/burger bar) with ketchup",
+   "place": "burger bar / grill bar",
+   "portion_label_da": "1 stor portion + ketchup",
+   "portion_label_en": "1 large portion + ketchup",
+   "portion_g": 366,
+   "kcal_per_portion": 978,
+   "protein_g": 14.1,
+   "carbs_g": 135.4,
+   "fat_g": 40.3,
+   "kcal_per_100g": 267,
+   "source_urls": [
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2025/energi-og-naeringsstofindhold-i-takeaway-maaltider-i-danmark.pdf",
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2024/sammensaetningen-af-takeaway-maaltider-i-danmark-final.pdf",
+    "https://www.dr.dk/nyheder/indland/ny-rapport-afsloerer-saa-mange-kalorier-er-der-i-din-takeaway"
+   ],
+   "confidence": "measured",
+   "note": "DTU 2022: large fries averaged 321 g (214-410 g) + 45 g ketchup = 978 kcal. Fries alone ~925 kcal.",
+   "frida_id": 1209
+  },
+  {
+   "name_da": "Pommes frites i et grill-/kebabmåltid",
+   "name_en": "French fries in a grill/kebab meal",
+   "place": "burger bar / grill bar",
+   "portion_label_da": "portionen i et måltid (ca. 200 g)",
+   "portion_label_en": "the fries in a meal (~200 g)",
+   "portion_g": 199,
+   "kcal_per_portion": 574,
+   "protein_g": 8.0,
+   "carbs_g": 77.6,
+   "fat_g": 23.9,
+   "kcal_per_100g": 288,
+   "source_urls": [
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2024/sammensaetningen-af-takeaway-maaltider-i-danmark-final.pdf",
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2025/energi-og-naeringsstofindhold-i-takeaway-maaltider-i-danmark.pdf"
+   ],
+   "confidence": "measured",
+   "note": "DTU 2022: fries with kebab mix / half grilled chicken averaged 199 g (130-309 g); analysed 288 kcal/100 g (Frida 1209: 302).",
+   "frida_id": 1209
+  },
+  {
+   "name_da": "Remoulade, bøtte",
+   "name_en": "Remoulade, tub",
+   "place": "grill bar / pølsevogn",
+   "portion_label_da": "1 bøtte (ca. 55 g)",
+   "portion_label_en": "1 tub (~55 g)",
+   "portion_g": 55,
+   "kcal_per_portion": 164,
+   "protein_g": 0.4,
+   "carbs_g": 8.1,
+   "fat_g": 14.4,
+   "kcal_per_100g": 299,
+   "source_urls": [
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2025/energi-og-naeringsstofindhold-i-takeaway-maaltider-i-danmark.pdf",
+    "https://frida.fooddata.dk/"
+   ],
+   "confidence": "measured",
+   "note": "Portion weight 55 g = the remoulade with a grill meal used by DTU 2025 (from DTU's 2013 portion-size report); Frida 1968 299 kcal/100 g.",
+   "frida_id": 1968
+  },
+  {
+   "name_da": "Ketchup til pommes frites",
+   "name_en": "Ketchup with fries",
+   "place": "grill bar",
+   "portion_label_da": "1 portion (ca. 27 g)",
+   "portion_label_en": "1 portion (~27 g)",
+   "portion_g": 27,
+   "kcal_per_portion": 31,
+   "protein_g": 0.7,
+   "carbs_g": 5.1,
+   "fat_g": 0.6,
+   "kcal_per_100g": 114,
+   "source_urls": [
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2025/energi-og-naeringsstofindhold-i-takeaway-maaltider-i-danmark.pdf",
+    "https://frida.fooddata.dk/"
+   ],
+   "confidence": "measured",
+   "note": "DTU 2025: 27 g ketchup with small fries, 45 g with large; Frida 1262 114 kcal/100 g.",
+   "frida_id": 1262
+  },
+  {
+   "name_da": "½ grillkylling med pommes frites og remoulade",
+   "name_en": "Half grilled chicken with fries and remoulade",
+   "place": "grill bar",
+   "portion_label_da": "1 portion (spist uden ben)",
+   "portion_label_en": "1 portion (eaten, without bones)",
+   "portion_g": 501,
+   "kcal_per_portion": 1228,
+   "protein_g": 79.7,
+   "carbs_g": 83.7,
+   "fat_g": 62.2,
+   "kcal_per_100g": 245,
+   "source_urls": [
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2025/energi-og-naeringsstofindhold-i-takeaway-maaltider-i-danmark.pdf",
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2024/sammensaetningen-af-takeaway-maaltider-i-danmark-final.pdf",
+    "https://www.dr.dk/nyheder/indland/ny-rapport-afsloerer-saa-mange-kalorier-er-der-i-din-takeaway"
+   ],
+   "confidence": "measured",
+   "note": "DTU 2022: chicken meat without bones avg 247 g (30 % of the bought weight is bone) + fries 199 g + remoulade 55 g = 1228 kcal (DR: 1218).",
+   "frida_id": 1644
+  },
+  {
+   "name_da": "Fransk hotdog med dressing",
+   "name_en": "French hotdog with dressing",
+   "place": "pølsevogn / petrol station / 7-Eleven",
+   "portion_label_da": "1 fransk hotdog",
+   "portion_label_en": "1 French hotdog",
+   "portion_g": 170,
+   "kcal_per_portion": 494,
+   "protein_g": 17.2,
+   "carbs_g": 42.5,
+   "fat_g": 27.2,
+   "kcal_per_100g": 290,
+   "source_urls": [
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2025/energi-og-naeringsstofindhold-i-takeaway-maaltider-i-danmark.pdf",
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2024/sammensaetningen-af-takeaway-maaltider-i-danmark-final.pdf",
+    "https://www.dr.dk/nyheder/indland/ny-rapport-afsloerer-saa-mange-kalorier-er-der-i-din-takeaway"
+   ],
+   "confidence": "measured",
+   "note": "DTU 2022: 52 hotdogs, mostly from petrol stations/kiosks (incl. 7-Eleven-type chains), avg 170 g (138-288 g): bread 74 g, sausage 66 g, dressing ~30 g. 1214 kJ/100 g -> 494 kcal (DR: 500). Frida 1640: 288 kcal/100 g.",
+   "frida_id": 1640
+  },
+  {
+   "name_da": "Ristet hotdog med det hele",
+   "name_en": "Danish hotdog 'with everything' (fried sausage, remoulade, ketchup, mustard, fried + raw onion, pickles)",
+   "place": "pølsevogn",
+   "portion_label_da": "1 hotdog",
+   "portion_label_en": "1 hotdog",
+   "portion_g": 198,
+   "kcal_per_portion": 474,
+   "protein_g": 15.5,
+   "carbs_g": 34.6,
+   "fat_g": 29.4,
+   "kcal_per_100g": 239,
+   "source_urls": [
+    "https://frida.fooddata.dk/",
+    "https://www.arise-app.com/dish/Danish-Hot-Dog-(Ristet-P%C3%B8lse)"
+   ],
+   "confidence": "estimate",
+   "note": "Built from Frida parts: bun 45 g, fried sausage 70 g (DTU French-hotdog sausage avg 66 g), remoulade 20 g, ketchup 15 g, mustard 10 g, fried onions 8 g, raw onion 10 g, pickled cucumber 20 g. Frida 1641 'Hotdog, fast food' 256 kcal/100 g x 200 g = 512 kcal; app-user data says ~570. Range 450-580.",
+   "frida_id": 1641
+  },
+  {
+   "name_da": "Rød pølse i brød med ketchup og sennep",
+   "name_en": "Red hotdog sausage (boiled) in a bun with ketchup and mustard",
+   "place": "pølsevogn",
+   "portion_label_da": "1 hotdog",
+   "portion_label_en": "1 hotdog",
+   "portion_g": 140,
+   "kcal_per_portion": 330,
+   "protein_g": 13.8,
+   "carbs_g": 29.5,
+   "fat_g": 16.9,
+   "kcal_per_100g": 236,
+   "source_urls": [
+    "https://frida.fooddata.dk/"
+   ],
+   "confidence": "estimate",
+   "note": "Frida parts: bun 45 g, boiled sausage 70 g (Frida 1093), ketchup 15 g, mustard 10 g. Add ~60 kcal for remoulade, ~45 kcal for fried onions."
+  },
+  {
+   "name_da": "Pølse med brød (ristet pølse, brød ved siden af)",
+   "name_en": "Sausage with bread on the side (fried sausage, bun, ketchup, mustard)",
+   "place": "pølsevogn",
+   "portion_label_da": "1 pølse + 1 brød",
+   "portion_label_en": "1 sausage + 1 bun",
+   "portion_g": 140,
+   "kcal_per_portion": 352,
+   "protein_g": 14.7,
+   "carbs_g": 26.5,
+   "fat_g": 20.3,
+   "kcal_per_100g": 251,
+   "source_urls": [
+    "https://frida.fooddata.dk/"
+   ],
+   "confidence": "estimate",
+   "note": "Frida parts: bun 45 g, fried sausage 70 g (Frida 1192, 292 kcal/100 g), ketchup 15 g, mustard 10 g."
+  },
+  {
+   "name_da": "Pølsemix med pommes frites",
+   "name_en": "Sausage mix with fries ('pølsemix')",
+   "place": "pølsevogn / grill bar",
+   "portion_label_da": "1 portion (2 pølser + pommes frites)",
+   "portion_label_en": "1 portion (2 sausages + fries)",
+   "portion_g": 340,
+   "kcal_per_portion": 1098,
+   "protein_g": 27.2,
+   "carbs_g": 91.5,
+   "fat_g": 67.7,
+   "kcal_per_100g": 323,
+   "source_urls": [
+    "https://frida.fooddata.dk/",
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2024/sammensaetningen-af-takeaway-maaltider-i-danmark-final.pdf"
+   ],
+   "confidence": "estimate",
+   "note": "Frida 1642 pølsemix 323 kcal/100 g (analysed) x ~340 g (2 sausages ~140 g + fries ~200 g as in DTU grill meals). Dip not included.",
+   "frida_id": 1642
+  },
+  {
+   "name_da": "Sushimenu, 16 stk",
+   "name_en": "Sushi box, 16 pieces",
+   "place": "sushi restaurant",
+   "portion_label_da": "1 menu (16 stk)",
+   "portion_label_en": "1 box (16 pieces)",
+   "portion_g": 431,
+   "kcal_per_portion": 774,
+   "protein_g": 28.4,
+   "carbs_g": 99.1,
+   "fat_g": 27.6,
+   "kcal_per_100g": 180,
+   "source_urls": [
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2025/energi-og-naeringsstofindhold-i-takeaway-maaltider-i-danmark.pdf",
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2024/sammensaetningen-af-takeaway-maaltider-i-danmark-final.pdf",
+    "https://www.dr.dk/nyheder/indland/ny-rapport-afsloerer-saa-mange-kalorier-er-der-i-din-takeaway"
+   ],
+   "confidence": "measured",
+   "note": "DTU 2022: typical one-person menu from analysis of 238 Danish menus: 2 salmon nigiri, 2 shrimp nigiri, 4 California, 4 Alaska (salmon/cream cheese), 4 crispy ebi (fried shrimp) maki. Avg 431 g (375-465 g), 752 kJ/100 g -> 774 kcal. Soy, wasabi, ginger not included.",
+   "frida_id": 1975
+  },
+  {
+   "name_da": "Sushimenu, 8 stk",
+   "name_en": "Sushi box, 8 pieces",
+   "place": "sushi restaurant",
+   "portion_label_da": "1 menu (8 stk)",
+   "portion_label_en": "1 box (8 pieces)",
+   "portion_g": 216,
+   "kcal_per_portion": 387,
+   "protein_g": 14.2,
+   "carbs_g": 49.6,
+   "fat_g": 13.8,
+   "kcal_per_100g": 180,
+   "source_urls": [
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2025/energi-og-naeringsstofindhold-i-takeaway-maaltider-i-danmark.pdf",
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2024/sammensaetningen-af-takeaway-maaltider-i-danmark-final.pdf"
+   ],
+   "confidence": "measured",
+   "note": "8/16 of the DTU-measured 16-piece menu (avg 26.9 g/piece, 180 kcal/100 g).",
+   "frida_id": 1975
+  },
+  {
+   "name_da": "Sushimenu, 12 stk",
+   "name_en": "Sushi box, 12 pieces",
+   "place": "sushi restaurant",
+   "portion_label_da": "1 menu (12 stk)",
+   "portion_label_en": "1 box (12 pieces)",
+   "portion_g": 323,
+   "kcal_per_portion": 581,
+   "protein_g": 21.3,
+   "carbs_g": 74.3,
+   "fat_g": 20.7,
+   "kcal_per_100g": 180,
+   "source_urls": [
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2025/energi-og-naeringsstofindhold-i-takeaway-maaltider-i-danmark.pdf",
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2024/sammensaetningen-af-takeaway-maaltider-i-danmark-final.pdf"
+   ],
+   "confidence": "measured",
+   "note": "12/16 of the DTU-measured 16-piece menu (avg 26.9 g/piece, 180 kcal/100 g).",
+   "frida_id": 1975
+  },
+  {
+   "name_da": "Nigiri med laks, 1 stk",
+   "name_en": "Salmon nigiri, 1 piece",
+   "place": "sushi restaurant",
+   "portion_label_da": "1 stk",
+   "portion_label_en": "1 piece",
+   "portion_g": 35,
+   "kcal_per_portion": 55,
+   "protein_g": null,
+   "carbs_g": null,
+   "fat_g": null,
+   "kcal_per_100g": 157,
+   "source_urls": [
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2024/sammensaetningen-af-takeaway-maaltider-i-danmark-final.pdf",
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2025/energi-og-naeringsstofindhold-i-takeaway-maaltider-i-danmark.pdf"
+   ],
+   "confidence": "estimate",
+   "note": "DTU 2022: avg 35.0 g/piece (28-47 g). Weight measured; kcal split between piece types estimated so 2+2+4+4+4 pieces add up to the measured 774 kcal menu."
+  },
+  {
+   "name_da": "Nigiri med reje, 1 stk",
+   "name_en": "Shrimp nigiri, 1 piece",
+   "place": "sushi restaurant",
+   "portion_label_da": "1 stk",
+   "portion_label_en": "1 piece",
+   "portion_g": 28,
+   "kcal_per_portion": 43,
+   "protein_g": null,
+   "carbs_g": null,
+   "fat_g": null,
+   "kcal_per_100g": 152,
+   "source_urls": [
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2024/sammensaetningen-af-takeaway-maaltider-i-danmark-final.pdf",
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2025/energi-og-naeringsstofindhold-i-takeaway-maaltider-i-danmark.pdf"
+   ],
+   "confidence": "estimate",
+   "note": "DTU 2022: avg 28.3 g/piece (23-36 g). Weight measured; kcal split between piece types estimated so 2+2+4+4+4 pieces add up to the measured 774 kcal menu."
+  },
+  {
+   "name_da": "Maki California (inside-out), 1 stk",
+   "name_en": "California roll (inside-out), 1 piece",
+   "place": "sushi restaurant",
+   "portion_label_da": "1 stk",
+   "portion_label_en": "1 piece",
+   "portion_g": 27,
+   "kcal_per_portion": 44,
+   "protein_g": null,
+   "carbs_g": null,
+   "fat_g": null,
+   "kcal_per_100g": 165,
+   "source_urls": [
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2024/sammensaetningen-af-takeaway-maaltider-i-danmark-final.pdf",
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2025/energi-og-naeringsstofindhold-i-takeaway-maaltider-i-danmark.pdf"
+   ],
+   "confidence": "estimate",
+   "note": "DTU 2022: avg 26.6 g/piece (surimi, avocado, cucumber). Weight measured; kcal split between piece types estimated so 2+2+4+4+4 pieces add up to the measured 774 kcal menu."
+  },
+  {
+   "name_da": "Maki Alaska (laks, flødeost), 1 stk",
+   "name_en": "Alaska roll (salmon, cream cheese), 1 piece",
+   "place": "sushi restaurant",
+   "portion_label_da": "1 stk",
+   "portion_label_en": "1 piece",
+   "portion_g": 26,
+   "kcal_per_portion": 48,
+   "protein_g": null,
+   "carbs_g": null,
+   "fat_g": null,
+   "kcal_per_100g": 184,
+   "source_urls": [
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2024/sammensaetningen-af-takeaway-maaltider-i-danmark-final.pdf",
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2025/energi-og-naeringsstofindhold-i-takeaway-maaltider-i-danmark.pdf"
+   ],
+   "confidence": "estimate",
+   "note": "DTU 2022: avg 26.1 g/piece. Weight measured; kcal split between piece types estimated so 2+2+4+4+4 pieces add up to the measured 774 kcal menu."
+  },
+  {
+   "name_da": "Crispy ebi maki (friturestegt reje, chilimayo), 1 stk",
+   "name_en": "Crispy ebi roll (tempura shrimp, chili mayo), 1 piece",
+   "place": "sushi restaurant",
+   "portion_label_da": "1 stk",
+   "portion_label_en": "1 piece",
+   "portion_g": 24,
+   "kcal_per_portion": 53,
+   "protein_g": null,
+   "carbs_g": null,
+   "fat_g": null,
+   "kcal_per_100g": 218,
+   "source_urls": [
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2024/sammensaetningen-af-takeaway-maaltider-i-danmark-final.pdf",
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2025/energi-og-naeringsstofindhold-i-takeaway-maaltider-i-danmark.pdf"
+   ],
+   "confidence": "estimate",
+   "note": "DTU 2022: avg 24.3 g/piece; tempura + chili mayo make it the richest piece. Weight measured; kcal split between piece types estimated so 2+2+4+4+4 pieces add up to the measured 774 kcal menu."
+  },
+  {
+   "name_da": "Friturestegt sushirulle (tempura/hot roll), 1 stk",
+   "name_en": "Deep-fried sushi roll (tempura/'hot roll'), 1 piece",
+   "place": "sushi restaurant",
+   "portion_label_da": "1 stk",
+   "portion_label_en": "1 piece",
+   "portion_g": 35,
+   "kcal_per_portion": 95,
+   "protein_g": null,
+   "carbs_g": null,
+   "fat_g": null,
+   "kcal_per_100g": 271,
+   "source_urls": [
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2024/sammensaetningen-af-takeaway-maaltider-i-danmark-final.pdf"
+   ],
+   "confidence": "estimate",
+   "note": "Not measured; whole roll battered and fried, usually with sauce. ~35 g at ~270 kcal/100 g (fried batter + mayo-type sauce)."
+  },
+  {
+   "name_da": "Hosomaki (lille rulle med laks/agurk), 1 stk",
+   "name_en": "Hosomaki (thin roll, salmon/cucumber), 1 piece",
+   "place": "sushi restaurant",
+   "portion_label_da": "1 stk",
+   "portion_label_en": "1 piece",
+   "portion_g": 15,
+   "kcal_per_portion": 23,
+   "protein_g": null,
+   "carbs_g": null,
+   "fat_g": null,
+   "kcal_per_100g": 153,
+   "source_urls": [
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2024/sammensaetningen-af-takeaway-maaltider-i-danmark-final.pdf"
+   ],
+   "confidence": "estimate",
+   "note": "Not measured; small 6-cut roll ~15 g/piece at ~150 kcal/100 g."
+  },
+  {
+   "name_da": "Tangsalat (wakame)",
+   "name_en": "Seaweed salad (wakame)",
+   "place": "sushi restaurant",
+   "portion_label_da": "1 bæger",
+   "portion_label_en": "1 tub",
+   "portion_g": 166,
+   "kcal_per_portion": 135,
+   "protein_g": 2.3,
+   "carbs_g": 19.9,
+   "fat_g": 3.8,
+   "kcal_per_100g": 82,
+   "source_urls": [
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2025/energi-og-naeringsstofindhold-i-takeaway-maaltider-i-danmark.pdf",
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2024/sammensaetningen-af-takeaway-maaltider-i-danmark-final.pdf",
+    "https://www.dr.dk/nyheder/indland/ny-rapport-afsloerer-saa-mange-kalorier-er-der-i-din-takeaway"
+   ],
+   "confidence": "measured",
+   "note": "DTU 2022: 19 tubs from 8 shops, avg 166 g (118-285 g); 341 kJ/100 g -> 135 kcal.",
+   "frida_id": 1976
+  },
+  {
+   "name_da": "Poke bowl med laks",
+   "name_en": "Poke bowl with salmon",
+   "place": "poke / sushi restaurant",
+   "portion_label_da": "1 bowl",
+   "portion_label_en": "1 bowl",
+   "portion_g": 500,
+   "kcal_per_portion": 750,
+   "protein_g": 32,
+   "carbs_g": 85,
+   "fat_g": 30,
+   "kcal_per_100g": 150,
+   "source_urls": [
+    "https://food.dtu.dk/"
+   ],
+   "confidence": "estimate",
+   "note": "No Danish measurement found. Typical build: sushi rice 200 g (~300 kcal), raw salmon 100 g (~200), avocado 40 g, edamame 30 g, veg 80 g, spicy mayo 25 g (~110) + soy/sesame dressing. Range ~550 (no mayo, half rice) to 950 kcal."
+  },
+  {
+   "name_da": "Butter chicken med ris (takeaway)",
+   "name_en": "Butter chicken with rice (takeaway)",
+   "place": "Indian takeaway",
+   "portion_label_da": "1 portion",
+   "portion_label_en": "1 portion",
+   "portion_g": 743,
+   "kcal_per_portion": 1364,
+   "protein_g": 61.9,
+   "carbs_g": 135.1,
+   "fat_g": 61.9,
+   "kcal_per_100g": 184,
+   "source_urls": [
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2025/energi-og-naeringsstofindhold-i-takeaway-maaltider-i-danmark.pdf",
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2024/sammensaetningen-af-takeaway-maaltider-i-danmark-final.pdf",
+    "https://www.dr.dk/nyheder/indland/ny-rapport-afsloerer-saa-mange-kalorier-er-der-i-din-takeaway"
+   ],
+   "confidence": "measured",
+   "note": "DTU 2022: butter chicken 460 g + rice 283 g; 1364 kcal (DR: 1363). Naan not included.",
+   "frida_id": 1977
+  },
+  {
+   "name_da": "Pad thai med rejer (takeaway)",
+   "name_en": "Pad Thai with shrimp (takeaway)",
+   "place": "Thai takeaway",
+   "portion_label_da": "1 portion",
+   "portion_label_en": "1 portion",
+   "portion_g": 540,
+   "kcal_per_portion": 912,
+   "protein_g": 30.8,
+   "carbs_g": 124.2,
+   "fat_g": 29.7,
+   "kcal_per_100g": 169,
+   "source_urls": [
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2025/energi-og-naeringsstofindhold-i-takeaway-maaltider-i-danmark.pdf",
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2024/sammensaetningen-af-takeaway-maaltider-i-danmark-final.pdf",
+    "https://www.dr.dk/nyheder/indland/ny-rapport-afsloerer-saa-mange-kalorier-er-der-i-din-takeaway"
+   ],
+   "confidence": "measured",
+   "note": "DTU 2022: avg 540 g (278-760 g); 707 kJ/100 g -> 912 kcal.",
+   "frida_id": 1979
+  },
+  {
+   "name_da": "Kylling i rød karry med ris (takeaway)",
+   "name_en": "Red chicken curry with rice (takeaway)",
+   "place": "Thai takeaway",
+   "portion_label_da": "1 portion",
+   "portion_label_en": "1 portion",
+   "portion_g": 848,
+   "kcal_per_portion": 1264,
+   "protein_g": 59.1,
+   "carbs_g": 141.1,
+   "fat_g": 48.1,
+   "kcal_per_100g": 149,
+   "source_urls": [
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2025/energi-og-naeringsstofindhold-i-takeaway-maaltider-i-danmark.pdf",
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2024/sammensaetningen-af-takeaway-maaltider-i-danmark-final.pdf",
+    "https://www.dr.dk/nyheder/indland/ny-rapport-afsloerer-saa-mange-kalorier-er-der-i-din-takeaway"
+   ],
+   "confidence": "measured",
+   "note": "DTU 2022: curry 566 g + rice 282 g; 1264 kcal. Salt ~15 g per portion.",
+   "frida_id": 1980
+  },
+  {
+   "name_da": "Wokret med oksekød og ris (takeaway)",
+   "name_en": "Stir-fried beef with rice (takeaway)",
+   "place": "Thai/Chinese takeaway",
+   "portion_label_da": "1 portion",
+   "portion_label_en": "1 portion",
+   "portion_g": 841,
+   "kcal_per_portion": 1198,
+   "protein_g": 57.7,
+   "carbs_g": 151.9,
+   "fat_g": 37.4,
+   "kcal_per_100g": 142,
+   "source_urls": [
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2025/energi-og-naeringsstofindhold-i-takeaway-maaltider-i-danmark.pdf",
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2024/sammensaetningen-af-takeaway-maaltider-i-danmark-final.pdf",
+    "https://www.dr.dk/nyheder/indland/ny-rapport-afsloerer-saa-mange-kalorier-er-der-i-din-takeaway"
+   ],
+   "confidence": "measured",
+   "note": "DTU 2022: stir-fry 524 g + rice 317 g; 1198 kcal.",
+   "frida_id": 1981
+  },
+  {
+   "name_da": "Forårsruller med grøntsager og sød chilisauce",
+   "name_en": "Vegetable spring rolls with sweet chili sauce",
+   "place": "Asian takeaway",
+   "portion_label_da": "1 portion (3-8 ruller)",
+   "portion_label_en": "1 portion (3-8 rolls)",
+   "portion_g": 144,
+   "kcal_per_portion": 374,
+   "protein_g": 4.8,
+   "carbs_g": 55.7,
+   "fat_g": 13.9,
+   "kcal_per_100g": 259,
+   "source_urls": [
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2025/energi-og-naeringsstofindhold-i-takeaway-maaltider-i-danmark.pdf",
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2024/sammensaetningen-af-takeaway-maaltider-i-danmark-final.pdf",
+    "https://www.dr.dk/nyheder/indland/ny-rapport-afsloerer-saa-mange-kalorier-er-der-i-din-takeaway"
+   ],
+   "confidence": "measured",
+   "note": "DTU 2022: rolls 105 g + 39 g sweet chili sauce; 374 kcal.",
+   "frida_id": 1972
+  },
+  {
+   "name_da": "Sandwich med kylling, bacon og dressing (takeaway)",
+   "name_en": "Chicken & bacon sandwich with dressing (takeaway)",
+   "place": "sandwich bar / café",
+   "portion_label_da": "1 sandwich",
+   "portion_label_en": "1 sandwich",
+   "portion_g": 414,
+   "kcal_per_portion": 826,
+   "protein_g": 48.0,
+   "carbs_g": 86.9,
+   "fat_g": 31.1,
+   "kcal_per_100g": 200,
+   "source_urls": [
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2025/energi-og-naeringsstofindhold-i-takeaway-maaltider-i-danmark.pdf",
+    "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2024/sammensaetningen-af-takeaway-maaltider-i-danmark-final.pdf",
+    "https://www.dr.dk/nyheder/indland/ny-rapport-afsloerer-saa-mange-kalorier-er-der-i-din-takeaway"
+   ],
+   "confidence": "measured",
+   "note": "DTU 2022: avg 414 g (326-615 g); 836 kJ/100 g -> 826 kcal.",
+   "frida_id": 1623
+  },
+  {
+   "name_da": "MAX Original",
+   "name_en": "MAX Original burger",
+   "place": "MAX Burgers",
+   "portion_label_da": "1 portion",
+   "portion_label_en": "1 portion",
+   "portion_g": 225,
+   "kcal_per_portion": 539,
+   "protein_g": 23.2,
+   "carbs_g": 35.9,
+   "fat_g": 33.4,
+   "kcal_per_100g": 240,
+   "source_urls": [
+    "https://www.max.dk/mad/naringsvardien/"
+   ],
+   "confidence": "official",
+   "note": "MAX Denmark nutrition table (max.dk, read Dec 2026)."
+  },
+  {
+   "name_da": "MAX Dobbelt Original",
+   "name_en": "MAX Double Original burger",
+   "place": "MAX Burgers",
+   "portion_label_da": "1 portion",
+   "portion_label_en": "1 portion",
+   "portion_g": 325,
+   "kcal_per_portion": 784,
+   "protein_g": 40.4,
+   "carbs_g": 40.8,
+   "fat_g": 50.9,
+   "kcal_per_100g": 241,
+   "source_urls": [
+    "https://www.max.dk/mad/naringsvardien/"
+   ],
+   "confidence": "official",
+   "note": "MAX Denmark nutrition table (max.dk, read Dec 2026)."
+  },
+  {
+   "name_da": "MAX Cheeseburger",
+   "name_en": "MAX Cheeseburger",
+   "place": "MAX Burgers",
+   "portion_label_da": "1 portion",
+   "portion_label_en": "1 portion",
+   "portion_g": 122,
+   "kcal_per_portion": 361,
+   "protein_g": 13.4,
+   "carbs_g": 23.7,
+   "fat_g": 22.8,
+   "kcal_per_100g": 295,
+   "source_urls": [
+    "https://www.max.dk/mad/naringsvardien/"
+   ],
+   "confidence": "official",
+   "note": "MAX Denmark nutrition table (max.dk, read Dec 2026)."
+  },
+  {
+   "name_da": "MAX Classic '68 Cheese",
+   "name_en": "MAX Classic '68 Cheese",
+   "place": "MAX Burgers",
+   "portion_label_da": "1 portion",
+   "portion_label_en": "1 portion",
+   "portion_g": 292,
+   "kcal_per_portion": 704,
+   "protein_g": 38.9,
+   "carbs_g": 37.6,
+   "fat_g": 43,
+   "kcal_per_100g": 241,
+   "source_urls": [
+    "https://www.max.dk/mad/naringsvardien/"
+   ],
+   "confidence": "official",
+   "note": "MAX Denmark nutrition table (max.dk, read Dec 2026)."
+  },
+  {
+   "name_da": "MAX Grand Chili Cheese",
+   "name_en": "MAX Grand Chili Cheese",
+   "place": "MAX Burgers",
+   "portion_label_da": "1 portion",
+   "portion_label_en": "1 portion",
+   "portion_g": 362,
+   "kcal_per_portion": 990,
+   "protein_g": 38,
+   "carbs_g": 62,
+   "fat_g": 65,
+   "kcal_per_100g": 273,
+   "source_urls": [
+    "https://www.max.dk/mad/naringsvardien/"
+   ],
+   "confidence": "official",
+   "note": "MAX Denmark nutrition table (max.dk, read Dec 2026)."
+  },
+  {
+   "name_da": "MAX Grilled Chicken Sandwich",
+   "name_en": "MAX Grilled Chicken Sandwich",
+   "place": "MAX Burgers",
+   "portion_label_da": "1 portion",
+   "portion_label_en": "1 portion",
+   "portion_g": 232,
+   "kcal_per_portion": 498,
+   "protein_g": 25.3,
+   "carbs_g": 36.2,
+   "fat_g": 27.1,
+   "kcal_per_100g": 215,
+   "source_urls": [
+    "https://www.max.dk/mad/naringsvardien/"
+   ],
+   "confidence": "official",
+   "note": "MAX Denmark nutrition table (max.dk, read Dec 2026)."
+  },
+  {
+   "name_da": "MAX Chicken Nuggets, 6 stk",
+   "name_en": "MAX Chicken Nuggets, 6 pieces",
+   "place": "MAX Burgers",
+   "portion_label_da": "1 portion",
+   "portion_label_en": "1 portion",
+   "portion_g": 120,
+   "kcal_per_portion": 283,
+   "protein_g": 16.6,
+   "carbs_g": 22,
+   "fat_g": 14.3,
+   "kcal_per_100g": 236,
+   "source_urls": [
+    "https://www.max.dk/mad/naringsvardien/"
+   ],
+   "confidence": "official",
+   "note": "MAX Denmark nutrition table (max.dk, read Dec 2026). Dip not included."
+  },
+  {
+   "name_da": "MAX Crispy fries, lille",
+   "name_en": "MAX Crispy fries, small",
+   "place": "MAX Burgers",
+   "portion_label_da": "1 portion",
+   "portion_label_en": "1 portion",
+   "portion_g": 55,
+   "kcal_per_portion": 172,
+   "protein_g": 1.9,
+   "carbs_g": 25.4,
+   "fat_g": 6.9,
+   "kcal_per_100g": 313,
+   "source_urls": [
+    "https://www.max.dk/mad/naringsvardien/"
+   ],
+   "confidence": "official",
+   "note": "MAX Denmark nutrition table (max.dk, read Dec 2026)."
+  },
+  {
+   "name_da": "MAX Crispy fries, mellem",
+   "name_en": "MAX Crispy fries, medium",
+   "place": "MAX Burgers",
+   "portion_label_da": "1 portion",
+   "portion_label_en": "1 portion",
+   "portion_g": 115,
+   "kcal_per_portion": 360,
+   "protein_g": 3.5,
+   "carbs_g": 53,
+   "fat_g": 14.5,
+   "kcal_per_100g": 313,
+   "source_urls": [
+    "https://www.max.dk/mad/naringsvardien/"
+   ],
+   "confidence": "official",
+   "note": "MAX Denmark nutrition table (max.dk, read Dec 2026)."
+  },
+  {
+   "name_da": "MAX Crispy fries, stor",
+   "name_en": "MAX Crispy fries, large",
+   "place": "MAX Burgers",
+   "portion_label_da": "1 portion",
+   "portion_label_en": "1 portion",
+   "portion_g": 165,
+   "kcal_per_portion": 517,
+   "protein_g": 5.0,
+   "carbs_g": 76.1,
+   "fat_g": 20.8,
+   "kcal_per_100g": 313,
+   "source_urls": [
+    "https://www.max.dk/mad/naringsvardien/"
+   ],
+   "confidence": "official",
+   "note": "MAX Denmark nutrition table (max.dk, read Dec 2026)."
+  },
+  {
+   "name_da": "McDonald's Big Mac",
+   "name_en": "McDonald's Big Mac",
+   "place": "McDonald's",
+   "portion_label_da": "1 stk/portion",
+   "portion_label_en": "1 item",
+   "portion_g": null,
+   "kcal_per_portion": 544,
+   "protein_g": null,
+   "carbs_g": null,
+   "fat_g": null,
+   "kcal_per_100g": null,
+   "source_urls": [
+    "https://coachguiden.no/ressurser/artikler/sunneste-fastfood",
+    "https://www.mcdonalds.com/dk/da-dk/meal/1-cheeseburger-menu.html",
+    "https://www.mcdonalds.com/dk/da-dk/meal/mcchicken-menu.html"
+   ],
+   "confidence": "official",
+   "note": "McDonald's Norway official nutrition calculator (July 2026) as quoted by coachguiden.no; the Danish site (mcdonalds.com/dk) blocked automated access. Nordic values match: DK official 'Cheeseburger Menu' (cheeseburger + medium fries + Coke Zero) = 632 kcal vs NO 306 + 327 = 633; DK 'McChicken Menu' 794 vs NO 463 + 327 = 790."
+  },
+  {
+   "name_da": "McDonald's Cheeseburger",
+   "name_en": "McDonald's Cheeseburger",
+   "place": "McDonald's",
+   "portion_label_da": "1 stk/portion",
+   "portion_label_en": "1 item",
+   "portion_g": null,
+   "kcal_per_portion": 306,
+   "protein_g": null,
+   "carbs_g": null,
+   "fat_g": null,
+   "kcal_per_100g": null,
+   "source_urls": [
+    "https://coachguiden.no/ressurser/artikler/sunneste-fastfood",
+    "https://www.mcdonalds.com/dk/da-dk/meal/1-cheeseburger-menu.html",
+    "https://www.mcdonalds.com/dk/da-dk/meal/mcchicken-menu.html"
+   ],
+   "confidence": "official",
+   "note": "McDonald's Norway official nutrition calculator (July 2026) as quoted by coachguiden.no; the Danish site (mcdonalds.com/dk) blocked automated access. Nordic values match: DK official 'Cheeseburger Menu' (cheeseburger + medium fries + Coke Zero) = 632 kcal vs NO 306 + 327 = 633; DK 'McChicken Menu' 794 vs NO 463 + 327 = 790."
+  },
+  {
+   "name_da": "McDonald's Hamburger",
+   "name_en": "McDonald's Hamburger",
+   "place": "McDonald's",
+   "portion_label_da": "1 stk/portion",
+   "portion_label_en": "1 item",
+   "portion_g": null,
+   "kcal_per_portion": 258,
+   "protein_g": null,
+   "carbs_g": null,
+   "fat_g": null,
+   "kcal_per_100g": null,
+   "source_urls": [
+    "https://coachguiden.no/ressurser/artikler/sunneste-fastfood",
+    "https://www.mcdonalds.com/dk/da-dk/meal/1-cheeseburger-menu.html",
+    "https://www.mcdonalds.com/dk/da-dk/meal/mcchicken-menu.html"
+   ],
+   "confidence": "official",
+   "note": "McDonald's Norway official nutrition calculator (July 2026) as quoted by coachguiden.no; the Danish site (mcdonalds.com/dk) blocked automated access. Nordic values match: DK official 'Cheeseburger Menu' (cheeseburger + medium fries + Coke Zero) = 632 kcal vs NO 306 + 327 = 633; DK 'McChicken Menu' 794 vs NO 463 + 327 = 790."
+  },
+  {
+   "name_da": "McDonald's McChicken",
+   "name_en": "McDonald's McChicken",
+   "place": "McDonald's",
+   "portion_label_da": "1 stk/portion",
+   "portion_label_en": "1 item",
+   "portion_g": null,
+   "kcal_per_portion": 463,
+   "protein_g": null,
+   "carbs_g": null,
+   "fat_g": null,
+   "kcal_per_100g": null,
+   "source_urls": [
+    "https://coachguiden.no/ressurser/artikler/sunneste-fastfood",
+    "https://www.mcdonalds.com/dk/da-dk/meal/1-cheeseburger-menu.html",
+    "https://www.mcdonalds.com/dk/da-dk/meal/mcchicken-menu.html"
+   ],
+   "confidence": "official",
+   "note": "McDonald's Norway official nutrition calculator (July 2026) as quoted by coachguiden.no; the Danish site (mcdonalds.com/dk) blocked automated access. Nordic values match: DK official 'Cheeseburger Menu' (cheeseburger + medium fries + Coke Zero) = 632 kcal vs NO 306 + 327 = 633; DK 'McChicken Menu' 794 vs NO 463 + 327 = 790."
+  },
+  {
+   "name_da": "McDonald's Chicken McNuggets, 6 stk",
+   "name_en": "McDonald's Chicken McNuggets, 6 pieces",
+   "place": "McDonald's",
+   "portion_label_da": "1 stk/portion",
+   "portion_label_en": "1 item",
+   "portion_g": null,
+   "kcal_per_portion": 275,
+   "protein_g": null,
+   "carbs_g": null,
+   "fat_g": null,
+   "kcal_per_100g": null,
+   "source_urls": [
+    "https://coachguiden.no/ressurser/artikler/sunneste-fastfood",
+    "https://www.mcdonalds.com/dk/da-dk/meal/1-cheeseburger-menu.html",
+    "https://www.mcdonalds.com/dk/da-dk/meal/mcchicken-menu.html"
+   ],
+   "confidence": "official",
+   "note": "McDonald's Norway official nutrition calculator (July 2026) as quoted by coachguiden.no; the Danish site (mcdonalds.com/dk) blocked automated access. Nordic values match: DK official 'Cheeseburger Menu' (cheeseburger + medium fries + Coke Zero) = 632 kcal vs NO 306 + 327 = 633; DK 'McChicken Menu' 794 vs NO 463 + 327 = 790."
+  },
+  {
+   "name_da": "McDonald's Pommes Frites, mellem",
+   "name_en": "McDonald's French fries, medium",
+   "place": "McDonald's",
+   "portion_label_da": "1 stk/portion",
+   "portion_label_en": "1 item",
+   "portion_g": null,
+   "kcal_per_portion": 327,
+   "protein_g": null,
+   "carbs_g": null,
+   "fat_g": null,
+   "kcal_per_100g": null,
+   "source_urls": [
+    "https://coachguiden.no/ressurser/artikler/sunneste-fastfood",
+    "https://www.mcdonalds.com/dk/da-dk/meal/1-cheeseburger-menu.html",
+    "https://www.mcdonalds.com/dk/da-dk/meal/mcchicken-menu.html"
+   ],
+   "confidence": "official",
+   "note": "McDonald's Norway official nutrition calculator (July 2026) as quoted by coachguiden.no; the Danish site (mcdonalds.com/dk) blocked automated access. Nordic values match: DK official 'Cheeseburger Menu' (cheeseburger + medium fries + Coke Zero) = 632 kcal vs NO 306 + 327 = 633; DK 'McChicken Menu' 794 vs NO 463 + 327 = 790."
+  },
+  {
+   "name_da": "McDonald's Filet-O-Fish",
+   "name_en": "McDonald's Filet-O-Fish",
+   "place": "McDonald's",
+   "portion_label_da": "1 stk/portion",
+   "portion_label_en": "1 item",
+   "portion_g": null,
+   "kcal_per_portion": 327,
+   "protein_g": null,
+   "carbs_g": null,
+   "fat_g": null,
+   "kcal_per_100g": null,
+   "source_urls": [
+    "https://coachguiden.no/ressurser/artikler/sunneste-fastfood",
+    "https://www.mcdonalds.com/dk/da-dk/meal/1-cheeseburger-menu.html",
+    "https://www.mcdonalds.com/dk/da-dk/meal/mcchicken-menu.html"
+   ],
+   "confidence": "official",
+   "note": "McDonald's Norway official nutrition calculator (July 2026) as quoted by coachguiden.no; the Danish site (mcdonalds.com/dk) blocked automated access. Nordic values match: DK official 'Cheeseburger Menu' (cheeseburger + medium fries + Coke Zero) = 632 kcal vs NO 306 + 327 = 633; DK 'McChicken Menu' 794 vs NO 463 + 327 = 790."
+  },
+  {
+   "name_da": "McDonald's McWrap Classic Chicken",
+   "name_en": "McDonald's McWrap Classic Chicken",
+   "place": "McDonald's",
+   "portion_label_da": "1 stk/portion",
+   "portion_label_en": "1 item",
+   "portion_g": null,
+   "kcal_per_portion": 484,
+   "protein_g": null,
+   "carbs_g": null,
+   "fat_g": null,
+   "kcal_per_100g": null,
+   "source_urls": [
+    "https://coachguiden.no/ressurser/artikler/sunneste-fastfood",
+    "https://www.mcdonalds.com/dk/da-dk/meal/1-cheeseburger-menu.html",
+    "https://www.mcdonalds.com/dk/da-dk/meal/mcchicken-menu.html"
+   ],
+   "confidence": "official",
+   "note": "McDonald's Norway official nutrition calculator (July 2026) as quoted by coachguiden.no; the Danish site (mcdonalds.com/dk) blocked automated access. Nordic values match: DK official 'Cheeseburger Menu' (cheeseburger + medium fries + Coke Zero) = 632 kcal vs NO 306 + 327 = 633; DK 'McChicken Menu' 794 vs NO 463 + 327 = 790."
+  },
+  {
+   "name_da": "McDonald's Chicken McNuggets, 9 stk",
+   "name_en": "McDonald's Chicken McNuggets, 9 pieces",
+   "place": "McDonald's",
+   "portion_label_da": "1 portion (9 stk)",
+   "portion_label_en": "1 portion (9 pieces)",
+   "portion_g": null,
+   "kcal_per_portion": 412,
+   "protein_g": null,
+   "carbs_g": null,
+   "fat_g": null,
+   "kcal_per_100g": null,
+   "source_urls": [
+    "https://coachguiden.no/ressurser/artikler/sunneste-fastfood"
+   ],
+   "confidence": "official",
+   "note": "Derived: 1.5 x the official 6-piece value (275 kcal). Dip not included (dips ~45-175 kcal)."
+  },
+  {
+   "name_da": "McDonald's Big Mac Menu (mellem pommes frites, Coca-Cola Zero)",
+   "name_en": "McDonald's Big Mac meal (medium fries, Coke Zero)",
+   "place": "McDonald's",
+   "portion_label_da": "1 menu",
+   "portion_label_en": "1 meal",
+   "portion_g": null,
+   "kcal_per_portion": 872,
+   "protein_g": null,
+   "carbs_g": null,
+   "fat_g": null,
+   "kcal_per_100g": null,
+   "source_urls": [
+    "https://coachguiden.no/ressurser/artikler/sunneste-fastfood",
+    "https://www.mcdonalds.com/dk/da-dk/meal/home-alone-meal-big-mac.html"
+   ],
+   "confidence": "official",
+   "note": "Derived: Big Mac 544 + medium fries 327 + Coke Zero ~1. With a regular 0.4 l Coca-Cola add ~170 kcal. DK official 'Home Alone' Big Mac meal (large fries + large Coke Zero) = 997 kcal."
+  },
+  {
+   "name_da": "McDonald's Cheeseburger Menu (mellem pommes frites, Coca-Cola Zero)",
+   "name_en": "McDonald's Cheeseburger meal (medium fries, Coke Zero)",
+   "place": "McDonald's",
+   "portion_label_da": "1 menu",
+   "portion_label_en": "1 meal",
+   "portion_g": null,
+   "kcal_per_portion": 632,
+   "protein_g": null,
+   "carbs_g": null,
+   "fat_g": null,
+   "kcal_per_100g": null,
+   "source_urls": [
+    "https://www.mcdonalds.com/dk/da-dk/meal/1-cheeseburger-menu.html"
+   ],
+   "confidence": "official",
+   "note": "McDonald's Denmark official meal page: 2652 kJ / 632 kcal."
+  },
+  {
+   "name_da": "McDonald's McChicken Menu (mellem pommes frites, Coca-Cola Zero)",
+   "name_en": "McDonald's McChicken meal (medium fries, Coke Zero)",
+   "place": "McDonald's",
+   "portion_label_da": "1 menu",
+   "portion_label_en": "1 meal",
+   "portion_g": null,
+   "kcal_per_portion": 794,
+   "protein_g": null,
+   "carbs_g": null,
+   "fat_g": null,
+   "kcal_per_100g": null,
+   "source_urls": [
+    "https://www.mcdonalds.com/dk/da-dk/meal/mcchicken-menu.html"
+   ],
+   "confidence": "official",
+   "note": "McDonald's Denmark official meal page: 3329 kJ / 794 kcal."
+  },
+  {
+   "name_da": "McDonald's McFeast",
+   "name_en": "McDonald's McFeast",
+   "place": "McDonald's",
+   "portion_label_da": "1 burger",
+   "portion_label_en": "1 burger",
+   "portion_g": 254,
+   "kcal_per_portion": 546,
+   "protein_g": null,
+   "carbs_g": null,
+   "fat_g": null,
+   "kcal_per_100g": 215,
+   "source_urls": [
+    "https://www.fatsecret.dk/kalorier-ern%C3%A6ring/mcdonalds"
+   ],
+   "confidence": "estimate",
+   "note": "Third-party (FatSecret DK brand entry, older DK data): 546 kcal / 254 g. Official DK value could not be read (site blocked)."
+  },
+  {
+   "name_da": "McDonald's Pommes Frites, stor",
+   "name_en": "McDonald's French fries, large",
+   "place": "McDonald's",
+   "portion_label_da": "1 stor portion",
+   "portion_label_en": "1 large portion",
+   "portion_g": 150,
+   "kcal_per_portion": 430,
+   "protein_g": null,
+   "carbs_g": null,
+   "fat_g": null,
+   "kcal_per_100g": 287,
+   "source_urls": [
+    "https://www.fatsecret.dk/kalorier-ern%C3%A6ring/mcdonalds"
+   ],
+   "confidence": "estimate",
+   "note": "Third-party (FatSecret DK, older DK data): 430 kcal / 150 g; consistent with the official medium (327 kcal, ~114 g)."
+  },
+  {
+   "name_da": "McDonald's Pommes Frites, lille",
+   "name_en": "McDonald's French fries, small",
+   "place": "McDonald's",
+   "portion_label_da": "1 lille portion",
+   "portion_label_en": "1 small portion",
+   "portion_g": 80,
+   "kcal_per_portion": 230,
+   "protein_g": null,
+   "carbs_g": null,
+   "fat_g": null,
+   "kcal_per_100g": 288,
+   "source_urls": [
+    "https://coachguiden.no/ressurser/artikler/sunneste-fastfood"
+   ],
+   "confidence": "estimate",
+   "note": "Estimated from the official medium (327 kcal) at ~2.9 kcal/g x ~80 g (the usual European small size)."
+  },
+  {
+   "name_da": "McDonald's McFlurry (fx Daim)",
+   "name_en": "McDonald's McFlurry (e.g. Daim)",
+   "place": "McDonald's",
+   "portion_label_da": "1 McFlurry",
+   "portion_label_en": "1 McFlurry",
+   "portion_g": 185,
+   "kcal_per_portion": 373,
+   "protein_g": null,
+   "carbs_g": null,
+   "fat_g": null,
+   "kcal_per_100g": 202,
+   "source_urls": [
+    "https://www.fatsecret.dk/kalorier-ern%C3%A6ring/mcdonalds"
+   ],
+   "confidence": "estimate",
+   "note": "Third-party (FatSecret DK): McFlurry Daim 373 kcal / 185 g; Smarties 353 kcal."
+  },
+  {
+   "name_da": "Burger King Whopper",
+   "name_en": "Burger King Whopper",
+   "place": "Burger King",
+   "portion_label_da": "1 burger",
+   "portion_label_en": "1 burger",
+   "portion_g": null,
+   "kcal_per_portion": 613,
+   "protein_g": 26.1,
+   "carbs_g": 45.3,
+   "fat_g": 34.0,
+   "kcal_per_100g": null,
+   "source_urls": [
+    "http://bk-emea-prd.s3.amazonaws.com/sites/burgerking.dk/files/documents/Ernaeringsguide-dk.pdf",
+    "https://coachguiden.no/ressurser/artikler/sunneste-fastfood"
+   ],
+   "confidence": "official",
+   "note": "Burger King Denmark nutrition guide (2016, Ernaeringsguide-dk.pdf, values seen in search snippet; file now offline): 2485 kJ / 612.9 kcal, fat 34.0, carbs 45.3, protein 26.1. BK Norway 2026: 621 kcal."
+  },
+  {
+   "name_da": "Burger King Whopper Jr",
+   "name_en": "Burger King Whopper Jr",
+   "place": "Burger King",
+   "portion_label_da": "1 portion",
+   "portion_label_en": "1 item",
+   "portion_g": null,
+   "kcal_per_portion": 346,
+   "protein_g": null,
+   "carbs_g": null,
+   "fat_g": null,
+   "kcal_per_100g": null,
+   "source_urls": [
+    "https://coachguiden.no/ressurser/artikler/sunneste-fastfood"
+   ],
+   "confidence": "official",
+   "note": "Burger King Norway 'Næring & Allergiguide' 9 June 2026 as quoted by coachguiden.no (Danish guide not readable)."
+  },
+  {
+   "name_da": "Burger King Whopper Cheese",
+   "name_en": "Burger King Whopper with cheese",
+   "place": "Burger King",
+   "portion_label_da": "1 portion",
+   "portion_label_en": "1 item",
+   "portion_g": null,
+   "kcal_per_portion": 740,
+   "protein_g": null,
+   "carbs_g": null,
+   "fat_g": null,
+   "kcal_per_100g": null,
+   "source_urls": [
+    "https://coachguiden.no/ressurser/artikler/sunneste-fastfood"
+   ],
+   "confidence": "official",
+   "note": "Burger King Norway 'Næring & Allergiguide' 9 June 2026 as quoted by coachguiden.no (Danish guide not readable)."
+  },
+  {
+   "name_da": "Burger King Double Whopper",
+   "name_en": "Burger King Double Whopper",
+   "place": "Burger King",
+   "portion_label_da": "1 portion",
+   "portion_label_en": "1 item",
+   "portion_g": null,
+   "kcal_per_portion": 851,
+   "protein_g": null,
+   "carbs_g": null,
+   "fat_g": null,
+   "kcal_per_100g": null,
+   "source_urls": [
+    "https://coachguiden.no/ressurser/artikler/sunneste-fastfood"
+   ],
+   "confidence": "official",
+   "note": "Burger King Norway 'Næring & Allergiguide' 9 June 2026 as quoted by coachguiden.no (Danish guide not readable)."
+  },
+  {
+   "name_da": "Burger King Long Chicken",
+   "name_en": "Burger King Long Chicken",
+   "place": "Burger King",
+   "portion_label_da": "1 portion",
+   "portion_label_en": "1 item",
+   "portion_g": null,
+   "kcal_per_portion": 618,
+   "protein_g": null,
+   "carbs_g": null,
+   "fat_g": null,
+   "kcal_per_100g": null,
+   "source_urls": [
+    "https://coachguiden.no/ressurser/artikler/sunneste-fastfood"
+   ],
+   "confidence": "official",
+   "note": "Burger King Norway 'Næring & Allergiguide' 9 June 2026 as quoted by coachguiden.no (Danish guide not readable)."
+  },
+  {
+   "name_da": "Burger King Cheeseburger",
+   "name_en": "Burger King Cheeseburger",
+   "place": "Burger King",
+   "portion_label_da": "1 portion",
+   "portion_label_en": "1 item",
+   "portion_g": null,
+   "kcal_per_portion": 318,
+   "protein_g": null,
+   "carbs_g": null,
+   "fat_g": null,
+   "kcal_per_100g": null,
+   "source_urls": [
+    "https://coachguiden.no/ressurser/artikler/sunneste-fastfood"
+   ],
+   "confidence": "official",
+   "note": "Burger King Norway 'Næring & Allergiguide' 9 June 2026 as quoted by coachguiden.no (Danish guide not readable)."
+  },
+  {
+   "name_da": "Burger King Chicken Nuggets, 6 stk",
+   "name_en": "Burger King Chicken Nuggets, 6 pieces",
+   "place": "Burger King",
+   "portion_label_da": "1 portion",
+   "portion_label_en": "1 item",
+   "portion_g": null,
+   "kcal_per_portion": 295,
+   "protein_g": null,
+   "carbs_g": null,
+   "fat_g": null,
+   "kcal_per_100g": null,
+   "source_urls": [
+    "https://coachguiden.no/ressurser/artikler/sunneste-fastfood"
+   ],
+   "confidence": "official",
+   "note": "Burger King Norway 'Næring & Allergiguide' 9 June 2026 as quoted by coachguiden.no (Danish guide not readable)."
+  },
+  {
+   "name_da": "Burger King King Fries, lille",
+   "name_en": "Burger King King Fries, small",
+   "place": "Burger King",
+   "portion_label_da": "1 portion",
+   "portion_label_en": "1 item",
+   "portion_g": null,
+   "kcal_per_portion": 330,
+   "protein_g": null,
+   "carbs_g": null,
+   "fat_g": null,
+   "kcal_per_100g": null,
+   "source_urls": [
+    "https://coachguiden.no/ressurser/artikler/sunneste-fastfood"
+   ],
+   "confidence": "official",
+   "note": "Burger King Norway 'Næring & Allergiguide' 9 June 2026 as quoted by coachguiden.no (Danish guide not readable)."
+  }
+ ],
+ "notes": "MAIN SOURCE: DTU Fødevareinstituttet bought 726 takeaway meals from small independent Danish takeaway places in all 5 regions in 2022, weighed every one (report 2024) and lab-analysed them (report Feb 2025, for Fødevarestyrelsen). 'measured' items use those portion weights and the analysed kJ per portion (kcal = kJ / 4.184; macros = analysed g/100 g x weight). The per-100 g values match Frida closely (dürüm 212 vs Frida 217 kcal/100 g, pizza margherita 317 vs 319), so the app's per-100 g data are fine: the error is the missing portion weight. Typical portion: dürüm 451 g = ~955 kcal, NOT 217. VARIATION: shop-to-shop differences are big (dürüm 360-568 g, kebab meat in a kebab mix 78-419 g, small fries 167-376 g), so the values are averages; a big/'maxi' size can be +30-40 %. Kebab-mix value includes only 35 g dressing; DTU saw 93 g dressing/dip on average, so eating all of it adds ~150-200 kcal. frida_id = matching food id in the app's bundled Frida file (data/foods/foods.json) where one exists. CHAINS: MAX values are official (max.dk table). McDonald's and Burger King: Danish sites could not be read (McDonald's blocks automated access; BK's Danish values sit behind its ordering app); values are the official Norwegian 2026 figures, which match Danish official menu totals within ~3 kcal. Sunset Boulevard publishes no nutrition values (checked menu, product and allergen pages). Domino's Denmark only shows nutrition inside its ordering flow (not reachable). Subway Denmark: no Danish nutrition data found. 7-Eleven Denmark publishes ingredients only (no nutrition); its French hotdog is covered by DTU's French hotdog (sampled mainly at petrol stations/kiosks). The DTU 2013 report 'Mål, vægt og portionsstørrelser på fødevarer' could not be downloaded (core.ac.uk blocked), but DTU 2025 reuses its dip/dressing weights."
+}

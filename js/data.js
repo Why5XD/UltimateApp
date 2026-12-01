@@ -1,5 +1,5 @@
 // Bundled offline data: foods (Frida), exercises + drawings, muscle map, pixel food icons.
-import { db, settings, DRAW_VERSION } from './core.js';
+import { db, settings, DRAW_VERSION, fmt } from './core.js';
 
 export const data = { foods: [], foodByKey: new Map(), everyday: [], categories: [], foodSource: '', units: {}, exercises: [], exById: new Map(), muscleMap: null, icons: null };
 
@@ -42,9 +42,10 @@ function equipmentClass(s) {
 const normName = s => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
 export async function loadData() {
-  const [foods, everyday, drawn, extra, mm, icons, customFoods, customEx, extraDrawings, aliases] = await Promise.all([
+  const [foods, everyday, takeaway, drawn, extra, mm, icons, customFoods, customEx, extraDrawings, aliases] = await Promise.all([
     getJson('data/foods/foods.json', { foods: [], units: {}, source: '' }),
     getJson('data/foods/everyday.json', { foods: [], categories: [] }),
+    getJson('data/foods/takeaway.json', { items: [] }), // weighed Danish takeaway + chain items (tools/foods/takeaway.py)
     getJson('data/exercises/exercises-drawn.json', []),
     getJson('data/exercises/exercises-extra.json', []),
     getJson('data/muscle-map/muscle-map.json', null),
@@ -66,6 +67,17 @@ export async function loadData() {
     Object.assign(f, { everyday: true, rank: data.everyday.length, niceDa: e.da, niceEn: e.en, cat: e.cat, portion: e.portion, kw: e.kw || '' });
     f.s += ' | ' + (e.da + ' | ' + e.en + ' | ' + (e.kw || '')).toLowerCase();
     data.everyday.push(f);
+  }
+  // Takeaway & fast food (DTU-weighed dürüm, pizza, kebab mix..., chain burgers): first in their own category.
+  // per "portion": values are for ONE portion (chains that publish no weight); the amount is counted in portions.
+  if (takeaway.items.length && !data.categories.some(c => c.key === 'takeaway')) data.categories.splice(0, 0, { key: 'takeaway', da: 'Takeaway & fastfood', en: 'Takeaway & fast food' });
+  for (const t of takeaway.items) {
+    const kw = [t.place, 'takeaway fastfood fast food'].filter(Boolean).join(' ');
+    const f = { key: 'tk:' + t.id, en: t.en, da: t.da, niceEn: t.en, niceDa: t.da, group: 'Takeaway', common: true, everyday: true, takeaway: true,
+      cat: 'takeaway', brand: t.brand || '', place: t.place, n: t.n, perPortion: t.per === 'portion', measured: t.confidence === 'measured',
+      portion: t.per === 'portion' ? { da: t.portion.da, en: t.portion.en, g: 100 } : t.portion, kw, rank: data.everyday.length,
+      s: (t.en + ' | ' + t.da + ' | ' + kw).toLowerCase() };
+    data.foods.push(f); data.foodByKey.set(f.key, f); data.everyday.push(f);
   }
   data.muscleMap = mm; data.icons = icons;
 
@@ -143,8 +155,10 @@ export const foodName = f => (settings.lang === 'da' ? f.niceDa || f.da : f.nice
 // Second line under a name: the other language for database foods; nothing for everyday foods.
 export const foodAlt = f => (f.niceEn || f.da === f.en ? '' : settings.lang === 'da' ? f.en : f.da);
 // The exact food in the Danish food database, shown so it is clear where the numbers come from.
-export const fridaName = f => (f.custom ? 'Your own food' : f.shop ? 'Open Food Facts (check against the label)' : settings.lang === 'da' ? f.da : f.en);
-export const portionLabel = f => (f.portion ? `${settings.lang === 'da' ? f.portion.da : f.portion.en} (${f.portion.g} g)` : '');
+export const fridaName = f => (f.custom ? 'Your own food' : f.shop ? 'Open Food Facts (check against the label)' : f.takeaway ? (f.brand ? `${f.brand} (official values)` : 'DTU, weighed Danish takeaway (2024)') : settings.lang === 'da' ? f.da : f.en);
+// Amount as people say it: "1.5 portions" for per-portion foods (grams = portions × 100), else grams.
+export const amountText = (f, grams) => (f && (f.perPortion || f.unit === 'portion') ? `${fmt(grams / 100, 1)} portion${grams === 100 ? '' : 's'}` : `${fmt(grams)} g`);
+export const portionLabel = f => (!f.portion ? '' : f.perPortion ? (settings.lang === 'da' ? f.portion.da : f.portion.en) : f.portion.g ? `${settings.lang === 'da' ? f.portion.da : f.portion.en} (${f.portion.g} g)` : '');
 
 // Food search. Whole-word matches beat partial ones ("cola" should not find "chocolate"),
 // and foods whose name starts with the search word come first.
@@ -189,6 +203,7 @@ export function searchFoods(q, limit = 60, everydayOnly = false, list = null) {
     if (!nice && /\braw\b|\brå\b|average values/.test(f.s)) score += 8;
     if (f.custom) score += 30;
     if (f.everyday) score += 25;
+    if (f.measured) score += 2; // weighed by DTU beats an estimate with a similar name (kebab dürüm before chicken dürüm)
     // shorter names first; among everyday foods the list order (most common first) breaks ties
     score -= Math.min((nice ? f.niceEn : f.en).length, 60) / (nice ? 30 : 4);
     if (nice) score -= f.rank * 0.1;

@@ -81,6 +81,22 @@ phone's data is tied to the web address and database name, so never rename those
   offline drawings fall back instead of a broken box; 320 px running workout fits.
 - **Progress week charts (0.9.2):** Calories + Training show THIS week Monday→Sunday (owner: Monday on the left); every
   day is a button (Calories → Food on that day, Training → that day's workouts/activities). Food has ‹ Today › centred on top.
+- **Food data, 0.11.0 (owner: more Danish shop food + "be more accurate with fast food, e.g. shawarma"):**
+  - Shop products: `data/foods/off-dk.json` = 19,528 products sold in Denmark from Open Food Facts (ODbL, credited),
+    built by `tools/foods/off_dk.py` (OFF search API is often 503 → use its `--dump` mode on the full export, see the
+    docstring). Kept only with barcode + name + kcal/protein/carbs/fat that add up. Shop names (Netto, Føtex, Bilka,
+    Rema 1000, Coop, Lidl) and own brands are search words. Loaded lazily (`loadShop()` in js/data.js, ~2.5 MB, 770 KB
+    gzip), searched in their own list "From the shops" (so plain everyday foods stay first); keys `o:<barcode>`; the
+    scanner finds them offline before asking OFF; "Numbers wrong? Save my own copy" makes a corrected own food.
+  - Takeaway: `data/foods/takeaway.json` from `tools/foods/takeaway.py` (+ research file with a source per item):
+    DTU's 2024 weighed takeaway (dürüm 451 g = 955 kcal, pita 388 g, kebab mix 403 g, pizza 349 g...) + MAX /
+    McDonald's / Burger King official values. Category "Takeaway & fast food" first in Browse; keys `tk:<slug>`.
+    Chains without a published weight are PER PORTION (`perPortion`; logged with `unit: 'portion'`, grams =
+    portions × 100, shown "1 portion"). Measured items replace the rough Frida everyday entries for the same dish
+    (they stay in "All foods"). The Frida per-100 g values were right; the portions were missing.
+  - Portions: `tools/foods/everyday-dtu.json` (DTU "Mål, vægt og portionsstørrelser" 2013 + DTU takeaway 2024 +
+    Sundhedsstyrelsen "genstand", source per row) merged by everyday.py: 95 missing portions, 56 corrected, 98 new
+    everyday foods (bakery, sweets, chips, cold cuts, sausage stand, drinks). Everyday list now 365 + 94 takeaway.
 - **Food search:** shows a short "everyday foods" list by default (what Danes normally buy), with an
   "All foods" switch for the full Frida database and an automatic fallback when nothing matches.
 - **Barcode scanner (owner's choices, 0.8.0):** Add food → "Scan". Camera reads EAN/UPC (phone's
@@ -202,7 +218,7 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.10.2)
+## The app (version 0.11.0)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.

@@ -384,7 +384,11 @@ def main():
             item['portion']['g'] = fx['g']
         elif 'portion' not in item and item['id'] in miss:
             item['portion'] = miss[item['id']]
+    # measured takeaway items (tools/foods/takeaway.py) replace the rough everyday entries for the same dish
+    gone = set(json.load(open(os.path.join(ROOT, 'data/foods/takeaway.json')))['replaces'])
+    out = [x for x in out if x['id'] not in gone]
     for e in dtu['new_entries']:
+        if e['id'] in gone: continue
         fid = e['id']
         if fid not in frida: errors.append(f'unknown Frida id {fid} ({e["da"]})'); continue
         if fid in seen: continue

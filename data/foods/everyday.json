@@ -1386,18 +1386,6 @@
 "kw": "frikadeller"
 },
 {
-"id": 1974,
-"da": "Kebabkød (shawarma)",
-"en": "Kebab meat (shawarma)",
-"cat": "meat",
-"kw": "kebab",
-"portion": {
-"da": "1 portion",
-"en": "1 portion",
-"g": 170
-}
-},
-{
 "id": 1786,
 "da": "Plantefars (soja)",
 "en": "Plant-based mince (soy)",
@@ -3232,90 +3220,6 @@
 "kw": "pølse"
 },
 {
-"id": 1640,
-"da": "Fransk hotdog",
-"en": "French hot dog",
-"cat": "meal",
-"portion": {
-"da": "1 stk",
-"en": "1 piece",
-"g": 170
-},
-"kw": "pølse"
-},
-{
-"id": 1616,
-"da": "Burger",
-"en": "Burger",
-"cat": "meal",
-"kw": "hamburger",
-"portion": {
-"da": "1 burger",
-"en": "1 burger",
-"g": 303
-}
-},
-{
-"id": 1619,
-"da": "Cheeseburger",
-"en": "Cheeseburger",
-"cat": "meal",
-"kw": "burger",
-"portion": {
-"da": "1 burger",
-"en": "1 burger",
-"g": 291
-}
-},
-{
-"id": 1621,
-"da": "Kyllingeburger",
-"en": "Chicken burger",
-"cat": "meal",
-"kw": "burger",
-"portion": {
-"da": "1 burger",
-"en": "1 burger",
-"g": 297
-}
-},
-{
-"id": 1646,
-"da": "Pizza margherita",
-"en": "Pizza margherita",
-"cat": "meal",
-"kw": "pizza",
-"portion": {
-"da": "1 pizza",
-"en": "1 pizza",
-"g": 349
-}
-},
-{
-"id": 1648,
-"da": "Pizza med pepperoni/salami",
-"en": "Pepperoni pizza",
-"cat": "meal",
-"kw": "pizza",
-"portion": {
-"da": "1 pizza",
-"en": "1 pizza",
-"g": 365
-}
-},
-{
-"id": 1970,
-"da": "Pizza hawaii",
-"en": "Hawaiian pizza",
-"cat": "meal",
-"kw": "pizza",
-"portion": {
-"da": "1 pizza",
-"en": "1 pizza",
-"g": 470
-}
-},
-{
 "id": 631,
 "da": "Frostpizza",
 "en": "Frozen pizza",
@@ -3325,89 +3229,6 @@
 "da": "1 pizza",
 "en": "1 pizza",
 "g": 300
-}
-},
-{
-"id": 1638,
-"da": "Durum kebab",
-"en": "Kebab wrap (dürüm)",
-"cat": "meal",
-"kw": "kebab",
-"portion": {
-"da": "1 rulle",
-"en": "1 wrap",
-"g": 451
-}
-},
-{
-"id": 1633,
-"da": "Pita kebab",
-"en": "Kebab pita",
-"cat": "meal",
-"kw": "kebab",
-"portion": {
-"da": "1 pita",
-"en": "1 pita",
-"g": 388
-}
-},
-{
-"id": 1643,
-"da": "Kebabmix",
-"en": "Kebab and fries",
-"cat": "meal",
-"kw": "kebab",
-"portion": {
-"da": "1 portion",
-"en": "1 portion",
-"g": 373
-}
-},
-{
-"id": 1975,
-"da": "Sushi",
-"en": "Sushi",
-"cat": "meal",
-"portion": {
-"da": "1 menu (16 stk)",
-"en": "1 set (16 pieces)",
-"g": 431
-}
-},
-{
-"id": 1977,
-"da": "Butter chicken",
-"en": "Butter chicken",
-"cat": "meal",
-"kw": "kylling karry",
-"portion": {
-"da": "1 portion (uden ris)",
-"en": "1 serving (without rice)",
-"g": 460
-}
-},
-{
-"id": 1980,
-"da": "Kylling i rød karry",
-"en": "Red curry with chicken",
-"cat": "meal",
-"kw": "karry thai",
-"portion": {
-"da": "1 portion (uden ris)",
-"en": "1 serving (without rice)",
-"g": 566
-}
-},
-{
-"id": 1979,
-"da": "Pad thai med rejer",
-"en": "Pad thai with prawns",
-"cat": "meal",
-"kw": "nudler thai",
-"portion": {
-"da": "1 portion",
-"en": "1 portion",
-"g": 540
 }
 },
 {
@@ -4262,18 +4083,6 @@
 "kw": "nuggets mcdonalds"
 },
 {
-"id": 1644,
-"da": "Grillkylling (fastfood)",
-"en": "Grilled chicken (takeaway)",
-"cat": "meal",
-"portion": {
-"da": "½ kylling",
-"en": "½ chicken",
-"g": 220
-},
-"kw": "kylling grill"
-},
-{
 "id": 1192,
 "da": "Ristet pølse (fra pølsevogn)",
 "en": "Fried frankfurter (sausage stand)",
@@ -4322,18 +4131,6 @@
 "kw": "pølse pommes frites"
 },
 {
-"id": 1620,
-"da": "Burger med bøf, bacon og ost",
-"en": "Bacon cheeseburger",
-"cat": "meal",
-"portion": {
-"da": "1 burger",
-"en": "1 burger",
-"g": 478
-},
-"kw": "burger bacon"
-},
-{
 "id": 1617,
 "da": "Burger, stor bøf",
 "en": "Burger, large patty",
@@ -4346,18 +4143,6 @@
 "kw": "burger"
 },
 {
-"id": 1636,
-"da": "Pita med falafel",
-"en": "Falafel pita",
-"cat": "meal",
-"portion": {
-"da": "1 pita",
-"en": "1 pita",
-"g": 373
-},
-"kw": "falafel vegetar pita"
-},
-{
 "id": 1634,
 "da": "Pita med kylling",
 "en": "Chicken pita",
@@ -4368,30 +4153,6 @@
 "g": 310
 },
 "kw": "kylling pita"
-},
-{
-"id": 1971,
-"da": "Pizza med kebab",
-"en": "Kebab pizza",
-"cat": "meal",
-"portion": {
-"da": "1 pizza",
-"en": "1 pizza",
-"g": 635
-},
-"kw": "pizza kebab"
-},
-{
-"id": 1623,
-"da": "Sandwich med kylling og bacon",
-"en": "Chicken & bacon sandwich",
-"cat": "meal",
-"portion": {
-"da": "1 sandwich",
-"en": "1 sandwich",
-"g": 414
-},
-"kw": "sandwich"
 },
 {
 "id": 1632,
@@ -4464,30 +4225,6 @@
 "g": 130
 },
 "kw": "toast skinke ost"
-},
-{
-"id": 1981,
-"da": "Wokret med oksekød",
-"en": "Beef stir-fry (takeaway)",
-"cat": "meal",
-"portion": {
-"da": "1 portion (uden ris)",
-"en": "1 serving (without rice)",
-"g": 524
-},
-"kw": "thai wok"
-},
-{
-"id": 1972,
-"da": "Forårsruller, friterede (takeaway)",
-"en": "Spring rolls, vegetable (takeaway)",
-"cat": "meal",
-"portion": {
-"da": "1 portion",
-"en": "1 portion",
-"g": 105
-},
-"kw": "thai kinesisk"
 },
 {
 "id": 1907,
