@@ -530,3 +530,4 @@ body.has-running #view { padding-bottom: calc(150px + env(safe-area-inset-bottom
 /* 0.13.0: quick add + saved meals */
 .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .px.ph.star { display: grid; place-items: center; color: #e8a33a; font-size: 22px; background: var(--chip); }
+.pill-added { font-size: 13.5px; color: var(--good); font-weight: 600; margin-top: 2px; }

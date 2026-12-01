@@ -152,7 +152,9 @@ export async function habitsCard(date) {
       const n = c[hb.id] || 0, water = hb.id === 'water';
       return h('div', { class: 'hrow' },
         pic(hb, n, 'big'),
-        h('div', { class: 'grow' }, h('b', {}, hb.name), h('div', { class: 'muted small num' }, habitLine(hb, n, date))),
+        h('div', { class: 'grow' }, h('b', {}, hb.name), h('div', { class: 'muted small num' }, habitLine(hb, n, date)),
+          // the multivitamin counts in the day's Vitamins & minerals: say so where it is ticked
+          pillOf(hb) && n ? h('div', { class: 'pill-added' }, `💊 ${n > 1 ? n + ' × ' : ''}${pillOf(hb).name} added to the vitamins`) : null),
         isOnce(hb)
           ? h('button', { class: 'btn ' + (n ? 'soft' : 'primary'), 'aria-pressed': n ? 'true' : 'false', 'aria-label': `${hb.name}: ${n ? 'taken, tap to undo' : 'take'}`, onclick: () => tapHabit(date, hb) }, n ? '✓ Taken' : 'Take')
           : [h('button', { class: 'round', 'aria-label': water ? 'One glass less' : `${hb.name}: one less`, disabled: !n, onclick: async () => { await bump(date, hb.id, -1); refresh(); } }, '−'),

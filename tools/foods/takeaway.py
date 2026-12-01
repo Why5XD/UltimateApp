@@ -39,6 +39,16 @@ for i, it in enumerate(src['items']):
                   'n': n, 'confidence': it.get('confidence', ''), 'sources': it.get('source_urls') or [], 'note': it.get('note', '')})
     fid = it.get('frida_id')
     if fid and fid not in KEEP and it.get('confidence') == 'measured': replaces.add(fid)
+# Vitamins & minerals (0.13.1): tools/foods/takeaway-micros.json {id: {n, frida, factor, note}} = the closest Frida dish,
+# scaled by energy density (clamped 0.75-1.33). Only weighed items (per 100 g); macros are never overwritten.
+mfile = os.path.join(ROOT, 'tools', 'foods', 'takeaway-micros.json')
+MICROS = json.load(open(mfile)) if os.path.exists(mfile) else {}
+for x in items:
+    mi = MICROS.get(x['id'])
+    if not mi or x['per'] != '100g': continue
+    for k, v in (mi.get('n') or {}).items():
+        if k not in ('kcal', 'protein', 'carbs', 'fat') and v is not None and v >= 0: x['n'].setdefault(k, round(float(v), 2))
+    x['microNote'] = mi.get('note', '')
 ids = [x['id'] for x in items]
 assert len(ids) == len(set(ids)), 'duplicate ids'
 json.dump({'source': 'DTU Fødevareinstituttet, "Sammensætningen af takeaway-måltider i Danmark" (2024/2025): weighed and lab-tested takeaway; '

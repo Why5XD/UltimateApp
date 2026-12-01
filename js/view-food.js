@@ -31,6 +31,7 @@ export async function foodView(root) {
   const left = goal - (tot.kcal || 0);
   const startMeal = date === today() ? mealNow() : 'Breakfast';
   const habits = await habitsCard(date); // water & supplements (null when none are switched on)
+  const pills = await pillsOn(date); // supplements ticked off this day (counted in Vitamins & minerals)
   const yest = Object.fromEntries(await Promise.all(MEALS.map(async m => [m, await mealOn(addDays(date, -1), m)]))); // for "Copy yesterday's"
 
   add(root,
@@ -53,7 +54,7 @@ export async function foodView(root) {
       h('div', { class: 'row gap' },
         h('button', { class: 'btn primary grow', onclick: () => searchSheet(startMeal, date) }, '+ Add food'),
         h('button', { class: 'btn ghost', 'aria-label': 'Scan a barcode', onclick: async () => { const f = await scanFood(); if (f) amountSheet({ food: f, meal: startMeal, date }); refresh(); } }, 'Scan')),
-      h('button', { class: 'link small', onclick: () => microSheet(tot, date) }, 'Vitamins & minerals ›')),
+      h('button', { class: 'link small', onclick: () => microSheet(tot, date) }, pills.taken.length ? `Vitamins & minerals · incl. ${pills.taken.map(t => t.name.replace(/^Solaray /, '')).join(', ')} ›` : 'Vitamins & minerals ›')),
     habits,
     MEALS.map(meal => {
       const list = entries.filter(e => e.meal === meal);
@@ -98,6 +99,7 @@ function sourcesSheet(f) {
   sheet('Sources', b => add(b, h('h2', {}, foodName(f)),
     h('p', { class: 'muted' }, `${fmt(f.n.kcal)} kcal · protein ${fmt(f.n.protein || 0, 1)} g · carbs ${fmt(f.n.carbs || 0, 1)} g · fat ${fmt(f.n.fat || 0, 1)} g per 100 g. A normal portion (${settings.lang === 'da' ? f.portion.da : f.portion.en}) is about ${fmt(f.portion.g)} g.`),
     f.note ? h('p', {}, f.note) : null,
+    f.microNote ? h('p', { class: 'muted small' }, 'Vitamins & minerals: ' + f.microNote) : null,
     h('ul', { class: 'steps' }, f.sources.map(u => h('li', {}, h('a', { href: u, target: '_blank', rel: 'noopener' }, u.replace(/^https?:\/\/(www\.)?/, '').slice(0, 70)))))));
 }
 

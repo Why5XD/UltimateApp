@@ -59,10 +59,21 @@ MEALS = {
                 'nan-e-berenji', 'nan-e-nokhodchi', 'noghl', 'ajil', 'sholeh-zard', 'halva', 'fesenjan', 'tahchin',
                 'zereshk-polo-ba-morgh', 'sohan', 'baghali-polo', 'kalam-polo'],
 }
+# Vitamins & minerals (owner 0.13.1: "calculate the vitamins of the Persian dishes from what they are made of"):
+# tools/foods/persian-micros*.json {slug: {n: {vitC: .., iron: ..}, method, note}} — computed from the SAME recipes
+# and USDA ingredients as the macros (or the closest USDA food for label-based items). Macros are never overwritten.
+MICROS = {}
+for fn in glob.glob(os.path.join(ROOT, 'tools', 'foods', 'persian-micros*.json')):
+    MICROS.update(json.load(open(fn)))
+MACRO_KEYS = {'kcal', 'protein', 'carbs', 'fat'}
 items, bad = [], []
 for it in src:
     n = {k: round(float(v), 1) for k, v in it['per100g'].items() if v is not None}
     n['kcal'] = round(n['kcal'])
+    mi = MICROS.get(it['slug'])
+    if mi:
+        for k, v in (mi.get('n') or {}).items():
+            if k not in MACRO_KEYS and v is not None and v >= 0: n.setdefault(k, round(float(v), 2))
     calc = 4 * n.get('protein', 0) + 4 * n.get('carbs', 0) + 9 * n.get('fat', 0) + 2 * n.get('fibre', 0)
     if abs(calc - n['kcal']) > max(12, 0.15 * n['kcal']): bad.append(f"{it['slug']}: label {n['kcal']} vs {round(calc)} from macros")
     icon = next((v for k, v in ICON.items() if k in it['slug']), 'plate')
@@ -70,7 +81,7 @@ for it in src:
     kind = next(k for k, words in KIND if any(w in it['slug'] for w in words))
     items.append({'id': it['slug'], 'kind': kind, 'en': it['en'], 'da': it.get('da') or it['en'], 'n': n, 'icon': icon, 'kw': words,
                   'portion': {'g': it['portion']['g'], 'en': it['portion'].get('label_en', '1 portion'), 'da': it['portion'].get('label_da', '1 portion')},
-                  'method': it.get('method', ''), 'note': it.get('note_short', ''), 'sources': [s['url'] for s in it.get('sources', []) if s.get('url')]})
+                  'method': it.get('method', ''), 'note': it.get('note_short', ''), 'microNote': (MICROS.get(it['slug']) or {}).get('note', ''), 'sources': [s['url'] for s in it.get('sources', []) if s.get('url')]})
 for x in items:
     m = [k for k, ids in MEALS.items() if x['id'] in ids]
     if x['kind'] in ('kebab', 'stew', 'rice') and 'main' not in m: m.append('main')
