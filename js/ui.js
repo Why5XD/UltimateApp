@@ -20,6 +20,17 @@ window.addEventListener('popstate', () => {
   if (top) { top(); if (openSheets.length) arm(); }
 });
 
+// A screen that Back should close like a sheet (Settings): onBack runs on Android Back; call the returned function
+// when the screen is left another way (‹ button, a tab) so the spare history entry goes away again.
+export function backable(onBack) {
+  openSheets.push(onBack); arm();
+  return () => {
+    const i = openSheets.indexOf(onBack); if (i < 0) return;
+    openSheets.splice(i, 1);
+    setTimeout(() => { if (!openSheets.length && guard && !skipPop) { guard = false; skipPop = true; history.back(); } }, 60);
+  };
+}
+
 // Close every open sheet (a widget button opens its own screen; it must not stack on an old sheet).
 export function closeAllSheets() { while (openSheets.length) openSheets.pop()(); if (guard && !skipPop) { guard = false; skipPop = true; history.back(); } }
 
@@ -134,7 +145,7 @@ export function lineChart(points, { unit = '', height = 150 } = {}) {
   const d = points.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(p.y).toFixed(1)}`).join(' ');
   const grid = [0, 0.5, 1].map(f => { const v = lo + (hi - lo) * f; return `<line x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}" class="grid"/><text x="${pl - 5}" y="${y(v) + 3}" text-anchor="end">${fmt(v, hi - lo < 10 ? 1 : 0)}</text>`; }).join('');
   const last = points[points.length - 1];
-  return h('div', { class: 'chart', html: `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${t('Trend chart')}">${grid}
+  return h('div', { class: 'chart', html: `<svg viewBox="0 0 ${W} ${H}" direction="ltr" style="direction:ltr" role="img" aria-label="${t('Trend chart')}">${grid}
     <path d="${d} L${x(points.length - 1)} ${H - pb} L${pl} ${H - pb} Z" class="area"/><path d="${d}" class="line"/>
     <circle cx="${x(points.length - 1)}" cy="${y(last.y)}" r="3.5" class="dot"/>
     <text x="${pl}" y="${H - 5}">${points[0].label}</text><text x="${W - pr}" y="${H - 5}" text-anchor="end">${last.label}</text></svg>
@@ -148,5 +159,5 @@ export function barChart(bars, { goal = 0, height = 130 } = {}) {
   const bw = (W - pl - pr) / bars.length, y = v => pt + (1 - v / hi) * (H - pt - pb);
   const rects = bars.map((b, i) => `<rect x="${pl + i * bw + 2}" y="${y(b.y)}" width="${bw - 4}" height="${Math.max(0, H - pb - y(b.y))}" rx="2" class="${goal && b.y > goal * 1.1 ? 'over' : b.y > 0 ? 'on' : ''}"/>${bars.length <= 14 ? `<text x="${pl + i * bw + bw / 2}" y="${H - 5}" text-anchor="middle">${b.label}</text>` : ''}`).join('');
   const g = goal ? `<line x1="${pl}" x2="${W - pr}" y1="${y(goal)}" y2="${y(goal)}" class="goal"/>` : '';
-  return h('div', { class: 'chart', html: `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${t('Bar chart')}">${rects}${g}</svg>` });
+  return h('div', { class: 'chart', html: `<svg viewBox="0 0 ${W} ${H}" direction="ltr" style="direction:ltr" role="img" aria-label="${t('Bar chart')}">${rects}${g}</svg>` });
 }

@@ -4,7 +4,7 @@
 // leaves out what the body burns anyway at rest, which is already part of the daily calorie goal.
 // HALF of the burned calories is added to the day's food budget (owner's choice): estimates tend to run high.
 import { h, add, db, fmt, num, today, addDays, niceDate } from './core.js';
-import { sheet, numInput, toast, confirmBox } from './ui.js';
+import { sheet, numInput, toast, confirmBox, backable } from './ui.js';
 import { t } from './i18n.js';
 
 // [id, name, [[level, MET, hint], ...]]  (Padel has no Compendium entry; it uses the doubles racket-sport values.)
@@ -102,7 +102,7 @@ export async function activitySheet(done) {
       est.textContent = t('You can eat {kcal} kcal more that day (half of what you burn, because estimates often run high).', { kcal: bonusOf(kcal) }) + ' ' +
         (known ? t('Based on your weight, {kg} kg.', { kg: fmt(kg, 1) }) : t('Add a weigh-in on Progress for a better estimate.'));
     };
-    mins.addEventListener('input', update);
+    mins.addEventListener('input', () => { update(); drawChips(); }); // the chip for the typed minutes lights up
     const step = d => { mins.value = Math.max(5, Math.min(600, Math.round(num(mins.value) / 5) * 5 + d)); update(); drawChips(); };
     const chips = h('div', { class: 'chips center-row' });
     const drawChips = () => chips.replaceChildren(...[15, 30, 45, 60, 90].map(v => h('button', { class: 'chip' + (num(mins.value) === v ? ' on' : ''), onclick: () => { mins.value = v; update(); drawChips(); } }, fmt(v))));
@@ -118,11 +118,14 @@ export async function activitySheet(done) {
         chips, h('h3', {}, t('When?')), dayChips, go, est);
       update(); drawChips(); drawDays();
     };
+    let saving = false; // a double tap must not log the activity twice
     go.onclick = async () => {
+      if (saving) return;
       const m = Math.round(num(mins.value));
       if (m <= 0 || m > 600) return toast(t('Enter between 1 and 600 minutes.'), 'warn');
       const kcal = burned(sport.levels[level].met, kg, m);
       const rec = { date, sport: sport.id, level: sport.levels.length > 1 ? sport.levels[level].label : '', minutes: m, met: sport.levels[level].met, kg, kcal, bonus: bonusOf(kcal), created: Date.now() };
+      saving = true;
       rec.id = await db.put('activities', rec);
       close(); celebrate(rec); done && done(rec);
     };
@@ -138,7 +141,10 @@ export function celebrate(a) { // a: { kcal, bonus, date, sport (icon id), label
     `left:${(i * 37) % 100}%;background:${colours[i % colours.length]};animation-delay:${(i % 9) * 60}ms;` +
     `--dx:${((i * 53) % 120) - 60}px;--rot:${(i * 97) % 720}deg;width:${8 + (i % 3) * 3}px;height:${8 + ((i + 1) % 3) * 3}px` }));
   const wrap = h('div', { class: 'celebrate', role: 'dialog', 'aria-label': t('{kcal} kcal burned', { kcal: a.kcal }) });
-  const close = () => { wrap.classList.add('out'); setTimeout(() => wrap.remove(), 250); };
+  // Android Back closes the pop-up (instead of leaving the app)
+  let release = null, gone = false;
+  const close = () => { if (gone) return; gone = true; if (release) { const r = release; release = null; r(); } wrap.classList.add('out'); setTimeout(() => wrap.remove(), 250); };
+  release = backable(() => { release = null; close(); });
   const counter = h('b', { class: 'count' }, '+' + fmt(0));
   wrap.append(h('div', { class: 'confetti-box' }, confetti),
     h('div', { class: 'burst' },

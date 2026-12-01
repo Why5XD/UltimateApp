@@ -3,10 +3,10 @@ import { autoBackup } from './native.js';
 import { setLang, t, tn, locale } from './i18n.js';
 import { h, $, db, today, loadSettings, saveSettings, settings, APP_VERSION } from './core.js';
 import { loadData, warmDrawings } from './data.js';
-import { toast, closeAllSheets } from './ui.js';
+import { toast, closeAllSheets, backable } from './ui.js';
 import { progressView, onboarding, weighSheet } from './view-progress.js';
 import { foodView, openAddFood, openScan, relogSheet } from './view-food.js';
-import { trainView, startNext } from './view-train.js';
+import { trainView, startNext, wName } from './view-train.js';
 import { native, pushWidgets, setBars } from './native.js';
 import { syncWidgetTaps, activeHabits, habitsSheet } from './habits.js';
 import { loadShop } from './data.js';
@@ -23,8 +23,16 @@ const VIEWS = { ...Object.fromEntries(TABS.map(tb => [tb.id, tb.view])), setting
 
 let rendering = Promise.resolve();
 export function refresh() { rendering = rendering.then(render).catch(e => { console.error(e); toast(t('Something went wrong showing this screen.'), 'warn'); }); return rendering; }
-export function go(tab) { state.tab = tab; window.scrollTo(0, 0); return refresh(); }
-export function openSettings() { if (state.tab !== 'settings') state.back = state.tab; return go('settings'); }
+// Settings is a screen, but Android Back closes it like a sheet (owner rule: Back never leaves the app from inside)
+let releaseSettings = null;
+export function go(tab) {
+  if (tab !== 'settings' && releaseSettings) { const r = releaseSettings; releaseSettings = null; r(); }
+  state.tab = tab; window.scrollTo(0, 0); return refresh();
+}
+export function openSettings() {
+  if (state.tab !== 'settings') { state.back = state.tab; releaseSettings = backable(() => { releaseSettings = null; go(state.back || 'progress'); }); }
+  return go('settings');
+}
 export function closeSettings() { return go(state.back || 'progress'); }
 
 // The day can change while the app stays open and visible: Food then follows to the new day.
@@ -60,7 +68,7 @@ async function drawRunning() {
     const mins = Math.max(0, Math.round((Date.now() - w.start) / 60000));
     const sets = w.items.reduce((a, it) => a + it.sets.filter(s => s.done).length, 0);
     el.replaceChildren(h('button', { class: 'running', onclick: () => go('train') },
-      h('i', { class: 'pulse' }), h('span', { class: 'grow' }, h('b', {}, w.name), ' · ' + t('{n} min', { n: mins }) + ' · ' + tn(sets, '{n} set done', '{n} sets done'), h('span', { class: 'rest-left' })), h('b', { class: 'open' }, t('Open ›'))));
+      h('i', { class: 'pulse' }), h('span', { class: 'grow' }, h('bdi', {}, h('b', {}, wName(w))), ' · ' + t('{n} min', { n: mins }) + ' · ' + tn(sets, '{n} set done', '{n} sets done'), h('span', { class: 'rest-left' })), h('b', { class: 'open' }, t('Open ›'))));
     drawRest();
   };
   draw(); runTick = setInterval(draw, 30000);

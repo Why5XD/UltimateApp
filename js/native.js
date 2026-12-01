@@ -1,7 +1,7 @@
 // Bridge to the LifeStyle Android app (android/): home-screen widgets, phone bar colours and saving files.
 // In a normal browser window.LifeStyleNative does not exist and everything here quietly does nothing.
 import { db, today, addDays, parseIso, niceDate, settings, sumNutrients, workoutVolume } from './core.js';
-import { nextRoutine } from './view-train.js';
+import { nextRoutine, ofRoutine } from './view-train.js';
 import { dayBonus } from './activity.js';
 import { activeHabits, habitDay, habitName } from './habits.js';
 import { t, tn, locale } from './i18n.js';
@@ -39,17 +39,18 @@ export async function widgetSnapshot() {
   const next = nextRoutine(await db.all('routines'), done);
   let nextOut = null;
   if (next) {
-    const lastTime = done.find(w => w.name === next.name);
+    const lastTime = done.find(w => ofRoutine(w, next));
     const n = next.exIds.length;
     nextOut = { name: next.name, sub: `${lastTime ? t('Last: {date}', { date: niceDate(lastTime.date) }) : t('Not done yet')} · ${tn(n, '{n} exercise', '{n} exercises')}` };
   }
 
   const log = await db.all('foodLog');
+  const actDays = new Set((await db.all('activities')).map(a => a.date)); // an activity counts as training, as on Progress
   const days = [6, 5, 4, 3, 2, 1, 0].map(i => addDays(td, -i));
   const week = days.map(d => ({
     date: d, letter: parseIso(d).toLocaleDateString(locale(), { weekday: 'narrow' }), // S M T W T F S in English
     kcal: r(sumNutrients(log.filter(e => e.date === d)).kcal),
-    trained: done.some(w => w.date === d),
+    trained: done.some(w => w.date === d) || actDays.has(d),
   }));
   const finished = week.filter(d => d.date < td && d.kcal > 0);
   const weekW = done.filter(w => w.date >= days[0] && w.date <= td);

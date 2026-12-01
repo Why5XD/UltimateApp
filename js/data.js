@@ -258,6 +258,7 @@ export function searchFoods(q, limit = 60, everydayOnly = false, list = null) {
   return res.sort((a, b) => b[0] - a[0]).slice(0, limit).map(r => r[1]);
 }
 
+const squash = s => s.replace(/[\s\-_\u200c]/g, '');
 export function searchExercises(q, part, equip, limit = 80) {
   const toks = q.toLowerCase().split(/\s+/).filter(Boolean);
   const want = part && part !== 'All' ? BODY_PARTS[part] : null;
@@ -267,12 +268,15 @@ export function searchExercises(q, part, equip, limit = 80) {
     if (want && !e.primary.some(m => want.includes(m))) continue;
     if (equip && equip !== 'All' && e.equipment !== equip) continue;
     const n = e.name.toLowerCase(), ne = (e.nameEn || '').toLowerCase(); // translated name or the English one
-    if (!toks.every(t => n.includes(t) || ne.includes(t))) continue;
+    // "deadlift" finds "Dead Lifts", "pulldown" finds "Pull Down": also compare without spaces and hyphens
+    if (!toks.every(t => n.includes(t) || ne.includes(t) || squash(n).includes(squash(t)) || squash(ne).includes(squash(t)))) continue;
     out.push(e);
   }
   if (toks.length) {
-    const q = toks.join(' ');
-    const rank = e => { const n = e.name.toLowerCase(); return (n === q ? 0 : n.startsWith(q) ? 1 : n.includes(q) ? 2 : 3) * 1000 + (e.drawings.length ? 0 : 500) + n.length; };
+    const q = squash(toks.join(' '));
+    const r1 = s => { const n = squash(s.toLowerCase()); return n === q ? 0 : n.startsWith(q) ? 1 : n.includes(q) ? 2 : 3; };
+    // the better of the shown name and the English one ("bench press" in Danish ranks Bench Press first)
+    const rank = e => Math.min(r1(e.name), e.nameEn ? r1(e.nameEn) : 9) * 1000 + (e.drawings.length ? 0 : 500) + e.name.length;
     out.sort((a, b) => rank(a) - rank(b));
   }
   return out.slice(0, limit);

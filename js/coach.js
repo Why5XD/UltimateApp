@@ -62,7 +62,9 @@ export async function estimateBurn(end = addDays(today(), -1)) {
   const byDay = new Map();
   for (const e of log) byDay.set(e.date, (byDay.get(e.date) || 0) + (sumNutrients([e]).kcal || 0));
   const full = [...byDay.entries()].filter(([, k]) => k >= FULL_DAY);
-  const inWin = weights.filter(w => w.date >= start && w.date <= end);
+  // food days stop at yesterday (today is not finished), but a weigh-in this morning already counts
+  const wEnd = addDays(end, 1);
+  const inWin = weights.filter(w => w.date >= start && w.date <= wEnd);
   const span = inWin.length > 1 ? days(inWin[0].date, inWin[inWin.length - 1].date) : 0;
   const base = { days: full.length, weighins: inWin.length, window: WINDOW };
   if (full.length < MIN_FOOD_DAYS || inWin.length < MIN_WEIGHINS || span < 10) {
@@ -73,7 +75,7 @@ export async function estimateBurn(end = addDays(today(), -1)) {
     return { ...base, ready: false, need: need.length === 2 ? t('{a} and {b}', { a: need[0], b: need[1] }) : need.join('') };
   }
   // weight change per day: best-fit line through the window's weigh-ins (the smoothed trend lags ~10 days, too slow here)
-  const perDay = fitLine(weights, start, end).perDay;
+  const perDay = fitLine(weights, start, wEnd).perDay;
   const intake = full.reduce((a, [, k]) => a + k, 0) / full.length;
   let burn = intake - perDay * KCAL_PER_KG;
   burn = Math.max(1200, Math.min(5000, burn));

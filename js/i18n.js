@@ -38,5 +38,6 @@ export const sep = () => (code === 'fa' ? '، ' : ', ');
 export const tn = (n, one, many, vars = {}) => t(n === 1 ? one : many, { n, ...vars });
 // Persian/Arabic digits and separators typed on a Persian keyboard → plain digits, so every number field understands them
 export const normDigits = s => String(s ?? '')
+  .replace(/([۰-۹])\/([۰-۹])/g, '$1٫$2') // «۶۲/۵» is a common way to write 62.5 in Persian
   .replace(/[۰-۹]/g, c => String(c.charCodeAt(0) - 0x06F0)).replace(/[٠-٩]/g, c => String(c.charCodeAt(0) - 0x0660))
   .replace(/[٫،]/g, m => (m === '٫' ? '.' : ',')).replace(/٬/g, '');

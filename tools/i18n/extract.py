@@ -8,7 +8,7 @@ Run: python3 tools/i18n/extract.py            (add --check to exit with an error
 import json, os, re, sys, glob
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 LIT = r"'((?:[^'\\]|\\.)*)'"
-pat_t = re.compile(r"(?<![\w.$])t\(\s*" + LIT)
+pat_t = re.compile(r"(?<![\w.$])tr?\(\s*" + LIT)
 pat_tn = re.compile(r"(?<![\w.$])tn\([^,]+,\s*" + LIT + r"\s*,\s*" + LIT)
 unesc = lambda s: s.encode('utf-8').decode('unicode_escape').encode('latin-1').decode('utf-8') if '\\' in s else s
 keys = set()

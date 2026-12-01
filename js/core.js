@@ -29,8 +29,13 @@ export function add(el, ...kids) {
   return el;
 }
 export const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// Whole numbers typed with a thousands separator ("2,500", "2.500", "2 500", "۲٬۵۰۰") → 2500, not 2.5.
+export const wholeNum = v => { const s = normDigits(v).trim().replace(/\s/g, ' '); return /^\d{1,3}([.,' ]\d{3})+$/.test(s) ? Number(s.replace(/[.,' ]/g, '')) : Math.round(num(s)); };
 export const num = v => { const n = parseFloat(normDigits(v).replace(',', '.')); return Number.isFinite(n) ? n : 0; }; // Persian digits too
 export const fmt = (n, d = 0) => (Math.round(n * 10 ** d) / 10 ** d).toLocaleString(locale(), { maximumFractionDigits: d }); // for SHOWING only, never input values
+
+// A change with its sign ("+1.2", "−0.7"), kept together left-to-right inside Persian text (LRI … PDI)
+export const signed = (n, d = 0) => '\u2066' + (n > 0 ? '+' : n < 0 ? '−' : '') + fmt(Math.abs(n), d) + '\u2069';
 
 /* ---------- Dates ---------- */
 export const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -80,7 +85,7 @@ function open() {
       res(rq.result);
     };
     // an older version is still open elsewhere (a Chrome tab + the installed app) and holds the database
-    rq.onblocked = () => { const b = document.querySelector('#boot p'); if (b) b.textContent = 'LifeStyle is updating. Close LifeStyle in your other Chrome tabs, then open it again.'; };
+    rq.onblocked = () => { const b = document.querySelector('#boot p'); if (b) b.textContent = tr('LifeStyle is updating. Close LifeStyle in your other Chrome tabs, then open it again.'); };
     rq.onerror = () => rej(rq.error);
   });
   return dbp;
@@ -101,10 +106,12 @@ export const db = {
     return out;
   },
   async importAll(obj) {
-    if (!obj || !BACKUP_APPS.includes(obj.app) || !obj.stores) throw new Error('This is not a LifeStyle backup file.');
+    if (!obj || !BACKUP_APPS.includes(obj.app) || !obj.stores) throw new Error(tr('This is not a LifeStyle backup file.'));
     // Check the whole file BEFORE anything is cleared: a damaged backup must never wipe the phone's data.
     const KEYED = { kv: 'key', weights: 'date', habitLog: 'date' };
-    const bad = new Error('This backup file is damaged, so nothing was changed. Your data on this phone is untouched.');
+    const bad = new Error(tr('This backup file is damaged, so nothing was changed. Your data on this phone is untouched.'));
+    // "stores" must be an object holding at least one of the app's lists, or every store would be cleared and left empty
+    if (typeof obj.stores !== 'object' || Array.isArray(obj.stores) || !STORES.some(s => Array.isArray(obj.stores[s]))) throw bad;
     for (const s of STORES) {
       const rows = obj.stores[s];
       if (rows === undefined) continue; // older backups lack newer stores
