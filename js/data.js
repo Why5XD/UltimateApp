@@ -1,6 +1,6 @@
 // Bundled offline data: foods (Frida), exercises + drawings, muscle map, pixel food icons.
 import { db, settings, DRAW_VERSION, fmt } from './core.js';
-import { t, tn, lang } from './i18n.js';
+import { t, tn, lang, locale } from './i18n.js';
 
 export const data = { foods: [], foodByKey: new Map(), everyday: [], categories: [], foodSource: '', units: {}, exercises: [], exById: new Map(), muscleMap: null, icons: null };
 
@@ -184,6 +184,9 @@ async function loadLangData() {
     const tw = !e.nameEn && e.twin && data.exById.get(e.twin);
     if (tw && tw.nameEn) { e.nameEn = e.name; e.name = tw.name; e.steps = tw.steps; e.tips = tw.tips; }
   }
+  // lists in the language's alphabetical order (drawn exercises first, as in loadData)
+  const coll = new Intl.Collator(locale());
+  data.exercises.sort((a, b) => (b.drawings.length > 0) - (a.drawings.length > 0) || coll.compare(a.name, b.name));
   if (code === 'fa') {
     const names = await getJson('data/i18n/foods-fa.json', {});
     for (const f of data.foods) { const n = names[f.key]; if (n && !f.fa) { f.fa = n; f.s += ' | ' + n.toLowerCase(); } }

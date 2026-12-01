@@ -7,7 +7,7 @@ import { refresh, closeSettings, applyTheme } from './app.js';
 import { onboarding } from './view-progress.js';
 import { native, saveFile, nativeVersion, NATIVE_LATEST, APK_URL, canAutoBackup, lastAutoBackup, autoBackup } from './native.js';
 import { habitsSheet, activeHabits, habitName } from './habits.js';
-import { t, setLang, LANGS } from './i18n.js';
+import { t, setLang, LANGS, sep } from './i18n.js';
 
 export async function settingsView(root) {
   const persisted = navigator.storage && navigator.storage.persisted ? await navigator.storage.persisted() : false;
@@ -42,7 +42,7 @@ export async function settingsView(root) {
       h('button', { class: 'link', onclick: async () => { await onboarding(); refresh(); } }, t('Work out my goals from age, height and weight ›')),
       h('button', { class: 'link', onclick: () => coachSheet() }, t('Calorie coach: pace and goal weight ›'))),
     card(t('Water & supplements'), null,
-      h('p', { class: 'muted small' }, activeHabits().length ? t('Tracking: {list}.', { list: activeHabits().map(habitName).join(', ') }) : t('Count glasses of water, tick off creatine and vitamins, or add your own.')),
+      h('p', { class: 'muted small' }, activeHabits().length ? t('Tracking: {list}.', { list: activeHabits().map(habitName).join(sep()) }) : t('Count glasses of water, tick off creatine and vitamins, or add your own.')),
       h('button', { class: 'link', onclick: () => habitsSheet() }, t('Choose what to track ›'))),
     card(t('Preferences'), null,
       h('div', { class: 'field' }, h('span', {}, t('Language')), uiSeg),

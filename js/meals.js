@@ -5,7 +5,7 @@
 import { h, add, db, fmt, num, today, addDays, niceDate, sumNutrients } from './core.js';
 import { sheet, field, numInput, toast, confirmBox } from './ui.js';
 import { refresh } from './app.js';
-import { t, tn, tl } from './i18n.js';
+import { t, tn, tl, sep } from './i18n.js';
 
 export const MEALS = ['Breakfast', 'Lunch', 'Dinner', 'Snacks'];
 const entryOf = (e, date, meal) => ({ date, meal, foodKey: e.foodKey, name: e.name, grams: e.grams, n: e.n, ...(e.unit ? { unit: e.unit } : {}) });
@@ -68,7 +68,7 @@ export function savedMealRow(m, getDate, getMeal, after) {
   return h('div', { class: 'row food-row' },
     h('button', { class: 'row tap grow', onclick: () => savedMealSheet(m, getDate, getMeal, after) },
       h('span', { class: 'px ph star' }, '★'),
-      h('div', { class: 'grow' }, h('div', { class: 'nm' }, m.name), h('div', { class: 'muted small' }, m.items.map(i => i.name).join(', '))),
+      h('div', { class: 'grow' }, h('div', { class: 'nm' }, m.name), h('div', { class: 'muted small' }, m.items.map(i => i.name).join(sep()))),
       h('b', { class: 'num kc' }, fmt(kcalOf(m.items)), h('small', { class: 'muted' }, ' ' + t('kcal')))),
     plus);
 }
