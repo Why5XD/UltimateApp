@@ -5,7 +5,7 @@ import { sheet, bar, field, numInput, toast, header, ring, confirmBox } from './
 import { refresh, state, openSettings } from './app.js';
 import { scanFood, foodForm, editOwnFood } from './scan.js';
 import { dayBonus, loadSportIcons, sportIcon, activityLabel } from './activity.js';
-import { habitsCard } from './habits.js';
+import { habitsCard, pillsOn, pillOf, activeHabits } from './habits.js';
 
 const MEALS = ['Breakfast', 'Lunch', 'Dinner', 'Snacks'];
 // EU reference daily intakes for adults
@@ -51,7 +51,7 @@ export async function foodView(root) {
       h('div', { class: 'row gap' },
         h('button', { class: 'btn primary grow', onclick: () => searchSheet(startMeal, date) }, '+ Add food'),
         h('button', { class: 'btn ghost', 'aria-label': 'Scan a barcode', onclick: async () => { const f = await scanFood(); if (f) amountSheet({ food: f, meal: startMeal, date }); refresh(); } }, 'Scan')),
-      h('button', { class: 'link small', onclick: () => microSheet(tot) }, 'Vitamins & minerals ›')),
+      h('button', { class: 'link small', onclick: () => microSheet(tot, date) }, 'Vitamins & minerals ›')),
     habits,
     MEALS.map(meal => {
       const list = entries.filter(e => e.meal === meal);
@@ -265,14 +265,19 @@ function amountSheet({ food, entry, meal, date, grams, after, redraw }) {
   });
 }
 
-function microSheet(tot) {
+async function microSheet(food, date) {
+  // food + the supplements ticked off that day (Vitamins = one Spektro capsule per tick, app or widget)
+  const pills = await pillsOn(date), tot = { ...food };
+  for (const [k, v] of Object.entries(pills.n)) tot[k] = (tot[k] || 0) + v;
+  const line = (label, v, unit, ref) => h('div', { class: 'micro' },
+    h('div', { class: 'mrow' }, h('span', {}, label), h('b', {}, `${fmt(v, v < 10 ? 1 : 0)} ${unit}` + (ref ? ` · ${fmt(v / ref * 100)}%` : ''))),
+    ref ? bar(v, ref, label === 'Salt' ? 'f' : 'ok') : null);
+  const vit = activeHabits().find(x => pillOf(x));
   sheet('Vitamins & minerals', b => {
     add(b, h('p', { class: 'muted' }, 'Totals for this day compared with the EU daily reference for adults. Foods with no data for a nutrient count as zero, so real intake can be higher.'),
-      MICROS.map(([k, label, ref]) => {
-        const v = tot[k] || 0, unit = (data.units[k] || 'g').split(' ')[0];
-        return h('div', { class: 'micro' },
-          h('div', { class: 'mrow' }, h('span', {}, label), h('b', {}, `${fmt(v, v < 10 ? 1 : 0)} ${unit}` + (ref ? ` · ${fmt(v / ref * 100)}%` : ''))),
-          ref ? bar(v, ref, k === 'salt' ? 'f' : 'ok') : null);
-      }));
+      pills.taken.length ? h('p', { class: 'pill-note' }, '💊 Includes ' + pills.taken.map(t => `${t.count > 1 ? t.count + ' × ' : ''}${t.name} (${t.dose})`).join(', ') + '.')
+        : vit ? h('p', { class: 'muted small' }, `${pillOf(vit).name} not ticked off ${date === today() ? 'today' : 'this day'} yet. Tick Vitamins and it is added here.`) : null,
+      MICROS.map(([k, label, ref]) => line(label, tot[k] || 0, (data.units[k] || 'g').split(' ')[0], ref)),
+      pills.extra.length ? [h('h3', {}, 'Only from your supplements'), pills.extra.map(([label, v, unit, ref]) => line(label, v, unit, ref))] : null);
   }, { full: true });
 }

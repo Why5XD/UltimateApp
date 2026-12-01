@@ -137,6 +137,13 @@ phone's data is tied to the web address and database name, so never rename those
   for recipe maths were downloaded to the scratchpad (`fdc/`, `fdcl.py`, `calc.py`, `calc2.py`); they are NOT kept
   between sessions: download FDC SR Legacy + FNDDS CSVs again if needed. Search word scoring (`wordsOf`) now splits on
   any non-letter too (Unicode), so short Persian words like کتلت score.
+- **Owner's multivitamin, 0.12.5 ("this is my vitamin... when I click the vitamin, in the widget and in the app, put it in
+  the vitamins"):** `PILLS.spektro` in js/habits.js = Solaray Multi-Vita-Min Spektro, 1 capsule, read from the owner's label
+  photo (minerals matched to names by %RI because the photo's columns were shifted). Every tick of the built-in Vitamins
+  item (app or widget — widget taps land in the same habitLog count) adds one capsule to that day's Vitamins & minerals
+  sheet on Food (`pillsOn(date)`; biotin, B5, copper, manganese, chromium shown under "Only from your supplements").
+  Vitamins item field `contents`: undefined/'spektro' = Spektro, 'none' = just tick (switch in the setup sheet,
+  "What's in it"). Also fixed: the Vitamins & minerals rows had no spacing (CSS targeted `.mr`, code used `.mrow`).
 - **Bug hunt 0.12.3 (owner: "run some debugs... find bugs... fix them"; 3 hunter agents Food / Train / Progress+shell,
   every bug reproduced, then fixed and re-checked in t32):** double taps can't double-act (Add food, Log again, own-food
   Save, Start workout — also refuses a 2nd running workout —, Finish workout; closing sheets ignore taps); confirmBox
@@ -281,7 +288,7 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.12.4)
+## The app (version 0.12.5)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.

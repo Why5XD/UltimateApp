@@ -172,7 +172,7 @@ input:focus, select:focus { border-color: var(--acc); outline: none; }
 .preview b { display: block; font-size: 17px; font-variant-numeric: tabular-nums; } .preview span { font-size: 11.5px; color: var(--dim); }
 .results { margin-top: 4px; }
 .micro { margin: 10px 0; }
-.micro .mr { display: flex; justify-content: space-between; font-size: 13.5px; } .micro .mr b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.micro .mr, .micro .mrow { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; margin-bottom: 4px; } .micro .mr b, .micro .mrow b { font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* ----- training ----- */
 .next .nextrow { display: flex; gap: 14px; align-items: center; }
@@ -525,3 +525,5 @@ body.has-running #view { padding-bottom: calc(150px + env(safe-area-inset-bottom
 .numbox { flex: 0 1 150px; min-width: 0; }
 @media (max-width: 350px) { .stepper { gap: 8px; } .pm { width: 48px; height: 48px; font-size: 26px; } .tile-thumbs .thumb { width: 44px; height: 44px; } }
 .tile-thumbs { flex-wrap: wrap; min-width: 0; overflow: hidden; }
+/* 0.12.5: supplements counted in Vitamins & minerals */
+.pill-note { background: var(--good-soft); color: var(--ink); border-radius: 12px; padding: 10px 12px; font-size: 14.5px; margin: 6px 0 10px; }

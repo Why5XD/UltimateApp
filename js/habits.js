@@ -43,6 +43,33 @@ const pic = (hb, n, cls) => {
 };
 
 /* ---------- data ---------- */
+// What one dose of a supplement contains (owner 0.12.5: "this is my vitamin" — Solaray Multi-Vita-Min Spektro,
+// label photographed 1 Dec 2026, "Næringsindhold 1 kapsel"; minerals matched to their names by the %RI column).
+// Every time Vitamins is ticked (app or widget), one capsule is added to that day's Vitamins & minerals on Food.
+// Keys = the food database's nutrient keys (same units); `extra` = nutrients the food database does not track.
+export const PILLS = {
+  spektro: {
+    name: 'Solaray Spektro', dose: '1 capsule',
+    n: { vitA: 300, vitD: 10, vitE: 30, vitK: 25, vitC: 90, vitB1: 2.4, vitB2: 2.9, niacin: 10, vitB6: 3.0, folate: 230, vitB12: 10,
+         calcium: 200, magnesium: 90, iron: 5.0, zinc: 4.0, selenium: 32 },
+    extra: [['Biotin', 56, 'µg', 50], ['Pantothenic acid (B5)', 4.7, 'mg', 6], ['Copper', 0.5, 'mg', 1], ['Manganese', 1.6, 'mg', 2], ['Chromium', 63, 'µg', 40]],
+  },
+};
+// The Vitamins item counts as Spektro unless switched to "nothing" in the setup sheet.
+export const pillOf = hb => (hb && hb.id === 'vitamins' ? PILLS[hb.contents === undefined ? 'spektro' : hb.contents] || null : null);
+// Supplements taken on a day, as nutrient totals: { n: {vitC: 90...}, extra: [[label, amount, unit, ref]], taken: [{name, count, dose}] }
+export async function pillsOn(date) {
+  const c = await habitDay(date), out = { n: {}, extra: [], taken: [] };
+  for (const hb of allHabits()) {
+    const pill = pillOf(hb), k = c[hb.id] || 0;
+    if (!pill || !hb.on || k <= 0) continue;
+    out.taken.push({ name: pill.name, count: k, dose: pill.dose });
+    for (const [key, v] of Object.entries(pill.n)) out.n[key] = (out.n[key] || 0) + v * k;
+    for (const [label, v, unit, ref] of pill.extra) out.extra.push([label, v * k, unit, ref]);
+  }
+  return out;
+}
+
 export const allHabits = () => settings.habits || [];
 export const activeHabits = () => allHabits().filter(x => x.on);
 const isOnce = hb => hb.id !== 'water' && hb.goal === 1;
@@ -164,7 +191,12 @@ export async function habitsSheet() {
                 if (v >= 50 && v <= 2000) { hb.ml = v; await save(); draw(); } else { e.target.value = [250, 330, 500].includes(hb.ml) ? '' : hb.ml; toast('Glass size must be 50–2000 ml', 'warn'); }
               } }))),
           h('p', { class: 'muted small' }, `Goal: ${litres(hb.goal * hb.ml)} litres a day.`)) : null,
-        hb.on && hb.id !== 'water' ? h('div', { class: 'hopts' }, goalIn(hb, 'Times a day')) : null);
+        hb.on && hb.id !== 'water' ? h('div', { class: 'hopts' }, goalIn(hb, 'Times a day'),
+          hb.id === 'vitamins' ? h('div', { class: 'hfield col' }, h('span', {}, 'What\'s in it'),
+            h('div', { class: 'seg wrap2', role: 'group', 'aria-label': 'What is in your vitamins' },
+              [['spektro', 'Solaray Spektro'], ['none', 'Nothing, just tick it']].map(([k, label]) => { const cur = hb.contents === undefined ? 'spektro' : hb.contents;
+                return h('button', { class: cur === k ? 'on' : '', 'aria-pressed': cur === k ? 'true' : 'false', onclick: async () => { hb.contents = k; await save(); draw(); } }, label); })),
+            h('p', { class: 'muted small' }, pillOf(hb) ? 'Each capsule you tick off is added to the day\'s Vitamins & minerals on Food.' : 'Ticking it off only counts it.')) : null) : null);
     }));
 
     // "Add your own" is built once, so typing a name survives switching other items on and off
