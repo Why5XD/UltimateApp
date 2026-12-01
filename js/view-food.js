@@ -1,6 +1,6 @@
 // Food screen: daily calorie + macro tracking, food search, vitamins and minerals.
 import { h, add, db, fmt, num, today, addDays, niceDate, settings, sumNutrients, entryNutrients } from './core.js';
-import { data, searchFoods, foodName, foodAlt, fridaName, portionLabel, foodIconUrl } from './data.js';
+import { data, searchFoods, searchShop, loadShop, foodName, foodAlt, fridaName, portionLabel, foodIconUrl } from './data.js';
 import { sheet, bar, field, numInput, toast, header, ring } from './ui.js';
 import { refresh, state, openSettings } from './app.js';
 import { scanFood, foodForm, editOwnFood } from './scan.js';
@@ -113,6 +113,7 @@ export async function relogSheet(date = today(), startMeal = mealNow()) {
 }
 
 async function recentFoods() {
+  await loadShop(); // recent shop products (barcode foods) need their data
   const all = await db.all('foodLog');
   const seen = new Map();
   for (const e of all.sort((a, b) => b.id - a.id)) { if (!seen.has(e.foodKey) && data.foodByKey.has(e.foodKey)) seen.set(e.foodKey, e.grams); if (seen.size >= 15) break; }
@@ -162,8 +163,10 @@ function searchSheet(meal, date) {
         add(list, res.map(f => row(f)));
         const shown = new Set(res.map(f => f.key));
         const more = searchFoods(text, res.length < 6 ? 25 : 40).filter(f => !shown.has(f.key));
-        if (!res.length && !more.length) add(list, h('div', { class: 'empty' }, `Nothing found for "${text}". Try another word, scan the barcode, or create it below.`));
+        const shop = searchShop(text, res.length + more.length < 6 ? 40 : 25);
+        if (!res.length && !more.length && !shop.length) add(list, h('div', { class: 'empty' }, data.shop.length ? `Nothing found for "${text}". Try another word, scan the barcode, or create it below.` : `Nothing found for "${text}" yet. Shop products are still loading: try again in a moment, or scan the barcode.`));
         if (more.length) add(list, h('h3', {}, res.length ? `More from all ${fmt(data.foods.length)} foods` : 'From all foods'), more.map(f => row(f)));
+        if (shop.length) add(list, h('h3', {}, `From the shops · ${fmt(data.shop.length)} products with barcodes`), shop.map(f => row(f, 0)));
         add(list, createBtn());
         return;
       }
@@ -189,6 +192,7 @@ function searchSheet(meal, date) {
     }, html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10.5 8v8M14 8v8M17 8v8"/></svg><span>Scan</span>' });
     drawTabs();
     add(b, h('div', { class: 'searchrow' }, q, scan), tabs, list); draw();
+    loadShop().then(() => { if (q.value.trim()) draw(); }); // shop products: search them as soon as they are loaded
   }, { full: true });
 }
 
@@ -211,7 +215,9 @@ function amountSheet({ food, entry, meal, date, grams, after }) {
       close(); after && after(); if (!entry) toast(`Added to ${meal}`); refresh();
     };
     add(b, 
-      h('div', { class: 'row' }, icon(f), h('div', { class: 'grow' }, h('div', { class: 'nm' }, entry ? entry.name : foodName(f)), h('div', { class: 'muted small' }, `${fmt(per.kcal || 0)} kcal per 100 g`), f.n ? h('div', { class: 'muted small' }, 'Data: ' + fridaName(f)) : null)),
+      h('div', { class: 'row' }, icon(f), h('div', { class: 'grow' }, h('div', { class: 'nm' }, entry ? entry.name : foodName(f)), h('div', { class: 'muted small' }, `${fmt(per.kcal || 0)} kcal per 100 g`), f.n ? h('div', { class: 'muted small' }, 'Data: ' + fridaName(f)) : null,
+        // shop products come from volunteers: if the label says something else, save a corrected copy (found first next time)
+        f.shop && !entry ? h('button', { class: 'link small', onclick: () => { close(); foodForm({ start: { name: f.en, brand: f.brand, per100g: { ...f.n }, pack: f.pack }, barcode: f.barcode, note: 'Fix any number that differs from the label (per 100 g), then save. Next time this barcode is scanned, your version is used.' }, row => { if (row) amountSheet({ food: row, meal, date }); }); } }, 'Numbers wrong? Save my own copy ›') : null)),
       field('Amount (grams)', g),
       h('div', { class: 'chips' }, f.portion ? h('button', { class: 'chip on', onclick: () => { g.value = f.portion.g; upd(); } }, portionLabel(f)) : null,
         f.pack ? [[0.5, '½ package'], [1, '1 package']].map(([k, label]) => h('button', { class: 'chip on', onclick: () => { g.value = Math.round(f.pack * k); upd(); } }, `${label} (${fmt(f.pack * k)} g)`)) : null,

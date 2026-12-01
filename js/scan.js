@@ -4,7 +4,7 @@
 // first (works offline), then in Open Food Facts (free product database, needs internet). If it is not there,
 // the user types the numbers from the label once and the barcode is remembered with the food.
 import { h, add, db, fmt, num } from './core.js';
-import { data, customFoodRow, findByBarcode, iconUrl, iconNameFor, searchFoods } from './data.js';
+import { data, customFoodRow, findByBarcode, findShopBarcode, loadShop, iconUrl, iconNameFor, searchFoods } from './data.js';
 import { sheet, numInput, toast, confirmBox } from './ui.js';
 import { nativeVersion, NATIVE_LATEST } from './native.js';
 
@@ -295,6 +295,10 @@ export async function scanFood() {
   if (!code) return null;
   const mine = findByBarcode(code);
   if (mine) return mine;
+  // Danish shop products are in the app itself: found straight away, also without internet
+  await loadShop();
+  const shop = findShopBarcode(code);
+  if (shop) return shop;
   let cancelled = false;
   const closeBusy = sheet('Looking up', b => add(b,
     h('p', { class: 'lead center' }, 'Looking up the barcode…'), h('p', { class: 'muted center' }, code)), { onClose: () => { cancelled = true; } });

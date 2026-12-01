@@ -7,6 +7,7 @@ import { foodView, openAddFood, openScan, relogSheet } from './view-food.js';
 import { trainView, startNext } from './view-train.js';
 import { native, pushWidgets, setBars } from './native.js';
 import { syncWidgetTaps, activeHabits, habitsSheet } from './habits.js';
+import { loadShop } from './data.js';
 import { settingsView } from './view-settings.js';
 
 export const state = { tab: 'progress', back: 'progress', foodDate: today() };
@@ -181,6 +182,7 @@ async function boot() {
   if (act) await runAction(act);
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   setTimeout(warmDrawings, 4000);
+  setTimeout(() => loadShop(), 2500); // Danish shop products (barcode foods), ready before Add food is opened
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) return;
     if (today() !== lastDay) { if (state.foodDate === lastDay) state.foodDate = today(); lastDay = today(); }

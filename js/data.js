@@ -114,13 +114,36 @@ export const customFoodRow = c => ({
 // Same barcode written as 12 (UPC-A) or 13 (EAN-13) digits counts as the same product.
 export const sameCode = (a, b) => !!a && !!b && a.replace(/^0+/, '') === b.replace(/^0+/, '');
 export const findByBarcode = code => data.foods.find(f => f.custom && sameCode(f.barcode, code)) || null;
+
+/* ---------- Shop products (Open Food Facts, sold in Denmark; tools/foods/off_dk.py) ---------- */
+// Loaded after the app has opened (about 1-2 MB), then kept. Searched in their own list ("From the shops") so the
+// plain everyday foods still come first, and used by the barcode scanner without internet.
+data.shop = [];
+let shopP = null;
+export function loadShop() {
+  if (!shopP) shopP = getJson('data/foods/off-dk.json', { products: [] }).then(j => {
+    data.shop = (j.products || []).map(p => {
+      const n = { kcal: p.k, protein: p.p, carbs: p.cb, fat: p.f };
+      if (p.su != null) n.sugar = p.su; if (p.sf != null) n.satFat = p.sf; if (p.fi != null) n.fibre = p.fi; if (p.sa != null) n.salt = p.sa;
+      const extra = [p.b, ...(p.st || [])].filter(Boolean).join(' ');
+      return { key: 'o:' + p.c, en: p.n, da: p.n, brand: p.b || '', stores: p.st || [], group: 'Shop product', common: true, shop: true, barcode: p.c,
+        pack: p.pq || 0, portion: p.sq ? { da: '1 portion', en: '1 serving', g: p.sq } : null, n, kw: extra, s: (p.n + ' | ' + extra).toLowerCase() };
+    });
+    for (const f of data.shop) if (!data.foodByKey.has(f.key)) data.foodByKey.set(f.key, f);
+    data.shopByCode = new Map(data.shop.map(f => [f.barcode.replace(/^0+/, ''), f]));
+    return data.shop;
+  }).catch(() => { shopP = null; return []; });
+  return shopP;
+}
+export const findShopBarcode = code => (data.shopByCode && data.shopByCode.get(String(code).replace(/^0+/, ''))) || null;
+export const searchShop = (q, limit = 30) => searchFoods(q, limit, false, data.shop);
 export const customExRow = c => ({ id: 'c:' + c.id, name: c.name, primary: c.primary || [], secondary: [], equipment: c.equipment || 'Other', steps: [], tips: [], drawings: [], custom: true });
 
 export const foodName = f => (settings.lang === 'da' ? f.niceDa || f.da : f.niceEn || f.en);
 // Second line under a name: the other language for database foods; nothing for everyday foods.
 export const foodAlt = f => (f.niceEn || f.da === f.en ? '' : settings.lang === 'da' ? f.en : f.da);
 // The exact food in the Danish food database, shown so it is clear where the numbers come from.
-export const fridaName = f => (f.custom ? 'Your own food' : settings.lang === 'da' ? f.da : f.en);
+export const fridaName = f => (f.custom ? 'Your own food' : f.shop ? 'Open Food Facts (check against the label)' : settings.lang === 'da' ? f.da : f.en);
 export const portionLabel = f => (f.portion ? `${settings.lang === 'da' ? f.portion.da : f.portion.en} (${f.portion.g} g)` : '');
 
 // Food search. Whole-word matches beat partial ones ("cola" should not find "chocolate"),
@@ -128,12 +151,12 @@ export const portionLabel = f => (f.portion ? `${settings.lang === 'da' ? f.port
 const stem = w => (w.length > 3 && w.endsWith('s') ? w.slice(0, -1) : w);
 const wordsOf = s => s.toLowerCase().split(/[^a-z0-9æøåäöüé%]+/).filter(Boolean).map(stem);
 // everydayOnly: search only the short everyday list (and the user's own foods).
-export function searchFoods(q, limit = 60, everydayOnly = false) {
+export function searchFoods(q, limit = 60, everydayOnly = false, list = null) {
   const toks = q.toLowerCase().split(/[^a-z0-9æøåäöüé%]+/).filter(Boolean); // ignores commas and other punctuation
   if (!toks.length) return [];
   const stems = toks.map(stem);
   const res = [];
-  for (const f of everydayOnly ? data.everyday.concat(data.foods.filter(x => x.custom)) : data.foods) {
+  for (const f of list || (everydayOnly ? data.everyday.concat(data.foods.filter(x => x.custom)) : data.foods)) {
     if (!everydayOnly && !settings.showRare && !f.common) continue;
     if (!toks.every(t => f.s.includes(t))) continue;
     // name word lists; for everyday foods the friendly names come first and count most
