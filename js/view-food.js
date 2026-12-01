@@ -132,7 +132,7 @@ function searchSheet(meal, date) {
   const da = settings.lang === 'da';
   const mealSel = h('select', { class: 'meal-select', 'aria-label': 'Meal', onchange: e => { meal = e.target.value; } }, MEALS.map(m => h('option', { value: m, selected: m === meal }, m)));
   sheet(h('span', { class: 'addto' }, 'Add to ', mealSel), async (b, close) => {
-    let tab = 'recent', cat = data.categories[0] ? data.categories[0].key : '';
+    let tab = 'recent', cat = data.categories[0] ? data.categories[0].key : '', pmeal = 'all';
     const q = h('input', { type: 'search', placeholder: 'Search food (English or Danish)', autocomplete: 'off' });
     const list = h('div', { class: 'results' });
     const recents = await recentFoods();
@@ -163,6 +163,7 @@ function searchSheet(meal, date) {
     const drawTabs = () => tabs.replaceChildren(...[['recent', 'Recent'], ['mine', 'My foods'], ['persian', 'Persian'], ['browse', 'Browse']].map(([k, l]) =>
       h('button', { role: 'tab', class: k === tab ? 'on' : '', 'aria-selected': k === tab ? 'true' : 'false', onclick: () => { tab = k; drawTabs(); draw(); } }, l)));
     const draw = () => {
+      const pmLeft = (list.querySelector('.pmeals') || {}).scrollLeft || 0; // keep the Persian filter row where it was
       list.replaceChildren();
       const text = q.value.trim();
       tabs.hidden = !!text;
@@ -187,11 +188,17 @@ function searchSheet(meal, date) {
         const mine = data.foods.filter(f => f.custom);
         add(list, mine.length ? mine.map(f => row(f)) : h('div', { class: 'empty' }, 'Foods you scan or type in from a label are kept here.'), createBtn());
       } else if (tab === 'persian') {
-        const pe = data.everyday.filter(f => f.persian);
+        // meal filters (owner 0.12.3): a dish can be in several; inside a filter the dishes keep their sections
+        const MEALS = [['all', 'All'], ['breakfast', 'Breakfast'], ['main', 'Lunch & dinner'], ['side', 'Starters & sides'], ['dessert', 'Desserts'],
+          ['snack', 'Snacks & tea time'], ['drink', 'Drinks'], ['festive', 'Delicacies & festive']];
         const KINDS = [['kebab', 'Kebabs, meat & fish'], ['stew', 'Stews & soups'], ['rice', 'Rice (polo)'], ['side', 'Starters, sides & breakfast'], ['bread', 'Bread'], ['sweet', 'Sweets, snacks & drinks']];
-        add(list, pe.length ? KINDS.map(([k, title]) => { const fs = pe.filter(f => f.kind === k); return fs.length ? [h('h3', {}, title), fs.map(f => row(f))] : null; })
-          : h('div', { class: 'empty' }, 'Persian dishes could not be loaded. Check the internet once, then they stay on the phone.'),
-          h('p', { class: 'muted small center' }, 'Per 100 g as eaten. Tap a dish: it opens on a normal portion. Sources are in Settings → About.'));
+        const pe = data.everyday.filter(f => f.persian && (pmeal === 'all' || f.meals.includes(pmeal)));
+        const chips = h('div', { class: 'chips scroll pmeals', role: 'group', 'aria-label': 'Show Persian dishes for' }, MEALS.map(([k, l]) =>
+          h('button', { class: 'chip' + (k === pmeal ? ' on' : ''), 'aria-pressed': k === pmeal ? 'true' : 'false', onclick: () => { pmeal = k; draw(); } }, l)));
+        add(list, chips, pe.length ? KINDS.map(([k, title]) => { const fs = pe.filter(f => f.kind === k); return fs.length ? [h('h3', {}, title), fs.map(f => row(f))] : null; })
+          : h('div', { class: 'empty' }, data.everyday.some(f => f.persian) ? 'Nothing here yet.' : 'Persian dishes could not be loaded. Check the internet once, then they stay on the phone.'),
+          h('p', { class: 'muted small center' }, pmeal === 'festive' ? 'Nowruz, Yalda, weddings and nazri favourites.' : 'Per 100 g as eaten. Tap a dish: it opens on a normal portion, with its sources.'));
+        requestAnimationFrame(() => { chips.scrollLeft = pmLeft; });
       } else {
         add(list, h('div', { class: 'chips scroll' }, data.categories.map(c => h('button', { class: 'chip' + (c.key === cat ? ' on' : ''), onclick: () => { cat = c.key; draw(); } }, da ? c.da : c.en))),
           data.everyday.filter(f => f.cat === cat).map(f => row(f)),

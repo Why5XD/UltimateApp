@@ -84,7 +84,7 @@ export async function loadData() {
   if (persian.items.length && !data.categories.some(c => c.key === 'persian')) data.categories.splice(1, 0, { key: 'persian', da: 'Persisk mad', en: 'Persian food' });
   for (const t of persian.items) {
     const f = { key: 'pe:' + t.id, en: t.en, da: t.da, niceEn: t.en, niceDa: t.da, group: 'Persian', common: true, everyday: true, persian: true,
-      cat: 'persian', kind: t.kind || 'side', icon: t.icon || '', n: t.n, portion: t.portion, kw: t.kw || '', method: t.method || '', sources: t.sources || [], note: t.note || '', rank: data.everyday.length,
+      cat: 'persian', kind: t.kind || 'side', meals: t.meals || [], icon: t.icon || '', n: t.n, portion: t.portion, kw: t.kw || '', method: t.method || '', sources: t.sources || [], note: t.note || '', rank: data.everyday.length,
       s: (t.en + ' | ' + t.da + ' | ' + (t.kw || '')).toLowerCase() };
     data.foods.push(f); data.foodByKey.set(f.key, f); data.everyday.push(f);
   }

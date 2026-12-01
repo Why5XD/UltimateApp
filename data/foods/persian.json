@@ -28,6 +28,9 @@
 "https://lunagrill.mymenuhd.com/MyMenu/Nutrition",
 "https://foods.fatsecret.com/calories-nutrition/moby-dick/kubideh-kabob",
 "https://pmc.ncbi.nlm.nih.gov/articles/PMC8565229/"
+],
+"meals": [
+"main"
 ]
 },
 {
@@ -55,6 +58,9 @@
 "https://fdc.nal.usda.gov/",
 "https://lunagrill.mymenuhd.com/MyMenu/Nutrition",
 "https://pmc.ncbi.nlm.nih.gov/articles/PMC8565229/"
+],
+"meals": [
+"main"
 ]
 },
 {
@@ -80,6 +86,9 @@
 "sources": [
 "https://fdc.nal.usda.gov/",
 "https://foods.fatsecret.com/calories-nutrition/moby-dick/barreh-kabob"
+],
+"meals": [
+"main"
 ]
 },
 {
@@ -106,6 +115,9 @@
 "sources": [
 "https://pmc.ncbi.nlm.nih.gov/articles/PMC8565229/",
 "https://fdc.nal.usda.gov/"
+],
+"meals": [
+"main"
 ]
 },
 {
@@ -132,6 +144,10 @@
 "sources": [
 "https://www.thedeliciouscrescent.com/kotlet-meat-patties/",
 "https://fdc.nal.usda.gov/"
+],
+"meals": [
+"main",
+"snack"
 ]
 },
 {
@@ -160,6 +176,10 @@
 "https://fdc.nal.usda.gov/",
 "https://fdc.nal.usda.gov/food-details/2706258/nutrients",
 "https://fdc.nal.usda.gov/food-details/2706256/nutrients"
+],
+"meals": [
+"festive",
+"main"
 ]
 },
 {
@@ -187,6 +207,9 @@
 "https://www.thedeliciouscrescent.com/kabab-tabei-pan-kabob/",
 "https://fdc.nal.usda.gov/food-details/171798/nutrients",
 "https://fdc.nal.usda.gov/"
+],
+"meals": [
+"main"
 ]
 },
 {
@@ -215,6 +238,9 @@
 "https://persianmama.com/how-to-fry-onions-for-persian-cooking/",
 "https://fdc.nal.usda.gov/",
 "https://world.openfoodfacts.org/product/0746646537035"
+],
+"meals": [
+"main"
 ]
 },
 {
@@ -242,6 +268,9 @@
 "https://fdc.nal.usda.gov/food-details/172532/nutrients",
 "https://fdc.nal.usda.gov/food-details/172533/nutrients",
 "https://fdc.nal.usda.gov/food-details/172614/nutrients"
+],
+"meals": [
+"main"
 ]
 },
 {
@@ -270,6 +299,9 @@
 "https://fdc.nal.usda.gov/",
 "https://world.openfoodfacts.org/product/0052851166305",
 "https://pmc.ncbi.nlm.nih.gov/articles/PMC8565229/"
+],
+"meals": [
+"main"
 ]
 },
 {
@@ -298,6 +330,10 @@
 "https://fdc.nal.usda.gov/",
 "https://world.openfoodfacts.org/product/5285001401291",
 "https://world.openfoodfacts.org/product/0052851050987"
+],
+"meals": [
+"festive",
+"main"
 ]
 },
 {
@@ -325,6 +361,9 @@
 "https://www.thedeliciouscrescent.com/khoresh-gheymeh/",
 "https://fdc.nal.usda.gov/",
 "https://world.openfoodfacts.org/product/7350145570009"
+],
+"meals": [
+"main"
 ]
 },
 {
@@ -352,6 +391,11 @@
 "https://www.thedeliciouscrescent.com/persian-noodle-soup-with-beans-and-herbs/",
 "https://fdc.nal.usda.gov/",
 "https://world.openfoodfacts.org/product/8720299935334"
+],
+"meals": [
+"main",
+"side",
+"festive"
 ]
 },
 {
@@ -378,6 +422,9 @@
 "sources": [
 "https://www.thedeliciouscrescent.com/khoresh-bademjan-eggplant-stew/",
 "https://fdc.nal.usda.gov/"
+],
+"meals": [
+"main"
 ]
 },
 {
@@ -404,6 +451,9 @@
 "sources": [
 "https://www.thedeliciouscrescent.com/abgoosht-meat-potato-soup/",
 "https://fdc.nal.usda.gov/"
+],
+"meals": [
+"main"
 ]
 },
 {
@@ -432,6 +482,9 @@
 "https://www.thedeliciouscrescent.com/khoresh-bademjan-eggplant-stew/",
 "https://fdc.nal.usda.gov/",
 "https://www.thedeliciouscrescent.com/khoresh-gheymeh/"
+],
+"meals": [
+"main"
 ]
 },
 {
@@ -458,6 +511,9 @@
 "sources": [
 "https://www.thedeliciouscrescent.com/khoresh-karafs-celery-stew/",
 "https://fdc.nal.usda.gov/"
+],
+"meals": [
+"main"
 ]
 },
 {
@@ -484,6 +540,10 @@
 "sources": [
 "https://figandquince.com/haleem-persian-recipe-wheat-turkey/",
 "https://fdc.nal.usda.gov/"
+],
+"meals": [
+"breakfast",
+"main"
 ]
 },
 {
@@ -512,6 +572,9 @@
 "https://fdc.nal.usda.gov/",
 "https://world.openfoodfacts.org/product/8720299935334",
 "https://world.openfoodfacts.org/product/6260142540305"
+],
+"meals": [
+"main"
 ]
 },
 {
@@ -541,6 +604,9 @@
 "https://world.openfoodfacts.org/product/8376542708103",
 "https://world.openfoodfacts.org/product/9313839014355",
 "https://world.openfoodfacts.org/product/8684523222006"
+],
+"meals": [
+"main"
 ]
 },
 {
@@ -568,6 +634,10 @@
 "https://persianmama.com/cream-of-barley-soup-soup-jo/",
 "https://fdc.nal.usda.gov/",
 "https://world.openfoodfacts.org/product/0052851628155"
+],
+"meals": [
+"side",
+"main"
 ]
 },
 {
@@ -596,6 +666,10 @@
 "https://fdc.nal.usda.gov/",
 "https://fdc.nal.usda.gov/",
 "https://pmc.ncbi.nlm.nih.gov/articles/PMC8565229/"
+],
+"meals": [
+"side",
+"main"
 ]
 },
 {
@@ -623,6 +697,10 @@
 "https://www.thedeliciouscrescent.com/barberry-quinoa-rice-with-saffron-chicken/",
 "https://fdc.nal.usda.gov/",
 "https://pmc.ncbi.nlm.nih.gov/articles/PMC8565229/"
+],
+"meals": [
+"festive",
+"main"
 ]
 },
 {
@@ -649,6 +727,10 @@
 "sources": [
 "https://www.thedeliciouscrescent.com/barberry-quinoa-rice-with-saffron-chicken/",
 "https://fdc.nal.usda.gov/"
+],
+"meals": [
+"side",
+"main"
 ]
 },
 {
@@ -675,6 +757,10 @@
 "sources": [
 "https://persianmama.com/tahchin-morgh/",
 "https://fdc.nal.usda.gov/"
+],
+"meals": [
+"festive",
+"main"
 ]
 },
 {
@@ -701,6 +787,10 @@
 "sources": [
 "https://www.thedeliciouscrescent.com/baghali-polo-persian-dill-rice/",
 "https://fdc.nal.usda.gov/"
+],
+"meals": [
+"festive",
+"main"
 ]
 },
 {
@@ -727,6 +817,9 @@
 "sources": [
 "https://persianmama.com/adas-polo-ba-kadoo-halvaii/",
 "https://fdc.nal.usda.gov/"
+],
+"meals": [
+"main"
 ]
 },
 {
@@ -753,6 +846,9 @@
 "sources": [
 "https://www.thedeliciouscrescent.com/persian-lubia-polo/",
 "https://fdc.nal.usda.gov/"
+],
+"meals": [
+"main"
 ]
 },
 {
@@ -780,6 +876,10 @@
 "https://www.thedeliciouscrescent.com/kalam-polo-cabbage-rice/",
 "https://fdc.nal.usda.gov/",
 "https://persianmama.com/kalam-polo/"
+],
+"meals": [
+"festive",
+"main"
 ]
 },
 {
@@ -807,6 +907,10 @@
 "https://www.thedeliciouscrescent.com/jeweled-rice/",
 "https://fdc.nal.usda.gov/",
 "https://world.openfoodfacts.org/product/0746646537035"
+],
+"meals": [
+"festive",
+"main"
 ]
 },
 {
@@ -834,6 +938,10 @@
 "https://persianmama.com/shirin-polopersian-sweet-rice/",
 "https://persianmama.com/persian-steamed-rice-with-tahdig/",
 "https://fdc.nal.usda.gov/"
+],
+"meals": [
+"festive",
+"main"
 ]
 },
 {
@@ -861,6 +969,10 @@
 "https://www.thedeliciouscrescent.com/sabzi-polo-herb-rice/",
 "https://fdc.nal.usda.gov/",
 "https://persianmama.com/sabzi-polo-ba-mahi/"
+],
+"meals": [
+"festive",
+"main"
 ]
 },
 {
@@ -888,6 +1000,9 @@
 "https://persianmama.com/kateh-gojeh-farangi-tomato-rice/",
 "https://persianmama.com/how-to-fry-onions-for-persian-cooking/",
 "https://fdc.nal.usda.gov/"
+],
+"meals": [
+"main"
 ]
 },
 {
@@ -914,6 +1029,10 @@
 "sources": [
 "https://www.thedeliciouscrescent.com/mirza-ghasemi-eggplant-eggs/",
 "https://fdc.nal.usda.gov/"
+],
+"meals": [
+"main",
+"side"
 ]
 },
 {
@@ -941,6 +1060,12 @@
 "https://www.thedeliciouscrescent.com/kuku-sabzi-herb-frittata/",
 "https://fdc.nal.usda.gov/",
 "https://world.openfoodfacts.org/product/0850035127001"
+],
+"meals": [
+"breakfast",
+"main",
+"side",
+"festive"
 ]
 },
 {
@@ -967,6 +1092,9 @@
 "sources": [
 "https://www.thedeliciouscrescent.com/mast-o-khiar-persian-cucumber-yogurt/",
 "https://fdc.nal.usda.gov/"
+],
+"meals": [
+"side"
 ]
 },
 {
@@ -993,6 +1121,9 @@
 "sources": [
 "https://www.thedeliciouscrescent.com/tomato-cucumber-salad-with-fresh-herbs/",
 "https://fdc.nal.usda.gov/"
+],
+"meals": [
+"side"
 ]
 },
 {
@@ -1020,6 +1151,9 @@
 "https://persianmama.com/eggplant-and-walnut-dip-kashke-bedemjan/",
 "https://fdc.nal.usda.gov/",
 "https://world.openfoodfacts.org/product/8720299935334"
+],
+"meals": [
+"side"
 ]
 },
 {
@@ -1046,6 +1180,9 @@
 "sources": [
 "https://www.thedeliciouscrescent.com/chicken-potato-salad-olivieh/",
 "https://fdc.nal.usda.gov/"
+],
+"meals": [
+"main"
 ]
 },
 {
@@ -1074,6 +1211,10 @@
 "https://fdc.nal.usda.gov/food-details/2706659/nutrients",
 "https://fdc.nal.usda.gov/food-details/2709064/nutrients",
 "https://persianmama.com/dolmeh-barg-stuffed-grape-leaves/"
+],
+"meals": [
+"main",
+"side"
 ]
 },
 {
@@ -1100,6 +1241,9 @@
 "sources": [
 "https://fdc.nal.usda.gov/food-details/2709073/nutrients",
 "https://fdc.nal.usda.gov/food-details/2709074/nutrients"
+],
+"meals": [
+"main"
 ]
 },
 {
@@ -1127,6 +1271,10 @@
 "https://figandquince.com/persian-kookoo-sib-zamini-potato-kuky-candied-turnips-moraba-shalgham/",
 "https://fdc.nal.usda.gov/",
 "https://fdc.nal.usda.gov/food-details/2709510/nutrients"
+],
+"meals": [
+"main",
+"side"
 ]
 },
 {
@@ -1153,6 +1301,10 @@
 "sources": [
 "https://persianmama.com/kuku-bademjan-eggplant-frittata/",
 "https://fdc.nal.usda.gov/"
+],
+"meals": [
+"main",
+"side"
 ]
 },
 {
@@ -1178,6 +1330,9 @@
 "note": "US database value for eggs scrambled with tomatoes and fat. Bread is not included.",
 "sources": [
 "https://fdc.nal.usda.gov/food-details/2707229/nutrients"
+],
+"meals": [
+"breakfast"
 ]
 },
 {
@@ -1204,6 +1359,9 @@
 "sources": [
 "https://fdc.nal.usda.gov/food-details/2707159/nutrients",
 "https://fdc.nal.usda.gov/food-details/2707158/nutrients"
+],
+"meals": [
+"breakfast"
 ]
 },
 {
@@ -1231,6 +1389,9 @@
 "https://persianmama.com/spinach-yogurt-dip-with-walnuts/",
 "https://fdc.nal.usda.gov/",
 "https://fdc.nal.usda.gov/food-details/2705447/nutrients"
+],
+"meals": [
+"side"
 ]
 },
 {
@@ -1258,6 +1419,9 @@
 "https://persianmama.com/eggplant-yogurt-with-toasted-walnuts-borani-bademjan/",
 "https://fdc.nal.usda.gov/",
 "https://fdc.nal.usda.gov/food-details/2710049/nutrients"
+],
+"meals": [
+"side"
 ]
 },
 {
@@ -1285,6 +1449,9 @@
 "https://world.openfoodfacts.org/product/6260142540305",
 "https://world.openfoodfacts.org/product/0052851935222",
 "https://world.openfoodfacts.org/product/0052851935246"
+],
+"meals": [
+"side"
 ]
 },
 {
@@ -1314,6 +1481,9 @@
 "https://world.openfoodfacts.org/product/8376542708103",
 "https://world.openfoodfacts.org/product/9313839014355",
 "https://world.openfoodfacts.org/product/8684523222006"
+],
+"meals": [
+"side"
 ]
 },
 {
@@ -1340,6 +1510,10 @@
 "sources": [
 "https://persianmama.com/sabzi-khordan-fresh-herbs/",
 "https://fdc.nal.usda.gov/"
+],
+"meals": [
+"breakfast",
+"side"
 ]
 },
 {
@@ -1366,6 +1540,9 @@
 "https://world.openfoodfacts.org/product/6260161559814",
 "https://world.openfoodfacts.org/product/0763961999775",
 "https://fdc.nal.usda.gov/food-details/173420/nutrients"
+],
+"meals": [
+"breakfast"
 ]
 },
 {
@@ -1393,6 +1570,9 @@
 "https://world.openfoodfacts.org/product/6260161559814",
 "https://world.openfoodfacts.org/product/0763961999775",
 "https://fdc.nal.usda.gov/"
+],
+"meals": [
+"breakfast"
 ]
 },
 {
@@ -1420,6 +1600,9 @@
 "https://fdc.nal.usda.gov/food-details/2710101/nutrients",
 "https://fdc.nal.usda.gov/food-details/2710074/nutrients",
 "https://figandquince.com/torshi-persian-pickle/"
+],
+"meals": [
+"side"
 ]
 },
 {
@@ -1447,6 +1630,9 @@
 "https://world.openfoodfacts.org/product/0645786019770",
 "https://world.openfoodfacts.org/product/0870839001307",
 "https://world.openfoodfacts.org/product/0634855676402"
+],
+"meals": [
+"breakfast"
 ]
 },
 {
@@ -1475,6 +1661,9 @@
 "https://world.openfoodfacts.org/product/1992846936614",
 "https://world.openfoodfacts.org/product/0813432000896",
 "https://world.openfoodfacts.org/product/0605258117090"
+],
+"meals": [
+"breakfast"
 ]
 },
 {
@@ -1503,6 +1692,9 @@
 "https://world.openfoodfacts.org/product/6287004250530",
 "https://world.openfoodfacts.org/product/0794711003312",
 "https://world.openfoodfacts.org/product/0091037705259"
+],
+"meals": [
+"breakfast"
 ]
 },
 {
@@ -1528,6 +1720,9 @@
 "note": "Less sure: only one shop label found (and it may be a generic bakery estimate).",
 "sources": [
 "https://world.openfoodfacts.org/product/0870839000508"
+],
+"meals": [
+"breakfast"
 ]
 },
 {
@@ -1553,6 +1748,10 @@
 "sources": [
 "https://www.thedeliciouscrescent.com/doogh-yogurt-drink/",
 "https://fdc.nal.usda.gov/"
+],
+"meals": [
+"side",
+"drink"
 ]
 },
 {
@@ -1579,6 +1778,10 @@
 "sources": [
 "https://persianmama.com/sholeh-zard-persian-saffron-rice-pudding/",
 "https://fdc.nal.usda.gov/"
+],
+"meals": [
+"dessert",
+"festive"
 ]
 },
 {
@@ -1605,6 +1808,9 @@
 "sources": [
 "https://www.thedeliciouscrescent.com/persian-saffron-ice-cream/",
 "https://fdc.nal.usda.gov/"
+],
+"meals": [
+"dessert"
 ]
 },
 {
@@ -1630,6 +1836,9 @@
 "sources": [
 "https://world.openfoodfacts.org/product/0643333910037",
 "https://world.openfoodfacts.org/product/0689076162210"
+],
+"meals": [
+"dessert"
 ]
 },
 {
@@ -1656,6 +1865,10 @@
 "sources": [
 "https://fdc.nal.usda.gov/food-details/2708035/nutrients",
 "https://world.openfoodfacts.org/product/0684834003125"
+],
+"meals": [
+"dessert",
+"snack"
 ]
 },
 {
@@ -1681,6 +1894,10 @@
 "sources": [
 "https://world.openfoodfacts.org/product/6260860705512",
 "https://world.openfoodfacts.org/product/0091122101027"
+],
+"meals": [
+"snack",
+"festive"
 ]
 },
 {
@@ -1708,6 +1925,10 @@
 "https://www.thedeliciouscrescent.com/persian-rice-cookies/",
 "https://www.unicornsinthekitchen.com/nan-e-berenji-persian-rice-cookies/",
 "https://fdc.nal.usda.gov/"
+],
+"meals": [
+"snack",
+"festive"
 ]
 },
 {
@@ -1735,6 +1956,10 @@
 "https://www.thedeliciouscrescent.com/cardamom-chickpea-cookies-with-pistachios/",
 "https://www.unicornsinthekitchen.com/persian-chickpea-cookies-nan-nokhodchi/",
 "https://fdc.nal.usda.gov/"
+],
+"meals": [
+"snack",
+"festive"
 ]
 },
 {
@@ -1761,6 +1986,9 @@
 "sources": [
 "https://world.openfoodfacts.org/product/6260197400012",
 "https://world.openfoodfacts.org/product/0052851749065"
+],
+"meals": [
+"snack"
 ]
 },
 {
@@ -1788,6 +2016,11 @@
 "https://www.thedeliciouscrescent.com/baklava/",
 "https://fdc.nal.usda.gov/",
 "https://fdc.nal.usda.gov/food-details/2708044/nutrients"
+],
+"meals": [
+"dessert",
+"snack",
+"festive"
 ]
 },
 {
@@ -1815,6 +2048,10 @@
 "https://www.unicornsinthekitchen.com/persian-halva-recipe/",
 "https://persianmama.com/tar-halva/",
 "https://fdc.nal.usda.gov/"
+],
+"meals": [
+"dessert",
+"festive"
 ]
 },
 {
@@ -1841,6 +2078,10 @@
 "sources": [
 "https://persianmama.com/creamy-rice-custard-fereni/",
 "https://fdc.nal.usda.gov/"
+],
+"meals": [
+"breakfast",
+"dessert"
 ]
 },
 {
@@ -1867,6 +2108,9 @@
 "sources": [
 "https://persianmama.com/shir-berenj/",
 "https://fdc.nal.usda.gov/"
+],
+"meals": [
+"dessert"
 ]
 },
 {
@@ -1894,6 +2138,9 @@
 "https://www.thedeliciouscrescent.com/date-walnut-dessert-ranginak/",
 "https://www.unicornsinthekitchen.com/ranginak-persian-date-walnut-dessert/",
 "https://fdc.nal.usda.gov/"
+],
+"meals": [
+"dessert"
 ]
 },
 {
@@ -1919,6 +2166,10 @@
 "note": "Less sure: from one shop label of sugar-coated almonds. Mostly sugar.",
 "sources": [
 "https://world.openfoodfacts.org/product/0030603208244"
+],
+"meals": [
+"snack",
+"festive"
 ]
 },
 {
@@ -1948,6 +2199,10 @@
 "https://fdc.nal.usda.gov/food-details/170583/nutrients",
 "https://fdc.nal.usda.gov/food-details/169415/nutrients",
 "https://fdc.nal.usda.gov/food-details/2707509/nutrients"
+],
+"meals": [
+"snack",
+"festive"
 ]
 },
 {
@@ -1974,6 +2229,9 @@
 "sources": [
 "https://fdc.nal.usda.gov/food-details/169418/nutrients",
 "https://fdc.nal.usda.gov/food-details/169407/nutrients"
+],
+"meals": [
+"snack"
 ]
 },
 {
@@ -1999,6 +2257,9 @@
 "sources": [
 "https://www.unicornsinthekitchen.com/sekanjabin/",
 "https://fdc.nal.usda.gov/"
+],
+"meals": [
+"drink"
 ]
 },
 {
@@ -2025,6 +2286,9 @@
 "https://world.openfoodfacts.org/product/0628942324857",
 "https://world.openfoodfacts.org/product/0691027387917",
 "https://fdc.nal.usda.gov/food-details/2710258/nutrients"
+],
+"meals": [
+"snack"
 ]
 },
 {
@@ -2051,6 +2315,11 @@
 "https://fdc.nal.usda.gov/food-details/173227/nutrients",
 "https://world.openfoodfacts.org/product/0628942324857",
 "https://www.unicornsinthekitchen.com/how-to-brew-persian-tea-at-home/"
+],
+"meals": [
+"breakfast",
+"snack",
+"drink"
 ]
 }
 ]

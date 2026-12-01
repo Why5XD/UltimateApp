@@ -40,6 +40,25 @@ KIND = [  # sections of the Persian tab, in this order; first matching word in t
     ('side', ['']),  # everything else: mirza ghasemi, kashk-e bademjan, kuku, dolmeh, salads, yogurt dips, eggs, cheese
 ]
 ORDER = ['kebab', 'stew', 'rice', 'side', 'bread', 'sweet']
+# Meal filters on top of the Persian tab (owner 0.12.3: "different sections, like desserts, lunch... and delicacies").
+# A dish can be in several. Kebabs, stews and rice dishes are always "lunch & dinner"; breads always "breakfast".
+MEALS = {
+    'breakfast': ['halim', 'nimroo', 'omlet-gojeh-farangi', 'panir', 'panir-sabzi', 'sabzi-khordan', 'chai-nabat', 'fereni',
+                  'kuku-sabzi', 'adasi'],
+    'main': ['kotlet', 'kufteh-tabrizi', 'dolmeh-barg', 'dolmeh-felfel', 'kuku-sabzi', 'kuku-sibzamini', 'kuku-bademjan',
+             'mirza-ghasemi', 'salad-olivieh', 'abgoosht', 'halim', 'ash-reshteh', 'ash-e-jo', 'ash-anar'],
+    'side': ['mast-o-khiar', 'salad-shirazi', 'kashk-e-bademjan', 'mirza-ghasemi', 'borani-esfenaj', 'borani-bademjan',
+             'zeytoon-parvardeh', 'sabzi-khordan', 'torshi', 'kashk', 'tahdig', 'soup-e-jo', 'ash-reshteh', 'dolmeh-barg',
+             'kuku-sabzi', 'kuku-sibzamini', 'kuku-bademjan', 'doogh', 'chelo'],
+    'dessert': ['sholeh-zard', 'bastani-sonnati', 'faloodeh', 'fereni', 'shir-berenj', 'halva', 'baghlava', 'zoolbia-bamieh',
+                'ranginak'],
+    'snack': ['ajil', 'tokhmeh', 'noghl', 'nabat', 'chai-nabat', 'sohan', 'nan-e-berenji', 'nan-e-nokhodchi', 'koloocheh',
+              'baghlava', 'zoolbia-bamieh', 'kotlet'],
+    'drink': ['doogh', 'sharbat-sekanjabin', 'chai-nabat'],
+    'festive': ['sabzi-polo', 'mahi-sorkh-kardeh', 'kuku-sabzi', 'ash-reshteh', 'morasa-polo', 'shirin-polo', 'baghlava',
+                'nan-e-berenji', 'nan-e-nokhodchi', 'noghl', 'ajil', 'sholeh-zard', 'halva', 'fesenjan', 'tahchin',
+                'zereshk-polo-ba-morgh', 'sohan', 'baghali-polo', 'kalam-polo'],
+}
 items, bad = [], []
 for it in src:
     n = {k: round(float(v), 1) for k, v in it['per100g'].items() if v is not None}
@@ -52,6 +71,14 @@ for it in src:
     items.append({'id': it['slug'], 'kind': kind, 'en': it['en'], 'da': it.get('da') or it['en'], 'n': n, 'icon': icon, 'kw': words,
                   'portion': {'g': it['portion']['g'], 'en': it['portion'].get('label_en', '1 portion'), 'da': it['portion'].get('label_da', '1 portion')},
                   'method': it.get('method', ''), 'note': it.get('note_short', ''), 'sources': [s['url'] for s in it.get('sources', []) if s.get('url')]})
+for x in items:
+    m = [k for k, ids in MEALS.items() if x['id'] in ids]
+    if x['kind'] in ('kebab', 'stew', 'rice') and 'main' not in m: m.append('main')
+    if x['kind'] == 'bread' and 'breakfast' not in m: m.append('breakfast')
+    if not m: sys.exit(f"{x['id']} is in no meal filter: add it to MEALS")
+    x['meals'] = m
+unknown = {i for ids in MEALS.values() for i in ids} - {x['id'] for x in items}
+if unknown: print('note: MEALS names dishes that do not exist (yet):', sorted(unknown))
 items.sort(key=lambda x: ORDER.index(x['kind']))  # stable: batch order kept inside a section
 if bad: sys.exit('Numbers do not add up:\n  ' + '\n  '.join(bad))
 out = os.path.join(ROOT, 'data', 'foods', 'persian.json')
