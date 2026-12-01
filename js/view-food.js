@@ -67,7 +67,7 @@ export async function foodView(root) {
           const n = entryNutrients(e);
           return h('button', { class: 'row tap', onclick: () => (e.unit === 'quick' ? quickAddSheet({ entry: e }) : amountSheet({ entry: e })) },
             icon(data.foodByKey.get(e.foodKey) || { en: e.name, group: '' }),
-            h('div', { class: 'grow' }, h('div', { class: 'nm' }, e.name), h('div', { class: 'muted small' }, [amountText(e, e.grams), n.protein == null ? '' : t('protein {n} g', { n: fmt(n.protein) })].filter(Boolean).join(' · '))),
+            h('div', { class: 'grow' }, h('div', { class: 'nm' }, entryName(e)), h('div', { class: 'muted small' }, [amountText(e, e.grams), n.protein == null ? '' : t('protein {n} g', { n: fmt(n.protein) })].filter(Boolean).join(' · '))),
             h('b', { class: 'num kc' }, fmt(n.kcal || 0), h('small', { class: 'muted' }, ' ' + t('kcal'))));
         }) : h('p', { class: 'muted small empty-meal' }, t('Nothing yet')),
         // one tap: the same as yesterday (empty meal), or keep this meal for later (saved meals in Add food)
@@ -123,7 +123,7 @@ export async function relogSheet(date = today(), startMeal = mealNow()) {
     const kc = Math.round(sumNutrients(lastMeal).kcal || 0);
     add(b, h('p', { class: 'muted' }, t('{meal}, {day} · {kcal} kcal', { meal: t(all[0].meal), day: niceDate(all[0].date).toLowerCase(), kcal: fmt(kc) })),
       lastMeal.map(e => h('div', { class: 'row' }, icon(data.foodByKey.get(e.foodKey) || { en: e.name, group: '' }),
-        h('div', { class: 'grow' }, h('div', { class: 'nm' }, e.name), h('div', { class: 'muted small' }, amountText(e, e.grams))),
+        h('div', { class: 'grow' }, h('div', { class: 'nm' }, entryName(e)), h('div', { class: 'muted small' }, amountText(e, e.grams))),
         h('b', { class: 'num kc' }, fmt(entryNutrients(e).kcal || 0)))),
       h('h3', {}, t('Add to')), seg, btn);
   });
@@ -236,6 +236,9 @@ function searchSheet(meal, date) {
   }, { full: true });
 }
 
+// A logged food's name in the CURRENT language when the app knows the food (own foods keep what was typed)
+const entryName = e => { const fd = data.foodByKey.get(e.foodKey); return fd && !fd.custom ? foodName(fd) : e.name; };
+
 // "Copy yesterday's lunch (3 foods · 640 kcal)": one tap copies them, with Undo
 function copyBtn(list, date, meal, cls = 'menu-row', after) {
   let busy = false;
@@ -275,7 +278,7 @@ function amountSheet({ food, entry, meal, date, grams, after, redraw }) {
       close(); after && after(); if (!entry) toast(t('Added to {meal}', { meal: t(meal) })); refresh();
     };
     add(b, 
-      h('div', { class: 'row' }, icon(f), h('div', { class: 'grow' }, h('div', { class: 'nm' }, entry ? entry.name : foodName(f)), h('div', { class: 'muted small' }, pp ? t('{n} kcal per portion', { n: fmt(per.kcal || 0) }) : t('{n} kcal per 100 g', { n: fmt(per.kcal || 0) })), f.n ? h('div', { class: 'muted small' }, t('Data: {source}', { source: fridaName(f) })) : null, f.persian && f.sources.length ? h('button', { class: 'link', onclick: () => sourcesSheet(f) }, t('Where these numbers come from ›')) : null,
+      h('div', { class: 'row' }, icon(f), h('div', { class: 'grow' }, h('div', { class: 'nm' }, entry ? entryName(entry) : foodName(f)), h('div', { class: 'muted small' }, pp ? t('{n} kcal per portion', { n: fmt(per.kcal || 0) }) : t('{n} kcal per 100 g', { n: fmt(per.kcal || 0) })), f.n ? h('div', { class: 'muted small' }, t('Data: {source}', { source: fridaName(f) })) : null, f.persian && f.sources.length ? h('button', { class: 'link', onclick: () => sourcesSheet(f) }, t('Where these numbers come from ›')) : null,
         // shop products come from volunteers: if the label says something else, save a corrected copy (found first next time)
         f.shop && !entry ? h('button', { class: 'link small', onclick: () => { close(); const back = row => { redraw && redraw(); if (row) amountSheet({ food: row, meal, date, after, redraw }); }; const mine = findByBarcode(f.barcode); if (mine) return editOwnFood(mine, back); /* already corrected once: change that copy */ foodForm({ start: { name: f.en, brand: f.brand, per100g: { ...f.n }, pack: f.pack }, barcode: f.barcode, note: t('Fix any number that differs from the label (per 100 g), then save. Next time this barcode is scanned, your version is used.') }, back); } }, t('Numbers wrong? Save my own copy ›')) : null)),
       field(pp ? t('Amount (portions)') : t('Amount (grams)'), g),
@@ -286,7 +289,7 @@ function amountSheet({ food, entry, meal, date, grams, after, redraw }) {
       out,
       f.custom && !entry ? h('button', { class: 'link', onclick: () => { close(); editOwnFood(f, row => { redraw && redraw(); if (row) amountSheet({ food: row, meal, date, grams: num(g.value), after, redraw }); }); } }, t('Edit this food (name, icon, numbers, barcode) ›')) : null,
       h('div', { class: 'row gap' },
-        entry ? h('button', { class: 'btn danger', onclick: async () => { if (!await confirmBox(t('Remove {name} ({amount}) from your diary?', { name: entry.name || foodName(f), amount: amountText(entry.unit === 'portion' ? entry : f, entry.grams) }), t('Remove'))) return; await db.del('foodLog', entry.id); close(); toast(t('Removed from your diary')); refresh(); } }, t('Delete')) : null,
+        entry ? h('button', { class: 'btn danger', onclick: async () => { if (!await confirmBox(t('Remove {name} ({amount}) from your diary?', { name: entryName(entry) || foodName(f), amount: amountText(entry.unit === 'portion' ? entry : f, entry.grams) }), t('Remove'))) return; await db.del('foodLog', entry.id); close(); toast(t('Removed from your diary')); refresh(); } }, t('Delete')) : null,
         h('button', { class: 'btn primary grow', onclick: save }, entry ? t('Save') : t('Add'))));
     upd();
     setTimeout(() => { g.focus(); g.select(); }, 250);

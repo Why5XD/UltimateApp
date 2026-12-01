@@ -153,6 +153,22 @@ phone's data is tied to the web address and database name, so never rename those
   kabab torsh nutrition box, a Persian site's mast-o-musir (0 g fat). STILL TO DO: gaz, poolaki, pashmak, masghati,
   lavashak, sweet ajil, sharbat khakshir, estamboli polo (meat version), khoresh aloo esfenaj, halim bademjan, kabab digi,
   kaleh pacheh.
+- **Languages, 0.16.0 (owner: whole app in Persian + "make a Danish one as well"):** `js/i18n.js`: `t('English text', {vars})`
+  (the English text IS the key; falls back to English), `tn(n, one, many)`, `setLang()`, `locale()`, `rtl()`, `normDigits()`.
+  Translations `data/i18n/da.json` + `fa.json` (867 texts each, in CORE). Keys may carry a context after "|" when one English
+  word has two meanings (`Back|button` vs `Back` = body part, `Light|theme` vs `Light` = effort); English shows the part
+  before "|". `settings.ui` 'en'|'da'|'fa' (Settings → Preferences → Language; Dansk also sets food names `lang` 'da').
+  `fmt()` and dates use `locale()` (da-DK; fa-IR with Persian digits and GREGORIAN dates) — so fmt() is for display ONLY,
+  never for <input> values; `num()` reads Persian digits (normDigits) and every typed-number regex normalises first.
+  Persian: `<html dir="rtl" lang="fa">`, Vazirmatn font (fonts/vazirmatn.woff2, OFL, credited), CSS uses logical
+  properties (text-align start/end, inset-inline-*, margin-inline-*), `.daynav` / `.flip-rtl` arrows mirrored, numbers in
+  inputs stay left-to-right. Persian dishes show their Persian-script name (`fa` in persian.json) in the Persian UI; other
+  foods stay English (no Persian names in Frida/OFF); diary rows show the CURRENT language's name of a known food
+  (`entryName`), own foods keep the typed name. Exercise names + how-to steps stay English (gym names); muscle labels,
+  body parts, equipment, sports, levels are translated at display (data values stay English). Widgets (Android, Java)
+  are still English apart from snapshot texts. Workflow for new texts: wrap in t()/tn() with a single-quoted literal key,
+  run `python3 tools/i18n/extract.py` (writes tools/i18n/keys.json, reports missing/placeholder errors; `--check`), add
+  the Danish + Persian translations (word list: tools/i18n/glossary.md). Test t40 (switching, RTL, digits, leftovers).
 - **Calorie coach + weekly report, 0.14.0 (`js/coach.js`):** real burn = average intake on fully logged days (≥ 800 kcal)
   over the last 21 days − best-fit weight slope (least squares through the window's weigh-ins, `fitLine`) × 7700 kcal/kg;
   needs ≥ 10 logged days + ≥ 3 weigh-ins spanning ≥ 10 days (else a "learning" card says what is missing). Clamped
@@ -329,7 +345,7 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.15.0)
+## The app (version 0.16.0)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.
