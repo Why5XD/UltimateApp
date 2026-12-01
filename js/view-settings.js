@@ -91,6 +91,7 @@ function credits() {
       h('h3', {}, 'Extra exercise list'), h('p', { class: 'muted' }, 'free-exercise-db by yuhonas (public domain).'),
       h('h3', {}, 'Muscle diagram'), h('p', { class: 'muted' }, 'Shapes from react-body-highlighter by GV79 (MIT licence).'),
       h('h3', {}, 'Shop products & scanned products'), h('p', { class: 'muted' }, 'Product data from Open Food Facts (openfoodfacts.org), Open Database License (ODbL): the products sold in Denmark are built into the app (search "From the shops" and offline barcode scanning). Other barcodes are looked up online; only the barcode number is sent.'),
+      h('h3', {}, 'Persian dishes'), h('p', { class: 'muted' }, 'Values from published food composition data and nutrition studies, or calculated from traditional recipes with USDA FoodData Central ingredient values. Each dish lists its own sources: Add food → Persian → tap a dish → "Where these numbers come from".'),
       h('h3', {}, 'Barcode reader'), h('p', { class: 'muted' }, 'ZXing for JavaScript (github.com/zxing-js/library), Apache License 2.0, used on phones without a built-in barcode reader.'),
       h('h3', {}, 'Fonts (Logbook style)'), h('p', { class: 'muted' }, 'Caveat and Courier Prime, SIL Open Font License 1.1.'),
       h('h3', {}, 'Note'), h('p', { class: 'muted' }, 'Nutrition values are for general information and are not medical advice.'));

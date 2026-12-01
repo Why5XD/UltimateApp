@@ -89,7 +89,15 @@ export async function openScan() {
 }
 
 // Widget button "Last meal": log the most recently logged meal again, today.
-export async function relogSheet(date = today(), startMeal = mealNow()) {
+export async // Persian dishes: the sources behind the numbers (owner wanted good sources, not guesses).
+function sourcesSheet(f) {
+  sheet('Sources', b => add(b, h('h2', {}, foodName(f)),
+    h('p', { class: 'muted' }, `${fmt(f.n.kcal)} kcal · protein ${fmt(f.n.protein || 0, 1)} g · carbs ${fmt(f.n.carbs || 0, 1)} g · fat ${fmt(f.n.fat || 0, 1)} g per 100 g. A normal portion (${f.portion.en}) is about ${fmt(f.portion.g)} g.`),
+    f.note ? h('p', {}, f.note) : null,
+    h('ul', { class: 'steps' }, f.sources.map(u => h('li', {}, h('a', { href: u, target: '_blank', rel: 'noopener' }, u.replace(/^https?:\/\/(www\.)?/, '').slice(0, 70)))))));
+}
+
+function relogSheet(date = today(), startMeal = mealNow()) {
   const all = (await db.all('foodLog')).sort((a, b) => b.id - a.id);
   if (!all.length) return toast('Nothing logged yet. Add some food first.', 'warn');
   const lastMeal = all.filter(e => e.date === all[0].date && e.meal === all[0].meal).reverse();
@@ -152,7 +160,7 @@ function searchSheet(meal, date) {
     };
     const createBtn = () => h('button', { class: 'add', onclick: () => foodForm({ start: { name: q.value.trim() } }, f => { draw(); if (f) amountSheet({ food: f, meal, date, after: close }); }) }, '+ Create my own food (type from the label)');
     const tabs = h('div', { class: 'tabs', role: 'tablist' });
-    const drawTabs = () => tabs.replaceChildren(...[['recent', 'Recent'], ['mine', 'My foods'], ['browse', 'Browse']].map(([k, l]) =>
+    const drawTabs = () => tabs.replaceChildren(...[['recent', 'Recent'], ['mine', 'My foods'], ['persian', 'Persian'], ['browse', 'Browse']].map(([k, l]) =>
       h('button', { role: 'tab', class: k === tab ? 'on' : '', 'aria-selected': k === tab ? 'true' : 'false', onclick: () => { tab = k; drawTabs(); draw(); } }, l)));
     const draw = () => {
       list.replaceChildren();
@@ -178,6 +186,10 @@ function searchSheet(meal, date) {
       } else if (tab === 'mine') {
         const mine = data.foods.filter(f => f.custom);
         add(list, mine.length ? mine.map(f => row(f)) : h('div', { class: 'empty' }, 'Foods you scan or type in from a label are kept here.'), createBtn());
+      } else if (tab === 'persian') {
+        const pe = data.everyday.filter(f => f.persian);
+        add(list, pe.length ? pe.map(f => row(f)) : h('div', { class: 'empty' }, 'Persian dishes could not be loaded. Check the internet once, then they stay on the phone.'),
+          h('p', { class: 'muted small center' }, 'Per 100 g as eaten. Tap a dish: it opens on a normal portion. Sources are in Settings → About.'));
       } else {
         add(list, h('div', { class: 'chips scroll' }, data.categories.map(c => h('button', { class: 'chip' + (c.key === cat ? ' on' : ''), onclick: () => { cat = c.key; draw(); } }, da ? c.da : c.en))),
           data.everyday.filter(f => f.cat === cat).map(f => row(f)),
@@ -219,7 +231,7 @@ function amountSheet({ food, entry, meal, date, grams, after }) {
       close(); after && after(); if (!entry) toast(`Added to ${meal}`); refresh();
     };
     add(b, 
-      h('div', { class: 'row' }, icon(f), h('div', { class: 'grow' }, h('div', { class: 'nm' }, entry ? entry.name : foodName(f)), h('div', { class: 'muted small' }, pp ? `${fmt(per.kcal || 0)} kcal per portion` : `${fmt(per.kcal || 0)} kcal per 100 g`), f.n ? h('div', { class: 'muted small' }, 'Data: ' + fridaName(f)) : null,
+      h('div', { class: 'row' }, icon(f), h('div', { class: 'grow' }, h('div', { class: 'nm' }, entry ? entry.name : foodName(f)), h('div', { class: 'muted small' }, pp ? `${fmt(per.kcal || 0)} kcal per portion` : `${fmt(per.kcal || 0)} kcal per 100 g`), f.n ? h('div', { class: 'muted small' }, 'Data: ' + fridaName(f)) : null, f.persian && f.sources.length ? h('button', { class: 'link', onclick: () => sourcesSheet(f) }, 'Where these numbers come from ›') : null,
         // shop products come from volunteers: if the label says something else, save a corrected copy (found first next time)
         f.shop && !entry ? h('button', { class: 'link small', onclick: () => { close(); foodForm({ start: { name: f.en, brand: f.brand, per100g: { ...f.n }, pack: f.pack }, barcode: f.barcode, note: 'Fix any number that differs from the label (per 100 g), then save. Next time this barcode is scanned, your version is used.' }, row => { if (row) amountSheet({ food: row, meal, date }); }); } }, 'Numbers wrong? Save my own copy ›') : null)),
       field(pp ? 'Amount (portions)' : 'Amount (grams)', g),
