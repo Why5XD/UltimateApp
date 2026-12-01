@@ -8,6 +8,7 @@
 // suggestion takes that average bonus off (otherwise exercise would be counted twice).
 // Settings: settings.coach = { pace: kg per week (−0.5 = lose half a kilo), goalKg, burn (last estimate), checked (Monday
 // of the last check-in), hidden (Monday of the hidden weekly report) }.
+import { data } from './data.js';
 import { h, add, db, fmt, num, today, addDays, parseIso, niceDate, settings, saveSettings, sumNutrients, workoutVolume, exerciseHistory } from './core.js';
 import { sheet, field, numInput, toast, card, confirmBox } from './ui.js';
 import { refresh } from './app.js';
@@ -190,7 +191,7 @@ export async function weekReport(mon) {
     const hist = await exerciseHistory(id), inW = hist.filter(x => x.date >= mon && x.date <= sun && x.top > 0), before = hist.filter(x => x.date < mon && x.top > 0);
     if (!inW.length) continue;
     const top = inW.reduce((a, x) => (x.best > a.best ? x : a)), prev = before.length ? Math.max(...before.map(x => x.best)) : 0;
-    const gain = prev ? top.best - prev : 0, name = workouts.flatMap(w => w.items).find(it => it.exId === id).name;
+    const gain = prev ? top.best - prev : 0, name = (data.exById.get(id) || workouts.flatMap(w => w.items).find(it => it.exId === id)).name; // in the app's language
     if (!best || gain > best.gain || (gain === best.gain && top.best > best.e1rm)) best = { name, gain, e1rm: top.best, isNew: prev > 0 && gain > 0, top: top.top };
   }
   const water = (settings.habits || []).find(x => x.id === 'water' && x.on);

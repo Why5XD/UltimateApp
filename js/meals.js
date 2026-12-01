@@ -5,7 +5,7 @@
 import { h, add, db, fmt, num, today, addDays, niceDate, sumNutrients } from './core.js';
 import { sheet, field, numInput, toast, confirmBox } from './ui.js';
 import { refresh } from './app.js';
-import { t, tn } from './i18n.js';
+import { t, tn, tl, sep } from './i18n.js';
 
 export const MEALS = ['Breakfast', 'Lunch', 'Dinner', 'Snacks'];
 const entryOf = (e, date, meal) => ({ date, meal, foodKey: e.foodKey, name: e.name, grams: e.grams, n: e.n, ...(e.unit ? { unit: e.unit } : {}) });
@@ -30,7 +30,7 @@ export async function copyYesterdayButton(date, meal, after, cls = 'menu-row') {
   return h('button', { class: cls, onclick: async () => {
     if (busy) return; busy = true;
     const ids = await copyEntries(list, date, meal);
-    after && after(); undoToast(tn(list.length, 'Copied {n} food from yesterday to {meal}', 'Copied {n} foods from yesterday to {meal}', { meal: t(meal) }), ids); refresh();
+    after && after(); undoToast(tn(list.length, 'Copied {n} food from yesterday to {meal}', 'Copied {n} foods from yesterday to {meal}', { meal: tl(meal) }), ids); refresh();
   } }, tn(list.length, '⧉  Copy yesterday\'s {meal} ({n} food · {kcal} kcal)', '⧉  Copy yesterday\'s {meal} ({n} foods · {kcal} kcal)', { meal: t(meal).toLowerCase(), kcal: fmt(kcalOf(list)) }));
 }
 
@@ -63,12 +63,12 @@ export function savedMealRow(m, getDate, getMeal, after) {
   const plus = h('button', { class: 'addq', 'aria-label': t('Add {name}', { name: m.name }), onclick: async e => {
     e.stopPropagation(); if (added) return; added = true; plus.classList.add('added'); plus.textContent = '✓';
     const ids = await copyEntries(m.items, getDate(), getMeal());
-    after && after(); undoToast(t('Added "{name}" to {meal}', { name: m.name, meal: t(getMeal()) }), ids); refresh();
+    after && after(); undoToast(t('Added "{name}" to {meal}', { name: m.name, meal: tl(getMeal()) }), ids); refresh();
   } }, '+');
   return h('div', { class: 'row food-row' },
     h('button', { class: 'row tap grow', onclick: () => savedMealSheet(m, getDate, getMeal, after) },
       h('span', { class: 'px ph star' }, '★'),
-      h('div', { class: 'grow' }, h('div', { class: 'nm' }, m.name), h('div', { class: 'muted small' }, m.items.map(i => i.name).join(', '))),
+      h('div', { class: 'grow' }, h('div', { class: 'nm' }, m.name), h('div', { class: 'muted small' }, m.items.map(i => i.name).join(sep()))),
       h('b', { class: 'num kc' }, fmt(kcalOf(m.items)), h('small', { class: 'muted' }, ' ' + t('kcal')))),
     plus);
 }
@@ -85,8 +85,8 @@ function savedMealSheet(m, getDate, getMeal, after) {
         h('button', { class: 'btn primary grow', onclick: async () => {
           if (busy) return; busy = true;
           const ids = await copyEntries(m.items, getDate(), getMeal());
-          close(); after && after(); undoToast(t('Added "{name}" to {meal}', { name: m.name, meal: t(getMeal()) }), ids); refresh();
-        } }, t('Add all to {meal}', { meal: t(getMeal()) }))));
+          close(); after && after(); undoToast(t('Added "{name}" to {meal}', { name: m.name, meal: tl(getMeal()) }), ids); refresh();
+        } }, t('Add all to {meal}', { meal: tl(getMeal()) }))));
   });
 }
 
@@ -114,7 +114,7 @@ export function quickAddSheet({ date, meal, entry }) {
       const name = nm.value.trim() || t('Quick add');
       if (entry) await db.put('foodLog', { ...entry, name, n });
       else await db.put('foodLog', { date, meal, foodKey: 'q:quick', name, grams: 100, unit: 'quick', n });
-      close(); toast(entry ? t('Saved') : t('Added {n} kcal to {meal}', { n: fmt(kcal), meal: t(meal) })); refresh();
+      close(); toast(entry ? t('Saved') : t('Added {n} kcal to {meal}', { n: fmt(kcal), meal: tl(meal) })); refresh();
     };
     add(b, h('p', { class: 'muted' }, t('When you only know the calories (a restaurant menu, a label you saw). Protein, carbs and fat are optional.')),
       field(t('What was it? (optional)'), nm), field(t('Calories (kcal)'), kc),

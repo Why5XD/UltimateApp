@@ -201,7 +201,7 @@ public class MainActivity extends Activity {
     /** Methods the web page can call as window.LifeStyleNative.xxx(...). They run on a background thread. */
     class Bridge {
         @JavascriptInterface
-        public int version() { return 7; } // keep in sync with NATIVE_LATEST in js/native.js
+        public int version() { return 8; } // keep in sync with NATIVE_LATEST in js/native.js
 
         /** Taps made on the water & supplements widget since the app last asked ({date:{id:change}}); clears them. */
         @JavascriptInterface

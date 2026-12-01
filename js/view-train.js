@@ -4,7 +4,7 @@ import { data, searchExercises, BODY_PARTS, MUSCLE_LABEL, muscleSvg, customExRow
 import { sheet, field, numInput, toast, confirmBox, lineChart, popup, header, card } from './ui.js';
 import { refresh, startRest, openSettings } from './app.js';
 import { activitySheet, activityDetail, celebrate, sportIcon, sportById, loadSportIcons, workoutBurn, bonusOf, currentWeight } from './activity.js';
-import { t, tn, normDigits } from './i18n.js';
+import { t, tn, normDigits, sep } from './i18n.js';
 
 const exOf = it => data.exById.get(it.exId) || { id: it.exId, name: it.name, primary: [], secondary: [], drawings: [], steps: [], tips: [], equipment: '' };
 // If a drawing cannot load (e.g. offline before it was ever downloaded), show the muscle picture instead.
@@ -31,7 +31,7 @@ function animation(ex, { small = false } = {}) {
   box.querySelectorAll('img').forEach(im => im.addEventListener('error', () => { if (gone) return; gone = true; if (small) box.replaceWith(thumb(ex)); else box.remove(); }));
   return box;
 }
-const muscles = ex => ex.primary.map(m => t(MUSCLE_LABEL[m] || m)).join(', ') || t('General');
+const muscles = ex => ex.primary.map(m => t(MUSCLE_LABEL[m] || m)).join(sep()) || t('General');
 // The name the app gives a new empty workout is stored in English ('Workout'); show it in the chosen language.
 const wName = w => (w.name === 'Workout' ? t('Workout') : w.name);
 // Reps are stored as plain text ('8'); show them with the language's digits (anything odd stays as typed)
@@ -137,7 +137,7 @@ function planLine(it) {
   const ps = it.sets.map(x => ({ w: x.w, r: x.r })), w0 = ps[0] ? ps[0].w : '', r0 = ps[0] ? ps[0].r : ''; // the sets as they are now (changed ones included)
   const same = ps.every(p => p.w === w0 && p.r === r0);
   if (!ps.length || (w0 === '' && r0 === '')) return t('{n} sets · no numbers yet', { n: it.sets.length });
-  if (!same) return ps.map(setText).join(', ');
+  if (!same) return ps.map(setText).join(sep());
   const reps = r0 ? repsShown(r0) : '–';
   return num(w0) ? t('{sets} × {reps} · {kg} kg', { sets: ps.length, reps, kg: fmt(num(w0), 1) }) : `${fmt(ps.length)} × ${reps}`;
 }
@@ -234,7 +234,7 @@ function activeView(root, w) {
     const it = w.items[i], ex = exOf(it);
     return h('div', { class: 'row' },
       h('button', { class: 'thumb-btn', 'aria-label': t('How to do {name}', { name: ex.name }), onclick: () => exerciseSheet(ex) }, thumb(ex)),
-      h('button', { class: 'grow left', onclick: () => exMenu(w, i) }, h('div', { class: 'nm' }, ex.name), h('div', { class: 'muted small num' }, it.sets.map(setText).join(', '))),
+      h('button', { class: 'grow left', onclick: () => exMenu(w, i) }, h('div', { class: 'nm' }, ex.name), h('div', { class: 'muted small num' }, it.sets.map(setText).join(sep()))),
       h('span', { class: 'ok-badge' }, '✓'));
   })));
 
@@ -307,7 +307,7 @@ async function finishNow(w) {
   const mins = Math.max(1, Math.round((w.end - w.start) / 60000));
   const summary = tn(sets, '{name} · {n} set · {kg} kg lifted · {mins} min', '{name} · {n} sets · {kg} kg lifted · {mins} min', { name: wName(w), kg: fmt(volume), mins });
   celebrate({ sport: 'gym', kcal: w.kcal, bonus: w.bonus, date: w.date,
-    label: prs.length ? t('{summary} · ★ new best: {names}', { summary, names: prs.map(p => p.name).join(', ') }) : summary });
+    label: prs.length ? t('{summary} · ★ new best: {names}', { summary, names: prs.map(p => p.name).join(sep()) }) : summary });
   refresh();
 }
 
@@ -319,7 +319,7 @@ function workoutSheet(w, closeList) {
       : t('{date} · {sets} sets · {kg} kg lifted', { date: niceDate(w.date), sets: v.sets, kg: fmt(v.volume) })),
       w.items.map(it => { const ex = exOf(it); return h('div', { class: 'row' },
         h('button', { class: 'thumb-btn', 'aria-label': t('How to do {name}', { name: ex.name }), onclick: () => exerciseSheet(ex) }, thumb(ex)),
-        h('div', { class: 'grow' }, h('div', { class: 'nm' }, ex.name), h('div', { class: 'muted small num' }, it.sets.map(setText).join(', ')))); }),
+        h('div', { class: 'grow' }, h('div', { class: 'nm' }, ex.name), h('div', { class: 'muted small num' }, it.sets.map(setText).join(sep())))); }),
       h('div', { class: 'row gap' },
         h('button', { class: 'btn ghost grow', onclick: async () => { await db.put('routines', { name: w.name, exIds: w.items.map(i => i.exId) }); close(); toast(t('Saved as a routine.')); refresh(); } }, t('Save as routine')),
         h('button', { class: 'btn danger', onclick: async () => {
@@ -415,7 +415,7 @@ function musclesSection(ex) {
   return h('section', { class: 'mm-section' },
     h('h3', {}, t('Muscles worked')),
     h('div', { class: 'mm-big', html: muscleSvg(ex.primary, ex.secondary, 230) }),
-    h('div', { class: 'mm-caps' }, h('span', {}, t('Front')), h('span', {}, t('Back'))),
+    h('div', { class: 'mm-caps' }, h('span', {}, t('Front|view')), h('span', {}, t('Back|view'))),
     h('div', { class: 'mm-list' },
       ex.primary.length ? ex.primary.map(m => row(m, 'hot', t('main'))) : h('p', { class: 'muted small' }, t('Works the whole body.')),
       ex.secondary.filter(m => !ex.primary.includes(m)).map(m => row(m, 'warm', t('helps')))));
@@ -436,7 +436,7 @@ export function exerciseSheet(ex, changed) {
         : h('div', {}, h('h3', {}, t('Your progress · most reps in a set')),
           lineChart(hist.map(x => ({ label: niceDate(x.date), y: x.reps })), { unit: t('reps') }),
           h('div', { class: 'muted small' }, tn(hist.length, 'Best set: {reps} reps · logged {n} time', 'Best set: {reps} reps · logged {n} times', { reps: Math.max(...hist.map(x => x.reps)) })))) : null,
-      ex.steps.length ? h('div', {}, h('h3', {}, t('How to do it')), h('ol', { class: 'steps' }, ex.steps.map(s => h('li', {}, s)))) : null,
+      ex.steps.length ? h('div', {}, h('h3', {}, t('How to do it')), h('ol', { class: 'steps' }, ex.steps.map(s => String(s).replace(/<[^>]*>|&nbsp;/g, ' ').trim()).filter(s => s && !/^(steps|tips?|trin|tip|مراحل|نکته):?$/i.test(s)).map(s => h('li', {}, s)))) : null,
       ex.tips && ex.tips.length ? h('div', {}, h('h3', {}, t('Tips')), h('ul', { class: 'steps' }, ex.tips.map(s => h('li', {}, s)))) : null,
       ex.custom ? h('div', {}, h('h3', {}, t('Your own exercise')), await customExButtons(ex, close, changed)) : null);
   }, { full: true });

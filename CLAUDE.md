@@ -169,6 +169,25 @@ phone's data is tied to the web address and database name, so never rename those
   are still English apart from snapshot texts. Workflow for new texts: wrap in t()/tn() with a single-quoted literal key,
   run `python3 tools/i18n/extract.py` (writes tools/i18n/keys.json, reports missing/placeholder errors; `--check`), add
   the Danish + Persian translations (word list: tools/i18n/glossary.md). Test t40 (switching, RTL, digits, leftovers).
+- **One language for EVERYTHING, 0.17.0 (owner: "remove that [food names] setting... change the whole app to Danish, English,
+  or Persian... make the translations right"):** the separate "Food names" setting is gone; Settings → Language sets
+  `settings.ui` (+ `lang` 'da' for Danish, else 'en') and RELOADS the page (loadData translates the data once at start).
+  - Exercises: `data/i18n/exercises-da.json` / `-fa.json` {full id: {n, s: steps, t: tips}} for all 823 visible exercises
+    (6 translator agents; counts must match the English steps/tips or that part stays English). `loadLangData()` in
+    js/data.js sets `e.name` (English kept in `e.nameEn`, still searched), steps, tips; hidden alias twins (`e.twin`)
+    borrow the twin's translation. Danish keeps gym loanwords (squat, curl, pulldown; "i kabel", "med stang"); Persian uses
+    Iranian gym words (پرس سینه هالتر، زیربغل سیم‌کش، فیله کول = upright row، کول = shrug، یک‌ضرب/دوضرب، فیله کمر).
+    Imperial units in steps were converted to cm/kg. Markup-only steps ("<h3>Tip</h3>") are hidden when shown.
+  - Foods: Danish = Frida/everyday Danish names; Persian = `data/i18n/foods-fa.json` {key: name} for all 1,484 Frida +
+    everyday + takeaway foods (`f.fa`; Persian dishes have their own). Months in names are Gregorian, not Solar Hijri.
+    Shop products (OFF) stay as labelled. Search: Persian names are words too (`f.faw`), ZWNJ joins a word (سیب‌زمینی ≠ سیب).
+  - Portions: `tools/i18n/portion-keys.json` (151 English portion labels, read by extract.py) → `portionText()` uses
+    t(p.en) (Danish: p.da). Widgets: 39 texts (`WIDGET_TEXTS` in js/native.js, tools/i18n/widget-keys.json) go in the
+    snapshot as `L` + `locale`; Widgets.java `tr()` (app 1.7). Widget NAMES in the widget picker follow the PHONE's language
+    (android/res/values-da, values-fa).
+  - Danish meal names inside sentences are lower case (`tl()` in i18n.js: "tilføjet til frokost"). Context keys added:
+    `Front|view` / `Back|view` (muscle diagram: Forfra/Bagfra). Quick adds with the default name show it in the current
+    language. A Danish and a Persian reviewer agent checked all UI texts (33 + 46 fixes). Test t41.
 - **Calorie coach + weekly report, 0.14.0 (`js/coach.js`):** real burn = average intake on fully logged days (≥ 800 kcal)
   over the last 21 days − best-fit weight slope (least squares through the window's weigh-ins, `fitLine`) × 7700 kcal/kg;
   needs ≥ 10 logged days + ≥ 3 weigh-ins spanning ≥ 10 days (else a "learning" card says what is missing). Clamped
@@ -345,7 +364,7 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.16.0)
+## The app (version 0.17.0)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.
@@ -377,7 +396,8 @@ About, hidden inside the app); data moved over once with Export/Import backup (W
 - Build: `android/build.sh` (no Gradle; aapt2/javac/d8/apksigner). SDK at `$ANDROID_SDK` (default
   `/home/user/android-sdk`, NOT kept between sessions: install cmdline-tools then
   `sdkmanager "platforms;android-34" "build-tools;34.0.0"`; needs a JDK 17+). Java 8 syntax only (no lambdas).
-- Android app version is 1.6 (versionCode 7, 0.15.0: `saveAutoBackup(date, json)` → Downloads/LifeStyle/LifeStyle-auto-
+- Android app version is 1.7 (versionCode 8, 0.17.0: widgets in the app's language via snapshot `L`/`locale`; widget
+  names in res/values-da + values-fa). Before: 1.6 (versionCode 7, 0.15.0: `saveAutoBackup(date, json)` → Downloads/LifeStyle/LifeStyle-auto-
   <date>.json via MediaStore (same day overwritten, newest 4 kept, older ones this app made deleted; API < 29: app-specific
   Downloads/LifeStyle). Page: `autoBackup()` in js/native.js runs 6 s after start and 3 s after coming back, when the last
   automatic backup (localStorage 'autoBackup' {date, where}; per phone, NOT in the database/backups) is ≥ 7 days old and

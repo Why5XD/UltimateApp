@@ -1,13 +1,13 @@
 // Food screen: daily calorie + macro tracking, food search, vitamins and minerals.
 import { h, add, db, fmt, num, today, addDays, niceDate, settings, sumNutrients, entryNutrients } from './core.js';
-import { data, searchFoods, searchShop, loadShop, foodName, foodAlt, fridaName, portionLabel, foodIconUrl, amountText, findByBarcode } from './data.js';
+import { data, searchFoods, searchShop, loadShop, foodName, foodAlt, fridaName, portionLabel, portionText, foodIconUrl, amountText, findByBarcode } from './data.js';
 import { sheet, bar, field, numInput, toast, header, ring, confirmBox } from './ui.js';
 import { refresh, state, openSettings } from './app.js';
 import { scanFood, foodForm, editOwnFood } from './scan.js';
 import { dayBonus, loadSportIcons, sportIcon, activityLabel } from './activity.js';
 import { habitsCard, pillsOn, pillOf, activeHabits } from './habits.js';
 import { quickAddSheet, mealOn, copyEntries, undoToast, savedMeals, saveMealSheet, savedMealRow } from './meals.js';
-import { t, tn, lang } from './i18n.js';
+import { t, tn, tl, lang, sep } from './i18n.js';
 
 const MEALS = ['Breakfast', 'Lunch', 'Dinner', 'Snacks'];
 // EU reference daily intakes for adults
@@ -55,14 +55,14 @@ export async function foodView(root) {
       h('div', { class: 'row gap' },
         h('button', { class: 'btn primary grow', onclick: () => searchSheet(startMeal, date) }, t('+ Add food')),
         h('button', { class: 'btn ghost', 'aria-label': t('Scan a barcode'), onclick: async () => { const f = await scanFood(); if (f) amountSheet({ food: f, meal: startMeal, date }); refresh(); } }, t('Scan'))),
-      h('button', { class: 'link small', onclick: () => microSheet(tot, date) }, pills.taken.length ? t('Vitamins & minerals · incl. {names} ›', { names: pills.taken.map(p => p.name.replace(/^Solaray /, '')).join(', ') }) : t('Vitamins & minerals ›'))),
+      h('button', { class: 'link small', onclick: () => microSheet(tot, date) }, pills.taken.length ? t('Vitamins & minerals · incl. {names} ›', { names: pills.taken.map(p => p.name.replace(/^Solaray /, '')).join(sep()) }) : t('Vitamins & minerals ›'))),
     habits,
     MEALS.map(meal => {
       const list = entries.filter(e => e.meal === meal);
       const kc = sumNutrients(list).kcal || 0;
       return h('section', { class: 'card meal' },
         h('div', { class: 'lbl' }, h('span', {}, t(meal)), h('small', { class: 'num' }, list.length ? t('{n} kcal', { n: fmt(kc) }) : ''),
-          h('button', { class: 'round add-meal', 'aria-label': t('Add food to {meal}', { meal: t(meal) }), onclick: () => searchSheet(meal, date) }, '+')),
+          h('button', { class: 'round add-meal', 'aria-label': t('Add food to {meal}', { meal: tl(meal) }), onclick: () => searchSheet(meal, date) }, '+')),
         list.length ? list.map(e => {
           const n = entryNutrients(e);
           return h('button', { class: 'row tap', onclick: () => (e.unit === 'quick' ? quickAddSheet({ entry: e }) : amountSheet({ entry: e })) },
@@ -113,12 +113,12 @@ export async function relogSheet(date = today(), startMeal = mealNow()) {
   sheet(t('Log again'), (b, close) => {
     const seg = h('div', { class: 'seg', role: 'group', 'aria-label': t('Meal') });
     const btn = h('button', { class: 'btn primary block' });
-    const draw = () => { seg.replaceChildren(...MEALS.map(m => h('button', { class: m === meal ? 'on' : '', 'aria-pressed': m === meal ? 'true' : 'false', onclick: () => { meal = m; draw(); } }, t(m)))); btn.textContent = t('Add all to {meal}', { meal: t(meal) }); };
+    const draw = () => { seg.replaceChildren(...MEALS.map(m => h('button', { class: m === meal ? 'on' : '', 'aria-pressed': m === meal ? 'true' : 'false', onclick: () => { meal = m; draw(); } }, t(m)))); btn.textContent = t('Add all to {meal}', { meal: tl(meal) }); };
     draw();
     btn.onclick = async () => {
       if (btn.disabled) return; btn.disabled = true; // double tap = once
       for (const e of lastMeal) await db.put('foodLog', { date, meal, foodKey: e.foodKey, name: e.name, grams: e.grams, n: e.n, ...(e.unit ? { unit: e.unit } : {}) });
-      close(); toast(tn(lastMeal.length, 'Added {n} food to {meal}', 'Added {n} foods to {meal}', { meal: t(meal) })); state.foodDate = date; refresh();
+      close(); toast(tn(lastMeal.length, 'Added {n} food to {meal}', 'Added {n} foods to {meal}', { meal: tl(meal) })); state.foodDate = date; refresh();
     };
     const kc = Math.round(sumNutrients(lastMeal).kcal || 0);
     add(b, h('p', { class: 'muted' }, t('{meal}, {day} · {kcal} kcal', { meal: t(all[0].meal), day: niceDate(all[0].date).toLowerCase(), kcal: fmt(kc) })),
@@ -138,7 +138,7 @@ async function recentFoods() {
 }
 
 function searchSheet(meal, date) {
-  const da = settings.lang === 'da';
+  const da = lang() === 'da';
   let redrawList = null; // the list below shows "Copy yesterday's <meal>": redraw when the meal changes
   const mealSel = h('select', { class: 'meal-select', 'aria-label': t('Meal'), onchange: e => { meal = e.target.value; redrawList && redrawList(); } }, MEALS.map(m => h('option', { value: m, selected: m === meal }, t(m))));
   sheet(h('span', { class: 'addto' }, t('Add to') + ' ', mealSel), async (b, close) => {
@@ -160,7 +160,7 @@ function searchSheet(meal, date) {
         quick.classList.add('added');
         const id = await db.put('foodLog', { date, meal, foodKey: f.key, name: foodName(f), grams, n: f.n, ...(f.perPortion ? { unit: 'portion' } : {}) });
         quick.classList.add('added'); quick.textContent = '✓';
-        toast(t('Added {food} · {amount} to {meal}', { food: foodName(f), amount: amountText(f, grams), meal: t(meal) }), '', { label: t('Undo'), fn: async () => { await db.del('foodLog', id); quick.classList.remove('added'); quick.textContent = '+'; refresh(); } });
+        toast(t('Added {food} · {amount} to {meal}', { food: foodName(f), amount: amountText(f, grams), meal: tl(meal) }), '', { label: t('Undo'), fn: async () => { await db.del('foodLog', id); quick.classList.remove('added'); quick.textContent = '+'; refresh(); } });
         refresh();
       } }, '+') : null;
       return h('div', { class: 'row food-row' },
@@ -237,7 +237,9 @@ function searchSheet(meal, date) {
 }
 
 // A logged food's name in the CURRENT language when the app knows the food (own foods keep what was typed)
-const entryName = e => { const fd = data.foodByKey.get(e.foodKey); return fd && !fd.custom ? foodName(fd) : e.name; };
+// quick adds saved with the default name show it in the current language (the name was stored in the language used then)
+const QUICK_NAMES = ['Quick add', 'Hurtig tilføjelse', 'افزودن سریع'];
+const entryName = e => { if (e.foodKey === 'q:quick' && QUICK_NAMES.includes(e.name)) return t('Quick add'); const fd = data.foodByKey.get(e.foodKey); return fd && !fd.custom ? foodName(fd) : e.name; };
 
 // "Copy yesterday's lunch (3 foods · 640 kcal)": one tap copies them, with Undo
 function copyBtn(list, date, meal, cls = 'menu-row', after) {
@@ -245,7 +247,7 @@ function copyBtn(list, date, meal, cls = 'menu-row', after) {
   return h('button', { class: cls, onclick: async () => {
     if (busy) return; busy = true;
     const ids = await copyEntries(list, date, meal);
-    after && after(); undoToast(tn(list.length, 'Copied {n} food from yesterday to {meal}', 'Copied {n} foods from yesterday to {meal}', { meal: t(meal) }), ids); refresh();
+    after && after(); undoToast(tn(list.length, 'Copied {n} food from yesterday to {meal}', 'Copied {n} foods from yesterday to {meal}', { meal: tl(meal) }), ids); refresh();
   } }, tn(list.length, '⧉ Copy yesterday\'s {meal} ({n} food · {kcal} kcal)', '⧉ Copy yesterday\'s {meal} ({n} foods · {kcal} kcal)', { meal: t(meal).toLowerCase(), kcal: fmt(Math.round(sumNutrients(list).kcal || 0)) }));
 }
 
@@ -275,14 +277,14 @@ function amountSheet({ food, entry, meal, date, grams, after, redraw }) {
       busy = true;
       if (entry) await db.put('foodLog', { ...entry, grams });
       else await db.put('foodLog', { date, meal, foodKey: f.key, name: foodName(f), grams, n: per, ...(pp ? { unit: 'portion' } : {}) });
-      close(); after && after(); if (!entry) toast(t('Added to {meal}', { meal: t(meal) })); refresh();
+      close(); after && after(); if (!entry) toast(t('Added to {meal}', { meal: tl(meal) })); refresh();
     };
     add(b, 
       h('div', { class: 'row' }, icon(f), h('div', { class: 'grow' }, h('div', { class: 'nm' }, entry ? entryName(entry) : foodName(f)), h('div', { class: 'muted small' }, pp ? t('{n} kcal per portion', { n: fmt(per.kcal || 0) }) : t('{n} kcal per 100 g', { n: fmt(per.kcal || 0) })), f.n ? h('div', { class: 'muted small' }, t('Data: {source}', { source: fridaName(f) })) : null, f.persian && f.sources.length ? h('button', { class: 'link', onclick: () => sourcesSheet(f) }, t('Where these numbers come from ›')) : null,
         // shop products come from volunteers: if the label says something else, save a corrected copy (found first next time)
         f.shop && !entry ? h('button', { class: 'link small', onclick: () => { close(); const back = row => { redraw && redraw(); if (row) amountSheet({ food: row, meal, date, after, redraw }); }; const mine = findByBarcode(f.barcode); if (mine) return editOwnFood(mine, back); /* already corrected once: change that copy */ foodForm({ start: { name: f.en, brand: f.brand, per100g: { ...f.n }, pack: f.pack }, barcode: f.barcode, note: t('Fix any number that differs from the label (per 100 g), then save. Next time this barcode is scanned, your version is used.') }, back); } }, t('Numbers wrong? Save my own copy ›')) : null)),
       field(pp ? t('Amount (portions)') : t('Amount (grams)'), g),
-      pp ? h('div', { class: 'chips' }, [[0.5, t('½ portion')], [1, (settings.lang === 'da' ? f.portion?.da : f.portion?.en) || t('1 portion')], [1.5, t('1½ portions')], [2, t('2 portions')], [3, t('3 portions')]].map(([v, l]) => h('button', { class: 'chip' + (v === start / 100 ? ' on' : ''), onclick: () => { g.value = v; upd(); } }, l))) :
+      pp ? h('div', { class: 'chips' }, [[0.5, t('½ portion')], [1, portionText(f.portion) || t('1 portion')], [1.5, t('1½ portions')], [2, t('2 portions')], [3, t('3 portions')]].map(([v, l]) => h('button', { class: 'chip' + (v === start / 100 ? ' on' : ''), onclick: () => { g.value = v; upd(); } }, l))) :
       h('div', { class: 'chips' }, f.portion && f.portion.g ? h('button', { class: 'chip on', onclick: () => { g.value = f.portion.g; upd(); } }, portionLabel(f)) : null,
         f.pack ? [[0.5, t('½ package')], [1, t('1 package')]].map(([k, label]) => h('button', { class: 'chip on', onclick: () => { g.value = Math.round(f.pack * k); upd(); } }, t('{label} ({n} g)', { label, n: fmt(f.pack * k) }))) : null,
         [50, 100, 150, 200, 250, 500].map(v => h('button', { class: 'chip', onclick: () => { g.value = v; upd(); } }, t('{n} g', { n: v })))),
@@ -306,7 +308,7 @@ async function microSheet(food, date) {
   const vit = activeHabits().find(x => pillOf(x));
   sheet(t('Vitamins & minerals'), b => {
     add(b, h('p', { class: 'muted' }, t('Totals for this day compared with the EU daily reference for adults. Foods with no data for a nutrient count as zero, so real intake can be higher.')),
-      pills.taken.length ? h('p', { class: 'pill-note' }, t('💊 Includes {list}.', { list: pills.taken.map(p => `${p.count > 1 ? fmt(p.count) + ' × ' : ''}${p.name} (${p.dose})`).join(', ') }))
+      pills.taken.length ? h('p', { class: 'pill-note' }, t('💊 Includes {list}.', { list: pills.taken.map(p => `${p.count > 1 ? fmt(p.count) + ' × ' : ''}${p.name} (${p.dose})`).join(sep()) }))
         : vit ? h('p', { class: 'muted small' }, date === today() ? t('{name} not ticked off today yet. Tick Vitamins and it is added here.', { name: pillOf(vit).name }) : t('{name} not ticked off this day yet. Tick Vitamins and it is added here.', { name: pillOf(vit).name })) : null,
       MICROS.map(([k, label, ref]) => line(t(label), tot[k] || 0, (data.units[k] || 'g').split(' ')[0], ref, k === 'salt' ? 'f' : 'ok')),
       pills.extra.length ? [h('h3', {}, t('Only from your supplements')), pills.extra.map(([label, v, unit, ref]) => line(label, v, unit, ref))] : null);

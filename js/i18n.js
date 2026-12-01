@@ -30,6 +30,10 @@ export function t(s, vars) {
   if (vars) out = out.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? (typeof vars[k] === 'number' ? numFmt(vars[k], 0) : String(vars[k])) : m));
   return out;
 }
+// a word used inside a sentence (meal names): Danish writes it in lower case there ("tilføjet til frokost")
+export const tl = s => (code === 'da' ? t(s).toLowerCase() : t(s));
+// list separator: Persian uses the Persian comma «،»
+export const sep = () => (code === 'fa' ? '، ' : ', ');
 // plural: English needs it; Danish has one/many too; Persian uses the singular after numbers (the translation decides)
 export const tn = (n, one, many, vars = {}) => t(n === 1 ? one : many, { n, ...vars });
 // Persian/Arabic digits and separators typed on a Persian keyboard → plain digits, so every number field understands them

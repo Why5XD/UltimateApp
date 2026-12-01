@@ -42,7 +42,10 @@ final class Widgets {
 
     private static JSONObject load(Context ctx) {
         SharedPreferences p = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
-        try { return new JSONObject(p.getString(KEY, "{}")); } catch (Exception e) { return new JSONObject(); }
+        JSONObject s;
+        try { s = new JSONObject(p.getString(KEY, "{}")); } catch (Exception e) { s = new JSONObject(); }
+        lang(s); // every drawing (also after a widget tap) uses the app's language
+        return s;
     }
 
     static void updateAll(Context ctx) {
@@ -112,7 +115,20 @@ final class Widgets {
     private static String today() { return new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date()); }
     /** Food numbers only count if the snapshot is from today (after midnight they reset to 0 until the app opens). */
     private static boolean fresh(JSONObject s) { return today().equals(s.optString("date")); }
-    private static String n(double v) { return String.format(Locale.UK, "%,d", Math.round(v)); }
+    // Language (app 1.7 / page 0.17.0): the page sends its own translated widget texts in snapshot "L" {English: text}
+    // and its number locale in "locale" (da-DK, fa-IR...). Missing → English, so older pages still work.
+    private static JSONObject LBL = null;
+    private static Locale LOC = Locale.UK;
+    private static void lang(JSONObject s) {
+        LBL = s == null ? null : s.optJSONObject("L");
+        String tag = s == null ? "" : s.optString("locale", "");
+        LOC = tag.isEmpty() ? Locale.UK : Locale.forLanguageTag(tag.replace("-u-ca-gregory-nu-arabext", "-u-nu-arabext"));
+    }
+    static String tr(String en) { if (LBL == null) return en; String v = LBL.optString(en, ""); return v.isEmpty() ? en : v; }
+    /** tr("{n} of {goal} kcal", "n", "1,200", "goal", "2,000") */
+    static String tr(String en, String... kv) { String out = tr(en); for (int i = 0; i + 1 < kv.length; i += 2) out = out.replace("{" + kv[i] + "}", kv[i + 1]); return out; }
+    private static String n(double v) { return java.text.NumberFormat.getIntegerInstance(LOC).format(Math.round(v)); }
+    private static String d1(double v) { java.text.NumberFormat f = java.text.NumberFormat.getNumberInstance(LOC); f.setMinimumFractionDigits(1); f.setMaximumFractionDigits(1); return f.format(v); }
     private static int per1000(double cur, double goal) { return goal <= 0 ? 0 : (int) Math.round(Math.max(0, Math.min(1, cur / goal)) * 1000); }
 
     private static PendingIntent open(Context ctx, String action) {
@@ -129,11 +145,12 @@ final class Widgets {
         RemoteViews v = new RemoteViews(ctx.getPackageName(), small ? R.layout.w_calories_s : R.layout.w_calories);
         JSONObject k = s.optJSONObject("kcal");
         double goal = k == null ? 0 : k.optDouble("goal", 0), eaten = (k == null || !fresh(s)) ? 0 : k.optDouble("eaten", 0);
-        if (k == null) { v.setTextViewText(R.id.big, "–"); v.setTextViewText(R.id.small, "open the app"); }
+        if (!small) v.setTextViewText(R.id.L_title, tr("Calories left"));
+        if (k == null) { v.setTextViewText(R.id.big, "–"); v.setTextViewText(R.id.small, tr("open the app")); }
         else {
             double left = goal - eaten;
             v.setTextViewText(R.id.big, n(Math.abs(left)));
-            v.setTextViewText(R.id.small, left >= 0 ? (small ? "left" : "kcal left") : (small ? "over" : "kcal over"));
+            v.setTextViewText(R.id.small, left >= 0 ? (small ? tr("left") : tr("kcal left")) : (small ? tr("over") : tr("kcal over")));
         }
         v.setProgressBar(R.id.ring, 1000, per1000(eaten, goal), false);
         v.setOnClickPendingIntent(R.id.root, open(ctx, "food"));
@@ -146,16 +163,17 @@ final class Widgets {
         JSONObject mac = s.optJSONObject("macros");
         boolean f = fresh(s);
         int[][] ids = { { R.id.v_p, R.id.b_p }, { R.id.v_c, R.id.b_c }, { R.id.v_f, R.id.b_f } };
+        v.setTextViewText(R.id.L_title, tr("Macros today")); v.setTextViewText(R.id.L_p, tr("Protein")); v.setTextViewText(R.id.L_c, tr("Carbs")); v.setTextViewText(R.id.L_f, tr("Fat"));
         String[] keys = { "p", "c", "f" };
         for (int i = 0; i < 3; i++) {
             JSONArray a = mac == null ? null : mac.optJSONArray(keys[i]);
             double cur = (a == null || !f) ? 0 : a.optDouble(0, 0), goal = a == null ? 0 : a.optDouble(1, 0);
-            v.setTextViewText(ids[i][0], n(cur) + " / " + n(goal) + " g");
+            v.setTextViewText(ids[i][0], tr("{cur} / {goal} g", "cur", n(cur), "goal", n(goal)));
             v.setProgressBar(ids[i][1], 1000, per1000(cur, goal), false);
         }
         JSONObject k = s.optJSONObject("kcal");
-        if (k != null) v.setTextViewText(R.id.foot, n(f ? k.optDouble("eaten", 0) : 0) + " of " + n(k.optDouble("goal", 0)) + " kcal");
-        else v.setTextViewText(R.id.foot, "Open the app once to start");
+        if (k != null) v.setTextViewText(R.id.foot, tr("{eaten} of {goal} kcal", "eaten", n(f ? k.optDouble("eaten", 0) : 0), "goal", n(k.optDouble("goal", 0))));
+        else v.setTextViewText(R.id.foot, tr("Open the app once to start"));
         v.setOnClickPendingIntent(R.id.root, open(ctx, "food"));
         return v;
     }
@@ -164,7 +182,8 @@ final class Widgets {
     private static RemoteViews quick(Context ctx, JSONObject s, boolean standing) {
         RemoteViews v = new RemoteViews(ctx.getPackageName(), standing ? R.layout.w_quick_v : R.layout.w_quick);
         JSONObject nx = s.optJSONObject("next");
-        v.setTextViewText(R.id.q_start_label, nx != null ? nx.optString("name", "Workout") : "Workout");
+        v.setTextViewText(R.id.q_start_label, nx != null ? nx.optString("name", tr("Workout")) : tr("Workout"));
+        v.setTextViewText(R.id.q_food_label, tr("Food")); v.setTextViewText(R.id.q_weigh_label, tr("Weigh in")); v.setTextViewText(R.id.q_relog_label, tr("Last meal"));
         v.setOnClickPendingIntent(R.id.q_food, open(ctx, "add-food"));
         v.setOnClickPendingIntent(R.id.q_weigh, open(ctx, "weigh"));
         v.setOnClickPendingIntent(R.id.q_start, open(ctx, nx != null ? "start-next" : "train"));
@@ -179,12 +198,12 @@ final class Widgets {
         if (nx != null) {
             v.setTextViewText(R.id.name, nx.optString("name"));
             v.setTextViewText(R.id.sub, nx.optString("sub"));
-            v.setTextViewText(R.id.btn, "▶  Start");
+            v.setTextViewText(R.id.btn, "▶  " + tr("Start"));
             v.setOnClickPendingIntent(R.id.btn, open(ctx, "start-next"));
         } else {
-            v.setTextViewText(R.id.name, "No routine yet");
-            v.setTextViewText(R.id.sub, "Make one in the app and it shows up here");
-            v.setTextViewText(R.id.btn, "Open Train");
+            v.setTextViewText(R.id.name, tr("No routine yet"));
+            v.setTextViewText(R.id.sub, tr("Make one in the app and it shows up here"));
+            v.setTextViewText(R.id.btn, tr("Open Train"));
             v.setOnClickPendingIntent(R.id.btn, open(ctx, "train"));
         }
         v.setOnClickPendingIntent(R.id.root, open(ctx, "train"));
@@ -200,15 +219,15 @@ final class Widgets {
             v.setTextViewText(R.id.kg, "–");
             v.setViewVisibility(R.id.change_good, View.GONE);
             v.setViewVisibility(R.id.change_flat, View.VISIBLE);
-            v.setTextViewText(R.id.change_flat, small ? "Weigh in" : "Tap to weigh in");
+            v.setTextViewText(R.id.change_flat, small ? tr("Weigh in") : tr("Tap to weigh in"));
         } else {
-            v.setTextViewText(R.id.kg, String.format(Locale.UK, "%.1f", kg));
+            v.setTextViewText(R.id.kg, d1(kg));
             // "change" really spans the last 4 weeks; otherwise the page sends "changeLast" (since the weigh-in before)
             double ch = w.optDouble("change", Double.NaN);
-            String span = " kg · 4 weeks";
-            if (Double.isNaN(ch)) { ch = w.optDouble("changeLast", Double.NaN); span = " kg · since last"; }
+            String span = " kg · " + tr("4 weeks");
+            if (Double.isNaN(ch)) { ch = w.optDouble("changeLast", Double.NaN); span = " kg · " + tr("since last"); }
             boolean show = !Double.isNaN(ch) && Math.abs(ch) >= 0.05;
-            String txt = show ? (ch < 0 ? "▼ " : "▲ ") + String.format(Locale.UK, "%.1f", Math.abs(ch)) + (small ? "" : span) : (w.optBoolean("today") ? (small ? "today ✓" : "Weighed today") : (small ? "Weigh in" : "Tap to weigh in"));
+            String txt = show ? (ch < 0 ? "▼ " : "▲ ") + d1(Math.abs(ch)) + (small ? "" : span) : (w.optBoolean("today") ? (small ? tr("today ✓") : tr("Weighed today")) : (small ? tr("Weigh in") : tr("Tap to weigh in")));
             boolean good = show && ch < 0;
             v.setViewVisibility(R.id.change_good, good ? View.VISIBLE : View.GONE);
             v.setViewVisibility(R.id.change_flat, good ? View.GONE : View.VISIBLE);
@@ -235,12 +254,13 @@ final class Widgets {
         }
         double goal = wk == null ? 0 : wk.optDouble("goal", 0);
         int avg = wk == null ? 0 : wk.optInt("avg", 0);
-        v.setTextViewText(R.id.kcal_avg, avg > 0 ? "Calories · avg " + n(avg) : "Calories / day");
+        v.setTextViewText(R.id.kcal_avg, avg > 0 ? tr("Calories · avg {n}", "n", n(avg)) : tr("Calories / day"));
+        v.setTextViewText(R.id.L_title, tr("Last 7 days")); v.setTextViewText(R.id.L_training, tr("Training"));
         v.setImageViewBitmap(R.id.bars, bars(kcal, goal));
         int count = wk == null ? 0 : wk.optInt("workouts", 0);
-        v.setTextViewText(R.id.workouts, count + (count == 1 ? " workout" : " workouts"));
+        v.setTextViewText(R.id.workouts, count == 1 ? tr("{n} workout", "n", n(count)) : tr("{n} workouts", "n", n(count)));
         double vol = wk == null ? 0 : wk.optDouble("volume", 0);
-        v.setTextViewText(R.id.volume, vol > 0 ? n(vol) + " kg lifted" : "");
+        v.setTextViewText(R.id.volume, vol > 0 ? tr("{kg} kg lifted", "kg", n(vol)) : "");
         v.setImageViewBitmap(R.id.sq_all, squares(null));
         v.setImageViewBitmap(R.id.sq_done, squares(trained));
         v.setOnClickPendingIntent(R.id.root, open(ctx, "progress"));
@@ -408,11 +428,11 @@ final class Widgets {
                 int[] glass = { R.drawable.h_glass_0, R.drawable.h_glass_1, R.drawable.h_glass_2, R.drawable.h_glass_3, R.drawable.h_glass_4,
                     R.drawable.h_glass_5, R.drawable.h_glass_6, R.drawable.h_glass_7, R.drawable.h_glass_8 };
                 img = glass[lvl];
-                label = n + " / " + goal;
+                label = n(n) + " / " + n(goal);
             } else {
                 img = k == 1 ? (ok ? R.drawable.h_creatine_on : R.drawable.h_creatine_off) : (ok ? R.drawable.h_vitamins_on : R.drawable.h_vitamins_off);
                 // the picture says which one it is; the label is short so it is never cut off on small widgets
-                label = ok ? "✓ Done" : (goal > 1 ? n + " / " + goal : "Tap");
+                label = ok ? "✓ " + tr("Done") : (goal > 1 ? n(n) + " / " + n(goal) : tr("Tap"));
             }
             v.setImageViewResource(ids[k][1], img);
             v.setContentDescription(ids[k][1], h.optString("name", HABIT_IDS[k]));
@@ -421,7 +441,8 @@ final class Widgets {
         }
         v.setViewVisibility(R.id.slots, shown > 0 ? View.VISIBLE : View.GONE);
         v.setViewVisibility(R.id.empty, shown > 0 ? View.GONE : View.VISIBLE);
-        v.setTextViewText(R.id.title, shown > 0 && done == shown ? "All done today ✨" : "Water & supplements");
+        v.setTextViewText(R.id.title, shown > 0 && done == shown ? tr("All done today ✨") : tr("Water & supplements"));
+        v.setTextViewText(R.id.empty, small ? tr("Tap to set up water & supplements") : tr("Switch on water, creatine or vitamins in the app (Settings → Water & supplements)"));
         v.setOnClickPendingIntent(R.id.root, open(ctx, "habits")); // title and empty space open the app
         return v;
     }
@@ -429,6 +450,7 @@ final class Widgets {
     // ---------- 8 food (1x1) ----------
     private static RemoteViews food(Context ctx) {
         RemoteViews v = new RemoteViews(ctx.getPackageName(), R.layout.w_food);
+        v.setTextViewText(R.id.L_title, tr("Food"));
         v.setOnClickPendingIntent(R.id.root, open(ctx, "add-food")); // straight to the food search
         return v;
     }
