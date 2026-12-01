@@ -128,15 +128,31 @@ phone's data is tied to the web address and database name, so never rename those
   drinks (15): sohan, nan-e berenji, nan-e nokhodchi, koloocheh, baghlava, halva (flour), fereni, shir berenj, ranginak,
   noghl, ajil, tokhmeh, sharbat sekanjabin, nabat, chai with nabat. Rejected on review: canned khoresh karafs label
   (0.4 g protein), lavashak labels (60 kcal), a koloocheh label typo, two Sadaf kashk labels.
-  STILL TO DO (no recipe with amounts / no trustworthy label found): khoresh aloo esfenaj, khoresh beh, albaloo polo,
-  estamboli polo, reshteh polo, kabab torsh, kabab digi, kufteh berenji, halim bademjan, adasi, kaleh pacheh, mast-o-musir,
-  gaz (OFF products have no nutrition), poolaki, pashmak, masghati, yakh dar behesht, sharbat khakshir, lavashak, sweet ajil.
+  (The leftovers after 0.12.2 went to batch 4 in 0.13.0, see "Faster food logging" below.)
   Batches: `persian.py` reads every `persian-research*.json` (batch 1 first; a slug may not repeat) and sorts dishes into
   sections (`kind`: kebab, stew, rice, side, bread, sweet) shown as headings in the Persian tab (Kebabs, meat & fish |
   Stews & soups | Rice (polo) | Starters, sides & breakfast | Bread | Sweets, snacks & drinks). The USDA tables used
   for recipe maths were downloaded to the scratchpad (`fdc/`, `fdcl.py`, `calc.py`, `calc2.py`); they are NOT kept
   between sessions: download FDC SR Legacy + FNDDS CSVs again if needed. Search word scoring (`wordsOf`) now splits on
   any non-letter too (Unicode), so short Persian words like کتلت score.
+- **Huge update plan (owner picked, 1 Dec 2026):** 0.13 faster food logging → 0.14 smart calorie coach + weekly report →
+  0.15 automatic backup (Android app 1.6) → 0.16 whole app in Persian (RTL). Not picked: gym progression, recipes,
+  body measurements (offered; may come later). Plus the standing Persian-food to-do with every release.
+- **Faster food logging, 0.13.0 (`js/meals.js`):** empty meal card → "⧉ Copy yesterday's lunch (2 foods · 325 kcal)"
+  (one tap, Undo); meal with 2+ foods → "★ Save as my meal" (kv `savedMeals` [{id,name,items}], in backups); Add food →
+  Recent: copy-yesterday row for the chosen meal (redraws when "Add to" changes), "⚡ Quick add calories", "My meals"
+  (+ adds all, tap = see/delete); My foods tab lists My meals too. Quick add = foodLog row {foodKey 'q:quick', grams 100,
+  unit 'quick', n: typed kcal (+ optional macros)}; shown "quick add"; tapping it reopens the quick-add form.
+  Also fixed a 0.12.3 regression: Android Back guard raced with "close one sheet, open the next" and the next close
+  LEFT THE APP (history.back() onto about:blank). Now: close checks 60 ms later; arm() never pushes while our own
+  back is pending (`skipPop`); popstate re-arms if a sheet opened meanwhile. Stress test t36 (60 random steps) fails on
+  0.12.5 at step 11 and passes now. On start-up a leftover guard entry (app reloaded right after a close) is stepped off.
+  Persian batch 4 (0.13.0, `persian-research-4.json`, 8 → 85 dishes): albaloo polo, khoresh beh (less sure), adasi, kabab
+  torsh (less sure), reshteh polo, kufteh berenji, yakh dar behesht, mast-o-musir (Haraz label). Persian-language search
+  found only snippet numbers without weights (not used). Rejected: pashmak label (9 g sugar of 79 g carbs), Unicorns'
+  kabab torsh nutrition box, a Persian site's mast-o-musir (0 g fat). STILL TO DO: gaz, poolaki, pashmak, masghati,
+  lavashak, sweet ajil, sharbat khakshir, estamboli polo (meat version), khoresh aloo esfenaj, halim bademjan, kabab digi,
+  kaleh pacheh.
 - **Owner's multivitamin, 0.12.5 ("this is my vitamin... when I click the vitamin, in the widget and in the app, put it in
   the vitamins"):** `PILLS.spektro` in js/habits.js = Solaray Multi-Vita-Min Spektro, 1 capsule, read from the owner's label
   photo (minerals matched to names by %RI because the photo's columns were shifted). Every tick of the built-in Vitamins
@@ -288,7 +304,7 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.12.5)
+## The app (version 0.13.0)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.

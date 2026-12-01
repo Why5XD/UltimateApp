@@ -6,16 +6,21 @@ import { h, $, fmt } from './core.js';
 // back over the guard ourselves (skipPop ignores that one popstate); a sheet opened meanwhile pushes a fresh guard.
 const openSheets = [];
 let guard = false, skipPop = false;
-const arm = () => { if (!guard) { history.pushState({ guard: true }, ''); guard = true; } };
+// While our own history.back() is still on its way (skipPop), pushing a new guard would race with it (Chrome then
+// lands on the new guard's parent and the NEXT close leaves the app). So wait: the popstate below re-arms.
+const arm = () => { if (!guard && !skipPop) { history.pushState({ guard: true }, ''); guard = true; } };
+// The app was reloaded/restarted while a guard entry was on top (e.g. closed a sheet and reloaded at once): step off it,
+// or the next Back would only use up that stale entry and seem to do nothing.
+if (history.state && history.state.guard) { skipPop = true; history.back(); }
 window.addEventListener('popstate', () => {
-  if (skipPop) { skipPop = false; return; } // our own clean-up step below, not the user's Back
+  if (skipPop) { skipPop = false; if (openSheets.length) arm(); return; } // our own clean-up step, not the user's Back
   guard = false;
   const top = openSheets.pop();
   if (top) { top(); if (openSheets.length) arm(); }
 });
 
 // Close every open sheet (a widget button opens its own screen; it must not stack on an old sheet).
-export function closeAllSheets() { while (openSheets.length) openSheets.pop()(); if (guard) { guard = false; skipPop = true; history.back(); } }
+export function closeAllSheets() { while (openSheets.length) openSheets.pop()(); if (guard && !skipPop) { guard = false; skipPop = true; history.back(); } }
 
 export function sheet(title, build, opts = {}) {
   const wrap = h('div', { class: 'sheet-wrap' });
@@ -25,7 +30,8 @@ export function sheet(title, build, opts = {}) {
     const i = openSheets.indexOf(shut); if (i >= 0) openSheets.splice(i, 1); shut();
     // last sheet closed with ✕ / Save / the scrim: remove the spare history entry, so the next Back leaves the app
     // instead of doing nothing (it was "used up" on an entry that no longer guards anything)
-    if (!openSheets.length && guard) { guard = false; skipPop = true; history.back(); }
+    // (checked a moment later: "close this sheet, open the next one" in one tap must keep the guard)
+    setTimeout(() => { if (!openSheets.length && guard && !skipPop) { guard = false; skipPop = true; history.back(); } }, 60);
   };
   openSheets.push(shut);
   arm();

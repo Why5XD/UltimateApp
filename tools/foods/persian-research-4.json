@@ -1,0 +1,409 @@
+[
+ {
+  "slug": "albaloo-polo",
+  "en": "Albaloo polo (sour cherry rice with small meatballs)",
+  "fa_latin": "Albaloo polo",
+  "fa": "آلبالو پلو",
+  "da": "Albaloo polo – persiske ris med surkirsebær og små kødboller",
+  "per100g": {
+   "kcal": 214,
+   "protein": 5.9,
+   "carbs": 24.7,
+   "fat": 10.1,
+   "fibre": 0.8
+  },
+  "portion": {
+   "g": 300,
+   "label_en": "1 plate (with meatballs)",
+   "label_da": "1 tallerken (med kødboller)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.unicornsinthekitchen.com/albaloo-polo-persian-sour-cherry-rice/",
+    "what": "Recipe, 8 servings: 1 lb sour cherries, 3/4 cup sugar, 2 cups basmati, 1/4 cup + 3 tbsp oil, 1 lavash, 4 tbsp butter, 1 lb ground beef, onion, pistachios, almonds",
+    "values": "230 kcal, P5.7 C25.5 F11.8 per 100 g calculated (batch 4895 kcal / 2131 g cooked); site states 621 kcal/serving, my calc 612"
+   },
+   {
+    "url": "https://familyspice.com/albaloo-polo-sour-cherry-rice",
+    "what": "Recipe, 8 servings: 14 oz sour cherries, 1/2 cup sugar, 2 cups rice, 2 tbsp butter, 1 lb lamb meatballs with egg and herbs",
+    "values": "197 kcal, P6.1 C23.9 F8.4 per 100 g calculated (batch 3711 kcal / 1885 g cooked)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredients (sour cherries 173954, basmati raw 169756, ground beef 80/20 174036, ground lamb 174370, sugar 169655, etc.)",
+    "values": "per-ingredient values used in calc4.py"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (230 and 197 kcal/100 g; Unicorns uses more oil and sugar). Atwater 215 vs 214 (0.4 %) OK. Cooked weight assumed: rice x2.84 (as chelo in the app), cherries cooked down x0.7 with the sugar staying as syrup, meatballs x0.75, lavash counted as pita. Unicorns' own nutrition box (621 kcal per 1/8) matches my calc (612). Portion 300 g = a plate with meatballs (Unicorns 1/8 = ~266 g).",
+  "note_short": "The cherry rice with the small meatballs and the crispy bottom. Sweet: the cherries are cooked with sugar.",
+  "search_words": [
+   "albaloo polo",
+   "albalu polo",
+   "albalou polo",
+   "albaloo polow",
+   "alballo polo",
+   "sour cherry rice",
+   "cherry rice",
+   "kirsebær ris",
+   "surkirsebær",
+   "آلبالو پلو",
+   "آلبالوپلو",
+   "البالو پلو"
+  ]
+ },
+ {
+  "slug": "khoresh-beh",
+  "en": "Khoresh beh (quince stew with beef)",
+  "fa_latin": "Khoresh-e beh",
+  "fa": "خورش به",
+  "da": "Khoresh beh – persisk gryderet med kvæde og oksekød",
+  "per100g": {
+   "kcal": 132,
+   "protein": 8.8,
+   "carbs": 12.3,
+   "fat": 5.8,
+   "fibre": 1.8
+  },
+  "portion": {
+   "g": 250,
+   "label_en": "1 serving (stew only)",
+   "label_da": "1 portion (kun gryderet)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.proportionalplate.com/quince-stew/",
+    "what": "Recipe, 6 servings: 2 lb stew beef, onion, 2 tbsp oil, 16 oz tomato sauce, 3 oz paste, 1 tbsp pomegranate molasses, 3/4 cup prunes, 3 quinces",
+    "values": "106 kcal, P9.8 C10.9 F3.2 per 100 g calculated (batch 2322 kcal / 2183 g cooked); site states 476 kcal/serving (fattier meat assumed there)"
+   },
+   {
+    "url": "https://thecaspianchef.com/2021/10/khoresh-beh-beef-and-yellow-split-pea-stew-with-quince/",
+    "what": "Recipe, 4 servings: 1 lb beef, onion, 8 tbsp oil (half to fry the quince), 1/2 cup yellow split peas, 5 tbsp sugar, 1/4 cup vinegar, 3 quinces",
+    "values": "157 kcal, P7.8 C13.7 F8.3 per 100 g calculated (batch 2503 kcal / 1592 g cooked)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA SR Legacy: quince raw 168163, prunes 168162, beef chuck for stew raw 171206, tomato sauce 170054, split peas 172428",
+    "values": "per-ingredient values used in calc4.py"
+   }
+  ],
+  "notes": "Average of 2 recipes that differ a lot: Proportional Plate (tomato + prunes, little oil) 106 kcal/100 g, Caspian Chef (split peas, sugar, quince fried in oil) 157. Atwater 140 vs 132 (6.2 %) OK. Assumptions: 3 quinces = ~550 g edible (about 230 g each, 80 % edible; USDA's 92 g 'fruit' is small); lean trimmed stew beef (USDA chuck for stew); meat x0.67 when braised; ~250-300 g of the water stays as sauce. Fattier meat (shoulder/neck) adds ~30 kcal/100 g, which is why Proportional Plate's own box says 476 kcal per serving vs my 387.",
+  "note_short": "Less sure: the two recipes differ a lot (one uses much more oil and sugar). Stew only; rice not included.",
+  "search_words": [
+   "khoresh beh",
+   "khoresht beh",
+   "khoreshte beh",
+   "khoresh-e beh",
+   "khoresh e beh",
+   "quince stew",
+   "quince",
+   "kvæde",
+   "beh",
+   "خورش به",
+   "خورشت به",
+   "خورش به آلو"
+  ]
+ },
+ {
+  "slug": "adasi",
+  "en": "Adasi (thick Persian lentil soup)",
+  "fa_latin": "Adasi",
+  "fa": "عدسی",
+  "da": "Adasi – tyk persisk linsesuppe",
+  "per100g": {
+   "kcal": 85,
+   "protein": 4.7,
+   "carbs": 13.8,
+   "fat": 1.5,
+   "fibre": 2.2
+  },
+  "portion": {
+   "g": 300,
+   "label_en": "1 bowl",
+   "label_da": "1 skål"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.unicornsinthekitchen.com/adasi-persian-lentil-soup-recipe/",
+    "what": "Recipe, 6 servings: 2 tbsp olive oil, 1 large onion, 4 garlic cloves, 2 russet potatoes, 2 cups green lentils, 8 cups vegetable stock",
+    "values": "80 kcal, P4.2 C13.5 F1.3 per 100 g calculated (batch 2091 kcal / 2611 g cooked); site states 339 kcal/serving, my calc 349"
+   },
+   {
+    "url": "https://www.proportionalplate.com/adasi",
+    "what": "Recipe, 8 servings (slow cooker): 2 tbsp oil, 1 onion, 2 cups green lentils, 6 cups water",
+    "values": "90 kcal, P5.2 C14.0 F1.7 per 100 g calculated (batch 1650 kcal / 1839 g cooked); site states 206 kcal/serving, my calc 206"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA SR Legacy: lentils raw 172420, potatoes raw 170026, vegetable broth 171583",
+    "values": "per-ingredient values used in calc4.py"
+   }
+  ],
+  "notes": "Average of 2 recipes (80 and 90 kcal/100 g). Both sites' own nutrition boxes match my calculation (339 vs 349; 206 vs 206). Atwater 92 vs 85 (8.1 %) OK (lentil fibre). Assumed 10-15 % of the liquid boils off. Toppings (fried onion, olive oil, lemon) not included; a spoon of olive oil on top adds ~120 kcal.",
+  "note_short": "Lentil soup with onion (one recipe also has potato). Oil or fried onion on top is extra.",
+  "search_words": [
+   "adasi",
+   "adassi",
+   "adasee",
+   "addasi",
+   "lentil soup",
+   "lentil stew",
+   "linsesuppe",
+   "linser",
+   "عدسی"
+  ]
+ },
+ {
+  "slug": "kabab-torsh",
+  "en": "Kabab torsh (sour kebab: beef in pomegranate-walnut marinade)",
+  "fa_latin": "Kabab torsh",
+  "fa": "کباب ترش",
+  "da": "Kabab torsh – grillspyd af oksekød i granatæble-valnøddemarinade",
+  "per100g": {
+   "kcal": 378,
+   "protein": 17.7,
+   "carbs": 8.8,
+   "fat": 30.1,
+   "fibre": 0.9
+  },
+  "portion": {
+   "g": 150,
+   "label_en": "1 skewer (meat only)",
+   "label_da": "1 spyd (kun kød)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://thecaspianchef.com/wprm_print/kabab-torsh",
+    "what": "Recipe, 4 servings: 1.5 lb rib-eye; marinade 1 onion, 4 garlic, 1/4 cup olive oil, 2 tbsp lime juice, 1 cup walnuts, 1/2 cup pomegranate paste, basil, mint, parsley (\"wipe some of the excess marinade off\")",
+    "values": "366 kcal, P17.4 C10.2 F28.3 per 100 g calculated (batch 2718 kcal / 743 g cooked)"
+   },
+   {
+    "url": "https://www.unicornsinthekitchen.com/kabob-torsh-persian-pomegranate-walnut-kabobs/",
+    "what": "Recipe, 6 servings: 1 1/2 lb rib-eye, 1/4 cup pomegranate molasses, 1/2 cup walnuts, 3 tbsp olive oil, mint, parsley, 1/2 onion, 4 tbsp butter for basting",
+    "values": "389 kcal, P18.0 C7.5 F31.8 per 100 g calculated (batch 2753 kcal / 708 g cooked); the site box (240 kcal, 2 g protein per serving) is clearly broken (1/6 of 680 g rib-eye alone is ~310 kcal and 20 g protein): rejected"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA SR Legacy: beef rib eye small end, lean and fat, 0\" trim, raw 168612; walnuts 170187; pomegranate molasses = average of 3 labels as in batch 3b",
+    "values": "per-ingredient values used in calc4.py"
+   }
+  ],
+  "notes": "Average of 2 recipes (366 and 389 kcal/100 g cooked). Atwater 379 vs 378 (0.2 %) OK. Assumptions: grilled meat x0.75; HALF the marinade eaten for Caspian Chef (it says to wipe off excess), 70 % for Unicorns; half the basting butter drips off. Rib-eye is fatty; with lean beef or lamb leg the value drops to about 250 kcal/100 g. Portion 150 g = 1 skewer of cooked meat (Caspian Chef 1/4 = 186 g, Unicorns 1/6 = 118 g).",
+  "note_short": "Less sure: how much of the walnut-pomegranate paste stays on the meat is a guess. Meat only, no rice or bread.",
+  "search_words": [
+   "kabab torsh",
+   "kebab torsh",
+   "kabob torsh",
+   "kebab-e torsh",
+   "sour kebab",
+   "pomegranate kebab",
+   "walnut kebab",
+   "gilan kebab",
+   "granatæble",
+   "کباب ترش"
+  ]
+ },
+ {
+  "slug": "reshteh-polo",
+  "en": "Reshteh polo (rice with toasted noodles, fried onion and raisins)",
+  "fa_latin": "Reshteh polo",
+  "fa": "رشته پلو",
+  "da": "Reshteh polo – ris med ristede nudler, stegte løg og rosiner",
+  "per100g": {
+   "kcal": 201,
+   "protein": 3.0,
+   "carbs": 30.1,
+   "fat": 7.7,
+   "fibre": 1.1
+  },
+  "portion": {
+   "g": 280,
+   "label_en": "1 plate (rice only)",
+   "label_da": "1 tallerken (kun ris)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.unicornsinthekitchen.com/reshteh-polo-persian-noodle-rice/",
+    "what": "Recipe, 6 servings: 2 cups basmati, 4 oz reshteh, 8 tbsp oil, 2 tbsp butter, sesame, 1 tortilla (tahdig), 1 onion, 1/2 cup raisins",
+    "values": "207 kcal, P3.1 C29.1 F8.8 per 100 g calculated (batch 3391 kcal / 1635 g cooked); site states 407 kcal/serving (my calc 565: the site seems to leave out part of the oil)"
+   },
+   {
+    "url": "https://thecaspianchef.com/2020/08/reshteh-polo-rice-layered-with-noodles-raisins-and-dates/",
+    "what": "Recipe, 4 servings, rice part only (lamb shanks left out): 2 cups basmati, 150 g reshteh, 8 tbsp oil, 1 large onion, 1/2 cup raisins, 1/2 cup dates",
+    "values": "195 kcal, P3.0 C31.2 F6.6 per 100 g calculated (batch 3347 kcal / 1717 g cooked)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA SR Legacy: basmati/long-grain rice raw 169756, dry pasta 169736 (for reshteh), raisins 168164, dates 171726, flour tortilla 175037",
+    "values": "per-ingredient values used in calc4.py"
+   }
+  ],
+  "notes": "Average of 2 recipes (207 and 195 kcal/100 g). Atwater 204 vs 201 (1.4 %) OK. Cooked weight: rice x2.84, noodles x2.3, fried onion x0.4. Meat (often served with it, lamb or chicken) not included. Portion 280 g = chelo plate in the app.",
+  "note_short": "The noodle rice with fried onion and raisins (and dates in one recipe). Meat served with it is not included.",
+  "search_words": [
+   "reshteh polo",
+   "reshte polo",
+   "reshteh polow",
+   "noodle rice",
+   "rice with noodles",
+   "nowruz rice",
+   "nudler",
+   "رشته پلو",
+   "رشته‌پلو"
+  ]
+ },
+ {
+  "slug": "kufteh-berenji",
+  "en": "Kufteh berenji (big rice-and-herb meatball in tomato broth)",
+  "fa_latin": "Kufteh berenji",
+  "fa": "کوفته برنجی",
+  "da": "Kufteh berenji – stor kødbolle med ris og krydderurter i tomatsuppe",
+  "per100g": {
+   "kcal": 162,
+   "protein": 6.9,
+   "carbs": 12.6,
+   "fat": 9.5,
+   "fibre": 1.2
+  },
+  "portion": {
+   "g": 400,
+   "label_en": "1 big meatball (orange size) with some broth",
+   "label_da": "1 stor kødbolle (appelsinstørrelse) med lidt suppe"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.sadaf.com/blogs/recipes/kooftah-berenji",
+    "what": "Recipe (Sadaf): 1 cup rice, 1 lb ground meat, 3 onions, parsley, dill, savory, tarragon, chives, 1/2 cup oil, tomato juice, water, beef broth, lime juice; balls \"the size of an orange\"",
+    "values": "156 kcal, P5.4 C10.9 F10.2 per 100 g calculated (batch 3138 kcal / 2016 g cooked)"
+   },
+   {
+    "url": "https://familyspice.com/persian-meatballs-rice-koofteh-berenji/",
+    "what": "Recipe, 8 servings: 1 lb ground meat, herbs, onion, rice flour, cooked rice, cooked split peas, raisins, olive oil, tomato paste, 3 cups broth",
+    "values": "169 kcal, P8.4 C14.3 F8.8 per 100 g calculated (batch 2103 kcal / 1247 g cooked); site states 276 kcal/serving, my calc 263"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA SR Legacy: ground beef 80/20 174036, rice 169756, split peas 172428, herbs, tomato juice 170545, chicken broth 174536",
+    "values": "per-ingredient values used in calc4.py"
+   }
+  ],
+  "notes": "Average of 2 recipes (156 and 169 kcal/100 g, meatball + broth together). Atwater 166 vs 162 (2.4 %) OK. Assumptions: ground beef 80/20 (recipes say lamb, veal or beef); Sadaf makes 4 orange-size balls from 1 lb meat; meatballs lose ~15-20 % weight; half the liquid boils off in the hour of simmering. Portion 400 g = 1 Sadaf-size ball (~290 g) with some broth. Bread not included.",
+  "note_short": "One big meatball of meat, rice and herbs with some of its tomato broth. Bread not included.",
+  "search_words": [
+   "kufteh berenji",
+   "koofteh berenji",
+   "kofteh berenji",
+   "kufte berenji",
+   "koofte",
+   "kufteh",
+   "rice meatball",
+   "persian meatball",
+   "kødbolle",
+   "کوفته برنجی",
+   "کوفته"
+  ]
+ },
+ {
+  "slug": "yakh-dar-behesht",
+  "en": "Yakh dar behesht (rose-water rice-flour pudding, \"ice in paradise\")",
+  "fa_latin": "Yakh dar behesht",
+  "fa": "یخ در بهشت",
+  "da": "Yakh dar behesht – persisk rosenvandsbudding af rismel og mælk",
+  "per100g": {
+   "kcal": 160,
+   "protein": 2.5,
+   "carbs": 27.0,
+   "fat": 4.8,
+   "fibre": 0.2
+  },
+  "portion": {
+   "g": 150,
+   "label_en": "1 small bowl",
+   "label_da": "1 lille skål"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://turmericsaffron.blogspot.com/2015/08/yakh-dar-behesht-ice-in-paradise.html",
+    "what": "Recipe (Turmeric & Saffron, serves 6-8): 1 cup rice flour, 1/4 cup cornstarch, 4 cups whole milk, 1 1/3 cups sugar, 1/4 cup rosewater, cardamom",
+    "values": "161 kcal, P2.8 C32.5 F2.3 per 100 g calculated (batch 2329 kcal / 1447 g cooked)"
+   },
+   {
+    "url": "https://ribbonstopastas.com/wprm_print/yakh-dar-behesht",
+    "what": "Recipe: 2 cups milk, 3/4 cup rice flour, 2 cups water, 1 cup heavy cream, \"1/4\" cornstarch (read as 1/4 cup), 3/4 cup sugar, 5 tbsp rose water",
+    "values": "158 kcal, P2.1 C21.5 F7.3 per 100 g calculated (batch 2245 kcal / 1420 g cooked)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA SR Legacy: rice flour 169714, cornstarch 169698, whole milk 171265, heavy cream 170859, sugar 169655",
+    "values": "per-ingredient values used in calc4.py"
+   }
+  ],
+  "notes": "Average of 2 recipes (161 and 158 kcal/100 g): Turmeric & Saffron is milk only with a lot of sugar; Ribbons to Pastas adds cream. Atwater 162 vs 160 (1.0 %) OK. Assumed ~15 % of the liquid boils off while it thickens. Pistachio/rose-petal topping not included (a spoon of chopped pistachios adds ~50 kcal).",
+  "note_short": "The milk-and-rice-flour pudding with rose water. Nuts on top not included.",
+  "search_words": [
+   "yakh dar behesht",
+   "yakh-dar-behesht",
+   "yakh behesht",
+   "ice in paradise",
+   "ice in heaven",
+   "paradise pudding",
+   "rose pudding",
+   "rice flour pudding",
+   "budding",
+   "یخ در بهشت"
+  ]
+ },
+ {
+  "slug": "mast-o-musir",
+  "en": "Mast-o-musir (yogurt with Persian shallots)",
+  "fa_latin": "Mast-o musir",
+  "fa": "ماست و موسیر",
+  "da": "Mast-o-musir – persisk yoghurt med skalotteløg (musir)",
+  "per100g": {
+   "kcal": 79,
+   "protein": 4.6,
+   "carbs": 5.0,
+   "fat": 4.5
+  },
+  "portion": {
+   "g": 100,
+   "label_en": "1 small bowl (side dish)",
+   "label_da": "1 lille skål (tilbehør)"
+  },
+  "method": "label",
+  "sources": [
+   {
+    "url": "https://world.openfoodfacts.org/product/6260661006108",
+    "what": "Product label (Open Food Facts): Haraz \"Strained Yoghurt With Shallots\" (Iranian brand)",
+    "values": "79 kcal, P4.6, C5.0, F4.5, salt 0.69 g per 100 g; serving 100 g"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "Cross-check: USDA Greek yogurt whole milk 171304 (97 kcal) + shallots 170499 (72 kcal), 90:10",
+    "values": "94 kcal/100 g for a full-fat homemade version"
+   }
+  ],
+  "notes": "Single shop label; Atwater 4x4.6+4x5+9x4.5 = 79 vs 79 OK. Cross-check: homemade with full-fat strained (Greek-style) yogurt and ~10 % musir is ~94 kcal/100 g, so the label is plausible for the usual medium-fat strained yogurt. No other label with nutrition was found on Open Food Facts; Persian calorie sites gave impossible numbers (0 g fat, 0.02 g protein per 100 g).",
+  "note_short": "From a shop label (Haraz). Homemade with full-fat thick yogurt is a bit more, about 95 kcal per 100 g.",
+  "search_words": [
+   "mast o musir",
+   "mast-o-musir",
+   "maast o musir",
+   "mast musir",
+   "musir",
+   "shallot yogurt",
+   "yoghurt with shallots",
+   "shallot dip",
+   "skalotteløg",
+   "yoghurt",
+   "ماست و موسیر",
+   "ماست موسیر"
+  ]
+ }
+]

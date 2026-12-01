@@ -167,7 +167,7 @@ export const foodAlt = f => (f.niceEn || f.da === f.en ? '' : settings.lang === 
 // The exact food in the Danish food database, shown so it is clear where the numbers come from.
 export const fridaName = f => (f.custom ? 'Your own food' : f.persian ? (f.method === 'calculated from recipe' ? 'Persian dish · calculated from a traditional recipe' : 'Persian dish · from published nutrition data') : f.shop ? 'Open Food Facts (check against the label)' : f.takeaway ? (f.brand ? `${f.brand} (official values)` : 'DTU, weighed Danish takeaway (2024)') : settings.lang === 'da' ? f.da : f.en);
 // Amount as people say it: "1.5 portions" for per-portion foods (grams = portions × 100), else grams.
-export const amountText = (f, grams) => (f && (f.perPortion || f.unit === 'portion') ? `${fmt(grams / 100, 1)} portion${grams === 100 ? '' : 's'}` : `${fmt(grams)} g`);
+export const amountText = (f, grams) => (f && f.unit === 'quick' ? 'quick add' : f && (f.perPortion || f.unit === 'portion') ? `${fmt(grams / 100, 1)} portion${grams === 100 ? '' : 's'}` : `${fmt(grams)} g`);
 export const portionLabel = f => (!f.portion ? '' : f.perPortion ? (settings.lang === 'da' ? f.portion.da : f.portion.en) : f.portion.g ? `${settings.lang === 'da' ? f.portion.da : f.portion.en} (${f.portion.g} g)` : '');
 
 // Food search. Whole-word matches beat partial ones ("cola" should not find "chocolate"),

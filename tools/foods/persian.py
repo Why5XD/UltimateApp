@@ -16,7 +16,7 @@ for fn in sorted(files, key=lambda f: (len(f), f)):  # batch 1 first, then -2, -
         if it['slug'] in seen: sys.exit(f"{it['slug']} is in two research files")
         seen.add(it['slug']); src.append(it)
 ICON = {  # pixel icon from data/food-icons.json per dish (the keyword list does not know Persian names); first match wins
-    'kashk-e-bademjan': 'aubergine', 'sibzamini': 'potato', 'kotlet': 'meatballs', 'kufteh': 'meatballs', 'olivieh': 'mayosalad', 'albaloo': 'cherry',
+    'kashk-e-bademjan': 'aubergine', 'khoresh-beh': 'quince', 'yakh-dar-behesht': 'pudding', 'sibzamini': 'potato', 'kotlet': 'meatballs', 'kufteh': 'meatballs', 'olivieh': 'mayosalad', 'albaloo': 'cherry',
     'jigar': 'liver', 'mahi': 'fishfillet', 'dolmeh-felfel': 'greenpepper', 'dolmeh': 'springroll', 'adasi': 'lentils',
     'sabzi-khordan': 'herbs', 'panir': 'feta', 'zeytoon': 'olive', 'torshi': 'jar', 'nimroo': 'egg', 'omlet': 'egg',
     'kashk': 'yogurt', 'borani': 'yogurt', 'chai': 'tea', 'nabat': 'sugar', 'sharbat': 'juice', 'ajil': 'nuts', 'tokhmeh': 'seeds',
@@ -43,19 +43,19 @@ ORDER = ['kebab', 'stew', 'rice', 'side', 'bread', 'sweet']
 # Meal filters on top of the Persian tab (owner 0.12.3: "different sections, like desserts, lunch... and delicacies").
 # A dish can be in several. Kebabs, stews and rice dishes are always "lunch & dinner"; breads always "breakfast".
 MEALS = {
-    'breakfast': ['halim', 'nimroo', 'omlet-gojeh-farangi', 'panir', 'panir-sabzi', 'sabzi-khordan', 'chai-nabat', 'fereni',
+    'breakfast': ['adasi', 'halim', 'nimroo', 'omlet-gojeh-farangi', 'panir', 'panir-sabzi', 'sabzi-khordan', 'chai-nabat', 'fereni',
                   'kuku-sabzi', 'adasi'],
-    'main': ['kotlet', 'kufteh-tabrizi', 'dolmeh-barg', 'dolmeh-felfel', 'kuku-sabzi', 'kuku-sibzamini', 'kuku-bademjan',
+    'main': ['adasi', 'kotlet', 'kufteh-tabrizi', 'dolmeh-barg', 'dolmeh-felfel', 'kuku-sabzi', 'kuku-sibzamini', 'kuku-bademjan',
              'mirza-ghasemi', 'salad-olivieh', 'abgoosht', 'halim', 'ash-reshteh', 'ash-e-jo', 'ash-anar'],
-    'side': ['mast-o-khiar', 'salad-shirazi', 'kashk-e-bademjan', 'mirza-ghasemi', 'borani-esfenaj', 'borani-bademjan',
+    'side': ['mast-o-musir', 'mast-o-khiar', 'salad-shirazi', 'kashk-e-bademjan', 'mirza-ghasemi', 'borani-esfenaj', 'borani-bademjan',
              'zeytoon-parvardeh', 'sabzi-khordan', 'torshi', 'kashk', 'tahdig', 'soup-e-jo', 'ash-reshteh', 'dolmeh-barg',
              'kuku-sabzi', 'kuku-sibzamini', 'kuku-bademjan', 'doogh', 'chelo'],
-    'dessert': ['sholeh-zard', 'bastani-sonnati', 'faloodeh', 'fereni', 'shir-berenj', 'halva', 'baghlava', 'zoolbia-bamieh',
+    'dessert': ['yakh-dar-behesht', 'sholeh-zard', 'bastani-sonnati', 'faloodeh', 'fereni', 'shir-berenj', 'halva', 'baghlava', 'zoolbia-bamieh',
                 'ranginak'],
     'snack': ['ajil', 'tokhmeh', 'noghl', 'nabat', 'chai-nabat', 'sohan', 'nan-e-berenji', 'nan-e-nokhodchi', 'koloocheh',
               'baghlava', 'zoolbia-bamieh', 'kotlet'],
     'drink': ['doogh', 'sharbat-sekanjabin', 'chai-nabat'],
-    'festive': ['sabzi-polo', 'mahi-sorkh-kardeh', 'kuku-sabzi', 'ash-reshteh', 'morasa-polo', 'shirin-polo', 'baghlava',
+    'festive': ['albaloo-polo', 'reshteh-polo', 'sabzi-polo', 'mahi-sorkh-kardeh', 'kuku-sabzi', 'ash-reshteh', 'morasa-polo', 'shirin-polo', 'baghlava',
                 'nan-e-berenji', 'nan-e-nokhodchi', 'noghl', 'ajil', 'sholeh-zard', 'halva', 'fesenjan', 'tahchin',
                 'zereshk-polo-ba-morgh', 'sohan', 'baghali-polo', 'kalam-polo'],
 }

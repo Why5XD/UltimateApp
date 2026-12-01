@@ -6,6 +6,7 @@ import { refresh, state, openSettings } from './app.js';
 import { scanFood, foodForm, editOwnFood } from './scan.js';
 import { dayBonus, loadSportIcons, sportIcon, activityLabel } from './activity.js';
 import { habitsCard, pillsOn, pillOf, activeHabits } from './habits.js';
+import { quickAddSheet, mealOn, copyEntries, undoToast, savedMeals, saveMealSheet, savedMealRow } from './meals.js';
 
 const MEALS = ['Breakfast', 'Lunch', 'Dinner', 'Snacks'];
 // EU reference daily intakes for adults
@@ -30,6 +31,7 @@ export async function foodView(root) {
   const left = goal - (tot.kcal || 0);
   const startMeal = date === today() ? mealNow() : 'Breakfast';
   const habits = await habitsCard(date); // water & supplements (null when none are switched on)
+  const yest = Object.fromEntries(await Promise.all(MEALS.map(async m => [m, await mealOn(addDays(date, -1), m)]))); // for "Copy yesterday's"
 
   add(root,
     h('div', { class: 'daybar' },
@@ -61,11 +63,14 @@ export async function foodView(root) {
           h('button', { class: 'round add-meal', 'aria-label': `Add food to ${meal}`, onclick: () => searchSheet(meal, date) }, '+')),
         list.length ? list.map(e => {
           const n = entryNutrients(e);
-          return h('button', { class: 'row tap', onclick: () => amountSheet({ entry: e }) },
+          return h('button', { class: 'row tap', onclick: () => (e.unit === 'quick' ? quickAddSheet({ entry: e }) : amountSheet({ entry: e })) },
             icon(data.foodByKey.get(e.foodKey) || { en: e.name, group: '' }),
             h('div', { class: 'grow' }, h('div', { class: 'nm' }, e.name), h('div', { class: 'muted small' }, [amountText(e, e.grams), n.protein == null ? '' : `protein ${fmt(n.protein)} g`].filter(Boolean).join(' · '))),
             h('b', { class: 'num kc' }, fmt(n.kcal || 0), h('small', { class: 'muted' }, ' kcal')));
-        }) : h('p', { class: 'muted small empty-meal' }, 'Nothing yet'));
+        }) : h('p', { class: 'muted small empty-meal' }, 'Nothing yet'),
+        // one tap: the same as yesterday (empty meal), or keep this meal for later (saved meals in Add food)
+        !list.length && yest[meal].length ? copyBtn(yest[meal], date, meal, 'link small') : null,
+        list.length > 1 ? h('button', { class: 'link small', onclick: () => saveMealSheet(list, meal) }, '★ Save as my meal') : null);
     }));
 }
 
@@ -131,9 +136,15 @@ async function recentFoods() {
 
 function searchSheet(meal, date) {
   const da = settings.lang === 'da';
-  const mealSel = h('select', { class: 'meal-select', 'aria-label': 'Meal', onchange: e => { meal = e.target.value; } }, MEALS.map(m => h('option', { value: m, selected: m === meal }, m)));
+  let redrawList = null; // the list below shows "Copy yesterday's <meal>": redraw when the meal changes
+  const mealSel = h('select', { class: 'meal-select', 'aria-label': 'Meal', onchange: e => { meal = e.target.value; redrawList && redrawList(); } }, MEALS.map(m => h('option', { value: m, selected: m === meal }, m)));
   sheet(h('span', { class: 'addto' }, 'Add to ', mealSel), async (b, close) => {
     let tab = 'recent', cat = data.categories[0] ? data.categories[0].key : '', pmeal = 'all';
+    const yest = Object.fromEntries(await Promise.all(MEALS.map(async m => [m, await mealOn(addDays(date, -1), m)])));
+    let meals = await savedMeals();
+    const reloadMeals = async () => { meals = await savedMeals(); draw(); };
+    const mealRows = () => meals.length ? [h('h3', {}, 'My meals'), meals.map(m => savedMealRow(m, () => date, () => meal, reloadMeals))] : null;
+    const quickBtn = () => h('button', { class: 'menu-row', onclick: () => { close(); quickAddSheet({ date, meal }); } }, '⚡  Quick add calories');
     const q = h('input', { type: 'search', placeholder: 'Search food (English or Danish)', autocomplete: 'off' });
     const list = h('div', { class: 'results' });
     const recents = await recentFoods();
@@ -181,12 +192,15 @@ function searchSheet(meal, date) {
         return;
       }
       if (tab === 'recent') {
+        add(list, yest[meal].length ? copyBtn(yest[meal], date, meal, 'menu-row', close) : null, quickBtn(), mealRows());
         if (!recents.length) add(list, h('div', { class: 'empty' }, 'Foods you log show up here, ready to add again with one tap.'));
         else add(list, h('button', { class: 'menu-row', onclick: () => { close(); relogSheet(date, meal); } }, '↻  Log your last meal again'),
+          meals.length ? h('h3', {}, 'Foods') : null,
           recents.map(r => row(r.f, r.grams)),
           h('p', { class: 'muted small center' }, 'The + adds the same amount as last time. Tap a name to change the amount.'));
       } else if (tab === 'mine') {
         const mine = data.foods.filter(f => f.custom);
+        add(list, mealRows(), meals.length ? h('h3', {}, 'My foods') : null);
         add(list, mine.length ? mine.map(f => row(f)) : h('div', { class: 'empty' }, 'Foods you scan or type in from a label are kept here.'), createBtn());
       } else if (tab === 'persian') {
         // meal filters (owner 0.12.3): a dish can be in several; inside a filter the dishes keep their sections
@@ -206,6 +220,7 @@ function searchSheet(meal, date) {
           h('p', { class: 'muted small center' }, `These are everyday foods. Search to find any of the ${fmt(data.foods.length)} foods in the Danish food database.`));
       }
     };
+    redrawList = draw;
     q.addEventListener('input', draw);
     const scan = h('button', { class: 'scanbtn', 'aria-label': 'Scan a barcode', onclick: async () => {
       const f = await scanFood();
@@ -216,6 +231,16 @@ function searchSheet(meal, date) {
     add(b, h('div', { class: 'searchrow' }, q, scan), tabs, list); draw();
     loadShop().then(() => { if (q.value.trim()) draw(); }); // shop products: search them as soon as they are loaded
   }, { full: true });
+}
+
+// "Copy yesterday's lunch (3 foods · 640 kcal)": one tap copies them, with Undo
+function copyBtn(list, date, meal, cls = 'menu-row', after) {
+  let busy = false;
+  return h('button', { class: cls, onclick: async () => {
+    if (busy) return; busy = true;
+    const ids = await copyEntries(list, date, meal);
+    after && after(); undoToast(`Copied ${list.length} food${list.length === 1 ? '' : 's'} from yesterday to ${meal}`, ids); refresh();
+  } }, `⧉ Copy yesterday's ${meal.toLowerCase()} (${list.length} food${list.length === 1 ? '' : 's'} · ${fmt(Math.round(sumNutrients(list).kcal || 0))} kcal)`);
 }
 
 // "P 8.2 · C 14 · F 1.1"; a missing value is "–" (no data, not zero); all missing (chain items with only kcal) = ''

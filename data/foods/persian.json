@@ -151,6 +151,66 @@
 ]
 },
 {
+"id": "kabab-torsh",
+"kind": "kebab",
+"en": "Kabab torsh (sour kebab: beef in pomegranate-walnut marinade)",
+"da": "Kabab torsh – grillspyd af oksekød i granatæble-valnøddemarinade",
+"n": {
+"kcal": 378,
+"protein": 17.7,
+"carbs": 8.8,
+"fat": 30.1,
+"fibre": 0.9
+},
+"icon": "skewer",
+"kw": "Kabab torsh کباب ترش kabab torsh kebab torsh kabob torsh kebab-e torsh sour kebab pomegranate kebab walnut kebab gilan kebab granatæble کباب ترش persian iransk persisk",
+"portion": {
+"g": 150,
+"en": "1 skewer (meat only)",
+"da": "1 spyd (kun kød)"
+},
+"method": "calculated from recipe",
+"note": "Less sure: how much of the walnut-pomegranate paste stays on the meat is a guess. Meat only, no rice or bread.",
+"sources": [
+"https://thecaspianchef.com/wprm_print/kabab-torsh",
+"https://www.unicornsinthekitchen.com/kabob-torsh-persian-pomegranate-walnut-kabobs/",
+"https://fdc.nal.usda.gov/"
+],
+"meals": [
+"main"
+]
+},
+{
+"id": "kufteh-berenji",
+"kind": "kebab",
+"en": "Kufteh berenji (big rice-and-herb meatball in tomato broth)",
+"da": "Kufteh berenji – stor kødbolle med ris og krydderurter i tomatsuppe",
+"n": {
+"kcal": 162,
+"protein": 6.9,
+"carbs": 12.6,
+"fat": 9.5,
+"fibre": 1.2
+},
+"icon": "meatballs",
+"kw": "Kufteh berenji کوفته برنجی kufteh berenji koofteh berenji kofteh berenji kufte berenji koofte kufteh rice meatball persian meatball kødbolle کوفته برنجی کوفته persian iransk persisk",
+"portion": {
+"g": 400,
+"en": "1 big meatball (orange size) with some broth",
+"da": "1 stor kødbolle (appelsinstørrelse) med lidt suppe"
+},
+"method": "calculated from recipe",
+"note": "One big meatball of meat, rice and herbs with some of its tomato broth. Bread not included.",
+"sources": [
+"https://www.sadaf.com/blogs/recipes/kooftah-berenji",
+"https://familyspice.com/persian-meatballs-rice-koofteh-berenji/",
+"https://fdc.nal.usda.gov/"
+],
+"meals": [
+"main"
+]
+},
+{
 "id": "mahi-sorkh-kardeh",
 "kind": "kebab",
 "en": "Mahi sorkh kardeh (pan-fried white fish, lightly floured, the fish for sabzi polo ba mahi)",
@@ -453,6 +513,67 @@
 "https://fdc.nal.usda.gov/"
 ],
 "meals": [
+"main"
+]
+},
+{
+"id": "khoresh-beh",
+"kind": "stew",
+"en": "Khoresh beh (quince stew with beef)",
+"da": "Khoresh beh – persisk gryderet med kvæde og oksekød",
+"n": {
+"kcal": 132,
+"protein": 8.8,
+"carbs": 12.3,
+"fat": 5.8,
+"fibre": 1.8
+},
+"icon": "quince",
+"kw": "Khoresh-e beh خورش به khoresh beh khoresht beh khoreshte beh khoresh-e beh khoresh e beh quince stew quince kvæde beh خورش به خورشت به خورش به آلو persian iransk persisk",
+"portion": {
+"g": 250,
+"en": "1 serving (stew only)",
+"da": "1 portion (kun gryderet)"
+},
+"method": "calculated from recipe",
+"note": "Less sure: the two recipes differ a lot (one uses much more oil and sugar). Stew only; rice not included.",
+"sources": [
+"https://www.proportionalplate.com/quince-stew/",
+"https://thecaspianchef.com/2021/10/khoresh-beh-beef-and-yellow-split-pea-stew-with-quince/",
+"https://fdc.nal.usda.gov/"
+],
+"meals": [
+"main"
+]
+},
+{
+"id": "adasi",
+"kind": "stew",
+"en": "Adasi (thick Persian lentil soup)",
+"da": "Adasi – tyk persisk linsesuppe",
+"n": {
+"kcal": 85,
+"protein": 4.7,
+"carbs": 13.8,
+"fat": 1.5,
+"fibre": 2.2
+},
+"icon": "lentils",
+"kw": "Adasi عدسی adasi adassi adasee addasi lentil soup lentil stew linsesuppe linser عدسی persian iransk persisk",
+"portion": {
+"g": 300,
+"en": "1 bowl",
+"da": "1 skål"
+},
+"method": "calculated from recipe",
+"note": "Lentil soup with onion (one recipe also has potato). Oil or fried onion on top is extra.",
+"sources": [
+"https://www.unicornsinthekitchen.com/adasi-persian-lentil-soup-recipe/",
+"https://www.proportionalplate.com/adasi",
+"https://fdc.nal.usda.gov/"
+],
+"meals": [
+"breakfast",
 "main"
 ]
 },
@@ -852,6 +973,68 @@
 ]
 },
 {
+"id": "albaloo-polo",
+"kind": "rice",
+"en": "Albaloo polo (sour cherry rice with small meatballs)",
+"da": "Albaloo polo – persiske ris med surkirsebær og små kødboller",
+"n": {
+"kcal": 214,
+"protein": 5.9,
+"carbs": 24.7,
+"fat": 10.1,
+"fibre": 0.8
+},
+"icon": "cherry",
+"kw": "Albaloo polo آلبالو پلو albaloo polo albalu polo albalou polo albaloo polow alballo polo sour cherry rice cherry rice kirsebær ris surkirsebær آلبالو پلو آلبالوپلو البالو پلو persian iransk persisk",
+"portion": {
+"g": 300,
+"en": "1 plate (with meatballs)",
+"da": "1 tallerken (med kødboller)"
+},
+"method": "calculated from recipe",
+"note": "The cherry rice with the small meatballs and the crispy bottom. Sweet: the cherries are cooked with sugar.",
+"sources": [
+"https://www.unicornsinthekitchen.com/albaloo-polo-persian-sour-cherry-rice/",
+"https://familyspice.com/albaloo-polo-sour-cherry-rice",
+"https://fdc.nal.usda.gov/"
+],
+"meals": [
+"festive",
+"main"
+]
+},
+{
+"id": "reshteh-polo",
+"kind": "rice",
+"en": "Reshteh polo (rice with toasted noodles, fried onion and raisins)",
+"da": "Reshteh polo – ris med ristede nudler, stegte løg og rosiner",
+"n": {
+"kcal": 201,
+"protein": 3.0,
+"carbs": 30.1,
+"fat": 7.7,
+"fibre": 1.1
+},
+"icon": "rice",
+"kw": "Reshteh polo رشته پلو reshteh polo reshte polo reshteh polow noodle rice rice with noodles nowruz rice nudler رشته پلو رشته‌پلو persian iransk persisk",
+"portion": {
+"g": 280,
+"en": "1 plate (rice only)",
+"da": "1 tallerken (kun ris)"
+},
+"method": "calculated from recipe",
+"note": "The noodle rice with fried onion and raisins (and dates in one recipe). Meat served with it is not included.",
+"sources": [
+"https://www.unicornsinthekitchen.com/reshteh-polo-persian-noodle-rice/",
+"https://thecaspianchef.com/2020/08/reshteh-polo-rice-layered-with-noodles-raisins-and-dates/",
+"https://fdc.nal.usda.gov/"
+],
+"meals": [
+"festive",
+"main"
+]
+},
+{
 "id": "kalam-polo",
 "kind": "rice",
 "en": "Kalam polo (Shirazi cabbage rice with small meatballs and herbs, meat included)",
@@ -1183,6 +1366,34 @@
 ],
 "meals": [
 "main"
+]
+},
+{
+"id": "mast-o-musir",
+"kind": "side",
+"en": "Mast-o-musir (yogurt with Persian shallots)",
+"da": "Mast-o-musir – persisk yoghurt med skalotteløg (musir)",
+"n": {
+"kcal": 79,
+"protein": 4.6,
+"carbs": 5.0,
+"fat": 4.5
+},
+"icon": "yogurt",
+"kw": "Mast-o musir ماست و موسیر mast o musir mast-o-musir maast o musir mast musir musir shallot yogurt yoghurt with shallots shallot dip skalotteløg yoghurt ماست و موسیر ماست موسیر persian iransk persisk",
+"portion": {
+"g": 100,
+"en": "1 small bowl (side dish)",
+"da": "1 lille skål (tilbehør)"
+},
+"method": "label",
+"note": "From a shop label (Haraz). Homemade with full-fat thick yogurt is a bit more, about 95 kcal per 100 g.",
+"sources": [
+"https://world.openfoodfacts.org/product/6260661006108",
+"https://fdc.nal.usda.gov/"
+],
+"meals": [
+"side"
 ]
 },
 {
@@ -1869,6 +2080,36 @@
 "meals": [
 "dessert",
 "snack"
+]
+},
+{
+"id": "yakh-dar-behesht",
+"kind": "sweet",
+"en": "Yakh dar behesht (rose-water rice-flour pudding, \"ice in paradise\")",
+"da": "Yakh dar behesht – persisk rosenvandsbudding af rismel og mælk",
+"n": {
+"kcal": 160,
+"protein": 2.5,
+"carbs": 27.0,
+"fat": 4.8,
+"fibre": 0.2
+},
+"icon": "pudding",
+"kw": "Yakh dar behesht یخ در بهشت yakh dar behesht yakh-dar-behesht yakh behesht ice in paradise ice in heaven paradise pudding rose pudding rice flour pudding budding یخ در بهشت persian iransk persisk",
+"portion": {
+"g": 150,
+"en": "1 small bowl",
+"da": "1 lille skål"
+},
+"method": "calculated from recipe",
+"note": "The milk-and-rice-flour pudding with rose water. Nuts on top not included.",
+"sources": [
+"https://turmericsaffron.blogspot.com/2015/08/yakh-dar-behesht-ice-in-paradise.html",
+"https://ribbonstopastas.com/wprm_print/yakh-dar-behesht",
+"https://fdc.nal.usda.gov/"
+],
+"meals": [
+"dessert"
 ]
 },
 {

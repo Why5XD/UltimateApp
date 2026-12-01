@@ -527,3 +527,6 @@ body.has-running #view { padding-bottom: calc(150px + env(safe-area-inset-bottom
 .tile-thumbs { flex-wrap: wrap; min-width: 0; overflow: hidden; }
 /* 0.12.5: supplements counted in Vitamins & minerals */
 .pill-note { background: var(--good-soft); color: var(--ink); border-radius: 12px; padding: 10px 12px; font-size: 14.5px; margin: 6px 0 10px; }
+/* 0.13.0: quick add + saved meals */
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.px.ph.star { display: grid; place-items: center; color: #e8a33a; font-size: 22px; background: var(--chip); }
