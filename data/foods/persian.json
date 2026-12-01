@@ -2,34 +2,8 @@
 "source": "Persian dishes: values per dish from the sources listed with it (food composition studies, nutrition databases, or calculated from a traditional recipe).",
 "items": [
 {
-"id": "ghormeh-sabzi",
-"en": "Ghormeh sabzi (herb stew with meat and kidney beans, stew only)",
-"da": "Ghormeh sabzi – persisk grøn urtegryde med lam/okse og kidneybønner (kun gryderet)",
-"n": {
-"kcal": 134,
-"protein": 6.8,
-"carbs": 5.2,
-"fat": 9.7,
-"fibre": 1.6
-},
-"icon": "curry",
-"kw": "Ghormeh sabzi قورمه سبزی ghormeh ghorme qormeh gormeh khoresh khoresht sabzi sabzee ghormeh sabzi ghorme sabzi qormeh sabzi herb stew persian stew iranian stew kidney bean stew urtegryde persian iransk persisk",
-"portion": {
-"g": 250,
-"en": "1 bowl",
-"da": "1 skål"
-},
-"method": "calculated from recipe",
-"note": "Stew only - log the rice (chelo) separately. Calculated from a Persian recipe with USDA ingredient values; a can of Sadaf ghormeh sabzi says 130 kcal per 100 g, almost the same.",
-"sources": [
-"https://www.thedeliciouscrescent.com/persian-fresh-herb-stew-with-meat-and-kidney-beans/",
-"https://fdc.nal.usda.gov/",
-"https://world.openfoodfacts.org/product/0052851166305",
-"https://pmc.ncbi.nlm.nih.gov/articles/PMC8565229/"
-]
-},
-{
 "id": "kabab-koobideh",
+"kind": "kebab",
 "en": "Kabab koobideh (grilled minced lamb/beef kebab)",
 "da": "Kabab koobideh – grillet hakket lam/okse-kebab på spyd",
 "n": {
@@ -58,6 +32,7 @@
 },
 {
 "id": "joojeh-kabab",
+"kind": "kebab",
 "en": "Joojeh kabab (saffron chicken kebab)",
 "da": "Joojeh kabab – grillet safran-kylling på spyd",
 "n": {
@@ -84,6 +59,7 @@
 },
 {
 "id": "kabab-barg",
+"kind": "kebab",
 "en": "Kabab barg (grilled thin lamb/beef fillet kebab)",
 "da": "Kabab barg – grillet tynd okse-/lammefilet på spyd",
 "n": {
@@ -107,34 +83,8 @@
 ]
 },
 {
-"id": "chelo",
-"en": "Chelo (Persian steamed white rice with butter/oil)",
-"da": "Chelo – persisk dampet hvid basmatiris med smør",
-"n": {
-"kcal": 164,
-"protein": 2.4,
-"carbs": 26.8,
-"fat": 4.9,
-"fibre": 0.4
-},
-"icon": "rice",
-"kw": "Chelo چلو chelo chelow chello polo berenj persian rice iranian rice saffron rice basmati ris safranris persian iransk persisk",
-"portion": {
-"g": 280,
-"en": "1 plate",
-"da": "1 tallerken"
-},
-"method": "calculated from recipe",
-"note": "Persian rice steamed with butter and oil (plain boiled rice is about 130 kcal per 100 g). A plate of about 280 g matches measured restaurant plates.",
-"sources": [
-"https://www.thedeliciouscrescent.com/sabzi-polo-herb-rice/",
-"https://fdc.nal.usda.gov/",
-"https://fdc.nal.usda.gov/",
-"https://pmc.ncbi.nlm.nih.gov/articles/PMC8565229/"
-]
-},
-{
 "id": "chelo-kabab-koobideh",
+"kind": "kebab",
 "en": "Chelo kabab koobideh (plate: rice + 2 koobideh skewers)",
 "da": "Chelo kabab – tallerken med ris og 2 koobideh-spyd",
 "n": {
@@ -159,32 +109,62 @@
 ]
 },
 {
-"id": "mirza-ghasemi",
-"en": "Mirza ghasemi (smoky eggplant, garlic, tomato and egg)",
-"da": "Mirza ghasemi – røget aubergine med hvidløg, tomat og æg (fra Gilan)",
+"id": "kotlet",
+"kind": "kebab",
+"en": "Kotlet (Persian fried meat patty)",
+"da": "Kotlet – persisk stegt kødfrikadelle",
 "n": {
-"kcal": 106,
-"protein": 3.9,
-"carbs": 7.5,
-"fat": 7.2,
-"fibre": 2.7
+"kcal": 236,
+"protein": 16.0,
+"carbs": 6.1,
+"fat": 16.0,
+"fibre": 0.8
 },
-"icon": "aubergine",
-"kw": "Mirza ghasemi میرزا قاسمی mirza ghasemi mirza qasemi mirzaghasemi mirza ghassemi mirza gasemi mirza eggplant aubergine smoked eggplant eggplant eggs gilan røget aubergine persian iransk persisk",
+"icon": "meatballs",
+"kw": "Kotlet کتلت kotlet cotlet kotlet-e goosht kotlet goosht cutlet persian cutlet meat patty kotlett frikadelle kødfrikadelle persian iransk persisk",
 "portion": {
-"g": 240,
-"en": "1 portion",
-"da": "1 portion"
+"g": 50,
+"en": "1 patty",
+"da": "1 frikadelle"
 },
 "method": "calculated from recipe",
-"note": "Smoked eggplant, garlic, tomato and egg. Calculated from a Persian recipe with USDA values; the recipe site gets the same total.",
+"note": "One fried patty (meat, onion, egg). Calculated from a recipe without potato; with potato it is slightly lighter. Fried patties vary with the oil.",
 "sources": [
-"https://www.thedeliciouscrescent.com/mirza-ghasemi-eggplant-eggs/",
+"https://www.thedeliciouscrescent.com/kotlet-meat-patties/",
 "https://fdc.nal.usda.gov/"
 ]
 },
 {
+"id": "ghormeh-sabzi",
+"kind": "stew",
+"en": "Ghormeh sabzi (herb stew with meat and kidney beans, stew only)",
+"da": "Ghormeh sabzi – persisk grøn urtegryde med lam/okse og kidneybønner (kun gryderet)",
+"n": {
+"kcal": 134,
+"protein": 6.8,
+"carbs": 5.2,
+"fat": 9.7,
+"fibre": 1.6
+},
+"icon": "curry",
+"kw": "Ghormeh sabzi قورمه سبزی ghormeh ghorme qormeh gormeh khoresh khoresht sabzi sabzee ghormeh sabzi ghorme sabzi qormeh sabzi herb stew persian stew iranian stew kidney bean stew urtegryde persian iransk persisk",
+"portion": {
+"g": 250,
+"en": "1 bowl",
+"da": "1 skål"
+},
+"method": "calculated from recipe",
+"note": "Stew only - log the rice (chelo) separately. Calculated from a Persian recipe with USDA ingredient values; a can of Sadaf ghormeh sabzi says 130 kcal per 100 g, almost the same.",
+"sources": [
+"https://www.thedeliciouscrescent.com/persian-fresh-herb-stew-with-meat-and-kidney-beans/",
+"https://fdc.nal.usda.gov/",
+"https://world.openfoodfacts.org/product/0052851166305",
+"https://pmc.ncbi.nlm.nih.gov/articles/PMC8565229/"
+]
+},
+{
 "id": "fesenjan",
+"kind": "stew",
 "en": "Fesenjan (walnut-pomegranate stew with chicken)",
 "da": "Fesenjan – gryderet med kylling, valnødder og granatæble",
 "n": {
@@ -212,6 +192,7 @@
 },
 {
 "id": "gheymeh",
+"kind": "stew",
 "en": "Gheymeh (split-pea and meat stew with fried potatoes)",
 "da": "Gheymeh – gryderet med kød, gule flækærter og pommes frites på toppen",
 "n": {
@@ -237,33 +218,115 @@
 ]
 },
 {
-"id": "kuku-sabzi",
-"en": "Kuku sabzi (herb frittata)",
-"da": "Kuku sabzi – persisk urteomelet/frittata",
+"id": "ash-reshteh",
+"kind": "stew",
+"en": "Ash reshteh (herb, bean and noodle soup with kashk)",
+"da": "Ash reshteh – tyk suppe med urter, bønner, nudler og kashk",
 "n": {
-"kcal": 252,
-"protein": 10.2,
-"carbs": 5.7,
-"fat": 21.4,
-"fibre": 1.3
+"kcal": 99,
+"protein": 4.5,
+"carbs": 13.1,
+"fat": 3.5,
+"fibre": 2.4
 },
-"icon": "herbs",
-"kw": "Kuku sabzi کوکو سبزی kuku kookoo kuku sabzi kookoo sabzi koukou herb frittata omelet omelette frittata urteomelet persian iransk persisk",
+"icon": "soup",
+"kw": "Ash reshteh آش رشته ash aash ash reshteh aash reshteh ash-e reshteh reshteh noodle soup persian soup bean soup suppe persian iransk persisk",
 "portion": {
-"g": 70,
-"en": "1 wedge",
-"da": "1 stykke"
+"g": 250,
+"en": "1 bowl",
+"da": "1 skål"
 },
 "method": "calculated from recipe",
-"note": "Pan-fried with plenty of oil, as at home. A lighter, baked kuku is lower (a shop-bought one says 132 kcal per 100 g).",
+"note": "Without the topping; fried onion, mint oil and extra kashk on top add more.",
 "sources": [
-"https://www.thedeliciouscrescent.com/kuku-sabzi-herb-frittata/",
+"https://www.thedeliciouscrescent.com/persian-noodle-soup-with-beans-and-herbs/",
 "https://fdc.nal.usda.gov/",
-"https://world.openfoodfacts.org/product/0850035127001"
+"https://world.openfoodfacts.org/product/8720299935334"
+]
+},
+{
+"id": "khoresh-bademjan",
+"kind": "stew",
+"en": "Khoresh bademjan (eggplant stew with lamb and tomato, stew only)",
+"da": "Khoresh bademjan – persisk auberginegryde med lam og tomat (kun gryderet)",
+"n": {
+"kcal": 142,
+"protein": 6.9,
+"carbs": 5.9,
+"fat": 10.4,
+"fibre": 2.1
+},
+"icon": "aubergine",
+"kw": "Khoresh bademjan خورش بادمجان khoresh bademjan khoresht bademjan khoresh bademjoon bademjan bademjoon badenjan eggplant stew aubergine stew persian eggplant auberginegryde aubergine persian iransk persisk",
+"portion": {
+"g": 200,
+"en": "1 serving (stew only)",
+"da": "1 portion (kun gryderet)"
+},
+"method": "calculated from recipe",
+"note": "Stew only – log the rice separately. Calculated from a full recipe; fried eggplant soaks up oil, so a restaurant portion can be richer.",
+"sources": [
+"https://www.thedeliciouscrescent.com/khoresh-bademjan-eggplant-stew/",
+"https://fdc.nal.usda.gov/"
+]
+},
+{
+"id": "abgoosht",
+"kind": "stew",
+"en": "Abgoosht / dizi (lamb, chickpea, bean and potato stew)",
+"da": "Abgoosht/dizi – lammegryde med kikærter, bønner og kartofler",
+"n": {
+"kcal": 88,
+"protein": 6.0,
+"carbs": 9.2,
+"fat": 3.1,
+"fibre": 1.7
+},
+"icon": "soup",
+"kw": "Abgoosht (dizi) آبگوشت (دیزی) abgoosht abgusht ab goosht abgoosht dizi dizi dizy dizzi piti lamb stew lammegryde kikærter persian soup gusht persian iransk persisk",
+"portion": {
+"g": 350,
+"en": "1 bowl (broth + meat + potato)",
+"da": "1 skål (suppe + kød + kartoffel)"
+},
+"method": "calculated from recipe",
+"note": "Less sure: the amount of broth and fat varies a lot (tail fat not included). Bread not included – log it separately.",
+"sources": [
+"https://www.thedeliciouscrescent.com/abgoosht-meat-potato-soup/",
+"https://fdc.nal.usda.gov/"
+]
+},
+{
+"id": "chelo",
+"kind": "rice",
+"en": "Chelo (Persian steamed white rice with butter/oil)",
+"da": "Chelo – persisk dampet hvid basmatiris med smør",
+"n": {
+"kcal": 164,
+"protein": 2.4,
+"carbs": 26.8,
+"fat": 4.9,
+"fibre": 0.4
+},
+"icon": "rice",
+"kw": "Chelo چلو chelo chelow chello polo berenj persian rice iranian rice saffron rice basmati ris safranris persian iransk persisk",
+"portion": {
+"g": 280,
+"en": "1 plate",
+"da": "1 tallerken"
+},
+"method": "calculated from recipe",
+"note": "Persian rice steamed with butter and oil (plain boiled rice is about 130 kcal per 100 g). A plate of about 280 g matches measured restaurant plates.",
+"sources": [
+"https://www.thedeliciouscrescent.com/sabzi-polo-herb-rice/",
+"https://fdc.nal.usda.gov/",
+"https://fdc.nal.usda.gov/",
+"https://pmc.ncbi.nlm.nih.gov/articles/PMC8565229/"
 ]
 },
 {
 "id": "zereshk-polo-ba-morgh",
+"kind": "rice",
 "en": "Zereshk polo ba morgh (barberry saffron rice with chicken, plate)",
 "da": "Zereshk polo ba morgh – safranris med berberis og kylling (tallerken)",
 "n": {
@@ -290,6 +353,7 @@
 },
 {
 "id": "tahdig",
+"kind": "rice",
 "en": "Tahdig (crispy rice crust from the pot)",
 "da": "Tahdig – sprød risbund fra gryden",
 "n": {
@@ -314,33 +378,165 @@
 ]
 },
 {
-"id": "ash-reshteh",
-"en": "Ash reshteh (herb, bean and noodle soup with kashk)",
-"da": "Ash reshteh – tyk suppe med urter, bønner, nudler og kashk",
+"id": "tahchin",
+"kind": "rice",
+"en": "Tahchin (baked saffron rice cake with chicken)",
+"da": "Tahchin – ovnbagt safranris med kylling og sprød bund",
 "n": {
-"kcal": 99,
-"protein": 4.5,
-"carbs": 13.1,
-"fat": 3.5,
-"fibre": 2.4
+"kcal": 181,
+"protein": 8.6,
+"carbs": 17.9,
+"fat": 8.0,
+"fibre": 0.3
 },
-"icon": "soup",
-"kw": "Ash reshteh آش رشته ash aash ash reshteh aash reshteh ash-e reshteh reshteh noodle soup persian soup bean soup suppe persian iransk persisk",
+"icon": "rice",
+"kw": "Tahchin-e morgh ته‌چین مرغ tahchin tah chin tachin tah-chin tahcheen tahchin morgh tahchin-e morgh rice cake saffron rice chicken rice safranris risret kylling persian iransk persisk",
 "portion": {
-"g": 250,
-"en": "1 bowl",
-"da": "1 skål"
+"g": 430,
+"en": "1 piece (⅛ of the dish)",
+"da": "1 stykke (⅛ fad)"
 },
 "method": "calculated from recipe",
-"note": "Without the topping; fried onion, mint oil and extra kashk on top add more.",
+"note": "Whole dish: rice, chicken and the crispy bottom. Calculated from one recipe; versions with more egg yolk/butter are richer.",
 "sources": [
-"https://www.thedeliciouscrescent.com/persian-noodle-soup-with-beans-and-herbs/",
+"https://persianmama.com/tahchin-morgh/",
+"https://fdc.nal.usda.gov/"
+]
+},
+{
+"id": "baghali-polo",
+"kind": "rice",
+"en": "Baghali polo (dill and broad-bean rice, plain – no lamb)",
+"da": "Baghali polo – ris med dild og hestebønner (uden lam)",
+"n": {
+"kcal": 142,
+"protein": 3.3,
+"carbs": 24.9,
+"fat": 3.2,
+"fibre": 1.8
+},
+"icon": "rice",
+"kw": "Baghali polo باقالی پلو baghali polo baghali polow baqali polo bagali polo baghala polo dill rice broad bean rice fava bean rice dildris hestebønner ris persian iransk persisk",
+"portion": {
+"g": 280,
+"en": "1 plate of rice",
+"da": "1 tallerken ris"
+},
+"method": "calculated from recipe",
+"note": "Rice only (with its potato crust) – log lamb shank or chicken separately. Calculated from one recipe.",
+"sources": [
+"https://www.thedeliciouscrescent.com/baghali-polo-persian-dill-rice/",
+"https://fdc.nal.usda.gov/"
+]
+},
+{
+"id": "adas-polo",
+"kind": "rice",
+"en": "Adas polo (lentil rice with dates; this recipe also has roasted squash)",
+"da": "Adas polo – ris med linser og dadler (her også med bagt squash)",
+"n": {
+"kcal": 152,
+"protein": 3.0,
+"carbs": 25.3,
+"fat": 4.7,
+"fibre": 1.8
+},
+"icon": "rice",
+"kw": "Adas polo عدس پلو adas polo adas polow addas polo adas pilaf lentil rice linseris linser dadler adas polo ba kadoo persian iransk persisk",
+"portion": {
+"g": 400,
+"en": "1 plate",
+"da": "1 tallerken"
+},
+"method": "calculated from recipe",
+"note": "Less sure: calculated from a version with roasted squash; the classic raisin-and-date version is a bit richer. Eggs on top not included.",
+"sources": [
+"https://persianmama.com/adas-polo-ba-kadoo-halvaii/",
+"https://fdc.nal.usda.gov/"
+]
+},
+{
+"id": "lubia-polo",
+"kind": "rice",
+"en": "Lubia polo (green bean and minced lamb rice with tomato)",
+"da": "Lubia polo – ris med grønne bønner, hakket lam og tomat",
+"n": {
+"kcal": 140,
+"protein": 6.5,
+"carbs": 17.9,
+"fat": 4.9,
+"fibre": 1.3
+},
+"icon": "rice",
+"kw": "Lubia polo لوبیا پلو lubia polo loobia polo lobia polo lubia polow loobia polow green bean rice bean rice ris med bønner grønne bønner lubiya persian iransk persisk",
+"portion": {
+"g": 400,
+"en": "1 plate",
+"da": "1 tallerken"
+},
+"method": "calculated from recipe",
+"note": "Whole dish (rice, beans and meat). Calculated from one recipe; agrees with the recipe site's own numbers.",
+"sources": [
+"https://www.thedeliciouscrescent.com/persian-lubia-polo/",
+"https://fdc.nal.usda.gov/"
+]
+},
+{
+"id": "mirza-ghasemi",
+"kind": "side",
+"en": "Mirza ghasemi (smoky eggplant, garlic, tomato and egg)",
+"da": "Mirza ghasemi – røget aubergine med hvidløg, tomat og æg (fra Gilan)",
+"n": {
+"kcal": 106,
+"protein": 3.9,
+"carbs": 7.5,
+"fat": 7.2,
+"fibre": 2.7
+},
+"icon": "aubergine",
+"kw": "Mirza ghasemi میرزا قاسمی mirza ghasemi mirza qasemi mirzaghasemi mirza ghassemi mirza gasemi mirza eggplant aubergine smoked eggplant eggplant eggs gilan røget aubergine persian iransk persisk",
+"portion": {
+"g": 240,
+"en": "1 portion",
+"da": "1 portion"
+},
+"method": "calculated from recipe",
+"note": "Smoked eggplant, garlic, tomato and egg. Calculated from a Persian recipe with USDA values; the recipe site gets the same total.",
+"sources": [
+"https://www.thedeliciouscrescent.com/mirza-ghasemi-eggplant-eggs/",
+"https://fdc.nal.usda.gov/"
+]
+},
+{
+"id": "kuku-sabzi",
+"kind": "side",
+"en": "Kuku sabzi (herb frittata)",
+"da": "Kuku sabzi – persisk urteomelet/frittata",
+"n": {
+"kcal": 252,
+"protein": 10.2,
+"carbs": 5.7,
+"fat": 21.4,
+"fibre": 1.3
+},
+"icon": "herbs",
+"kw": "Kuku sabzi کوکو سبزی kuku kookoo kuku sabzi kookoo sabzi koukou herb frittata omelet omelette frittata urteomelet persian iransk persisk",
+"portion": {
+"g": 70,
+"en": "1 wedge",
+"da": "1 stykke"
+},
+"method": "calculated from recipe",
+"note": "Pan-fried with plenty of oil, as at home. A lighter, baked kuku is lower (a shop-bought one says 132 kcal per 100 g).",
+"sources": [
+"https://www.thedeliciouscrescent.com/kuku-sabzi-herb-frittata/",
 "https://fdc.nal.usda.gov/",
-"https://world.openfoodfacts.org/product/8720299935334"
+"https://world.openfoodfacts.org/product/0850035127001"
 ]
 },
 {
 "id": "mast-o-khiar",
+"kind": "side",
 "en": "Mast-o-khiar (yogurt with cucumber and herbs)",
 "da": "Mast-o-khiar – yoghurt med agurk og mynte",
 "n": {
@@ -366,6 +562,7 @@
 },
 {
 "id": "salad-shirazi",
+"kind": "side",
 "en": "Salad shirazi (cucumber, tomato and onion salad)",
 "da": "Salad shirazi – agurk-, tomat- og løgsalat med lime og mynte",
 "n": {
@@ -390,7 +587,169 @@
 ]
 },
 {
+"id": "kashk-e-bademjan",
+"kind": "side",
+"en": "Kashk-e bademjan (warm eggplant dip with fried onion, walnut and mint)",
+"da": "Kashk-e bademjan – lun auberginedip med stegte løg, valnødder og mynte",
+"n": {
+"kcal": 192,
+"protein": 3.9,
+"carbs": 9.2,
+"fat": 16.5,
+"fibre": 3.6
+},
+"icon": "aubergine",
+"kw": "Kashk-e bademjan کشک بادمجان kashk bademjan kashke bademjan kashk-e bademjan kashk e bademjan kashk bademjoon kashke bademjoon kashk bademjan eggplant dip aubergine dip auberginedip eggplant kashk persian iransk persisk",
+"portion": {
+"g": 150,
+"en": "1 small bowl (starter)",
+"da": "1 lille skål (forret)"
+},
+"method": "calculated from recipe",
+"note": "Eggplant dip without the bread – log the bread separately. Calculated from one recipe (with yogurt in place of kashk, nearly the same calories); a bit less sure because eggplant weight and oil vary a lot.",
+"sources": [
+"https://persianmama.com/eggplant-and-walnut-dip-kashke-bedemjan/",
+"https://fdc.nal.usda.gov/",
+"https://world.openfoodfacts.org/product/8720299935334"
+]
+},
+{
+"id": "salad-olivieh",
+"kind": "side",
+"en": "Salad olivieh (Persian chicken, potato and egg salad)",
+"da": "Salad olivieh – persisk kartoffel-kyllingesalat med æg og mayonnaise",
+"n": {
+"kcal": 128,
+"protein": 5.2,
+"carbs": 6.1,
+"fat": 9.3,
+"fibre": 1.4
+},
+"icon": "mayosalad",
+"kw": "Salad olivieh سالاد الویه olivieh olvieh olivie olivier salad olivieh salad olivier salade olivieh russian salad chicken potato salad kartoffelsalat hønsesalat italiensk salat persian iransk persisk",
+"portion": {
+"g": 200,
+"en": "1 serving (sandwich filling)",
+"da": "1 portion (sandwichfyld)"
+},
+"method": "calculated from recipe",
+"note": "Made with regular mayonnaise; deli versions with more mayo are richer. Bread not included.",
+"sources": [
+"https://www.thedeliciouscrescent.com/chicken-potato-salad-olivieh/",
+"https://fdc.nal.usda.gov/"
+]
+},
+{
+"id": "nan-barbari",
+"kind": "bread",
+"en": "Barbari bread (Persian flatbread)",
+"da": "Barbari – persisk fladbrød (langt, med sesam/nigella)",
+"n": {
+"kcal": 272,
+"protein": 8.4,
+"carbs": 52.4,
+"fat": 3.1,
+"fibre": 2.6
+},
+"icon": "bread",
+"kw": "Nan-e barbari نان بربری barbari barbary nan barbari nan-e barbari naan barbari noon barbari persian bread iranian bread flatbread fladbrød brød persian iransk persisk",
+"portion": {
+"g": 100,
+"en": "1 piece (about ¼ loaf)",
+"da": "1 stykke (ca. ¼ brød)"
+},
+"method": "label",
+"note": "Average of three bakery labels. A whole loaf is roughly 350-550 g, so tear-and-share pieces add up fast.",
+"sources": [
+"https://world.openfoodfacts.org/product/0645786019770",
+"https://world.openfoodfacts.org/product/0870839001307",
+"https://world.openfoodfacts.org/product/0634855676402"
+]
+},
+{
+"id": "nan-sangak",
+"kind": "bread",
+"en": "Sangak bread (stone-baked wholewheat flatbread)",
+"da": "Sangak – persisk fuldkornsfladbrød bagt på varme sten",
+"n": {
+"kcal": 237,
+"protein": 8.9,
+"carbs": 43.8,
+"fat": 2.7,
+"fibre": 3.5
+},
+"icon": "bread",
+"kw": "Nan-e sangak نان سنگک sangak sangag sangyak nan sangak nan-e sangak naan sangak noon sangak persian bread iranian bread wholewheat flatbread fuldkorn fladbrød brød persian iransk persisk",
+"portion": {
+"g": 56,
+"en": "1 piece (⅛ of a sheet)",
+"da": "1 stykke (⅛ brød)"
+},
+"method": "label",
+"note": "Average of three bakery labels that disagree (196-286 kcal/100 g), so less sure. A whole sheet is about 450-500 g.",
+"sources": [
+"https://world.openfoodfacts.org/product/0891228000824",
+"https://world.openfoodfacts.org/product/1992846936614",
+"https://world.openfoodfacts.org/product/0813432000896",
+"https://world.openfoodfacts.org/product/0605258117090"
+]
+},
+{
+"id": "nan-lavash",
+"kind": "bread",
+"en": "Lavash bread (thin flatbread)",
+"da": "Lavash – tyndt fladbrød",
+"n": {
+"kcal": 295,
+"protein": 9.9,
+"carbs": 59.1,
+"fat": 1.3,
+"fibre": 2.5
+},
+"icon": "bread",
+"kw": "Nan-e lavash نان لواش lavash lavaash lawash lavosh nan lavash nan-e lavash noon lavash flatbread wrap tyndt brød fladbrød brød persian iransk persisk",
+"portion": {
+"g": 46,
+"en": "2 small sheets",
+"da": "2 små stykker"
+},
+"method": "label",
+"note": "Average of four shop labels. Thin, dry lavash has a bit more calories per gram than soft lavash.",
+"sources": [
+"https://world.openfoodfacts.org/product/0785034017773",
+"https://world.openfoodfacts.org/product/6287004250530",
+"https://world.openfoodfacts.org/product/0794711003312",
+"https://world.openfoodfacts.org/product/0091037705259"
+]
+},
+{
+"id": "nan-taftoon",
+"kind": "bread",
+"en": "Taftoon bread (round Persian flatbread)",
+"da": "Taftoon – rundt persisk fladbrød",
+"n": {
+"kcal": 240,
+"protein": 7.6,
+"carbs": 47.1,
+"fat": 1.5,
+"fibre": 2.3
+},
+"icon": "bread",
+"kw": "Nan-e taftoon نان تافتون taftoon taftun taftoun tafton nan taftoon nan-e taftoon noon taftoon persian bread flatbread fladbrød brød persian iransk persisk",
+"portion": {
+"g": 100,
+"en": "1 serving (label)",
+"da": "1 portion (etiket)"
+},
+"method": "label",
+"note": "Less sure: only one shop label found (and it may be a generic bakery estimate).",
+"sources": [
+"https://world.openfoodfacts.org/product/0870839000508"
+]
+},
+{
 "id": "doogh",
+"kind": "sweet",
 "en": "Doogh (salted yogurt drink with mint)",
 "da": "Doogh – saltet yoghurtdrik med mynte",
 "n": {
@@ -411,6 +770,109 @@
 "sources": [
 "https://www.thedeliciouscrescent.com/doogh-yogurt-drink/",
 "https://fdc.nal.usda.gov/"
+]
+},
+{
+"id": "sholeh-zard",
+"kind": "sweet",
+"en": "Sholeh zard (saffron rice pudding)",
+"da": "Sholeh zard – safran-risengrød med rosenvand",
+"n": {
+"kcal": 148,
+"protein": 0.9,
+"carbs": 36.5,
+"fat": 0.1,
+"fibre": 0.2
+},
+"icon": "pudding",
+"kw": "Sholeh zard شله‌زرد sholeh zard sholezard sholeh-zard shole zard sholle zard sholeh zard saffron rice pudding rice pudding risengrød safran sari shilah persian iransk persisk",
+"portion": {
+"g": 190,
+"en": "1 dessert cup",
+"da": "1 dessertskål"
+},
+"method": "calculated from recipe",
+"note": "Mostly rice and sugar, no fat. Less sure about the finished weight; nut topping not included.",
+"sources": [
+"https://persianmama.com/sholeh-zard-persian-saffron-rice-pudding/",
+"https://fdc.nal.usda.gov/"
+]
+},
+{
+"id": "bastani-sonnati",
+"kind": "sweet",
+"en": "Bastani sonnati (Persian saffron ice cream with pistachio)",
+"da": "Bastani sonnati – persisk safran-is med rosenvand og pistacie",
+"n": {
+"kcal": 246,
+"protein": 2.8,
+"carbs": 18.8,
+"fat": 18.4,
+"fibre": 0.2
+},
+"icon": "icecream",
+"kw": "Bastani sonnati بستنی سنتی bastani bastani sonnati bastani akbar mashti akbar mashti persian ice cream saffron ice cream rose ice cream is safranis iskrem bastani nooni persian iransk persisk",
+"portion": {
+"g": 88,
+"en": "1 scoop (½ cup)",
+"da": "1 kugle (½ kop)"
+},
+"method": "calculated from recipe",
+"note": "Rich cream ice cream, one scoop. Wafer sandwich not included.",
+"sources": [
+"https://www.thedeliciouscrescent.com/persian-saffron-ice-cream/",
+"https://fdc.nal.usda.gov/"
+]
+},
+{
+"id": "faloodeh",
+"kind": "sweet",
+"en": "Faloodeh (frozen rose-water noodle sorbet)",
+"da": "Faloodeh – frossen sorbet med tynde risnudler og rosenvand",
+"n": {
+"kcal": 97,
+"protein": 0.0,
+"carbs": 24.5,
+"fat": 0.0
+},
+"icon": "icecream",
+"kw": "Faloodeh shirazi فالوده شیرازی faloodeh paloodeh falooda faloude faludeh faloodeh shirazi paloodeh shirazi rose sorbet sorbet is persian iransk persisk",
+"portion": {
+"g": 100,
+"en": "½ cup (label)",
+"da": "½ kop (etiket)"
+},
+"method": "label",
+"note": "From two shop labels. Syrup on top not included.",
+"sources": [
+"https://world.openfoodfacts.org/product/0643333910037",
+"https://world.openfoodfacts.org/product/0689076162210"
+]
+},
+{
+"id": "zoolbia-bamieh",
+"kind": "sweet",
+"en": "Zoolbia & bamieh (fried dough sweets in syrup)",
+"da": "Zoolbia og bamieh – friturestegt dej i sirup (ramadan-kager)",
+"n": {
+"kcal": 361,
+"protein": 4.4,
+"carbs": 51.7,
+"fat": 16.3,
+"fibre": 1.1
+},
+"icon": "candy",
+"kw": "Zoolbia va bamieh زولبیا و بامیه zoolbia zulbia zolbia zulbiya zoolbiya bamieh bamiyeh bamie bamiye zoolbia bamieh persian sweets ramadan sweets fried dough syrup kage slik persian iransk persisk",
+"portion": {
+"g": 50,
+"en": "a few pieces",
+"da": "et par stykker"
+},
+"method": "database",
+"note": "Less sure: no Persian bakery publishes values, so this uses the closest USDA match (fried dough in syrup). A shop label said 330 kcal, but with too little fat for something deep-fried. Portion is a guess (about 3 small pieces).",
+"sources": [
+"https://fdc.nal.usda.gov/food-details/2708035/nutrients",
+"https://world.openfoodfacts.org/product/0684834003125"
 ]
 }
 ]

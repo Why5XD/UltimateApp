@@ -10,7 +10,8 @@ import json, os, sys
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 import glob
 src, seen = [], set()
-for fn in sorted(glob.glob(os.path.join(ROOT, 'tools', 'foods', 'persian-research*.json'))):  # batch 1, -2, -3 ...
+files = glob.glob(os.path.join(ROOT, 'tools', 'foods', 'persian-research*.json'))
+for fn in sorted(files, key=lambda f: (len(f), f)):  # batch 1 first, then -2, -3 ...
     for it in json.load(open(fn)):
         if it['slug'] in seen: sys.exit(f"{it['slug']} is in two research files")
         seen.add(it['slug']); src.append(it)
@@ -23,6 +24,13 @@ ICON = {  # pixel icon from data/food-icons.json per dish (the keyword list does
     'faloodeh': 'icecream', 'bastani': 'icecream', 'zoolbia': 'candy', 'bamieh': 'candy', 'gaz': 'candy', 'mahi': 'fish',
     'lubia': 'rice', 'adas': 'rice', 'baghali': 'rice', 'zereshk': 'rice',
 }
+KIND = [  # sections of the Persian tab, in this order; first matching word in the slug wins
+    ('kebab', ['kabab', 'kebab', 'joojeh', 'kotlet']), ('stew', ['ghormeh', 'gheymeh', 'fesenjan', 'khoresh', 'abgoosht', 'ash-']),
+    ('rice', ['chelo', 'polo', 'tahdig', 'tahchin']), ('bread', ['nan-barbari', 'nan-sangak', 'nan-lavash', 'nan-taftoon']),
+    ('sweet', ['sholeh', 'bastani', 'faloodeh', 'zoolbia', 'gaz', 'nan-e-berenji', 'doogh']),
+    ('side', ['']),  # everything else: mirza ghasemi, kashk-e bademjan, kuku, salads, yogurt
+]
+ORDER = ['kebab', 'stew', 'rice', 'side', 'bread', 'sweet']
 items, bad = [], []
 for it in src:
     n = {k: round(float(v), 1) for k, v in it['per100g'].items() if v is not None}
@@ -31,9 +39,11 @@ for it in src:
     if abs(calc - n['kcal']) > max(12, 0.15 * n['kcal']): bad.append(f"{it['slug']}: label {n['kcal']} vs {round(calc)} from macros")
     icon = next((v for k, v in ICON.items() if k in it['slug']), 'plate')
     words = ' '.join([it.get('fa_latin', ''), it.get('fa', '')] + it.get('search_words', []) + ['persian iransk persisk'])
-    items.append({'id': it['slug'], 'en': it['en'], 'da': it.get('da') or it['en'], 'n': n, 'icon': icon, 'kw': words,
+    kind = next(k for k, words in KIND if any(w in it['slug'] for w in words))
+    items.append({'id': it['slug'], 'kind': kind, 'en': it['en'], 'da': it.get('da') or it['en'], 'n': n, 'icon': icon, 'kw': words,
                   'portion': {'g': it['portion']['g'], 'en': it['portion'].get('label_en', '1 portion'), 'da': it['portion'].get('label_da', '1 portion')},
                   'method': it.get('method', ''), 'note': it.get('note_short', ''), 'sources': [s['url'] for s in it.get('sources', []) if s.get('url')]})
+items.sort(key=lambda x: ORDER.index(x['kind']))  # stable: batch order kept inside a section
 if bad: sys.exit('Numbers do not add up:\n  ' + '\n  '.join(bad))
 out = os.path.join(ROOT, 'data', 'foods', 'persian.json')
 json.dump({'source': 'Persian dishes: values per dish from the sources listed with it (food composition studies, '

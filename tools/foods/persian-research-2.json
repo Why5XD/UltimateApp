@@ -1,0 +1,834 @@
+[
+ {
+  "slug": "khoresh-bademjan",
+  "en": "Khoresh bademjan (eggplant stew with lamb and tomato, stew only)",
+  "fa_latin": "Khoresh bademjan",
+  "fa": "خورش بادمجان",
+  "da": "Khoresh bademjan – persisk auberginegryde med lam og tomat (kun gryderet)",
+  "per100g": {
+   "kcal": 142,
+   "protein": 6.9,
+   "carbs": 5.9,
+   "fat": 10.4,
+   "fibre": 2.1
+  },
+  "portion": {
+   "g": 200,
+   "label_en": "1 serving (stew only)",
+   "label_da": "1 portion (kun gryderet)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.thedeliciouscrescent.com/khoresh-bademjan-eggplant-stew/",
+    "what": "Recipe (The Delicious Crescent), 10 portions; site nutrition per portion",
+    "values": "Site: 234 kcal, P20, C11, F12, fibre 4 per portion. Ingredients used: olive oil ⅓ cup (72 g), 2 large onions (300 g), 8 cherry tomatoes (136 g), garlic 12 g, 1½ lb boneless lamb (680 g), 15-oz can tomato sauce (425 g), lime juice 2 tbsp (30 g), 2 large globe eggplants peeled (900 g); 2 cups water"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (bulk CSV https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip; each at https://fdc.nal.usda.gov/food-details/<id>/nutrients)",
+    "values": "olive oil 171413, onion 170000, tomato 170457, garlic 169230, lamb shoulder lean+fat raw 172556, tomato sauce 170054, lime juice 168156, eggplant raw 169228"
+   }
+  ],
+  "notes": "Atwater 4×6.9+4×5.9+9×10.4+2×2.1 = 149 vs 142 kcal OK (within 10 %). Batch 2793 kcal / 1964 g cooked. Cooked-weight assumption (not stated in the recipe): lamb ×0.66, eggplant fried ×0.6, onion fried ×0.5, tomato sauce + 2 cups water reduced to ~575 g → ~1960 g, i.e. ~196 g per portion (matches the recipe's 10 portions). Our total (2790 kcal) is above the site's 2340 kcal because we use fatty lamb shoulder and count all oil; eggplants often soak up MORE oil than ⅓ cup ('more as needed'), so restaurant versions can be higher. Persian Mama's beef version (persianmama.com/khoresh-bademjan-persian-eggplant-stew-with-beef/) uses baked eggplant and less oil, so it would be lighter. Dried limes left out (not eaten). Portion = 1/10 of the recipe (~196 g → 200 g).",
+  "note_short": "Stew only – log the rice separately. Calculated from a full recipe; fried eggplant soaks up oil, so a restaurant portion can be richer.",
+  "search_words": [
+   "khoresh bademjan",
+   "khoresht bademjan",
+   "khoresh bademjoon",
+   "bademjan",
+   "bademjoon",
+   "badenjan",
+   "eggplant stew",
+   "aubergine stew",
+   "persian eggplant",
+   "auberginegryde",
+   "aubergine"
+  ]
+ },
+ {
+  "slug": "kashk-e-bademjan",
+  "en": "Kashk-e bademjan (warm eggplant dip with fried onion, walnut and mint)",
+  "fa_latin": "Kashk-e bademjan",
+  "fa": "کشک بادمجان",
+  "da": "Kashk-e bademjan – lun auberginedip med stegte løg, valnødder og mynte",
+  "per100g": {
+   "kcal": 192,
+   "protein": 3.9,
+   "carbs": 9.2,
+   "fat": 16.5,
+   "fibre": 3.6
+  },
+  "portion": {
+   "g": 150,
+   "label_en": "1 small bowl (starter)",
+   "label_da": "1 lille skål (forret)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://persianmama.com/eggplant-and-walnut-dip-kashke-bedemjan/",
+    "what": "Recipe (Persian Mama), serves 2-3",
+    "values": "3 medium eggplants peeled (assumed 750 g), vegetable oil 4+3 tbsp (95 g), 1 large garlic clove (5 g), ½ cup water (cooked off), walnuts ⅓ cup (39 g), 1 large onion (150 g), dried mint 2 tsp (2 g), Greek yogurt ¾ cup (170 g)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (bulk CSV https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip; each at https://fdc.nal.usda.gov/food-details/<id>/nutrients)",
+    "values": "eggplant raw 169228, olive/vegetable oil 171413, garlic 169230, walnuts 170187, onion 170000, dried spearmint 172239, Greek yogurt whole milk 171304"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/8720299935334",
+    "what": "Product label (Open Food Facts): Kambiz kashk (used in batch 1)",
+    "values": "86 kcal, P7.9, C5.8, F3.5 per 100 g – almost the same as the whole Greek yogurt (97 kcal) this recipe uses instead of kashk"
+   }
+  ],
+  "notes": "Atwater 4×3.9+4×9.2+9×16.5+2×3.6 = 208 vs 192 kcal OK (within 10 %). Batch 1520 kcal / 791 g cooked. This recipe uses Greek yogurt where most Iranian cooks use kashk; per 100 g they are close (kashk 86 vs Greek yogurt 97 kcal), so the dish value changes by <2 %. Eggplant weight assumed 250 g each peeled; cooked weight assumed: eggplant ×0.55 (fried, then water cooked off), onion fried ×0.45 → ~790 g batch. Oil is the main driver (≈55 % of kcal). No packaged kashk-e bademjan label found on Open Food Facts to cross-check. Portion: recipe serves 2-3 as a main (~260-400 g); 150 g is a starter bowl eaten with bread (assumption).",
+  "note_short": "Eggplant dip without the bread – log the bread separately. Calculated from one recipe (with yogurt in place of kashk, nearly the same calories); a bit less sure because eggplant weight and oil vary a lot.",
+  "search_words": [
+   "kashk bademjan",
+   "kashke bademjan",
+   "kashk-e bademjan",
+   "kashk e bademjan",
+   "kashk bademjoon",
+   "kashke bademjoon",
+   "kashk",
+   "bademjan",
+   "eggplant dip",
+   "aubergine dip",
+   "auberginedip",
+   "eggplant kashk"
+  ]
+ },
+ {
+  "slug": "nan-barbari",
+  "en": "Barbari bread (Persian flatbread)",
+  "fa_latin": "Nan-e barbari",
+  "fa": "نان بربری",
+  "da": "Barbari – persisk fladbrød (langt, med sesam/nigella)",
+  "per100g": {
+   "kcal": 272,
+   "protein": 8.4,
+   "carbs": 52.4,
+   "fat": 3.1,
+   "fibre": 2.6
+  },
+  "portion": {
+   "g": 100,
+   "label_en": "1 piece (about ¼ loaf)",
+   "label_da": "1 stykke (ca. ¼ brød)"
+  },
+  "method": "label",
+  "sources": [
+   {
+    "url": "https://world.openfoodfacts.org/product/0645786019770",
+    "what": "Product label (Open Food Facts): Barbari, Colorado Bakery (US)",
+    "values": "289 kcal, P7.9, C52.6, F3.9, fibre 2.6, salt 1.38 per 100 g; serving 1 slice 38 g"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/0870839001307",
+    "what": "Product label (Open Food Facts): Garlic Barbari Bread, Saman Bakery",
+    "values": "275 kcal, P7.5, C55, F3.75, fibre 2.5 per 100 g; pack 350 g, serving 40 g"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/0634855676402",
+    "what": "Product label (Open Food Facts): Barbari Flat Bread, Super Arzon (Canada)",
+    "values": "253 kcal, P9.9, C49.6, F1.7, salt 1.0 per 100 g; pack 550 g, serving 1 portion 100 g"
+   }
+  ],
+  "notes": "Mean of 3 bakery labels (253-289 kcal). Atwater 4×8.4+4×52.4+9×3.1+2×2.6 = 276 vs 272 OK. Labels are from Iranian bakeries abroad (no Iranian lab data found in time; Europe PMC papers on Iranian breads report HMF/PAH/metals, not proximates). Portion: 100 g from the Super Arzon label serving; a whole loaf is ~350-550 g (pack sizes above).",
+  "note_short": "Average of three bakery labels. A whole loaf is roughly 350-550 g, so tear-and-share pieces add up fast.",
+  "search_words": [
+   "barbari",
+   "barbary",
+   "nan barbari",
+   "nan-e barbari",
+   "naan barbari",
+   "noon barbari",
+   "persian bread",
+   "iranian bread",
+   "flatbread",
+   "fladbrød",
+   "brød"
+  ]
+ },
+ {
+  "slug": "nan-sangak",
+  "en": "Sangak bread (stone-baked wholewheat flatbread)",
+  "fa_latin": "Nan-e sangak",
+  "fa": "نان سنگک",
+  "da": "Sangak – persisk fuldkornsfladbrød bagt på varme sten",
+  "per100g": {
+   "kcal": 237,
+   "protein": 8.9,
+   "carbs": 43.8,
+   "fat": 2.7,
+   "fibre": 3.5
+  },
+  "portion": {
+   "g": 56,
+   "label_en": "1 piece (⅛ of a sheet)",
+   "label_da": "1 stykke (⅛ brød)"
+  },
+  "method": "label",
+  "sources": [
+   {
+    "url": "https://world.openfoodfacts.org/product/0891228000824",
+    "what": "Product label (Open Food Facts): Sangak Bread, BreadMasters Ara-Z (US)",
+    "values": "286 kcal, P10.7, C53.6, F1.8, fibre 3.6, salt 1.16 per 100 g"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/1992846936614",
+    "what": "Product label (Open Food Facts): Whole Wheat Sangak, Tandoor Bakery (US)",
+    "values": "228 kcal, P7.0, C42.1, F2.6, fibre 3.5 per 100 g; serving 57 g"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/0813432000896",
+    "what": "Product label (Open Food Facts): Sangak Bread, 'Persian Bread' brand (US)",
+    "values": "196 kcal, P8.9, C35.7, F3.6 per 100 g; serving 0.125 loaf = 56 g (→ one sheet ≈ 450 g)"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/0605258117090",
+    "what": "Product (Open Food Facts): Sangak Flatbread, Sangak Bakery",
+    "values": "pack 500 g (no nutrition); confirms a sheet of ~450-500 g"
+   }
+  ],
+  "notes": "Mean of 3 labels; they spread widely (196-286 kcal) because sangak is a moist bread and moisture varies with bakery and freshness. Atwater 4×8.9+4×43.8+9×2.7+2×3.5 = 242 vs 237 OK. Fibre = mean of the two labels that give it. Portion ⅛ sheet (56 g) is the 'Persian Bread' label serving; one whole sheet ≈ 450-500 g.",
+  "note_short": "Average of three bakery labels that disagree (196-286 kcal/100 g), so less sure. A whole sheet is about 450-500 g.",
+  "search_words": [
+   "sangak",
+   "sangag",
+   "sangyak",
+   "nan sangak",
+   "nan-e sangak",
+   "naan sangak",
+   "noon sangak",
+   "persian bread",
+   "iranian bread",
+   "wholewheat flatbread",
+   "fuldkorn",
+   "fladbrød",
+   "brød"
+  ]
+ },
+ {
+  "slug": "nan-lavash",
+  "en": "Lavash bread (thin flatbread)",
+  "fa_latin": "Nan-e lavash",
+  "fa": "نان لواش",
+  "da": "Lavash – tyndt fladbrød",
+  "per100g": {
+   "kcal": 295,
+   "protein": 9.9,
+   "carbs": 59.1,
+   "fat": 1.3,
+   "fibre": 2.5
+  },
+  "portion": {
+   "g": 46,
+   "label_en": "2 small sheets",
+   "label_da": "2 små stykker"
+  },
+  "method": "label",
+  "sources": [
+   {
+    "url": "https://world.openfoodfacts.org/product/0785034017773",
+    "what": "Product label (Open Food Facts): Lavash, Naghash (US)",
+    "values": "283 kcal, P8.7, C54.3, F2.2, fibre 2.2 per 100 g; serving 2 pieces = 46 g; pack 16 oz"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/6287004250530",
+    "what": "Product label (Open Food Facts): Lavash Bread, Emad (Saudi Arabia)",
+    "values": "315 kcal, P10.9, C62.0, F0.9, fibre 3.3 per 100 g; serving 46 g"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/0794711003312",
+    "what": "Product label (Open Food Facts): Lavash Bread, Galil (US)",
+    "values": "300 kcal, P10, C60, F1, fibre 2 per 100 g; serving 50 g"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/0091037705259",
+    "what": "Product label (Open Food Facts): Lavash (no brand, US)",
+    "values": "280 kcal, P10, C60, F1 per 100 g"
+   }
+  ],
+  "notes": "Mean of 4 labels (280-315 kcal). Atwater 4×9.9+4×59.1+9×1.3+2×2.5 = 293 vs 295 OK. Cross-check USDA pita (FDC 172816): 275 kcal – thin lavash is a little drier, so slightly higher. Lavash sold in the West is often the soft Armenian type; thin dry Iranian lavash would be higher per 100 g (less water). Portion: 46 g = '2 pieces' on the Naghash label.",
+  "note_short": "Average of four shop labels. Thin, dry lavash has a bit more calories per gram than soft lavash.",
+  "search_words": [
+   "lavash",
+   "lavaash",
+   "lawash",
+   "lavosh",
+   "nan lavash",
+   "nan-e lavash",
+   "noon lavash",
+   "flatbread",
+   "wrap",
+   "tyndt brød",
+   "fladbrød",
+   "brød"
+  ]
+ },
+ {
+  "slug": "nan-taftoon",
+  "en": "Taftoon bread (round Persian flatbread)",
+  "fa_latin": "Nan-e taftoon",
+  "fa": "نان تافتون",
+  "da": "Taftoon – rundt persisk fladbrød",
+  "per100g": {
+   "kcal": 240,
+   "protein": 7.6,
+   "carbs": 47.1,
+   "fat": 1.5,
+   "fibre": 2.3
+  },
+  "portion": {
+   "g": 100,
+   "label_en": "1 serving (label)",
+   "label_da": "1 portion (etiket)"
+  },
+  "method": "label",
+  "sources": [
+   {
+    "url": "https://world.openfoodfacts.org/product/0870839000508",
+    "what": "Product label (Open Food Facts): Taftoon Bread, Shiraz Bake (Australia)",
+    "values": "240 kcal, P7.6, C47.1, F1.5, fibre 2.3, salt 0.68 per 100 g; serving 100 g"
+   }
+  ],
+  "notes": "Only one label found. Atwater 4×7.6+4×47.1+9×1.5+2×2.3 = 237 vs 240 OK. The same numbers appear on a 'Large Lavash Bread' label from Yaseen Bakery (OFF 0754590048125), so they may be a generic bakery estimate rather than a lab test. Close to USDA pita (275, FDC 172816) after allowing for more moisture. No sourced weight for one round taftoon; 100 g is the label serving.",
+  "note_short": "Less sure: only one shop label found (and it may be a generic bakery estimate).",
+  "search_words": [
+   "taftoon",
+   "taftun",
+   "taftoun",
+   "tafton",
+   "nan taftoon",
+   "nan-e taftoon",
+   "noon taftoon",
+   "persian bread",
+   "flatbread",
+   "fladbrød",
+   "brød"
+  ]
+ },
+ {
+  "slug": "tahchin",
+  "en": "Tahchin (baked saffron rice cake with chicken)",
+  "fa_latin": "Tahchin-e morgh",
+  "fa": "ته‌چین مرغ",
+  "da": "Tahchin – ovnbagt safranris med kylling og sprød bund",
+  "per100g": {
+   "kcal": 181,
+   "protein": 8.6,
+   "carbs": 17.9,
+   "fat": 8.0,
+   "fibre": 0.3
+  },
+  "portion": {
+   "g": 430,
+   "label_en": "1 piece (⅛ of the dish)",
+   "label_da": "1 stykke (⅛ fad)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://persianmama.com/tahchin-morgh/",
+    "what": "Recipe (Persian Mama), serves 8, 9×13 inch dish",
+    "values": "3½-4 lb skinless chicken thighs/drumsticks with bone (1700 g), onion (110 g), 1½ cups water reduced to 1 cup broth, basmati rice 4 cups (740 g), low-fat yogurt 1 cup (245 g), 1 egg, oil 6 tbsp (82 g), butter 5+3 tbsp (114 g), saffron, rice spice"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (bulk CSV https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip; each at https://fdc.nal.usda.gov/food-details/<id>/nutrients)",
+    "values": "chicken thigh meat stewed 172389, onion 170000, white long-grain rice raw 169756, low-fat yogurt 170886, egg 171287, oil 171413, butter 173410"
+   }
+  ],
+  "notes": "Atwater 4×8.6+4×17.9+9×8.0+2×0.3 = 179 vs 181 kcal OK (within 10 %). Batch 6254 kcal / 3461 g cooked. Assumptions: edible meat 75 % of bone-in skinless pieces → 1275 g raw → stewed ×0.7 = 893 g (USDA stewed thigh values); par-boiled rice ×2.84 (same factor as batch-1 chelo); broth absorbed by the rice; 8 % baking loss. ⅛ of the dish ≈ 430 g. Many tahchin recipes mix ALL the rice with yogurt + egg yolks (richer); this Tabrizi-style one does only the bottom layer.",
+  "note_short": "Whole dish: rice, chicken and the crispy bottom. Calculated from one recipe; versions with more egg yolk/butter are richer.",
+  "search_words": [
+   "tahchin",
+   "tah chin",
+   "tachin",
+   "tah-chin",
+   "tahcheen",
+   "tahchin morgh",
+   "tahchin-e morgh",
+   "rice cake",
+   "saffron rice",
+   "chicken rice",
+   "safranris",
+   "risret",
+   "kylling"
+  ]
+ },
+ {
+  "slug": "baghali-polo",
+  "en": "Baghali polo (dill and broad-bean rice, plain – no lamb)",
+  "fa_latin": "Baghali polo",
+  "fa": "باقالی پلو",
+  "da": "Baghali polo – ris med dild og hestebønner (uden lam)",
+  "per100g": {
+   "kcal": 142,
+   "protein": 3.3,
+   "carbs": 24.9,
+   "fat": 3.2,
+   "fibre": 1.8
+  },
+  "portion": {
+   "g": 280,
+   "label_en": "1 plate of rice",
+   "label_da": "1 tallerken ris"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.thedeliciouscrescent.com/baghali-polo-persian-dill-rice/",
+    "what": "Recipe (The Delicious Crescent), yield 12 cups; site nutrition per cup",
+    "values": "Site: 269 kcal, P6, C48, F5, fibre 3 per cup. Ingredients used: olive oil 2+4 tbsp (81 g), 3 medium potatoes (640 g, potato tahdig), 5 cups chopped dill (45 g), basmati rice 3 cups (555 g), 1 lb lima/fava beans (454 g), garlic 6 g, chives 3 tbsp (9 g)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (bulk CSV https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip; each at https://fdc.nal.usda.gov/food-details/<id>/nutrients)",
+    "values": "olive oil 171413, potato 170026, fresh dill 172233, rice raw 169756, baby lima beans frozen 169955 (stand-in for shelled broad beans), garlic 169230, chives 169994"
+   }
+  ],
+  "notes": "Atwater 4×3.3+4×24.9+9×3.2+2×1.8 = 145 vs 142 kcal OK (within 10 %). Batch 3865 kcal / 2715 g cooked. Cooked weight: rice ×2.84, potatoes ×0.85 → ~2715 g = 226 g per cup (12 cups). Our 3865 kcal batch is above the site's 3228 (12×269) – we count all oil. Includes the potato tahdig layer. Without lamb shank (log meat separately). Portion 280 g = same plate as batch-1 chelo.",
+  "note_short": "Rice only (with its potato crust) – log lamb shank or chicken separately. Calculated from one recipe.",
+  "search_words": [
+   "baghali polo",
+   "baghali polow",
+   "baqali polo",
+   "bagali polo",
+   "baghala polo",
+   "dill rice",
+   "broad bean rice",
+   "fava bean rice",
+   "dildris",
+   "hestebønner",
+   "ris"
+  ]
+ },
+ {
+  "slug": "adas-polo",
+  "en": "Adas polo (lentil rice with dates; this recipe also has roasted squash)",
+  "fa_latin": "Adas polo",
+  "fa": "عدس پلو",
+  "da": "Adas polo – ris med linser og dadler (her også med bagt squash)",
+  "per100g": {
+   "kcal": 152,
+   "protein": 3.0,
+   "carbs": 25.3,
+   "fat": 4.7,
+   "fibre": 1.8
+  },
+  "portion": {
+   "g": 400,
+   "label_en": "1 plate",
+   "label_da": "1 tallerken"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://persianmama.com/adas-polo-ba-kadoo-halvaii/",
+    "what": "Recipe (Persian Mama) 'Adas polo ba kadoo halvaii', serves 5-6",
+    "values": "butternut squash 2-2½ lb (850 g peeled), butter 2+1+2 tbsp (71 g), brown sugar 1 tbsp (13 g), 1 large onion (150 g), oil 2+3 tbsp (68 g), 7 Medjool dates (168 g), basmati rice 2½ cups (463 g), lentils ⅔ cup (128 g), low-fat yogurt ½ cup (122 g)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (bulk CSV https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip; each at https://fdc.nal.usda.gov/food-details/<id>/nutrients)",
+    "values": "butternut squash 169295, butter 173410, brown sugar 168833, onion 170000, oil 171413, Medjool dates 168191, rice raw 169756, lentils raw 172420, low-fat yogurt 170886"
+   }
+  ],
+  "notes": "Atwater 4×3.0+4×25.3+9×4.7+2×1.8 = 159 vs 152 kcal OK (within 10 %). Batch 4285 kcal / 2813 g cooked. Cooked weight: squash roasted ×0.8, rice ×2.84, lentils ×2.5, onion fried ×0.45 → ~2810 g (≈470-560 g per serving for 5-6). The classic version uses raisins + dates and no squash; squash adds bulk at low kcal, so the classic dish is probably a bit richer per 100 g (not calculated). Fried eggs served on top are NOT included.",
+  "note_short": "Less sure: calculated from a version with roasted squash; the classic raisin-and-date version is a bit richer. Eggs on top not included.",
+  "search_words": [
+   "adas polo",
+   "adas polow",
+   "addas polo",
+   "adas pilaf",
+   "lentil rice",
+   "linseris",
+   "linser",
+   "dadler",
+   "adas polo ba kadoo"
+  ]
+ },
+ {
+  "slug": "lubia-polo",
+  "en": "Lubia polo (green bean and minced lamb rice with tomato)",
+  "fa_latin": "Lubia polo",
+  "fa": "لوبیا پلو",
+  "da": "Lubia polo – ris med grønne bønner, hakket lam og tomat",
+  "per100g": {
+   "kcal": 140,
+   "protein": 6.5,
+   "carbs": 17.9,
+   "fat": 4.9,
+   "fibre": 1.3
+  },
+  "portion": {
+   "g": 400,
+   "label_en": "1 plate",
+   "label_da": "1 tallerken"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.thedeliciouscrescent.com/persian-lubia-polo/",
+    "what": "Recipe (The Delicious Crescent), yield 10 cups; site nutrition per serving",
+    "values": "Site: 306 kcal, P14, C37, F11, fibre 2 per serving (1/10). Ingredients used: basmati rice 2 cups (370 g), olive oil 3 tbsp (41 g), 1 onion (110 g), garlic 9 g, 1 lb 90 % lean ground lamb (454 g), 1 lb green beans (454 g), tomato paste 6 oz (170 g)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (bulk CSV https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip; each at https://fdc.nal.usda.gov/food-details/<id>/nutrients)",
+    "values": "rice raw 169756, olive oil 171413, onion 170000, garlic 169230, ground lamb New Zealand raw 172617 (12 % fat, closest to 90 % lean), green beans 169961, tomato paste 170459"
+   }
+  ],
+  "notes": "Atwater 4×6.5+4×17.9+9×4.9+2×1.3 = 144 vs 140 kcal OK (within 10 %). Batch 2927 kcal / 2086 g cooked. Cooked weight: rice ×2.84, lamb ×0.75, beans ×0.9 → ~2090 g ≈ 209 g per recipe cup. Our batch 2930 kcal agrees with the site's 3060 (10×306). With regular ground lamb (USDA 174370, 23 % fat) instead it would be ~160 kcal/100 g. Portion 400 g ≈ 2 cups, like batch-1 zereshk polo plate.",
+  "note_short": "Whole dish (rice, beans and meat). Calculated from one recipe; agrees with the recipe site's own numbers.",
+  "search_words": [
+   "lubia polo",
+   "loobia polo",
+   "lobia polo",
+   "lubia polow",
+   "loobia polow",
+   "green bean rice",
+   "bean rice",
+   "ris med bønner",
+   "grønne bønner",
+   "lubiya"
+  ]
+ },
+ {
+  "slug": "abgoosht",
+  "en": "Abgoosht / dizi (lamb, chickpea, bean and potato stew)",
+  "fa_latin": "Abgoosht (dizi)",
+  "fa": "آبگوشت (دیزی)",
+  "da": "Abgoosht/dizi – lammegryde med kikærter, bønner og kartofler",
+  "per100g": {
+   "kcal": 88,
+   "protein": 6.0,
+   "carbs": 9.2,
+   "fat": 3.1,
+   "fibre": 1.7
+  },
+  "portion": {
+   "g": 350,
+   "label_en": "1 bowl (broth + meat + potato)",
+   "label_da": "1 skål (suppe + kød + kartoffel)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.thedeliciouscrescent.com/abgoosht-meat-potato-soup/",
+    "what": "Recipe (The Delicious Crescent), 10 portions; site nutrition per portion",
+    "values": "Site: 337 kcal, P29, C29, F11, fibre 7 per portion. Ingredients used: lamb shanks 2½ lb with bone (1134 g), dried chickpeas ½ cup (100 g), dried navy beans ½ cup (104 g), 2 large onions (300 g), garlic 12 g, potatoes 1½ lb (680 g), tomatoes 1 lb (454 g), tomato paste 1 tbsp (16 g), water 2 quarts"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (bulk CSV https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip; each at https://fdc.nal.usda.gov/food-details/<id>/nutrients)",
+    "values": "lamb foreshank lean+fat raw 172481, chickpeas dry 173756, navy beans dry 173745, onion 170000, garlic 169230, potato 170026, tomato 170457, tomato paste 170459"
+   }
+  ],
+  "notes": "Atwater 4×6.0+4×9.2+9×3.1+2×1.7 = 92 vs 88 kcal OK (within 10 %). Batch 2852 kcal / 3243 g cooked. Assumptions: 60 % of shank weight is edible meat; meat ×0.65, legumes ×2.4, ~1000 g broth left after 3-4 h simmering → ~3240 g (≈324 g per portion). Our batch 2850 kcal vs site 3370 kcal: the site probably counts more meat/fat. Traditional dizi often has a piece of tail fat (donbeh) – that would add a lot; not included. Bread crumbled into the broth (tilit) not included.",
+  "note_short": "Less sure: the amount of broth and fat varies a lot (tail fat not included). Bread not included – log it separately.",
+  "search_words": [
+   "abgoosht",
+   "abgusht",
+   "ab goosht",
+   "abgoosht dizi",
+   "dizi",
+   "dizy",
+   "dizzi",
+   "piti",
+   "lamb stew",
+   "lammegryde",
+   "kikærter",
+   "persian soup",
+   "gusht"
+  ]
+ },
+ {
+  "slug": "kotlet",
+  "en": "Kotlet (Persian fried meat patty)",
+  "fa_latin": "Kotlet",
+  "fa": "کتلت",
+  "da": "Kotlet – persisk stegt kødfrikadelle",
+  "per100g": {
+   "kcal": 236,
+   "protein": 16.0,
+   "carbs": 6.1,
+   "fat": 16.0,
+   "fibre": 0.8
+  },
+  "portion": {
+   "g": 50,
+   "label_en": "1 patty",
+   "label_da": "1 frikadelle"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.thedeliciouscrescent.com/kotlet-meat-patties/",
+    "what": "Recipe (The Delicious Crescent), 12 kotlets; site nutrition per kotlet",
+    "values": "Site: 126 kcal, P8, C4, F9 per kotlet. Ingredients used: ground lamb 1 lb (454 g), 1 large onion grated (150 g), 2 eggs (100 g), breadcrumbs 2½ tbsp (17 g), chickpea flour 1½ tbsp (11 g), herbs (10 g), garlic 6 g, peanut oil ½ cup for frying (leftover)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (bulk CSV https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip; each at https://fdc.nal.usda.gov/food-details/<id>/nutrients)",
+    "values": "ground lamb raw 174370, onion 170000, egg 171287, dry breadcrumbs 174928, chickpea flour 174288, parsley 170416, garlic 169230; peanut oil 171410 (884 kcal)"
+   }
+  ],
+  "notes": "Atwater 4×16.0+4×6.1+9×16.0+2×0.8 = 234 vs 236 kcal OK (within 10 %). Batch 1392 kcal / 591 g cooked. Frying assumptions: 25 % weight loss, half of the lamb fat cooks out, 30 g of the ½ cup oil is absorbed → ~590 g, ≈49 g per kotlet; 116 kcal each vs site 126 – close. NOTE: this recipe has NO potato; many family recipes add grated potato (1 potato per ~500 g meat), which lowers kcal/100 g a little (adding 200 g raw potato USDA 170026 gives ~210). Bread, pickles, tomato served with it not included.",
+  "note_short": "One fried patty (meat, onion, egg). Calculated from a recipe without potato; with potato it is slightly lighter. Fried patties vary with the oil.",
+  "search_words": [
+   "kotlet",
+   "cotlet",
+   "kotlet-e goosht",
+   "kotlet goosht",
+   "cutlet",
+   "persian cutlet",
+   "meat patty",
+   "kotlett",
+   "frikadelle",
+   "kødfrikadelle"
+  ]
+ },
+ {
+  "slug": "salad-olivieh",
+  "en": "Salad olivieh (Persian chicken, potato and egg salad)",
+  "fa_latin": "Salad olivieh",
+  "fa": "سالاد الویه",
+  "da": "Salad olivieh – persisk kartoffel-kyllingesalat med æg og mayonnaise",
+  "per100g": {
+   "kcal": 128,
+   "protein": 5.2,
+   "carbs": 6.1,
+   "fat": 9.3,
+   "fibre": 1.4
+  },
+  "portion": {
+   "g": 200,
+   "label_en": "1 serving (sandwich filling)",
+   "label_da": "1 portion (sandwichfyld)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.thedeliciouscrescent.com/chicken-potato-salad-olivieh/",
+    "what": "Recipe (The Delicious Crescent), yield 10 cups; site nutrition per cup",
+    "values": "Site: 269 kcal, P16, C20, F14, fibre 4 per cup (site assumes avocado/light mayo). Ingredients used: 1 lb bone-in chicken → 255 g cooked meat, potatoes 1 lb (454 g), 5 eggs (250 g), 3 carrots (183 g), 2 cups peas (268 g), 2 celery stalks (80 g), 2 green onions (30 g), 4 large dill pickles (540 g), ½ cup olives (67 g), parsley 15 g, ⅔ cup broth, 1 cup mayonnaise (220 g), olive oil 3 tbsp (41 g), vinegar, lemon, Dijon"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (bulk CSV https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip; each at https://fdc.nal.usda.gov/food-details/<id>/nutrients)",
+    "values": "chicken breast meat stewed 171478, potato 170026, egg 171287, carrot 170393, peas 170016, celery 169988, scallion 170005, dill pickle 168558, ripe olives 169094, parsley 170416, regular mayonnaise 171009, olive oil 171413, cider vinegar 173469, lemon juice 167747, mustard 172234"
+   }
+  ],
+  "notes": "Atwater 4×5.2+4×6.1+9×9.3+2×1.4 = 132 vs 128 kcal OK (within 10 %). Batch 3433 kcal / 2675 g cooked. Cooked weight = raw sum + broth (no cooking loss after boiling) → ~2675 g ≈ 268 g per recipe cup. We use REGULAR mayonnaise (680 kcal/100 g); with a light mayo at about half the kcal it drops to ~100 kcal/100 g. Many home and deli versions use more mayo and fewer pickles/peas, so they are richer (not calculated). Portion: 200 g ≈ ¾ cup, a sandwich filling (assumption).",
+  "note_short": "Made with regular mayonnaise; deli versions with more mayo are richer. Bread not included.",
+  "search_words": [
+   "olivieh",
+   "olvieh",
+   "olivie",
+   "olivier",
+   "salad olivieh",
+   "salad olivier",
+   "salade olivieh",
+   "russian salad",
+   "chicken potato salad",
+   "kartoffelsalat",
+   "hønsesalat",
+   "italiensk salat"
+  ]
+ },
+ {
+  "slug": "sholeh-zard",
+  "en": "Sholeh zard (saffron rice pudding)",
+  "fa_latin": "Sholeh zard",
+  "fa": "شله‌زرد",
+  "da": "Sholeh zard – safran-risengrød med rosenvand",
+  "per100g": {
+   "kcal": 148,
+   "protein": 0.9,
+   "carbs": 36.5,
+   "fat": 0.1,
+   "fibre": 0.2
+  },
+  "portion": {
+   "g": 190,
+   "label_en": "1 dessert cup",
+   "label_da": "1 dessertskål"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://persianmama.com/sholeh-zard-persian-saffron-rice-pudding/",
+    "what": "Recipe (Persian Mama), yield about eight 6-oz dessert cups",
+    "values": "jasmine rice 1 cup (185 g), 6 + 2⅓ cups boiling water (cooked down), sugar 2 cups (400 g), rosewater ¼ cup, saffron ¼ tsp; garnish cinnamon, pistachio/almond slivers"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (bulk CSV https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip; each at https://fdc.nal.usda.gov/food-details/<id>/nutrients)",
+    "values": "white rice raw 169756, granulated sugar 169655 (rosewater ≈0 kcal)"
+   }
+  ],
+  "notes": "Atwater 4×0.9+4×36.5+9×0.1+2×0.2 = 151 vs 148 kcal OK (within 10 %). Batch 2223 kcal / 1500 g cooked. Yield: 8 × 6 fl oz (177 ml) at ~1.1 g/ml ≈ 1560 g → 1500 g used (less sure). Garnish nuts not included (a teaspoon of pistachio slivers adds ~15 kcal). Some recipes add butter or oil (would be higher; not calculated). Portion 190 g = one 6-oz cup.",
+  "note_short": "Mostly rice and sugar, no fat. Less sure about the finished weight; nut topping not included.",
+  "search_words": [
+   "sholeh zard",
+   "sholezard",
+   "sholeh-zard",
+   "shole zard",
+   "sholle zard",
+   "sholeh zard",
+   "saffron rice pudding",
+   "rice pudding",
+   "risengrød",
+   "safran",
+   "sari shilah"
+  ]
+ },
+ {
+  "slug": "bastani-sonnati",
+  "en": "Bastani sonnati (Persian saffron ice cream with pistachio)",
+  "fa_latin": "Bastani sonnati",
+  "fa": "بستنی سنتی",
+  "da": "Bastani sonnati – persisk safran-is med rosenvand og pistacie",
+  "per100g": {
+   "kcal": 246,
+   "protein": 2.8,
+   "carbs": 18.8,
+   "fat": 18.4,
+   "fibre": 0.2
+  },
+  "portion": {
+   "g": 88,
+   "label_en": "1 scoop (½ cup)",
+   "label_da": "1 kugle (½ kop)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.thedeliciouscrescent.com/persian-saffron-ice-cream/",
+    "what": "Recipe (The Delicious Crescent), 12 portions of ½ cup; site nutrition per ½ cup",
+    "values": "Site: 217 kcal, P3, C16, F16 per ½ cup. Ingredients used: whole milk 1½ cups (366 g), sugar ¾ cup (150 g), heavy cream 2 cups (476 g), cornstarch 1½ tbsp (12 g), rosewater 2 tbsp (30 g), pistachios 3 tbsp (23 g), saffron"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (bulk CSV https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip; each at https://fdc.nal.usda.gov/food-details/<id>/nutrients)",
+    "values": "whole milk 171265, sugar 169655, heavy whipping cream 170859, cornstarch 169698, pistachios 170184"
+   }
+  ],
+  "notes": "Atwater 4×2.8+4×18.8+9×18.4+2×0.2 = 252 vs 246 kcal OK (within 10 %). Batch 2597 kcal / 1057 g cooked. Weight = raw sum (no cooking loss counted) → 1057 g / 12 = 88 g per ½-cup portion. Our batch 2597 kcal matches the site's 2604 (12×217). Wafer cookies (sandwich 'bastani nooni') not included. Shop versions with frozen cream chips can be richer.",
+  "note_short": "Rich cream ice cream, one scoop. Wafer sandwich not included.",
+  "search_words": [
+   "bastani",
+   "bastani sonnati",
+   "bastani akbar mashti",
+   "akbar mashti",
+   "persian ice cream",
+   "saffron ice cream",
+   "rose ice cream",
+   "is",
+   "safranis",
+   "iskrem",
+   "bastani nooni"
+  ]
+ },
+ {
+  "slug": "faloodeh",
+  "en": "Faloodeh (frozen rose-water noodle sorbet)",
+  "fa_latin": "Faloodeh shirazi",
+  "fa": "فالوده شیرازی",
+  "da": "Faloodeh – frossen sorbet med tynde risnudler og rosenvand",
+  "per100g": {
+   "kcal": 97,
+   "protein": 0.0,
+   "carbs": 24.5,
+   "fat": 0.0
+  },
+  "portion": {
+   "g": 100,
+   "label_en": "½ cup (label)",
+   "label_da": "½ kop (etiket)"
+  },
+  "method": "label",
+  "sources": [
+   {
+    "url": "https://world.openfoodfacts.org/product/0643333910037",
+    "what": "Product label (Open Food Facts): Faloodeh, Laleh",
+    "values": "94 kcal, P0, C24, F0, fibre 1 per 100 g; serving ½ cup = 100 g"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/0689076162210",
+    "what": "Product label (Open Food Facts): Faloodeh Shiraz Frozen Dessert",
+    "values": "100 kcal, P0, C25, F0 per 100 g (fibre 10 listed – looks wrong, ignored)"
+   }
+  ],
+  "notes": "Mean of 2 shop labels. Atwater 4×24.5 = 98 vs 97 OK. Lime juice is ~0 kcal; sour-cherry syrup poured on top is NOT included.",
+  "note_short": "From two shop labels. Syrup on top not included.",
+  "search_words": [
+   "faloodeh",
+   "paloodeh",
+   "falooda",
+   "faloude",
+   "faludeh",
+   "faloodeh shirazi",
+   "paloodeh shirazi",
+   "rose sorbet",
+   "sorbet",
+   "is"
+  ]
+ },
+ {
+  "slug": "zoolbia-bamieh",
+  "en": "Zoolbia & bamieh (fried dough sweets in syrup)",
+  "fa_latin": "Zoolbia va bamieh",
+  "fa": "زولبیا و بامیه",
+  "da": "Zoolbia og bamieh – friturestegt dej i sirup (ramadan-kager)",
+  "per100g": {
+   "kcal": 361,
+   "protein": 4.4,
+   "carbs": 51.7,
+   "fat": 16.3,
+   "fibre": 1.1
+  },
+  "portion": {
+   "g": 50,
+   "label_en": "a few pieces",
+   "label_da": "et par stykker"
+  },
+  "method": "database",
+  "sources": [
+   {
+    "url": "https://fdc.nal.usda.gov/food-details/2708035/nutrients",
+    "what": "USDA FNDDS 2708035 Sopaipilla with syrup or honey (fried dough soaked in syrup) - closest USDA match",
+    "values": "361 kcal, P 4.38, C 51.7, F 16.25, fibre 1.1 per 100 g"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/0684834003125",
+    "what": "Product label (Open Food Facts): 'Zoolbia bamieh', 14 oz pack (no brand listed) - NOT used: 5.5 g fat per 100 g is not believable for deep-fried dough",
+    "values": "330 kcal, P4.4, C65.9, F5.5, fibre 1.1 per 100 g"
+   }
+  ],
+  "notes": "Only one label found, no brand. Atwater 4×4.4+4×65.9+9×5.5+2×1.1 = 333 vs 330 OK. The fat (5.5 %) looks low for deep-fried dough; home-made or bakery-fresh pieces are probably higher (not calculated). Portion 50 g is an assumption (about 2-3 bamieh or 1 zoolbia), no sourced weight. | Replaced by reviewer: single OFF label (330 kcal, 5.5 g fat) rejected as implausible for deep-fried dough; USDA FNDDS 2708035 used instead. Atwater 4x4.4+4x51.7+9x16.3+2x1.1 = 373 vs 361 OK.",
+  "note_short": "Less sure: no Persian bakery publishes values, so this uses the closest USDA match (fried dough in syrup). A shop label said 330 kcal, but with too little fat for something deep-fried. Portion is a guess (about 3 small pieces).",
+  "search_words": [
+   "zoolbia",
+   "zulbia",
+   "zolbia",
+   "zulbiya",
+   "zoolbiya",
+   "bamieh",
+   "bamiyeh",
+   "bamie",
+   "bamiye",
+   "zoolbia bamieh",
+   "persian sweets",
+   "ramadan sweets",
+   "fried dough",
+   "syrup",
+   "kage",
+   "slik"
+  ]
+ }
+]

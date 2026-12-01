@@ -115,6 +115,17 @@ phone's data is tied to the web address and database name, so never rename those
   baghali polo, adas polo, lubia polo, abgoosht/dizi, halim, kotlet, kashk, olivieh salad, sholeh zard,
   faloodeh, bastani sonnati, zoolbia/bamieh, gaz, sohan, nan-e berenji, chai with nabat, sour cherry rice (albaloo polo),
   khoresh bademjan, khoresh karafs, gheymeh bademjan, kuku sibzamini, dolmeh, tahchin. Add a few each release; tell the owner which.
+  DONE in 0.12.1 (batch 2, `tools/foods/persian-research-2.json`, 17 dishes): khoresh bademjan, kashk-e bademjan, barbari,
+  sangak, lavash, taftoon (breads = averages of Open Food Facts labels from Iranian bakeries abroad; the Iranian bread
+  papers only measure contaminants), tahchin, baghali polo, adas polo, lubia polo, abgoosht/dizi, kotlet, salad olivieh,
+  sholeh zard, bastani sonnati, faloodeh, zoolbia & bamieh (single OFF label had 5.5 g fat: rejected; USDA FNDDS 2708035
+  fried dough with syrup used). STILL TO DO: gheymeh bademjan, albaloo polo, kuku sibzamini, gaz, nan-e berenji, sohan,
+  sabzi polo ba mahi, halim, kashk, dolmeh, khoresh karafs, chai with nabat (no recipe with amounts found yet).
+  Batches: `persian.py` reads every `persian-research*.json` (batch 1 first; a slug may not repeat) and sorts dishes into
+  sections (`kind`: kebab, stew, rice, side, bread, sweet) shown as headings in the Persian tab. The USDA tables used
+  for recipe maths were downloaded to the scratchpad (`fdc/`, `fdcl.py`, `calc.py`, `calc2.py`); they are NOT kept
+  between sessions: download FDC SR Legacy + FNDDS CSVs again if needed. Search word scoring (`wordsOf`) now splits on
+  any non-letter too (Unicode), so short Persian words like کتلت score.
 - **Small fixes 0.11.1 (owner said yes to the bug-check leftovers):** every delete asks first (`confirmBox`: weigh-in,
   food entry, routine, workout, activity, own food, own exercise). Week charts on Progress are full width, one under the
   other (day buttons ~40 px wide x 52+ px tall at 360 px; side by side they were ~15 px wide). Own exercises: the info sheet
@@ -241,7 +252,7 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.12.0)
+## The app (version 0.12.1)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.

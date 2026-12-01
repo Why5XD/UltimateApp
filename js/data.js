@@ -84,7 +84,7 @@ export async function loadData() {
   if (persian.items.length && !data.categories.some(c => c.key === 'persian')) data.categories.splice(1, 0, { key: 'persian', da: 'Persisk mad', en: 'Persian food' });
   for (const t of persian.items) {
     const f = { key: 'pe:' + t.id, en: t.en, da: t.da, niceEn: t.en, niceDa: t.da, group: 'Persian', common: true, everyday: true, persian: true,
-      cat: 'persian', icon: t.icon || '', n: t.n, portion: t.portion, kw: t.kw || '', method: t.method || '', sources: t.sources || [], note: t.note || '', rank: data.everyday.length,
+      cat: 'persian', kind: t.kind || 'side', icon: t.icon || '', n: t.n, portion: t.portion, kw: t.kw || '', method: t.method || '', sources: t.sources || [], note: t.note || '', rank: data.everyday.length,
       s: (t.en + ' | ' + t.da + ' | ' + (t.kw || '')).toLowerCase() };
     data.foods.push(f); data.foodByKey.set(f.key, f); data.everyday.push(f);
   }
@@ -172,7 +172,7 @@ export const portionLabel = f => (!f.portion ? '' : f.perPortion ? (settings.lan
 // Food search. Whole-word matches beat partial ones ("cola" should not find "chocolate"),
 // and foods whose name starts with the search word come first.
 const stem = w => (w.length > 3 && w.endsWith('s') ? w.slice(0, -1) : w);
-const wordsOf = s => s.toLowerCase().split(/[^a-z0-9æøåäöüé%]+/).filter(Boolean).map(stem);
+const wordsOf = s => s.toLowerCase().split(/[^\p{L}\p{N}%]+/u).filter(Boolean).map(stem);
 // everydayOnly: search only the short everyday list (and the user's own foods).
 export function searchFoods(q, limit = 60, everydayOnly = false, list = null) {
   const toks = q.toLowerCase().split(/[^\p{L}\p{N}%]+/u).filter(Boolean); // ignores commas and other punctuation

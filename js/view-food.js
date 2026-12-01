@@ -188,7 +188,9 @@ function searchSheet(meal, date) {
         add(list, mine.length ? mine.map(f => row(f)) : h('div', { class: 'empty' }, 'Foods you scan or type in from a label are kept here.'), createBtn());
       } else if (tab === 'persian') {
         const pe = data.everyday.filter(f => f.persian);
-        add(list, pe.length ? pe.map(f => row(f)) : h('div', { class: 'empty' }, 'Persian dishes could not be loaded. Check the internet once, then they stay on the phone.'),
+        const KINDS = [['kebab', 'Kebabs'], ['stew', 'Stews (khoresh)'], ['rice', 'Rice (polo)'], ['side', 'Starters & sides'], ['bread', 'Bread'], ['sweet', 'Sweets & drinks']];
+        add(list, pe.length ? KINDS.map(([k, title]) => { const fs = pe.filter(f => f.kind === k); return fs.length ? [h('h3', {}, title), fs.map(f => row(f))] : null; })
+          : h('div', { class: 'empty' }, 'Persian dishes could not be loaded. Check the internet once, then they stay on the phone.'),
           h('p', { class: 'muted small center' }, 'Per 100 g as eaten. Tap a dish: it opens on a normal portion. Sources are in Settings → About.'));
       } else {
         add(list, h('div', { class: 'chips scroll' }, data.categories.map(c => h('button', { class: 'chip' + (c.key === cat ? ' on' : ''), onclick: () => { cat = c.key; draw(); } }, da ? c.da : c.en))),
