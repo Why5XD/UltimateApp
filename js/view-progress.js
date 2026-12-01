@@ -4,7 +4,7 @@ import { h, add, db, fmt, num, today, addDays, parseIso, niceDate, settings, sav
 import { data } from './data.js';
 import { sheet, field, numInput, toast, header, card, spark, confirmBox } from './ui.js';
 import { refresh, openSettings, go, state } from './app.js';
-import { sportIcon, activityLabel, loadSportIcons } from './activity.js';
+import { sportIcon, activityLabel, loadSportIcons, dayBonus } from './activity.js';
 import { exerciseSheet } from './view-train.js';
 import { habitsMini } from './habits.js';
 
@@ -52,6 +52,8 @@ export async function progressView(root) {
   const volume = weekW.reduce((a, w) => a + workoutVolume(w).volume, 0);
   const trainedDays = new Set(weekW.map(w => w.date));
   const acts = (await db.all('activities')).filter(a => a.date >= week[0] && a.date <= week[6]), actDays = new Set(acts.map(a => a.date));
+  // the food budget of a day includes half of what was burned that day (same as on Food), so "over" uses that budget
+  const goalByDay = await Promise.all(week.map(async d => settings.kcal + ((await dayBonus(d)).bonus || 0)));
   const dayBtn = (d, kids, onclick, label) => h('button', { class: 'wkd' + (d === t ? ' on' : '') + (d > t ? ' future' : ''), 'aria-label': label, onclick }, kids, h('span', { class: 'lt' }, dayLetter(d)));
   // full width each (0.11.1): a day button is about as wide as a finger (was ~15 px side by side)
   add(root, h('div', { class: 'wkcards' },
@@ -60,7 +62,7 @@ export async function progressView(root) {
       h('div', { class: 'num mid' }, avg ? fmt(avg) : kcalByDay[week.indexOf(t)] ? fmt(kcalByDay[week.indexOf(t)]) : '–'),
       h('div', { class: 'muted small' }, avg ? `avg / day · goal ${fmt(settings.kcal)}` : kcalByDay[week.indexOf(t)] ? `today so far · goal ${fmt(settings.kcal)}` : 'nothing logged yet'),
       h('div', { class: 'wk' }, h('div', { class: 'goal', style: { top: (1 - settings.kcal / hi) * 56 + 'px' } }),
-        week.map((d, i) => dayBtn(d, h('span', { class: 'barbox' }, h('i', { class: (kcalByDay[i] > settings.kcal * 1.1 ? 'over' : ''), style: { height: Math.max(kcalByDay[i] ? 4 : 0, (kcalByDay[i] / hi) * 100) + '%' } })),
+        week.map((d, i) => dayBtn(d, h('span', { class: 'barbox' }, h('i', { class: (kcalByDay[i] > goalByDay[i] * 1.1 ? 'over' : ''), style: { height: Math.max(kcalByDay[i] ? 4 : 0, (kcalByDay[i] / hi) * 100) + '%' } })),
           () => { state.foodDate = d; go('food'); }, `${niceDate(d)}: ${fmt(kcalByDay[i])} kcal. Open this day's food.`)))),
     h('section', { class: 'card' },
       h('div', { class: 'lbl col' }, h('span', {}, 'Training'), h('small', {}, 'this week · tap a day')),
@@ -77,7 +79,9 @@ export async function progressView(root) {
     const hist = await exerciseHistory(id), ex = data.exById.get(id);
     if (!hist.length || !ex) continue;
     const weighted = hist.some(x => x.top > 0);
-    const all = hist.map(x => (weighted ? x.best : x.reps)), vals = all.slice(-10); // chart: last 10 sessions
+    // a bodyweight-only day of a weighted lift (dips without the belt) is not "can lift 0 kg"
+    const hs = weighted ? hist.filter(x => x.best > 0) : hist;
+    const all = hs.map(x => (weighted ? x.best : x.reps)), vals = all.slice(-10); // chart: last 10 sessions
     lifts.push({ ex, weighted, now: all[all.length - 1], best: Math.max(...all), first: all[0], vals });
   }
   add(root, card('Strength', 'latest · change since you started',

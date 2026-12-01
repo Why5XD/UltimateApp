@@ -134,7 +134,8 @@ export const customFoodRow = c => ({
 });
 // Same barcode written as 12 (UPC-A) or 13 (EAN-13) digits counts as the same product.
 export const sameCode = (a, b) => !!a && !!b && a.replace(/^0+/, '') === b.replace(/^0+/, '');
-export const findByBarcode = code => data.foods.find(f => f.custom && sameCode(f.barcode, code)) || null;
+// newest own copy first (a second "Numbers wrong?" copy must win over the first)
+export const findByBarcode = code => data.foods.filter(f => f.custom && sameCode(f.barcode, code)).sort((a, b) => b.id - a.id)[0] || null;
 
 /* ---------- Shop products (Open Food Facts, sold in Denmark; tools/foods/off_dk.py) ---------- */
 // Loaded after the app has opened (about 1-2 MB), then kept. Searched in their own list ("From the shops") so the
@@ -148,7 +149,7 @@ export function loadShop() {
       if (p.su != null) n.sugar = p.su; if (p.sf != null) n.satFat = p.sf; if (p.fi != null) n.fibre = p.fi; if (p.sa != null) n.salt = p.sa;
       const extra = [p.b, ...(p.st || [])].filter(Boolean).join(' ');
       return { key: 'o:' + p.c, en: p.n, da: p.n, brand: p.b || '', stores: p.st || [], group: 'Shop product', common: true, shop: true, barcode: p.c,
-        pack: p.pq || 0, portion: p.sq ? { da: '1 portion', en: '1 serving', g: p.sq } : null, n, kw: extra, s: (p.n + ' | ' + extra).toLowerCase() };
+        pack: p.pq || 0, portion: p.sq && p.sq < 400 ? { da: '1 portion', en: '1 serving', g: p.sq } : null /* 500 g crème fraîche is a pack, not a serving */, n, kw: extra, s: (p.n + ' | ' + extra).toLowerCase() };
     });
     for (const f of data.shop) if (!data.foodByKey.has(f.key)) data.foodByKey.set(f.key, f);
     data.shopByCode = new Map(data.shop.map(f => [f.barcode.replace(/^0+/, ''), f]));
@@ -287,12 +288,16 @@ export async function warmDrawings() {
   // "already downloaded?" key: changes when a drawing is added, renamed or replaced (DRAW_VERSION), not only the count
   let sum = 0; for (const u of urls) for (let i = 0; i < u.length; i++) sum = (sum * 31 + u.charCodeAt(i)) | 0;
   const key = `${DRAW_VERSION}:${urls.length}:${sum}`;
-  if (await db.kv('drawingsCached') === key) return;
+  // the marker lives in THIS browser (localStorage), not in the database: the database goes into backups, and a backup
+  // restored on a new phone / in the Android app must not claim that the drawings are already downloaded there
+  let mark = null; try { mark = localStorage.getItem('drawingsCached'); } catch { /* private mode: check the cache */ }
+  const cache = await caches.open('ua-drawings-' + DRAW_VERSION).catch(() => null);
+  if (!cache) return;
+  if (mark === key && (await cache.keys()).length >= urls.length) return;
   try {
-    const cache = await caches.open('ua-drawings-' + DRAW_VERSION);
     for (let i = 0; i < urls.length; i += 8) {
       await Promise.all(urls.slice(i, i + 8).map(async u => { if (!(await cache.match(u))) await cache.add(u); }));
     }
-    await db.setKv('drawingsCached', key);
+    try { localStorage.setItem('drawingsCached', key); } catch { /* fine: the cache check above still works */ }
   } catch { /* try again next launch */ }
 }

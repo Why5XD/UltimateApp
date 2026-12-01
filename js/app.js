@@ -1,7 +1,7 @@
 // App shell: start-up, navigation (Progress | Food | Train, Settings behind the gear), theme, rest timer, updates.
 import { h, $, db, today, loadSettings, saveSettings, settings, APP_VERSION } from './core.js';
 import { loadData, warmDrawings } from './data.js';
-import { toast } from './ui.js';
+import { toast, closeAllSheets } from './ui.js';
 import { progressView, onboarding, weighSheet } from './view-progress.js';
 import { foodView, openAddFood, openScan, relogSheet } from './view-food.js';
 import { trainView, startNext } from './view-train.js';
@@ -135,6 +135,7 @@ function registerSW() {
 
 /* ---------- Actions from the Android widgets (and #action=... links) ---------- */
 export async function runAction(a) {
+  closeAllSheets();
   switch (a) {
     case 'progress': case 'food': case 'train': return go(a);
     case 'add-food': state.foodDate = today(); await go('food'); return openAddFood();

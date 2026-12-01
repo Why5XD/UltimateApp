@@ -2,22 +2,31 @@
 import { h, $, fmt } from './core.js';
 
 // Android back button: closes the top sheet instead of leaving the app.
-// One spare history entry (the "guard") is kept while sheets are in use; we never call history.back()
-// ourselves, which keeps this free of timing problems.
+// One spare history entry (the "guard") is kept while sheets are open. When the last sheet is closed by a tap we go
+// back over the guard ourselves (skipPop ignores that one popstate); a sheet opened meanwhile pushes a fresh guard.
 const openSheets = [];
-let guard = false;
+let guard = false, skipPop = false;
 const arm = () => { if (!guard) { history.pushState({ guard: true }, ''); guard = true; } };
 window.addEventListener('popstate', () => {
+  if (skipPop) { skipPop = false; return; } // our own clean-up step below, not the user's Back
   guard = false;
   const top = openSheets.pop();
   if (top) { top(); if (openSheets.length) arm(); }
 });
 
+// Close every open sheet (a widget button opens its own screen; it must not stack on an old sheet).
+export function closeAllSheets() { while (openSheets.length) openSheets.pop()(); if (guard) { guard = false; skipPop = true; history.back(); } }
+
 export function sheet(title, build, opts = {}) {
   const wrap = h('div', { class: 'sheet-wrap' });
   let closed = false;
-  const shut = () => { if (closed) return; closed = true; wrap.classList.remove('open'); setTimeout(() => wrap.remove(), 180); opts.onClose && opts.onClose(); };
-  const close = () => { const i = openSheets.indexOf(shut); if (i >= 0) openSheets.splice(i, 1); shut(); };
+  const shut = () => { if (closed) return; closed = true; wrap.style.pointerEvents = 'none'; /* no taps while it slides away */ wrap.classList.remove('open'); setTimeout(() => wrap.remove(), 180); opts.onClose && opts.onClose(); };
+  const close = () => {
+    const i = openSheets.indexOf(shut); if (i >= 0) openSheets.splice(i, 1); shut();
+    // last sheet closed with ✕ / Save / the scrim: remove the spare history entry, so the next Back leaves the app
+    // instead of doing nothing (it was "used up" on an entry that no longer guards anything)
+    if (!openSheets.length && guard) { guard = false; skipPop = true; history.back(); }
+  };
   openSheets.push(shut);
   arm();
   const body = h('div', { class: 'sheet-body' });
@@ -58,12 +67,12 @@ export function popup(title, lines, btn = 'Done', icon = '') {
 
 export function confirmBox(text, yes = 'Delete') {
   return new Promise(res => {
-    const close = sheet('Confirm', (b, c) => {
+    const close = sheet('Confirm', (b, c) => { // closing with ✕ or Back counts as Cancel
       b.append(h('p', { class: 'lead' }, text),
         h('div', { class: 'row gap' },
-          h('button', { class: 'btn', onclick: () => { c(); res(false); } }, 'Cancel'),
-          h('button', { class: 'btn danger', onclick: () => { c(); res(true); } }, yes)));
-    });
+          h('button', { class: 'btn', onclick: () => { res(false); c(); } }, 'Cancel'),
+          h('button', { class: 'btn danger', onclick: () => { res(true); c(); } }, yes)));
+    }, { onClose: () => res(false) });
   });
 }
 

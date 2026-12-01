@@ -23,7 +23,8 @@ export async function widgetSnapshot() {
   const weights = (await db.all('weights')).sort((a, b) => a.date.localeCompare(b.date));
   const last = weights[weights.length - 1];
   const recent = weights.filter(w => w.date >= addDays(t, -28));
-  const base = recent.length > 1 ? recent[0] : weights[weights.length - 2];
+  // the widget labels the change "· 4 weeks", so only send one that really is over the last 4 weeks
+  const base = recent.length > 1 ? recent[0] : null;
   const change = last && base ? Math.round((last.kg - base.kg) * 10) / 10 : null;
 
   const all = await db.all('workouts');

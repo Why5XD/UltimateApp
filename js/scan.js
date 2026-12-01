@@ -237,12 +237,19 @@ export function foodForm({ rec = null, start = {}, barcode = '', note = '', onCa
     };
     Object.values(inputs).forEach(i => i.addEventListener('input', check));
 
+    let busy = false;
     const save = async () => {
       const name = nm.value.trim();
       if (!name) return toast('Give the food a name.', 'warn');
       if (!inputs.kcal.value.trim()) return toast('Type the energy (kcal) from the label.', 'warn');
+      if (busy) return; // double tap must not make two own foods
       const per100g = {};
       for (const [k] of LABEL) { const t = inputs[k].value.trim(); if (t !== '') per100g[k] = num(t); } // empty = "no data", not 0
+      if (Object.values(per100g).some(x => !(x >= 0))) return toast('Numbers can\'t be negative.', 'warn');
+      if (per100g.kcal > 900) return toast('More than 900 kcal per 100 g is not possible. Check the label (kcal, not kJ).', 'warn');
+      if (['protein', 'carbs', 'fat'].some(k => per100g[k] > 100)) return toast('Protein, carbs and fat can\'t be more than 100 g per 100 g.', 'warn');
+      if (num(pack.value) < 0) return toast('The package size can\'t be negative.', 'warn');
+      busy = true;
       const out = { ...(rec || {}), name, brand: br.value.trim(), per100g, pack: Math.round(num(pack.value)) || 0, barcode: v.barcode || '', icon };
       out.id = await db.put('customFoods', out);
       const row = customFoodRow(out);

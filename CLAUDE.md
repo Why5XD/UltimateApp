@@ -137,6 +137,24 @@ phone's data is tied to the web address and database name, so never rename those
   for recipe maths were downloaded to the scratchpad (`fdc/`, `fdcl.py`, `calc.py`, `calc2.py`); they are NOT kept
   between sessions: download FDC SR Legacy + FNDDS CSVs again if needed. Search word scoring (`wordsOf`) now splits on
   any non-letter too (Unicode), so short Persian words like کتلت score.
+- **Bug hunt 0.12.3 (owner: "run some debugs... find bugs... fix them"; 3 hunter agents Food / Train / Progress+shell,
+  every bug reproduced, then fixed and re-checked in t32):** double taps can't double-act (Add food, Log again, own-food
+  Save, Start workout — also refuses a 2nd running workout —, Finish workout; closing sheets ignore taps); confirmBox
+  resolves false when closed with ✕/Back (answer is given BEFORE closing); long one-word names never widen the page
+  (`.view` grid `minmax(0,1fr)`, `.row .grow` min-width 0, `.nm` overflow-wrap); missing macros show "–" (chain items:
+  only kcal); per-portion chips "½ portion / 1 item / 2 portions"; own food: no negatives, ≤ 900 kcal, ≤ 100 g macros;
+  deleting/editing an own food redraws the open list (`redraw` passed to amountSheet); a 2nd "Numbers wrong?" edits the
+  existing copy, findByBarcode takes the newest; shop servings ≥ 400 g ignored (a pack, not a serving; also off_dk.py);
+  future set changed via its pill shows its own numbers; kg/reps typos refused ("o5" was 0 kg); past workouts show the
+  renamed own exercise; 1-rep-max chart and Strength skip bodyweight days of weighted lifts; "See all" list closes after
+  a delete; removing a DONE set asks; week chart "over" uses the day's budget incl. earned kcal; sw.js install is
+  all-or-nothing (3 tries per file; a failed update keeps the old complete copy) and falls back to any cached copy;
+  drawings "downloaded" marker moved from IndexedDB kv (went into backups) to localStorage + cache count check;
+  IndexedDB onversionchange (reload) / onblocked (message); restored backups don't trigger "updated to"; Android Back:
+  closing the last sheet by tap removes the spare history entry (`skipPop`), widget actions close open sheets
+  (`closeAllSheets`); weight widget change only when it really spans 4 weeks; all chips/round buttons/seg buttons ≥ 44 px,
+  small labels ≥ 13.5 px. Persian tab: meal filter chips (All, Breakfast, Lunch & dinner, Starters & sides, Desserts,
+  Snacks & tea time, Drinks, Delicacies & festive), `meals` per dish from MEALS in persian.py (a dish can be in several).
 - **Small fixes 0.11.1 (owner said yes to the bug-check leftovers):** every delete asks first (`confirmBox`: weigh-in,
   food entry, routine, workout, activity, own food, own exercise). Week charts on Progress are full width, one under the
   other (day buttons ~40 px wide x 52+ px tall at 360 px; side by side they were ~15 px wide). Own exercises: the info sheet
@@ -263,7 +281,7 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.12.2)
+## The app (version 0.12.3)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.

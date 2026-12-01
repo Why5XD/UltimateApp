@@ -39,10 +39,15 @@ async function newItem(exId) {
   const sets = last ? last.map(s => ({ w: s.w, r: s.r, pw: s.w, pr: s.r, done: false })) : [1, 2, 3].map(() => ({ w: '', r: '', pw: '', pr: '', done: false }));
   return { exId, name: ex ? ex.name : 'Exercise', sets };
 }
+let starting = false; // a double tap on Start must not make two running workouts
 async function startWorkout(name, exIds = []) {
-  const w = { date: today(), start: Date.now(), name, items: [], finished: false };
-  for (const id of exIds) if (data.exById.has(id)) w.items.push(await newItem(id));
-  await save(w); refresh();
+  if (starting) return; starting = true;
+  try {
+    if ((await db.all('workouts')).some(x => !x.finished)) return refresh(); // one is already running: show it
+    const w = { date: today(), start: Date.now(), name, items: [], finished: false };
+    for (const id of exIds) if (data.exById.has(id)) w.items.push(await newItem(id));
+    await save(w); refresh();
+  } finally { starting = false; }
 }
 
 // The routine you have not done for the longest time is "next up".
@@ -89,7 +94,7 @@ export async function trainView(root) {
   const ordered = next ? [next, ...routines.filter(r => r !== next)] : routines;
   const recent = [...done.map(w => ({ kind: 'w', date: w.date, id: w.id, w })), ...acts.map(a => ({ kind: 'a', date: a.date, id: a.id, a }))]
     .sort((a, b) => b.date.localeCompare(a.date) || (b.kind === 'a' ? b.a.created || 0 : b.w.end || 0) - (a.kind === 'a' ? a.a.created || 0 : a.w.end || 0));
-  const recentRow = x => x.kind === 'w' ? historyRow(x.w) : h('button', { class: 'row tap', onclick: () => activityDetail(x.a, refresh) },
+  const recentRow = (x, closeList) => x.kind === 'w' ? historyRow(x.w, closeList) : h('button', { class: 'row tap', onclick: () => activityDetail(x.a, () => { closeList && closeList(); refresh(); }) },
     sportIcon(x.a.sport), h('div', { class: 'grow' }, h('div', { class: 'nm' }, sportById(x.a.sport).name), h('div', { class: 'muted small' }, `${niceDate(x.a.date)} · ${x.a.minutes} min${x.a.level ? ' · ' + x.a.level.toLowerCase() : ''}`)),
     h('b', { class: 'num kc burnt' }, `${fmt(x.a.kcal)} kcal`));
 
@@ -101,14 +106,14 @@ export async function trainView(root) {
     routines.length ? null : h('section', { class: 'card' }, h('p', { class: 'muted' }, 'A routine is a saved list of exercises, like "Legs" or "Push day". Make one and every workout starts with one tap, with your numbers from last time already filled in.')),
     h('div', { class: 'tiles' }, ordered.map(tile),
       h('button', { class: 'tile add-tile', onclick: () => routineSheet() }, h('span', { class: 'plus' }, '+'), 'New routine')),
-    recent.length ? card('Recent', null, recent.slice(0, 4).map(recentRow),
-      recent.length > 4 ? h('button', { class: 'link', onclick: () => sheet('All workouts & activities', b => add(b, recent.map(recentRow)), { full: true }) }, `See all ${recent.length} ›`) : null) : null,
+    recent.length ? card('Recent', null, recent.slice(0, 4).map(x => recentRow(x)),
+      recent.length > 4 ? h('button', { class: 'link', onclick: () => sheet('All workouts & activities', (b, closeList) => add(b, recent.map(x => recentRow(x, closeList))), { full: true }) }, `See all ${recent.length} ›`) : null) : null,
     h('button', { class: 'btn ghost block', onclick: () => pickExercise(null, { browse: true }) }, 'Browse exercises'));
 }
 
-function historyRow(w) {
+function historyRow(w, closeList) {
   const v = workoutVolume(w);
-  return h('button', { class: 'row tap', onclick: () => workoutSheet(w) },
+  return h('button', { class: 'row tap', onclick: () => workoutSheet(w, closeList) },
     sportIcon('gym'),
     h('div', { class: 'grow' }, h('div', { class: 'nm' }, w.name), h('div', { class: 'muted small' }, `${niceDate(w.date)} · ${v.sets} set${v.sets === 1 ? '' : 's'} · ${fmt(v.volume)} kg lifted`)),
     w.kcal ? h('b', { class: 'num kc burnt' }, `${fmt(w.kcal)} kcal`) : null);
@@ -121,7 +126,7 @@ const planOf = s => ({ w: s.pw !== undefined ? s.pw : s.w, r: s.pr !== undefined
 const setText = s => `${s.w === '' || s.w == null ? '–' : fmt(num(s.w), 1)} × ${s.r === '' || s.r == null ? '–' : s.r}`;
 const openIdx = w => w.items.map((it, i) => (it.sets.some(s => !s.done) ? i : -1)).filter(i => i >= 0);
 function planLine(it) {
-  const ps = it.sets.map(planOf), w0 = ps[0] ? ps[0].w : '', r0 = ps[0] ? ps[0].r : '';
+  const ps = it.sets.map(x => ({ w: x.w, r: x.r })), w0 = ps[0] ? ps[0].w : '', r0 = ps[0] ? ps[0].r : ''; // the sets as they are now (changed ones included)
   const same = ps.every(p => p.w === w0 && p.r === r0);
   if (!ps.length || (w0 === '' && r0 === '')) return `${it.sets.length} sets · no numbers yet`;
   return same ? `${ps.length} × ${r0 || '–'}${num(w0) ? ' · ' + fmt(num(w0), 1) + ' kg' : ''}` : ps.map(setText).join(', ');
@@ -137,6 +142,9 @@ function stepper(input, step, label) {
 // A set is saved only with sensible numbers: 0-500 kg (0 = bodyweight) and 1-100 whole reps. A typo like 10000 kg
 // would otherwise stay in Strength and Progress forever.
 function checkSet(kgText, repsText) {
+  const kt = String(kgText).trim().replace(',', '.'), rt = String(repsText).trim();
+  if (kt !== '' && !/^\d+(\.\d+)?$/.test(kt)) return { err: 'Type the weight as a number, for example 22.5' }; // "o5" must not become 0 kg
+  if (rt !== '' && !/^\d+$/.test(rt)) return { err: 'Reps are whole numbers, for example 8.' };
   const kg = num(kgText), r = num(repsText);
   if (String(kgText).trim() !== '' && !(kg >= 0 && kg <= 500)) return { err: 'Weight must be between 0 and 500 kg.' };
   if (!(r >= 1 && r <= 100)) return { err: r > 100 ? 'Reps must be 100 or fewer.' : 'How many reps? Use + or tap the number.' };
@@ -182,7 +190,7 @@ function activeView(root, w) {
       startRest(settings.rest); refresh();
     };
     const pills = h('div', { class: 'setpills' }, it.sets.map((x, i) => h('button', { class: 'setpill' + (x.done ? ' d' : i === si ? ' c' : ''), onclick: () => setSheet(w, it, i) },
-      h('b', {}, setText(x.done ? x : i === si ? { w: kg.value, r: reps.value } : planOf(x))), h('span', {}, x.done ? `set ${i + 1} ✓` : i === si ? `set ${i + 1} · now` : `set ${i + 1}`))));
+      h('b', {}, setText(x.done ? x : i === si ? { w: kg.value, r: reps.value } : x)), h('span', {}, x.done ? `set ${i + 1} ✓` : i === si ? `set ${i + 1} · now` : `set ${i + 1}`))));
     nowPill = pills.children[si] ? pills.children[si].querySelector('b') : null;
     add(root, h('section', { class: 'card now' },
       h('div', { class: 'row' }, h('span', { class: 'badge' }, 'Now'), h('span', { class: 'muted grow' }, `Set ${si + 1} of ${it.sets.length}`),
@@ -235,11 +243,11 @@ function exMenu(w, i) {
   sheet(ex.name, (b, close) => {
     const act = (label, fn, cls = '') => h('button', { class: 'menu-row ' + cls, onclick: async () => { close(); await fn(); } }, label);
     add(b, h('p', { class: 'muted' }, planLine(it)),
-      h('div', { class: 'setpills' }, it.sets.map((x, k) => h('button', { class: 'setpill' + (x.done ? ' d' : ''), onclick: () => { close(); setSheet(w, it, k); } }, h('b', {}, setText(x.done ? x : planOf(x))), h('span', {}, x.done ? `set ${k + 1} ✓` : `set ${k + 1}`)))),
+      h('div', { class: 'setpills' }, it.sets.map((x, k) => h('button', { class: 'setpill' + (x.done ? ' d' : ''), onclick: () => { close(); setSheet(w, it, k); } }, h('b', {}, setText(x)), h('span', {}, x.done ? `set ${k + 1} ✓` : `set ${k + 1}`)))),
       act('How to do it · muscles · animation', () => exerciseSheet(ex)),
       i !== w.cur && it.sets.some(s => !s.done) ? act('Do this exercise now', async () => { w.cur = i; await save(w); refresh(); }) : null,
       act('+ Add a set', async () => { const l = it.sets[it.sets.length - 1] || { w: '', r: '' }; const p = planOf(l); it.sets.push({ w: l.w, r: l.r, pw: p.w, pr: p.r, done: false }); await save(w); refresh(); }),
-      it.sets.length > 1 ? act('− Remove the last set', async () => { it.sets.pop(); await save(w); refresh(); }) : null,
+      it.sets.length > 1 ? act('− Remove the last set', async () => { const l = it.sets[it.sets.length - 1]; if (l.done && !(await confirmBox(`Set ${it.sets.length} is already done (${setText(l)}). Remove it?`, 'Remove'))) return; it.sets.pop(); await save(w); refresh(); }) : null,
       act('Remove from this workout', async () => { if (await confirmBox(`Remove ${ex.name} from this workout?`, 'Remove')) { w.items.splice(i, 1); w.cur = undefined; await save(w); refresh(); } }, 'danger-text'));
   });
 }
@@ -264,7 +272,13 @@ function setSheet(w, it, i) {
   });
 }
 
+let finishing = false;
 async function finish(w) {
+  if (finishing) return; // double tap = one celebration
+  finishing = true;
+  try { await finishNow(w); } finally { finishing = false; }
+}
+async function finishNow(w) {
   const { volume, sets } = workoutVolume(w);
   if (!sets) return toast('Do at least one set before finishing (tap Done after a set).', 'warn');
   const open = w.items.reduce((a, it) => a + it.sets.filter(s => !s.done).length, 0);
@@ -286,18 +300,18 @@ async function finish(w) {
   refresh();
 }
 
-function workoutSheet(w) {
+function workoutSheet(w, closeList) {
   sheet(w.name, (b, close) => {
     const v = workoutVolume(w);
     add(b, h('p', { class: 'muted' }, `${niceDate(w.date)} · ${v.sets} sets · ${fmt(v.volume)} kg lifted` + (w.kcal ? ` · ≈ ${fmt(w.kcal)} kcal burned (+${fmt(w.bonus)} to the food budget)` : '')),
       w.items.map(it => { const ex = exOf(it); return h('div', { class: 'row' },
         h('button', { class: 'thumb-btn', 'aria-label': `How to do ${ex.name}`, onclick: () => exerciseSheet(ex) }, thumb(ex)),
-        h('div', { class: 'grow' }, h('div', { class: 'nm' }, it.name), h('div', { class: 'muted small num' }, it.sets.map(s => `${fmt(num(s.w), 1)} × ${s.r}`).join(', ')))); }),
+        h('div', { class: 'grow' }, h('div', { class: 'nm' }, ex.name), h('div', { class: 'muted small num' }, it.sets.map(setText).join(', ')))); }),
       h('div', { class: 'row gap' },
         h('button', { class: 'btn ghost grow', onclick: async () => { await db.put('routines', { name: w.name, exIds: w.items.map(i => i.exId) }); close(); toast('Saved as a routine.'); refresh(); } }, 'Save as routine'),
         h('button', { class: 'btn danger', onclick: async () => {
           if (!(await confirmBox('Delete this workout? This cannot be undone.'))) return;
-          await db.del('workouts', w.id); close(); refresh();
+          await db.del('workouts', w.id); close(); closeList && closeList(); toast('Workout deleted'); refresh();
         } }, 'Delete')));
   });
 }
@@ -404,7 +418,7 @@ export function exerciseSheet(ex, changed) {
       musclesSection(ex),
       hist.length ? (hist.some(x => x.top > 0)
         ? h('div', {}, h('h3', {}, 'Your progress · estimated 1-rep max'),
-          lineChart(hist.map(x => ({ label: niceDate(x.date), y: x.best })), { unit: 'kg' }),
+          lineChart(hist.filter(x => x.top > 0).map(x => ({ label: niceDate(x.date), y: x.best })), { unit: 'kg' }), // a bodyweight day is not a 0 kg max
           h('div', { class: 'muted small' }, `Heaviest set: ${fmt(Math.max(...hist.map(x => x.top)), 1)} kg · logged ${hist.length} time${hist.length > 1 ? 's' : ''}`))
         : h('div', {}, h('h3', {}, 'Your progress · most reps in a set'),
           lineChart(hist.map(x => ({ label: niceDate(x.date), y: x.reps })), { unit: 'reps' }),

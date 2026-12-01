@@ -86,7 +86,7 @@ def keep(p):
     pq = num(p.get('product_quantity'))
     if pq and 5 <= pq <= 5000: row['pq'] = round(pq)            # package size in g/ml -> "1 package" button
     sq = num(p.get('serving_quantity'))
-    if sq and 5 <= sq <= 1000 and (not pq or sq < pq): row['sq'] = round(sq)
+    if sq and 5 <= sq < 400 and (not pq or sq < pq): row['sq'] = round(sq)  # 500 g crème fraîche is a pack, not a serving
     st = {STORES[t] for t in (p.get('stores_tags') or []) if t in STORES}
     # supermarket own brands: searching "Netto" or "Rema" should find them
     bl = (p.get('brands') or '').lower()

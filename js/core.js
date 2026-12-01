@@ -1,5 +1,5 @@
 // Shared helpers: DOM, dates, local database, settings, nutrition and training maths.
-export const APP_VERSION = '0.12.2';
+export const APP_VERSION = '0.12.3';
 // Must match DRAW_VERSION in sw.js: bump both when exercise drawing files change (new cache = phones re-download them).
 export const DRAW_VERSION = '3';
 
@@ -73,7 +73,13 @@ function open() {
       if (old < 2) d.createObjectStore('activities', { keyPath: 'id', autoIncrement: true }).createIndex('date', 'date'); // sports: running, basketball...
       if (old < 3) d.createObjectStore('habitLog', { keyPath: 'date' }); // { date, c: { water: 5, creatine: 1, <own id>: n } }
     };
-    rq.onsuccess = () => res(rq.result);
+    rq.onsuccess = () => {
+      // a newer version of the app opened in another tab wants to upgrade the database: let go and reload into it
+      rq.result.onversionchange = () => { rq.result.close(); location.reload(); };
+      res(rq.result);
+    };
+    // an older version is still open elsewhere (a Chrome tab + the installed app) and holds the database
+    rq.onblocked = () => { const b = document.querySelector('#boot p'); if (b) b.textContent = 'LifeStyle is updating. Close LifeStyle in your other Chrome tabs, then open it again.'; };
     rq.onerror = () => rej(rq.error);
   });
   return dbp;
@@ -116,7 +122,12 @@ export const db = {
         for (const s of STORES) {
           const os = tx.objectStore(s);
           os.clear();
-          for (const row of obj.stores[s] || []) os.put(row);
+          for (const row of obj.stores[s] || []) {
+            // a restored backup is not an app update: don't show "updated to version X" after the reload
+            if (s === 'kv' && row.key === 'settings' && row.value && typeof row.value === 'object') os.put({ ...row, value: { ...row.value, seenVersion: APP_VERSION } });
+            else if (s === 'kv' && row.key === 'drawingsCached') continue; // old per-phone marker (now in localStorage)
+            else os.put(row);
+          }
         }
       } catch { try { tx.abort(); } catch { /* already finished */ } } // all-or-nothing: the clears are undone too
     });
