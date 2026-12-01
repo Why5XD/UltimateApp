@@ -29,6 +29,12 @@ STORES = {  # OFF store tags -> short names that become search words
 }
 
 
+OWN_BRANDS = [('salling', ['Netto', 'Føtex', 'Bilka']), ('netto', ['Netto']), ('føtex', ['Føtex']), ('fotex', ['Føtex']),
+              ('bilka', ['Bilka']), ('rema', ['Rema 1000']), ('coop', ['Coop']), ('365', ['Coop']), ('änglamark', ['Coop']),
+              ('xtra', ['Coop']), ('lidl', ['Lidl']), ('lovbjerg', ['Løvbjerg']), ('løvbjerg', ['Løvbjerg'])]
+BRAND_FIX = {'rema1000': 'Rema 1000', 'salling': 'Salling', 'coop': 'Coop', 'kims': 'KiMs'}
+
+
 def get(page):
     q = urllib.parse.urlencode({'action': 'process', 'tagtype_0': 'countries', 'tag_contains_0': 'contains', 'tag_0': 'denmark',
                                 'json': 1, 'page_size': PAGE, 'page': page, 'sort_by': 'unique_scans_n', 'fields': FIELDS})
@@ -72,6 +78,7 @@ def keep(p):
     if abs(calc - kcal) > max(40, 0.25 * kcal): return None   # the label does not add up: typo somewhere
     row = {'c': code, 'n': name, 'k': round(kcal), 'p': round(pr, 1), 'cb': round(cb, 1), 'f': round(ft, 1)}
     b = clean_name((p.get('brands') or '').split(',')[0])
+    b = BRAND_FIX.get(re.sub(r'[^a-z0-9]', '', b.lower()), b)
     if b and b.lower() not in name.lower(): row['b'] = b[:30]
     for key, src in (('su', 'sugars_100g'), ('sf', 'saturated-fat_100g'), ('fi', 'fiber_100g'), ('sa', 'salt_100g')):
         v = num(n.get(src))
@@ -80,7 +87,12 @@ def keep(p):
     if pq and 5 <= pq <= 5000: row['pq'] = round(pq)            # package size in g/ml -> "1 package" button
     sq = num(p.get('serving_quantity'))
     if sq and 5 <= sq <= 1000 and (not pq or sq < pq): row['sq'] = round(sq)
-    st = sorted({STORES[t] for t in (p.get('stores_tags') or []) if t in STORES})
+    st = {STORES[t] for t in (p.get('stores_tags') or []) if t in STORES}
+    # supermarket own brands: searching "Netto" or "Rema" should find them
+    bl = (p.get('brands') or '').lower()
+    for word, shops in OWN_BRANDS:
+        if word in bl: st.update(shops)
+    st = sorted(st)
     if st: row['st'] = st
     return row
 
@@ -97,7 +109,7 @@ def from_dump(lines):
         if 'en:denmark' not in get_(r, 'countries_tags').split(','): continue
         yield {'code': get_(r, 'code'), 'product_name': get_(r, 'product_name'), 'brands': get_(r, 'brands'),
                'product_quantity': get_(r, 'product_quantity'), 'serving_quantity': get_(r, 'serving_quantity'),
-               'stores_tags': [t.strip() for t in (get_(r, 'stores_tags') or '').split(',') if t.strip()],
+               'stores_tags': [re.sub(r'[^a-z0-9æøå]+', '-', t.strip().lower()).strip('-') for t in (get_(r, 'stores_tags') or get_(r, 'stores') or '').split(',') if t.strip()],
                'unique_scans_n': get_(r, 'unique_scans_n'), 'nutriments': {k: get_(r, k) for k in nut if get_(r, k) != ''}}
 
 
