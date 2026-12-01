@@ -512,3 +512,13 @@ body.has-running #view { padding-bottom: calc(150px + env(safe-area-inset-bottom
 .hicon img { width: 32px; height: 32px; image-rendering: pixelated; }
 .hicon.on { border-color: var(--acc); }
 [data-style="logbook"] .htile, [data-style="logbook"] .hadd, [data-style="logbook"] .hicon { border-radius: 4px; }
+.hedit { min-height: 44px; min-width: 44px; padding: 0 4px; display: inline-flex; align-items: center; justify-content: flex-end; margin: -12px -4px -12px 0; }
+.hremove { min-height: 44px; padding: 0 6px; font-size: 13.5px; font-weight: 600; }
+.seg.wrap2 { flex-wrap: wrap; max-width: none; }
+.seg.wrap2 button { min-width: 64px; white-space: nowrap; }
+.seg.wrap2 .small-in.on { background: var(--card); border-radius: 11px; }
+.hrow .round.plus:disabled { opacity: .35; }
+/* narrow phones (320 px): the running workout's − [number] + row and routine pictures must fit */
+.numbox { flex: 0 1 150px; min-width: 0; }
+@media (max-width: 350px) { .stepper { gap: 8px; } .pm { width: 48px; height: 48px; font-size: 26px; } .tile-thumbs .thumb { width: 36px; height: 36px; } }
+.tile-thumbs { flex-wrap: wrap; min-width: 0; overflow: hidden; }

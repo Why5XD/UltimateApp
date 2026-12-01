@@ -6,7 +6,7 @@ import { progressView, onboarding, weighSheet } from './view-progress.js';
 import { foodView, openAddFood, openScan, relogSheet } from './view-food.js';
 import { trainView, startNext } from './view-train.js';
 import { native, pushWidgets, setBars } from './native.js';
-import { syncWidgetTaps } from './habits.js';
+import { syncWidgetTaps, activeHabits, habitsSheet } from './habits.js';
 import { settingsView } from './view-settings.js';
 
 export const state = { tab: 'progress', back: 'progress', foodDate: today() };
@@ -23,7 +23,10 @@ export function go(tab) { state.tab = tab; window.scrollTo(0, 0); return refresh
 export function openSettings() { if (state.tab !== 'settings') state.back = state.tab; return go('settings'); }
 export function closeSettings() { return go(state.back || 'progress'); }
 
+// The day can change while the app stays open and visible: Food then follows to the new day.
+let lastDay = today();
 async function render() {
+  if (today() !== lastDay) { if (state.foodDate === lastDay) state.foodDate = today(); lastDay = today(); }
   const y = window.scrollY;
   const root = h('div', { class: 'view' });
   root.fab = null; // a view can set a floating action button
@@ -120,7 +123,9 @@ function registerSW() {
       const nw = reg.installing;
       nw && nw.addEventListener('statechange', () => {
         if (nw.state === 'installed' && navigator.serviceWorker.controller) {
-          $('#toasts').append(h('button', { class: 'toast update', onclick: () => location.reload() }, 'A new version is ready. Tap to reload.'));
+          const up = h('button', { class: 'toast update', onclick: () => location.reload() }, 'A new version is ready. Tap to reload.');
+          $('#toasts').append(up);
+          setTimeout(() => up.remove(), 9000); // gone after a while (it loads by itself next time the app opens)
         }
       });
     });
@@ -136,7 +141,12 @@ export async function runAction(a) {
     case 'relog': state.foodDate = today(); await go('food'); return relogSheet();
     case 'weigh': await go('progress'); return weighSheet();
     case 'start-next': await go('train'); return startNext();
-    case 'habits': state.foodDate = today(); return go('food');
+    case 'habits': {
+      state.foodDate = today(); await go('food');
+      // widget tapped while nothing is switched on: open the setup straight away
+      if (!activeHabits().some(x => ['water', 'creatine', 'vitamins'].includes(x.id))) return habitsSheet();
+      return;
+    }
   }
 }
 window.lifestyleAction = a => { runAction(a).catch(e => console.error(e)); };
@@ -171,7 +181,6 @@ async function boot() {
   if (act) await runAction(act);
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   setTimeout(warmDrawings, 4000);
-  let lastDay = today();
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) return;
     if (today() !== lastDay) { if (state.foodDate === lastDay) state.foodDate = today(); lastDay = today(); }
@@ -180,5 +189,6 @@ async function boot() {
 }
 const fullHeight = window.innerHeight;
 window.addEventListener('resize', () => document.body.classList.toggle('typing', window.innerHeight < fullHeight * 0.75));
+setInterval(() => { if (today() !== lastDay && !document.hidden) refresh(); }, 60000); // past midnight with the app open
 console.info('LifeStyle', APP_VERSION);
 boot();

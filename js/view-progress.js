@@ -41,7 +41,7 @@ export async function progressView(root) {
       weights.length ? h('button', { class: 'btn ghost', onclick: () => weightList() }, 'History') : null)));
 
   // ----- water & supplements (small version; full version on Food)
-  const hm = await habitsMini(t);
+  const hm = await habitsMini();
   if (hm) add(root, hm);
 
   // ----- this week: calories + training (tap a day to see it)
@@ -76,14 +76,15 @@ export async function progressView(root) {
     const hist = await exerciseHistory(id), ex = data.exById.get(id);
     if (!hist.length || !ex) continue;
     const weighted = hist.some(x => x.top > 0);
-    const vals = hist.map(x => (weighted ? x.best : x.reps)).slice(-10);
-    lifts.push({ ex, weighted, now: vals[vals.length - 1], best: Math.max(...vals), first: vals[0], vals });
+    const all = hist.map(x => (weighted ? x.best : x.reps)), vals = all.slice(-10); // chart: last 10 sessions
+    lifts.push({ ex, weighted, now: all[all.length - 1], best: Math.max(...all), first: all[0], vals });
   }
-  add(root, card('Strength', lifts.some(l => l.weighted) ? 'best lift · growth since you started' : 'growth since you started',
+  add(root, card('Strength', 'latest · change since you started',
     lifts.length ? lifts.map(l => h('button', { class: 'row tap', onclick: () => exerciseSheet(l.ex) },
-      h('div', { class: 'grow' }, h('div', { class: 'nm' }, l.ex.name), h('div', { class: 'muted small' }, l.weighted ? `can lift about ${fmt(l.best, 1)} kg once` : `best: ${fmt(l.best)} reps`)),
+      h('div', { class: 'grow' }, h('div', { class: 'nm' }, l.ex.name), h('div', { class: 'muted small' }, (l.weighted ? `can lift about ${fmt(l.now, 1)} kg once` : `latest: ${fmt(l.now)} reps`) + (l.best > l.now ? ` · best ${fmt(l.best, l.weighted ? 1 : 0)}` : ''))),
       spark(l.vals, { w: 90, hgt: 30, fill: false, cls: 'mini' }),
-      l.best > l.first ? h('div', { class: 'delta up good' }, `+${fmt(l.best - l.first, l.weighted ? 1 : 0)} ${l.weighted ? 'kg' : 'reps'}`) : h('div', { class: 'delta flat' }, '±0')))
+      (() => { const dl = l.now - l.first, u = l.weighted ? 'kg' : 'reps', dp = l.weighted ? 1 : 0;
+        return Math.abs(dl) < (l.weighted ? 0.05 : 0.5) ? h('div', { class: 'delta flat' }, '±0') : dl > 0 ? h('div', { class: 'delta up good' }, `+${fmt(dl, dp)} ${u}`) : h('div', { class: 'delta up' }, `−${fmt(-dl, dp)} ${u}`); })()))
       : h('p', { class: 'muted' }, 'Finish a workout and your strongest lifts show up here, with how much they have grown.')));
 }
 
@@ -150,11 +151,11 @@ export function onboarding() {
 async function trainingDay(d) {
   await loadSportIcons();
   const ws = (await db.by('workouts', 'date', d)).filter(w => w.finished), as = await db.by('activities', 'date', d);
-  sheet(niceDate(d), b => add(b,
+  sheet(niceDate(d), (b, close) => add(b,
     !ws.length && !as.length ? h('p', { class: 'muted' }, d > today() ? 'This day has not come yet.' : 'No training this day.') : null,
     ws.map(w => { const v = workoutVolume(w); return h('div', { class: 'row' }, sportIcon('gym'),
       h('div', { class: 'grow' }, h('div', { class: 'nm' }, w.name), h('div', { class: 'muted small' }, `${v.sets} set${v.sets === 1 ? '' : 's'} · ${fmt(v.volume)} kg lifted` + (w.end ? ` · ${Math.max(1, Math.round((w.end - w.start) / 60000))} min` : ''))),
       w.kcal ? h('b', { class: 'num kc burnt' }, `${fmt(w.kcal)} kcal`) : null); }),
     as.map(a => h('div', { class: 'row' }, sportIcon(a.sport), h('div', { class: 'grow' }, h('div', { class: 'nm' }, activityLabel(a))), h('b', { class: 'num kc burnt' }, `${fmt(a.kcal)} kcal`))),
-    h('button', { class: 'btn ghost block', onclick: () => { state.foodDate = d; go('food'); } }, 'See the food for this day ›')));
+    h('button', { class: 'btn ghost block', onclick: () => { close(); state.foodDate = d; go('food'); } }, 'See the food for this day ›')));
 }

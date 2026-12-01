@@ -65,10 +65,20 @@ phone's data is tied to the web address and database name, so never rename those
   Cute 16x16 pixel art with faces: `tools/habit-icons/build.py` → `data/habit-icons.json` (glass has a "fill" char that
   fills with water by level) + widget PNGs `android/res/drawable-nodpi/h_*.png`. Code: `js/habits.js`; counts per day
   in IndexedDB store `habitLog` {date, c:{id:n}} (DB_VERSION 3); definitions in `settings.habits`.
-  Android widget "Water & supplements" (app 1.2, versionCode 3): water / creatine / vitamins only; a tap logs on the
+  Android widget "Water & supplements" (app 1.2+, versionCode 3+): water / creatine / vitamins only; a tap logs on the
   phone without opening the app (prefs "taps" {date:{id:change}}; water +1, supplements +1 until the goal, then back
   to 0); the page collects them with `LifeStyleNative.takeHabitTaps()` at start and when the app comes back
-  (`syncWidgetTaps`). Snapshot field `habits` [{id,name,n,goal,ml}]. Widget title tap → action `habits` (Food).
+  (`syncWidgetTaps`). Snapshot field `habits` [{id,name,n,goal,ml}]. Widget title tap → action `habits` (Food; opens
+  the setup sheet when nothing is switched on).
+  Bug hunt 0.10.1 (3 checker agents): every count change goes through ONE queue in js/habits.js (`change()`: read,
+  decide, save in order; quick taps never use an old count); Progress tiles always use today() at tap time; app 1.3
+  (versionCode 4): two-step widget sync `peekHabitTaps()` + `ackHabitTaps(date,id,n)` (acked taps move to "taken",
+  still counted until the next snapshot clears it), midnight redraw (AlarmManager, inexact), tap redraws only this
+  widget, short labels ("3 / 8", "Tap", "✓ Done"), lighter tiles in dark mode, per-widget fallback layout,
+  `onRenderProcessGone` → recreate(). Whole app: backup import checks the file first and is all-or-nothing (a
+  damaged file never wipes data); set numbers 0-500 kg and 1-100 whole reps; one toast at a time; Food follows to
+  the new day after midnight even when the app stays open; Strength shows the latest lift with a +/− change;
+  offline drawings fall back instead of a broken box; 320 px running workout fits.
 - **Progress week charts (0.9.2):** Calories + Training show THIS week Monday→Sunday (owner: Monday on the left); every
   day is a button (Calories → Food on that day, Training → that day's workouts/activities). Food has ‹ Today › centred on top.
 - **Food search:** shows a short "everyday foods" list by default (what Danes normally buy), with an
@@ -192,7 +202,7 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.10.0)
+## The app (version 0.10.1)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.
@@ -220,8 +230,8 @@ About, hidden inside the app); data moved over once with Export/Import backup (W
 - Build: `android/build.sh` (no Gradle; aapt2/javac/d8/apksigner). SDK at `$ANDROID_SDK` (default
   `/home/user/android-sdk`, NOT kept between sessions: install cmdline-tools then
   `sdkmanager "platforms;android-34" "build-tools;34.0.0"`; needs a JDK 17+). Java 8 syntax only (no lambdas).
-- Android app version is 1.2 (versionCode 3: water & supplements widget; 2 = camera permission for the scanner +
-  download links open the browser). `NATIVE_LATEST` in `js/native.js` = latest versionCode; older apps get an "Update the Android app"
+- Android app version is 1.3 (versionCode 4: widget fixes; 3 = water & supplements widget; 2 = camera permission
+  for the scanner + download links open the browser). `NATIVE_LATEST` in `js/native.js` = latest versionCode; older apps get an "Update the Android app"
   button in Settings → About (links to github.com/.../raw/main/download/LifeStyle.apk, opens in the browser).
 - Widget/native changes need a new APK: bump `versionCode` in `android/version.properties`, run build.sh,
   commit `download/LifeStyle.apk`, and tell the owner to download + install it over the old one.

@@ -1,5 +1,5 @@
 // Shared helpers: DOM, dates, local database, settings, nutrition and training maths.
-export const APP_VERSION = '0.10.0';
+export const APP_VERSION = '0.10.1';
 // Must match DRAW_VERSION in sw.js: bump both when exercise drawing files change (new cache = phones re-download them).
 export const DRAW_VERSION = '3';
 
@@ -95,15 +95,30 @@ export const db = {
   },
   async importAll(obj) {
     if (!obj || !BACKUP_APPS.includes(obj.app) || !obj.stores) throw new Error('This is not a LifeStyle backup file.');
+    // Check the whole file BEFORE anything is cleared: a damaged backup must never wipe the phone's data.
+    const KEYED = { kv: 'key', weights: 'date', habitLog: 'date' };
+    const bad = new Error('This backup file is damaged, so nothing was changed. Your data on this phone is untouched.');
+    for (const s of STORES) {
+      const rows = obj.stores[s];
+      if (rows === undefined) continue; // older backups lack newer stores
+      if (!Array.isArray(rows)) throw bad;
+      for (const row of rows) {
+        if (!row || typeof row !== 'object' || Array.isArray(row)) throw bad;
+        if (KEYED[s] && (typeof row[KEYED[s]] !== 'string' || !row[KEYED[s]])) throw bad;
+        if (!KEYED[s] && row.id !== undefined && !(Number.isFinite(row.id) || typeof row.id === 'string')) throw bad;
+      }
+    }
     const d = await open();
     await new Promise((res, rej) => {
       const tx = d.transaction(STORES, 'readwrite');
-      for (const s of STORES) {
-        const os = tx.objectStore(s);
-        os.clear();
-        for (const row of obj.stores[s] || []) os.put(row);
-      }
-      tx.oncomplete = res; tx.onerror = () => rej(tx.error);
+      tx.oncomplete = res; tx.onerror = () => rej(bad); tx.onabort = () => rej(bad);
+      try {
+        for (const s of STORES) {
+          const os = tx.objectStore(s);
+          os.clear();
+          for (const row of obj.stores[s] || []) os.put(row);
+        }
+      } catch { try { tx.abort(); } catch { /* already finished */ } } // all-or-nothing: the clears are undone too
     });
   },
 };

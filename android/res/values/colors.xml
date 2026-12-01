@@ -6,6 +6,7 @@
     <color name="w_ink">#16181D</color>
     <color name="w_dim">#6B7180</color>
     <color name="w_chip">#EEF0F5</color>
+    <color name="w_htile">#EEF0F5</color>
     <color name="w_acc">#5B5BF0</color>
     <color name="w_good">#0F9D63</color>
     <color name="w_warn">#E5484D</color>

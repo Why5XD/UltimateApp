@@ -18,12 +18,16 @@ const reduceMotion = () => window.matchMedia && window.matchMedia('(prefers-redu
 // Tap to pause. With "reduce motion" switched on in the phone settings, both positions show side by side.
 function animation(ex, { small = false } = {}) {
   if (ex.drawings.length < 2) return null;
-  if (reduceMotion() && !small) return h('div', { class: 'draw-pair' }, ex.drawings.map((d, i) => h('figure', {}, h('img', { class: 'draw', src: d, alt: `${ex.name}, position ${i + 1}` }), h('figcaption', {}, `Position ${i + 1}`))));
+  if (reduceMotion() && !small) { const pair = h('div', { class: 'draw-pair' }, ex.drawings.map((d, i) => h('figure', {}, h('img', { class: 'draw', src: d, alt: `${ex.name}, position ${i + 1}`, onerror: () => pair.remove() }), h('figcaption', {}, `Position ${i + 1}`)))); return pair; }
   const box = h('div', { class: 'anim' + (small ? ' small' : ''), role: 'img', 'aria-label': `${ex.name}, animated between its two positions` },
     h('img', { class: 'draw a', src: ex.drawings[0], alt: '' }),
     h('img', { class: 'draw b', src: ex.drawings[1], alt: '' }),
     small ? null : h('div', { class: 'paused-tag' }, 'Paused · tap to play'));
   if (!small) box.addEventListener('click', () => box.classList.toggle('paused'));
+  // drawing not downloaded yet (offline): the small one becomes the thumbnail (muscle picture), the big one disappears
+  // (the "Muscles worked" picture is right below it)
+  let gone = false;
+  box.querySelectorAll('img').forEach(im => im.addEventListener('error', () => { if (gone) return; gone = true; if (small) box.replaceWith(thumb(ex)); else box.remove(); }));
   return box;
 }
 const muscles = ex => ex.primary.map(m => MUSCLE_LABEL[m] || m).join(', ') || 'General';
@@ -130,6 +134,14 @@ function stepper(input, step, label) {
     h('label', { class: 'numbox' }, input, h('span', {}, label)),
     h('button', { class: 'pm', 'aria-label': `${label} plus ${step}`, onclick: () => bump(step) }, '+'));
 }
+// A set is saved only with sensible numbers: 0-500 kg (0 = bodyweight) and 1-100 whole reps. A typo like 10000 kg
+// would otherwise stay in Strength and Progress forever.
+function checkSet(kgText, repsText) {
+  const kg = num(kgText), r = num(repsText);
+  if (String(kgText).trim() !== '' && !(kg >= 0 && kg <= 500)) return { err: 'Weight must be between 0 and 500 kg.' };
+  if (!(r >= 1 && r <= 100)) return { err: r > 100 ? 'Reps must be 100 or fewer.' : 'How many reps? Use + or tap the number.' };
+  return { w: String(kgText).trim() === '' ? '' : String(Math.round(kg * 100) / 100), r: String(Math.round(r)) };
+}
 const kgStep = ex => (ex.equipment === 'Dumbbell' || ex.equipment === 'Kettlebell' ? 1 : 2.5);
 
 function activeView(root, w) {
@@ -137,7 +149,13 @@ function activeView(root, w) {
   const doneSets = w.items.reduce((a, it) => a + it.sets.filter(s => s.done).length, 0), allSets = w.items.reduce((a, it) => a + it.sets.length, 0);
   const open = openIdx(w);
   if (w.cur === undefined || !open.includes(w.cur)) w.cur = open.length ? open[0] : -1;
-  add(root, header(w.name, `● ${mins} min · ${doneSets} of ${allSets} sets done`));
+  const hd = header(w.name, `● ${mins} min · ${doneSets} of ${allSets} sets done`);
+  add(root, hd);
+  const tick = setInterval(() => {
+    const eb = hd.querySelector('.eyebrow');
+    if (!eb || !document.body.contains(hd)) return clearInterval(tick);
+    eb.textContent = `● ${Math.max(0, Math.round((Date.now() - w.start) / 60000))} min · ${doneSets} of ${allSets} sets done`;
+  }, 30000);
 
   if (w.cur >= 0) {
     const it = w.items[w.cur], ex = exOf(it), si = it.sets.findIndex(s => !s.done), s = it.sets[si], plan = planOf(s);
@@ -145,12 +163,15 @@ function activeView(root, w) {
     const reps = numInput(s.r, { 'aria-label': 'Reps', inputMode: 'numeric', placeholder: '0', class: 'big-in' });
     const doneBtn = h('button', { class: 'btn good block xl' });
     const label = () => { const same = String(num(kg.value)) === String(num(plan.w)) && String(num(reps.value)) === String(num(plan.r)) && plan.r !== ''; doneBtn.textContent = same ? '✓  Done · as planned' : `✓  Done · set ${si + 1}`; };
-    kg.addEventListener('input', () => { s.w = kg.value; save(w); label(); });
-    reps.addEventListener('input', () => { s.r = reps.value; save(w); label(); });
+    let nowPill = null;
+    const pillNow = () => { if (nowPill) nowPill.textContent = setText({ w: kg.value, r: reps.value }); };
+    kg.addEventListener('input', () => { s.w = kg.value; save(w); label(); pillNow(); });
+    reps.addEventListener('input', () => { s.r = reps.value; save(w); label(); pillNow(); });
     label();
     doneBtn.onclick = async () => {
-      if (!num(reps.value)) return toast('How many reps? Use + or tap the number.', 'warn');
-      s.w = kg.value; s.r = reps.value; s.done = true;
+      const ck = checkSet(kg.value, reps.value);
+      if (ck.err) return toast(ck.err, 'warn');
+      s.w = ck.w; s.r = ck.r; s.done = true;
       // no numbers yet for the next set (first time doing this exercise): carry this set's numbers over
       const nx = it.sets.find(x => !x.done);
       if (nx) { if (nx.w === '' || nx.w == null) nx.w = s.w; if (nx.r === '' || nx.r == null) nx.r = s.r; }
@@ -162,6 +183,7 @@ function activeView(root, w) {
     };
     const pills = h('div', { class: 'setpills' }, it.sets.map((x, i) => h('button', { class: 'setpill' + (x.done ? ' d' : i === si ? ' c' : ''), onclick: () => setSheet(w, it, i) },
       h('b', {}, setText(x.done ? x : i === si ? { w: kg.value, r: reps.value } : planOf(x))), h('span', {}, x.done ? `set ${i + 1} ✓` : i === si ? `set ${i + 1} · now` : `set ${i + 1}`))));
+    nowPill = pills.children[si] ? pills.children[si].querySelector('b') : null;
     add(root, h('section', { class: 'card now' },
       h('div', { class: 'row' }, h('span', { class: 'badge' }, 'Now'), h('span', { class: 'muted grow' }, `Set ${si + 1} of ${it.sets.length}`),
         h('button', { class: 'round small', 'aria-label': `More for ${ex.name}`, onclick: () => exMenu(w, w.cur) }, '⋯')),
@@ -232,7 +254,12 @@ function setSheet(w, it, i) {
       stepper(kg, kgStep(ex), 'kg'), stepper(reps, 1, 'reps'),
       h('div', { class: 'row gap' },
         s.done ? h('button', { class: 'btn ghost', onclick: async () => { s.done = false; w.cur = w.items.indexOf(it); await save(w); close(); refresh(); } }, 'Not done') : null,
-        h('button', { class: 'btn primary grow', onclick: async () => { s.w = kg.value; s.r = reps.value; await save(w); close(); refresh(); } }, 'Save')));
+        h('button', { class: 'btn primary grow', onclick: async () => {
+          const ck = checkSet(kg.value, reps.value);
+          if (ck.err && (s.done || reps.value.trim() !== '')) return toast(ck.err, 'warn');
+          if (ck.err) { s.w = kg.value; s.r = reps.value; } else { s.w = ck.w; s.r = ck.r; } // an unfinished plan may stay empty
+          await save(w); close(); refresh();
+        } }, 'Save')));
     setTimeout(() => { kg.focus(); kg.select(); }, 250);
   });
 }
@@ -353,7 +380,7 @@ export function exerciseSheet(ex) {
     add(b,
       h('h2', { class: 'ex-title' }, ex.name),
       h('div', { class: 'muted' }, `${ex.equipment}`),
-      animation(ex) || (ex.drawings.length ? h('div', { class: 'draw-pair one' }, h('figure', {}, h('img', { class: 'draw', src: ex.drawings[0], alt: ex.name }))) : null),
+      animation(ex) || (ex.drawings.length ? (() => { const one = h('div', { class: 'draw-pair one' }, h('figure', {}, h('img', { class: 'draw', src: ex.drawings[0], alt: ex.name, onerror: () => one.remove() }))); return one; })() : null),
       musclesSection(ex),
       hist.length ? (hist.some(x => x.top > 0)
         ? h('div', {}, h('h3', {}, 'Your progress · estimated 1-rep max'),

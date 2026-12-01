@@ -7,8 +7,8 @@ import { activeHabits, habitDay } from './habits.js';
 
 export const native = typeof window !== 'undefined' && window.LifeStyleNative ? window.LifeStyleNative : null;
 // Newest Android app version (android/version.properties versionCode). 2 = camera for the barcode scanner,
-// 3 = water & supplements widget.
-export const NATIVE_LATEST = 3;
+// 3 = water & supplements widget, 4 = widget fixes (taps confirmed one by one, midnight refresh).
+export const NATIVE_LATEST = 4;
 export const nativeVersion = () => { try { return native && native.version ? native.version() : 0; } catch { return 0; } };
 // Opens in the phone's browser even from app version 1 (which can't download files itself).
 export const APK_URL = 'https://github.com/Why5XD/UltimateApp/raw/main/download/LifeStyle.apk';

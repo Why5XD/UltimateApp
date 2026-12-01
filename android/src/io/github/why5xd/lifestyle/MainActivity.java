@@ -80,6 +80,13 @@ public class MainActivity extends Activity {
             public void onPageFinished(WebView view, String url) { pageReady = true; }
 
             @Override
+            public boolean onRenderProcessGone(WebView view, android.webkit.RenderProcessGoneDetail detail) {
+                // Android stopped the page in the background to free memory: start the screen again instead of crashing
+                recreate();
+                return true;
+            }
+
+            @Override
             public void onReceivedError(WebView view, WebResourceRequest req, WebResourceError err) {
                 if (req.isForMainFrame()) {
                     view.loadDataWithBaseURL(null,
@@ -194,11 +201,19 @@ public class MainActivity extends Activity {
     /** Methods the web page can call as window.LifeStyleNative.xxx(...). They run on a background thread. */
     class Bridge {
         @JavascriptInterface
-        public int version() { return 3; } // keep in sync with NATIVE_LATEST in js/native.js
+        public int version() { return 4; } // keep in sync with NATIVE_LATEST in js/native.js
 
         /** Taps made on the water & supplements widget since the app last asked ({date:{id:change}}); clears them. */
         @JavascriptInterface
         public String takeHabitTaps() { return Widgets.takeTaps(MainActivity.this); }
+
+        /** Taps made on the widget that the app has not saved yet ({date:{id:change}}); does not clear them. */
+        @JavascriptInterface
+        public String peekHabitTaps() { return Widgets.peekTaps(MainActivity.this); }
+
+        /** The app has saved this change from the widget. */
+        @JavascriptInterface
+        public void ackHabitTaps(String date, String id, int change) { Widgets.ackTap(MainActivity.this, date, id, change); }
 
         @JavascriptInterface
         public void updateWidgets(String json) {

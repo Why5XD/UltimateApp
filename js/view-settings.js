@@ -9,7 +9,8 @@ import { habitsSheet, activeHabits } from './habits.js';
 
 export async function settingsView(root) {
   const persisted = navigator.storage && navigator.storage.persisted ? await navigator.storage.persisted() : false;
-  const mk = key => numInput(settings[key], { onchange: async e => { const v = Math.round(num(e.target.value)); if (v > 0) { await saveSettings({ [key]: v }); toast('Saved'); } else e.target.value = settings[key]; } });
+  const MAX = { kcal: 10000, protein: 1000, carbs: 1500, fat: 1000, rest: 900 };
+  const mk = key => numInput(settings[key], { onchange: async e => { const v = Math.round(num(e.target.value)); if (v > 0 && v <= (MAX[key] || 10000)) { await saveSettings({ [key]: v }); e.target.value = v; toast('Saved'); } else { e.target.value = settings[key]; toast(`Use a number from 1 to ${MAX[key] || 10000}`, 'warn'); } } });
   const lang = h('select', { onchange: async e => { await saveSettings({ lang: e.target.value }); toast('Saved'); } }, [['en', 'English'], ['da', 'Dansk']].map(([v, l]) => h('option', { value: v, selected: settings.lang === v }, l)));
   const rare = h('input', { type: 'checkbox', checked: settings.showRare, onchange: async e => { await saveSettings({ showRare: e.target.checked }); } });
   const file = h('input', { type: 'file', accept: 'application/json,.json', hidden: true, onchange: async e => {

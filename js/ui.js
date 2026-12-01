@@ -33,6 +33,8 @@ export function sheet(title, build, opts = {}) {
 
 // action: optional { label, fn } button inside the message (e.g. Undo); such messages stay longer.
 export function toast(msg, kind = '', action = null) {
+  // one message at a time (a new one replaces the old), so they never pile up over the screen
+  document.querySelectorAll('#toasts .toast:not(.update)').forEach(x => x.remove());
   const t = h('div', { class: 'toast ' + kind + (action ? ' has-action' : ''), role: 'status' }, h('span', {}, msg),
     action ? h('button', { class: 'toast-act', onclick: () => { t.remove(); action.fn(); } }, action.label) : null);
   $('#toasts').append(t);

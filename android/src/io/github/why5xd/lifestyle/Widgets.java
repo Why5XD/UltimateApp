@@ -35,8 +35,9 @@ final class Widgets {
         CaloriesWidget.class, MacrosWidget.class, QuickWidget.class, NextWorkoutWidget.class, WeightWidget.class, WeekWidget.class, HabitsWidget.class };
     private static final String PREFS = "widgets", KEY = "snapshot";
 
-    static void save(Context ctx, String json) {
-        ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY, json).apply();
+    static synchronized void save(Context ctx, String json) {
+        // the new snapshot already contains the widget taps the app has saved, so they no longer count separately
+        ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY, json).putString(TAKEN, "{}").commit();
     }
 
     private static JSONObject load(Context ctx) {
@@ -46,13 +47,32 @@ final class Widgets {
 
     static void updateAll(Context ctx) {
         AppWidgetManager m = AppWidgetManager.getInstance(ctx);
-        for (int type = 0; type < PROVIDERS.length; type++) {
-            int[] ids = m.getAppWidgetIds(new ComponentName(ctx, PROVIDERS[type]));
-            if (ids.length > 0) update(ctx, m, ids, type);
-        }
+        for (int type = 0; type < PROVIDERS.length; type++) updateType(ctx, m, type);
+        scheduleMidnight(ctx);
     }
 
-    static void update(Context ctx, AppWidgetManager m, int[] ids, int type) {
+    static void updateType(Context ctx, AppWidgetManager m, int type) {
+        int[] ids = m.getAppWidgetIds(new ComponentName(ctx, PROVIDERS[type]));
+        if (ids.length > 0) update(ctx, m, ids, type);
+    }
+
+    /** Redraw just after midnight so yesterday's numbers (water, ticks, calories) don't stay on the home screen. */
+    static void scheduleMidnight(Context ctx) {
+        try {
+            java.util.Calendar c = java.util.Calendar.getInstance();
+            c.add(java.util.Calendar.DAY_OF_YEAR, 1);
+            c.set(java.util.Calendar.HOUR_OF_DAY, 0); c.set(java.util.Calendar.MINUTE, 1); c.set(java.util.Calendar.SECOND, 0);
+            Intent i = new Intent(ctx, HabitsWidget.class).setAction(HabitsWidget.REFRESH);
+            PendingIntent p = PendingIntent.getBroadcast(ctx, 7001, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+            android.app.AlarmManager am = (android.app.AlarmManager) ctx.getSystemService(Context.ALARM_SERVICE);
+            if (am != null) am.set(android.app.AlarmManager.RTC, c.getTimeInMillis(), p); // not exact: no permission needed
+        } catch (Exception ignored) { }
+    }
+
+    private static final int[] LAYOUTS = { R.layout.w_calories, R.layout.w_macros, R.layout.w_quick, R.layout.w_next, R.layout.w_weight, R.layout.w_week, R.layout.w_habits };
+    private static final String[] TAP_ACTION = { "food", "food", "add-food", "train", "progress", "progress", "habits" };
+
+    static synchronized void update(Context ctx, AppWidgetManager m, int[] ids, int type) {
         JSONObject s = load(ctx);
         RemoteViews v;
         try {
@@ -66,7 +86,9 @@ final class Widgets {
                 default: v = week(ctx, s); break;
             }
         } catch (Exception e) {
-            v = new RemoteViews(ctx.getPackageName(), R.layout.w_calories);
+            // a drawing problem shows this widget's own empty layout (never another widget) and still opens the app
+            v = new RemoteViews(ctx.getPackageName(), LAYOUTS[type]);
+            v.setOnClickPendingIntent(R.id.root, open(ctx, TAP_ACTION[type]));
         }
         for (int id : ids) m.updateAppWidget(id, v);
     }
@@ -267,27 +289,57 @@ final class Widgets {
     }
 
     // ---------- 7 water & supplements ----------
-    // Taps are saved here first ({date:{id:change}} in prefs "taps") so the widget works without opening the app;
-    // the app collects them with LifeStyleNative.takeHabitTaps() when it opens and sends a fresh snapshot.
-    private static final String TAPS = "taps";
+    // Taps are saved here first ({date:{id:change}} in prefs "taps") so the widget works without opening the app.
+    // The app reads them (peekHabitTaps), saves each one in its own data and confirms it (ackHabitTaps): only then is it
+    // moved from "taps" to "taken", which still counts on the widget until the app's next snapshot includes it.
+    private static final String TAPS = "taps", TAKEN = "taken";
     private static final String[] HABIT_IDS = { "water", "creatine", "vitamins" };
 
-    private static JSONObject taps(Context ctx) {
-        try { return new JSONObject(ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(TAPS, "{}")); } catch (Exception e) { return new JSONObject(); }
+    private static JSONObject pref(Context ctx, String key) {
+        try { return new JSONObject(ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(key, "{}")); } catch (Exception e) { return new JSONObject(); }
     }
 
+    static synchronized String peekTaps(Context ctx) { return pref(ctx, TAPS).toString(); }
+
+    private static void addTo(JSONObject o, String date, String id, int d) throws Exception {
+        JSONObject day = o.optJSONObject(date);
+        if (day == null) { day = new JSONObject(); o.put(date, day); }
+        int v = day.optInt(id, 0) + d;
+        if (v == 0) day.remove(id); else day.put(id, v);
+        if (day.length() == 0) o.remove(date);
+    }
+
+    /** The app has saved this change: stop holding it as a tap. */
+    static synchronized void ackTap(Context ctx, String date, String id, int d) {
+        try {
+            JSONObject t = pref(ctx, TAPS), k = pref(ctx, TAKEN);
+            addTo(t, date, id, -d);
+            addTo(k, date, id, d);
+            ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(TAPS, t.toString()).putString(TAKEN, k.toString()).commit();
+        } catch (Exception ignored) { }
+    }
+
+    /** App 1.2 behaviour (kept for safety): hand over all taps at once. */
     static synchronized String takeTaps(Context ctx) {
-        SharedPreferences p = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
-        String t = p.getString(TAPS, "{}");
-        p.edit().putString(TAPS, "{}").commit();
-        return t;
+        JSONObject t = pref(ctx, TAPS), k = pref(ctx, TAKEN);
+        try {
+            java.util.Iterator<String> ds = t.keys();
+            while (ds.hasNext()) { String d = ds.next(); JSONObject day = t.optJSONObject(d); if (day == null) continue;
+                java.util.Iterator<String> is = day.keys(); while (is.hasNext()) { String id = is.next(); addTo(k, d, id, day.optInt(id, 0)); } }
+        } catch (Exception ignored) { }
+        ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(TAPS, "{}").putString(TAKEN, k.toString()).commit();
+        return t.toString();
     }
 
-    /** Today's count for a habit as the widget should show it: last snapshot (if from today) + taps not yet collected. */
-    private static int habitCount(JSONObject s, JSONObject taps, JSONObject h) {
+    /** Today's count as the widget should show it: last snapshot (if from today) + taps not yet in a snapshot. */
+    private static int habitCount(Context ctx, JSONObject s, JSONObject h) {
         int n = fresh(s) ? h.optInt("n", 0) : 0;
-        JSONObject day = taps.optJSONObject(today());
-        return Math.max(0, n + (day == null ? 0 : day.optInt(h.optString("id"), 0)));
+        String id = h.optString("id");
+        for (String key : new String[] { TAPS, TAKEN }) {
+            JSONObject day = pref(ctx, key).optJSONObject(today());
+            if (day != null) n += day.optInt(id, 0);
+        }
+        return Math.max(0, Math.min(99, n));
     }
 
     private static JSONObject habit(JSONObject s, String id) {
@@ -302,15 +354,14 @@ final class Widgets {
         if (id == null) return;
         JSONObject s = load(ctx), h = habit(s, id);
         if (h == null) return;
-        JSONObject t = taps(ctx);
-        int n = habitCount(s, t, h), goal = Math.max(1, h.optInt("goal", 1));
+        int n = habitCount(ctx, s, h), goal = Math.max(1, h.optInt("goal", 1));
         int delta = "water".equals(id) ? (n < 99 ? 1 : 0) : (n < goal ? 1 : -n);
+        if (delta == 0) return;
         try {
-            JSONObject day = t.optJSONObject(today());
-            if (day == null) { day = new JSONObject(); t.put(today(), day); }
-            day.put(id, day.optInt(id, 0) + delta);
+            JSONObject t = pref(ctx, TAPS);
+            addTo(t, today(), id, delta);
+            ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(TAPS, t.toString()).commit();
         } catch (Exception ignored) { }
-        ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(TAPS, t.toString()).commit();
     }
 
     private static PendingIntent tap(Context ctx, String id) {
@@ -321,7 +372,6 @@ final class Widgets {
 
     private static RemoteViews habits(Context ctx, JSONObject s) {
         RemoteViews v = new RemoteViews(ctx.getPackageName(), R.layout.w_habits);
-        JSONObject t = taps(ctx);
         int[][] ids = { { R.id.s_water, R.id.i_water, R.id.t_water }, { R.id.s_creatine, R.id.i_creatine, R.id.t_creatine }, { R.id.s_vitamins, R.id.i_vitamins, R.id.t_vitamins } };
         int shown = 0, done = 0;
         for (int k = 0; k < HABIT_IDS.length; k++) {
@@ -329,31 +379,32 @@ final class Widgets {
             if (h == null) { v.setViewVisibility(ids[k][0], View.GONE); continue; }
             shown++;
             v.setViewVisibility(ids[k][0], View.VISIBLE);
-            int n = habitCount(s, t, h), goal = Math.max(1, h.optInt("goal", 1));
-            if (n >= goal) done++;
+            int n = habitCount(ctx, s, h), goal = Math.max(1, h.optInt("goal", 1));
+            boolean ok = n >= goal;
+            if (ok) done++;
             int img;
             String label;
             if (k == 0) {
                 int lvl = (int) Math.round(Math.min(1.0, n / (double) goal) * 8);
+                if (n > 0 && lvl == 0) lvl = 1; // any water shows a little in the glass
                 int[] glass = { R.drawable.h_glass_0, R.drawable.h_glass_1, R.drawable.h_glass_2, R.drawable.h_glass_3, R.drawable.h_glass_4,
                     R.drawable.h_glass_5, R.drawable.h_glass_6, R.drawable.h_glass_7, R.drawable.h_glass_8 };
                 img = glass[lvl];
                 label = n + " / " + goal;
             } else {
-                boolean ok = n >= goal;
                 img = k == 1 ? (ok ? R.drawable.h_creatine_on : R.drawable.h_creatine_off) : (ok ? R.drawable.h_vitamins_on : R.drawable.h_vitamins_off);
-                String name = h.optString("name", k == 1 ? "Creatine" : "Vitamins");
-                label = ok ? "✓ " + name : (goal > 1 ? name + " " + n + "/" + goal : name);
+                // the picture says which one it is; the label is short so it is never cut off on small widgets
+                label = ok ? "✓ Done" : (goal > 1 ? n + " / " + goal : "Tap");
             }
             v.setImageViewResource(ids[k][1], img);
+            v.setContentDescription(ids[k][1], h.optString("name", HABIT_IDS[k]));
             v.setTextViewText(ids[k][2], label);
             v.setOnClickPendingIntent(ids[k][0], tap(ctx, HABIT_IDS[k]));
         }
         v.setViewVisibility(R.id.slots, shown > 0 ? View.VISIBLE : View.GONE);
         v.setViewVisibility(R.id.empty, shown > 0 ? View.GONE : View.VISIBLE);
         v.setTextViewText(R.id.title, shown > 0 && done == shown ? "All done today ✨" : "Water & supplements");
-        v.setOnClickPendingIntent(R.id.title, open(ctx, "habits"));
-        if (shown == 0) v.setOnClickPendingIntent(R.id.root, open(ctx, "habits"));
+        v.setOnClickPendingIntent(R.id.root, open(ctx, "habits")); // title and empty space open the app
         return v;
     }
 }

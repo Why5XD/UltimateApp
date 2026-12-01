@@ -89,19 +89,19 @@ export async function openScan() {
 }
 
 // Widget button "Last meal": log the most recently logged meal again, today.
-export async function relogSheet() {
+export async function relogSheet(date = today(), startMeal = mealNow()) {
   const all = (await db.all('foodLog')).sort((a, b) => b.id - a.id);
   if (!all.length) return toast('Nothing logged yet. Add some food first.', 'warn');
   const lastMeal = all.filter(e => e.date === all[0].date && e.meal === all[0].meal).reverse();
-  let meal = mealNow();
+  let meal = startMeal;
   sheet('Log again', (b, close) => {
     const seg = h('div', { class: 'seg', role: 'group', 'aria-label': 'Meal' });
     const btn = h('button', { class: 'btn primary block' });
     const draw = () => { seg.replaceChildren(...MEALS.map(m => h('button', { class: m === meal ? 'on' : '', 'aria-pressed': m === meal ? 'true' : 'false', onclick: () => { meal = m; draw(); } }, m))); btn.textContent = `Add all to ${meal}`; };
     draw();
     btn.onclick = async () => {
-      for (const e of lastMeal) await db.put('foodLog', { date: today(), meal, foodKey: e.foodKey, name: e.name, grams: e.grams, n: e.n });
-      close(); toast(`Added ${lastMeal.length} food${lastMeal.length === 1 ? '' : 's'} to ${meal}`); state.foodDate = today(); refresh();
+      for (const e of lastMeal) await db.put('foodLog', { date, meal, foodKey: e.foodKey, name: e.name, grams: e.grams, n: e.n });
+      close(); toast(`Added ${lastMeal.length} food${lastMeal.length === 1 ? '' : 's'} to ${meal}`); state.foodDate = date; refresh();
     };
     const kc = Math.round(sumNutrients(lastMeal).kcal || 0);
     add(b, h('p', { class: 'muted' }, `${all[0].meal}, ${niceDate(all[0].date).toLowerCase()} · ${fmt(kc)} kcal`),
@@ -132,6 +132,8 @@ function searchSheet(meal, date) {
     const row = (f, grams) => {
       const quick = grams ? h('button', { class: 'addq', 'aria-label': `Add ${foodName(f)}, ${fmt(grams)} g`, onclick: async e => {
         e.stopPropagation();
+        if (quick.classList.contains('added')) return; // already added (Undo is in the message)
+        quick.classList.add('added');
         const id = await db.put('foodLog', { date, meal, foodKey: f.key, name: foodName(f), grams, n: f.n });
         quick.classList.add('added'); quick.textContent = '✓';
         toast(`Added ${foodName(f)} · ${fmt(grams)} g to ${meal}`, '', { label: 'Undo', fn: async () => { await db.del('foodLog', id); quick.classList.remove('added'); quick.textContent = '+'; refresh(); } });
@@ -167,7 +169,7 @@ function searchSheet(meal, date) {
       }
       if (tab === 'recent') {
         if (!recents.length) add(list, h('div', { class: 'empty' }, 'Foods you log show up here, ready to add again with one tap.'));
-        else add(list, h('button', { class: 'menu-row', onclick: () => { close(); relogSheet(); } }, '↻  Log your last meal again'),
+        else add(list, h('button', { class: 'menu-row', onclick: () => { close(); relogSheet(date, meal); } }, '↻  Log your last meal again'),
           recents.map(r => row(r.f, r.grams)),
           h('p', { class: 'muted small center' }, 'The + adds the same amount as last time. Tap a name to change the amount.'));
       } else if (tab === 'mine') {
@@ -197,13 +199,13 @@ function amountSheet({ food, entry, meal, date, grams, after }) {
     const g = numInput(entry ? entry.grams : grams || (f.portion ? f.portion.g : 100));
     const out = h('div', { class: 'preview' });
     const upd = () => {
-      const k = num(g.value) / 100;
+      const k = Math.max(0, num(g.value)) / 100;
       out.replaceChildren(...[['kcal', 'kcal', ''], ['protein', 'Protein', 'g'], ['carbs', 'Carbs', 'g'], ['fat', 'Fat', 'g']].map(([key, label, u]) => h('div', {}, h('b', {}, fmt((per[key] || 0) * k, key === 'kcal' ? 0 : 1) + u), h('span', {}, label))));
     };
     g.addEventListener('input', upd);
     const save = async () => {
       const grams = num(g.value);
-      if (grams <= 0 || grams > 5000) return toast('Enter an amount between 1 and 5000 g.', 'warn');
+      if (!(grams >= 1 && grams <= 5000)) return toast('Enter an amount between 1 and 5000 g.', 'warn');
       if (entry) await db.put('foodLog', { ...entry, grams });
       else await db.put('foodLog', { date, meal, foodKey: f.key, name: foodName(f), grams, n: per });
       close(); after && after(); if (!entry) toast(`Added to ${meal}`); refresh();
