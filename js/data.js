@@ -1,6 +1,6 @@
 // Bundled offline data: foods (Frida), exercises + drawings, muscle map, pixel food icons.
 import { db, settings, DRAW_VERSION, fmt } from './core.js';
-import { t, tn } from './i18n.js';
+import { t, tn, lang } from './i18n.js';
 
 export const data = { foods: [], foodByKey: new Map(), everyday: [], categories: [], foodSource: '', units: {}, exercises: [], exById: new Map(), muscleMap: null, icons: null };
 
@@ -84,7 +84,7 @@ export async function loadData() {
   // Persian dishes (owner, 0.12.0): own tab in Add food + a Browse category. Per 100 g as eaten, typical portion.
   if (persian.items.length && !data.categories.some(c => c.key === 'persian')) data.categories.splice(1, 0, { key: 'persian', da: 'Persisk mad', en: 'Persian food' });
   for (const t of persian.items) {
-    const f = { key: 'pe:' + t.id, en: t.en, da: t.da, niceEn: t.en, niceDa: t.da, group: 'Persian', common: true, everyday: true, persian: true,
+    const f = { key: 'pe:' + t.id, en: t.en, da: t.da, fa: t.fa || '', niceEn: t.en, niceDa: t.da, group: 'Persian', common: true, everyday: true, persian: true,
       cat: 'persian', kind: t.kind || 'side', meals: t.meals || [], icon: t.icon || '', n: t.n, portion: t.portion, kw: t.kw || '', method: t.method || '', sources: t.sources || [], note: t.note || '', microNote: t.microNote || '', rank: data.everyday.length,
       s: (t.en + ' | ' + t.da + ' | ' + (t.kw || '')).toLowerCase() };
     data.foods.push(f); data.foodByKey.set(f.key, f); data.everyday.push(f);
@@ -162,9 +162,10 @@ export const findShopBarcode = code => (data.shopByCode && data.shopByCode.get(S
 export const searchShop = (q, limit = 30) => searchFoods(q, limit, false, data.shop);
 export const customExRow = c => ({ id: 'c:' + c.id, name: c.name, primary: c.primary || [], secondary: [], equipment: c.equipment || 'Other', steps: [], tips: [], drawings: [], custom: true, hidden: !!c.deleted });
 
-export const foodName = f => (settings.lang === 'da' ? f.niceDa || f.da : f.niceEn || f.en);
+// Persian UI: Persian dishes in Persian script; all other foods in English (the food databases have no Persian names)
+export const foodName = f => (lang() === 'fa' && f.fa ? f.fa : settings.lang === 'da' ? f.niceDa || f.da : f.niceEn || f.en);
 // Second line under a name: the other language for database foods; nothing for everyday foods.
-export const foodAlt = f => (f.niceEn || f.da === f.en ? '' : settings.lang === 'da' ? f.en : f.da);
+export const foodAlt = f => (lang() === 'fa' && f.fa ? (f.niceEn || f.en).replace(/ \(.*\)$/, '') : f.niceEn || f.da === f.en ? '' : settings.lang === 'da' ? f.en : f.da);
 // The exact food in the Danish food database, shown so it is clear where the numbers come from.
 export const fridaName = f => (f.custom ? t('Your own food') : f.persian ? (f.method === 'calculated from recipe' ? t('Persian dish · calculated from a traditional recipe') : t('Persian dish · from published nutrition data')) : f.shop ? t('Open Food Facts (check against the label)') : f.takeaway ? (f.brand ? t('{brand} (official values)', { brand: f.brand }) : t('DTU, weighed Danish takeaway (2024)')) : settings.lang === 'da' ? f.da : f.en);
 // Amount as people say it: "1.5 portions" for per-portion foods (grams = portions × 100), else grams.

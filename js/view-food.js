@@ -7,7 +7,7 @@ import { scanFood, foodForm, editOwnFood } from './scan.js';
 import { dayBonus, loadSportIcons, sportIcon, activityLabel } from './activity.js';
 import { habitsCard, pillsOn, pillOf, activeHabits } from './habits.js';
 import { quickAddSheet, mealOn, copyEntries, undoToast, savedMeals, saveMealSheet, savedMealRow } from './meals.js';
-import { t, tn } from './i18n.js';
+import { t, tn, lang } from './i18n.js';
 
 const MEALS = ['Breakfast', 'Lunch', 'Dinner', 'Snacks'];
 // EU reference daily intakes for adults
@@ -218,7 +218,7 @@ function searchSheet(meal, date) {
           h('p', { class: 'muted small center' }, pmeal === 'festive' ? t('Nowruz, Yalda, weddings and nazri favourites.') : t('Per 100 g as eaten. Tap a dish: it opens on a normal portion, with its sources.')));
         requestAnimationFrame(() => { chips.scrollLeft = pmLeft; });
       } else {
-        add(list, h('div', { class: 'chips scroll' }, data.categories.map(c => h('button', { class: 'chip' + (c.key === cat ? ' on' : ''), onclick: () => { cat = c.key; draw(); } }, da ? c.da : c.en))),
+        add(list, h('div', { class: 'chips scroll' }, data.categories.map(c => h('button', { class: 'chip' + (c.key === cat ? ' on' : ''), onclick: () => { cat = c.key; draw(); } }, lang() === 'fa' ? t(c.en) : da ? c.da : c.en))),
           data.everyday.filter(f => f.cat === cat).map(f => row(f)),
           h('p', { class: 'muted small center' }, t('These are everyday foods. Search to find any of the {n} foods in the Danish food database.', { n: fmt(data.foods.length) })));
       }
