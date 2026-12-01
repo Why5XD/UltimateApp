@@ -16,19 +16,28 @@ for fn in sorted(files, key=lambda f: (len(f), f)):  # batch 1 first, then -2, -
         if it['slug'] in seen: sys.exit(f"{it['slug']} is in two research files")
         seen.add(it['slug']); src.append(it)
 ICON = {  # pixel icon from data/food-icons.json per dish (the keyword list does not know Persian names); first match wins
-    'sibzamini': 'potato', 'kotlet': 'meatballs', 'olivieh': 'mayosalad', 'albaloo': 'cherry', 'tahchin': 'rice',
-    'joojeh': 'joojeh', 'kebab': 'skewer', 'koobideh': 'skewer', 'barg': 'skewer', 'chelo': 'rice', 'polo': 'rice', 'tahdig': 'rice',
-    'ghormeh': 'curry', 'gheymeh': 'curry', 'fesenjan': 'walnut', 'mirza': 'aubergine', 'bademjan': 'aubergine', 'kuku': 'herbs',
-    'abgoosht': 'soup', 'dizi': 'soup', 'halim': 'soup', 'ash-': 'soup', 'mast': 'yogurt', 'doogh': 'yogurt', 'shirazi': 'salad',
-    'barbari': 'bread', 'sangak': 'bread', 'lavash': 'bread', 'taftoon': 'bread', 'nan-e-berenji': 'cookie', 'sholeh': 'pudding',
-    'faloodeh': 'icecream', 'bastani': 'icecream', 'zoolbia': 'candy', 'bamieh': 'candy', 'gaz': 'candy', 'mahi': 'fish',
-    'lubia': 'rice', 'adas': 'rice', 'baghali': 'rice', 'zereshk': 'rice',
+    'kashk-e-bademjan': 'aubergine', 'sibzamini': 'potato', 'kotlet': 'meatballs', 'kufteh': 'meatballs', 'olivieh': 'mayosalad', 'albaloo': 'cherry',
+    'jigar': 'liver', 'mahi': 'fishfillet', 'dolmeh-felfel': 'greenpepper', 'dolmeh': 'springroll', 'adasi': 'lentils',
+    'sabzi-khordan': 'herbs', 'panir': 'feta', 'zeytoon': 'olive', 'torshi': 'jar', 'nimroo': 'egg', 'omlet': 'egg',
+    'kashk': 'yogurt', 'borani': 'yogurt', 'chai': 'tea', 'nabat': 'sugar', 'sharbat': 'juice', 'ajil': 'nuts', 'tokhmeh': 'seeds',
+    'noghl': 'almond', 'ranginak': 'date', 'fereni': 'pudding', 'shir-berenj': 'pudding', 'yakh-dar-behesht': 'pudding',
+    'halva': 'pudding', 'baghlava': 'cake', 'nokhodchi': 'cookie', 'koloocheh': 'cookie', 'nan-e-berenji': 'cookie',
+    'sohan': 'candy', 'poolaki': 'candy', 'pashmak': 'candy', 'masghati': 'candy', 'lavashak': 'candy', 'gaz': 'candy',
+    'tahchin': 'rice', 'dami': 'rice', 'joojeh': 'joojeh', 'kebab': 'skewer', 'kabab': 'skewer', 'chelo': 'rice', 'polo': 'rice', 'tahdig': 'rice',
+    'ghormeh': 'curry', 'gheymeh': 'curry', 'fesenjan': 'walnut', 'mirza': 'aubergine', 'bademjan': 'aubergine', 'khoresh': 'curry',
+    'kuku': 'herbs', 'abgoosht': 'soup', 'dizi': 'soup', 'halim': 'soup', 'ash-': 'soup', 'soup': 'soup', 'kaleh': 'soup',
+    'mast': 'yogurt', 'doogh': 'yogurt', 'shirazi': 'salad', 'barbari': 'bread', 'sangak': 'bread', 'lavash': 'bread', 'taftoon': 'bread',
+    'sholeh': 'pudding', 'faloodeh': 'icecream', 'bastani': 'icecream', 'zoolbia': 'candy', 'bamieh': 'candy',
 }
 KIND = [  # sections of the Persian tab, in this order; first matching word in the slug wins
-    ('kebab', ['kabab', 'kebab', 'joojeh', 'kotlet']), ('stew', ['ghormeh', 'gheymeh', 'fesenjan', 'khoresh', 'abgoosht', 'ash-']),
-    ('rice', ['chelo', 'polo', 'tahdig', 'tahchin']), ('bread', ['nan-barbari', 'nan-sangak', 'nan-lavash', 'nan-taftoon']),
-    ('sweet', ['sholeh', 'bastani', 'faloodeh', 'zoolbia', 'gaz', 'nan-e-berenji', 'doogh']),
-    ('side', ['']),  # everything else: mirza ghasemi, kashk-e bademjan, kuku, salads, yogurt
+    ('bread', ['nan-barbari', 'nan-sangak', 'nan-lavash', 'nan-taftoon']),
+    ('sweet', ['sholeh', 'bastani', 'faloodeh', 'zoolbia', 'gaz', 'sohan', 'nan-e-', 'koloocheh', 'baghlava', 'halva', 'fereni',
+               'shir-berenj', 'yakh-dar', 'ranginak', 'poolaki', 'pashmak', 'noghl', 'masghati', 'lavashak', 'ajil', 'tokhmeh',
+               'sharbat', 'chai', 'nabat', 'doogh']),
+    ('stew', ['ghormeh', 'gheymeh', 'fesenjan', 'khoresh', 'abgoosht', 'ash-', 'halim', 'soup', 'adasi', 'kaleh']),
+    ('kebab', ['kabab', 'kebab', 'joojeh', 'kotlet', 'kufteh', 'jigar', 'mahi']),
+    ('rice', ['chelo', 'polo', 'tahdig', 'tahchin', 'dami']),
+    ('side', ['']),  # everything else: mirza ghasemi, kashk-e bademjan, kuku, dolmeh, salads, yogurt dips, eggs, cheese
 ]
 ORDER = ['kebab', 'stew', 'rice', 'side', 'bread', 'sweet']
 items, bad = [], []
