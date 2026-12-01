@@ -120,7 +120,7 @@ export async function loadData() {
     // but kept (with the twin's drawing) so routines that saved it still work
     const twin = aliases[e.id] && byId.get('d:' + aliases[e.id]);
     list.push({ id: 'x:' + e.id, name: e.name, primary: muscleKeys(e.primaryMuscles), secondary: muscleKeys(e.secondaryMuscles), equipment: equipmentClass(e.equipment), steps: e.instructions, tips: [],
-      drawings: dr.length ? dr : twin ? twin.drawings : [], hidden: !!twin && !dr.length });
+      drawings: dr.length ? dr : twin ? twin.drawings : [], hidden: !!twin && !dr.length, ...(twin ? { twin: twin.id } : {}) });
   }
   for (const c of customEx) list.push(customExRow(c));
   // drawn exercises first, then alphabetical
@@ -179,6 +179,11 @@ async function loadLangData() {
     if (Array.isArray(x.s) && x.s.length === (e.steps || []).length) e.steps = x.s;
     if (Array.isArray(x.t) && x.t.length === (e.tips || []).length) e.tips = x.t;
   }
+  // hidden twins ("Barbell Curl" = "Biceps Curls with Barbell", only seen in old routines) borrow the twin's translation
+  for (const e of data.exercises) {
+    const tw = !e.nameEn && e.twin && data.exById.get(e.twin);
+    if (tw && tw.nameEn) { e.nameEn = e.name; e.name = tw.name; e.steps = tw.steps; e.tips = tw.tips; }
+  }
   if (code === 'fa') {
     const names = await getJson('data/i18n/foods-fa.json', {});
     for (const f of data.foods) { const n = names[f.key]; if (n && !f.fa) { f.fa = n; f.s += ' | ' + n.toLowerCase(); } }
@@ -199,18 +204,19 @@ export const portionLabel = f => (!f.portion ? '' : f.perPortion ? portionText(f
 // Food search. Whole-word matches beat partial ones ("cola" should not find "chocolate"),
 // and foods whose name starts with the search word come first.
 const stem = w => (w.length > 3 && w.endsWith('s') ? w.slice(0, -1) : w);
-const wordsOf = s => s.toLowerCase().split(/[^\p{L}\p{N}%]+/u).filter(Boolean).map(stem);
+// ZWNJ (Persian half-space) joins one word: «سیب‌زمینی» (potato) is one word, not «سیب» (apple) + «زمینی»
+const wordsOf = s => s.toLowerCase().replace(/\u200c/g, '').split(/[^\p{L}\p{N}%]+/u).filter(Boolean).map(stem);
 // everydayOnly: search only the short everyday list (and the user's own foods).
 export function searchFoods(q, limit = 60, everydayOnly = false, list = null) {
-  const toks = q.toLowerCase().split(/[^\p{L}\p{N}%]+/u).filter(Boolean); // ignores commas and other punctuation
+  const toks = q.toLowerCase().replace(/\u200c/g, '').split(/[^\p{L}\p{N}%]+/u).filter(Boolean); // ignores commas and other punctuation
   if (!toks.length) return [];
   const stems = toks.map(stem);
   const res = [];
   for (const f of list || (everydayOnly ? data.everyday.concat(data.foods.filter(x => x.custom)) : data.foods)) {
     if (!everydayOnly && !settings.showRare && !f.common) continue;
-    if (!toks.every(t => f.s.includes(t))) continue;
+    if (!toks.every(t => f.s.includes(t) || (f.s.includes('\u200c') && f.s.replace(/\u200c/g, '').includes(t)))) continue;
     // name word lists; for everyday foods the friendly names come first and count most
-    if (!f.w) { f.w = (f.everyday && !f.custom ? [f.niceEn, f.niceDa, f.en, f.da] : [f.en, f.da]).map(wordsOf); f.kww = wordsOf(f.kw || ''); }
+    if (!f.w) { f.w = (f.everyday && !f.custom ? [f.niceEn, f.niceDa, f.en, f.da] : [f.en, f.da]).map(wordsOf); f.kww = wordsOf(f.kw || ''); f.faw = wordsOf(f.fa || ''); f.w.push(f.faw); }
     let score = 0, ok = true;
     const nice = f.everyday && !f.custom;
     stems.forEach((t, i) => {
@@ -226,9 +232,10 @@ export function searchFoods(q, limit = 60, everydayOnly = false, list = null) {
         // the thing itself, not an ingredient: English puts it last ("Semi-skimmed milk"),
         // Danish first or at the end of a compound ("Mælk", "Letmælk")
         const enHead = f.w[0].filter(w => /[a-zæøå]/.test(w)).pop(), daHead = f.w[1][0] || '';
-        if (enHead === t || daHead === t) score += 60;
+        // Persian names start with the thing itself («سیب سبز»)
+        if (enHead === t || daHead === t || f.faw[0] === t) score += 60;
         else if (t.length > 2 && daHead.endsWith(t) && daHead.length - t.length >= 3) score += 45;
-        if (f.w[0].includes(t) || f.w[1].includes(t)) score += 20;
+        if (f.w[0].includes(t) || f.w[1].includes(t) || f.faw.includes(t)) score += 20;
         // the extra search words say what the food is, so they count a lot
         if (f.kww.includes(t)) score += 45;
       } else if (i === 0 && f.w.some(ws => ws[0] === t)) score += 60;

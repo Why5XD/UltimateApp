@@ -7,7 +7,7 @@ import { scanFood, foodForm, editOwnFood } from './scan.js';
 import { dayBonus, loadSportIcons, sportIcon, activityLabel } from './activity.js';
 import { habitsCard, pillsOn, pillOf, activeHabits } from './habits.js';
 import { quickAddSheet, mealOn, copyEntries, undoToast, savedMeals, saveMealSheet, savedMealRow } from './meals.js';
-import { t, tn, lang } from './i18n.js';
+import { t, tn, tl, lang } from './i18n.js';
 
 const MEALS = ['Breakfast', 'Lunch', 'Dinner', 'Snacks'];
 // EU reference daily intakes for adults
@@ -62,7 +62,7 @@ export async function foodView(root) {
       const kc = sumNutrients(list).kcal || 0;
       return h('section', { class: 'card meal' },
         h('div', { class: 'lbl' }, h('span', {}, t(meal)), h('small', { class: 'num' }, list.length ? t('{n} kcal', { n: fmt(kc) }) : ''),
-          h('button', { class: 'round add-meal', 'aria-label': t('Add food to {meal}', { meal: t(meal) }), onclick: () => searchSheet(meal, date) }, '+')),
+          h('button', { class: 'round add-meal', 'aria-label': t('Add food to {meal}', { meal: tl(meal) }), onclick: () => searchSheet(meal, date) }, '+')),
         list.length ? list.map(e => {
           const n = entryNutrients(e);
           return h('button', { class: 'row tap', onclick: () => (e.unit === 'quick' ? quickAddSheet({ entry: e }) : amountSheet({ entry: e })) },
@@ -113,12 +113,12 @@ export async function relogSheet(date = today(), startMeal = mealNow()) {
   sheet(t('Log again'), (b, close) => {
     const seg = h('div', { class: 'seg', role: 'group', 'aria-label': t('Meal') });
     const btn = h('button', { class: 'btn primary block' });
-    const draw = () => { seg.replaceChildren(...MEALS.map(m => h('button', { class: m === meal ? 'on' : '', 'aria-pressed': m === meal ? 'true' : 'false', onclick: () => { meal = m; draw(); } }, t(m)))); btn.textContent = t('Add all to {meal}', { meal: t(meal) }); };
+    const draw = () => { seg.replaceChildren(...MEALS.map(m => h('button', { class: m === meal ? 'on' : '', 'aria-pressed': m === meal ? 'true' : 'false', onclick: () => { meal = m; draw(); } }, t(m)))); btn.textContent = t('Add all to {meal}', { meal: tl(meal) }); };
     draw();
     btn.onclick = async () => {
       if (btn.disabled) return; btn.disabled = true; // double tap = once
       for (const e of lastMeal) await db.put('foodLog', { date, meal, foodKey: e.foodKey, name: e.name, grams: e.grams, n: e.n, ...(e.unit ? { unit: e.unit } : {}) });
-      close(); toast(tn(lastMeal.length, 'Added {n} food to {meal}', 'Added {n} foods to {meal}', { meal: t(meal) })); state.foodDate = date; refresh();
+      close(); toast(tn(lastMeal.length, 'Added {n} food to {meal}', 'Added {n} foods to {meal}', { meal: tl(meal) })); state.foodDate = date; refresh();
     };
     const kc = Math.round(sumNutrients(lastMeal).kcal || 0);
     add(b, h('p', { class: 'muted' }, t('{meal}, {day} · {kcal} kcal', { meal: t(all[0].meal), day: niceDate(all[0].date).toLowerCase(), kcal: fmt(kc) })),
@@ -160,7 +160,7 @@ function searchSheet(meal, date) {
         quick.classList.add('added');
         const id = await db.put('foodLog', { date, meal, foodKey: f.key, name: foodName(f), grams, n: f.n, ...(f.perPortion ? { unit: 'portion' } : {}) });
         quick.classList.add('added'); quick.textContent = '✓';
-        toast(t('Added {food} · {amount} to {meal}', { food: foodName(f), amount: amountText(f, grams), meal: t(meal) }), '', { label: t('Undo'), fn: async () => { await db.del('foodLog', id); quick.classList.remove('added'); quick.textContent = '+'; refresh(); } });
+        toast(t('Added {food} · {amount} to {meal}', { food: foodName(f), amount: amountText(f, grams), meal: tl(meal) }), '', { label: t('Undo'), fn: async () => { await db.del('foodLog', id); quick.classList.remove('added'); quick.textContent = '+'; refresh(); } });
         refresh();
       } }, '+') : null;
       return h('div', { class: 'row food-row' },
@@ -237,7 +237,9 @@ function searchSheet(meal, date) {
 }
 
 // A logged food's name in the CURRENT language when the app knows the food (own foods keep what was typed)
-const entryName = e => { const fd = data.foodByKey.get(e.foodKey); return fd && !fd.custom ? foodName(fd) : e.name; };
+// quick adds saved with the default name show it in the current language (the name was stored in the language used then)
+const QUICK_NAMES = ['Quick add', 'Hurtig tilføjelse', 'افزودن سریع'];
+const entryName = e => { if (e.foodKey === 'q:quick' && QUICK_NAMES.includes(e.name)) return t('Quick add'); const fd = data.foodByKey.get(e.foodKey); return fd && !fd.custom ? foodName(fd) : e.name; };
 
 // "Copy yesterday's lunch (3 foods · 640 kcal)": one tap copies them, with Undo
 function copyBtn(list, date, meal, cls = 'menu-row', after) {
@@ -245,7 +247,7 @@ function copyBtn(list, date, meal, cls = 'menu-row', after) {
   return h('button', { class: cls, onclick: async () => {
     if (busy) return; busy = true;
     const ids = await copyEntries(list, date, meal);
-    after && after(); undoToast(tn(list.length, 'Copied {n} food from yesterday to {meal}', 'Copied {n} foods from yesterday to {meal}', { meal: t(meal) }), ids); refresh();
+    after && after(); undoToast(tn(list.length, 'Copied {n} food from yesterday to {meal}', 'Copied {n} foods from yesterday to {meal}', { meal: tl(meal) }), ids); refresh();
   } }, tn(list.length, '⧉ Copy yesterday\'s {meal} ({n} food · {kcal} kcal)', '⧉ Copy yesterday\'s {meal} ({n} foods · {kcal} kcal)', { meal: t(meal).toLowerCase(), kcal: fmt(Math.round(sumNutrients(list).kcal || 0)) }));
 }
 
@@ -275,7 +277,7 @@ function amountSheet({ food, entry, meal, date, grams, after, redraw }) {
       busy = true;
       if (entry) await db.put('foodLog', { ...entry, grams });
       else await db.put('foodLog', { date, meal, foodKey: f.key, name: foodName(f), grams, n: per, ...(pp ? { unit: 'portion' } : {}) });
-      close(); after && after(); if (!entry) toast(t('Added to {meal}', { meal: t(meal) })); refresh();
+      close(); after && after(); if (!entry) toast(t('Added to {meal}', { meal: tl(meal) })); refresh();
     };
     add(b, 
       h('div', { class: 'row' }, icon(f), h('div', { class: 'grow' }, h('div', { class: 'nm' }, entry ? entryName(entry) : foodName(f)), h('div', { class: 'muted small' }, pp ? t('{n} kcal per portion', { n: fmt(per.kcal || 0) }) : t('{n} kcal per 100 g', { n: fmt(per.kcal || 0) })), f.n ? h('div', { class: 'muted small' }, t('Data: {source}', { source: fridaName(f) })) : null, f.persian && f.sources.length ? h('button', { class: 'link', onclick: () => sourcesSheet(f) }, t('Where these numbers come from ›')) : null,

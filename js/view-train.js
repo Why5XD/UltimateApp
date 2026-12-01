@@ -415,7 +415,7 @@ function musclesSection(ex) {
   return h('section', { class: 'mm-section' },
     h('h3', {}, t('Muscles worked')),
     h('div', { class: 'mm-big', html: muscleSvg(ex.primary, ex.secondary, 230) }),
-    h('div', { class: 'mm-caps' }, h('span', {}, t('Front')), h('span', {}, t('Back'))),
+    h('div', { class: 'mm-caps' }, h('span', {}, t('Front|view')), h('span', {}, t('Back|view'))),
     h('div', { class: 'mm-list' },
       ex.primary.length ? ex.primary.map(m => row(m, 'hot', t('main'))) : h('p', { class: 'muted small' }, t('Works the whole body.')),
       ex.secondary.filter(m => !ex.primary.includes(m)).map(m => row(m, 'warm', t('helps')))));
@@ -436,7 +436,7 @@ export function exerciseSheet(ex, changed) {
         : h('div', {}, h('h3', {}, t('Your progress · most reps in a set')),
           lineChart(hist.map(x => ({ label: niceDate(x.date), y: x.reps })), { unit: t('reps') }),
           h('div', { class: 'muted small' }, tn(hist.length, 'Best set: {reps} reps · logged {n} time', 'Best set: {reps} reps · logged {n} times', { reps: Math.max(...hist.map(x => x.reps)) })))) : null,
-      ex.steps.length ? h('div', {}, h('h3', {}, t('How to do it')), h('ol', { class: 'steps' }, ex.steps.map(s => h('li', {}, s)))) : null,
+      ex.steps.length ? h('div', {}, h('h3', {}, t('How to do it')), h('ol', { class: 'steps' }, ex.steps.map(s => String(s).replace(/<[^>]*>|&nbsp;/g, ' ').trim()).filter(s => s && !/^(steps|tips?|trin|tip|مراحل|نکته):?$/i.test(s)).map(s => h('li', {}, s)))) : null,
       ex.tips && ex.tips.length ? h('div', {}, h('h3', {}, t('Tips')), h('ul', { class: 'steps' }, ex.tips.map(s => h('li', {}, s)))) : null,
       ex.custom ? h('div', {}, h('h3', {}, t('Your own exercise')), await customExButtons(ex, close, changed)) : null);
   }, { full: true });
