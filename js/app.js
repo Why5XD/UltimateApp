@@ -1,6 +1,6 @@
 // App shell: start-up, navigation (Progress | Food | Train, Settings behind the gear), theme, rest timer, updates.
 import { autoBackup } from './native.js';
-import { setLang, t } from './i18n.js';
+import { setLang, t, tn, locale } from './i18n.js';
 import { h, $, db, today, loadSettings, saveSettings, settings, APP_VERSION } from './core.js';
 import { loadData, warmDrawings } from './data.js';
 import { toast, closeAllSheets } from './ui.js';
@@ -18,10 +18,11 @@ const TABS = [
   { id: 'food', label: 'Food', icon: '<path d="M12 7c-2-3-7-2-7 3 0 5 3 10 7 10s7-5 7-10c0-5-5-6-7-3z"/><path d="M12 7c0-2 1-4 3-5"/>', view: foodView },
   { id: 'train', label: 'Train', icon: '<path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/>', view: trainView },
 ];
-const VIEWS = { ...Object.fromEntries(TABS.map(t => [t.id, t.view])), settings: settingsView };
+// tab labels stay English here; translated when drawn: t(tab.label)
+const VIEWS = { ...Object.fromEntries(TABS.map(tb => [tb.id, tb.view])), settings: settingsView };
 
 let rendering = Promise.resolve();
-export function refresh() { rendering = rendering.then(render).catch(e => { console.error(e); toast('Something went wrong showing this screen.', 'warn'); }); return rendering; }
+export function refresh() { rendering = rendering.then(render).catch(e => { console.error(e); toast(t('Something went wrong showing this screen.'), 'warn'); }); return rendering; }
 export function go(tab) { state.tab = tab; window.scrollTo(0, 0); return refresh(); }
 export function openSettings() { if (state.tab !== 'settings') state.back = state.tab; return go('settings'); }
 export function closeSettings() { return go(state.back || 'progress'); }
@@ -36,8 +37,8 @@ async function render() {
   await VIEWS[state.tab](root);
   $('#view').replaceChildren(root);
   $('#fab').replaceChildren(...(root.fab ? [root.fab] : []));
-  $('#nav').replaceChildren(...TABS.map(t => h('button', { class: t.id === state.tab ? 'on' : '', onclick: () => go(t.id), 'aria-label': t.label, 'aria-current': t.id === state.tab ? 'page' : null },
-    h('span', { html: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${t.icon}</svg>` }), t.label)));
+  $('#nav').replaceChildren(...TABS.map(tb => h('button', { class: tb.id === state.tab ? 'on' : '', onclick: () => go(tb.id), 'aria-label': t(tb.label), 'aria-current': tb.id === state.tab ? 'page' : null },
+    h('span', { html: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${tb.icon}</svg>` }), t(tb.label))));
   await drawRunning();
   drawRest();
   document.body.classList.toggle('has-fab', !!root.fab);
@@ -59,7 +60,7 @@ async function drawRunning() {
     const mins = Math.max(0, Math.round((Date.now() - w.start) / 60000));
     const sets = w.items.reduce((a, it) => a + it.sets.filter(s => s.done).length, 0);
     el.replaceChildren(h('button', { class: 'running', onclick: () => go('train') },
-      h('i', { class: 'pulse' }), h('span', { class: 'grow' }, h('b', {}, w.name), ` · ${mins} min · ${sets} set${sets === 1 ? '' : 's'} done`, h('span', { class: 'rest-left' })), h('b', { class: 'open' }, 'Open ›')));
+      h('i', { class: 'pulse' }), h('span', { class: 'grow' }, h('b', {}, w.name), ' · ' + t('{n} min', { n: mins }) + ' · ' + tn(sets, '{n} set done', '{n} sets done'), h('span', { class: 'rest-left' })), h('b', { class: 'open' }, t('Open ›'))));
     drawRest();
   };
   draw(); runTick = setInterval(draw, 30000);
@@ -94,20 +95,20 @@ function stopRest() {
 }
 // During a workout the rest countdown sits inside the "Now" card on Train (#rest-slot), and inside the
 // running-workout bar on the other screens. It never floats over the page.
-const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const mmss = s => `${Math.floor(s / 60).toLocaleString(locale())}:${(s % 60).toLocaleString(locale(), { minimumIntegerDigits: 2 })}`; // 1:05 (Persian digits in Persian)
 function drawRest() {
   if (!restEnd) return;
   const left = Math.ceil((restEnd - Date.now()) / 1000);
-  if (left <= 0) { stopRest(); if (navigator.vibrate) navigator.vibrate([200, 100, 200]); toast('Rest is over. Next set!'); return; }
+  if (left <= 0) { stopRest(); if (navigator.vibrate) navigator.vibrate([200, 100, 200]); toast(t('Rest is over. Next set!')); return; }
   const slot = $('#rest-slot');
   if (slot) {
     let box = slot.querySelector('.restbox');
     if (!box) {
       box = h('div', { class: 'restbox' },
         h('div', { class: 'rest-bar' }, h('i')),
-        h('div', { class: 'rest-row' }, h('span', {}, 'Rest'), h('b', { class: 'rest-time' }),
-          h('button', { class: 'chip', onclick: () => { restEnd += 15000; restTotal += 15; drawRest(); } }, '+15 s'),
-          h('button', { class: 'chip', onclick: stopRest }, 'Skip')));
+        h('div', { class: 'rest-row' }, h('span', {}, t('Rest')), h('b', { class: 'rest-time' }),
+          h('button', { class: 'chip', onclick: () => { restEnd += 15000; restTotal += 15; drawRest(); } }, t('+15 s')),
+          h('button', { class: 'chip', onclick: stopRest }, t('Skip'))));
       slot.replaceChildren(box);
     }
     box.querySelector('.rest-time').textContent = mmss(left);
@@ -115,7 +116,7 @@ function drawRest() {
     return;
   }
   const small = $('#running .rest-left');
-  if (small) small.textContent = ` · rest ${mmss(left)}`;
+  if (small) small.textContent = ' · ' + t('rest {time}', { time: mmss(left) });
 }
 
 /* ---------- Offline + updates ---------- */
@@ -126,7 +127,7 @@ function registerSW() {
       const nw = reg.installing;
       nw && nw.addEventListener('statechange', () => {
         if (nw.state === 'installed' && navigator.serviceWorker.controller) {
-          const up = h('button', { class: 'toast update', onclick: () => location.reload() }, 'A new version is ready. Tap to reload.');
+          const up = h('button', { class: 'toast update', onclick: () => location.reload() }, t('A new version is ready. Tap to reload.'));
           $('#toasts').append(up);
           setTimeout(() => up.remove(), 9000); // gone after a while (it loads by itself next time the app opens)
         }
@@ -171,7 +172,7 @@ async function boot() {
     await loadData();
   } catch (e) {
     console.error(e);
-    $('#view').replaceChildren(h('div', { class: 'empty' }, 'The app could not open its storage. If you are in a private/incognito tab, open it in a normal tab.'));
+    $('#view').replaceChildren(h('div', { class: 'empty' }, t('The app could not open its storage. If you are in a private/incognito tab, open it in a normal tab.')));
     return;
   }
   $('#boot').remove();
@@ -181,7 +182,7 @@ async function boot() {
   const updated = settings.onboarded && settings.seenVersion !== APP_VERSION;
   if (!settings.onboarded) { await onboarding(); await refresh(); }
   if (settings.seenVersion !== APP_VERSION) await saveSettings({ seenVersion: APP_VERSION });
-  if (updated) toast(`LifeStyle updated to version ${APP_VERSION} ✓`);
+  if (updated) toast(t('LifeStyle updated to version {v} ✓', { v: APP_VERSION }));
   const act = actionFromHash();
   if (act) await runAction(act);
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});

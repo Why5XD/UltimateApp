@@ -1,5 +1,6 @@
 // Bundled offline data: foods (Frida), exercises + drawings, muscle map, pixel food icons.
 import { db, settings, DRAW_VERSION, fmt } from './core.js';
+import { t, tn } from './i18n.js';
 
 export const data = { foods: [], foodByKey: new Map(), everyday: [], categories: [], foodSource: '', units: {}, exercises: [], exById: new Map(), muscleMap: null, icons: null };
 
@@ -165,10 +166,10 @@ export const foodName = f => (settings.lang === 'da' ? f.niceDa || f.da : f.nice
 // Second line under a name: the other language for database foods; nothing for everyday foods.
 export const foodAlt = f => (f.niceEn || f.da === f.en ? '' : settings.lang === 'da' ? f.en : f.da);
 // The exact food in the Danish food database, shown so it is clear where the numbers come from.
-export const fridaName = f => (f.custom ? 'Your own food' : f.persian ? (f.method === 'calculated from recipe' ? 'Persian dish · calculated from a traditional recipe' : 'Persian dish · from published nutrition data') : f.shop ? 'Open Food Facts (check against the label)' : f.takeaway ? (f.brand ? `${f.brand} (official values)` : 'DTU, weighed Danish takeaway (2024)') : settings.lang === 'da' ? f.da : f.en);
+export const fridaName = f => (f.custom ? t('Your own food') : f.persian ? (f.method === 'calculated from recipe' ? t('Persian dish · calculated from a traditional recipe') : t('Persian dish · from published nutrition data')) : f.shop ? t('Open Food Facts (check against the label)') : f.takeaway ? (f.brand ? t('{brand} (official values)', { brand: f.brand }) : t('DTU, weighed Danish takeaway (2024)')) : settings.lang === 'da' ? f.da : f.en);
 // Amount as people say it: "1.5 portions" for per-portion foods (grams = portions × 100), else grams.
-export const amountText = (f, grams) => (f && f.unit === 'quick' ? 'quick add' : f && (f.perPortion || f.unit === 'portion') ? `${fmt(grams / 100, 1)} portion${grams === 100 ? '' : 's'}` : `${fmt(grams)} g`);
-export const portionLabel = f => (!f.portion ? '' : f.perPortion ? (settings.lang === 'da' ? f.portion.da : f.portion.en) : f.portion.g ? `${settings.lang === 'da' ? f.portion.da : f.portion.en} (${f.portion.g} g)` : '');
+export const amountText = (f, grams) => (f && f.unit === 'quick' ? t('quick add') : f && (f.perPortion || f.unit === 'portion') ? tn(grams === 100 ? 1 : 2, '{n} portion', '{n} portions', { n: fmt(grams / 100, 1) }) : t('{n} g', { n: fmt(grams) }));
+export const portionLabel = f => (!f.portion ? '' : f.perPortion ? (settings.lang === 'da' ? f.portion.da : f.portion.en) : f.portion.g ? t('{label} ({n} g)', { label: settings.lang === 'da' ? f.portion.da : f.portion.en, n: fmt(f.portion.g, 1) }) : '');
 
 // Food search. Whole-word matches beat partial ones ("cola" should not find "chocolate"),
 // and foods whose name starts with the search word come first.

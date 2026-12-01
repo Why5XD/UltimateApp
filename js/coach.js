@@ -11,12 +11,14 @@
 import { h, add, db, fmt, num, today, addDays, parseIso, niceDate, settings, saveSettings, sumNutrients, workoutVolume, exerciseHistory } from './core.js';
 import { sheet, field, numInput, toast, card, confirmBox } from './ui.js';
 import { refresh } from './app.js';
+import { t, tn, locale } from './i18n.js';
 
 const KCAL_PER_KG = 7700;
 const WINDOW = 21;        // days of data the burn estimate looks at
 const MIN_FOOD_DAYS = 10; // fully logged days needed in that window
 const MIN_WEIGHINS = 3;   // weigh-ins needed, at least 10 days apart from first to last
 const FULL_DAY = 800;     // a day with less than this logged is "not fully logged" and left out of the average
+// Labels stay English here (data); they are translated when shown: t(label), and t(label.toLowerCase()) inside sentences.
 export const PACES = [[-0.75, 'Lose 0.75 kg a week'], [-0.5, 'Lose 0.5 kg a week'], [-0.25, 'Lose 0.25 kg a week'], [0, 'Stay the same'], [0.25, 'Gain 0.25 kg a week']];
 export const coachSettings = () => ({ pace: -0.5, goalKg: 0, burn: 0, checked: '', hidden: '', ...(settings.coach || {}) });
 const saveCoach = patch => saveSettings({ coach: { ...coachSettings(), ...patch } });
@@ -64,10 +66,10 @@ export async function estimateBurn(end = addDays(today(), -1)) {
   const base = { days: full.length, weighins: inWin.length, window: WINDOW };
   if (full.length < MIN_FOOD_DAYS || inWin.length < MIN_WEIGHINS || span < 10) {
     const need = [];
-    if (full.length < MIN_FOOD_DAYS) need.push(`log all your food on ${MIN_FOOD_DAYS - full.length} more day${MIN_FOOD_DAYS - full.length === 1 ? '' : 's'}`);
-    if (inWin.length < MIN_WEIGHINS) need.push(`weigh in ${MIN_WEIGHINS - inWin.length} more time${MIN_WEIGHINS - inWin.length === 1 ? '' : 's'}`);
-    else if (span < 10) need.push('keep weighing in for a few more days');
-    return { ...base, ready: false, need: need.join(' and ') };
+    if (full.length < MIN_FOOD_DAYS) need.push(tn(MIN_FOOD_DAYS - full.length, 'log all your food on {n} more day', 'log all your food on {n} more days'));
+    if (inWin.length < MIN_WEIGHINS) need.push(tn(MIN_WEIGHINS - inWin.length, 'weigh in {n} more time', 'weigh in {n} more times'));
+    else if (span < 10) need.push(t('keep weighing in for a few more days'));
+    return { ...base, ready: false, need: need.length === 2 ? t('{a} and {b}', { a: need[0], b: need[1] }) : need.join('') };
   }
   // weight change per day: best-fit line through the window's weigh-ins (the smoothed trend lags ~10 days, too slow here)
   const perDay = fitLine(weights, start, end).perDay;
@@ -101,65 +103,71 @@ export function forecast(weights, goalKg) {
   const n = Math.round(left / perDay);
   return n > 730 ? { stalled: true, left } : { date: addDays(today(), n), perWeek: perDay * 7 };
 }
-const longDay = d => parseIso(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', ...(d.slice(0, 4) !== today().slice(0, 4) ? { year: 'numeric' } : {}) });
+const longDay = d => parseIso(d).toLocaleDateString(locale(), { day: 'numeric', month: 'long', ...(d.slice(0, 4) !== today().slice(0, 4) ? { year: 'numeric' } : {}) });
 export function forecastLine(weights, goalKg) {
   const f = forecast(weights, goalKg);
   if (!f) return null;
-  if (f.done) return `🎯 You are at your goal of ${fmt(goalKg, 1)} kg.`;
-  if (f.stalled) return `Goal ${fmt(goalKg, 1)} kg: your trend is not moving that way yet (${fmt(Math.abs(f.left), 1)} kg to go).`;
-  return `On track to reach ${fmt(goalKg, 1)} kg around ${longDay(f.date)} (${f.perWeek < 0 ? '−' : '+'}${fmt(Math.abs(f.perWeek), 2)} kg a week).`;
+  if (f.done) return t('🎯 You are at your goal of {kg} kg.', { kg: fmt(goalKg, 1) });
+  if (f.stalled) return t('Goal {kg} kg: your trend is not moving that way yet ({left} kg to go).', { kg: fmt(goalKg, 1), left: fmt(Math.abs(f.left), 1) });
+  return t('On track to reach {kg} kg around {date} ({pace} kg a week).', { kg: fmt(goalKg, 1), date: longDay(f.date), pace: (f.perWeek < 0 ? '−' : '+') + fmt(Math.abs(f.perWeek), 2) });
 }
 
 /* ---------- coach card on Progress ---------- */
 export async function coachCard() {
-  const c = coachSettings(), t = today(), mon = mondayOf(t);
+  const c = coachSettings(), mon = mondayOf(today());
   const est = await estimateBurn();
   if (!est.ready) {
-    return card('Calorie coach', 'learning', h('p', { class: 'muted' }, `The coach learns how much you really burn from your food log and your weight trend. To start: ${est.need} (over about 3 weeks). So far: ${est.days} fully logged day${est.days === 1 ? '' : 's'}, ${est.weighins} weigh-in${est.weighins === 1 ? '' : 's'}.`),
-      h('button', { class: 'link small', onclick: () => coachSheet() }, 'Pace and goal weight ›'));
+    return card(t('Calorie coach'), t('learning'), h('p', { class: 'muted' }, t('The coach learns how much you really burn from your food log and your weight trend. To start: {need} (over about 3 weeks).', { need: est.need }) + ' ' +
+        t('So far: {days}, {weighins}.', { days: tn(est.days, '{n} fully logged day', '{n} fully logged days'), weighins: tn(est.weighins, '{n} weigh-in', '{n} weigh-ins') })),
+      h('button', { class: 'link small', onclick: () => coachSheet() }, t('Pace and goal weight ›')));
   }
   const weights = await db.all('weights'), kg = weights.length ? [...weights].sort((a, b) => a.date.localeCompare(b.date)).pop().kg : 0;
   const goal = goalFor(est, c.pace, kg), diff = goal - settings.kcal;
   const due = c.checked !== mon && Math.abs(diff) >= 50; // a new week and a real change: weekly check-in
-  const paceText = (PACES.find(p => p[0] === c.pace) || [0, `${c.pace} kg a week`])[1].toLowerCase();
-  const explain = h('p', { class: 'muted small' }, `Your real burn is about ${fmt(est.burn)} kcal a day: you ate ${fmt(est.intake)} on average (${est.days} fully logged days) and your weight trend ${est.kgPerWeek <= -0.02 ? 'went down' : est.kgPerWeek >= 0.02 ? 'went up' : 'stayed level'} ${Math.abs(est.kgPerWeek) >= 0.02 ? fmt(Math.abs(est.kgPerWeek), 2) + ' kg a week' : ''}.` + (est.bonus ? ` Workouts add about ${fmt(est.bonus)} a day to your budget already, so that is taken off.` : ''));
+  const known = PACES.find(p => p[0] === c.pace);
+  const paceText = known ? t(known[1].toLowerCase()) : t('{pace} kg a week', { pace: fmt(c.pace, 2) }); // 'lose 0.5 kg a week'
+  const ev = { burn: fmt(est.burn), intake: fmt(est.intake), days: est.days, kg: fmt(Math.abs(est.kgPerWeek), 2) };
+  const explain = h('p', { class: 'muted small' }, (est.kgPerWeek <= -0.02 ? t('Your real burn is about {burn} kcal a day: you ate {intake} on average ({days} fully logged days) and your weight trend went down {kg} kg a week.', ev)
+    : est.kgPerWeek >= 0.02 ? t('Your real burn is about {burn} kcal a day: you ate {intake} on average ({days} fully logged days) and your weight trend went up {kg} kg a week.', ev)
+    : t('Your real burn is about {burn} kcal a day: you ate {intake} on average ({days} fully logged days) and your weight trend stayed level.', ev))
+    + (est.bonus ? ' ' + t('Workouts add about {bonus} a day to your budget already, so that is taken off.', { bonus: fmt(est.bonus) }) : ''));
   if (!due) {
-    return card('Calorie coach', `real burn ≈ ${fmt(est.burn)}`, h('p', {}, Math.abs(diff) < 50 ? `Your goal of ${fmt(settings.kcal)} kcal fits: ${paceText}.` : `For ${paceText}: ${fmt(goal)} kcal a day (you use ${fmt(settings.kcal)}).`), explain,
-      h('div', { class: 'row gap' }, Math.abs(diff) >= 50 ? h('button', { class: 'btn soft', onclick: () => useGoal(goal) }, `Use ${fmt(goal)}`) : null,
-        h('button', { class: 'link small', onclick: () => coachSheet() }, 'Pace and goal weight ›')));
+    return card(t('Calorie coach'), t('real burn ≈ {burn}', { burn: fmt(est.burn) }), h('p', {}, Math.abs(diff) < 50 ? t('Your goal of {kcal} kcal fits: {pace}.', { kcal: fmt(settings.kcal), pace: paceText }) : t('For {pace}: {goal} kcal a day (you use {kcal}).', { pace: paceText, goal: fmt(goal), kcal: fmt(settings.kcal) })), explain,
+      h('div', { class: 'row gap' }, Math.abs(diff) >= 50 ? h('button', { class: 'btn soft', onclick: () => useGoal(goal) }, t('Use {kcal}', { kcal: fmt(goal) })) : null,
+        h('button', { class: 'link small', onclick: () => coachSheet() }, t('Pace and goal weight ›'))));
   }
   return h('section', { class: 'card coach-due' },
-    h('div', { class: 'lbl' }, h('span', {}, 'Weekly check-in'), h('small', {}, 'calorie coach')),
-    h('p', { class: 'lead' }, `To ${paceText}: eat ${fmt(goal)} kcal a day`, h('small', { class: 'muted' }, ` (now ${fmt(settings.kcal)}, ${diff > 0 ? '+' : '−'}${fmt(Math.abs(diff))})`)),
+    h('div', { class: 'lbl' }, h('span', {}, t('Weekly check-in')), h('small', {}, t('calorie coach'))),
+    h('p', { class: 'lead' }, t('To {pace}: eat {goal} kcal a day', { pace: paceText, goal: fmt(goal) }), h('small', { class: 'muted' }, ' ' + t('(now {kcal}, {diff})', { kcal: fmt(settings.kcal), diff: (diff > 0 ? '+' : '−') + fmt(Math.abs(diff)) }))),
     explain,
     h('div', { class: 'row gap' },
-      h('button', { class: 'btn primary grow', onclick: () => useGoal(goal) }, `Use ${fmt(goal)}`),
-      h('button', { class: 'btn ghost', onclick: async () => { await saveCoach({ checked: mon, burn: est.burn }); toast(`Kept ${fmt(settings.kcal)} kcal. The coach asks again next week.`); refresh(); } }, `Keep ${fmt(settings.kcal)}`)),
-    h('button', { class: 'link small', onclick: () => coachSheet() }, 'Pace and goal weight ›'));
+      h('button', { class: 'btn primary grow', onclick: () => useGoal(goal) }, t('Use {kcal}', { kcal: fmt(goal) })),
+      h('button', { class: 'btn ghost', onclick: async () => { await saveCoach({ checked: mon, burn: est.burn }); toast(t('Kept {kcal} kcal. The coach asks again next week.', { kcal: fmt(settings.kcal) })); refresh(); } }, t('Keep {kcal}', { kcal: fmt(settings.kcal) }))),
+    h('button', { class: 'link small', onclick: () => coachSheet() }, t('Pace and goal weight ›')));
 }
 async function useGoal(kcal) {
   const est = await estimateBurn();
   await saveSettings(macrosFor(kcal));
   await saveCoach({ checked: mondayOf(today()), burn: est.burn || 0 });
-  toast(`New daily goal: ${fmt(kcal)} kcal (protein stays ${settings.protein} g).`);
+  toast(t('New daily goal: {kcal} kcal (protein stays {protein} g).', { kcal: fmt(kcal), protein: settings.protein }));
   refresh();
 }
 export function coachSheet() {
   const c = coachSettings();
-  sheet('Calorie coach', (b, close) => {
+  sheet(t('Calorie coach'), (b, close) => {
     let pace = c.pace;
-    const seg = h('div', { class: 'seg col', role: 'group', 'aria-label': 'Pace' });
-    const drawSeg = () => seg.replaceChildren(...PACES.map(([v, l]) => h('button', { class: v === pace ? 'on' : '', 'aria-pressed': v === pace ? 'true' : 'false', onclick: () => { pace = v; drawSeg(); } }, l)));
+    const seg = h('div', { class: 'seg col', role: 'group', 'aria-label': t('Pace') });
+    const drawSeg = () => seg.replaceChildren(...PACES.map(([v, l]) => h('button', { class: v === pace ? 'on' : '', 'aria-pressed': v === pace ? 'true' : 'false', onclick: () => { pace = v; drawSeg(); } }, t(l))));
     drawSeg();
-    const goalIn = numInput(c.goalKg || '', { inputMode: 'decimal', placeholder: 'e.g. 75', 'aria-label': 'Goal weight in kg' });
-    add(b, h('p', { class: 'muted' }, 'The coach works out how much you really burn from your food log and weight trend, and suggests a daily goal every Monday. Nothing changes until you tap "Use".'),
-      h('div', { class: 'field' }, h('span', {}, 'Pace'), seg),
-      field('Goal weight in kg (optional)', goalIn),
+    const goalIn = numInput(c.goalKg || '', { inputMode: 'decimal', placeholder: t('e.g. 75'), 'aria-label': t('Goal weight in kg') }); // plain number, never fmt()
+    add(b, h('p', { class: 'muted' }, t('The coach works out how much you really burn from your food log and weight trend, and suggests a daily goal every Monday. Nothing changes until you tap "Use".')),
+      h('div', { class: 'field' }, h('span', {}, t('Pace')), seg),
+      field(t('Goal weight in kg (optional)'), goalIn),
       h('button', { class: 'btn primary block', onclick: async () => {
-        const t = String(goalIn.value).trim(), g = t === '' ? 0 : num(t);
-        if (t !== '' && !(g >= 30 && g <= 300)) return toast('Goal weight: a number from 30 to 300 kg, or leave it empty.', 'warn');
-        await saveCoach({ pace, goalKg: g, checked: '' }); close(); toast('Coach saved'); refresh();
-      } }, 'Save'));
+        const v = String(goalIn.value).trim(), g = v === '' ? 0 : num(v); // num() understands Persian digits too
+        if (v !== '' && !(g >= 30 && g <= 300)) return toast(t('Goal weight: a number from 30 to 300 kg, or leave it empty.'), 'warn');
+        await saveCoach({ pace, goalKg: g, checked: '' }); close(); toast(t('Coach saved')); refresh();
+      } }, t('Save')));
   });
 }
 
@@ -194,15 +202,15 @@ export async function weekReport(mon) {
 }
 // One tip, the most useful first.
 export function tipFor(r) {
-  if (r.days < 4) return `Log your food on more days (${r.days} of 7 last week): the coach and these numbers get much better with full weeks.`;
-  if (r.lowProtein >= 3) return `Protein was under goal on ${r.lowProtein} of ${r.days} days. Easy wins: skyr, chicken, eggs, tuna or a protein shake.`;
-  if (r.over >= 3) return `${r.over} days went more than 10 % over your calories. Planning dinner first or saving a usual meal can help.`;
-  if (r.workouts === 0 && r.activities === 0) return 'No workouts or activities logged last week. Even two short sessions keep your strength going.';
-  if (r.water && r.water.days < 4) return `You hit your water goal on ${r.water.days} of 7 days. A glass with every meal makes it easy.`;
-  if (r.best && r.best.isNew) return `New best on ${r.best.name}. Strong week, keep it going!`;
-  return 'A steady week. Keep logging and weighing in, and the coach keeps your goal right.';
+  if (r.days < 4) return t('Log your food on more days ({days} of 7 last week): the coach and these numbers get much better with full weeks.', { days: r.days });
+  if (r.lowProtein >= 3) return t('Protein was under goal on {low} of {days} days. Easy wins: skyr, chicken, eggs, tuna or a protein shake.', { low: r.lowProtein, days: r.days });
+  if (r.over >= 3) return t('{n} days went more than 10 % over your calories. Planning dinner first or saving a usual meal can help.', { n: r.over });
+  if (r.workouts === 0 && r.activities === 0) return t('No workouts or activities logged last week. Even two short sessions keep your strength going.');
+  if (r.water && r.water.days < 4) return t('You hit your water goal on {n} of 7 days. A glass with every meal makes it easy.', { n: r.water.days });
+  if (r.best && r.best.isNew) return t('New best on {name}. Strong week, keep it going!', { name: r.best.name });
+  return t('A steady week. Keep logging and weighing in, and the coach keeps your goal right.');
 }
-const dShort = d => parseIso(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+const dShort = d => parseIso(d).toLocaleDateString(locale(), { day: 'numeric', month: 'short' });
 export async function weeklyReportCard() {
   const lastMon = addDays(mondayOf(today()), -7), c = coachSettings();
   if (c.hidden === lastMon) return null;
@@ -210,13 +218,13 @@ export async function weeklyReportCard() {
   if (!r.days && !r.workouts && !r.activities) return null; // nothing to report
   const line = (label, value, cls = '') => h('div', { class: 'wr-row' }, h('span', {}, label), h('b', { class: cls }, value));
   return h('section', { class: 'card week-report' },
-    h('div', { class: 'lbl' }, h('span', {}, `Last week · ${dShort(r.mon)} – ${dShort(r.sun)}`), h('button', { class: 'link small', 'aria-label': 'Hide until next week', onclick: async () => { await saveCoach({ hidden: lastMon }); refresh(); } }, 'Hide')),
-    r.days ? line('Calories', `${fmt(r.kcal)} a day · goal ${fmt(r.goal)}`, r.kcal > r.goal * 1.05 ? 'warn-text' : 'good-text') : null,
-    r.days ? line('Protein', `${fmt(r.protein)} g a day · goal ${fmt(r.proteinGoal)}`, r.protein < r.proteinGoal * 0.9 ? 'warn-text' : 'good-text') : null,
-    line('Food logged', `${r.days} of 7 days`),
-    r.trendChange != null ? line('Weight trend', `${r.trendChange <= -0.05 ? '▼ ' : r.trendChange >= 0.05 ? '▲ ' : ''}${Math.abs(r.trendChange) < 0.05 ? 'steady' : fmt(Math.abs(r.trendChange), 1) + ' kg a week'}`) : null,
-    line('Training', `${r.workouts} workout${r.workouts === 1 ? '' : 's'}${r.activities ? ` · ${r.activities} activit${r.activities === 1 ? 'y' : 'ies'}` : ''}${r.lifted ? ` · ${fmt(r.lifted)} kg lifted` : ''}`),
-    r.best ? line('Best lift', `${r.best.name} · ${fmt(r.best.top, 1)} kg${r.best.isNew ? ' ★ new best' : ''}`) : null,
-    r.water ? line('Water goal', `${r.water.days} of 7 days`) : null,
+    h('div', { class: 'lbl' }, h('span', {}, t('Last week · {from} – {to}', { from: dShort(r.mon), to: dShort(r.sun) })), h('button', { class: 'link small', 'aria-label': t('Hide until next week'), onclick: async () => { await saveCoach({ hidden: lastMon }); refresh(); } }, t('Hide'))),
+    r.days ? line(t('Calories'), t('{kcal} a day · goal {goal}', { kcal: fmt(r.kcal), goal: fmt(r.goal) }), r.kcal > r.goal * 1.05 ? 'warn-text' : 'good-text') : null,
+    r.days ? line(t('Protein'), t('{g} g a day · goal {goal}', { g: fmt(r.protein), goal: fmt(r.proteinGoal) }), r.protein < r.proteinGoal * 0.9 ? 'warn-text' : 'good-text') : null,
+    line(t('Food logged'), t('{n} of 7 days', { n: r.days })),
+    r.trendChange != null ? line(t('Weight trend'), `${r.trendChange <= -0.05 ? '▼ ' : r.trendChange >= 0.05 ? '▲ ' : ''}${Math.abs(r.trendChange) < 0.05 ? t('steady') : t('{kg} kg a week', { kg: fmt(Math.abs(r.trendChange), 1) })}`) : null,
+    line(t('Training'), tn(r.workouts, '{n} workout', '{n} workouts') + (r.activities ? ' · ' + tn(r.activities, '{n} activity', '{n} activities') : '') + (r.lifted ? ' · ' + t('{kg} kg lifted', { kg: fmt(r.lifted) }) : '')),
+    r.best ? line(t('Best lift'), `${r.best.name} · ` + t('{kg} kg', { kg: fmt(r.best.top, 1) }) + (r.best.isNew ? ' ' + t('★ new best') : '')) : null,
+    r.water ? line(t('Water goal'), t('{n} of 7 days', { n: r.water.days })) : null,
     h('p', { class: 'tip' }, '💡 ' + tipFor(r)));
 }

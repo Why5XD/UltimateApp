@@ -3,7 +3,8 @@
 import { db, today, addDays, parseIso, niceDate, settings, sumNutrients, workoutVolume } from './core.js';
 import { nextRoutine } from './view-train.js';
 import { dayBonus } from './activity.js';
-import { activeHabits, habitDay } from './habits.js';
+import { activeHabits, habitDay, habitName } from './habits.js';
+import { t, tn, locale } from './i18n.js';
 
 export const native = typeof window !== 'undefined' && window.LifeStyleNative ? window.LifeStyleNative : null;
 // Newest Android app version (android/version.properties versionCode). 2 = camera for the barcode scanner,
@@ -17,13 +18,13 @@ export const APK_URL = 'https://github.com/Why5XD/UltimateApp/raw/main/download/
 
 // The numbers the widgets show (read by android/src/.../Widgets.java — keep the field names in sync).
 export async function widgetSnapshot() {
-  const t = today();
-  const tot = sumNutrients(await db.by('foodLog', 'date', t));
+  const td = today();
+  const tot = sumNutrients(await db.by('foodLog', 'date', td));
   const r = v => Math.round(v || 0);
 
   const weights = (await db.all('weights')).sort((a, b) => a.date.localeCompare(b.date));
   const last = weights[weights.length - 1];
-  const recent = weights.filter(w => w.date >= addDays(t, -28));
+  const recent = weights.filter(w => w.date >= addDays(td, -28));
   // the widget labels the change "· 4 weeks", so only send one that really is over the last 4 weeks
   const base = recent.length > 1 ? recent[0] : null;
   const change = last && base ? Math.round((last.kg - base.kg) * 10) / 10 : null;
@@ -38,30 +39,30 @@ export async function widgetSnapshot() {
   if (next) {
     const lastTime = done.find(w => w.name === next.name);
     const n = next.exIds.length;
-    nextOut = { name: next.name, sub: `${lastTime ? 'Last: ' + niceDate(lastTime.date) : 'Not done yet'} · ${n} exercise${n === 1 ? '' : 's'}` };
+    nextOut = { name: next.name, sub: `${lastTime ? t('Last: {date}', { date: niceDate(lastTime.date) }) : t('Not done yet')} · ${tn(n, '{n} exercise', '{n} exercises')}` };
   }
 
   const log = await db.all('foodLog');
-  const days = [6, 5, 4, 3, 2, 1, 0].map(i => addDays(t, -i));
+  const days = [6, 5, 4, 3, 2, 1, 0].map(i => addDays(td, -i));
   const week = days.map(d => ({
-    date: d, letter: 'SMTWTFS'[parseIso(d).getDay()],
+    date: d, letter: parseIso(d).toLocaleDateString(locale(), { weekday: 'narrow' }), // S M T W T F S in English
     kcal: r(sumNutrients(log.filter(e => e.date === d)).kcal),
     trained: done.some(w => w.date === d),
   }));
-  const finished = week.filter(d => d.date < t && d.kcal > 0);
-  const weekW = done.filter(w => w.date >= days[0] && w.date <= t);
+  const finished = week.filter(d => d.date < td && d.kcal > 0);
+  const weekW = done.filter(w => w.date >= days[0] && w.date <= td);
 
   // water & supplements widget: only water, creatine and vitamins (when switched on); taps are logged by the widget itself
-  const hc = await habitDay(t);
+  const hc = await habitDay(td);
   const habits = activeHabits().filter(x => ['water', 'creatine', 'vitamins'].includes(x.id))
-    .map(x => ({ id: x.id, name: x.name, n: hc[x.id] || 0, goal: x.goal, ml: x.ml || 0 }));
+    .map(x => ({ id: x.id, name: habitName(x), n: hc[x.id] || 0, goal: x.goal, ml: x.ml || 0 }));
 
   return {
-    date: t,
+    date: td,
     habits,
-    kcal: { eaten: r(tot.kcal), goal: settings.kcal + (await dayBonus(t)).bonus }, // + half of what activities burned
+    kcal: { eaten: r(tot.kcal), goal: settings.kcal + (await dayBonus(td)).bonus }, // + half of what activities burned
     macros: { p: [r(tot.protein), settings.protein], c: [r(tot.carbs), settings.carbs], f: [r(tot.fat), settings.fat] },
-    weight: last ? { kg: last.kg, change, changeLast, today: last.date === t, spark: (recent.length > 1 ? recent : weights.slice(-12)).map(w => w.kg) } : null,
+    weight: last ? { kg: last.kg, change, changeLast, today: last.date === td, spark: (recent.length > 1 ? recent : weights.slice(-12)).map(w => w.kg) } : null,
     next: nextOut,
     week: {
       days: week, goal: settings.kcal, workouts: weekW.length,
@@ -98,8 +99,8 @@ let backingUp = false;
 export async function autoBackup(force = false) {
   if (!canAutoBackup() || backingUp) return null;
   if (!force && settings.autoBackup === false) return null;
-  const last = lastAutoBackup(), t = today();
-  if (!force && last && last.date && (parseIso(t) - parseIso(last.date)) / 864e5 < AUTO_EVERY_DAYS) return null;
+  const last = lastAutoBackup(), td = today();
+  if (!force && last && last.date && (parseIso(td) - parseIso(last.date)) / 864e5 < AUTO_EVERY_DAYS) return null;
   backingUp = true;
   try {
     const dump = await db.exportAll();
@@ -107,8 +108,8 @@ export async function autoBackup(force = false) {
     const hasData = ['foodLog', 'weights', 'workouts', 'activities', 'habitLog'].some(k => (stores[k] || []).length);
     if (!force && !hasData) return null; // nothing worth saving yet (fresh install)
     let where = '';
-    try { where = native.saveAutoBackup(t, JSON.stringify(dump)) || ''; } catch { where = ''; }
-    if (where) { try { localStorage.setItem('autoBackup', JSON.stringify({ date: t, where })); } catch { /* fine */ } }
+    try { where = native.saveAutoBackup(td, JSON.stringify(dump)) || ''; } catch { where = ''; }
+    if (where) { try { localStorage.setItem('autoBackup', JSON.stringify({ date: td, where })); } catch { /* fine */ } }
     return { ok: !!where, where };
   } finally { backingUp = false; }
 }

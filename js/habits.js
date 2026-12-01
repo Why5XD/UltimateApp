@@ -6,6 +6,7 @@ import { h, db, fmt, num, today, settings, saveSettings } from './core.js';
 import { sheet, toast, numInput, confirmBox } from './ui.js';
 import { refresh } from './app.js';
 import { native, pushWidgets } from './native.js';
+import { t } from './i18n.js';
 
 /* ---------- pixel art ---------- */
 let icons = null;
@@ -63,14 +64,17 @@ export async function pillsOn(date) {
   for (const hb of allHabits()) {
     const pill = pillOf(hb), k = c[hb.id] || 0;
     if (!pill || !hb.on || k <= 0) continue;
-    out.taken.push({ name: pill.name, count: k, dose: pill.dose });
+    out.taken.push({ name: pill.name, count: k, dose: t(pill.dose) }); // translated for showing (the data stays English)
     for (const [key, v] of Object.entries(pill.n)) out.n[key] = (out.n[key] || 0) + v * k;
-    for (const [label, v, unit, ref] of pill.extra) out.extra.push([label, v * k, unit, ref]);
+    for (const [label, v, unit, ref] of pill.extra) out.extra.push([t(label), v * k, unit, ref]);
   }
   return out;
 }
 
 export const allHabits = () => settings.habits || [];
+// Built-in items keep their English name in settings (data); it is translated only when shown. Typed names stay as typed.
+const BUILT_NAMES = { water: 'Water', creatine: 'Creatine', vitamins: 'Vitamins' };
+export const habitName = hb => (hb && BUILT_NAMES[hb.id] === hb.name ? t(hb.name) : hb ? hb.name : '');
 export const activeHabits = () => allHabits().filter(x => x.on);
 const isOnce = hb => hb.id !== 'water' && hb.goal === 1;
 export async function habitDay(date) { const r = await db.get('habitLog', date); return (r && r.c) || {}; }
@@ -92,17 +96,20 @@ export const bump = async (date, id, delta) => (await change(date, id, n => n + 
 
 const litres = ml => fmt(ml / 1000, 2).replace(/(\.\d)0$/, '$1');
 export function habitLine(hb, n, date = today()) {
-  const t = date === today() ? ' today' : '';
-  if (hb.id === 'water') return `${n} of ${hb.goal} glass${hb.goal === 1 ? '' : 'es'} · ${litres(n * hb.ml)} of ${litres(hb.goal * hb.ml)} L`;
-  if (hb.goal === 1) return n >= 1 ? 'Taken' + t : 'Not taken' + (t ? ' yet' : '');
-  return `${n} of ${hb.goal}${t}`;
+  const td = date === today();
+  if (hb.id === 'water') {
+    const v = { n, goal: hb.goal, l: litres(n * hb.ml), total: litres(hb.goal * hb.ml) };
+    return hb.goal === 1 ? t('{n} of {goal} glass · {l} of {total} L', v) : t('{n} of {goal} glasses · {l} of {total} L', v);
+  }
+  if (hb.goal === 1) return n >= 1 ? (td ? t('Taken today') : t('Taken')) : (td ? t('Not taken yet') : t('Not taken'));
+  return td ? t('{n} of {goal} today', { n, goal: hb.goal }) : t('{n} of {goal}', { n, goal: hb.goal });
 }
 
 // One tap: water +1 glass; a once-a-day item switches done/not done; "x times a day" items count up to their goal.
 // The decision uses the count at the moment of saving, not the one on screen.
 async function tapHabit(date, hb) {
   const { before, after } = await change(date, hb.id, n => (hb.id === 'water' ? n + 1 : isOnce(hb) ? (n >= 1 ? 0 : 1) : Math.min(hb.goal, n + 1)));
-  if (after === before && hb.id !== 'water') toast(`${hb.name}: all ${hb.goal} done${date === today() ? ' for today' : ''}.`);
+  if (after === before && hb.id !== 'water') toast(date === today() ? t('{name}: all {goal} done for today.', { name: habitName(hb), goal: hb.goal }) : t('{name}: all {goal} done.', { name: habitName(hb), goal: hb.goal }));
   else if (after > before) celebrate(date, hb, after);
   refresh();
 }
@@ -110,9 +117,8 @@ async function celebrate(date, hb, now) {
   if (now !== hb.goal) return;
   const c = await habitDay(date);
   const all = activeHabits().every(x => (c[x.id] || 0) >= x.goal);
-  const day = date === today() ? ' for today' : '';
-  if (all && activeHabits().length > 1) toast(`Everything ticked off${day} ✨`);
-  else if (hb.id === 'water') toast('💧 Water goal reached!');
+  if (all && activeHabits().length > 1) toast(date === today() ? t('Everything ticked off for today ✨') : t('Everything ticked off ✨'));
+  else if (hb.id === 'water') toast(t('💧 Water goal reached!'));
 }
 
 /* ---------- small version (Progress: always today) ---------- */
@@ -124,19 +130,19 @@ export async function habitsMini() {
     return h('section', { class: 'card habit-setup' },
       h('div', { class: 'row gap' },
         h('span', { class: 'hpic mid' }, h('img', { src: habitIconUrl('glass', 0.6), alt: '' })),
-        h('div', { class: 'grow' }, h('b', {}, 'Water & supplements'), h('p', { class: 'muted small' }, 'Count glasses of water, tick off creatine and vitamins, or add your own.')),
-        h('button', { class: 'btn soft', onclick: () => habitsSheet() }, 'Set up')));
+        h('div', { class: 'grow' }, h('b', {}, t('Water & supplements')), h('p', { class: 'muted small' }, t('Count glasses of water, tick off creatine and vitamins, or add your own.'))),
+        h('button', { class: 'btn soft', onclick: () => habitsSheet() }, t('Set up'))));
   }
   const c = await habitDay(today());
   return h('section', { class: 'card' },
-    h('div', { class: 'lbl' }, h('span', {}, 'Water & supplements'), h('button', { class: 'link small hedit', onclick: () => habitsSheet() }, 'Edit')),
+    h('div', { class: 'lbl' }, h('span', {}, t('Water & supplements')), h('button', { class: 'link small hedit', onclick: () => habitsSheet() }, t('Edit'))),
     h('div', { class: 'htiles' }, list.map(hb => {
       const n = c[hb.id] || 0;
-      const what = hb.id === 'water' ? 'Tap to add a glass' : isOnce(hb) ? (n ? 'Tap to undo' : 'Tap to tick off') : n >= hb.goal ? 'Done for today' : 'Tap to add one';
+      const what = hb.id === 'water' ? t('Tap to add a glass') : isOnce(hb) ? (n ? t('Tap to undo') : t('Tap to tick off')) : n >= hb.goal ? t('Done for today') : t('Tap to add one');
       // today() at the moment of the tap: a screen left open past midnight counts for the new day
-      return h('button', { class: 'htile', 'aria-label': `${hb.name}: ${habitLine(hb, n)}. ${what}`, onclick: () => tapHabit(today(), hb) },
-        pic(hb, n, 'mid'), h('span', { class: 'hname' }, hb.name),
-        h('span', { class: 'hcount num' }, isOnce(hb) ? (n ? 'Done' : 'Tap') : `${n}/${hb.goal}`));
+      return h('button', { class: 'htile', 'aria-label': `${habitName(hb)}: ${habitLine(hb, n)}. ${what}`, onclick: () => tapHabit(today(), hb) },
+        pic(hb, n, 'mid'), h('span', { class: 'hname' }, habitName(hb)),
+        h('span', { class: 'hcount num' }, isOnce(hb) ? (n ? t('Done') : t('Tap')) : t('{n}/{goal}', { n, goal: hb.goal })));
     })));
 }
 
@@ -147,18 +153,18 @@ export async function habitsCard(date) {
   if (!list.length) return null;
   const c = await habitDay(date);
   return h('section', { class: 'card habits' },
-    h('div', { class: 'lbl' }, h('span', {}, 'Water & supplements'), h('button', { class: 'link small hedit', onclick: () => habitsSheet() }, 'Edit')),
+    h('div', { class: 'lbl' }, h('span', {}, t('Water & supplements')), h('button', { class: 'link small hedit', onclick: () => habitsSheet() }, t('Edit'))),
     list.map(hb => {
       const n = c[hb.id] || 0, water = hb.id === 'water';
       return h('div', { class: 'hrow' },
         pic(hb, n, 'big'),
-        h('div', { class: 'grow' }, h('b', {}, hb.name), h('div', { class: 'muted small num' }, habitLine(hb, n, date)),
+        h('div', { class: 'grow' }, h('b', {}, habitName(hb)), h('div', { class: 'muted small num' }, habitLine(hb, n, date)),
           // the multivitamin counts in the day's Vitamins & minerals: say so where it is ticked
-          pillOf(hb) && n ? h('div', { class: 'pill-added' }, `💊 ${n > 1 ? n + ' × ' : ''}${pillOf(hb).name} added to the vitamins`) : null),
+          pillOf(hb) && n ? h('div', { class: 'pill-added' }, n > 1 ? t('💊 {n} × {name} added to the vitamins', { n, name: pillOf(hb).name }) : t('💊 {name} added to the vitamins', { name: pillOf(hb).name })) : null),
         isOnce(hb)
-          ? h('button', { class: 'btn ' + (n ? 'soft' : 'primary'), 'aria-pressed': n ? 'true' : 'false', 'aria-label': `${hb.name}: ${n ? 'taken, tap to undo' : 'take'}`, onclick: () => tapHabit(date, hb) }, n ? '✓ Taken' : 'Take')
-          : [h('button', { class: 'round', 'aria-label': water ? 'One glass less' : `${hb.name}: one less`, disabled: !n, onclick: async () => { await bump(date, hb.id, -1); refresh(); } }, '−'),
-            h('button', { class: 'round plus', 'aria-label': water ? 'Add a glass' : `${hb.name}: one more`, disabled: !water && n >= hb.goal, onclick: () => tapHabit(date, hb) }, '+')]);
+          ? h('button', { class: 'btn ' + (n ? 'soft' : 'primary'), 'aria-pressed': n ? 'true' : 'false', 'aria-label': n ? t('{name}: taken, tap to undo', { name: habitName(hb) }) : t('{name}: take', { name: habitName(hb) }), onclick: () => tapHabit(date, hb) }, n ? t('✓ Taken') : t('Take'))
+          : [h('button', { class: 'round', 'aria-label': water ? t('One glass less') : t('{name}: one less', { name: habitName(hb) }), disabled: !n, onclick: async () => { await bump(date, hb.id, -1); refresh(); } }, '−'),
+            h('button', { class: 'round plus', 'aria-label': water ? t('Add a glass') : t('{name}: one more', { name: habitName(hb) }), disabled: !water && n >= hb.goal, onclick: () => tapHabit(date, hb) }, '+')]);
     }));
 }
 
@@ -167,52 +173,52 @@ export async function habitsSheet() {
   await loadHabitIcons();
   let list = allHabits().map(x => ({ ...x }));
   const save = async () => { await saveSettings({ habits: list.map(x => ({ ...x })), habitsSetUp: true }); pushWidgets(); };
-  sheet('Water & supplements', (b, close) => {
+  sheet(t('Water & supplements'), (b, close) => {
     const body = h('div', { class: 'hsetup' });
     const goalIn = (hb, label) => {
       const inp = numInput(hb.goal, { inputMode: 'numeric', 'aria-label': label, class: 'small-in', onchange: async e => {
         const v = Math.round(num(e.target.value));
-        if (v >= 1 && v <= 50) { hb.goal = v; await save(); draw(); } else { e.target.value = hb.goal; toast('Use a number from 1 to 50', 'warn'); }
+        if (v >= 1 && v <= 50) { hb.goal = v; await save(); draw(); } else { e.target.value = hb.goal; toast(t('Use a number from 1 to 50'), 'warn'); }
       } });
       return h('label', { class: 'hfield' }, h('span', {}, label), inp);
     };
     const rows = h('div', {});
     const draw = () => rows.replaceChildren(...list.map(hb => {
       const own = !['water', 'creatine', 'vitamins'].includes(hb.id);
-      const toggle = h('input', { type: 'checkbox', checked: hb.on, 'aria-label': `Track ${hb.name}`, onchange: async e => { hb.on = e.target.checked; await save(); draw(); } });
+      const toggle = h('input', { type: 'checkbox', checked: hb.on, 'aria-label': t('Track {name}', { name: habitName(hb) }), onchange: async e => { hb.on = e.target.checked; await save(); draw(); } });
       return h('div', { class: 'hset' + (hb.on ? ' on' : '') },
-        h('label', { class: 'check-row' }, toggle, h('span', { class: 'hpic small' }, h('img', { src: habitIconUrl(hb.icon, 0.7), alt: '' })), h('b', { class: 'grow' }, hb.name),
-          own ? h('button', { class: 'hremove danger-text', 'aria-label': `Remove ${hb.name}`, onclick: async ev => { ev.preventDefault(); if (await confirmBox(`Remove "${hb.name}" from your list?`, 'Remove')) { list = list.filter(x => x !== hb); await save(); draw(); } } }, 'Remove') : null),
+        h('label', { class: 'check-row' }, toggle, h('span', { class: 'hpic small' }, h('img', { src: habitIconUrl(hb.icon, 0.7), alt: '' })), h('b', { class: 'grow' }, habitName(hb)),
+          own ? h('button', { class: 'hremove danger-text', 'aria-label': t('Remove {name}', { name: habitName(hb) }), onclick: async ev => { ev.preventDefault(); if (await confirmBox(t('Remove "{name}" from your list?', { name: habitName(hb) }), t('Remove'))) { list = list.filter(x => x !== hb); await save(); draw(); } } }, t('Remove')) : null),
         hb.on && hb.id === 'water' ? h('div', { class: 'hopts' },
-          goalIn(hb, 'Glasses a day'),
-          h('div', { class: 'hfield col' }, h('span', {}, 'Glass size'),
-            h('div', { class: 'seg wrap2', role: 'group', 'aria-label': 'Glass size' },
-              [250, 330, 500].map(ml => h('button', { class: hb.ml === ml ? 'on' : '', 'aria-pressed': hb.ml === ml ? 'true' : 'false', onclick: async () => { hb.ml = ml; await save(); draw(); } }, ml + ' ml')),
-              numInput([250, 330, 500].includes(hb.ml) ? '' : hb.ml, { inputMode: 'numeric', placeholder: 'ml', 'aria-label': 'Other glass size in ml', class: 'small-in' + ([250, 330, 500].includes(hb.ml) ? '' : ' on'), onchange: async e => {
+          goalIn(hb, t('Glasses a day')),
+          h('div', { class: 'hfield col' }, h('span', {}, t('Glass size')),
+            h('div', { class: 'seg wrap2', role: 'group', 'aria-label': t('Glass size') },
+              [250, 330, 500].map(ml => h('button', { class: hb.ml === ml ? 'on' : '', 'aria-pressed': hb.ml === ml ? 'true' : 'false', onclick: async () => { hb.ml = ml; await save(); draw(); } }, t('{n} ml', { n: ml }))),
+              numInput([250, 330, 500].includes(hb.ml) ? '' : hb.ml, { inputMode: 'numeric', placeholder: t('ml'), 'aria-label': t('Other glass size in ml'), class: 'small-in' + ([250, 330, 500].includes(hb.ml) ? '' : ' on'), onchange: async e => {
                 const v = Math.round(num(e.target.value));
-                if (v >= 50 && v <= 2000) { hb.ml = v; await save(); draw(); } else { e.target.value = [250, 330, 500].includes(hb.ml) ? '' : hb.ml; toast('Glass size must be 50–2000 ml', 'warn'); }
+                if (v >= 50 && v <= 2000) { hb.ml = v; await save(); draw(); } else { e.target.value = [250, 330, 500].includes(hb.ml) ? '' : hb.ml; toast(t('Glass size must be 50–2000 ml'), 'warn'); }
               } }))),
-          h('p', { class: 'muted small' }, `Goal: ${litres(hb.goal * hb.ml)} litres a day.`)) : null,
-        hb.on && hb.id !== 'water' ? h('div', { class: 'hopts' }, goalIn(hb, 'Times a day'),
-          hb.id === 'vitamins' ? h('div', { class: 'hfield col' }, h('span', {}, 'What\'s in it'),
-            h('div', { class: 'seg wrap2', role: 'group', 'aria-label': 'What is in your vitamins' },
+          h('p', { class: 'muted small' }, t('Goal: {l} litres a day.', { l: litres(hb.goal * hb.ml) }))) : null,
+        hb.on && hb.id !== 'water' ? h('div', { class: 'hopts' }, goalIn(hb, t('Times a day')),
+          hb.id === 'vitamins' ? h('div', { class: 'hfield col' }, h('span', {}, t('What\'s in it')),
+            h('div', { class: 'seg wrap2', role: 'group', 'aria-label': t('What is in your vitamins') },
               [['spektro', 'Solaray Spektro'], ['none', 'Nothing, just tick it']].map(([k, label]) => { const cur = hb.contents === undefined ? 'spektro' : hb.contents;
-                return h('button', { class: cur === k ? 'on' : '', 'aria-pressed': cur === k ? 'true' : 'false', onclick: async () => { hb.contents = k; await save(); draw(); } }, label); })),
-            h('p', { class: 'muted small' }, pillOf(hb) ? 'Each capsule you tick off is added to the day\'s Vitamins & minerals on Food.' : 'Ticking it off only counts it.')) : null) : null);
+                return h('button', { class: cur === k ? 'on' : '', 'aria-pressed': cur === k ? 'true' : 'false', onclick: async () => { hb.contents = k; await save(); draw(); } }, t(label)); })),
+            h('p', { class: 'muted small' }, pillOf(hb) ? t('Each capsule you tick off is added to the day\'s Vitamins & minerals on Food.') : t('Ticking it off only counts it.'))) : null) : null);
     }));
 
     // "Add your own" is built once, so typing a name survives switching other items on and off
     let icon = 'pill';
-    const name = h('input', { type: 'text', placeholder: 'e.g. Fish oil, Protein shake', maxLength: 24, 'aria-label': 'Name' });
-    const times = numInput(1, { inputMode: 'numeric', 'aria-label': 'Times a day', class: 'small-in' });
-    const pick = h('div', { class: 'hicons', role: 'group', 'aria-label': 'Picture' });
-    const drawPick = () => pick.replaceChildren(...OWN_ICONS.map(([ic, label]) => h('button', { class: 'hicon' + (ic === icon ? ' on' : ''), 'aria-label': label, 'aria-pressed': ic === icon ? 'true' : 'false', onclick: () => { icon = ic; drawPick(); } },
+    const name = h('input', { type: 'text', placeholder: t('e.g. Fish oil, Protein shake'), maxLength: 24, 'aria-label': t('Name') });
+    const times = numInput(1, { inputMode: 'numeric', 'aria-label': t('Times a day'), class: 'small-in' });
+    const pick = h('div', { class: 'hicons', role: 'group', 'aria-label': t('Picture') });
+    const drawPick = () => pick.replaceChildren(...OWN_ICONS.map(([ic, label]) => h('button', { class: 'hicon' + (ic === icon ? ' on' : ''), 'aria-label': t(label), 'aria-pressed': ic === icon ? 'true' : 'false', onclick: () => { icon = ic; drawPick(); } },
       h('img', { src: habitIconUrl(ic), alt: '' }))));
     drawPick();
     const addTyped = async () => {
       const nm = name.value.trim();
       if (!nm) return false;
-      if (list.some(x => x.name.toLowerCase() === nm.toLowerCase())) { toast(`"${nm}" is already on the list`, 'warn'); return null; }
+      if (list.some(x => x.name.toLowerCase() === nm.toLowerCase())) { toast(t('"{name}" is already on the list', { name: nm }), 'warn'); return null; }
       const goal = Math.max(1, Math.min(50, Math.round(num(times.value)) || 1));
       list.push({ id: 'h' + Date.now().toString(36), name: nm, on: true, goal, icon });
       await save(); draw();
@@ -220,16 +226,16 @@ export async function habitsSheet() {
       return true;
     };
     const addBox = h('div', { class: 'hadd' },
-      h('b', {}, 'Add your own'),
-      h('label', { class: 'hfield' }, h('span', {}, 'Name'), name),
-      h('label', { class: 'hfield' }, h('span', {}, 'Times a day'), times),
-      h('div', { class: 'hfield col' }, h('span', {}, 'Picture'), pick),
-      h('button', { class: 'btn primary block', onclick: async () => { const r = await addTyped(); if (r === false) { toast('Type a name first', 'warn'); name.focus(); } } }, '+ Add'));
+      h('b', {}, t('Add your own')),
+      h('label', { class: 'hfield' }, h('span', {}, t('Name')), name),
+      h('label', { class: 'hfield' }, h('span', {}, t('Times a day')), times),
+      h('div', { class: 'hfield col' }, h('span', {}, t('Picture')), pick),
+      h('button', { class: 'btn primary block', onclick: async () => { const r = await addTyped(); if (r === false) { toast(t('Type a name first'), 'warn'); name.focus(); } } }, t('+ Add')));
 
-    body.append(h('p', { class: 'muted small' }, 'Switch on what you want to track. It shows on the Progress and Food screens and in the "Water & supplements" home-screen widget.'), rows, addBox);
+    body.append(h('p', { class: 'muted small' }, t('Switch on what you want to track. It shows on the Progress and Food screens and in the "Water & supplements" home-screen widget.')), rows, addBox);
     draw();
     // a typed name that was never added with "+ Add" is added on Done instead of being thrown away
-    b.append(body, h('button', { class: 'btn primary block', onclick: async () => { if ((await addTyped()) !== null) close(); } }, 'Done'));
+    b.append(body, h('button', { class: 'btn primary block', onclick: async () => { if ((await addTyped()) !== null) close(); } }, t('Done')));
   }, { onClose: () => { if (!settings.habitsSetUp) saveSettings({ habitsSetUp: true }); refresh(); } });
 }
 

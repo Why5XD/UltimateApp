@@ -5,6 +5,7 @@
 // HALF of the burned calories is added to the day's food budget (owner's choice): estimates tend to run high.
 import { h, add, db, fmt, num, today, addDays, niceDate } from './core.js';
 import { sheet, numInput, toast, confirmBox } from './ui.js';
+import { t } from './i18n.js';
 
 // [id, name, [[level, MET, hint], ...]]  (Padel has no Compendium entry; it uses the doubles racket-sport values.)
 export const SPORTS = [
@@ -76,48 +77,50 @@ export async function dayBonus(date) {
   const all = [...list, ...gym];
   return { list, gym, burned: all.reduce((a, x) => a + (x.kcal || 0), 0), bonus: all.reduce((a, x) => a + (x.bonus || 0), 0) };
 }
-export const activityLabel = a => `${sportById(a.sport).name}${a.level ? ' · ' + a.level.toLowerCase() : ''} · ${a.minutes} min`;
+export const activityLabel = a => a.level
+  ? t('{sport} · {level} · {n} min', { sport: t(sportById(a.sport).name), level: t(a.level).toLowerCase(), n: a.minutes })
+  : t('{sport} · {n} min', { sport: t(sportById(a.sport).name), n: a.minutes });
 
 /* ---------- Add activity ---------- */
 export async function activitySheet(done) {
   await loadSportIcons();
   const { kg, known } = await bodyWeight();
   let sport = null, level = 0, date = today();
-  sheet('Add activity', (b, close) => {
+  sheet(t('Add activity'), (b, close) => {
     const grid = h('div', { class: 'sportgrid' });
     const rest = h('div', { class: 'act-rest' });
     const drawGrid = () => grid.replaceChildren(...SPORTS.map(s => h('button', { class: 'sport' + (sport === s ? ' on' : ''), 'aria-pressed': sport === s ? 'true' : 'false', onclick: () => { sport = s; level = Math.min(1, s.levels.length - 1); drawGrid(); drawRest(); rest.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } },
-      sportIcon(s.id, 'px big'), h('span', {}, s.name))));
-    const mins = numInput('45', { 'aria-label': 'Minutes', inputMode: 'numeric', class: 'big-in' });
+      sportIcon(s.id, 'px big'), h('span', {}, t(s.name)))));
+    const mins = numInput('45', { 'aria-label': t('Minutes'), inputMode: 'numeric', class: 'big-in' });
     const go = h('button', { class: 'btn burn block' });
     const est = h('p', { class: 'muted small center' });
     const update = () => {
       if (!sport) return;
       const m = Math.round(num(mins.value)), kcal = burned(sport.levels[level].met, kg, m);
-      go.replaceChildren(`🔥 Add ${fmt(kcal)} kcal burned`);
+      go.replaceChildren(t('🔥 Add {kcal} kcal burned', { kcal }));
       go.disabled = m <= 0;
-      est.textContent = `You can eat ${fmt(bonusOf(kcal))} kcal more that day (half of what you burn, because estimates often run high). ` +
-        (known ? `Based on your weight, ${fmt(kg, 1)} kg.` : 'Add a weigh-in on Progress for a better estimate.');
+      est.textContent = t('You can eat {kcal} kcal more that day (half of what you burn, because estimates often run high).', { kcal: bonusOf(kcal) }) + ' ' +
+        (known ? t('Based on your weight, {kg} kg.', { kg: fmt(kg, 1) }) : t('Add a weigh-in on Progress for a better estimate.'));
     };
     mins.addEventListener('input', update);
     const step = d => { mins.value = Math.max(5, Math.min(600, Math.round(num(mins.value) / 5) * 5 + d)); update(); drawChips(); };
     const chips = h('div', { class: 'chips center-row' });
-    const drawChips = () => chips.replaceChildren(...[15, 30, 45, 60, 90].map(v => h('button', { class: 'chip' + (num(mins.value) === v ? ' on' : ''), onclick: () => { mins.value = v; update(); drawChips(); } }, String(v))));
-    const dayChips = h('div', { class: 'seg', role: 'group', 'aria-label': 'Day' });
-    const drawDays = () => dayChips.replaceChildren(...[[today(), 'Today'], [addDays(today(), -1), 'Yesterday']].map(([d, l]) => h('button', { class: d === date ? 'on' : '', 'aria-pressed': d === date ? 'true' : 'false', onclick: () => { date = d; drawDays(); } }, l)));
+    const drawChips = () => chips.replaceChildren(...[15, 30, 45, 60, 90].map(v => h('button', { class: 'chip' + (num(mins.value) === v ? ' on' : ''), onclick: () => { mins.value = v; update(); drawChips(); } }, fmt(v))));
+    const dayChips = h('div', { class: 'seg', role: 'group', 'aria-label': t('Day') });
+    const drawDays = () => dayChips.replaceChildren(...[[today(), t('Today')], [addDays(today(), -1), t('Yesterday')]].map(([d, l]) => h('button', { class: d === date ? 'on' : '', 'aria-pressed': d === date ? 'true' : 'false', onclick: () => { date = d; drawDays(); } }, l)));
     const drawRest = () => {
-      if (!sport) return rest.replaceChildren(h('p', { class: 'muted center' }, 'Pick what you did.'));
-      const levels = h('div', { class: 'seg wrap', role: 'group', 'aria-label': 'How hard' }, sport.levels.map((l, i) => h('button', { class: i === level ? 'on' : '', 'aria-pressed': i === level ? 'true' : 'false', onclick: () => { level = i; drawRest(); } }, l.label, l.hint ? h('small', {}, l.hint) : null)));
+      if (!sport) return rest.replaceChildren(h('p', { class: 'muted center' }, t('Pick what you did.')));
+      const levels = h('div', { class: 'seg wrap', role: 'group', 'aria-label': t('How hard') }, sport.levels.map((l, i) => h('button', { class: i === level ? 'on' : '', 'aria-pressed': i === level ? 'true' : 'false', onclick: () => { level = i; drawRest(); } }, t(l.label), l.hint ? h('small', {}, t(l.hint)) : null)));
       rest.replaceChildren(
-        sport.levels.length > 1 ? h('h3', {}, 'How hard?') : null, sport.levels.length > 1 ? levels : null,
-        h('h3', {}, 'How long? (minutes)'),
-        h('div', { class: 'stepper' }, h('button', { class: 'pm', 'aria-label': '5 minutes less', onclick: () => step(-5) }, '−'), h('label', { class: 'numbox' }, mins, h('span', {}, 'minutes')), h('button', { class: 'pm', 'aria-label': '5 minutes more', onclick: () => step(5) }, '+')),
-        chips, h('h3', {}, 'When?'), dayChips, go, est);
+        sport.levels.length > 1 ? h('h3', {}, t('How hard?')) : null, sport.levels.length > 1 ? levels : null,
+        h('h3', {}, t('How long? (minutes)')),
+        h('div', { class: 'stepper' }, h('button', { class: 'pm', 'aria-label': t('5 minutes less'), onclick: () => step(-5) }, '−'), h('label', { class: 'numbox' }, mins, h('span', {}, t('minutes'))), h('button', { class: 'pm', 'aria-label': t('5 minutes more'), onclick: () => step(5) }, '+')),
+        chips, h('h3', {}, t('When?')), dayChips, go, est);
       update(); drawChips(); drawDays();
     };
     go.onclick = async () => {
       const m = Math.round(num(mins.value));
-      if (m <= 0 || m > 600) return toast('Enter between 1 and 600 minutes.', 'warn');
+      if (m <= 0 || m > 600) return toast(t('Enter between 1 and 600 minutes.'), 'warn');
       const kcal = burned(sport.levels[level].met, kg, m);
       const rec = { date, sport: sport.id, level: sport.levels.length > 1 ? sport.levels[level].label : '', minutes: m, met: sport.levels[level].met, kg, kcal, bonus: bonusOf(kcal), created: Date.now() };
       rec.id = await db.put('activities', rec);
@@ -134,30 +137,31 @@ export function celebrate(a) { // a: { kcal, bonus, date, sport (icon id), label
   const confetti = Array.from({ length: 36 }, (_, i) => h('i', { class: 'confetti', style:
     `left:${(i * 37) % 100}%;background:${colours[i % colours.length]};animation-delay:${(i % 9) * 60}ms;` +
     `--dx:${((i * 53) % 120) - 60}px;--rot:${(i * 97) % 720}deg;width:${8 + (i % 3) * 3}px;height:${8 + ((i + 1) % 3) * 3}px` }));
-  const wrap = h('div', { class: 'celebrate', role: 'dialog', 'aria-label': `${a.kcal} kcal burned` });
+  const wrap = h('div', { class: 'celebrate', role: 'dialog', 'aria-label': t('{kcal} kcal burned', { kcal: a.kcal }) });
   const close = () => { wrap.classList.add('out'); setTimeout(() => wrap.remove(), 250); };
-  const counter = h('b', { class: 'count' }, '+0');
+  const counter = h('b', { class: 'count' }, '+' + fmt(0));
   wrap.append(h('div', { class: 'confetti-box' }, confetti),
     h('div', { class: 'burst' },
       sportIcon(a.sport, 'px huge'),
-      counter, h('span', { class: 'unit' }, 'kcal burned'),
+      counter, h('span', { class: 'unit' }, t('kcal burned')),
       h('div', { class: 'what' }, a.label || activityLabel(a)),
-      h('div', { class: 'bonus' }, `+${fmt(a.bonus)} kcal added to ${a.date === today() ? 'today' : niceDate(a.date).toLowerCase()}'s food budget`),
-      h('button', { class: 'btn block', onclick: close }, 'Nice!')));
+      h('div', { class: 'bonus' }, a.date === today() ? t('+{kcal} kcal added to today\'s food budget', { kcal: a.bonus })
+        : t('+{kcal} kcal added to {day}\'s food budget', { kcal: a.bonus, day: niceDate(a.date).toLowerCase() })),
+      h('button', { class: 'btn block', onclick: close }, t('Nice!'))));
   wrap.addEventListener('click', e => { if (e.target === wrap) close(); });
   document.getElementById('sheets').append(wrap);
   // count up
   const t0 = performance.now(), dur = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 900;
-  const tick = t => { const k = dur ? Math.min(1, (t - t0) / dur) : 1; counter.textContent = '+' + fmt(Math.round(a.kcal * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(tick); };
+  const tick = now => { const k = dur ? Math.min(1, (now - t0) / dur) : 1; counter.textContent = '+' + fmt(Math.round(a.kcal * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(tick); };
   requestAnimationFrame(tick);
   requestAnimationFrame(() => wrap.classList.add('in'));
 }
 
 // Details of a logged activity, with Delete.
 export function activityDetail(a, done) {
-  sheet(sportById(a.sport).name, (b, close) => {
+  sheet(t(sportById(a.sport).name), (b, close) => {
     add(b, h('div', { class: 'row' }, sportIcon(a.sport, 'px big'), h('div', { class: 'grow' }, h('div', { class: 'nm' }, activityLabel(a)), h('div', { class: 'muted small' }, niceDate(a.date)))),
-      h('div', { class: 'preview' }, h('div', {}, h('b', {}, fmt(a.kcal)), h('span', {}, 'kcal burned')), h('div', {}, h('b', {}, '+' + fmt(a.bonus)), h('span', {}, 'food budget')), h('div', {}, h('b', {}, a.minutes), h('span', {}, 'minutes'))),
-      h('button', { class: 'btn danger block', onclick: async () => { if (!await confirmBox('Delete this activity?')) return; await db.del('activities', a.id); close(); toast('Activity deleted'); done && done(); } }, 'Delete'));
+      h('div', { class: 'preview' }, h('div', {}, h('b', {}, fmt(a.kcal)), h('span', {}, t('kcal burned'))), h('div', {}, h('b', {}, '+' + fmt(a.bonus)), h('span', {}, t('food budget'))), h('div', {}, h('b', {}, fmt(a.minutes)), h('span', {}, t('minutes')))),
+      h('button', { class: 'btn danger block', onclick: async () => { if (!await confirmBox(t('Delete this activity?'))) return; await db.del('activities', a.id); close(); toast(t('Activity deleted')); done && done(); } }, t('Delete')));
   });
 }
