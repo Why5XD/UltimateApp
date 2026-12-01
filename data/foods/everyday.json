@@ -142,7 +142,7 @@
 "portion": {
 "da": "1 portion",
 "en": "1 portion",
-"g": 150
+"g": 200
 },
 "kw": "yoghurt protein"
 },
@@ -318,14 +318,24 @@
 "da": "Madlavningsfløde 13 %",
 "en": "Cooking cream 13%",
 "cat": "dairy",
-"kw": "fløde cream"
+"kw": "fløde cream",
+"portion": {
+"da": "1 dl",
+"en": "1 dl",
+"g": 100
+}
 },
 {
 "id": 1174,
 "da": "Piskefløde 38 %",
 "en": "Whipping cream 38%",
 "cat": "dairy",
-"kw": "fløde cream"
+"kw": "fløde cream",
+"portion": {
+"da": "1 portion flødeskum",
+"en": "1 serving whipped cream",
+"g": 25
+}
 },
 {
 "id": 1211,
@@ -392,14 +402,24 @@
 "da": "Mozzarella",
 "en": "Mozzarella",
 "cat": "dairy",
-"kw": "ost cheese"
+"kw": "ost cheese",
+"portion": {
+"da": "1 kugle",
+"en": "1 ball",
+"g": 125
+}
 },
 {
 "id": 1768,
 "da": "Revet pizzaost",
 "en": "Grated pizza cheese",
 "cat": "dairy",
-"kw": "ost cheese mozzarella"
+"kw": "ost cheese mozzarella",
+"portion": {
+"da": "1 portion",
+"en": "1 portion",
+"g": 20
+}
 },
 {
 "id": 721,
@@ -409,7 +429,7 @@
 "portion": {
 "da": "1 spsk",
 "en": "1 tbsp",
-"g": 15
+"g": 6
 },
 "kw": "ost cheese"
 },
@@ -418,14 +438,24 @@
 "da": "Feta",
 "en": "Feta",
 "cat": "dairy",
-"kw": "ost cheese salatost"
+"kw": "ost cheese salatost",
+"portion": {
+"da": "1 portion",
+"en": "1 portion",
+"g": 30
+}
 },
 {
 "id": 139,
 "da": "Brie",
 "en": "Brie",
 "cat": "dairy",
-"kw": "ost cheese"
+"kw": "ost cheese",
+"portion": {
+"da": "1 stykke (på brød)",
+"en": "1 piece (on bread)",
+"g": 20
+}
 },
 {
 "id": 1215,
@@ -444,14 +474,24 @@
 "da": "Danablu",
 "en": "Danish blue cheese",
 "cat": "dairy",
-"kw": "ost cheese blå"
+"kw": "ost cheese blå",
+"portion": {
+"da": "1 stykke (på brød)",
+"en": "1 piece (on bread)",
+"g": 20
+}
 },
 {
 "id": 333,
 "da": "Rygeost",
 "en": "Smoked curd cheese",
 "cat": "dairy",
-"kw": "ost cheese"
+"kw": "ost cheese",
+"portion": {
+"da": "1 portion",
+"en": "1 portion",
+"g": 15
+}
 },
 {
 "id": 1663,
@@ -473,7 +513,7 @@
 "portion": {
 "da": "1 hvide",
 "en": "1 white",
-"g": 33
+"g": 35
 },
 "kw": "egg"
 },
@@ -521,7 +561,7 @@
 "portion": {
 "da": "1 skive",
 "en": "1 slice",
-"g": 50
+"g": 45
 },
 "kw": "rugbrød rye"
 },
@@ -605,7 +645,7 @@
 "portion": {
 "da": "1 skive",
 "en": "1 slice",
-"g": 25
+"g": 30
 },
 "kw": "brød bread"
 },
@@ -629,7 +669,7 @@
 "portion": {
 "da": "1 stk",
 "en": "1 piece",
-"g": 60
+"g": 45
 },
 "kw": "bolle bun"
 },
@@ -650,7 +690,12 @@
 "da": "Flute",
 "en": "Baguette",
 "cat": "bread",
-"kw": "brød bread"
+"kw": "brød bread",
+"portion": {
+"da": "1 stykke",
+"en": "1 piece",
+"g": 50
+}
 },
 {
 "id": 1704,
@@ -660,7 +705,7 @@
 "portion": {
 "da": "1 stk",
 "en": "1 piece",
-"g": 60
+"g": 80
 },
 "kw": "brød bread"
 },
@@ -672,7 +717,7 @@
 "portion": {
 "da": "1 stk",
 "en": "1 piece",
-"g": 45
+"g": 30
 },
 "kw": "bolle"
 },
@@ -708,7 +753,7 @@
 "portion": {
 "da": "1 stk",
 "en": "1 piece",
-"g": 60
+"g": 55
 }
 },
 {
@@ -719,7 +764,7 @@
 "portion": {
 "da": "1 stk",
 "en": "1 piece",
-"g": 70
+"g": 80
 },
 "kw": "morgenbrød"
 },
@@ -731,7 +776,7 @@
 "portion": {
 "da": "1 portion",
 "en": "1 portion",
-"g": 40
+"g": 55
 },
 "kw": "oatmeal havre grød porridge"
 },
@@ -779,7 +824,7 @@
 "portion": {
 "da": "1 portion",
 "en": "1 portion",
-"g": 30
+"g": 40
 },
 "kw": "morgenmad cereal"
 },
@@ -791,7 +836,7 @@
 "portion": {
 "da": "1 portion",
 "en": "1 portion",
-"g": 30
+"g": 40
 },
 "kw": "morgenmad cereal"
 },
@@ -800,7 +845,12 @@
 "da": "Grødris",
 "en": "Pudding rice",
 "cat": "bread",
-"kw": "risengrød ris"
+"kw": "risengrød ris",
+"portion": {
+"da": "1 dl",
+"en": "1 dl",
+"g": 90
+}
 },
 {
 "id": 1010,
@@ -940,9 +990,9 @@
 "en": "Chicken salad (mayo)",
 "cat": "spread",
 "portion": {
-"da": "1 portion",
-"en": "1 portion",
-"g": 25
+"da": "1 portion (pålæg)",
+"en": "1 portion (on bread)",
+"g": 40
 },
 "kw": "salat"
 },
@@ -1038,7 +1088,7 @@
 "portion": {
 "da": "1 tsk",
 "en": "1 tsp",
-"g": 10
+"g": 7
 }
 },
 {
@@ -1121,7 +1171,7 @@
 "portion": {
 "da": "1 bryst",
 "en": "1 breast",
-"g": 150
+"g": 140
 },
 "kw": "kyllingebryst kyllingefilet kylling chicken breast fillet"
 },
@@ -1142,28 +1192,48 @@
 "da": "Kyllingelår med skind",
 "en": "Chicken thigh with skin",
 "cat": "meat",
-"kw": "kylling chicken"
+"kw": "kylling chicken",
+"portion": {
+"da": "1 lår",
+"en": "1 leg",
+"g": 190
+}
 },
 {
 "id": 959,
 "da": "Hel kylling, kød og skind",
 "en": "Whole chicken, meat & skin",
 "cat": "meat",
-"kw": "kylling chicken"
+"kw": "kylling chicken",
+"portion": {
+"da": "1 portion (rå vægt)",
+"en": "1 serving (raw weight)",
+"g": 125
+}
 },
 {
 "id": 1091,
 "da": "Grillkylling",
 "en": "Rotisserie chicken",
 "cat": "meat",
-"kw": "kylling chicken"
+"kw": "kylling chicken",
+"portion": {
+"da": "½ kylling",
+"en": "½ chicken",
+"g": 220
+}
 },
 {
 "id": 732,
 "da": "Kalkunkød",
 "en": "Turkey meat",
 "cat": "meat",
-"kw": "kalkun turkey"
+"kw": "kalkun turkey",
+"portion": {
+"da": "1 schnitzel",
+"en": "1 escalope",
+"g": 125
+}
 },
 {
 "id": 871,
@@ -1206,14 +1276,24 @@
 "da": "Culotte",
 "en": "Beef rump cap",
 "cat": "meat",
-"kw": "oksekød steak"
+"kw": "oksekød steak",
+"portion": {
+"da": "1 portion (rå vægt)",
+"en": "1 serving (raw weight)",
+"g": 110
+}
 },
 {
 "id": 771,
 "da": "Svinemørbrad",
 "en": "Pork tenderloin",
 "cat": "meat",
-"kw": "grisekød"
+"kw": "grisekød",
+"portion": {
+"da": "1 portion (rå vægt)",
+"en": "1 serving (raw weight)",
+"g": 135
+}
 },
 {
 "id": 949,
@@ -1232,14 +1312,24 @@
 "da": "Svinekam",
 "en": "Pork loin",
 "cat": "meat",
-"kw": "grisekød flæskesteg"
+"kw": "grisekød flæskesteg",
+"portion": {
+"da": "1 kotelet (2 cm, uden ben)",
+"en": "1 chop (2 cm, boneless)",
+"g": 125
+}
 },
 {
 "id": 1249,
 "da": "Stegeflæsk / brystflæsk",
 "en": "Pork belly with rind",
 "cat": "meat",
-"kw": "flæsk grisekød"
+"kw": "flæsk grisekød",
+"portion": {
+"da": "1 skive",
+"en": "1 slice",
+"g": 25
+}
 },
 {
 "id": 216,
@@ -1257,7 +1347,12 @@
 "da": "Medisterpølse",
 "en": "Medister sausage",
 "cat": "meat",
-"kw": "pølse"
+"kw": "pølse",
+"portion": {
+"da": "1 portion (stegt vægt)",
+"en": "1 serving (cooked weight)",
+"g": 100
+}
 },
 {
 "id": 1143,
@@ -1267,7 +1362,7 @@
 "portion": {
 "da": "1 stk",
 "en": "1 piece",
-"g": 50
+"g": 65
 },
 "kw": "pølse hotdog"
 },
@@ -1276,7 +1371,12 @@
 "da": "Lammekølle",
 "en": "Leg of lamb",
 "cat": "meat",
-"kw": "lam"
+"kw": "lam",
+"portion": {
+"da": "1 portion (stegt vægt)",
+"en": "1 serving (cooked weight)",
+"g": 100
+}
 },
 {
 "id": 597,
@@ -1290,7 +1390,12 @@
 "da": "Kebabkød (shawarma)",
 "en": "Kebab meat (shawarma)",
 "cat": "meat",
-"kw": "kebab"
+"kw": "kebab",
+"portion": {
+"da": "1 portion",
+"en": "1 portion",
+"g": 170
+}
 },
 {
 "id": 1786,
@@ -1319,7 +1424,7 @@
 "portion": {
 "da": "1 filet",
 "en": "1 fillet",
-"g": 125
+"g": 100
 },
 "kw": "laksefilet"
 },
@@ -1328,14 +1433,24 @@
 "da": "Røget laks (koldrøget)",
 "en": "Smoked salmon",
 "cat": "fish",
-"kw": "laks"
+"kw": "laks",
+"portion": {
+"da": "1 portion (på brød)",
+"en": "1 serving (on bread)",
+"g": 30
+}
 },
 {
 "id": 1553,
 "da": "Varmrøget laks",
 "en": "Hot-smoked salmon",
 "cat": "fish",
-"kw": "laks"
+"kw": "laks",
+"portion": {
+"da": "1 portion",
+"en": "1 portion",
+"g": 100
+}
 },
 {
 "id": 72,
@@ -1354,35 +1469,60 @@
 "da": "Torsk, paneret",
 "en": "Breaded cod",
 "cat": "fish",
-"kw": "fiskefilet rødspætte"
+"kw": "fiskefilet rødspætte",
+"portion": {
+"da": "1 filet",
+"en": "1 fillet",
+"g": 110
+}
 },
 {
 "id": 45,
 "da": "Rødspætte",
 "en": "Plaice",
 "cat": "fish",
-"kw": "fisk"
+"kw": "fisk",
+"portion": {
+"da": "1 filet",
+"en": "1 fillet",
+"g": 70
+}
 },
 {
 "id": 661,
 "da": "Sej",
 "en": "Saithe (coley)",
 "cat": "fish",
-"kw": "fisk"
+"kw": "fisk",
+"portion": {
+"da": "1 portion (rå vægt)",
+"en": "1 serving (raw weight)",
+"g": 155
+}
 },
 {
 "id": 825,
 "da": "Tun i vand",
 "en": "Tuna in water (canned)",
 "cat": "fish",
-"kw": "tun dåse"
+"kw": "tun dåse",
+"portion": {
+"da": "1 portion (på brød)",
+"en": "1 serving (on bread)",
+"g": 50
+}
 },
 {
 "id": 1088,
 "da": "Tun i olie",
 "en": "Tuna in oil (canned)",
 "cat": "fish",
-"kw": "tun dåse"
+"kw": "tun dåse",
+"portion": {
+"da": "1 portion (på brød)",
+"en": "1 serving (on bread)",
+"g": 50
+}
 },
 {
 "id": 960,
@@ -1392,7 +1532,7 @@
 "portion": {
 "da": "1 portion",
 "en": "1 portion",
-"g": 30
+"g": 40
 },
 "kw": "makrel dåse"
 },
@@ -1401,7 +1541,12 @@
 "da": "Røget makrel",
 "en": "Smoked mackerel",
 "cat": "fish",
-"kw": "makrel"
+"kw": "makrel",
+"portion": {
+"da": "1 filet",
+"en": "1 fillet",
+"g": 125
+}
 },
 {
 "id": 47,
@@ -1411,7 +1556,7 @@
 "portion": {
 "da": "1 portion",
 "en": "1 portion",
-"g": 40
+"g": 30
 },
 "kw": "sild"
 },
@@ -1432,14 +1577,24 @@
 "da": "Rejer",
 "en": "Prawns, cooked",
 "cat": "fish",
-"kw": "reje"
+"kw": "reje",
+"portion": {
+"da": "1 portion (på brød)",
+"en": "1 serving (on bread)",
+"g": 30
+}
 },
 {
 "id": 1548,
 "da": "Tigerrejer",
 "en": "Tiger prawns",
 "cat": "fish",
-"kw": "reje"
+"kw": "reje",
+"portion": {
+"da": "1 stk",
+"en": "1 piece",
+"g": 17
+}
 },
 {
 "id": 598,
@@ -1458,7 +1613,12 @@
 "da": "Blåmuslinger",
 "en": "Mussels, cooked",
 "cat": "fish",
-"kw": "musling"
+"kw": "musling",
+"portion": {
+"da": "10 muslinger",
+"en": "10 mussels",
+"g": 60
+}
 },
 {
 "id": 589,
@@ -1492,7 +1652,7 @@
 "portion": {
 "da": "1 kartoffel",
 "en": "1 potato",
-"g": 100
+"g": 125
 },
 "kw": "kartoffel"
 },
@@ -1511,7 +1671,7 @@
 "portion": {
 "da": "1 portion",
 "en": "1 portion",
-"g": 150
+"g": 199
 },
 "kw": "fritter"
 },
@@ -1520,7 +1680,12 @@
 "da": "Pommes frites, frost (til ovn)",
 "en": "Oven fries (frozen)",
 "cat": "carbs",
-"kw": "fritter"
+"kw": "fritter",
+"portion": {
+"da": "1 portion",
+"en": "1 portion",
+"g": 100
+}
 },
 {
 "id": 1252,
@@ -1542,7 +1707,7 @@
 "portion": {
 "da": "1 portion",
 "en": "1 portion",
-"g": 200
+"g": 125
 },
 "kw": "ris"
 },
@@ -1578,7 +1743,7 @@
 "portion": {
 "da": "1 portion",
 "en": "1 portion",
-"g": 200
+"g": 150
 },
 "kw": "spaghetti makaroni"
 },
@@ -1621,7 +1786,12 @@
 "da": "Hvedemel",
 "en": "Wheat flour",
 "cat": "carbs",
-"kw": "mel flour"
+"kw": "mel flour",
+"portion": {
+"da": "1 dl",
+"en": "1 dl",
+"g": 60
+}
 },
 {
 "id": 24,
@@ -1643,7 +1813,7 @@
 "portion": {
 "da": "1 stk",
 "en": "1 piece",
-"g": 100
+"g": 75
 },
 "kw": "tomater"
 },
@@ -1651,7 +1821,12 @@
 "id": 388,
 "da": "Agurk",
 "en": "Cucumber",
-"cat": "veg"
+"cat": "veg",
+"portion": {
+"da": "1 portion (tilbehør)",
+"en": "1 serving (side)",
+"g": 50
+}
 },
 {
 "id": 38,
@@ -1661,7 +1836,7 @@
 "portion": {
 "da": "1 stk",
 "en": "1 piece",
-"g": 150
+"g": 180
 },
 "kw": "peber"
 },
@@ -1673,7 +1848,7 @@
 "portion": {
 "da": "1 stk",
 "en": "1 piece",
-"g": 150
+"g": 180
 },
 "kw": "peber"
 },
@@ -1692,7 +1867,12 @@
 "id": 740,
 "da": "Forårsløg",
 "en": "Spring onion",
-"cat": "veg"
+"cat": "veg",
+"portion": {
+"da": "1 stk",
+"en": "1 piece",
+"g": 19
+}
 },
 {
 "id": 205,
@@ -1702,48 +1882,78 @@
 "portion": {
 "da": "1 fed",
 "en": "1 clove",
-"g": 4
+"g": 3
 }
 },
 {
 "id": 17,
 "da": "Broccoli",
 "en": "Broccoli",
-"cat": "veg"
+"cat": "veg",
+"portion": {
+"da": "1 portion",
+"en": "1 portion",
+"g": 100
+}
 },
 {
 "id": 14,
 "da": "Blomkål",
 "en": "Cauliflower",
-"cat": "veg"
+"cat": "veg",
+"portion": {
+"da": "1 portion",
+"en": "1 portion",
+"g": 100
+}
 },
 {
 "id": 26,
 "da": "Hvidkål",
 "en": "White cabbage",
 "cat": "veg",
-"kw": "kål"
+"kw": "kål",
+"portion": {
+"da": "1 portion",
+"en": "1 portion",
+"g": 100
+}
 },
 {
 "id": 1751,
 "da": "Spidskål",
 "en": "Pointed cabbage",
 "cat": "veg",
-"kw": "kål"
+"kw": "kål",
+"portion": {
+"da": "1 portion",
+"en": "1 portion",
+"g": 100
+}
 },
 {
 "id": 1391,
 "da": "Grønkål",
 "en": "Kale",
 "cat": "veg",
-"kw": "kål"
+"kw": "kål",
+"portion": {
+"da": "1 portion",
+"en": "1 portion",
+"g": 100
+}
 },
 {
 "id": 41,
 "da": "Rosenkål",
 "en": "Brussels sprouts",
 "cat": "veg",
-"kw": "kål"
+"kw": "kål",
+"portion": {
+"da": "1 portion",
+"en": "1 portion",
+"g": 100
+}
 },
 {
 "id": 629,
@@ -1753,7 +1963,7 @@
 "portion": {
 "da": "1 portion",
 "en": "1 portion",
-"g": 50
+"g": 30
 },
 "kw": "kål"
 },
@@ -1762,125 +1972,215 @@
 "da": "Icebergsalat",
 "en": "Iceberg lettuce",
 "cat": "veg",
-"kw": "salat"
+"kw": "salat",
+"portion": {
+"da": "1 portion salat",
+"en": "1 serving salad",
+"g": 40
+}
 },
 {
 "id": 1741,
 "da": "Babyspinat",
 "en": "Baby spinach",
 "cat": "veg",
-"kw": "spinat salat"
+"kw": "spinat salat",
+"portion": {
+"da": "1 portion salat",
+"en": "1 serving salad",
+"g": 40
+}
 },
 {
 "id": 1492,
 "da": "Rucola",
 "en": "Rocket (arugula)",
 "cat": "veg",
-"kw": "salat"
+"kw": "salat",
+"portion": {
+"da": "1 portion salat",
+"en": "1 serving salad",
+"g": 40
+}
 },
 {
 "id": 56,
 "da": "Squash",
 "en": "Courgette (zucchini)",
 "cat": "veg",
-"kw": "zucchini"
+"kw": "zucchini",
+"portion": {
+"da": "1 stk",
+"en": "1 piece",
+"g": 285
+}
 },
 {
 "id": 69,
 "da": "Aubergine",
 "en": "Aubergine (eggplant)",
-"cat": "veg"
+"cat": "veg",
+"portion": {
+"da": "1 stk",
+"en": "1 piece",
+"g": 265
+}
 },
 {
 "id": 961,
 "da": "Champignon",
 "en": "Mushrooms",
 "cat": "veg",
-"kw": "svampe"
+"kw": "svampe",
+"portion": {
+"da": "1 stk",
+"en": "1 piece",
+"g": 18
+}
 },
 {
 "id": 824,
 "da": "Porre",
 "en": "Leek",
 "cat": "veg",
-"kw": "porrer"
+"kw": "porrer",
+"portion": {
+"da": "1 stk",
+"en": "1 piece",
+"g": 215
+}
 },
 {
 "id": 13,
 "da": "Bladselleri",
 "en": "Celery",
 "cat": "veg",
-"kw": "selleri"
+"kw": "selleri",
+"portion": {
+"da": "1 stilk",
+"en": "1 stalk",
+"g": 30
+}
 },
 {
 "id": 1390,
 "da": "Rødbede",
 "en": "Beetroot",
 "cat": "veg",
-"kw": "rødbeder"
+"kw": "rødbeder",
+"portion": {
+"da": "1 stk",
+"en": "1 piece",
+"g": 130
+}
 },
 {
 "id": 1745,
 "da": "Butternut squash",
 "en": "Butternut squash",
 "cat": "veg",
-"kw": "græskar"
+"kw": "græskar",
+"portion": {
+"da": "1 portion",
+"en": "1 portion",
+"g": 100
+}
 },
 {
 "id": 1744,
 "da": "Hokkaido græskar",
 "en": "Hokkaido pumpkin",
 "cat": "veg",
-"kw": "græskar"
+"kw": "græskar",
+"portion": {
+"da": "1 portion",
+"en": "1 portion",
+"g": 100
+}
 },
 {
 "id": 404,
 "da": "Syltede agurker",
 "en": "Pickled cucumber",
 "cat": "veg",
-"kw": "agurkesalat"
+"kw": "agurkesalat",
+"portion": {
+"da": "1 portion (tilbehør)",
+"en": "1 serving (side)",
+"g": 30
+}
 },
 {
 "id": 1164,
 "da": "Majs (dåse)",
 "en": "Sweetcorn (canned)",
 "cat": "veg",
-"kw": "majs"
+"kw": "majs",
+"portion": {
+"da": "1 dl",
+"en": "1 dl",
+"g": 70
+}
 },
 {
 "id": 1820,
 "da": "Majs, frost",
 "en": "Sweetcorn (frozen)",
 "cat": "veg",
-"kw": "majs"
+"kw": "majs",
+"portion": {
+"da": "1 dl",
+"en": "1 dl",
+"g": 70
+}
 },
 {
 "id": 1821,
 "da": "Ærter, frost",
 "en": "Peas (frozen)",
 "cat": "veg",
-"kw": "ærter"
+"kw": "ærter",
+"portion": {
+"da": "1 dl",
+"en": "1 dl",
+"g": 60
+}
 },
 {
 "id": 1822,
 "da": "Grønne bønner, frost",
 "en": "Green beans (frozen)",
 "cat": "veg",
-"kw": "bønner"
+"kw": "bønner",
+"portion": {
+"da": "1 portion",
+"en": "1 portion",
+"g": 100
+}
 },
 {
 "id": 843,
 "da": "Spinat, frost",
 "en": "Spinach (frozen)",
 "cat": "veg",
-"kw": "spinat"
+"kw": "spinat",
+"portion": {
+"da": "1 portion",
+"en": "1 portion",
+"g": 100
+}
 },
 {
 "id": 596,
 "da": "Hakkede/flåede tomater (dåse)",
 "en": "Chopped tomatoes (canned)",
 "cat": "veg",
-"kw": "tomat dåse"
+"kw": "tomat dåse",
+"portion": {
+"da": "1 dåse",
+"en": "1 can",
+"g": 400
+}
 },
 {
 "id": 1246,
@@ -1890,7 +2190,7 @@
 "portion": {
 "da": "1 spsk",
 "en": "1 tbsp",
-"g": 15
+"g": 18
 },
 "kw": "tomat"
 },
@@ -1899,28 +2199,48 @@
 "da": "Kikærter (dåse)",
 "en": "Chickpeas (canned)",
 "cat": "veg",
-"kw": "kikærter"
+"kw": "kikærter",
+"portion": {
+"da": "1 portion",
+"en": "1 portion",
+"g": 100
+}
 },
 {
 "id": 1810,
 "da": "Kidneybønner (dåse)",
 "en": "Kidney beans (canned)",
 "cat": "veg",
-"kw": "bønner"
+"kw": "bønner",
+"portion": {
+"da": "1 portion",
+"en": "1 portion",
+"g": 100
+}
 },
 {
 "id": 1814,
 "da": "Sorte bønner (dåse)",
 "en": "Black beans (canned)",
 "cat": "veg",
-"kw": "bønner"
+"kw": "bønner",
+"portion": {
+"da": "1 portion",
+"en": "1 portion",
+"g": 100
+}
 },
 {
 "id": 1808,
 "da": "Baked beans",
 "en": "Baked beans",
 "cat": "veg",
-"kw": "bønner"
+"kw": "bønner",
+"portion": {
+"da": "1 portion",
+"en": "1 portion",
+"g": 200
+}
 },
 {
 "id": 1799,
@@ -1942,7 +2262,7 @@
 "portion": {
 "da": "1 banan",
 "en": "1 banana",
-"g": 120
+"g": 105
 }
 },
 {
@@ -1953,7 +2273,7 @@
 "portion": {
 "da": "1 æble",
 "en": "1 apple",
-"g": 150
+"g": 110
 },
 "kw": "æbler"
 },
@@ -1965,7 +2285,7 @@
 "portion": {
 "da": "1 stk",
 "en": "1 piece",
-"g": 160
+"g": 105
 },
 "kw": "pærer"
 },
@@ -1977,7 +2297,7 @@
 "portion": {
 "da": "1 stk",
 "en": "1 piece",
-"g": 150
+"g": 160
 }
 },
 {
@@ -2000,7 +2320,7 @@
 "portion": {
 "da": "1 stk",
 "en": "1 piece",
-"g": 75
+"g": 60
 }
 },
 {
@@ -2019,7 +2339,12 @@
 "id": 1,
 "da": "Jordbær",
 "en": "Strawberries",
-"cat": "fruit"
+"cat": "fruit",
+"portion": {
+"da": "1 stk",
+"en": "1 piece",
+"g": 15
+}
 },
 {
 "id": 1848,
@@ -2048,33 +2373,58 @@
 "da": "Blåbær, frost",
 "en": "Blueberries (frozen)",
 "cat": "fruit",
-"kw": "bær"
+"kw": "bær",
+"portion": {
+"da": "1 dl",
+"en": "1 dl",
+"g": 70
+}
 },
 {
 "id": 1818,
 "da": "Hindbær, frost",
 "en": "Raspberries (frozen)",
 "cat": "fruit",
-"kw": "bær"
+"kw": "bær",
+"portion": {
+"da": "1 dl",
+"en": "1 dl",
+"g": 50
+}
 },
 {
 "id": 1819,
 "da": "Jordbær, frost",
 "en": "Strawberries (frozen)",
 "cat": "fruit",
-"kw": "bær"
+"kw": "bær",
+"portion": {
+"da": "1 dl",
+"en": "1 dl",
+"g": 60
+}
 },
 {
 "id": 1855,
 "da": "Ananas",
 "en": "Pineapple",
-"cat": "fruit"
+"cat": "fruit",
+"portion": {
+"da": "1 skive",
+"en": "1 slice",
+"g": 80
+}
 },
 {
 "id": 1859,
 "da": "Mango",
 "en": "Mango",
-"cat": "fruit"
+"cat": "fruit",
+"portion": {
+"da": "1 stk",
+"en": "1 piece",
+"g": 205
+}
 },
 {
 "id": 36,
@@ -2088,7 +2438,12 @@
 "da": "Melon (netmelon)",
 "en": "Cantaloupe melon",
 "cat": "fruit",
-"kw": "melon"
+"kw": "melon",
+"portion": {
+"da": "½ melon",
+"en": "½ melon",
+"g": 140
+}
 },
 {
 "id": 1853,
@@ -2098,7 +2453,7 @@
 "portion": {
 "da": "1 stk",
 "en": "1 piece",
-"g": 120
+"g": 140
 }
 },
 {
@@ -2109,7 +2464,7 @@
 "portion": {
 "da": "1 stk",
 "en": "1 piece",
-"g": 60
+"g": 33
 },
 "kw": "blommer"
 },
@@ -2128,25 +2483,45 @@
 "id": 616,
 "da": "Avocado",
 "en": "Avocado",
-"cat": "fruit"
+"cat": "fruit",
+"portion": {
+"da": "1 stk",
+"en": "1 piece",
+"g": 145
+}
 },
 {
 "id": 1856,
 "da": "Grapefrugt",
 "en": "Grapefruit",
-"cat": "fruit"
+"cat": "fruit",
+"portion": {
+"da": "1 stk",
+"en": "1 piece",
+"g": 140
+}
 },
 {
 "id": 632,
 "da": "Granatæble",
 "en": "Pomegranate",
-"cat": "fruit"
+"cat": "fruit",
+"portion": {
+"da": "1 stk",
+"en": "1 piece",
+"g": 120
+}
 },
 {
 "id": 21,
 "da": "Citron",
 "en": "Lemon",
-"cat": "fruit"
+"cat": "fruit",
+"portion": {
+"da": "1 stk",
+"en": "1 piece",
+"g": 65
+}
 },
 {
 "id": 880,
@@ -2286,7 +2661,7 @@
 "portion": {
 "da": "1 spsk",
 "en": "1 tbsp",
-"g": 15
+"g": 18
 }
 },
 {
@@ -2367,7 +2742,7 @@
 "portion": {
 "da": "1 tsk",
 "en": "1 tsp",
-"g": 4
+"g": 5
 }
 },
 {
@@ -2376,9 +2751,9 @@
 "en": "Potato chips",
 "cat": "snack",
 "portion": {
-"da": "1 håndfuld",
-"en": "1 handful",
-"g": 25
+"da": "1 portion",
+"en": "1 portion",
+"g": 30
 },
 "kw": "kartoffelchips crisps"
 },
@@ -2388,9 +2763,9 @@
 "en": "Popcorn",
 "cat": "snack",
 "portion": {
-"da": "1 håndfuld",
-"en": "1 handful",
-"g": 25
+"da": "1 portion",
+"en": "1 portion",
+"g": 40
 }
 },
 {
@@ -2401,7 +2776,7 @@
 "portion": {
 "da": "1 håndfuld",
 "en": "1 handful",
-"g": 25
+"g": 30
 },
 "kw": "jordnødder nødder"
 },
@@ -2413,7 +2788,7 @@
 "portion": {
 "da": "1 håndfuld",
 "en": "1 handful",
-"g": 25
+"g": 30
 },
 "kw": "nødder"
 },
@@ -2425,7 +2800,7 @@
 "portion": {
 "da": "1 håndfuld",
 "en": "1 handful",
-"g": 25
+"g": 30
 },
 "kw": "nødder"
 },
@@ -2437,7 +2812,7 @@
 "portion": {
 "da": "1 håndfuld",
 "en": "1 handful",
-"g": 25
+"g": 30
 },
 "kw": "nødder"
 },
@@ -2483,9 +2858,9 @@
 "en": "Liquorice",
 "cat": "snack",
 "portion": {
-"da": "1 håndfuld",
-"en": "1 handful",
-"g": 25
+"da": "1 portion",
+"en": "1 portion",
+"g": 10
 },
 "kw": "slik candy"
 },
@@ -2497,7 +2872,7 @@
 "portion": {
 "da": "1 stk",
 "en": "1 piece",
-"g": 25
+"g": 20
 },
 "kw": "slik"
 },
@@ -2521,7 +2896,7 @@
 "portion": {
 "da": "1 stk",
 "en": "1 piece",
-"g": 15
+"g": 20
 },
 "kw": "småkage"
 },
@@ -2533,7 +2908,7 @@
 "portion": {
 "da": "1 stk",
 "en": "1 piece",
-"g": 7
+"g": 4
 },
 "kw": "kiks"
 },
@@ -2557,7 +2932,7 @@
 "portion": {
 "da": "1 stk",
 "en": "1 piece",
-"g": 80
+"g": 90
 },
 "kw": "kage"
 },
@@ -2566,7 +2941,12 @@
 "da": "Chokoladekage",
 "en": "Chocolate cake",
 "cat": "snack",
-"kw": "kage"
+"kw": "kage",
+"portion": {
+"da": "1 stykke",
+"en": "1 piece",
+"g": 70
+}
 },
 {
 "id": 1930,
@@ -2597,7 +2977,12 @@
 "da": "Pindeis med chokolade",
 "en": "Chocolate-coated ice lolly",
 "cat": "snack",
-"kw": "is magnum"
+"kw": "is magnum",
+"portion": {
+"da": "1 stk",
+"en": "1 piece",
+"g": 65
+}
 },
 {
 "id": 81,
@@ -2607,7 +2992,7 @@
 "portion": {
 "da": "1 glas",
 "en": "1 glass",
-"g": 330
+"g": 250
 },
 "kw": "vand water"
 },
@@ -2619,7 +3004,7 @@
 "portion": {
 "da": "1 kop",
 "en": "1 cup",
-"g": 200
+"g": 150
 }
 },
 {
@@ -2630,7 +3015,7 @@
 "portion": {
 "da": "1 kop",
 "en": "1 cup",
-"g": 250
+"g": 200
 }
 },
 {
@@ -2771,7 +3156,7 @@
 "portion": {
 "da": "1 glas",
 "en": "1 glass",
-"g": 125
+"g": 120
 },
 "kw": "vin wine"
 },
@@ -2842,7 +3227,7 @@
 "portion": {
 "da": "1 stk",
 "en": "1 piece",
-"g": 150
+"g": 170
 },
 "kw": "pølse"
 },
@@ -2854,7 +3239,7 @@
 "portion": {
 "da": "1 stk",
 "en": "1 piece",
-"g": 150
+"g": 170
 },
 "kw": "pølse"
 },
@@ -2863,124 +3248,214 @@
 "da": "Burger",
 "en": "Burger",
 "cat": "meal",
-"kw": "hamburger"
+"kw": "hamburger",
+"portion": {
+"da": "1 burger",
+"en": "1 burger",
+"g": 303
+}
 },
 {
 "id": 1619,
 "da": "Cheeseburger",
 "en": "Cheeseburger",
 "cat": "meal",
-"kw": "burger"
+"kw": "burger",
+"portion": {
+"da": "1 burger",
+"en": "1 burger",
+"g": 291
+}
 },
 {
 "id": 1621,
 "da": "Kyllingeburger",
 "en": "Chicken burger",
 "cat": "meal",
-"kw": "burger"
+"kw": "burger",
+"portion": {
+"da": "1 burger",
+"en": "1 burger",
+"g": 297
+}
 },
 {
 "id": 1646,
 "da": "Pizza margherita",
 "en": "Pizza margherita",
 "cat": "meal",
-"kw": "pizza"
+"kw": "pizza",
+"portion": {
+"da": "1 pizza",
+"en": "1 pizza",
+"g": 349
+}
 },
 {
 "id": 1648,
 "da": "Pizza med pepperoni/salami",
 "en": "Pepperoni pizza",
 "cat": "meal",
-"kw": "pizza"
+"kw": "pizza",
+"portion": {
+"da": "1 pizza",
+"en": "1 pizza",
+"g": 365
+}
 },
 {
 "id": 1970,
 "da": "Pizza hawaii",
 "en": "Hawaiian pizza",
 "cat": "meal",
-"kw": "pizza"
+"kw": "pizza",
+"portion": {
+"da": "1 pizza",
+"en": "1 pizza",
+"g": 470
+}
 },
 {
 "id": 631,
 "da": "Frostpizza",
 "en": "Frozen pizza",
 "cat": "meal",
-"kw": "pizza"
+"kw": "pizza",
+"portion": {
+"da": "1 pizza",
+"en": "1 pizza",
+"g": 300
+}
 },
 {
 "id": 1638,
 "da": "Durum kebab",
 "en": "Kebab wrap (dürüm)",
 "cat": "meal",
-"kw": "kebab"
+"kw": "kebab",
+"portion": {
+"da": "1 rulle",
+"en": "1 wrap",
+"g": 451
+}
 },
 {
 "id": 1633,
 "da": "Pita kebab",
 "en": "Kebab pita",
 "cat": "meal",
-"kw": "kebab"
+"kw": "kebab",
+"portion": {
+"da": "1 pita",
+"en": "1 pita",
+"g": 388
+}
 },
 {
 "id": 1643,
 "da": "Kebabmix",
 "en": "Kebab and fries",
 "cat": "meal",
-"kw": "kebab"
+"kw": "kebab",
+"portion": {
+"da": "1 portion",
+"en": "1 portion",
+"g": 373
+}
 },
 {
 "id": 1975,
 "da": "Sushi",
 "en": "Sushi",
-"cat": "meal"
+"cat": "meal",
+"portion": {
+"da": "1 menu (16 stk)",
+"en": "1 set (16 pieces)",
+"g": 431
+}
 },
 {
 "id": 1977,
 "da": "Butter chicken",
 "en": "Butter chicken",
 "cat": "meal",
-"kw": "kylling karry"
+"kw": "kylling karry",
+"portion": {
+"da": "1 portion (uden ris)",
+"en": "1 serving (without rice)",
+"g": 460
+}
 },
 {
 "id": 1980,
 "da": "Kylling i rød karry",
 "en": "Red curry with chicken",
 "cat": "meal",
-"kw": "karry thai"
+"kw": "karry thai",
+"portion": {
+"da": "1 portion (uden ris)",
+"en": "1 serving (without rice)",
+"g": 566
+}
 },
 {
 "id": 1979,
 "da": "Pad thai med rejer",
 "en": "Pad thai with prawns",
 "cat": "meal",
-"kw": "nudler thai"
+"kw": "nudler thai",
+"portion": {
+"da": "1 portion",
+"en": "1 portion",
+"g": 540
+}
 },
 {
 "id": 1978,
 "da": "Salat med kylling",
 "en": "Chicken salad (takeaway)",
 "cat": "meal",
-"kw": "salat"
+"kw": "salat",
+"portion": {
+"da": "1 portion",
+"en": "1 portion",
+"g": 412
+}
 },
 {
 "id": 1624,
 "da": "Sandwich, skinke & ost",
 "en": "Ham & cheese sandwich",
 "cat": "meal",
-"kw": "sandwich"
+"kw": "sandwich",
+"portion": {
+"da": "1 sandwich",
+"en": "1 sandwich",
+"g": 270
+}
 },
 {
 "id": 1622,
 "da": "Sandwich, kylling",
 "en": "Chicken sandwich",
 "cat": "meal",
-"kw": "sandwich"
+"kw": "sandwich",
+"portion": {
+"da": "1 sandwich",
+"en": "1 sandwich",
+"g": 270
+}
 },
 {
 "id": 419,
 "da": "Forårsruller",
 "en": "Spring rolls",
-"cat": "meal"
+"cat": "meal",
+"portion": {
+"da": "1 portion",
+"en": "1 portion",
+"g": 160
+}
 },
 {
 "id": 2391,
@@ -2993,6 +3468,1182 @@
 "g": 300
 },
 "kw": "suppe"
+},
+{
+"id": 181,
+"da": "Spandauer",
+"en": "Spandauer (Danish pastry)",
+"cat": "snack",
+"portion": {
+"da": "1 stk",
+"en": "1 piece",
+"g": 80
+},
+"kw": "wienerbrød bager kage bagel morgenbrød"
+},
+{
+"id": 343,
+"da": "Kringle / wienerbrødsstang",
+"en": "Danish kringle / pastry bar",
+"cat": "snack",
+"portion": {
+"da": "1 stykke",
+"en": "1 piece",
+"g": 75
+},
+"kw": "wienerbrød kage kringle stang"
+},
+{
+"id": 1695,
+"da": "Chokoladebolle (flødeskumskage)",
+"en": "Chocolate cream puff",
+"cat": "snack",
+"portion": {
+"da": "1 stk",
+"en": "1 piece",
+"g": 100
+},
+"kw": "flødeskumskage kage bager"
+},
+{
+"id": 731,
+"da": "Kartoffelkage",
+"en": "Marzipan cream cake (kartoffelkage)",
+"cat": "snack",
+"portion": {
+"da": "1 stk",
+"en": "1 piece",
+"g": 100
+},
+"kw": "flødeskumskage kage bager marcipan"
+},
+{
+"id": 425,
+"da": "Lagkagesnitte / lagkage",
+"en": "Layer cake (slice)",
+"cat": "snack",
+"portion": {
+"da": "1 stykke",
+"en": "1 piece",
+"g": 75
+},
+"kw": "lagkage fødselsdag kage"
+},
+{
+"id": 476,
+"da": "Jordbærkage / jordbærtærte",
+"en": "Strawberry tart",
+"cat": "snack",
+"portion": {
+"da": "1 stk",
+"en": "1 piece",
+"g": 150
+},
+"kw": "kage bager jordbær tærte"
+},
+{
+"id": 827,
+"da": "Walesbolle",
+"en": "Cream puff (walesbolle)",
+"cat": "snack",
+"portion": {
+"da": "1 stk",
+"en": "1 piece",
+"g": 100
+},
+"kw": "flødeskumskage kage bager"
+},
+{
+"id": 551,
+"da": "Hindbærsnitte / tørkage",
+"en": "Raspberry slice / Danish dry cake",
+"cat": "snack",
+"portion": {
+"da": "1 stk",
+"en": "1 piece",
+"g": 110
+},
+"kw": "hindbærsnitte tørkage kage bager småkage"
+},
+{
+"id": 577,
+"da": "Mazarin",
+"en": "Mazarin (almond cake)",
+"cat": "snack",
+"portion": {
+"da": "1 stk",
+"en": "1 piece",
+"g": 70
+},
+"kw": "tørkage kage bager"
+},
+{
+"id": 504,
+"da": "Kokosmakron",
+"en": "Coconut macaroon",
+"cat": "snack",
+"portion": {
+"da": "1 stk",
+"en": "1 piece",
+"g": 40
+},
+"kw": "kage makron"
+},
+{
+"id": 744,
+"da": "Napoleonshat",
+"en": "Napoleon hat (marzipan pastry)",
+"cat": "snack",
+"portion": {
+"da": "1 stk",
+"en": "1 piece",
+"g": 50
+},
+"kw": "tørkage kage marcipan"
+},
+{
+"id": 351,
+"da": "Linse (bagerkage)",
+"en": "Custard tart (linse)",
+"cat": "snack",
+"portion": {
+"da": "1 stk",
+"en": "1 piece",
+"g": 70
+},
+"kw": "tørkage kage bager"
+},
+{
+"id": 1083,
+"da": "Kransekage",
+"en": "Kransekage (marzipan ring cake)",
+"cat": "snack",
+"portion": {
+"da": "1 stykke",
+"en": "1 piece",
+"g": 40
+},
+"kw": "nytår marcipan kage"
+},
+{
+"id": 1581,
+"da": "Romkugle / træstamme",
+"en": "Rum ball / \"log\" cake",
+"cat": "snack",
+"portion": {
+"da": "1 stk",
+"en": "1 piece",
+"g": 50
+},
+"kw": "romkugle træstamme kage bager"
+},
+{
+"id": 281,
+"da": "Formkage / skærekage",
+"en": "Sponge / pound cake (slice)",
+"cat": "snack",
+"portion": {
+"da": "1 stykke",
+"en": "1 piece",
+"g": 70
+},
+"kw": "kage drømmekage sandkage brunsviger formkage"
+},
+{
+"id": 1062,
+"da": "Roulade",
+"en": "Swiss roll",
+"cat": "snack",
+"portion": {
+"da": "1 skive",
+"en": "1 slice",
+"g": 30
+},
+"kw": "kage"
+},
+{
+"id": 1334,
+"da": "Tebolle / bløddejsbolle",
+"en": "Sweet soft roll (tebolle)",
+"cat": "bread",
+"portion": {
+"da": "1 stk",
+"en": "1 piece",
+"g": 45
+},
+"kw": "bolle boller bager"
+},
+{
+"id": 838,
+"da": "Bolle, fin (hvedebolle)",
+"en": "White bread bun",
+"cat": "bread",
+"portion": {
+"da": "1 stk",
+"en": "1 piece",
+"g": 60
+},
+"kw": "bolle boller rundstykke"
+},
+{
+"id": 1703,
+"da": "Ciabattabolle",
+"en": "Ciabatta roll",
+"cat": "bread",
+"portion": {
+"da": "1 stk",
+"en": "1 piece",
+"g": 70
+},
+"kw": "bolle italiensk sandwich"
+},
+{
+"id": 426,
+"da": "Hollandsk krydder",
+"en": "Dutch rusk (krydder)",
+"cat": "bread",
+"portion": {
+"da": "1 stk",
+"en": "1 piece",
+"g": 10
+},
+"kw": "tvebakker skorper"
+},
+{
+"id": 462,
+"da": "Bondebrød",
+"en": "Rye-wheat bread (bondebrød)",
+"cat": "bread",
+"portion": {
+"da": "1 skive",
+"en": "1 slice",
+"g": 50
+},
+"kw": "brød bread"
+},
+{
+"id": 1224,
+"da": "Kammerjunkere",
+"en": "Kammerjunker biscuits",
+"cat": "snack",
+"portion": {
+"da": "1 portion (i koldskål)",
+"en": "1 serving (in koldskål)",
+"g": 40
+},
+"kw": "koldskål kiks"
+},
+{
+"id": 1115,
+"da": "Digestive kiks",
+"en": "Digestive biscuit",
+"cat": "snack",
+"portion": {
+"da": "1 stk",
+"en": "1 piece",
+"g": 15
+},
+"kw": "kiks"
+},
+{
+"id": 1590,
+"da": "Havrekiks med chokolade",
+"en": "Chocolate oat biscuit (digestive type)",
+"cat": "snack",
+"portion": {
+"da": "1 stk",
+"en": "1 piece",
+"g": 17
+},
+"kw": "kiks digestive chokolade"
+},
+{
+"id": 1588,
+"da": "Dobbeltkiks (med fyld)",
+"en": "Sandwich biscuit (double)",
+"cat": "snack",
+"portion": {
+"da": "1 stk",
+"en": "1 piece",
+"g": 15
+},
+"kw": "kiks oreo"
+},
+{
+"id": 1122,
+"da": "Kiks til ost (Cream Crackers)",
+"en": "Cream crackers",
+"cat": "snack",
+"portion": {
+"da": "1 stk",
+"en": "1 piece",
+"g": 10
+},
+"kw": "kiks ost"
+},
+{
+"id": 320,
+"da": "Vanillekranse",
+"en": "Vanilla butter cookies",
+"cat": "snack",
+"portion": {
+"da": "1 stk",
+"en": "1 piece",
+"g": 9
+},
+"kw": "småkager jul småkage"
+},
+{
+"id": 1576,
+"da": "Brunkager",
+"en": "Danish brown spice cookies",
+"cat": "snack",
+"portion": {
+"da": "1 stk",
+"en": "1 piece",
+"g": 9
+},
+"kw": "småkager jul småkage"
+},
+{
+"id": 1577,
+"da": "Pebernødder",
+"en": "Pebernødder (Danish spice nuts)",
+"cat": "snack",
+"portion": {
+"da": "10 stk",
+"en": "10 pieces",
+"g": 20
+},
+"kw": "jul småkager"
+},
+{
+"id": 1114,
+"da": "Lakrids, salt (salmiak)",
+"en": "Salty liquorice",
+"cat": "snack",
+"portion": {
+"da": "1 portion",
+"en": "1 portion",
+"g": 10
+},
+"kw": "slik salmiak lakrids"
+},
+{
+"id": 180,
+"da": "Lakridskonfekt",
+"en": "Liquorice allsorts",
+"cat": "snack",
+"portion": {
+"da": "10 stk",
+"en": "10 pieces",
+"g": 40
+},
+"kw": "slik"
+},
+{
+"id": 1008,
+"da": "Karameller",
+"en": "Toffees / caramels",
+"cat": "snack",
+"portion": {
+"da": "1 portion",
+"en": "1 portion",
+"g": 15
+},
+"kw": "slik karamel"
+},
+{
+"id": 903,
+"da": "Bolcher",
+"en": "Boiled sweets",
+"cat": "snack",
+"portion": {
+"da": "1 stk",
+"en": "1 piece",
+"g": 5
+},
+"kw": "slik bolsje"
+},
+{
+"id": 987,
+"da": "Skumfiduser",
+"en": "Marshmallows",
+"cat": "snack",
+"portion": {
+"da": "1 portion",
+"en": "1 portion",
+"g": 20
+},
+"kw": "slik skumslik"
+},
+{
+"id": 943,
+"da": "Tyggegummi, sukkerfrit",
+"en": "Chewing gum, sugar-free",
+"cat": "snack",
+"portion": {
+"da": "2 stk",
+"en": "2 pieces",
+"g": 2
+},
+"kw": "tyggegummi stimorol"
+},
+{
+"id": 1295,
+"da": "Pastiller (Gajol, Läkerol o.l.)",
+"en": "Pastilles (Gajol type)",
+"cat": "snack",
+"portion": {
+"da": "1 pakke",
+"en": "1 pack",
+"g": 23
+},
+"kw": "slik halspastiller"
+},
+{
+"id": 748,
+"da": "Marcipanbrød med chokolade",
+"en": "Chocolate-covered marzipan bar",
+"cat": "snack",
+"portion": {
+"da": "1 stk",
+"en": "1 piece",
+"g": 40
+},
+"kw": "marcipan anthon berg"
+},
+{
+"id": 804,
+"da": "Mælkechokolade med nødder",
+"en": "Milk chocolate with nuts",
+"cat": "snack",
+"portion": {
+"da": "1 portion",
+"en": "1 portion",
+"g": 25
+},
+"kw": "chokolade nødder"
+},
+{
+"id": 132,
+"da": "Chips, grove (kartoffelchips)",
+"en": "Potato chips, thick cut",
+"cat": "snack",
+"portion": {
+"da": "1 portion",
+"en": "1 portion",
+"g": 30
+},
+"kw": "chips crisps"
+},
+{
+"id": 337,
+"da": "Ostepops",
+"en": "Cheese puffs (corn)",
+"cat": "snack",
+"portion": {
+"da": "1 portion",
+"en": "1 portion",
+"g": 30
+},
+"kw": "pops snacks"
+},
+{
+"id": 386,
+"da": "Popcorn, mikroovn",
+"en": "Microwave popcorn",
+"cat": "snack",
+"portion": {
+"da": "1 portion",
+"en": "1 portion",
+"g": 40
+},
+"kw": "popcorn"
+},
+{
+"id": 1103,
+"da": "Flæskesvær",
+"en": "Pork scratchings",
+"cat": "snack",
+"portion": {
+"da": "1 pose",
+"en": "1 bag",
+"g": 75
+},
+"kw": "snacks"
+},
+{
+"id": 757,
+"da": "Pistacienødder, saltede",
+"en": "Pistachios, roasted & salted",
+"cat": "snack",
+"portion": {
+"da": "1 håndfuld",
+"en": "1 handful",
+"g": 30
+},
+"kw": "nødder"
+},
+{
+"id": 302,
+"da": "Hasselnødder",
+"en": "Hazelnuts",
+"cat": "snack",
+"portion": {
+"da": "1 håndfuld",
+"en": "1 handful",
+"g": 30
+},
+"kw": "nødder"
+},
+{
+"id": 505,
+"da": "Ispind, vanilje (fløde)",
+"en": "Vanilla ice lolly (dairy)",
+"cat": "snack",
+"portion": {
+"da": "1 stk",
+"en": "1 piece",
+"g": 65
+},
+"kw": "is ispind"
+},
+{
+"id": 1936,
+"da": "Pindeis med chokolade og mandler",
+"en": "Choc & almond ice cream stick",
+"cat": "snack",
+"portion": {
+"da": "1 stk",
+"en": "1 piece",
+"g": 85
+},
+"kw": "is magnum mandel"
+},
+{
+"id": 1940,
+"da": "Vaffelis med chokolade og nødder",
+"en": "Ice cream cone, choc & nuts",
+"cat": "snack",
+"portion": {
+"da": "1 stk",
+"en": "1 piece",
+"g": 75
+},
+"kw": "is kræmmerhus kæmpeis"
+},
+{
+"id": 1939,
+"da": "Isbåd",
+"en": "Ice cream sandwich boat",
+"cat": "snack",
+"portion": {
+"da": "1 stk",
+"en": "1 piece",
+"g": 75
+},
+"kw": "is"
+},
+{
+"id": 1933,
+"da": "Sodavandsis / limonadeispind",
+"en": "Lemonade ice lolly",
+"cat": "snack",
+"portion": {
+"da": "1 stk",
+"en": "1 piece",
+"g": 50
+},
+"kw": "is ispind"
+},
+{
+"id": 1924,
+"da": "Jordbæris",
+"en": "Strawberry ice cream",
+"cat": "snack",
+"portion": {
+"da": "1 kugle",
+"en": "1 scoop",
+"g": 50
+},
+"kw": "is"
+},
+{
+"id": 1927,
+"da": "Sorbet",
+"en": "Sorbet",
+"cat": "snack",
+"portion": {
+"da": "1 kugle",
+"en": "1 scoop",
+"g": 55
+},
+"kw": "is sorbetis"
+},
+{
+"id": 1682,
+"da": "Koldskål",
+"en": "Koldskål (buttermilk dessert)",
+"cat": "dairy",
+"portion": {
+"da": "1 portion",
+"en": "1 portion",
+"g": 250
+},
+"kw": "dessert sommer"
+},
+{
+"id": 98,
+"da": "Smelteost",
+"en": "Processed cheese spread",
+"cat": "spread",
+"portion": {
+"da": "1 portion",
+"en": "1 portion",
+"g": 15
+},
+"kw": "ost smøreost"
+},
+{
+"id": 1770,
+"da": "Rejeost",
+"en": "Shrimp cheese spread",
+"cat": "spread",
+"portion": {
+"da": "1 portion",
+"en": "1 portion",
+"g": 15
+},
+"kw": "ost smelteost"
+},
+{
+"id": 1099,
+"da": "Paté",
+"en": "Pâté",
+"cat": "spread",
+"portion": {
+"da": "1 portion",
+"en": "1 portion",
+"g": 25
+},
+"kw": "postej pålæg"
+},
+{
+"id": 144,
+"da": "Leverpølse",
+"en": "Liver sausage (sliced)",
+"cat": "spread",
+"portion": {
+"da": "1 portion",
+"en": "1 portion",
+"g": 20
+},
+"kw": "pålæg pølse"
+},
+{
+"id": 989,
+"da": "Sylte",
+"en": "Brawn (sylte)",
+"cat": "spread",
+"portion": {
+"da": "1 portion",
+"en": "1 portion",
+"g": 50
+},
+"kw": "pålæg jul"
+},
+{
+"id": 1947,
+"da": "Æggesalat",
+"en": "Egg salad (mayo)",
+"cat": "spread",
+"portion": {
+"da": "1 portion",
+"en": "1 portion",
+"g": 40
+},
+"kw": "salat pålæg"
+},
+{
+"id": 1946,
+"da": "Italiensk salat",
+"en": "Italian salad (mayo)",
+"cat": "spread",
+"portion": {
+"da": "1 portion (pynt)",
+"en": "1 serving (topping)",
+"g": 15
+},
+"kw": "salat pålæg"
+},
+{
+"id": 1652,
+"da": "Fiskefilet, paneret (smørrebrød)",
+"en": "Breaded fish fillet (for open sandwich)",
+"cat": "fish",
+"portion": {
+"da": "1 portion (på brød)",
+"en": "1 serving (on bread)",
+"g": 40
+},
+"kw": "rødspætte smørrebrød fiskefilet"
+},
+{
+"id": 1024,
+"da": "Kryddersild",
+"en": "Spiced pickled herring",
+"cat": "fish",
+"portion": {
+"da": "1 portion (på brød)",
+"en": "1 serving (on bread)",
+"g": 30
+},
+"kw": "sild smørrebrød"
+},
+{
+"id": 1655,
+"da": "Gravad laks",
+"en": "Gravlax",
+"cat": "fish",
+"portion": {
+"da": "1 portion (på brød)",
+"en": "1 serving (on bread)",
+"g": 30
+},
+"kw": "laks"
+},
+{
+"id": 1657,
+"da": "Fiskepinde",
+"en": "Fish fingers",
+"cat": "fish",
+"portion": {
+"da": "1 stk",
+"en": "1 piece",
+"g": 25
+},
+"kw": "fisk børn"
+},
+{
+"id": 454,
+"da": "Rødspættefilet, paneret (frost)",
+"en": "Breaded plaice fillet (frozen)",
+"cat": "fish",
+"portion": {
+"da": "1 filet",
+"en": "1 fillet",
+"g": 85
+},
+"kw": "fiskefilet rødspætte"
+},
+{
+"id": 1465,
+"da": "Fiskefilet (fastfood, friteret)",
+"en": "Fried fish fillet (takeaway)",
+"cat": "meal",
+"portion": {
+"da": "1 filet",
+"en": "1 fillet",
+"g": 80
+},
+"kw": "fiskefilet remoulade grill"
+},
+{
+"id": 1645,
+"da": "Kyllingenuggets",
+"en": "Chicken nuggets",
+"cat": "meal",
+"portion": {
+"da": "6 stk",
+"en": "6 pieces",
+"g": 110
+},
+"kw": "nuggets mcdonalds"
+},
+{
+"id": 1644,
+"da": "Grillkylling (fastfood)",
+"en": "Grilled chicken (takeaway)",
+"cat": "meal",
+"portion": {
+"da": "½ kylling",
+"en": "½ chicken",
+"g": 220
+},
+"kw": "kylling grill"
+},
+{
+"id": 1192,
+"da": "Ristet pølse (fra pølsevogn)",
+"en": "Fried frankfurter (sausage stand)",
+"cat": "meal",
+"portion": {
+"da": "1 stk",
+"en": "1 piece",
+"g": 65
+},
+"kw": "pølse hotdog pølsevogn"
+},
+{
+"id": 1093,
+"da": "Kogt pølse (fra pølsevogn)",
+"en": "Boiled frankfurter (sausage stand)",
+"cat": "meal",
+"portion": {
+"da": "1 stk",
+"en": "1 piece",
+"g": 65
+},
+"kw": "pølse hotdog pølsevogn rød pølse"
+},
+{
+"id": 1639,
+"da": "Pølse i svøb med bacon",
+"en": "Bacon-wrapped sausage",
+"cat": "meal",
+"portion": {
+"da": "1 stk",
+"en": "1 piece",
+"g": 70
+},
+"kw": "pølse bacon"
+},
+{
+"id": 1642,
+"da": "Pølsemix (med pommes frites)",
+"en": "Sausage mix with fries",
+"cat": "meal",
+"portion": {
+"da": "1 portion",
+"en": "1 portion",
+"g": 310
+},
+"kw": "pølse pommes frites"
+},
+{
+"id": 1620,
+"da": "Burger med bøf, bacon og ost",
+"en": "Bacon cheeseburger",
+"cat": "meal",
+"portion": {
+"da": "1 burger",
+"en": "1 burger",
+"g": 478
+},
+"kw": "burger bacon"
+},
+{
+"id": 1617,
+"da": "Burger, stor bøf",
+"en": "Burger, large patty",
+"cat": "meal",
+"portion": {
+"da": "1 burger",
+"en": "1 burger",
+"g": 340
+},
+"kw": "burger"
+},
+{
+"id": 1636,
+"da": "Pita med falafel",
+"en": "Falafel pita",
+"cat": "meal",
+"portion": {
+"da": "1 pita",
+"en": "1 pita",
+"g": 373
+},
+"kw": "falafel vegetar pita"
+},
+{
+"id": 1634,
+"da": "Pita med kylling",
+"en": "Chicken pita",
+"cat": "meal",
+"portion": {
+"da": "1 pita",
+"en": "1 pita",
+"g": 310
+},
+"kw": "kylling pita"
+},
+{
+"id": 1971,
+"da": "Pizza med kebab",
+"en": "Kebab pizza",
+"cat": "meal",
+"portion": {
+"da": "1 pizza",
+"en": "1 pizza",
+"g": 635
+},
+"kw": "pizza kebab"
+},
+{
+"id": 1623,
+"da": "Sandwich med kylling og bacon",
+"en": "Chicken & bacon sandwich",
+"cat": "meal",
+"portion": {
+"da": "1 sandwich",
+"en": "1 sandwich",
+"g": 414
+},
+"kw": "sandwich"
+},
+{
+"id": 1632,
+"da": "Frikadellesandwich",
+"en": "Meatball (frikadelle) sandwich",
+"cat": "meal",
+"portion": {
+"da": "1 sandwich",
+"en": "1 sandwich",
+"g": 280
+},
+"kw": "frikadelle sandwich"
+},
+{
+"id": 1628,
+"da": "Ribbenstegssandwich",
+"en": "Roast pork sandwich",
+"cat": "meal",
+"portion": {
+"da": "1 sandwich",
+"en": "1 sandwich",
+"g": 280
+},
+"kw": "flæskesteg sandwich"
+},
+{
+"id": 847,
+"da": "Bøfsandwich",
+"en": "Danish beef sandwich (bøfsandwich)",
+"cat": "meal",
+"portion": {
+"da": "1 sandwich",
+"en": "1 sandwich",
+"g": 280
+},
+"kw": "bøf sandwich"
+},
+{
+"id": 1630,
+"da": "Trekantsandwich, skinke & ost",
+"en": "Triangle sandwich, ham & cheese",
+"cat": "meal",
+"portion": {
+"da": "1 sandwich",
+"en": "1 sandwich",
+"g": 160
+},
+"kw": "sandwich kiosk 7-eleven"
+},
+{
+"id": 1629,
+"da": "Trekantsandwich, kylling & bacon",
+"en": "Triangle sandwich, chicken & bacon",
+"cat": "meal",
+"portion": {
+"da": "1 sandwich",
+"en": "1 sandwich",
+"g": 160
+},
+"kw": "sandwich kiosk 7-eleven"
+},
+{
+"id": 1138,
+"da": "Parisertoast",
+"en": "Toasted ham & cheese sandwich",
+"cat": "meal",
+"portion": {
+"da": "1 stk",
+"en": "1 piece",
+"g": 130
+},
+"kw": "toast skinke ost"
+},
+{
+"id": 1981,
+"da": "Wokret med oksekød",
+"en": "Beef stir-fry (takeaway)",
+"cat": "meal",
+"portion": {
+"da": "1 portion (uden ris)",
+"en": "1 serving (without rice)",
+"g": 524
+},
+"kw": "thai wok"
+},
+{
+"id": 1972,
+"da": "Forårsruller, friterede (takeaway)",
+"en": "Spring rolls, vegetable (takeaway)",
+"cat": "meal",
+"portion": {
+"da": "1 portion",
+"en": "1 portion",
+"g": 105
+},
+"kw": "thai kinesisk"
+},
+{
+"id": 1907,
+"da": "Guldøl / stærk pilsner",
+"en": "Strong lager (5-6 %)",
+"cat": "drink",
+"portion": {
+"da": "1 flaske",
+"en": "1 bottle",
+"g": 330
+},
+"kw": "øl guld tuborg"
+},
+{
+"id": 1909,
+"da": "Let pilsner",
+"en": "Light lager (2-3 %)",
+"cat": "drink",
+"portion": {
+"da": "1 flaske",
+"en": "1 bottle",
+"g": 330
+},
+"kw": "øl letøl"
+},
+{
+"id": 1917,
+"da": "Julebryg",
+"en": "Danish Christmas beer",
+"cat": "drink",
+"portion": {
+"da": "1 flaske",
+"en": "1 bottle",
+"g": 330
+},
+"kw": "øl jul tuborg"
+},
+{
+"id": 1914,
+"da": "Hvedeøl",
+"en": "Wheat beer",
+"cat": "drink",
+"portion": {
+"da": "1 glas",
+"en": "1 glass",
+"g": 330
+},
+"kw": "øl weissbier"
+},
+{
+"id": 264,
+"da": "Snaps",
+"en": "Aquavit (snaps)",
+"cat": "drink",
+"portion": {
+"da": "1 snaps (2 cl)",
+"en": "1 shot (2 cl)",
+"g": 20
+},
+"kw": "akvavit spiritus jul"
+},
+{
+"id": 240,
+"da": "Gammel Dansk",
+"en": "Gammel Dansk bitter",
+"cat": "drink",
+"portion": {
+"da": "1 dram (2 cl)",
+"en": "1 shot (2 cl)",
+"g": 20
+},
+"kw": "bitter spiritus"
+},
+{
+"id": 286,
+"da": "Whisky",
+"en": "Whisky",
+"cat": "drink",
+"portion": {
+"da": "1 genstand (4 cl)",
+"en": "1 drink (4 cl)",
+"g": 40
+},
+"kw": "spiritus"
+},
+{
+"id": 313,
+"da": "Gin",
+"en": "Gin",
+"cat": "drink",
+"portion": {
+"da": "1 genstand (4 cl)",
+"en": "1 drink (4 cl)",
+"g": 40
+},
+"kw": "spiritus gin tonic"
+},
+{
+"id": 325,
+"da": "Rom",
+"en": "Rum",
+"cat": "drink",
+"portion": {
+"da": "1 genstand (4 cl)",
+"en": "1 drink (4 cl)",
+"g": 40
+},
+"kw": "spiritus"
+},
+{
+"id": 435,
+"da": "Likør",
+"en": "Liqueur",
+"cat": "drink",
+"portion": {
+"da": "1 genstand (4 cl)",
+"en": "1 drink (4 cl)",
+"g": 40
+},
+"kw": "spiritus baileys"
+},
+{
+"id": 273,
+"da": "Portvin",
+"en": "Port wine",
+"cat": "drink",
+"portion": {
+"da": "1 glas",
+"en": "1 glass",
+"g": 80
+},
+"kw": "hedvin"
+},
+{
+"id": 1079,
+"da": "Kakaopulver med sukker (O'boy)",
+"en": "Instant cocoa powder",
+"cat": "drink",
+"portion": {
+"da": "1 spsk",
+"en": "1 tbsp",
+"g": 8
+},
+"kw": "kakao oboy varm kakao"
+},
+{
+"id": 194,
+"da": "Æblemost",
+"en": "Apple juice (pressed, bottled)",
+"cat": "drink",
+"portion": {
+"da": "1 glas",
+"en": "1 glass",
+"g": 200
+},
+"kw": "juice most"
 }
 ]
 }

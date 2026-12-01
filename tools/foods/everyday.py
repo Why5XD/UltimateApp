@@ -373,6 +373,27 @@ def main():
         if portion: item['portion'] = {'da': portion[0], 'en': portion[1], 'g': portion[2]}
         if kw: item['kw'] = kw
         out.append(item)
+    # DTU portions (owner 0.11.0: "be more accurate"): fill missing portions, correct wrong ones, add local
+    # snacks / bakery / takeaway / drinks. Data and sources: tools/foods/everyday-dtu.json.
+    dtu = json.load(open(os.path.join(ROOT, 'tools/foods/everyday-dtu.json')))
+    miss = {m['id']: m['portion'] for m in dtu['missing_portions']}
+    for item in out:
+        fx = dtu['portion_fixes'].get(str(item['id']))
+        if fx and 'portion' in item:
+            if fx['label']: item['portion']['da'], item['portion']['en'] = fx['label']
+            item['portion']['g'] = fx['g']
+        elif 'portion' not in item and item['id'] in miss:
+            item['portion'] = miss[item['id']]
+    for e in dtu['new_entries']:
+        fid = e['id']
+        if fid not in frida: errors.append(f'unknown Frida id {fid} ({e["da"]})'); continue
+        if fid in seen: continue
+        if e['cat'] not in cats: errors.append(f'unknown category {e["cat"]} ({e["da"]})'); continue
+        seen.add(fid)
+        item = {'id': fid, 'da': e['da'], 'en': e['en'], 'cat': e['cat']}
+        if e.get('portion'): item['portion'] = e['portion']
+        if e.get('kw'): item['kw'] = e['kw']
+        out.append(item)
     if errors:
         print('\n'.join(errors)); sys.exit(1)
     doc = {

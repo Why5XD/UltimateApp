@@ -1,0 +1,3135 @@
+{
+ "about": "Portions from DTU \"Mål, vægt og portionsstørrelser på fødevarer\" (2013) and \"Sammensætningen af takeaway-måltider i Danmark\" (2024), and Sundhedsstyrelsen \"genstand\". Merged into everyday.json by everyday.py. Sources per row.",
+ "missing_portions": [
+  {
+   "id": 483,
+   "da": "Madlavningsfløde 13 %",
+   "en": "Cooking cream 13%",
+   "frida_da": "Fløde 13 %",
+   "portion": {
+    "da": "1 dl",
+    "en": "1 dl",
+    "g": 100
+   },
+   "source": "1 dl = 100 ml (DTU 2013 \"Enheder\"); cream density ≈ 1 g/ml (no g/dl listed for liquid cream)"
+  },
+  {
+   "id": 1174,
+   "da": "Piskefløde 38 %",
+   "en": "Whipping cream 38%",
+   "frida_da": "Fløde 38 %, piskefløde",
+   "portion": {
+    "da": "1 portion flødeskum",
+    "en": "1 serving whipped cream",
+    "g": 25
+   },
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.53 \"Tilbehør til dessert/kage: Flødeskum, creme fraiche\" 15/25/50 g (mellem 25); whipping adds air, not weight"
+  },
+  {
+   "id": 97,
+   "da": "Mozzarella",
+   "en": "Mozzarella",
+   "frida_da": "Mozzarella, 45+",
+   "portion": {
+    "da": "1 kugle",
+    "en": "1 ball",
+    "g": 125
+   },
+   "source": "Standard Danish retail pack (mozzarella ball 125 g drained weight, e.g. Galbani/Arla) – pack size, NOT verified online; DTU 2013 has no mozzarella entry"
+  },
+  {
+   "id": 1768,
+   "da": "Revet pizzaost",
+   "en": "Grated pizza cheese",
+   "frida_da": "Pizza topping (Revet ost, Mozzarella)",
+   "portion": {
+    "da": "1 portion",
+    "en": "1 portion",
+    "g": 20
+   },
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.53 \"Tilbehør til hovedret: Ost, revet\" 10/20/50 g (mellem 20); 1 dl revet ost = 40 g (DTU 2013 p.16)"
+  },
+  {
+   "id": 73,
+   "da": "Feta",
+   "en": "Feta",
+   "frida_da": "Feta, 40+",
+   "portion": {
+    "da": "1 portion",
+    "en": "1 portion",
+    "g": 30
+   },
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.53 \"Ost, Feta - salatost\" 10/30/75 g (mellem 30); also DTU 2013 p.16 \"Feta, 1 skive, 1 cm tyk\" 30 g"
+  },
+  {
+   "id": 139,
+   "da": "Brie",
+   "en": "Brie",
+   "frida_da": "Brie, 60+",
+   "portion": {
+    "da": "1 stykke (på brød)",
+    "en": "1 piece (on bread)",
+    "g": 20
+   },
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.48 \"Ost - pålæg: Brie, camembert\" 10/20/40 g (mellem 20)"
+  },
+  {
+   "id": 183,
+   "da": "Danablu",
+   "en": "Danish blue cheese",
+   "frida_da": "Danablu 60+",
+   "portion": {
+    "da": "1 stykke (på brød)",
+    "en": "1 piece (on bread)",
+    "g": 20
+   },
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.48 \"Ost - pålæg: Skæreost\" / \"Brie, camembert\" mellem 20 g (no separate blue-cheese row)"
+  },
+  {
+   "id": 333,
+   "da": "Rygeost",
+   "en": "Smoked curd cheese",
+   "frida_da": "Rygeost, 1 % fedt",
+   "portion": {
+    "da": "1 portion",
+    "en": "1 portion",
+    "g": 15
+   },
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.48 \"Frisk ost (flødeost, rygeost, kvark)\" 10/15/30 g (mellem 15)"
+  },
+  {
+   "id": 688,
+   "da": "Flute",
+   "en": "Baguette",
+   "frida_da": "Flûte, fint, industrifremstillet",
+   "portion": {
+    "da": "1 stykke",
+    "en": "1 piece",
+    "g": 50
+   },
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.52 \"Brød som tilbehør (flute og lign.)\" 25/50/75 g (mellem 50); DTU 2013 p.12 \"Flute/baguette - mini/kuvert\" 50 g, whole long flute 300 g"
+  },
+  {
+   "id": 1225,
+   "da": "Grødris",
+   "en": "Pudding rice",
+   "frida_da": "Risengryn, grødris, polerede, rå",
+   "portion": {
+    "da": "1 dl",
+    "en": "1 dl",
+    "g": 90
+   },
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.14/28 \"Ris, grød\" 90 g/dl (1 spsk = 14 g)"
+  },
+  {
+   "id": 886,
+   "da": "Kyllingelår med skind",
+   "en": "Chicken thigh with skin",
+   "frida_da": "Kylling, lår, kød og skind, rå",
+   "portion": {
+    "da": "1 lår",
+    "en": "1 leg",
+    "g": 190
+   },
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.22 \"Kylling, lår uden rygben, rå\": 190 g raw edible incl. skin (brutto 260, cooked 145). NB Frida 886 English name says \"drumstick\": a drumstick (underlår) is 45 g raw net (DTU p.22)"
+  },
+  {
+   "id": 959,
+   "da": "Hel kylling, kød og skind",
+   "en": "Whole chicken, meat & skin",
+   "frida_da": "Kylling, kød og skind, rå",
+   "portion": {
+    "da": "1 portion (rå vægt)",
+    "en": "1 serving (raw weight)",
+    "g": 125
+   },
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.50 \"Fjerkræ: Kylling\" 50/100/200 g cooked (mellem 100) ÷ 0.8 (DTU 2013 p.22 oven roast loss 20 % for whole chicken) ≈ 125 g raw"
+  },
+  {
+   "id": 1091,
+   "da": "Grillkylling",
+   "en": "Rotisserie chicken",
+   "frida_da": "Kylling, kød og skind, grillstegt",
+   "portion": {
+    "da": "½ kylling",
+    "en": "½ chicken",
+    "g": 220
+   },
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.40 Fast food \"Grillkylling ½, spiselig del (uden tilbehør)\" 220 g; DTU 2024 takeaway: grillkylling uden ben in a fries meal averaged 247 g"
+  },
+  {
+   "id": 732,
+   "da": "Kalkunkød",
+   "en": "Turkey meat",
+   "frida_da": "Kalkun, kød, rå",
+   "portion": {
+    "da": "1 schnitzel",
+    "en": "1 escalope",
+    "g": 125
+   },
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.24 \"Kalkun, schnitzel, rå\" 125 g (medaillon 150 g)"
+  },
+  {
+   "id": 1064,
+   "da": "Culotte",
+   "en": "Beef rump cap",
+   "frida_da": "Oksekød, culotte, rå",
+   "portion": {
+    "da": "1 portion (rå vægt)",
+    "en": "1 serving (raw weight)",
+    "g": 110
+   },
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.50 \"Svine-, okse- og lammekød (steg, steaks)\" mellem 100 g cooked; DTU 2013 p.19 culotte roast loss 10 % → ≈110 g raw"
+  },
+  {
+   "id": 771,
+   "da": "Svinemørbrad",
+   "en": "Pork tenderloin",
+   "frida_da": "Grisekød, mørbrad, afpudset, rå",
+   "portion": {
+    "da": "1 portion (rå vægt)",
+    "en": "1 serving (raw weight)",
+    "g": 135
+   },
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.50 meat mellem 100 g cooked; DTU 2013 p.18 \"Svinemørbrad\" roast loss 25 % → ≈135 g raw (pork medallion 2½ cm: 100 g raw / 80 g cooked)"
+  },
+  {
+   "id": 1003,
+   "da": "Svinekam",
+   "en": "Pork loin",
+   "frida_da": "Grisekød, kam uden svær, ca. 3 mm spæk, rå",
+   "portion": {
+    "da": "1 kotelet (2 cm, uden ben)",
+    "en": "1 chop (2 cm, boneless)",
+    "g": 125
+   },
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.18 \"Svinekotelet, uden ben, 2 cm tyk\" raw 125 g (cooked 100 g)"
+  },
+  {
+   "id": 1249,
+   "da": "Stegeflæsk / brystflæsk",
+   "en": "Pork belly with rind",
+   "frida_da": "Grisekød, stegestykke af bryst med svær, rå",
+   "portion": {
+    "da": "1 skive",
+    "en": "1 slice",
+    "g": 25
+   },
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.18 \"Svinebryst i skiver, med svær, ½ cm tyk (til stegt flæsk)\" raw 25 g per slice (fried 8 g; loss 65-70 %)"
+  },
+  {
+   "id": 982,
+   "da": "Medisterpølse",
+   "en": "Medister sausage",
+   "frida_da": "Medisterpølse, rå",
+   "portion": {
+    "da": "1 portion (stegt vægt)",
+    "en": "1 serving (cooked weight)",
+    "g": 100
+   },
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.50 \"Medister\" 50/100/150 g (mellem 100, cooked; raw weight not given)"
+  },
+  {
+   "id": 796,
+   "da": "Lammekølle",
+   "en": "Leg of lamb",
+   "frida_da": "Lammekød, kølle, afpudset, rå",
+   "portion": {
+    "da": "1 portion (stegt vægt)",
+    "en": "1 serving (cooked weight)",
+    "g": 100
+   },
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.50 \"Svine-, okse- og lammekød (steg, steaks og koteletter)\" 50/100/175 g (mellem 100, cooked; no lamb roast-loss figure in report)"
+  },
+  {
+   "id": 1974,
+   "da": "Kebabkød (shawarma)",
+   "en": "Kebab meat (shawarma)",
+   "frida_da": "Shawarma kebabkød, takeaway",
+   "portion": {
+    "da": "1 portion",
+    "en": "1 portion",
+    "g": 170
+   },
+   "source": "DTU 2024 (Sammensætningen af takeaway-måltider i Danmark – Vægt og portionsstørrelser) Tabel 18: kebab meat part of \"Kebab med pommes frites\" averaged 169 g (52 portions, 7 restaurants)"
+  },
+  {
+   "id": 1552,
+   "da": "Røget laks (koldrøget)",
+   "en": "Smoked salmon",
+   "frida_da": "Laks, atlantisk, opdræt, koldrøget",
+   "portion": {
+    "da": "1 portion (på brød)",
+    "en": "1 serving (on bread)",
+    "g": 30
+   },
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.49 \"Fiskepålæg: Laks, røget\" 15/30/45 g (mellem 30)"
+  },
+  {
+   "id": 1553,
+   "da": "Varmrøget laks",
+   "en": "Hot-smoked salmon",
+   "frida_da": "Laks, atlantisk, opdræt, varmrøget",
+   "portion": {
+    "da": "1 portion",
+    "en": "1 portion",
+    "g": 100
+   },
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.51 \"Fisk: Laks\" 50/100/150 g (mellem 100)"
+  },
+  {
+   "id": 548,
+   "da": "Torsk, paneret",
+   "en": "Breaded cod",
+   "frida_da": "Torsk, filet, paneret, rå",
+   "portion": {
+    "da": "1 filet",
+    "en": "1 fillet",
+    "g": 110
+   },
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.26 \"Torsk, filet, paneret, frost\" raw 110 g (cooked 90 g)"
+  },
+  {
+   "id": 45,
+   "da": "Rødspætte",
+   "en": "Plaice",
+   "frida_da": "Rødspætte, rå",
+   "portion": {
+    "da": "1 filet",
+    "en": "1 fillet",
+    "g": 70
+   },
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.25 \"Fladfisk (rødspætte/skrubbe), filet, rå\" 70 g (cooked 55 g)"
+  },
+  {
+   "id": 661,
+   "da": "Sej",
+   "en": "Saithe (coley)",
+   "frida_da": "Sej, filet, dybfrost",
+   "portion": {
+    "da": "1 portion (rå vægt)",
+    "en": "1 serving (raw weight)",
+    "g": 155
+   },
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.51 \"Fisk, uspec.\" 100/125/175 g cooked (mellem 125) ÷ 0.8 (DTU 2013 fish cooking loss 20 %) ≈ 155 g raw"
+  },
+  {
+   "id": 825,
+   "da": "Tun i vand",
+   "en": "Tuna in water (canned)",
+   "frida_da": "Tun i vand, konserves",
+   "portion": {
+    "da": "1 portion (på brød)",
+    "en": "1 serving (on bread)",
+    "g": 50
+   },
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.49 \"Fiskepålæg: Tunfisk\" 20/50/110 g (mellem 50); as a main course p.51 \"Tun\" mellem 100 g"
+  },
+  {
+   "id": 1088,
+   "da": "Tun i olie",
+   "en": "Tuna in oil (canned)",
+   "frida_da": "Tun i olie, konserves",
+   "portion": {
+    "da": "1 portion (på brød)",
+    "en": "1 serving (on bread)",
+    "g": 50
+   },
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.49 \"Fiskepålæg: Tunfisk\" 20/50/110 g (mellem 50)"
+  },
+  {
+   "id": 1220,
+   "da": "Røget makrel",
+   "en": "Smoked mackerel",
+   "frida_da": "Makrel, røget",
+   "portion": {
+    "da": "1 filet",
+    "en": "1 fillet",
+    "g": 125
+   },
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.25 \"Makrel, filet, røget\" 125 g"
+  },
+  {
+   "id": 518,
+   "da": "Rejer",
+   "en": "Prawns, cooked",
+   "frida_da": "Reje, dybvands-, kogt, dybfrost",
+   "portion": {
+    "da": "1 portion (på brød)",
+    "en": "1 serving (on bread)",
+    "g": 30
+   },
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.49 \"Fiskepålæg: Rejer\" 10/30/45 g (mellem 30)"
+  },
+  {
+   "id": 1548,
+   "da": "Tigerrejer",
+   "en": "Tiger prawns",
+   "frida_da": "Tigerreje, opdræt, rå, dybfrost",
+   "portion": {
+    "da": "1 stk",
+    "en": "1 piece",
+    "g": 17
+   },
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.26 \"Kinareje, tigerreje, gamba, frost\": 17 g raw peeled (brutto 50 g; 15 g cooked)"
+  },
+  {
+   "id": 1661,
+   "da": "Blåmuslinger",
+   "en": "Mussels, cooked",
+   "frida_da": "Blåmusling, kogt",
+   "portion": {
+    "da": "10 muslinger",
+    "en": "10 mussels",
+    "g": 60
+   },
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.26 \"Musling\": 6 g cooked meat per mussel (brutto 15 g) → 10 stk = 60 g"
+  },
+  {
+   "id": 1847,
+   "da": "Pommes frites, frost (til ovn)",
+   "en": "Oven fries (frozen)",
+   "frida_da": "Pommes frites, bølgeskårne, dybfrost",
+   "portion": {
+    "da": "1 portion",
+    "en": "1 portion",
+    "g": 100
+   },
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.51 \"Pommes frites\" 50/100/200 g (mellem 100)"
+  },
+  {
+   "id": 1301,
+   "da": "Hvedemel",
+   "en": "Wheat flour",
+   "frida_da": "Hvedemel",
+   "portion": {
+    "da": "1 dl",
+    "en": "1 dl",
+    "g": 60
+   },
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.14 \"Hvedemel\" 60 g/dl (1 spsk = 9 g)"
+  },
+  {
+   "id": 388,
+   "da": "Agurk",
+   "en": "Cucumber",
+   "frida_da": "Agurk, rå",
+   "portion": {
+    "da": "1 portion (tilbehør)",
+    "en": "1 serving (side)",
+    "g": 50
+   },
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.52 \"Grøntsager: Agurk\" 20/50/75 g (mellem 50); whole cucumber 285 g (DTU p.29)"
+  },
+  {
+   "id": 740,
+   "da": "Forårsløg",
+   "en": "Spring onion",
+   "frida_da": "Forårsløg, rå",
+   "portion": {
+    "da": "1 stk",
+    "en": "1 piece",
+    "g": 19
+   },
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.30 \"Forårsløg, rå\" 10 / 19 g net (lille / mellem)"
+  },
+  {
+   "id": 17,
+   "da": "Broccoli",
+   "en": "Broccoli",
+   "frida_da": "Broccoli, rå",
+   "portion": {
+    "da": "1 portion",
+    "en": "1 portion",
+    "g": 100
+   },
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.52 \"Grøntsager, kogte (kun én slags)\" 50/100/150 g (mellem 100); whole head 310 g net (DTU p.29)"
+  },
+  {
+   "id": 14,
+   "da": "Blomkål",
+   "en": "Cauliflower",
+   "frida_da": "Blomkål, uspecificeret, rå",
+   "portion": {
+    "da": "1 portion",
+    "en": "1 portion",
+    "g": 100
+   },
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.52 \"Grøntsager, kogte (kun én slags)\" mellem 100 g; whole head 460 g net (DTU p.29)"
+  },
+  {
+   "id": 26,
+   "da": "Hvidkål",
+   "en": "White cabbage",
+   "frida_da": "Hvidkål, rå",
+   "portion": {
+    "da": "1 portion",
+    "en": "1 portion",
+    "g": 100
+   },
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.52 \"Grøntsager, kogte (kun én slags)\" mellem 100 g"
+  },
+  {
+   "id": 1751,
+   "da": "Spidskål",
+   "en": "Pointed cabbage",
+   "frida_da": "Spidskål, dansk, rå",
+   "portion": {
+    "da": "1 portion",
+    "en": "1 portion",
+    "g": 100
+   },
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.52 \"Grøntsager, kogte (kun én slags)\" mellem 100 g; whole spidskål 800 g net (DTU p.33)"
+  },
+  {
+   "id": 1391,
+   "da": "Grønkål",
+   "en": "Kale",
+   "frida_da": "Grønkål, dansk, rå",
+   "portion": {
+    "da": "1 portion",
+    "en": "1 portion",
+    "g": 100
+   },
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.52 \"Grøntsager, kogte (kun én slags)\" mellem 100 g"
+  },
+  {
+   "id": 41,
+   "da": "Rosenkål",
+   "en": "Brussels sprouts",
+   "frida_da": "Rosenkål, uspec., rå",
+   "portion": {
+    "da": "1 portion",
+    "en": "1 portion",
+    "g": 100
+   },
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.52 \"Grøntsager, kogte (kun én slags)\" mellem 100 g; 1 rosenkål = 12 g (DTU p.32)"
+  },
+  {
+   "id": 1394,
+   "da": "Icebergsalat",
+   "en": "Iceberg lettuce",
+   "frida_da": "Salat, Iceberg, dansk, rå",
+   "portion": {
+    "da": "1 portion salat",
+    "en": "1 serving salad",
+    "g": 40
+   },
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.52 \"Salat, grønne blade\" 15/40/75 g (mellem 40); 1 iceberg leaf 40-70 g (DTU p.33)"
+  },
+  {
+   "id": 1741,
+   "da": "Babyspinat",
+   "en": "Baby spinach",
+   "frida_da": "Babyspinat, rå",
+   "portion": {
+    "da": "1 portion salat",
+    "en": "1 serving salad",
+    "g": 40
+   },
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.52 \"Salat, grønne blade\" 15/40/75 g (mellem 40)"
+  },
+  {
+   "id": 1492,
+   "da": "Rucola",
+   "en": "Rocket (arugula)",
+   "frida_da": "Rucola, rå",
+   "portion": {
+    "da": "1 portion salat",
+    "en": "1 serving salad",
+    "g": 40
+   },
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.52 \"Salat, grønne blade\" 15/40/75 g (mellem 40)"
+  },
+  {
+   "id": 56,
+   "da": "Squash",
+   "en": "Courgette (zucchini)",
+   "frida_da": "Squash, rå",
+   "portion": {
+    "da": "1 stk",
+    "en": "1 piece",
+    "g": 285
+   },
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.33 \"Squash, zucchini, rå\" 285 g net (brutto 300)"
+  },
+  {
+   "id": 69,
+   "da": "Aubergine",
+   "en": "Aubergine (eggplant)",
+   "frida_da": "Aubergine, rå",
+   "portion": {
+    "da": "1 stk",
+    "en": "1 piece",
+    "g": 265
+   },
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.29 \"Aubergine, rå\" 190 / 265 g net (lille / mellem)"
+  },
+  {
+   "id": 961,
+   "da": "Champignon",
+   "en": "Mushrooms",
+   "frida_da": "Champignon, rå",
+   "portion": {
+    "da": "1 stk",
+    "en": "1 piece",
+    "g": 18
+   },
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.30 \"Champignon, rå\" 18 g net"
+  },
+  {
+   "id": 824,
+   "da": "Porre",
+   "en": "Leek",
+   "frida_da": "Porre, rå",
+   "portion": {
+    "da": "1 stk",
+    "en": "1 piece",
+    "g": 215
+   },
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.32 \"Porre, rå\" 130/215/300 g net (mellem 215)"
+  },
+  {
+   "id": 13,
+   "da": "Bladselleri",
+   "en": "Celery",
+   "frida_da": "Bladselleri, rå",
+   "portion": {
+    "da": "1 stilk",
+    "en": "1 stalk",
+    "g": 30
+   },
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.29 \"Bladselleri, rå, stilk\" 17/30/50 g (mellem 30, 16 cm)"
+  },
+  {
+   "id": 1390,
+   "da": "Rødbede",
+   "en": "Beetroot",
+   "frida_da": "Rødbede, dansk, rå",
+   "portion": {
+    "da": "1 stk",
+    "en": "1 piece",
+    "g": 130
+   },
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.32 \"Rødbede, rå\" 35/130/230 g net (mellem 130)"
+  },
+  {
+   "id": 1745,
+   "da": "Butternut squash",
+   "en": "Butternut squash",
+   "frida_da": "Græskar, butternut squash, rå",
+   "portion": {
+    "da": "1 portion",
+    "en": "1 portion",
+    "g": 100
+   },
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.52 \"Grøntsager, kogte (kun én slags)\" mellem 100 g (no butternut row in DTU 2013)"
+  },
+  {
+   "id": 1744,
+   "da": "Hokkaido græskar",
+   "en": "Hokkaido pumpkin",
+   "frida_da": "Græskar, hokkaido, dansk, rå",
+   "portion": {
+    "da": "1 portion",
+    "en": "1 portion",
+    "g": 100
+   },
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.52 \"Grøntsager, kogte (kun én slags)\" mellem 100 g; whole Hokkaido 480-900 g net (DTU p.30)"
+  },
+  {
+   "id": 404,
+   "da": "Syltede agurker",
+   "en": "Pickled cucumber",
+   "frida_da": "Agurk, syltet",
+   "portion": {
+    "da": "1 portion (tilbehør)",
+    "en": "1 serving (side)",
+    "g": 30
+   },
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.53 \"Surt (rødbeder, asier og lign.)\" 10/30/70 g (mellem 30)"
+  },
+  {
+   "id": 1164,
+   "da": "Majs (dåse)",
+   "en": "Sweetcorn (canned)",
+   "frida_da": "Majs, kerner, konserves",
+   "portion": {
+    "da": "1 dl",
+    "en": "1 dl",
+    "g": 70
+   },
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.31 \"Majs, kerner, dybfrost og konserves\" 70 g/dl"
+  },
+  {
+   "id": 1820,
+   "da": "Majs, frost",
+   "en": "Sweetcorn (frozen)",
+   "frida_da": "Majs, dybfrost",
+   "portion": {
+    "da": "1 dl",
+    "en": "1 dl",
+    "g": 70
+   },
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.31 \"Majs, kerner, dybfrost og konserves\" 70 g/dl"
+  },
+  {
+   "id": 1821,
+   "da": "Ærter, frost",
+   "en": "Peas (frozen)",
+   "frida_da": "Ærter, grønne, dybfrost",
+   "portion": {
+    "da": "1 dl",
+    "en": "1 dl",
+    "g": 60
+   },
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.34 \"Ærter, dybfrost\" 60 g/dl (12 g/spsk)"
+  },
+  {
+   "id": 1822,
+   "da": "Grønne bønner, frost",
+   "en": "Green beans (frozen)",
+   "frida_da": "Grønne bønner (haricots verts), dybfrost",
+   "portion": {
+    "da": "1 portion",
+    "en": "1 portion",
+    "g": 100
+   },
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.52 \"Grøntsager, kogte (kun én slags)\" mellem 100 g"
+  },
+  {
+   "id": 843,
+   "da": "Spinat, frost",
+   "en": "Spinach (frozen)",
+   "frida_da": "Spinat, hakket, dybfrost",
+   "portion": {
+    "da": "1 portion",
+    "en": "1 portion",
+    "g": 100
+   },
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.52 \"Grøntsager, kogte (kun én slags)\" mellem 100 g"
+  },
+  {
+   "id": 596,
+   "da": "Hakkede/flåede tomater (dåse)",
+   "en": "Chopped tomatoes (canned)",
+   "frida_da": "Tomat, flået, konserves",
+   "portion": {
+    "da": "1 dåse",
+    "en": "1 can",
+    "g": 400
+   },
+   "source": "Standard Danish can size 400 g net (pack size, not from DTU; not verified online)"
+  },
+  {
+   "id": 1812,
+   "da": "Kikærter (dåse)",
+   "en": "Chickpeas (canned)",
+   "frida_da": "Kikærter, lyse, kogte, konserves",
+   "portion": {
+    "da": "1 portion",
+    "en": "1 portion",
+    "g": 100
+   },
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.51 \"Kogte bælgfrugter - uden sovs\" 50/100/175 g (mellem 100)"
+  },
+  {
+   "id": 1810,
+   "da": "Kidneybønner (dåse)",
+   "en": "Kidney beans (canned)",
+   "frida_da": "Bønner, røde kidney, kogte, konserves",
+   "portion": {
+    "da": "1 portion",
+    "en": "1 portion",
+    "g": 100
+   },
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.51 \"Kogte bælgfrugter - uden sovs\" mellem 100 g"
+  },
+  {
+   "id": 1814,
+   "da": "Sorte bønner (dåse)",
+   "en": "Black beans (canned)",
+   "frida_da": "Bønner, sorte, kogte, konserves",
+   "portion": {
+    "da": "1 portion",
+    "en": "1 portion",
+    "g": 100
+   },
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.51 \"Kogte bælgfrugter - uden sovs\" mellem 100 g"
+  },
+  {
+   "id": 1808,
+   "da": "Baked beans",
+   "en": "Baked beans",
+   "frida_da": "Baked beans (hvide bønner i tomatsauce)",
+   "portion": {
+    "da": "1 portion",
+    "en": "1 portion",
+    "g": 200
+   },
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.51 \"Retter med tørrede bælgfrugter (gule ærter, baked beans)\" 150/200/400 g (mellem 200)"
+  },
+  {
+   "id": 1,
+   "da": "Jordbær",
+   "en": "Strawberries",
+   "frida_da": "Jordbær, rå",
+   "portion": {
+    "da": "1 stk",
+    "en": "1 piece",
+    "g": 15
+   },
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.36 \"Jordbær, rå\" 10/15/30 g net (mellem 15); 60 g/dl"
+  },
+  {
+   "id": 1817,
+   "da": "Blåbær, frost",
+   "en": "Blueberries (frozen)",
+   "frida_da": "Blåbær, dybfrost",
+   "portion": {
+    "da": "1 dl",
+    "en": "1 dl",
+    "g": 70
+   },
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.35 \"Blåbær, frosne, usukrede\" 70 g/dl"
+  },
+  {
+   "id": 1818,
+   "da": "Hindbær, frost",
+   "en": "Raspberries (frozen)",
+   "frida_da": "Hindbær, dybfrost",
+   "portion": {
+    "da": "1 dl",
+    "en": "1 dl",
+    "g": 50
+   },
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.36 \"Hindbær, rå\" 50 g/dl (no frozen row)"
+  },
+  {
+   "id": 1819,
+   "da": "Jordbær, frost",
+   "en": "Strawberries (frozen)",
+   "frida_da": "Jordbær, dybfrost",
+   "portion": {
+    "da": "1 dl",
+    "en": "1 dl",
+    "g": 60
+   },
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.36 \"Jordbær, rå\" 60 g/dl (no frozen row)"
+  },
+  {
+   "id": 1855,
+   "da": "Ananas",
+   "en": "Pineapple",
+   "frida_da": "Ananas, rå",
+   "portion": {
+    "da": "1 skive",
+    "en": "1 slice",
+    "g": 80
+   },
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.35 \"Ananas, rå, stor skive\" 80 g"
+  },
+  {
+   "id": 1859,
+   "da": "Mango",
+   "en": "Mango",
+   "frida_da": "Mango, rå",
+   "portion": {
+    "da": "1 stk",
+    "en": "1 piece",
+    "g": 205
+   },
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.37 \"Mango, rå\" 150/205/240 g net (mellem 205)"
+  },
+  {
+   "id": 447,
+   "da": "Melon (netmelon)",
+   "en": "Cantaloupe melon",
+   "frida_da": "Netmelon, rå",
+   "portion": {
+    "da": "½ melon",
+    "en": "½ melon",
+    "g": 140
+   },
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.37 \"Melon, net/Galia, rå\" 125/275/600 g net (mellem 275) → ½ ≈ 140 g"
+  },
+  {
+   "id": 616,
+   "da": "Avocado",
+   "en": "Avocado",
+   "frida_da": "Avocado, rå",
+   "portion": {
+    "da": "1 stk",
+    "en": "1 piece",
+    "g": 145
+   },
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.29 \"Avocado, rå\" 100/145/195 g net (mellem 145); ½ avocado 75 g"
+  },
+  {
+   "id": 1856,
+   "da": "Grapefrugt",
+   "en": "Grapefruit",
+   "frida_da": "Grapefrugt, rå",
+   "portion": {
+    "da": "1 stk",
+    "en": "1 piece",
+    "g": 140
+   },
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.36 \"Grapefrugt, rå\" 100/140/175 g net (mellem 140)"
+  },
+  {
+   "id": 632,
+   "da": "Granatæble",
+   "en": "Pomegranate",
+   "frida_da": "Granatæble, rå",
+   "portion": {
+    "da": "1 stk",
+    "en": "1 piece",
+    "g": 120
+   },
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.36 \"Granatæble, rå\" 120 g net (brutto 215)"
+  },
+  {
+   "id": 21,
+   "da": "Citron",
+   "en": "Lemon",
+   "frida_da": "Citron, rå",
+   "portion": {
+    "da": "1 stk",
+    "en": "1 piece",
+    "g": 65
+   },
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.35 \"Citron, rå\" 50/65/85 g net (mellem 65); juice of 1 lemon 30 g"
+  },
+  {
+   "id": 276,
+   "da": "Chokoladekage",
+   "en": "Chocolate cake",
+   "frida_da": "Skærekage, chokoladekage/-pie",
+   "portion": {
+    "da": "1 stykke",
+    "en": "1 piece",
+    "g": 70
+   },
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.53 \"Kage, skære-, tørkage\" 40/70/125 g (mellem 70); DTU p.43 \"Formkage, skærekage\" piece 30/50/100"
+  },
+  {
+   "id": 1935,
+   "da": "Pindeis med chokolade",
+   "en": "Chocolate-coated ice lolly",
+   "frida_da": "Pindeis, vanilje m. choko overtræk",
+   "portion": {
+    "da": "1 stk",
+    "en": "1 piece",
+    "g": 65
+   },
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.45 \"Ispind, fløde, almindelig\" 65 g (85 ml); large (Magnum) 85 g"
+  },
+  {
+   "id": 1616,
+   "da": "Burger",
+   "en": "Burger",
+   "frida_da": "Burger med medium bøf, salat og dressing, fastfood",
+   "portion": {
+    "da": "1 burger",
+    "en": "1 burger",
+    "g": 303
+   },
+   "source": "DTU 2024 (Sammensætningen af takeaway-måltider i Danmark – Vægt og portionsstørrelser) Tabel 9 \"Burger med oksekød\" average 303 g (32 units); DTU 2013 p.40 \"Burger, gennemsnit\" 290 g"
+  },
+  {
+   "id": 1619,
+   "da": "Cheeseburger",
+   "en": "Cheeseburger",
+   "frida_da": "Burger med bøf og ost, salat og dressing, fastfood",
+   "portion": {
+    "da": "1 burger",
+    "en": "1 burger",
+    "g": 291
+   },
+   "source": "DTU 2024 (Sammensætningen af takeaway-måltider i Danmark – Vægt og portionsstørrelser) Tabel 9 \"Burger med oksekød og ost\" average 291 g (62 units)"
+  },
+  {
+   "id": 1621,
+   "da": "Kyllingeburger",
+   "en": "Chicken burger",
+   "frida_da": "Burger med kylling, salat og dressing, fastfood",
+   "portion": {
+    "da": "1 burger",
+    "en": "1 burger",
+    "g": 297
+   },
+   "source": "DTU 2024 (Sammensætningen af takeaway-måltider i Danmark – Vægt og portionsstørrelser) Tabel 9 \"Burger med kylling og ost\" average 297 g (24 units)"
+  },
+  {
+   "id": 1646,
+   "da": "Pizza margherita",
+   "en": "Pizza margherita",
+   "frida_da": "Pizza med tomat og ost, fastfood",
+   "portion": {
+    "da": "1 pizza",
+    "en": "1 pizza",
+    "g": 349
+   },
+   "source": "DTU 2024 (Sammensætningen af takeaway-måltider i Danmark – Vægt og portionsstørrelser) Tabel 20 \"Pizza Margherita\" average 349 g whole pizza (52 units); 1 slice ≈ 175 g in DTU 2013 p.41"
+  },
+  {
+   "id": 1648,
+   "da": "Pizza med pepperoni/salami",
+   "en": "Pepperoni pizza",
+   "frida_da": "Pizza med salami, tomat og ost, fastfood",
+   "portion": {
+    "da": "1 pizza",
+    "en": "1 pizza",
+    "g": 365
+   },
+   "source": "DTU 2024 (Sammensætningen af takeaway-måltider i Danmark – Vægt og portionsstørrelser) Tabel 20 \"Pizza med pepperoni\" average 365 g whole pizza"
+  },
+  {
+   "id": 1970,
+   "da": "Pizza hawaii",
+   "en": "Hawaiian pizza",
+   "frida_da": "Pizza med skinke og ananas, fastfood",
+   "portion": {
+    "da": "1 pizza",
+    "en": "1 pizza",
+    "g": 470
+   },
+   "source": "DTU 2024 (Sammensætningen af takeaway-måltider i Danmark – Vægt og portionsstørrelser) Tabel 20 \"Pizza med skinke og ananas (Hawaii)\" average 470 g whole pizza"
+  },
+  {
+   "id": 631,
+   "da": "Frostpizza",
+   "en": "Frozen pizza",
+   "frida_da": "Pizza, dybfrost, uspec.",
+   "portion": {
+    "da": "1 pizza",
+    "en": "1 pizza",
+    "g": 300
+   },
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.41 \"Pizza, dybfrost, tilberedt\" 300 g"
+  },
+  {
+   "id": 1638,
+   "da": "Durum kebab",
+   "en": "Kebab wrap (dürüm)",
+   "frida_da": "Dürumrulle med kebab, salat og dressing, fastfood",
+   "portion": {
+    "da": "1 rulle",
+    "en": "1 wrap",
+    "g": 451
+   },
+   "source": "DTU 2024 (Sammensætningen af takeaway-måltider i Danmark – Vægt og portionsstørrelser) Tabel 14 \"Dürümrulle med kebab\" average 451 g (DTU 2013: 460 g)"
+  },
+  {
+   "id": 1633,
+   "da": "Pita kebab",
+   "en": "Kebab pita",
+   "frida_da": "Pitasandwich med kebab, salat og dressing, fastfood",
+   "portion": {
+    "da": "1 pita",
+    "en": "1 pita",
+    "g": 388
+   },
+   "source": "DTU 2024 (Sammensætningen af takeaway-måltider i Danmark – Vægt og portionsstørrelser) Tabel 14 \"Pitabrød med kebab\" average 388 g"
+  },
+  {
+   "id": 1643,
+   "da": "Kebabmix",
+   "en": "Kebab and fries",
+   "frida_da": "Kebabmix med pommes frites, friturestegt, fastfood",
+   "portion": {
+    "da": "1 portion",
+    "en": "1 portion",
+    "g": 373
+   },
+   "source": "DTU 2024 (Sammensætningen af takeaway-måltider i Danmark – Vægt og portionsstørrelser) Tabel 18 \"Kebab med pommes frites\" average 373 g (excl. dressing)"
+  },
+  {
+   "id": 1975,
+   "da": "Sushi",
+   "en": "Sushi",
+   "frida_da": "Sushi, takeaway",
+   "portion": {
+    "da": "1 menu (16 stk)",
+    "en": "1 set (16 pieces)",
+    "g": 431
+   },
+   "source": "DTU 2024 (Sammensætningen af takeaway-måltider i Danmark – Vægt og portionsstørrelser) Tabel 26 \"Sushimenu (16 stk)\" average 431 g (≈27 g per piece; nigiri laks 35 g, maki 26-27 g)"
+  },
+  {
+   "id": 1977,
+   "da": "Butter chicken",
+   "en": "Butter chicken",
+   "frida_da": "Butter chicken, takeaway",
+   "portion": {
+    "da": "1 portion (uden ris)",
+    "en": "1 serving (without rice)",
+    "g": 460
+   },
+   "source": "DTU 2024 (Sammensætningen af takeaway-måltider i Danmark – Vægt og portionsstørrelser) Tabel 3 \"Butter Chicken\" without rice average 460 g (rice portion 283 g); Frida 1977 is the stew only (FoodEx2: meat stew, no rice)"
+  },
+  {
+   "id": 1980,
+   "da": "Kylling i rød karry",
+   "en": "Red curry with chicken",
+   "frida_da": "Kylling i rød karry, takeaway",
+   "portion": {
+    "da": "1 portion (uden ris)",
+    "en": "1 serving (without rice)",
+    "g": 566
+   },
+   "source": "DTU 2024 (Sammensætningen af takeaway-måltider i Danmark – Vægt og portionsstørrelser) Tabel 3 \"Kylling i rød karry\" without rice average 566 g (rice 282 g); Frida 1980 is the curry only"
+  },
+  {
+   "id": 1979,
+   "da": "Pad thai med rejer",
+   "en": "Pad thai with prawns",
+   "frida_da": "Pad Thai med rejer, takeaway",
+   "portion": {
+    "da": "1 portion",
+    "en": "1 portion",
+    "g": 540
+   },
+   "source": "DTU 2024 (Sammensætningen af takeaway-måltider i Danmark – Vægt og portionsstørrelser) Tabel 3 \"Pad thai med rejer\" average 540 g"
+  },
+  {
+   "id": 1978,
+   "da": "Salat med kylling",
+   "en": "Chicken salad (takeaway)",
+   "frida_da": "Salat med kylling, takeaway",
+   "portion": {
+    "da": "1 portion",
+    "en": "1 portion",
+    "g": 412
+   },
+   "source": "DTU 2024 (Sammensætningen af takeaway-måltider i Danmark – Vægt og portionsstørrelser) Tabel 22 \"Salat med kylling\" average 412 g (excl. dressing)"
+  },
+  {
+   "id": 1624,
+   "da": "Sandwich, skinke & ost",
+   "en": "Ham & cheese sandwich",
+   "frida_da": "Sandwich med skinke og ost, salat og dressing, fastfood",
+   "portion": {
+    "da": "1 sandwich",
+    "en": "1 sandwich",
+    "g": 270
+   },
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.40 \"Sandwich, gennemsnit\" 270 g"
+  },
+  {
+   "id": 1622,
+   "da": "Sandwich, kylling",
+   "en": "Chicken sandwich",
+   "frida_da": "Sandwich med kylling, salat og dressing, fastfood",
+   "portion": {
+    "da": "1 sandwich",
+    "en": "1 sandwich",
+    "g": 270
+   },
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.40 \"Sandwich, gennemsnit\" 270 g (DTU 2024 chicken+bacon sandwich averaged 414 g)"
+  },
+  {
+   "id": 419,
+   "da": "Forårsruller",
+   "en": "Spring rolls",
+   "frida_da": "Forårsrulle, dybfrost",
+   "portion": {
+    "da": "1 portion",
+    "en": "1 portion",
+    "g": 160
+   },
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.40 \"Forårsruller (1-4 stk.) (uden tilbehør)\" 160 g – a fast-food portion; frozen supermarket rolls vary, so check the pack"
+  }
+ ],
+ "new_entries": [
+  {
+   "id": 181,
+   "da": "Spandauer",
+   "en": "Spandauer (Danish pastry)",
+   "frida_da": "Wienerbrød, spandauer",
+   "frida_en": "Danish pastry, square",
+   "cat": "snack",
+   "portion": {
+    "da": "1 stk",
+    "en": "1 piece",
+    "g": 80
+   },
+   "kw": "wienerbrød bager kage bagel morgenbrød",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.44 \"Wienerbrød, stykke\" 40/80/110 g (mellem 80)",
+   "kcal_per_portion": 318,
+   "priority": 1
+  },
+  {
+   "id": 343,
+   "da": "Kringle / wienerbrødsstang",
+   "en": "Danish kringle / pastry bar",
+   "frida_da": "Wienerbrød, kringle/stang",
+   "frida_en": "Danish pastry, kringle/bar",
+   "cat": "snack",
+   "portion": {
+    "da": "1 stykke",
+    "en": "1 piece",
+    "g": 75
+   },
+   "kw": "wienerbrød kage kringle stang",
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.53 \"Wienerbrød\" 50/75/125 g (mellem 75); whole stang 275-400 g, whole kringle 1600 g (DTU p.44)",
+   "kcal_per_portion": 312,
+   "priority": 1
+  },
+  {
+   "id": 1695,
+   "da": "Chokoladebolle (flødeskumskage)",
+   "en": "Chocolate cream puff",
+   "frida_da": "Flødeskumskage, chokoladebolle",
+   "frida_en": "Cream pastry, chocolate cream puff",
+   "cat": "snack",
+   "portion": {
+    "da": "1 stk",
+    "en": "1 piece",
+    "g": 100
+   },
+   "kw": "flødeskumskage kage bager",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.43 \"Flødeskumskage\" 50/100/130 g (mellem 100); DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) \"Kage med creme eller flødeskum\" mellem 100 g",
+   "kcal_per_portion": 363,
+   "priority": 1
+  },
+  {
+   "id": 731,
+   "da": "Kartoffelkage",
+   "en": "Marzipan cream cake (kartoffelkage)",
+   "frida_da": "Flødeskumskage, kartoffelkage",
+   "frida_en": "Cream pastry, marzipan- and cocoa-covered",
+   "cat": "snack",
+   "portion": {
+    "da": "1 stk",
+    "en": "1 piece",
+    "g": 100
+   },
+   "kw": "flødeskumskage kage bager marcipan",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.43 \"Flødeskumskage\" 50/100/130 g (mellem 100)",
+   "kcal_per_portion": 374,
+   "priority": 1
+  },
+  {
+   "id": 425,
+   "da": "Lagkagesnitte / lagkage",
+   "en": "Layer cake (slice)",
+   "frida_da": "Flødeskumskage, lagkagesnitte",
+   "frida_en": "Cream pastry, layer cake",
+   "cat": "snack",
+   "portion": {
+    "da": "1 stykke",
+    "en": "1 piece",
+    "g": 75
+   },
+   "kw": "lagkage fødselsdag kage",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.43 \"Lagkage, stykke\" 50/75/150 g (mellem 75)",
+   "kcal_per_portion": 226,
+   "priority": 1
+  },
+  {
+   "id": 476,
+   "da": "Jordbærkage / jordbærtærte",
+   "en": "Strawberry tart",
+   "frida_da": "Flødeskumskage, jordbærkage",
+   "frida_en": "Cream pastry, strawberry cake",
+   "cat": "snack",
+   "portion": {
+    "da": "1 stk",
+    "en": "1 piece",
+    "g": 150
+   },
+   "kw": "kage bager jordbær tærte",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.43 \"Jordbærkage (mørdej, choko., creme, jordbær, gelé)\" 150 g",
+   "kcal_per_portion": 324,
+   "priority": 1
+  },
+  {
+   "id": 827,
+   "da": "Walesbolle",
+   "en": "Cream puff (walesbolle)",
+   "frida_da": "Flødeskumskage, walesbolle/-kringle",
+   "frida_en": "Cream pastry, cream puff",
+   "cat": "snack",
+   "portion": {
+    "da": "1 stk",
+    "en": "1 piece",
+    "g": 100
+   },
+   "kw": "flødeskumskage kage bager",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.43 \"Flødeskumskage\" 50/100/130 g (mellem 100)",
+   "kcal_per_portion": 324,
+   "priority": 2
+  },
+  {
+   "id": 551,
+   "da": "Hindbærsnitte / tørkage",
+   "en": "Raspberry slice / Danish dry cake",
+   "frida_da": "Tørkage, uspec.",
+   "frida_en": "Pastry, average values",
+   "cat": "snack",
+   "portion": {
+    "da": "1 stk",
+    "en": "1 piece",
+    "g": 110
+   },
+   "kw": "hindbærsnitte tørkage kage bager småkage",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.43 \"Hindbærsnitte\" 70/110 g (lille/mellem). Frida has no hindbærsnitte; \"Tørkage, uspec.\" (shortcrust/frangipani bakery cakes) is the closest match",
+   "kcal_per_portion": 518,
+   "priority": 1
+  },
+  {
+   "id": 577,
+   "da": "Mazarin",
+   "en": "Mazarin (almond cake)",
+   "frida_da": "Tørkage, mazariner",
+   "frida_en": "Pastry, frangipani pastry",
+   "cat": "snack",
+   "portion": {
+    "da": "1 stk",
+    "en": "1 piece",
+    "g": 70
+   },
+   "kw": "tørkage kage bager",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.44 \"Tørkage\" 70 g (mini \"bite size\" mazarin 20 g, p.43)",
+   "kcal_per_portion": 334,
+   "priority": 1
+  },
+  {
+   "id": 504,
+   "da": "Kokosmakron",
+   "en": "Coconut macaroon",
+   "frida_da": "Tørkage, kokosmakroner",
+   "frida_en": "Pastry, coco macaroon",
+   "cat": "snack",
+   "portion": {
+    "da": "1 stk",
+    "en": "1 piece",
+    "g": 40
+   },
+   "kw": "kage makron",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.43 \"Kokosmakron\" 40 g (with chocolate base 75 g)",
+   "kcal_per_portion": 181,
+   "priority": 1
+  },
+  {
+   "id": 744,
+   "da": "Napoleonshat",
+   "en": "Napoleon hat (marzipan pastry)",
+   "frida_da": "Tørkage, napoleonshatte",
+   "frida_en": "Pastry, napoleon hat",
+   "cat": "snack",
+   "portion": {
+    "da": "1 stk",
+    "en": "1 piece",
+    "g": 50
+   },
+   "kw": "tørkage kage marcipan",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.43 \"Napoleonshat\" 35/50/60 g (mellem 50)",
+   "kcal_per_portion": 242,
+   "priority": 1
+  },
+  {
+   "id": 351,
+   "da": "Linse (bagerkage)",
+   "en": "Custard tart (linse)",
+   "frida_da": "Tørkage, linse",
+   "frida_en": "Pastry, 'linse'",
+   "cat": "snack",
+   "portion": {
+    "da": "1 stk",
+    "en": "1 piece",
+    "g": 70
+   },
+   "kw": "tørkage kage bager",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.43 \"Linse\" 70 g",
+   "kcal_per_portion": 270,
+   "priority": 2
+  },
+  {
+   "id": 1083,
+   "da": "Kransekage",
+   "en": "Kransekage (marzipan ring cake)",
+   "frida_da": "Tørkage, kransekage",
+   "frida_en": "Pastry, garland cake",
+   "cat": "snack",
+   "portion": {
+    "da": "1 stykke",
+    "en": "1 piece",
+    "g": 40
+   },
+   "kw": "nytår marcipan kage",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.43 \"Kransekage, stykke\" 15/40 g (lille/mellem); stang 18 cm = 130 g",
+   "kcal_per_portion": 177,
+   "priority": 1
+  },
+  {
+   "id": 1581,
+   "da": "Romkugle / træstamme",
+   "en": "Rum ball / \"log\" cake",
+   "frida_da": "Kage, trøffelprodukt / koldprodukt, industrifremstillet",
+   "frida_en": "Cookie, truffle product / unbaked, industrially produced",
+   "cat": "snack",
+   "portion": {
+    "da": "1 stk",
+    "en": "1 piece",
+    "g": 50
+   },
+   "kw": "romkugle træstamme kage bager",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.44 \"Romkugle\" 25/50/95 g and \"Træstamme\" 25/50/75 g (mellem 50). Frida 1581 \"Kage, trøffelprodukt / koldprodukt\" (FoodEx2: rum essence)",
+   "kcal_per_portion": 224,
+   "priority": 1
+  },
+  {
+   "id": 281,
+   "da": "Formkage / skærekage",
+   "en": "Sponge / pound cake (slice)",
+   "frida_da": "Skærekage, formkage, uspec.",
+   "frida_en": "Plain cake, average values",
+   "cat": "snack",
+   "portion": {
+    "da": "1 stykke",
+    "en": "1 piece",
+    "g": 70
+   },
+   "kw": "kage drømmekage sandkage brunsviger formkage",
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.53 \"Kage, skære-, tørkage\" 40/70/125 g (mellem 70). Closest Frida match for drømmekage (no own entry)",
+   "kcal_per_portion": 297,
+   "priority": 1
+  },
+  {
+   "id": 1062,
+   "da": "Roulade",
+   "en": "Swiss roll",
+   "frida_da": "Roulade, uspec.",
+   "frida_en": "Swiss roll, unspecified",
+   "cat": "snack",
+   "portion": {
+    "da": "1 skive",
+    "en": "1 slice",
+    "g": 30
+   },
+   "kw": "kage",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.44 \"Roulade, skive\" 20/30/40 g (mellem 30)",
+   "kcal_per_portion": 105,
+   "priority": 2
+  },
+  {
+   "id": 1334,
+   "da": "Tebolle / bløddejsbolle",
+   "en": "Sweet soft roll (tebolle)",
+   "frida_da": "Theboller o.l. (bløddejsboller)",
+   "frida_en": "Rolls, sweet dough type",
+   "cat": "bread",
+   "portion": {
+    "da": "1 stk",
+    "en": "1 piece",
+    "g": 45
+   },
+   "kw": "bolle boller bager",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.13 \"Tebolle\" 45 g",
+   "kcal_per_portion": 133,
+   "priority": 1
+  },
+  {
+   "id": 838,
+   "da": "Bolle, fin (hvedebolle)",
+   "en": "White bread bun",
+   "frida_da": "Hvedebrød, bolle, fin, industrifremstillet",
+   "frida_en": "Rolls, white, industrially produced",
+   "cat": "bread",
+   "portion": {
+    "da": "1 stk",
+    "en": "1 piece",
+    "g": 60
+   },
+   "kw": "bolle boller rundstykke",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.12 \"Bolle, almindelig/fuldkorn - bager/industribolle\" 40/60/80 g (mellem 60)",
+   "kcal_per_portion": 162,
+   "priority": 1
+  },
+  {
+   "id": 1703,
+   "da": "Ciabattabolle",
+   "en": "Ciabatta roll",
+   "frida_da": "Hvedebrød, bolle, italiensk type, detailbageri",
+   "frida_en": "Rolls, italien type, retail bakery",
+   "cat": "bread",
+   "portion": {
+    "da": "1 stk",
+    "en": "1 piece",
+    "g": 70
+   },
+   "kw": "bolle italiensk sandwich",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.12 \"Ciabattabolle, almindelig/fuldkorn\" 70 g",
+   "kcal_per_portion": 180,
+   "priority": 1
+  },
+  {
+   "id": 426,
+   "da": "Hollandsk krydder",
+   "en": "Dutch rusk (krydder)",
+   "frida_da": "Krydder",
+   "frida_en": "Wheat rusk",
+   "cat": "bread",
+   "portion": {
+    "da": "1 stk",
+    "en": "1 piece",
+    "g": 10
+   },
+   "kw": "tvebakker skorper",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.12 \"Hollandsk krydder\" 10 g",
+   "kcal_per_portion": 38,
+   "priority": 2
+  },
+  {
+   "id": 462,
+   "da": "Bondebrød",
+   "en": "Rye-wheat bread (bondebrød)",
+   "frida_da": "Bondebrød, industrifremstillet",
+   "frida_en": "Rye bread, fine with wheat flour, industrially produced",
+   "cat": "bread",
+   "portion": {
+    "da": "1 skive",
+    "en": "1 slice",
+    "g": 50
+   },
+   "kw": "brød bread",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.12 \"Bondebrød, skive\" 50 g",
+   "kcal_per_portion": 112,
+   "priority": 2
+  },
+  {
+   "id": 1224,
+   "da": "Kammerjunkere",
+   "en": "Kammerjunker biscuits",
+   "frida_da": "Kammerjunkere",
+   "frida_en": "Biscuit, sweet",
+   "cat": "snack",
+   "portion": {
+    "da": "1 portion (i koldskål)",
+    "en": "1 serving (in koldskål)",
+    "g": 40
+   },
+   "kw": "koldskål kiks",
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.53 \"Dessert: Kammerjunker\" 25/40/70 g (mellem 40); 1 kammerjunker = 4 g (DTU p.13)",
+   "kcal_per_portion": 187,
+   "priority": 1
+  },
+  {
+   "id": 1115,
+   "da": "Digestive kiks",
+   "en": "Digestive biscuit",
+   "frida_da": "Kiks, 20-30% fuldkorn, digestivetype",
+   "frida_en": "Biscuit, 20-30% wholemeal, digestive type",
+   "cat": "snack",
+   "portion": {
+    "da": "1 stk",
+    "en": "1 piece",
+    "g": 15
+   },
+   "kw": "kiks",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.13 \"Kiks, digestive\" 15 g",
+   "kcal_per_portion": 69,
+   "priority": 1
+  },
+  {
+   "id": 1590,
+   "da": "Havrekiks med chokolade",
+   "en": "Chocolate oat biscuit (digestive type)",
+   "frida_da": "Kiks, havre, søde, med chokolade",
+   "frida_en": "Biscuit, oat, sweet with chokolate",
+   "cat": "snack",
+   "portion": {
+    "da": "1 stk",
+    "en": "1 piece",
+    "g": 17
+   },
+   "kw": "kiks digestive chokolade",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.13 \"Kiks, digestive med chokolade\" 17 g",
+   "kcal_per_portion": 83,
+   "priority": 1
+  },
+  {
+   "id": 1588,
+   "da": "Dobbeltkiks (med fyld)",
+   "en": "Sandwich biscuit (double)",
+   "frida_da": "Kiks, dobbelte, hvede, søde",
+   "frida_en": "Biscuit, double, wheat, sweet",
+   "cat": "snack",
+   "portion": {
+    "da": "1 stk",
+    "en": "1 piece",
+    "g": 15
+   },
+   "kw": "kiks oreo",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.13 \"Kiks, chokolade (dobbelt)\" 15 g",
+   "kcal_per_portion": 72,
+   "priority": 2
+  },
+  {
+   "id": 1122,
+   "da": "Kiks til ost (Cream Crackers)",
+   "en": "Cream crackers",
+   "frida_da": "Kiks til ost, Cream Crackers",
+   "frida_en": "Cream Crackers",
+   "cat": "snack",
+   "portion": {
+    "da": "1 stk",
+    "en": "1 piece",
+    "g": 10
+   },
+   "kw": "kiks ost",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.13 \"Kiks, til ost\" 10 g",
+   "kcal_per_portion": 44,
+   "priority": 2
+  },
+  {
+   "id": 320,
+   "da": "Vanillekranse",
+   "en": "Vanilla butter cookies",
+   "frida_da": "Småkage, vanillekranse",
+   "frida_en": "Biscuit, sweet, vanilla flavoured",
+   "cat": "snack",
+   "portion": {
+    "da": "1 stk",
+    "en": "1 piece",
+    "g": 9
+   },
+   "kw": "småkager jul småkage",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.44 \"Småkage, uspec.\" 3/9/15 g (mellem 9)",
+   "kcal_per_portion": 48,
+   "priority": 1
+  },
+  {
+   "id": 1576,
+   "da": "Brunkager",
+   "en": "Danish brown spice cookies",
+   "frida_da": "Småkage, brunkage, industrifremstillet",
+   "frida_en": "Butter cookie, brown, (Danish), industrially produced",
+   "cat": "snack",
+   "portion": {
+    "da": "1 stk",
+    "en": "1 piece",
+    "g": 9
+   },
+   "kw": "småkager jul småkage",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.44 \"Småkage, uspec.\" 3/9/15 g (mellem 9)",
+   "kcal_per_portion": 42,
+   "priority": 2
+  },
+  {
+   "id": 1577,
+   "da": "Pebernødder",
+   "en": "Pebernødder (Danish spice nuts)",
+   "frida_da": "Småkage, pebernød, industrifremstillet",
+   "frida_en": "Biscuit, sweet, pepper nuts, Danish tradition, industrially produced",
+   "cat": "snack",
+   "portion": {
+    "da": "10 stk",
+    "en": "10 pieces",
+    "g": 20
+   },
+   "kw": "jul småkager",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.44 \"Småkage, pebernød\" 2 g per piece",
+   "kcal_per_portion": 95,
+   "priority": 1
+  },
+  {
+   "id": 1114,
+   "da": "Lakrids, salt (salmiak)",
+   "en": "Salty liquorice",
+   "frida_da": "Lakrids, salt",
+   "frida_en": "Liquorice, salt",
+   "cat": "snack",
+   "portion": {
+    "da": "1 portion",
+    "en": "1 portion",
+    "g": 10
+   },
+   "kw": "slik salmiak lakrids",
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.54 \"Lakrids\" 5/10/40 g (mellem 10); 1 piece ≈ 5 g; small/medium bag 80/150 g (DTU p.46)",
+   "kcal_per_portion": 35,
+   "priority": 1
+  },
+  {
+   "id": 180,
+   "da": "Lakridskonfekt",
+   "en": "Liquorice allsorts",
+   "frida_da": "Lakridskonfekt",
+   "frida_en": "Liquorice allsorts",
+   "cat": "snack",
+   "portion": {
+    "da": "10 stk",
+    "en": "10 pieces",
+    "g": 40
+   },
+   "kw": "slik",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.46 \"Lakridskonfekt\" 4 g per piece",
+   "kcal_per_portion": 158,
+   "priority": 1
+  },
+  {
+   "id": 1008,
+   "da": "Karameller",
+   "en": "Toffees / caramels",
+   "frida_da": "Karameller, blandede",
+   "frida_en": "Toffees, mixed",
+   "cat": "snack",
+   "portion": {
+    "da": "1 portion",
+    "en": "1 portion",
+    "g": 15
+   },
+   "kw": "slik karamel",
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.54 \"Karameller\" 5/15/50 g (mellem 15); 1 karamel 5 g (DTU p.46)",
+   "kcal_per_portion": 72,
+   "priority": 1
+  },
+  {
+   "id": 903,
+   "da": "Bolcher",
+   "en": "Boiled sweets",
+   "frida_da": "Bolcher, blandede",
+   "frida_en": "Sweets, boiled",
+   "cat": "snack",
+   "portion": {
+    "da": "1 stk",
+    "en": "1 piece",
+    "g": 5
+   },
+   "kw": "slik bolsje",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.46 \"Bolche\" 5 g per piece",
+   "kcal_per_portion": 20,
+   "priority": 1
+  },
+  {
+   "id": 987,
+   "da": "Skumfiduser",
+   "en": "Marshmallows",
+   "frida_da": "Skumfiduser, uspec.",
+   "frida_en": "Marshmellows, unspecified",
+   "cat": "snack",
+   "portion": {
+    "da": "1 portion",
+    "en": "1 portion",
+    "g": 20
+   },
+   "kw": "slik skumslik",
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.54 \"Vingummi, skumfiduser\" 10/20/50 g (mellem 20)",
+   "kcal_per_portion": 69,
+   "priority": 1
+  },
+  {
+   "id": 943,
+   "da": "Tyggegummi, sukkerfrit",
+   "en": "Chewing gum, sugar-free",
+   "frida_da": "Tyggegummi, uden sukker, uspec.",
+   "frida_en": "Chewing gum, no sugar added, all types",
+   "cat": "snack",
+   "portion": {
+    "da": "2 stk",
+    "en": "2 pieces",
+    "g": 2
+   },
+   "kw": "tyggegummi stimorol",
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.54 \"Tyggegummi\" 1/2/3 g (mellem 2); 1 g per piece (DTU p.46)",
+   "kcal_per_portion": 7,
+   "priority": 1
+  },
+  {
+   "id": 1295,
+   "da": "Pastiller (Gajol, Läkerol o.l.)",
+   "en": "Pastilles (Gajol type)",
+   "frida_da": "Pastiller, med sukker, uspec.",
+   "frida_en": "Pastilles, sugar added, unspecified",
+   "cat": "snack",
+   "portion": {
+    "da": "1 pakke",
+    "en": "1 pack",
+    "g": 23
+   },
+   "kw": "slik halspastiller",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.46 \"Gajol, Läkerol\": 1 g per piece, pack 23 g",
+   "kcal_per_portion": 80,
+   "priority": 1
+  },
+  {
+   "id": 748,
+   "da": "Marcipanbrød med chokolade",
+   "en": "Chocolate-covered marzipan bar",
+   "frida_da": "Marcipanprodukt, m/chokolade, uspec.",
+   "frida_en": "Marzipanproduct, chocolatecover, average values",
+   "cat": "snack",
+   "portion": {
+    "da": "1 stk",
+    "en": "1 piece",
+    "g": 40
+   },
+   "kw": "marcipan anthon berg",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.46 \"Marcipanbrød, almindeligt\" 40 g (lille 25, stort 75)",
+   "kcal_per_portion": 210,
+   "priority": 1
+  },
+  {
+   "id": 804,
+   "da": "Mælkechokolade med nødder",
+   "en": "Milk chocolate with nuts",
+   "frida_da": "Chokolade, fløde, med nødder",
+   "frida_en": "Chocolate, milk, with nuts",
+   "cat": "snack",
+   "portion": {
+    "da": "1 portion",
+    "en": "1 portion",
+    "g": 25
+   },
+   "kw": "chokolade nødder",
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.54 \"Chokolade, marcipanbrød, konfekt\" 10/25/50 g (mellem 25)",
+   "kcal_per_portion": 143,
+   "priority": 1
+  },
+  {
+   "id": 132,
+   "da": "Chips, grove (kartoffelchips)",
+   "en": "Potato chips, thick cut",
+   "frida_da": "Kartoffelchips, grove",
+   "frida_en": "Potato crisps, coarse",
+   "cat": "snack",
+   "portion": {
+    "da": "1 portion",
+    "en": "1 portion",
+    "g": 30
+   },
+   "kw": "chips crisps",
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.54 \"Chips\" 10/30/70 g (mellem 30); DANSDA handful 15 g (DTU p.42)",
+   "kcal_per_portion": 149,
+   "priority": 1
+  },
+  {
+   "id": 337,
+   "da": "Ostepops",
+   "en": "Cheese puffs (corn)",
+   "frida_da": "Snacks, ekspanderet, majsbasis",
+   "frida_en": "Snacks, expanded, cornbased",
+   "cat": "snack",
+   "portion": {
+    "da": "1 portion",
+    "en": "1 portion",
+    "g": 30
+   },
+   "kw": "pops snacks",
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.54 \"Chips\" mellem 30 g; DTU p.42 \"Chips – ostepops\" handful 15 g, 10 g/dl",
+   "kcal_per_portion": 151,
+   "priority": 1
+  },
+  {
+   "id": 386,
+   "da": "Popcorn, mikroovn",
+   "en": "Microwave popcorn",
+   "frida_da": "Pop corn, mikroovn",
+   "frida_en": "Pop corn, microwave oven",
+   "cat": "snack",
+   "portion": {
+    "da": "1 portion",
+    "en": "1 portion",
+    "g": 40
+   },
+   "kw": "popcorn",
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.54 \"Popcorn\" 15/40/90 g (mellem 40); handful 5 g, bag 100 g (DTU p.42)",
+   "kcal_per_portion": 202,
+   "priority": 1
+  },
+  {
+   "id": 1103,
+   "da": "Flæskesvær",
+   "en": "Pork scratchings",
+   "frida_da": "Flæskesvær, snacks",
+   "frida_en": "Pork scratchings",
+   "cat": "snack",
+   "portion": {
+    "da": "1 pose",
+    "en": "1 bag",
+    "g": 75
+   },
+   "kw": "snacks",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.42 \"Flæskesvær\" standard bag 75 g",
+   "kcal_per_portion": 435,
+   "priority": 1
+  },
+  {
+   "id": 757,
+   "da": "Pistacienødder, saltede",
+   "en": "Pistachios, roasted & salted",
+   "frida_da": "Pistacienød, tørristet med salt",
+   "frida_en": "Pistachio nuts, dry roasted with salt",
+   "cat": "snack",
+   "portion": {
+    "da": "1 håndfuld",
+    "en": "1 handful",
+    "g": 30
+   },
+   "kw": "nødder",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.42 \"Nødder, saltede\" handful 30 g (DANSDA)",
+   "kcal_per_portion": 177,
+   "priority": 1
+  },
+  {
+   "id": 302,
+   "da": "Hasselnødder",
+   "en": "Hazelnuts",
+   "frida_da": "Hasselnød, tørret",
+   "frida_en": "Hazelnut, dried",
+   "cat": "snack",
+   "portion": {
+    "da": "1 håndfuld",
+    "en": "1 handful",
+    "g": 30
+   },
+   "kw": "nødder",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.42 \"Nødder og tørrede bær/frugt\" handful 30 g (DANSDA); 1 hasselnød = 1 g (p.38)",
+   "kcal_per_portion": 197,
+   "priority": 1
+  },
+  {
+   "id": 505,
+   "da": "Ispind, vanilje (fløde)",
+   "en": "Vanilla ice lolly (dairy)",
+   "frida_da": "Ispind, vanille",
+   "frida_en": "Ice cream, dairy, popsickle, vanilla",
+   "cat": "snack",
+   "portion": {
+    "da": "1 stk",
+    "en": "1 piece",
+    "g": 65
+   },
+   "kw": "is ispind",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.45 \"Ispind, fløde, almindelig\" 65 g",
+   "kcal_per_portion": 121,
+   "priority": 1
+  },
+  {
+   "id": 1936,
+   "da": "Pindeis med chokolade og mandler",
+   "en": "Choc & almond ice cream stick",
+   "frida_da": "Pindeis, vanilje m. choko overtræk og mandler",
+   "frida_en": "Stick ice cream, vanilla with chocolate and almond coating",
+   "cat": "snack",
+   "portion": {
+    "da": "1 stk",
+    "en": "1 piece",
+    "g": 85
+   },
+   "kw": "is magnum mandel",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.45 \"Ispind, fløde, stor (f.eks. Magnum)\" 85 g",
+   "kcal_per_portion": 278,
+   "priority": 1
+  },
+  {
+   "id": 1940,
+   "da": "Vaffelis med chokolade og nødder",
+   "en": "Ice cream cone, choc & nuts",
+   "frida_da": "Vaffelis, vanilje med choko overtræk og nødder",
+   "frida_en": "Waffle ice cream cone, vanilla with chocolate coating and nuts",
+   "cat": "snack",
+   "portion": {
+    "da": "1 stk",
+    "en": "1 piece",
+    "g": 75
+   },
+   "kw": "is kræmmerhus kæmpeis",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.45 \"Vaffelis, almindelig\" 75 g (mini 45, stor 120)",
+   "kcal_per_portion": 215,
+   "priority": 1
+  },
+  {
+   "id": 1939,
+   "da": "Isbåd",
+   "en": "Ice cream sandwich boat",
+   "frida_da": "Isbåd, vaffel vaniljeis med jordbærsauce og choko overtræk",
+   "frida_en": "Ice cream bar, waffle vanilla ice cream with strawberry sauce and chocolate coating",
+   "cat": "snack",
+   "portion": {
+    "da": "1 stk",
+    "en": "1 piece",
+    "g": 75
+   },
+   "kw": "is",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.45 \"Isbåd\" 75 g",
+   "kcal_per_portion": 188,
+   "priority": 2
+  },
+  {
+   "id": 1933,
+   "da": "Sodavandsis / limonadeispind",
+   "en": "Lemonade ice lolly",
+   "frida_da": "Pindeis, Limonade",
+   "frida_en": "Lemonade popsickle",
+   "cat": "snack",
+   "portion": {
+    "da": "1 stk",
+    "en": "1 piece",
+    "g": 50
+   },
+   "kw": "is ispind",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.45 \"Ispind, limonade, almindelig\" 50 g",
+   "kcal_per_portion": 40,
+   "priority": 1
+  },
+  {
+   "id": 1924,
+   "da": "Jordbæris",
+   "en": "Strawberry ice cream",
+   "frida_da": "Jordbæris af mælk/fløde",
+   "frida_en": "Strawberry ice cream",
+   "cat": "snack",
+   "portion": {
+    "da": "1 kugle",
+    "en": "1 scoop",
+    "g": 50
+   },
+   "kw": "is",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.45 \"Is, kugle\" 50 g (100 ml)",
+   "kcal_per_portion": 93,
+   "priority": 2
+  },
+  {
+   "id": 1927,
+   "da": "Sorbet",
+   "en": "Sorbet",
+   "frida_da": "Sorbetis, hindbær",
+   "frida_en": "Sorbet, raspberry",
+   "cat": "snack",
+   "portion": {
+    "da": "1 kugle",
+    "en": "1 scoop",
+    "g": 55
+   },
+   "kw": "is sorbetis",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.45 \"Sorbet\" 55 g (100 ml)",
+   "kcal_per_portion": 64,
+   "priority": 2
+  },
+  {
+   "id": 1682,
+   "da": "Koldskål",
+   "en": "Koldskål (buttermilk dessert)",
+   "frida_da": "Koldskål",
+   "frida_en": "Buttermilk dessert",
+   "cat": "dairy",
+   "portion": {
+    "da": "1 portion",
+    "en": "1 portion",
+    "g": 250
+   },
+   "kw": "dessert sommer",
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.53 \"Koldskål\" 175/250/350 g (mellem 250)",
+   "kcal_per_portion": 180,
+   "priority": 1
+  },
+  {
+   "id": 98,
+   "da": "Smelteost",
+   "en": "Processed cheese spread",
+   "frida_da": "Smelteost, 45+",
+   "frida_en": "Cheese, processed, 45 % fidm.",
+   "cat": "spread",
+   "portion": {
+    "da": "1 portion",
+    "en": "1 portion",
+    "g": 15
+   },
+   "kw": "ost smøreost",
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.48 \"Smelteost\" 10/15/30 g (mellem 15)",
+   "kcal_per_portion": 46,
+   "priority": 1
+  },
+  {
+   "id": 1770,
+   "da": "Rejeost",
+   "en": "Shrimp cheese spread",
+   "frida_da": "Rejeost, let, 8% fedt, (Smelteost med rejer)",
+   "frida_en": "Rejeost, light, 8% fat, (Processed cheese with shrimp)",
+   "cat": "spread",
+   "portion": {
+    "da": "1 portion",
+    "en": "1 portion",
+    "g": 15
+   },
+   "kw": "ost smelteost",
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.48 \"Smelteost\" 10/15/30 g (mellem 15)",
+   "kcal_per_portion": 23,
+   "priority": 1
+  },
+  {
+   "id": 1099,
+   "da": "Paté",
+   "en": "Pâté",
+   "frida_da": "Paté, pålæg",
+   "frida_en": "Pate, liver",
+   "cat": "spread",
+   "portion": {
+    "da": "1 portion",
+    "en": "1 portion",
+    "g": 25
+   },
+   "kw": "postej pålæg",
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.49 \"Paté\" 10/25/45 g (mellem 25)",
+   "kcal_per_portion": 64,
+   "priority": 1
+  },
+  {
+   "id": 144,
+   "da": "Leverpølse",
+   "en": "Liver sausage (sliced)",
+   "frida_da": "Leverpølse, pålæg",
+   "frida_en": "Sausage, liver sausage",
+   "cat": "spread",
+   "portion": {
+    "da": "1 portion",
+    "en": "1 portion",
+    "g": 20
+   },
+   "kw": "pålæg pølse",
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.49 \"Pølse (leverpølse og lign.)\" 5/20/30 g (mellem 20)",
+   "kcal_per_portion": 79,
+   "priority": 1
+  },
+  {
+   "id": 989,
+   "da": "Sylte",
+   "en": "Brawn (sylte)",
+   "frida_da": "Sylte",
+   "frida_en": "Pork, brawn, head cheese",
+   "cat": "spread",
+   "portion": {
+    "da": "1 portion",
+    "en": "1 portion",
+    "g": 50
+   },
+   "kw": "pålæg jul",
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.49 \"Sylte\" 30/50/60 g (mellem 50)",
+   "kcal_per_portion": 108,
+   "priority": 1
+  },
+  {
+   "id": 1947,
+   "da": "Æggesalat",
+   "en": "Egg salad (mayo)",
+   "frida_da": "Æggesalat",
+   "frida_en": "Egg mayonnaise salad",
+   "cat": "spread",
+   "portion": {
+    "da": "1 portion",
+    "en": "1 portion",
+    "g": 40
+   },
+   "kw": "salat pålæg",
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.50 \"Mayonnaisesalat - pålæg\" 20/40/60 g (mellem 40)",
+   "kcal_per_portion": 97,
+   "priority": 1
+  },
+  {
+   "id": 1946,
+   "da": "Italiensk salat",
+   "en": "Italian salad (mayo)",
+   "frida_da": "Italiensk salat",
+   "frida_en": "Italian mayonnaise salad",
+   "cat": "spread",
+   "portion": {
+    "da": "1 portion (pynt)",
+    "en": "1 serving (topping)",
+    "g": 15
+   },
+   "kw": "salat pålæg",
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.50 \"Pynt på brød: Mayonnaisesalat\" 10/15/30 g (mellem 15)",
+   "kcal_per_portion": 31,
+   "priority": 1
+  },
+  {
+   "id": 1652,
+   "da": "Fiskefilet, paneret (smørrebrød)",
+   "en": "Breaded fish fillet (for open sandwich)",
+   "frida_da": "Fiskefilet, paneret, stegt, delikatesse",
+   "frida_en": "Fish fillet, breaded, fried, delicatessens",
+   "cat": "fish",
+   "portion": {
+    "da": "1 portion (på brød)",
+    "en": "1 serving (on bread)",
+    "g": 40
+   },
+   "kw": "rødspætte smørrebrød fiskefilet",
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.49 \"Fiskepålæg: Fiskefilet, paneret, stegt\" 30/40/90 g (mellem 40)",
+   "kcal_per_portion": 112,
+   "priority": 1
+  },
+  {
+   "id": 1024,
+   "da": "Kryddersild",
+   "en": "Spiced pickled herring",
+   "frida_da": "Sild, marineret, kryddersild",
+   "frida_en": "Herring, pickled, spiced, canned",
+   "cat": "fish",
+   "portion": {
+    "da": "1 portion (på brød)",
+    "en": "1 serving (on bread)",
+    "g": 30
+   },
+   "kw": "sild smørrebrød",
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.49 \"Sild, marineret\" 20/30/60 g (mellem 30)",
+   "kcal_per_portion": 69,
+   "priority": 1
+  },
+  {
+   "id": 1655,
+   "da": "Gravad laks",
+   "en": "Gravlax",
+   "frida_da": "Laks, atlantisk, opdræt, gravad",
+   "frida_en": "Salmon, atlantic, aquaculture, gravad",
+   "cat": "fish",
+   "portion": {
+    "da": "1 portion (på brød)",
+    "en": "1 serving (on bread)",
+    "g": 30
+   },
+   "kw": "laks",
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.49 \"Laks, røget\" 15/30/45 g (mellem 30) – used for gravad laks too (no own row)",
+   "kcal_per_portion": 51,
+   "priority": 1
+  },
+  {
+   "id": 1657,
+   "da": "Fiskepinde",
+   "en": "Fish fingers",
+   "frida_da": "Fiskepinde, panerede, dybfrost",
+   "frida_en": "Fish fingers, breaded, frozen",
+   "cat": "fish",
+   "portion": {
+    "da": "1 stk",
+    "en": "1 piece",
+    "g": 25
+   },
+   "kw": "fisk børn",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.25 \"Fiskepind, frost\" 25 g raw (20 g cooked)",
+   "kcal_per_portion": 46,
+   "priority": 1
+  },
+  {
+   "id": 454,
+   "da": "Rødspættefilet, paneret (frost)",
+   "en": "Breaded plaice fillet (frozen)",
+   "frida_da": "Rødspætte, filet, paneret, dybfrost",
+   "frida_en": "Plaice, fillet, breaded, frozen",
+   "cat": "fish",
+   "portion": {
+    "da": "1 filet",
+    "en": "1 fillet",
+    "g": 85
+   },
+   "kw": "fiskefilet rødspætte",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.25 \"Fiskefilet, paneret, frost\" 85 g raw (70 g cooked)",
+   "kcal_per_portion": 116,
+   "priority": 1
+  },
+  {
+   "id": 1465,
+   "da": "Fiskefilet (fastfood, friteret)",
+   "en": "Fried fish fillet (takeaway)",
+   "frida_da": "Fiskefilet, paneret, friturestegt, fastfood",
+   "frida_en": "Fish fillet, breaded, deepfried, fast food",
+   "cat": "meal",
+   "portion": {
+    "da": "1 filet",
+    "en": "1 fillet",
+    "g": 80
+   },
+   "kw": "fiskefilet remoulade grill",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.40 \"Fiskefilet, 2 stk. (uden tilbehør)\" 160 g → 80 g each",
+   "kcal_per_portion": 229,
+   "priority": 1
+  },
+  {
+   "id": 1645,
+   "da": "Kyllingenuggets",
+   "en": "Chicken nuggets",
+   "frida_da": "Kyllingenuggets, friturestegt, fastfood",
+   "frida_en": "Chicken nuggets, deepfried, fast food",
+   "cat": "meal",
+   "portion": {
+    "da": "6 stk",
+    "en": "6 pieces",
+    "g": 110
+   },
+   "kw": "nuggets mcdonalds",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.40 \"Kyllingenuggets (uden tilbehør), 6 stk.\" 110 g",
+   "kcal_per_portion": 308,
+   "priority": 1
+  },
+  {
+   "id": 1644,
+   "da": "Grillkylling (fastfood)",
+   "en": "Grilled chicken (takeaway)",
+   "frida_da": "Kylling, grillstegt, fastfood",
+   "frida_en": "Chicken, grilled, fast food",
+   "cat": "meal",
+   "portion": {
+    "da": "½ kylling",
+    "en": "½ chicken",
+    "g": 220
+   },
+   "kw": "kylling grill",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.40 \"Grillkylling ½, spiselig del\" 220 g (DTU 2024: 247 g)",
+   "kcal_per_portion": 431,
+   "priority": 1
+  },
+  {
+   "id": 1192,
+   "da": "Ristet pølse (fra pølsevogn)",
+   "en": "Fried frankfurter (sausage stand)",
+   "frida_da": "Wienerpølse, ristet, fastfood",
+   "frida_en": "Frankfurt sausage, fried, fast food",
+   "cat": "meal",
+   "portion": {
+    "da": "1 stk",
+    "en": "1 piece",
+    "g": 65
+   },
+   "kw": "pølse hotdog pølsevogn",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.40 \"Pølse, ristet/stegt\" 65 g",
+   "kcal_per_portion": 190,
+   "priority": 1
+  },
+  {
+   "id": 1093,
+   "da": "Kogt pølse (fra pølsevogn)",
+   "en": "Boiled frankfurter (sausage stand)",
+   "frida_da": "Wienerpølse, kogt, fastfood",
+   "frida_en": "Frankfurt sausage, boiled, fast food",
+   "cat": "meal",
+   "portion": {
+    "da": "1 stk",
+    "en": "1 piece",
+    "g": 65
+   },
+   "kw": "pølse hotdog pølsevogn rød pølse",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.40 \"Pølse, kogt\" 65 g",
+   "kcal_per_portion": 170,
+   "priority": 2
+  },
+  {
+   "id": 1639,
+   "da": "Pølse i svøb med bacon",
+   "en": "Bacon-wrapped sausage",
+   "frida_da": "Pølse med bacon, ristet, fastfood",
+   "frida_en": "Bacon-Wrapped Frankfurt sausage, freid, fast food",
+   "cat": "meal",
+   "portion": {
+    "da": "1 stk",
+    "en": "1 piece",
+    "g": 70
+   },
+   "kw": "pølse bacon",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.40 \"Pølse i svøb med bacon\" 70 g",
+   "kcal_per_portion": 223,
+   "priority": 1
+  },
+  {
+   "id": 1642,
+   "da": "Pølsemix (med pommes frites)",
+   "en": "Sausage mix with fries",
+   "frida_da": "Pølsemix med pommes frites, fastfood",
+   "frida_en": "Frankfurt sausage mix, fried, with frensh fries, fast food",
+   "cat": "meal",
+   "portion": {
+    "da": "1 portion",
+    "en": "1 portion",
+    "g": 310
+   },
+   "kw": "pølse pommes frites",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.40 \"Pølsemix\" 310 g",
+   "kcal_per_portion": 1001,
+   "priority": 1
+  },
+  {
+   "id": 1620,
+   "da": "Burger med bøf, bacon og ost",
+   "en": "Bacon cheeseburger",
+   "frida_da": "Burger med bøf, bacon og ost, salat og dressing, fastfood",
+   "frida_en": "Hamburger, bacon and cheese, salad and dressing, fast food",
+   "cat": "meal",
+   "portion": {
+    "da": "1 burger",
+    "en": "1 burger",
+    "g": 478
+   },
+   "kw": "burger bacon",
+   "source": "DTU 2024 (Sammensætningen af takeaway-måltider i Danmark – Vægt og portionsstørrelser) Tabel 9 \"Burger med oksekød, ost og bacon\" (double patty) average 478 g",
+   "kcal_per_portion": 1142,
+   "priority": 1
+  },
+  {
+   "id": 1617,
+   "da": "Burger, stor bøf",
+   "en": "Burger, large patty",
+   "frida_da": "Burger med stor bøf, salat og dressing, fastfood",
+   "frida_en": "Hamburger, large patty, salad and dressing, fast food",
+   "cat": "meal",
+   "portion": {
+    "da": "1 burger",
+    "en": "1 burger",
+    "g": 340
+   },
+   "kw": "burger",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.40 \"Burger, stor\" 340 g",
+   "kcal_per_portion": 785,
+   "priority": 2
+  },
+  {
+   "id": 1636,
+   "da": "Pita med falafel",
+   "en": "Falafel pita",
+   "frida_da": "Pitasandwich med falafel, salat og dressing, fastfood",
+   "frida_en": "Pita sandwich with falafel, salad and dressing, fast food",
+   "cat": "meal",
+   "portion": {
+    "da": "1 pita",
+    "en": "1 pita",
+    "g": 373
+   },
+   "kw": "falafel vegetar pita",
+   "source": "DTU 2024 (Sammensætningen af takeaway-måltider i Danmark – Vægt og portionsstørrelser) Tabel 14 \"Pitabrød med falafel\" average 373 g",
+   "kcal_per_portion": 862,
+   "priority": 1
+  },
+  {
+   "id": 1634,
+   "da": "Pita med kylling",
+   "en": "Chicken pita",
+   "frida_da": "Pitasandwich med kylling, salat og dressing, fastfood",
+   "frida_en": "Pita sandwich with chicken, salad and dressing, fast food",
+   "cat": "meal",
+   "portion": {
+    "da": "1 pita",
+    "en": "1 pita",
+    "g": 310
+   },
+   "kw": "kylling pita",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.40 \"Pitasandwich, gennemsnit\" 310 g",
+   "kcal_per_portion": 512,
+   "priority": 2
+  },
+  {
+   "id": 1971,
+   "da": "Pizza med kebab",
+   "en": "Kebab pizza",
+   "frida_da": "Pizza med kebab, salat og dressing, fastfood",
+   "frida_en": "Pizza with kebab, salad and dressing, fast food",
+   "cat": "meal",
+   "portion": {
+    "da": "1 pizza",
+    "en": "1 pizza",
+    "g": 635
+   },
+   "kw": "pizza kebab",
+   "source": "DTU 2024 (Sammensætningen af takeaway-måltider i Danmark – Vægt og portionsstørrelser) Tabel 20 \"Pizza med kebab, salat og dressing\" average 635 g",
+   "kcal_per_portion": 1607,
+   "priority": 1
+  },
+  {
+   "id": 1623,
+   "da": "Sandwich med kylling og bacon",
+   "en": "Chicken & bacon sandwich",
+   "frida_da": "Sandwich med kylling og bacon, salat og dressing, fastfood",
+   "frida_en": "Sandwich with chicken and bacon, salad and dressing, fast food",
+   "cat": "meal",
+   "portion": {
+    "da": "1 sandwich",
+    "en": "1 sandwich",
+    "g": 414
+   },
+   "kw": "sandwich",
+   "source": "DTU 2024 (Sammensætningen af takeaway-måltider i Danmark – Vægt og portionsstørrelser) Tabel 24 \"Sandwich med kylling og bacon\" average 414 g",
+   "kcal_per_portion": 836,
+   "priority": 1
+  },
+  {
+   "id": 1632,
+   "da": "Frikadellesandwich",
+   "en": "Meatball (frikadelle) sandwich",
+   "frida_da": "Sandwich med frikadelle, salat og dressing, fastfood",
+   "frida_en": "Sandwich with meatball, salad and dressing, fast food",
+   "cat": "meal",
+   "portion": {
+    "da": "1 sandwich",
+    "en": "1 sandwich",
+    "g": 280
+   },
+   "kw": "frikadelle sandwich",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.40 \"Ribbensstegs/frikadelle/bøfsandwich, gennemsnit\" 280 g",
+   "kcal_per_portion": 613,
+   "priority": 1
+  },
+  {
+   "id": 1628,
+   "da": "Ribbenstegssandwich",
+   "en": "Roast pork sandwich",
+   "frida_da": "Sandwich med ribbenssteg, rødkål og agurk, fastfood",
+   "frida_en": "Sandwich with roast pork, red cabbage and cucumber pickles, fast food",
+   "cat": "meal",
+   "portion": {
+    "da": "1 sandwich",
+    "en": "1 sandwich",
+    "g": 280
+   },
+   "kw": "flæskesteg sandwich",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.40 \"Ribbensstegs/frikadelle/bøfsandwich, gennemsnit\" 280 g",
+   "kcal_per_portion": 703,
+   "priority": 1
+  },
+  {
+   "id": 847,
+   "da": "Bøfsandwich",
+   "en": "Danish beef sandwich (bøfsandwich)",
+   "frida_da": "Bøfsandwich med salat og dressing, fastfood",
+   "frida_en": "Hamburger sandwich with salad and dressing, fast food",
+   "cat": "meal",
+   "portion": {
+    "da": "1 sandwich",
+    "en": "1 sandwich",
+    "g": 280
+   },
+   "kw": "bøf sandwich",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.40 \"Ribbensstegs/frikadelle/bøfsandwich, gennemsnit\" 280 g",
+   "kcal_per_portion": 636,
+   "priority": 1
+  },
+  {
+   "id": 1630,
+   "da": "Trekantsandwich, skinke & ost",
+   "en": "Triangle sandwich, ham & cheese",
+   "frida_da": "Trekantsandwich med skinke og ost, salat og dressing, fastfood",
+   "frida_en": "Triangle sandwich with ham and cheese, salad and dressing, fast food",
+   "cat": "meal",
+   "portion": {
+    "da": "1 sandwich",
+    "en": "1 sandwich",
+    "g": 160
+   },
+   "kw": "sandwich kiosk 7-eleven",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.40 \"Trekantsandwich, gennemsnit\" 160 g",
+   "kcal_per_portion": 366,
+   "priority": 1
+  },
+  {
+   "id": 1629,
+   "da": "Trekantsandwich, kylling & bacon",
+   "en": "Triangle sandwich, chicken & bacon",
+   "frida_da": "Trekantsandwich med kylling og bacon, salat og dressing, fastfood",
+   "frida_en": "Triangle sandwich with chicken and bacon, salad and dressing, fast food",
+   "cat": "meal",
+   "portion": {
+    "da": "1 sandwich",
+    "en": "1 sandwich",
+    "g": 160
+   },
+   "kw": "sandwich kiosk 7-eleven",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.40 \"Trekantsandwich, gennemsnit\" 160 g",
+   "kcal_per_portion": 330,
+   "priority": 2
+  },
+  {
+   "id": 1138,
+   "da": "Parisertoast",
+   "en": "Toasted ham & cheese sandwich",
+   "frida_da": "Sandwich med skinke og ost, toasted, fastfood (Parisertoast)",
+   "frida_en": "Sandwich with ham and cheese, toasted, fast food",
+   "cat": "meal",
+   "portion": {
+    "da": "1 stk",
+    "en": "1 piece",
+    "g": 130
+   },
+   "kw": "toast skinke ost",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.40 \"Toast med skinke og ost\" 130 g",
+   "kcal_per_portion": 387,
+   "priority": 1
+  },
+  {
+   "id": 1981,
+   "da": "Wokret med oksekød",
+   "en": "Beef stir-fry (takeaway)",
+   "frida_da": "Wokret med oksekød, takeaway",
+   "frida_en": "Stir fried beef, takeaway",
+   "cat": "meal",
+   "portion": {
+    "da": "1 portion (uden ris)",
+    "en": "1 serving (without rice)",
+    "g": 524
+   },
+   "kw": "thai wok",
+   "source": "DTU 2024 (Sammensætningen af takeaway-måltider i Danmark – Vægt og portionsstørrelser) Tabel 3 \"Wokret med oksekød\" without rice average 524 g (rice 317 g)",
+   "kcal_per_portion": 650,
+   "priority": 1
+  },
+  {
+   "id": 1972,
+   "da": "Forårsruller, friterede (takeaway)",
+   "en": "Spring rolls, vegetable (takeaway)",
+   "frida_da": "Forårsrulle med grøntsager, friturestegt, fastfood",
+   "frida_en": "Spring roll with vegetables, deepfried, fast food",
+   "cat": "meal",
+   "portion": {
+    "da": "1 portion",
+    "en": "1 portion",
+    "g": 105
+   },
+   "kw": "thai kinesisk",
+   "source": "DTU 2024 (Sammensætningen af takeaway-måltider i Danmark – Vægt og portionsstørrelser) Tabel 3 \"Forårsruller med grøntsager\" average portion 105 g (3-8 rolls; ≈16 g per small roll, ≈40 g per large)",
+   "kcal_per_portion": 277,
+   "priority": 1
+  },
+  {
+   "id": 1907,
+   "da": "Guldøl / stærk pilsner",
+   "en": "Strong lager (5-6 %)",
+   "frida_da": "Pilsner, Guldøl, 5-6 % alk. vol.",
+   "frida_en": "Beer, strong lager, alc. 5-6 % by vol.",
+   "cat": "drink",
+   "portion": {
+    "da": "1 flaske",
+    "en": "1 bottle",
+    "g": 330
+   },
+   "kw": "øl guld tuborg",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.55 \"Ølglas\" 330 ml; Sundhedsstyrelsen: 1 genstand = 33 cl øl / 12 cl vin / 8 cl hedvin / 4 cl spiritus (33 cl øl)",
+   "kcal_per_portion": 145,
+   "priority": 1
+  },
+  {
+   "id": 1909,
+   "da": "Let pilsner",
+   "en": "Light lager (2-3 %)",
+   "frida_da": "Pilsner, let, 2-3 % alk. vol.",
+   "frida_en": "Beer, lager, alc. 2-3 % by vol.",
+   "cat": "drink",
+   "portion": {
+    "da": "1 flaske",
+    "en": "1 bottle",
+    "g": 330
+   },
+   "kw": "øl letøl",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.55 \"Ølglas\" 330 ml",
+   "kcal_per_portion": 82,
+   "priority": 2
+  },
+  {
+   "id": 1917,
+   "da": "Julebryg",
+   "en": "Danish Christmas beer",
+   "frida_da": "Julebryg, 5-6% alk. vol.",
+   "frida_en": "Beer, Danish Christmas, alc. 5-6 % vol.",
+   "cat": "drink",
+   "portion": {
+    "da": "1 flaske",
+    "en": "1 bottle",
+    "g": 330
+   },
+   "kw": "øl jul tuborg",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.55 \"Ølglas\" 330 ml",
+   "kcal_per_portion": 148,
+   "priority": 1
+  },
+  {
+   "id": 1914,
+   "da": "Hvedeøl",
+   "en": "Wheat beer",
+   "frida_da": "Hvedeøl, lys, tysk weissbier stil, 4-6 % alk. vol.",
+   "frida_en": "Beer, wheat, German weissbier style, alc. 4-6 % by vol.",
+   "cat": "drink",
+   "portion": {
+    "da": "1 glas",
+    "en": "1 glass",
+    "g": 330
+   },
+   "kw": "øl weissbier",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.55 \"Ølglas\" 330 ml (German bottles are often 500 ml)",
+   "kcal_per_portion": 142,
+   "priority": 2
+  },
+  {
+   "id": 264,
+   "da": "Snaps",
+   "en": "Aquavit (snaps)",
+   "frida_da": "Snaps, 40 % vol., uspec.",
+   "frida_en": "Aquavit, 40 % vol., average values",
+   "cat": "drink",
+   "portion": {
+    "da": "1 snaps (2 cl)",
+    "en": "1 shot (2 cl)",
+    "g": 20
+   },
+   "kw": "akvavit spiritus jul",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.55 \"Snapseglas\" 20 ml (≈19 g at 40 %)",
+   "kcal_per_portion": 45,
+   "priority": 1
+  },
+  {
+   "id": 240,
+   "da": "Gammel Dansk",
+   "en": "Gammel Dansk bitter",
+   "frida_da": "Bitter, Gammel Dansk Bitter Dram",
+   "frida_en": "BITTER, Gammel Dansk Bitter Dram",
+   "cat": "drink",
+   "portion": {
+    "da": "1 dram (2 cl)",
+    "en": "1 shot (2 cl)",
+    "g": 20
+   },
+   "kw": "bitter spiritus",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.55 \"Snapseglas\" 20 ml",
+   "kcal_per_portion": 43,
+   "priority": 1
+  },
+  {
+   "id": 286,
+   "da": "Whisky",
+   "en": "Whisky",
+   "frida_da": "Whisky",
+   "frida_en": "Whisky",
+   "cat": "drink",
+   "portion": {
+    "da": "1 genstand (4 cl)",
+    "en": "1 drink (4 cl)",
+    "g": 40
+   },
+   "kw": "spiritus",
+   "source": "Sundhedsstyrelsen: 1 genstand = 33 cl øl / 12 cl vin / 8 cl hedvin / 4 cl spiritus (4 cl spiritus); same as existing vodka entry",
+   "kcal_per_portion": 101,
+   "priority": 1
+  },
+  {
+   "id": 313,
+   "da": "Gin",
+   "en": "Gin",
+   "frida_da": "Gin",
+   "frida_en": "Gin",
+   "cat": "drink",
+   "portion": {
+    "da": "1 genstand (4 cl)",
+    "en": "1 drink (4 cl)",
+    "g": 40
+   },
+   "kw": "spiritus gin tonic",
+   "source": "Sundhedsstyrelsen: 1 genstand = 33 cl øl / 12 cl vin / 8 cl hedvin / 4 cl spiritus (4 cl spiritus)",
+   "kcal_per_portion": 106,
+   "priority": 1
+  },
+  {
+   "id": 325,
+   "da": "Rom",
+   "en": "Rum",
+   "frida_da": "Rom",
+   "frida_en": "Rum",
+   "cat": "drink",
+   "portion": {
+    "da": "1 genstand (4 cl)",
+    "en": "1 drink (4 cl)",
+    "g": 40
+   },
+   "kw": "spiritus",
+   "source": "Sundhedsstyrelsen: 1 genstand = 33 cl øl / 12 cl vin / 8 cl hedvin / 4 cl spiritus (4 cl spiritus)",
+   "kcal_per_portion": 111,
+   "priority": 1
+  },
+  {
+   "id": 435,
+   "da": "Likør",
+   "en": "Liqueur",
+   "frida_da": "Likør, uspec.",
+   "frida_en": "Liqueur, average values",
+   "cat": "drink",
+   "portion": {
+    "da": "1 genstand (4 cl)",
+    "en": "1 drink (4 cl)",
+    "g": 40
+   },
+   "kw": "spiritus baileys",
+   "source": "Sundhedsstyrelsen: 1 genstand = 33 cl øl / 12 cl vin / 8 cl hedvin / 4 cl spiritus (4 cl spiritus)",
+   "kcal_per_portion": 108,
+   "priority": 2
+  },
+  {
+   "id": 273,
+   "da": "Portvin",
+   "en": "Port wine",
+   "frida_da": "Portvin",
+   "frida_en": "Port",
+   "cat": "drink",
+   "portion": {
+    "da": "1 glas",
+    "en": "1 glass",
+    "g": 80
+   },
+   "kw": "hedvin",
+   "source": "Sundhedsstyrelsen: 1 genstand = 33 cl øl / 12 cl vin / 8 cl hedvin / 4 cl spiritus (8 cl hedvin); DTU 2013 p.55 \"Hedvinsglas\" 60 ml",
+   "kcal_per_portion": 122,
+   "priority": 1
+  },
+  {
+   "id": 1079,
+   "da": "Kakaopulver med sukker (O'boy)",
+   "en": "Instant cocoa powder",
+   "frida_da": "Kakao, instant, med mælk, pulver",
+   "frida_en": "Cocoa, instant, med milk, powder",
+   "cat": "drink",
+   "portion": {
+    "da": "1 spsk",
+    "en": "1 tbsp",
+    "g": 8
+   },
+   "kw": "kakao oboy varm kakao",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.47 \"Kakao, med sukker (O´boy-type)\" 8 g/spsk (50 g/dl)",
+   "kcal_per_portion": 31,
+   "priority": 1
+  },
+  {
+   "id": 194,
+   "da": "Æblemost",
+   "en": "Apple juice (pressed, bottled)",
+   "frida_da": "Æblemost, uspec.",
+   "frida_en": "Apple juice, canned or bottled",
+   "cat": "drink",
+   "portion": {
+    "da": "1 glas",
+    "en": "1 glass",
+    "g": 200
+   },
+   "kw": "juice most",
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.55 \"Drikkeglas, mellem\" 200 ml",
+   "kcal_per_portion": 96,
+   "priority": 2
+  }
+ ],
+ "portion_fixes": {
+  "1063": {
+   "label": [
+    "1 stk",
+    "1 piece"
+   ],
+   "g": 45,
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.12 \"Rundstykke, almindeligt/spansk\""
+  },
+  "223": {
+   "label": null,
+   "g": 55,
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.12 \"Croissant\" 25/55"
+  },
+  "230": {
+   "label": null,
+   "g": 80,
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.13 \"Tebirkes\" 35/80"
+  },
+  "279": {
+   "label": null,
+   "g": 90,
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.43 \"Kanelsnegl\" 55/90 (registered portion p.53 mellem 75)"
+  },
+  "330": {
+   "label": null,
+   "g": 20,
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.46 \"Flødebolle, almindelig\" 20 g (mini 10, stor 45)"
+  },
+  "967": {
+   "label": null,
+   "g": 4,
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.13 \"Kiks, Marie\" 4 g (7 g = Marie med chokolade)"
+  },
+  "1574": {
+   "label": null,
+   "g": 20,
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.44 \"Småkage, cookie\" 10/20/65"
+  },
+  "1704": {
+   "label": null,
+   "g": 80,
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.12 \"Pitabrød, almindeligt\" 60/80/90 (mellem 80)"
+  },
+  "766": {
+   "label": null,
+   "g": 30,
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.12 \"Pølsebrød - almindeligt/hotdog\" 30/45 (45 = large)"
+  },
+  "701": {
+   "label": null,
+   "g": 30,
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.13 \"Toastbrød, almindelig, skive\" 30 g; fuldkorn 35 g"
+  },
+  "1670": {
+   "label": null,
+   "g": 45,
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.12 \"Rugbrød, skive\" 25/45/70 (mellem 45; registered p.48 also 45) – applies to all rye breads 1670/1671/646/413"
+  },
+  "1143": {
+   "label": null,
+   "g": 65,
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.40 \"Pølse, kogt\" 65 g"
+  },
+  "1641": {
+   "label": null,
+   "g": 170,
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.40 \"Hot dog, almindelig\" 170 g"
+  },
+  "1640": {
+   "label": null,
+   "g": 170,
+   "source": "DTU 2024 (Sammensætningen af takeaway-måltider i Danmark – Vægt og portionsstørrelser) Tabel 18 \"Fransk hotdog\" average 170 g (DTU 2013: 160)"
+  },
+  "352": {
+   "label": [
+    "1 portion",
+    "1 portion"
+   ],
+   "g": 40,
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.42 popcorn handful 5 g; DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.54 \"Popcorn\" mellem 40 g – current \"1 håndfuld = 25 g\" is ~5x too much"
+  },
+  "839": {
+   "label": [
+    "1 portion",
+    "1 portion"
+   ],
+   "g": 30,
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.42 \"Chips\" handful 15 g (DANSDA); DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.54 \"Chips\" mellem 30"
+  },
+  "35": {
+   "label": [
+    "1 håndfuld",
+    "1 handful"
+   ],
+   "g": 30,
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.42 nuts handful 30 g (DANSDA)"
+  },
+  "815": {
+   "label": [
+    "1 håndfuld",
+    "1 handful"
+   ],
+   "g": 30,
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.42 nuts handful 30 g (DANSDA)"
+  },
+  "647": {
+   "label": [
+    "1 håndfuld",
+    "1 handful"
+   ],
+   "g": 30,
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.42 nuts handful 30 g (DANSDA)"
+  },
+  "864": {
+   "label": [
+    "1 håndfuld",
+    "1 handful"
+   ],
+   "g": 30,
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.42 nuts handful 30 g (DANSDA)"
+  },
+  "1065": {
+   "label": [
+    "1 portion",
+    "1 portion"
+   ],
+   "g": 10,
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.54 \"Lakrids\" 5/10/40"
+  },
+  "1942": {
+   "label": [
+    "1 portion (pålæg)",
+    "1 portion (on bread)"
+   ],
+   "g": 40,
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.50 \"Mayonnaisesalat - pålæg\" 20/40/60; \"Pynt på brød\" 10/15/30 – applies to 1942/1944/1945/1950"
+  },
+  "721": {
+   "label": [
+    "1 spsk",
+    "1 tbsp"
+   ],
+   "g": 6,
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.16 \"Ost, revet\" 6 g/spsk; DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.53 \"Ost, Parmesan-, revet\" 5/10/15"
+  },
+  "1262": {
+   "label": null,
+   "g": 18,
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.34 \"Tomatketchup\" 18 g/spsk"
+  },
+  "1246": {
+   "label": null,
+   "g": 18,
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.34 \"Tomatpuré, koncentreret\" 18 g/spsk"
+  },
+  "1176": {
+   "label": null,
+   "g": 7,
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.39 \"Honning\" 7 g/tsk (20 g/spsk)"
+  },
+  "77": {
+   "label": null,
+   "g": 5,
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.39 \"Sukker, strøsukker\" 5 g/tsk"
+  },
+  "213": {
+   "label": [
+    "1 glas",
+    "1 glass"
+   ],
+   "g": 120,
+   "source": "Sundhedsstyrelsen: 1 genstand = 33 cl øl / 12 cl vin / 8 cl hedvin / 4 cl spiritus (12 cl vin); DTU 2013 p.55 \"Hvid-/rødvinsglas\" 150 ml – applies to 213/164/206/246"
+  },
+  "142": {
+   "label": null,
+   "g": 150,
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.55 \"Kaffekop\" 150 ml (krus 250)"
+  },
+  "115": {
+   "label": null,
+   "g": 200,
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.55 \"Tekop\" 200 ml"
+  },
+  "81": {
+   "label": null,
+   "g": 250,
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.55 \"Drikkeglas, stort\" 250 ml (mellem 200)"
+  },
+  "3": {
+   "label": null,
+   "g": 105,
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.35 \"Banan, rå\" 80/105/120 net (mellem 105)"
+  },
+  "2": {
+   "label": null,
+   "g": 110,
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.38 \"Æble, rå\" 55/110/165 net (mellem 110)"
+  },
+  "9": {
+   "label": null,
+   "g": 105,
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.37 \"Pære, rå\" 65/105/170 net"
+  },
+  "70": {
+   "label": null,
+   "g": 160,
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.35 \"Appelsin, rå\" 120/160/210 net"
+  },
+  "1858": {
+   "label": null,
+   "g": 60,
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.36 \"Kiwi, rå\" 60 g net"
+  },
+  "52": {
+   "label": null,
+   "g": 75,
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.33 \"Tomat, rå\" 40/75/125"
+  },
+  "38": {
+   "label": null,
+   "g": 180,
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.32 \"Peberfrugt, rå\" 115/180/270 net"
+  },
+  "37": {
+   "label": null,
+   "g": 180,
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.32 \"Peberfrugt, rå\" 115/180/270 net"
+  },
+  "1852": {
+   "label": null,
+   "g": 33,
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.35 \"Blomme, rå\" 22/33/85 net"
+  },
+  "1853": {
+   "label": null,
+   "g": 140,
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.36 \"Fersken, rå\" 120/140/215 net"
+  },
+  "205": {
+   "label": null,
+   "g": 3,
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.30 \"Hvidløg, rå, fed\" 2/3/6"
+  },
+  "215": {
+   "label": null,
+   "g": 35,
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.27 \"Hønseæg M-L\" white 35 g"
+  },
+  "59": {
+   "label": null,
+   "g": 55,
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.48 \"Havregryn\" 30/55/100 (1 dl = 35 g)"
+  },
+  "823": {
+   "label": null,
+   "g": 40,
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.48 \"Guldkorn, frostflakes m.m.\" 25/40/65"
+  },
+  "1126": {
+   "label": null,
+   "g": 40,
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.48 \"Guldkorn, frostflakes m.m.\" 25/40/65"
+  },
+  "1693": {
+   "label": null,
+   "g": 200,
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.48 \"Surmælksprodukter (yoghurt, A-38 og lign.)\" 100/200/300"
+  },
+  "1973": {
+   "label": null,
+   "g": 125,
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.51 \"Ris, kogt\" 75/125/250 (uncooked equivalent ≈ 50 g, factor 2.5)"
+  },
+  "1296": {
+   "label": null,
+   "g": 150,
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.51 \"Pasta, kogt\" 75/150/275 (uncooked ≈ 60 g, factor 2.5)"
+  },
+  "801": {
+   "label": null,
+   "g": 125,
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.51 \"Kartofler, kogte\" 60/125/250 (portion); 1 raw potato mellem 60 g net, p.31"
+  },
+  "1209": {
+   "label": [
+    "1 portion",
+    "1 portion"
+   ],
+   "g": 199,
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.40 \"Pommes frites (uden tilbehør)\" 160; DTU 2024 (Sammensætningen af takeaway-måltider i Danmark – Vægt og portionsstørrelser) Tabel 18 fries in a meal 199 g"
+  },
+  "629": {
+   "label": [
+    "1 portion",
+    "1 portion"
+   ],
+   "g": 30,
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.53 \"Surt\" 10/30/70; DTU p.32 \"Rødkål, konserves\" 15 g/spsk"
+  },
+  "47": {
+   "label": null,
+   "g": 30,
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.49 \"Sild, marineret\" 20/30/60 (1 filet = 60 g, p.25)"
+  },
+  "960": {
+   "label": null,
+   "g": 40,
+   "source": "DTU 2013, Registrerede portionsstørrelser (weighed records 1999+2008, median) p.49 \"Makrel i tomat\" 20/40/100"
+  },
+  "795": {
+   "label": null,
+   "g": 140,
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.22 \"Kylling, brystfilet, rå\" 140 g"
+  },
+  "1658": {
+   "label": null,
+   "g": 100,
+   "source": "DTU 2013 (Mål, vægt og portionsstørrelser på fødevarer) p.25 \"Laks, steak/filet, med skind, rå\" 100 g net; registered p.51 \"Laks\" 100 cooked"
+  }
+ },
+ "notes": "SOURCES. [DTU 2013] Ygil, K.H. (2013) 'Mål, vægt og portionsstørrelser på fødevarer', DTU Fødevareinstituttet, 1st ed., ISBN 978-87-92763-66-2. PDF: https://backend.orbit.dtu.dk/ws/files/54035130/maal_vaegt_portionsstoerrelser_marts_13.pdf (record https://orbit.dtu.dk/en/publications/b7922cd0-f2f0-40bc-b33a-7964a56954d5). Part 1 = weights per piece / dl / spsk (lille/mellem/stor; mellem is the recommended standard; where only two values are printed they are lille/mellem, e.g. 'Croissant 25 55'). Part 2 'Registrerede portionsstørrelser' (p.48-54) = median weighed servings of 438 Danes (1999+2008); page numbers above are the report's printed page numbers. [DTU 2024] Langwagen et al. (2024) 'Sammensætningen af takeaway-måltider i Danmark – Vægt og portionsstørrelser', DTU Fødevareinstituttet: https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2024/sammensaetningen-af-takeaway-maaltider-i-danmark-final.pdf (726 bought meals, 2022; newer than DTU 2013 for burgers/pizza/kebab/sushi/Asian dishes and the same study that produced Frida's takeaway foods 1974-1981). [Sundhedsstyrelsen] genstand definition (12 g alcohol = 33 cl øl / 12 cl vin / 8 cl hedvin / 4 cl spiritus), e.g. https://lex.dk/genstand. CONVENTIONS. Grams are edible weight. Raw Frida items with cooked-only DTU portions were converted with DTU's own cooking-loss % (stated in each source); medister and lamb are left as cooked weight (no loss figure). Liquids: 1 ml ≈ 1 g. 'frida_da'/'frida_en' fields are the exact Frida names (foods.json); 'da'/'en' are suggested friendly display names. 'kcal_per_portion' is a sanity aid only. 'priority': 1 = clearly everyday, 2 = optional (drop these to land at ~79 new entries). All ids were checked: exist in foods.json, have kcal, are not already in everyday.json, no duplicates across both lists. STILL WITHOUT PORTION (no real source found): 597 Kødboller (Frida item is soup meatballs; DTU has no per-ball weight), 272 Tofu, 714 Søde kartofler, 36 Vandmelon (DTU gives only whole-melon 690 g, no slice). NOT IN FRIDA 6.1 (cannot be added without a custom food): frikadelle (only 1632 frikadellesandwich and 597 soup meatballs; DTU portions: pålæg 45 g, hovedret 100 g), æbleskiver (DTU 30 g each, dessert portion 75 g), risalamande, øllebrød (DTU grød/øllebrød portion 200 g), pålægschokolade (DTU 4 g per slice), saltstænger, kagemand (DTU whole 1500 g; nearest Frida is 280 Wienerbrød uspec.), drømmekage (mapped to 281 formkage via kw), hindbærsnitte (mapped to 551 tørkage uspec. – approximate), muffin/donut/pandekager/vafler, caffe latte/cappuccino (DTU: latte 300/450 g, cappuccino 200 g – log as coffee + milk), ostehaps (DTU 18 g; use skiveost), smørrebrød as composite dishes, alcoholic cider, Snickers-type bars. FRIDA NAME MISMATCH: 886 'Kylling, lår, kød og skind, rå' is translated 'drumstick' in Frida but everyday.json calls it 'Chicken thigh'; Danish 'lår' usually = whole leg, so the portion uses DTU whole leg 190 g. EXISTING PORTIONS: 'existing_portion_checks' lists current everyday.json portions that differ from DTU (biggest: popcorn handful 25 g vs DTU 5 g; Marie 7 vs 4; parmesan spsk 15 vs 6; rundstykke 60 vs 45; wine 125 vs 120/150; cooked rice/pasta 200 vs 125/150)."
+}
