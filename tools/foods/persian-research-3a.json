@@ -1,0 +1,699 @@
+[
+ {
+  "slug": "gheymeh-bademjan",
+  "en": "Gheymeh bademjan (split-pea and lamb stew with fried eggplant, stew only)",
+  "fa_latin": "Khoresh gheymeh bademjan",
+  "fa": "قیمه بادمجان",
+  "da": "Gheymeh bademjan – persisk gryderet med gule flækærter, lam og stegt aubergine (kun gryderet)",
+  "per100g": {
+   "kcal": 159,
+   "protein": 7.5,
+   "carbs": 8.7,
+   "fat": 10.7,
+   "fibre": 3.1
+  },
+  "portion": {
+   "g": 225,
+   "label_en": "1 serving (stew only)",
+   "label_da": "1 portion (kun gryderet)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.thedeliciouscrescent.com/khoresh-gheymeh/",
+    "what": "Gheymeh recipe (The Delicious Crescent), 8 servings; the page names the eggplant version (khoresh-e gheymeh bademjan) as the common variation",
+    "values": "Site: 305 kcal, P20, C26, F15, fibre 6 per serving (with potato fries). Used: yellow split peas ~114 g dry, olive oil 6 tbsp (81 g), 2 large onions 300 g, 1¼ lb lamb 567 g, 1 large tomato 182 g, tomato paste 3 tbsp 48 g; the 1 lb potatoes for fries left out"
+   },
+   {
+    "url": "https://www.thedeliciouscrescent.com/khoresh-bademjan-eggplant-stew/",
+    "what": "Same site, khoresh bademjan: eggplant amount per meat",
+    "values": "2 large globe eggplants (peeled, ~900 g) per 1½–2 lb lamb → scaled to 750 g peeled eggplant for 567 g lamb"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central ingredient values per 100 g (SR Legacy bulk CSV; each at https://fdc.nal.usda.gov/food-details/<id>/nutrients)",
+    "values": "split peas raw 172428, olive oil 171413, onion 170000, lamb shoulder raw 172556, tomato 170457, tomato paste 170459, eggplant raw 169228"
+   },
+   {
+    "url": "https://www.thedeliciouscrescent.com/khoresh-gheymeh/",
+    "what": "Cross-check: gheymeh (with fries) already in the app",
+    "values": "gheymeh 187 kcal/100 g incl. fries; without fries ~150-160"
+   }
+  ],
+  "notes": "Atwater 4P+4C+9F+2fib = 167 vs 159 kcal (OK, 5 %). Batch 2894 kcal / 1819 g cooked. Built as: Delicious Crescent gheymeh with the matchstick fries (454 g potato + ¼ cup oil) swapped for 750 g peeled eggplant fried in that same ¼ cup oil (all 6 tbsp oil counted). Cooked-weight assumptions (same as the gheymeh already in the app): split peas ×2.4, lamb ×0.66, onions fried ×0.5, eggplant fried ×0.6, ~260 g sauce left. No published gheymeh-bademjan recipe with amounts was found; eggplant often soaks up much more oil in restaurants, so this can be low for a restaurant bowl. Dried limes not counted (not eaten). Portion = 1/8 of the pot (~227 g).",
+  "note_short": "Stew only – log the rice separately. Less sure: worked out from the gheymeh recipe with fried eggplant instead of fries; restaurant eggplant often holds more oil.",
+  "search_words": [
+   "gheymeh bademjan",
+   "gheymeh bademjoon",
+   "gheimeh bademjan",
+   "qeymeh bademjan",
+   "khoresh gheymeh bademjan",
+   "khoresht gheymeh bademjan",
+   "gheyme bademjan",
+   "eggplant split pea stew",
+   "aubergine split pea stew",
+   "split pea stew eggplant",
+   "قیمه بادمجان",
+   "flækærtegryde aubergine"
+  ]
+ },
+ {
+  "slug": "khoresh-karafs",
+  "en": "Khoresh karafs (celery stew with lamb, parsley and mint, stew only)",
+  "fa_latin": "Khoresh karafs",
+  "fa": "خورش کرفس",
+  "da": "Khoresh karafs – persisk selleri-gryderet med lam, persille og mynte (kun gryderet)",
+  "per100g": {
+   "kcal": 160,
+   "protein": 7.5,
+   "carbs": 4.8,
+   "fat": 12.6,
+   "fibre": 1.8
+  },
+  "portion": {
+   "g": 175,
+   "label_en": "1 serving (stew only)",
+   "label_da": "1 portion (kun gryderet)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.thedeliciouscrescent.com/khoresh-karafs-celery-stew/",
+    "what": "Recipe (The Delicious Crescent), 8 portions; site nutrition per portion",
+    "values": "Site: 235 kcal, P19, C9, F14, fibre 3 per portion. Used: olive oil ⅓ cup 72 g, 2 large onions 300 g, boneless lamb 1⅛ lb 510 g (recipe: 1–1¼ lb boneless), celery 1 lb 454 g, parsley 4 cups chopped 240 g, fresh mint ¾ cup 68 g, lime juice 3 tbsp 45 g; 2 cups water"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central ingredient values per 100 g (SR Legacy bulk CSV; each at https://fdc.nal.usda.gov/food-details/<id>/nutrients)",
+    "values": "olive oil 171413, onion 170000, lamb shoulder raw 172556, celery raw 169988, parsley 170416, spearmint fresh 173475, lime juice 168156"
+   }
+  ],
+  "notes": "Atwater 4P+4C+9F+2fib = 166 vs 160 kcal (OK, 4 %). Batch 2192 kcal / 1371 g cooked (site total 8×235 = 1880 kcal; ours is higher because we count all the oil and use fatty lamb shoulder). Cooked weight is an assumption: lamb ×0.66, onions ×0.5, celery ×0.8, sautéed herbs ×0.5, ~250 g sauce left from 2 cups water → ~171 g per portion. Cup weights from USDA (parsley 60 g/cup chopped, mint 11.4 g per 2 tbsp). An Open Food Facts entry 'Khoresh Karafs' (0011110089670, 69 kcal, 0.4 g protein) was NOT used: far too little protein for a lamb stew (likely a meatless or wrongly entered label).",
+  "note_short": "Stew only – log the rice separately. Calculated from a full recipe with lamb; a beef or chicken version is a bit lighter.",
+  "search_words": [
+   "khoresh karafs",
+   "khoresht karafs",
+   "khoresh-e karafs",
+   "karafs",
+   "karfs",
+   "khoresh karafs",
+   "celery stew",
+   "persian celery stew",
+   "selleri gryderet",
+   "خورش کرفس",
+   "کرفس"
+  ]
+ },
+ {
+  "slug": "kalam-polo",
+  "en": "Kalam polo (Shirazi cabbage rice with small meatballs and herbs, meat included)",
+  "fa_latin": "Kalam polo",
+  "fa": "کلم پلو",
+  "da": "Kalam polo – persisk ris med hvidkål, små kødboller og krydderurter (kød inkluderet)",
+  "per100g": {
+   "kcal": 175,
+   "protein": 5.7,
+   "carbs": 16.7,
+   "fat": 9.5,
+   "fibre": 1.3
+  },
+  "portion": {
+   "g": 350,
+   "label_en": "1 plate (with meatballs)",
+   "label_da": "1 tallerken (med kødboller)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.thedeliciouscrescent.com/kalam-polo-cabbage-rice/",
+    "what": "Recipe (The Delicious Crescent), 6 portions; site nutrition per portion",
+    "values": "Site: 577 kcal, P23, C62, F27, fibre 5 per portion. Used: ground beef 1 lb 454 g (80/20), 1 large onion grated and squeezed ~110 g, olive oil 6 tbsp 81 g, cabbage 1½ lb 680 g, dill 2 cups 18 g, cilantro 1 cup 16 g, basil 1 cup 42 g, chives 1 cup 48 g, basmati 2 cups 370 g, butter 2 tbsp 28 g, yogurt 2 tbsp 30 g"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central ingredient values per 100 g (SR Legacy bulk CSV; each at https://fdc.nal.usda.gov/food-details/<id>/nutrients)",
+    "values": "ground beef 80/20 raw 174036, onion 170000, olive oil 171413, cabbage raw 169975, dill 172233, cilantro 169997, basil 172232, chives 169994, rice raw 169756, butter 173410, whole-milk yogurt 171284"
+   },
+   {
+    "url": "https://persianmama.com/kalam-polo/",
+    "what": "Cross-check (Persian Mama): different version, beef cubes in tomato sauce, cabbage browned in 3 oz butter, potato tahdig; serves 4-5",
+    "values": "Same kind of dish; more butter, so likely somewhat richer (not calculated)"
+   }
+  ],
+  "notes": "Atwater 4P+4C+9F+2fib = 178 vs 175 kcal (OK, 2 %). Batch 3688 kcal / 2106 g cooked (site 6×577 = 3462 kcal). Cooked weight is an assumption: rice ×2.84 (as for chelo already in the app), meatballs ×0.75 (fat stays in the pot), cabbage sautéed ×0.6, herbs ×0.5 → ~351 g per portion. Includes the yogurt tahdig and the meat. Portion = 1/6 of the recipe.",
+  "note_short": "Rice with the meatballs and tahdig included – a whole meal. Calculated from a full recipe.",
+  "search_words": [
+   "kalam polo",
+   "kalam polow",
+   "kalam pulao",
+   "kalam-polo",
+   "shirazi cabbage rice",
+   "cabbage rice",
+   "persian cabbage rice",
+   "kålris",
+   "kål ris",
+   "کلم پلو",
+   "کلم پلو شیرازی"
+  ]
+ },
+ {
+  "slug": "morasa-polo",
+  "en": "Morasa polo / javaher polo (jewelled rice with orange peel, carrot, barberries, nuts and raisins, rice only)",
+  "fa_latin": "Morasa polo",
+  "fa": "مرصع پلو",
+  "da": "Morasa polo – persisk \"juvelris\" med appelsinskal, gulerod, berberis, nødder og rosiner (kun ris)",
+  "per100g": {
+   "kcal": 184,
+   "protein": 2.7,
+   "carbs": 30.4,
+   "fat": 5.9,
+   "fibre": 1.4
+  },
+  "portion": {
+   "g": 280,
+   "label_en": "1 plate (rice only)",
+   "label_da": "1 tallerken (kun ris)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.thedeliciouscrescent.com/jeweled-rice/",
+    "what": "Recipe (The Delicious Crescent), 12 cups; site nutrition per cup (rice only, chicken separate)",
+    "values": "Site: 365 kcal, P5, C60, F12, fibre 2 per cup. Used: barberries ½ cup ~50 g, orange peel 1 cup ~96 g, 2 carrots 122 g, honey ⅓ cup 113 g (~13 g drained off), basmati 3 cups 555 g, olive oil ⅓ cup 72 g, 1 large onion 150 g, butter 2½ tbsp 35 g, almonds ¼ cup 27 g, pistachios ¼ cup 31 g, raisins ½ cup 72 g, yogurt 2 tbsp 30 g"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central ingredient values per 100 g (SR Legacy bulk CSV; each at https://fdc.nal.usda.gov/food-details/<id>/nutrients)",
+    "values": "rice raw 169756, olive oil 171413, butter 173410, onion 170000, orange peel 169103, carrot 170393, honey 169640, almonds 170158, pistachios 170184, raisins 168164, yogurt 171284"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/0746646537035",
+    "what": "Dried barberries label (Golchin), as used in batch 1",
+    "values": "300 kcal, P3.3, C73.3, F0 per 100 g"
+   }
+  ],
+  "notes": "Atwater 4P+4C+9F+2fib = 188 vs 184 kcal (OK, 2 %). Batch 4140 kcal / 2253 g cooked → 1 cup ≈ 188 g ≈ 345 kcal (site says 365 kcal per cup: close). Cooked-weight assumptions: rice ×2.84, fried onion ×0.4. The chicken in the recipe is served on the side and NOT included – log it separately. Portion 280 g = same plate size as chelo in the app (~1½ cups). Shirin polo is the same family (see that entry).",
+  "note_short": "Rice only – the chicken served with it is not included. Calculated from a full recipe; sweet (honey, raisins), so higher in carbs than plain rice.",
+  "search_words": [
+   "morasa polo",
+   "morassa polo",
+   "morasa polow",
+   "javaher polo",
+   "javaher polow",
+   "jewelled rice",
+   "jeweled rice",
+   "persian jeweled rice",
+   "juvelris",
+   "مرصع پلو",
+   "جواهر پلو"
+  ]
+ },
+ {
+  "slug": "shirin-polo",
+  "en": "Shirin polo (sweet rice with candied orange peel, carrot, pistachio, almond and raisins, rice only)",
+  "fa_latin": "Shirin polo",
+  "fa": "شیرین پلو",
+  "da": "Shirin polo – persisk sød ris med kandiseret appelsinskal, gulerod, pistacie, mandler og rosiner (kun ris)",
+  "per100g": {
+   "kcal": 198,
+   "protein": 2.9,
+   "carbs": 30.0,
+   "fat": 7.6,
+   "fibre": 1.5
+  },
+  "portion": {
+   "g": 280,
+   "label_en": "1 plate (rice only)",
+   "label_da": "1 tallerken (kun ris)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://persianmama.com/shirin-polopersian-sweet-rice/",
+    "what": "Recipe (Persian Mama), serves 4-5",
+    "values": "Used: orange + tangerine zest 1 cup ~96 g, sugar ½ cup 100 g (made into syrup, all used on zest/carrots/nuts), 1 medium onion 110 g, butter 3 + 2 tbsp 71 g, match-stick carrots 5 oz 142 g, pistachios ⅓ cup 41 g, slivered almonds ⅓ cup 36 g, raisins ⅓ cup 48 g, basmati 3 cups 555 g"
+   },
+   {
+    "url": "https://persianmama.com/persian-steamed-rice-with-tahdig/",
+    "what": "Persian Mama steamed rice (the shirin polo page links here for rice + tahdig)",
+    "values": "Yogurt/saffron tahdig for 3 cups rice: 3 TBSP vegetable oil (41 g) + 2 TBSP butter (28 g)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central ingredient values per 100 g (SR Legacy bulk CSV; each at https://fdc.nal.usda.gov/food-details/<id>/nutrients)",
+    "values": "rice raw 169756, soybean oil 172370, butter 173410, onion 170000, orange peel 169103, sugar 169655, carrot 170393, almonds 170158, pistachios 170184, raisins 168164"
+   }
+  ],
+  "notes": "Atwater 4P+4C+9F+2fib = 203 vs 198 kcal (OK, 3 %). Batch 4270 kcal / 2159 g cooked. Cooked-weight assumptions: rice ×2.84, fried onion ×0.4, carrots ×0.8, sugar ends as ~80 g syrup. Serves 4-5 per the recipe (~430-540 g each, generous); portion set to 280 g = chelo plate size in the app. Close to the morasa polo entry (184 kcal/100 g); this one has more butter and sugar. Usually eaten with chicken (not included).",
+  "note_short": "Rice only – chicken served with it is not included. Calculated from a full recipe; sweet, so more carbs than plain rice.",
+  "search_words": [
+   "shirin polo",
+   "shirin polow",
+   "shirin pulao",
+   "sweet rice",
+   "persian sweet rice",
+   "orange peel rice",
+   "sød ris",
+   "شیرین پلو"
+  ]
+ },
+ {
+  "slug": "sabzi-polo",
+  "en": "Sabzi polo (herb rice with dill, parsley, cilantro and green onion, rice only)",
+  "fa_latin": "Sabzi polo",
+  "fa": "سبزی پلو",
+  "da": "Sabzi polo – persisk ris med dild, persille, koriander og forårsløg (kun ris)",
+  "per100g": {
+   "kcal": 148,
+   "protein": 2.5,
+   "carbs": 24.5,
+   "fat": 4.3,
+   "fibre": 0.7
+  },
+  "portion": {
+   "g": 280,
+   "label_en": "1 plate (rice only)",
+   "label_da": "1 tallerken (kun ris)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.thedeliciouscrescent.com/sabzi-polo-herb-rice/",
+    "what": "Recipe (The Delicious Crescent), 12 cups; site nutrition per cup (rice only)",
+    "values": "Site: 220 kcal, P4, C39, F5, fibre 1 per cup. Used: basmati 3 cups 555 g, olive oil 4 tbsp 54 g, butter 2 tbsp 28 g, dill 2 cups 18 g, cilantro 2 cups 32 g, parsley 2 cups 120 g, green onions ½ cup 50 g, garlic ~20 g eaten (whole bulb steamed in the rice); optional lavash crust left out"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central ingredient values per 100 g (SR Legacy bulk CSV; each at https://fdc.nal.usda.gov/food-details/<id>/nutrients)",
+    "values": "rice raw 169756, olive oil 171413, butter 173410, dill 172233, cilantro 169997, parsley 170416, scallion 170005, garlic 169230"
+   },
+   {
+    "url": "https://persianmama.com/sabzi-polo-ba-mahi/",
+    "what": "Cross-check (Persian Mama sabzi polo ba mahi, serves 4)",
+    "values": "2 cups basmati with 1 cup dill, ½ cup each tareh, cilantro, parsley; same herb-rice idea (served with grilled salmon there)"
+   }
+  ],
+  "notes": "Atwater 4P+4C+9F+2fib = 148 vs 148 kcal (OK, 0 %). Batch 2808 kcal / 1894 g cooked → 1 cup ≈ 158 g ≈ 234 kcal (site 220/cup: close). Rice ×2.84 as for chelo in the app (chelo: 164 kcal/100 g; sabzi polo is lighter per 100 g because the herbs add weight and the same fat is spread wider). Lavash crust not included (log tahdig separately). For sabzi polo ba mahi, add the fish entry 'mahi sorkh kardeh'.",
+  "note_short": "Herb rice only – log the fish (mahi) or tahdig separately. Calculated from a full recipe.",
+  "search_words": [
+   "sabzi polo",
+   "sabzi polow",
+   "sabzi pulao",
+   "sabzi polo ba mahi",
+   "sabzipolo",
+   "herb rice",
+   "persian herb rice",
+   "dill rice",
+   "urteris",
+   "krydderurteris",
+   "سبزی پلو",
+   "سبزی پلو با ماهی"
+  ]
+ },
+ {
+  "slug": "mahi-sorkh-kardeh",
+  "en": "Mahi sorkh kardeh (pan-fried white fish, lightly floured, the fish for sabzi polo ba mahi)",
+  "fa_latin": "Mahi sorkh kardeh",
+  "fa": "ماهی سرخ کرده",
+  "da": "Mahi sorkh kardeh – stegt hvid fisk, let meleret (fisken til sabzi polo ba mahi)",
+  "per100g": {
+   "kcal": 165,
+   "protein": 20.3,
+   "carbs": 2.9,
+   "fat": 7.4,
+   "fibre": 0.1
+  },
+  "portion": {
+   "g": 150,
+   "label_en": "1 piece of fish",
+   "label_da": "1 stykke fisk"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.thedeliciouscrescent.com/sabzi-polo-herb-rice/",
+    "what": "Fish part of the sabzi polo recipe (The Delicious Crescent), shallow-fry option",
+    "values": "2 lb white fish fillet (bass, haddock, halibut…) 907 g, ¼ cup panko or flour (~31 g), 4 tbsp oil for shallow frying (54 g), turmeric, coriander, salt, pepper, lemon juice"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central ingredient values per 100 g (SR Legacy bulk CSV; each at https://fdc.nal.usda.gov/food-details/<id>/nutrients)",
+    "values": "Atlantic cod raw 171955, wheat flour 168894, olive oil 171413"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/food-details/2706258/nutrients",
+    "what": "Cross-check: USDA FNDDS \"Fish, haddock, fried\" (coated/battered)",
+    "values": "217 kcal, P14.3, C11.7, F12.5 per 100 g – a thicker batter than the Persian light flour dusting, so higher"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/food-details/2706256/nutrients",
+    "what": "Cross-check: USDA FNDDS \"Fish, haddock, grilled\"",
+    "values": "108 kcal, P20.7, F2.8 per 100 g – no coating, little fat"
+   }
+  ],
+  "notes": "Atwater 4P+4C+9F+2fib = 160 vs 165 kcal (OK, 3 %). Batch 1334 kcal / 811 g cooked. All 54 g frying oil counted (some stays in the pan, so this leans high, on purpose); fish loses ~20 % weight when fried. Lands between the USDA grilled (108) and battered-fried (217) haddock, as expected for a light flour coat. Salmon (as in Persian Mama's version) would be higher (~200+ kcal/100 g). Portion 150 g cooked = 1 typical fillet piece (2 lb raw serves ~5-6).",
+  "note_short": "The fried fish only – log the herb rice (sabzi polo) separately. White fish; salmon is richer.",
+  "search_words": [
+   "mahi sorkh kardeh",
+   "mahi",
+   "mahi sorkh shodeh",
+   "mahi sorkhkarde",
+   "fried fish",
+   "persian fried fish",
+   "sabzi polo ba mahi",
+   "sabzi polo mahi",
+   "stegt fisk",
+   "ماهی",
+   "ماهی سرخ کرده",
+   "ماهی سرخ شده"
+  ]
+ },
+ {
+  "slug": "kabab-tabei",
+  "en": "Kabab tabei (pan kebab: minced beef or lamb with grated onion, fried in strips)",
+  "fa_latin": "Kabab tabei",
+  "fa": "کباب تابه‌ای",
+  "da": "Kabab tabei – persisk pandekebab af hakket oksekød/lam med revet løg, stegt i strimler",
+  "per100g": {
+   "kcal": 230,
+   "protein": 18.9,
+   "carbs": 2.2,
+   "fat": 15.7,
+   "fibre": 0.4
+  },
+  "portion": {
+   "g": 140,
+   "label_en": "2 pan kebabs (2 strips)",
+   "label_da": "2 pandekebab (2 strimler)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.thedeliciouscrescent.com/kabab-tabei-pan-kabob/",
+    "what": "Recipe (The Delicious Crescent), 4 servings = 6 strips; site nutrition per 1.5 kabobs",
+    "values": "Site: 216 kcal, P23, C4, F12 per 1.5 kabobs. Used: ground beef 1 lb 454 g, 1 large onion grated + squeezed ~⅔ cup (~100 g), 2 tbsp oil (27 g, \"there will be leftover\" → 14 g counted), spices"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/food-details/171798/nutrients",
+    "what": "USDA SR ground beef 80/20 patty, pan-broiled (the cooked meat)",
+    "values": "246 kcal, P24.0, F15.9 per 100 g; 454 g raw (P 17.17 %) → 324 g cooked (protein kept)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central ingredient values per 100 g (SR Legacy bulk CSV; each at https://fdc.nal.usda.gov/food-details/<id>/nutrients)",
+    "values": "onion 170000, soybean oil 172370, raw 80/20 beef 174036 (for the yield)"
+   }
+  ],
+  "notes": "Atwater 4P+4C+9F+2fib = 226 vs 230 kcal (OK, 2 %). Batch 961 kcal / 418 g cooked → one strip ≈ 70 g (site total 4×216 = 864 kcal: close). Onion ×0.8 when cooked. With 85/15 beef it would be ~10 % lower; with fatty lamb higher. Portion: 2 strips (~140 g), like a 2-skewer kebab plate; the site's serving is 1½ strips (~105 g).",
+  "note_short": "Meat only – log rice or bread and grilled tomato separately. Calculated from a full recipe with 80/20 beef.",
+  "search_words": [
+   "kabab tabei",
+   "kabab tabeh",
+   "kabab tabe ee",
+   "kebab tabei",
+   "kabob tabei",
+   "tabei",
+   "tabeh",
+   "pan kebab",
+   "pan kabob",
+   "persian pan kebab",
+   "pandekebab",
+   "کباب تابه‌ای",
+   "کباب تابه ای",
+   "کباب تابه"
+  ]
+ },
+ {
+  "slug": "kufteh-tabrizi",
+  "en": "Kufteh tabrizi (giant Tabriz meatball of beef, rice, split peas and herbs, stuffed with dried fruit and walnut, with sauce)",
+  "fa_latin": "Koofteh tabrizi",
+  "fa": "کوفته تبریزی",
+  "da": "Kufteh tabrizi – stor persisk kødbolle fra Tabriz med ris, flækærter og urter, fyldt med tørret frugt og valnød, med sovs",
+  "per100g": {
+   "kcal": 197,
+   "protein": 9.4,
+   "carbs": 20.0,
+   "fat": 9.0,
+   "fibre": 2.0
+  },
+  "portion": {
+   "g": 475,
+   "label_en": "1 big meatball with some sauce",
+   "label_da": "1 stor kødbolle med lidt sovs"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://persianmama.com/koofteh-tabrizi/",
+    "what": "Recipe (Persian Mama), six 4-inch koofteh",
+    "values": "Used: ground beef 85 % 2¼ lb 1021 g, yellow split peas ½ cup 98 g, Calrose rice 1 cup 200 g + bulgur ½ cup 70 g (cooked in 1 cup water + 1 TBSP butter), onions ¾ lb 340 g, 2 eggs 100 g, garlic chives 1¼ cup ~60 g, fried onions 2 oz (filling) + 4 oz (sauce) = 170 g, tomato paste 3 TBSP 48 g, barberries ⅓ cup 40 g, 18 walnut halves 36 g, 12 small dried apricots 84 g, dried cherries/cranberries/sour cherries 1 TBSP each per koofteh (~180 g), butter 1 TBSP in sauce; 2¾ cups water"
+   },
+   {
+    "url": "https://persianmama.com/how-to-fry-onions-for-persian-cooking/",
+    "what": "Persian Mama fried onions",
+    "values": "One large onion → 3-4 oz fried onions; her recipes pair 1 medium onion with 3 TBSP oil → ~3 oz fried onions. Modelled as 100 g fried onion = 129 g raw onion + 23.5 g fat (half the oil assumed drained)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central ingredient values per 100 g (SR Legacy bulk CSV; each at https://fdc.nal.usda.gov/food-details/<id>/nutrients)",
+    "values": "ground beef 85/15 raw 171796, split peas 172428, short-grain rice 168931, bulgur 170688, butter 173410, onion 170000, egg 171287, chives 169994, tomato paste 170459, walnuts 170187, dried apricots 173941, dried tart cherries 171708, dried cranberries 171723, soybean oil 172370"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/0746646537035",
+    "what": "Dried barberries label (Golchin)",
+    "values": "300 kcal, C73.3 per 100 g"
+   }
+  ],
+  "notes": "Atwater 4P+4C+9F+2fib = 203 vs 197 kcal (OK, 3 %). Batch 5628 kcal / 2854 g. Cooked weight is an assumption: raw mix ×0.9 after ~1 h simmering (split peas ×2.4, rice/bulgur absorb their cup of water) plus ~300 g thick sauce served with them → ~476 g per koofteh. A 4-inch (10 cm) ball is ~520 ml, so ~450-500 g each is realistic; many people share one. The fried-onion fat is modelled (Less sure). Garnish and the extra 'tilit' bread sauce are not included.",
+  "note_short": "One big stuffed meatball with a little of its sauce. Less sure: the oil in the fried onions is estimated. Bread for tilit not included.",
+  "search_words": [
+   "kufteh tabrizi",
+   "koofteh tabrizi",
+   "kofteh tabrizi",
+   "kufte tabrizi",
+   "koofteh",
+   "kufteh",
+   "kofta tabrizi",
+   "tabriz meatball",
+   "giant meatball",
+   "persian meatball",
+   "stuffed meatball",
+   "kødbolle",
+   "کوفته تبریزی",
+   "کوفته"
+  ]
+ },
+ {
+  "slug": "dami-gojeh",
+  "en": "Dami gojeh (tomato rice with bell pepper and fried onion, no meat)",
+  "fa_latin": "Dami gojeh farangi",
+  "fa": "دمی گوجه",
+  "da": "Dami gojeh – persisk tomatris med peberfrugt og stegte løg (uden kød)",
+  "per100g": {
+   "kcal": 206,
+   "protein": 2.6,
+   "carbs": 23.3,
+   "fat": 11.6,
+   "fibre": 1.6
+  },
+  "portion": {
+   "g": 300,
+   "label_en": "1 plate",
+   "label_da": "1 tallerken"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://persianmama.com/kateh-gojeh-farangi-tomato-rice/",
+    "what": "Recipe (Persian Mama, \"Kateh Gojeh Farangi\"), serves 4-5",
+    "values": "Used: ripe tomatoes 2¼ lb 1020 g, tomato paste 2 TBSP 32 g, vegetable oil 5 + 3 TBSP 109 g, basmati 2 cups 370 g, bell peppers 2 cups sliced ~184 g, fried onions 5 oz 142 g, butter 3 TBSP 43 g; lavash crust left out"
+   },
+   {
+    "url": "https://persianmama.com/how-to-fry-onions-for-persian-cooking/",
+    "what": "Persian Mama fried onions",
+    "values": "Modelled as 100 g fried onion = 129 g raw onion + 23.5 g oil"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central ingredient values per 100 g (SR Legacy bulk CSV; each at https://fdc.nal.usda.gov/food-details/<id>/nutrients)",
+    "values": "tomato 170457, tomato paste 170459, soybean oil 172370, rice raw 169756, green pepper 170427, red pepper 170108, onion 170000, butter 173410"
+   }
+  ],
+  "notes": "Atwater 4P+4C+9F+2fib = 211 vs 206 kcal (OK, 2 %). Batch 3243 kcal / 1578 g cooked. Cooked weight is an assumption: rice ×2.84 (the rice soaks up the tomato juice; the rest of the tomato water boils off, ~6 % tomato solids stay), peppers ×0.8 → ~351 g per person (4-5 servings). Fairly oily (8 TBSP oil + 3 TBSP butter for 2 cups rice). Lavash tahdig not included. Some cooks add minced meat or potato – not in this one.",
+  "note_short": "Tomato rice without meat; the crispy bread/tahdig is not included. Calculated from a full recipe – quite buttery/oily.",
+  "search_words": [
+   "dami gojeh",
+   "dami gojeh farangi",
+   "dami goje",
+   "kateh gojeh",
+   "kateh gojeh farangi",
+   "tomato rice",
+   "persian tomato rice",
+   "tomatris",
+   "دمی گوجه",
+   "دمی گوجه فرنگی",
+   "کته گوجه"
+  ]
+ },
+ {
+  "slug": "jigar",
+  "en": "Jigar (grilled lamb liver skewers)",
+  "fa_latin": "Jigar",
+  "fa": "جگر",
+  "da": "Jigar – grillede lammeleverspyd",
+  "per100g": {
+   "kcal": 220,
+   "protein": 30.57,
+   "carbs": 2.53,
+   "fat": 8.81,
+   "fibre": 0.0
+  },
+  "portion": {
+   "g": 100,
+   "label_en": "2 small skewers (~100 g cooked liver)",
+   "label_da": "2 små spyd (~100 g tilberedt lever)"
+  },
+  "method": "database",
+  "sources": [
+   {
+    "url": "https://fdc.nal.usda.gov/food-details/172532/nutrients",
+    "what": "USDA SR \"Lamb, variety meats and by-products, liver, cooked, braised\" (cooked without added fat)",
+    "values": "220 kcal, P30.57, C2.53, F8.81 per 100 g"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/food-details/172533/nutrients",
+    "what": "Cross-check: USDA SR lamb liver, pan-fried (with fat)",
+    "values": "238 kcal, P25.5, C3.8, F12.7 per 100 g"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/food-details/172614/nutrients",
+    "what": "Cross-check: USDA SR New Zealand lamb liver, soaked and fried",
+    "values": "168 kcal, P25.8, F6.6 per 100 g"
+   }
+  ],
+  "notes": "Atwater 4P+4C+9F+2fib = 212 vs 220 kcal (OK, 4 %). Grilled liver has no USDA entry; braised lamb liver (no added fat) is the closest. Street jigaraki often puts cubes of lamb tail fat (donbeh) between the liver – those are NOT included (each 10 g of tail fat adds ~70-80 kcal). Portion is an estimate (no measured skewer weight found).",
+  "note_short": "Liver only – lamb tail fat (donbeh) pieces on the skewer, bread and onion are not included.",
+  "search_words": [
+   "jigar",
+   "jigar kabab",
+   "jigaraki",
+   "jegar",
+   "jigar sikh",
+   "liver kebab",
+   "lamb liver",
+   "liver skewers",
+   "lammelever",
+   "leverspyd",
+   "جگر",
+   "جگرکی",
+   "کباب جگر"
+  ]
+ },
+ {
+  "slug": "dolmeh-barg",
+  "en": "Dolmeh barg (grape leaves stuffed with minced meat, rice and herbs)",
+  "fa_latin": "Dolmeh barg",
+  "fa": "دلمه برگ",
+  "da": "Dolmeh barg – vinblade fyldt med hakket kød, ris og krydderurter",
+  "per100g": {
+   "kcal": 228,
+   "protein": 8.15,
+   "carbs": 11.3,
+   "fat": 17.03,
+   "fibre": 3.1
+  },
+  "portion": {
+   "g": 160,
+   "label_en": "8 rolls (1 cup)",
+   "label_da": "8 ruller (1 kop)"
+  },
+  "method": "database",
+  "sources": [
+   {
+    "url": "https://fdc.nal.usda.gov/food-details/2706621/nutrients",
+    "what": "USDA FNDDS \"Stuffed grape leaves with beef and rice\" (recipe: grape leaves, ground beef, rice, onion, parsley, olive oil, tomato juice, pine nuts)",
+    "values": "228 kcal, P8.15, C11.3, F17.03, fibre 3.1 per 100 g; 1 roll = 21 g, 1 cup = 162 g"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/food-details/2706659/nutrients",
+    "what": "Cross-check: FNDDS stuffed grape leaves with lamb and rice",
+    "values": "271 kcal, P8.2, C11.9, F21.5 per 100 g"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/food-details/2709064/nutrients",
+    "what": "Cross-check: FNDDS grape leaves stuffed with rice (no meat)",
+    "values": "168 kcal, P2.3, C13.9, F12.0 per 100 g"
+   },
+   {
+    "url": "https://persianmama.com/dolmeh-barg-stuffed-grape-leaves/",
+    "what": "Persian Mama dolmeh barg (Tabriz style)",
+    "values": "Vegetarian version: rice, bulgur, yellow split peas, lots of herbs, fried onion, 2 oz melted butter; number of rolls not given, so not calculated"
+   }
+  ],
+  "notes": "Atwater 4P+4C+9F+2fib = 237 vs 228 kcal (OK, 4 %). No Persian recipe with a roll count was found, so the USDA beef-and-rice version is used. Persian dolmeh barg is similar (meat, rice, split peas, herbs, cooked in oil/butter) and is often finished with a sweet-sour sauce (sugar + lemon/vinegar) that adds a little sugar. Fat is high (17 %) because the leaves are cooked in olive oil. Garlic yogurt on top not included.",
+  "note_short": "Less sure: USDA values for meat-and-rice stuffed grape leaves (close to the Persian dish). Yogurt on top not included.",
+  "search_words": [
+   "dolmeh barg",
+   "dolme barg",
+   "dolmeh",
+   "dolma",
+   "dolmeh-ye barg",
+   "yarpaq dolmasi",
+   "yaprak dolma",
+   "stuffed grape leaves",
+   "stuffed vine leaves",
+   "vine leaves",
+   "fyldte vinblade",
+   "vinblade",
+   "دلمه برگ",
+   "دلمه برگ مو",
+   "دلمه"
+  ]
+ },
+ {
+  "slug": "dolmeh-felfel",
+  "en": "Dolmeh felfel (bell pepper stuffed with minced meat and rice)",
+  "fa_latin": "Dolmeh felfel",
+  "fa": "دلمه فلفل",
+  "da": "Dolmeh felfel – peberfrugt fyldt med hakket kød og ris",
+  "per100g": {
+   "kcal": 178,
+   "protein": 7.83,
+   "carbs": 9.93,
+   "fat": 11.66,
+   "fibre": 0.7
+  },
+  "portion": {
+   "g": 300,
+   "label_en": "1 stuffed pepper",
+   "label_da": "1 fyldt peberfrugt"
+  },
+  "method": "database",
+  "sources": [
+   {
+    "url": "https://fdc.nal.usda.gov/food-details/2709073/nutrients",
+    "what": "USDA FNDDS \"Stuffed pepper, with rice and meat\"",
+    "values": "178 kcal, P7.83, C9.93, F11.66, fibre 0.7 per 100 g; ½ pepper with filling = 149 g"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/food-details/2709074/nutrients",
+    "what": "Cross-check: FNDDS stuffed pepper with rice, meatless",
+    "values": "166 kcal, P3.8, C12.0, F11.3 per 100 g"
+   }
+  ],
+  "notes": "Atwater 4P+4C+9F+2fib = 177 vs 178 kcal (OK, 1 %). No Persian recipe with amounts was found. The USDA recipe (beef, rice, egg, a little cheddar, chili-tomato sauce, oil) is close in type; the Persian filling adds yellow split peas and herbs and usually no cheese, so the result should be similar. Portion: 2 USDA halves = ~300 g = one whole stuffed pepper.",
+  "note_short": "Less sure: USDA values for a meat-and-rice stuffed pepper, not a Persian recipe. Whole pepper incl. filling.",
+  "search_words": [
+   "dolmeh felfel",
+   "dolme felfel",
+   "dolmeh felfel dolmeh",
+   "dolmeh",
+   "stuffed pepper",
+   "stuffed peppers",
+   "stuffed bell pepper",
+   "fyldt peberfrugt",
+   "دلمه فلفل",
+   "دلمه فلفل دلمه ای"
+  ]
+ }
+]

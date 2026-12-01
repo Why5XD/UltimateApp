@@ -135,6 +135,116 @@
 ]
 },
 {
+"id": "mahi-sorkh-kardeh",
+"kind": "kebab",
+"en": "Mahi sorkh kardeh (pan-fried white fish, lightly floured, the fish for sabzi polo ba mahi)",
+"da": "Mahi sorkh kardeh – stegt hvid fisk, let meleret (fisken til sabzi polo ba mahi)",
+"n": {
+"kcal": 165,
+"protein": 20.3,
+"carbs": 2.9,
+"fat": 7.4,
+"fibre": 0.1
+},
+"icon": "fishfillet",
+"kw": "Mahi sorkh kardeh ماهی سرخ کرده mahi sorkh kardeh mahi mahi sorkh shodeh mahi sorkhkarde fried fish persian fried fish sabzi polo ba mahi sabzi polo mahi stegt fisk ماهی ماهی سرخ کرده ماهی سرخ شده persian iransk persisk",
+"portion": {
+"g": 150,
+"en": "1 piece of fish",
+"da": "1 stykke fisk"
+},
+"method": "calculated from recipe",
+"note": "The fried fish only – log the herb rice (sabzi polo) separately. White fish; salmon is richer.",
+"sources": [
+"https://www.thedeliciouscrescent.com/sabzi-polo-herb-rice/",
+"https://fdc.nal.usda.gov/",
+"https://fdc.nal.usda.gov/food-details/2706258/nutrients",
+"https://fdc.nal.usda.gov/food-details/2706256/nutrients"
+]
+},
+{
+"id": "kabab-tabei",
+"kind": "kebab",
+"en": "Kabab tabei (pan kebab: minced beef or lamb with grated onion, fried in strips)",
+"da": "Kabab tabei – persisk pandekebab af hakket oksekød/lam med revet løg, stegt i strimler",
+"n": {
+"kcal": 230,
+"protein": 18.9,
+"carbs": 2.2,
+"fat": 15.7,
+"fibre": 0.4
+},
+"icon": "skewer",
+"kw": "Kabab tabei کباب تابه‌ای kabab tabei kabab tabeh kabab tabe ee kebab tabei kabob tabei tabei tabeh pan kebab pan kabob persian pan kebab pandekebab کباب تابه‌ای کباب تابه ای کباب تابه persian iransk persisk",
+"portion": {
+"g": 140,
+"en": "2 pan kebabs (2 strips)",
+"da": "2 pandekebab (2 strimler)"
+},
+"method": "calculated from recipe",
+"note": "Meat only – log rice or bread and grilled tomato separately. Calculated from a full recipe with 80/20 beef.",
+"sources": [
+"https://www.thedeliciouscrescent.com/kabab-tabei-pan-kabob/",
+"https://fdc.nal.usda.gov/food-details/171798/nutrients",
+"https://fdc.nal.usda.gov/"
+]
+},
+{
+"id": "kufteh-tabrizi",
+"kind": "kebab",
+"en": "Kufteh tabrizi (giant Tabriz meatball of beef, rice, split peas and herbs, stuffed with dried fruit and walnut, with sauce)",
+"da": "Kufteh tabrizi – stor persisk kødbolle fra Tabriz med ris, flækærter og urter, fyldt med tørret frugt og valnød, med sovs",
+"n": {
+"kcal": 197,
+"protein": 9.4,
+"carbs": 20.0,
+"fat": 9.0,
+"fibre": 2.0
+},
+"icon": "meatballs",
+"kw": "Koofteh tabrizi کوفته تبریزی kufteh tabrizi koofteh tabrizi kofteh tabrizi kufte tabrizi koofteh kufteh kofta tabrizi tabriz meatball giant meatball persian meatball stuffed meatball kødbolle کوفته تبریزی کوفته persian iransk persisk",
+"portion": {
+"g": 475,
+"en": "1 big meatball with some sauce",
+"da": "1 stor kødbolle med lidt sovs"
+},
+"method": "calculated from recipe",
+"note": "One big stuffed meatball with a little of its sauce. Less sure: the oil in the fried onions is estimated. Bread for tilit not included.",
+"sources": [
+"https://persianmama.com/koofteh-tabrizi/",
+"https://persianmama.com/how-to-fry-onions-for-persian-cooking/",
+"https://fdc.nal.usda.gov/",
+"https://world.openfoodfacts.org/product/0746646537035"
+]
+},
+{
+"id": "jigar",
+"kind": "kebab",
+"en": "Jigar (grilled lamb liver skewers)",
+"da": "Jigar – grillede lammeleverspyd",
+"n": {
+"kcal": 220,
+"protein": 30.6,
+"carbs": 2.5,
+"fat": 8.8,
+"fibre": 0.0
+},
+"icon": "liver",
+"kw": "Jigar جگر jigar jigar kabab jigaraki jegar jigar sikh liver kebab lamb liver liver skewers lammelever leverspyd جگر جگرکی کباب جگر persian iransk persisk",
+"portion": {
+"g": 100,
+"en": "2 small skewers (~100 g cooked liver)",
+"da": "2 små spyd (~100 g tilberedt lever)"
+},
+"method": "database",
+"note": "Liver only – lamb tail fat (donbeh) pieces on the skewer, bread and onion are not included.",
+"sources": [
+"https://fdc.nal.usda.gov/food-details/172532/nutrients",
+"https://fdc.nal.usda.gov/food-details/172533/nutrients",
+"https://fdc.nal.usda.gov/food-details/172614/nutrients"
+]
+},
+{
 "id": "ghormeh-sabzi",
 "kind": "stew",
 "en": "Ghormeh sabzi (herb stew with meat and kidney beans, stew only)",
@@ -293,6 +403,60 @@
 "note": "Less sure: the amount of broth and fat varies a lot (tail fat not included). Bread not included – log it separately.",
 "sources": [
 "https://www.thedeliciouscrescent.com/abgoosht-meat-potato-soup/",
+"https://fdc.nal.usda.gov/"
+]
+},
+{
+"id": "gheymeh-bademjan",
+"kind": "stew",
+"en": "Gheymeh bademjan (split-pea and lamb stew with fried eggplant, stew only)",
+"da": "Gheymeh bademjan – persisk gryderet med gule flækærter, lam og stegt aubergine (kun gryderet)",
+"n": {
+"kcal": 159,
+"protein": 7.5,
+"carbs": 8.7,
+"fat": 10.7,
+"fibre": 3.1
+},
+"icon": "curry",
+"kw": "Khoresh gheymeh bademjan قیمه بادمجان gheymeh bademjan gheymeh bademjoon gheimeh bademjan qeymeh bademjan khoresh gheymeh bademjan khoresht gheymeh bademjan gheyme bademjan eggplant split pea stew aubergine split pea stew split pea stew eggplant قیمه بادمجان flækærtegryde aubergine persian iransk persisk",
+"portion": {
+"g": 225,
+"en": "1 serving (stew only)",
+"da": "1 portion (kun gryderet)"
+},
+"method": "calculated from recipe",
+"note": "Stew only – log the rice separately. Less sure: worked out from the gheymeh recipe with fried eggplant instead of fries; restaurant eggplant often holds more oil.",
+"sources": [
+"https://www.thedeliciouscrescent.com/khoresh-gheymeh/",
+"https://www.thedeliciouscrescent.com/khoresh-bademjan-eggplant-stew/",
+"https://fdc.nal.usda.gov/",
+"https://www.thedeliciouscrescent.com/khoresh-gheymeh/"
+]
+},
+{
+"id": "khoresh-karafs",
+"kind": "stew",
+"en": "Khoresh karafs (celery stew with lamb, parsley and mint, stew only)",
+"da": "Khoresh karafs – persisk selleri-gryderet med lam, persille og mynte (kun gryderet)",
+"n": {
+"kcal": 160,
+"protein": 7.5,
+"carbs": 4.8,
+"fat": 12.6,
+"fibre": 1.8
+},
+"icon": "curry",
+"kw": "Khoresh karafs خورش کرفس khoresh karafs khoresht karafs khoresh-e karafs karafs karfs khoresh karafs celery stew persian celery stew selleri gryderet خورش کرفس کرفس persian iransk persisk",
+"portion": {
+"g": 175,
+"en": "1 serving (stew only)",
+"da": "1 portion (kun gryderet)"
+},
+"method": "calculated from recipe",
+"note": "Stew only – log the rice separately. Calculated from a full recipe with lamb; a beef or chicken version is a bit lighter.",
+"sources": [
+"https://www.thedeliciouscrescent.com/khoresh-karafs-celery-stew/",
 "https://fdc.nal.usda.gov/"
 ]
 },
@@ -482,6 +646,141 @@
 ]
 },
 {
+"id": "kalam-polo",
+"kind": "rice",
+"en": "Kalam polo (Shirazi cabbage rice with small meatballs and herbs, meat included)",
+"da": "Kalam polo – persisk ris med hvidkål, små kødboller og krydderurter (kød inkluderet)",
+"n": {
+"kcal": 175,
+"protein": 5.7,
+"carbs": 16.7,
+"fat": 9.5,
+"fibre": 1.3
+},
+"icon": "rice",
+"kw": "Kalam polo کلم پلو kalam polo kalam polow kalam pulao kalam-polo shirazi cabbage rice cabbage rice persian cabbage rice kålris kål ris کلم پلو کلم پلو شیرازی persian iransk persisk",
+"portion": {
+"g": 350,
+"en": "1 plate (with meatballs)",
+"da": "1 tallerken (med kødboller)"
+},
+"method": "calculated from recipe",
+"note": "Rice with the meatballs and tahdig included – a whole meal. Calculated from a full recipe.",
+"sources": [
+"https://www.thedeliciouscrescent.com/kalam-polo-cabbage-rice/",
+"https://fdc.nal.usda.gov/",
+"https://persianmama.com/kalam-polo/"
+]
+},
+{
+"id": "morasa-polo",
+"kind": "rice",
+"en": "Morasa polo / javaher polo (jewelled rice with orange peel, carrot, barberries, nuts and raisins, rice only)",
+"da": "Morasa polo – persisk \"juvelris\" med appelsinskal, gulerod, berberis, nødder og rosiner (kun ris)",
+"n": {
+"kcal": 184,
+"protein": 2.7,
+"carbs": 30.4,
+"fat": 5.9,
+"fibre": 1.4
+},
+"icon": "rice",
+"kw": "Morasa polo مرصع پلو morasa polo morassa polo morasa polow javaher polo javaher polow jewelled rice jeweled rice persian jeweled rice juvelris مرصع پلو جواهر پلو persian iransk persisk",
+"portion": {
+"g": 280,
+"en": "1 plate (rice only)",
+"da": "1 tallerken (kun ris)"
+},
+"method": "calculated from recipe",
+"note": "Rice only – the chicken served with it is not included. Calculated from a full recipe; sweet (honey, raisins), so higher in carbs than plain rice.",
+"sources": [
+"https://www.thedeliciouscrescent.com/jeweled-rice/",
+"https://fdc.nal.usda.gov/",
+"https://world.openfoodfacts.org/product/0746646537035"
+]
+},
+{
+"id": "shirin-polo",
+"kind": "rice",
+"en": "Shirin polo (sweet rice with candied orange peel, carrot, pistachio, almond and raisins, rice only)",
+"da": "Shirin polo – persisk sød ris med kandiseret appelsinskal, gulerod, pistacie, mandler og rosiner (kun ris)",
+"n": {
+"kcal": 198,
+"protein": 2.9,
+"carbs": 30.0,
+"fat": 7.6,
+"fibre": 1.5
+},
+"icon": "rice",
+"kw": "Shirin polo شیرین پلو shirin polo shirin polow shirin pulao sweet rice persian sweet rice orange peel rice sød ris شیرین پلو persian iransk persisk",
+"portion": {
+"g": 280,
+"en": "1 plate (rice only)",
+"da": "1 tallerken (kun ris)"
+},
+"method": "calculated from recipe",
+"note": "Rice only – chicken served with it is not included. Calculated from a full recipe; sweet, so more carbs than plain rice.",
+"sources": [
+"https://persianmama.com/shirin-polopersian-sweet-rice/",
+"https://persianmama.com/persian-steamed-rice-with-tahdig/",
+"https://fdc.nal.usda.gov/"
+]
+},
+{
+"id": "sabzi-polo",
+"kind": "rice",
+"en": "Sabzi polo (herb rice with dill, parsley, cilantro and green onion, rice only)",
+"da": "Sabzi polo – persisk ris med dild, persille, koriander og forårsløg (kun ris)",
+"n": {
+"kcal": 148,
+"protein": 2.5,
+"carbs": 24.5,
+"fat": 4.3,
+"fibre": 0.7
+},
+"icon": "rice",
+"kw": "Sabzi polo سبزی پلو sabzi polo sabzi polow sabzi pulao sabzi polo ba mahi sabzipolo herb rice persian herb rice dill rice urteris krydderurteris سبزی پلو سبزی پلو با ماهی persian iransk persisk",
+"portion": {
+"g": 280,
+"en": "1 plate (rice only)",
+"da": "1 tallerken (kun ris)"
+},
+"method": "calculated from recipe",
+"note": "Herb rice only – log the fish (mahi) or tahdig separately. Calculated from a full recipe.",
+"sources": [
+"https://www.thedeliciouscrescent.com/sabzi-polo-herb-rice/",
+"https://fdc.nal.usda.gov/",
+"https://persianmama.com/sabzi-polo-ba-mahi/"
+]
+},
+{
+"id": "dami-gojeh",
+"kind": "rice",
+"en": "Dami gojeh (tomato rice with bell pepper and fried onion, no meat)",
+"da": "Dami gojeh – persisk tomatris med peberfrugt og stegte løg (uden kød)",
+"n": {
+"kcal": 206,
+"protein": 2.6,
+"carbs": 23.3,
+"fat": 11.6,
+"fibre": 1.6
+},
+"icon": "rice",
+"kw": "Dami gojeh farangi دمی گوجه dami gojeh dami gojeh farangi dami goje kateh gojeh kateh gojeh farangi tomato rice persian tomato rice tomatris دمی گوجه دمی گوجه فرنگی کته گوجه persian iransk persisk",
+"portion": {
+"g": 300,
+"en": "1 plate",
+"da": "1 tallerken"
+},
+"method": "calculated from recipe",
+"note": "Tomato rice without meat; the crispy bread/tahdig is not included. Calculated from a full recipe – quite buttery/oily.",
+"sources": [
+"https://persianmama.com/kateh-gojeh-farangi-tomato-rice/",
+"https://persianmama.com/how-to-fry-onions-for-persian-cooking/",
+"https://fdc.nal.usda.gov/"
+]
+},
+{
 "id": "mirza-ghasemi",
 "kind": "side",
 "en": "Mirza ghasemi (smoky eggplant, garlic, tomato and egg)",
@@ -637,6 +936,60 @@
 "sources": [
 "https://www.thedeliciouscrescent.com/chicken-potato-salad-olivieh/",
 "https://fdc.nal.usda.gov/"
+]
+},
+{
+"id": "dolmeh-barg",
+"kind": "side",
+"en": "Dolmeh barg (grape leaves stuffed with minced meat, rice and herbs)",
+"da": "Dolmeh barg – vinblade fyldt med hakket kød, ris og krydderurter",
+"n": {
+"kcal": 228,
+"protein": 8.2,
+"carbs": 11.3,
+"fat": 17.0,
+"fibre": 3.1
+},
+"icon": "springroll",
+"kw": "Dolmeh barg دلمه برگ dolmeh barg dolme barg dolmeh dolma dolmeh-ye barg yarpaq dolmasi yaprak dolma stuffed grape leaves stuffed vine leaves vine leaves fyldte vinblade vinblade دلمه برگ دلمه برگ مو دلمه persian iransk persisk",
+"portion": {
+"g": 160,
+"en": "8 rolls (1 cup)",
+"da": "8 ruller (1 kop)"
+},
+"method": "database",
+"note": "Less sure: USDA values for meat-and-rice stuffed grape leaves (close to the Persian dish). Yogurt on top not included.",
+"sources": [
+"https://fdc.nal.usda.gov/food-details/2706621/nutrients",
+"https://fdc.nal.usda.gov/food-details/2706659/nutrients",
+"https://fdc.nal.usda.gov/food-details/2709064/nutrients",
+"https://persianmama.com/dolmeh-barg-stuffed-grape-leaves/"
+]
+},
+{
+"id": "dolmeh-felfel",
+"kind": "side",
+"en": "Dolmeh felfel (bell pepper stuffed with minced meat and rice)",
+"da": "Dolmeh felfel – peberfrugt fyldt med hakket kød og ris",
+"n": {
+"kcal": 178,
+"protein": 7.8,
+"carbs": 9.9,
+"fat": 11.7,
+"fibre": 0.7
+},
+"icon": "greenpepper",
+"kw": "Dolmeh felfel دلمه فلفل dolmeh felfel dolme felfel dolmeh felfel dolmeh dolmeh stuffed pepper stuffed peppers stuffed bell pepper fyldt peberfrugt دلمه فلفل دلمه فلفل دلمه ای persian iransk persisk",
+"portion": {
+"g": 300,
+"en": "1 stuffed pepper",
+"da": "1 fyldt peberfrugt"
+},
+"method": "database",
+"note": "Less sure: USDA values for a meat-and-rice stuffed pepper, not a Persian recipe. Whole pepper incl. filling.",
+"sources": [
+"https://fdc.nal.usda.gov/food-details/2709073/nutrients",
+"https://fdc.nal.usda.gov/food-details/2709074/nutrients"
 ]
 },
 {
