@@ -126,6 +126,7 @@ export async function loadData() {
   // drawn exercises first, then alphabetical
   list.sort((a, b) => (b.drawings.length > 0) - (a.drawings.length > 0) || a.name.localeCompare(b.name));
   data.exercises = list; data.exById = new Map(list.map(e => [e.id, e]));
+  await loadLangData();
 }
 // The user's own foods (typed in or scanned). Optional fields: brand, barcode, icon (pixel icon name), pack (grams).
 export const customFoodRow = c => ({
@@ -163,14 +164,37 @@ export const searchShop = (q, limit = 30) => searchFoods(q, limit, false, data.s
 export const customExRow = c => ({ id: 'c:' + c.id, name: c.name, primary: c.primary || [], secondary: [], equipment: c.equipment || 'Other', steps: [], tips: [], drawings: [], custom: true, hidden: !!c.deleted });
 
 // Persian UI: Persian dishes in Persian script; all other foods in English (the food databases have no Persian names)
-export const foodName = f => (lang() === 'fa' && f.fa ? f.fa : settings.lang === 'da' ? f.niceDa || f.da : f.niceEn || f.en);
-// Second line under a name: the other language for database foods; nothing for everyday foods.
-export const foodAlt = f => (lang() === 'fa' && f.fa ? (f.niceEn || f.en).replace(/ \(.*\)$/, '') : f.niceEn || f.da === f.en ? '' : settings.lang === 'da' ? f.en : f.da);
+// Translated data for the chosen language (0.17.0): exercise names + how-to steps (data/i18n/exercises-<lang>.json:
+// {id: {n, s: [steps], t: [tips]}}) and Persian food names (data/i18n/foods-fa.json: {key: name}). The English name stays
+// in nameEn and in the search text, so searching works in both languages.
+async function loadLangData() {
+  const code = lang();
+  if (code === 'en') return;
+  const ex = await getJson(`data/i18n/exercises-${code}.json`, {});
+  for (const e of data.exercises) {
+    const x = ex[e.id.replace(/^[dx]:/, '')] || ex[e.id];
+    if (!x) continue;
+    e.nameEn = e.name;
+    if (x.n) e.name = x.n;
+    if (Array.isArray(x.s) && x.s.length === (e.steps || []).length) e.steps = x.s;
+    if (Array.isArray(x.t) && x.t.length === (e.tips || []).length) e.tips = x.t;
+  }
+  if (code === 'fa') {
+    const names = await getJson('data/i18n/foods-fa.json', {});
+    for (const f of data.foods) { const n = names[f.key]; if (n && !f.fa) { f.fa = n; f.s += ' | ' + n.toLowerCase(); } }
+  }
+}
+// One language for everything (0.17.0, owner: no separate food-names setting): Danish → Danish names, Persian → Persian names
+// (data/i18n/foods-fa.json + Persian dishes; English when a food has none yet), English → English.
+export const foodName = f => (lang() === 'fa' ? f.fa || f.niceEn || f.en : lang() === 'da' ? f.niceDa || f.da || f.en : f.niceEn || f.en);
+// Second line under a name: nothing (the whole app is in one language now)
+export const foodAlt = () => '';
 // The exact food in the Danish food database, shown so it is clear where the numbers come from.
-export const fridaName = f => (f.custom ? t('Your own food') : f.persian ? (f.method === 'calculated from recipe' ? t('Persian dish · calculated from a traditional recipe') : t('Persian dish · from published nutrition data')) : f.shop ? t('Open Food Facts (check against the label)') : f.takeaway ? (f.brand ? t('{brand} (official values)', { brand: f.brand }) : t('DTU, weighed Danish takeaway (2024)')) : settings.lang === 'da' ? f.da : f.en);
+export const fridaName = f => (f.custom ? t('Your own food') : f.persian ? (f.method === 'calculated from recipe' ? t('Persian dish · calculated from a traditional recipe') : t('Persian dish · from published nutrition data')) : f.shop ? t('Open Food Facts (check against the label)') : f.takeaway ? (f.brand ? t('{brand} (official values)', { brand: f.brand }) : t('DTU, weighed Danish takeaway (2024)')) : lang() === 'da' ? f.da : lang() === 'fa' ? f.fa || f.en : f.en);
 // Amount as people say it: "1.5 portions" for per-portion foods (grams = portions × 100), else grams.
 export const amountText = (f, grams) => (f && f.unit === 'quick' ? t('quick add') : f && (f.perPortion || f.unit === 'portion') ? tn(grams === 100 ? 1 : 2, '{n} portion', '{n} portions', { n: fmt(grams / 100, 1) }) : t('{n} g', { n: fmt(grams) }));
-export const portionLabel = f => (!f.portion ? '' : f.perPortion ? (settings.lang === 'da' ? f.portion.da : f.portion.en) : f.portion.g ? t('{label} ({n} g)', { label: settings.lang === 'da' ? f.portion.da : f.portion.en, n: fmt(f.portion.g, 1) }) : '');
+export const portionText = p => (!p ? '' : lang() === 'da' ? p.da || p.en : t(p.en)); // Persian: data/i18n/fa.json has the portion words
+export const portionLabel = f => (!f.portion ? '' : f.perPortion ? portionText(f.portion) : f.portion.g ? t('{label} ({n} g)', { label: portionText(f.portion), n: fmt(f.portion.g, 1) }) : '');
 
 // Food search. Whole-word matches beat partial ones ("cola" should not find "chocolate"),
 // and foods whose name starts with the search word come first.
@@ -232,8 +256,8 @@ export function searchExercises(q, part, equip, limit = 80) {
     if (e.hidden) continue;
     if (want && !e.primary.some(m => want.includes(m))) continue;
     if (equip && equip !== 'All' && e.equipment !== equip) continue;
-    const n = e.name.toLowerCase();
-    if (!toks.every(t => n.includes(t))) continue;
+    const n = e.name.toLowerCase(), ne = (e.nameEn || '').toLowerCase(); // translated name or the English one
+    if (!toks.every(t => n.includes(t) || ne.includes(t))) continue;
     out.push(e);
   }
   if (toks.length) {

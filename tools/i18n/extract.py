@@ -18,6 +18,8 @@ for fn in glob.glob(os.path.join(ROOT, 'js', '*.js')):
     for m in pat_tn.finditer(src): keys.update([unesc(m.group(1)), unesc(m.group(2))])
 dyn = os.path.join(ROOT, 'tools', 'i18n', 'dynamic.json')
 if os.path.exists(dyn): keys.update(json.load(open(dyn, encoding='utf-8')))
+wk = os.path.join(ROOT, 'tools', 'i18n', 'widget-keys.json')  # texts of the Android widgets (sent in the snapshot)
+if os.path.exists(wk): keys.update(json.load(open(wk, encoding='utf-8')))
 # food categories (shown with t() in the Persian UI; Danish has its own names in everyday.json)
 ev = json.load(open(os.path.join(ROOT, 'data', 'foods', 'everyday.json'), encoding='utf-8'))
 keys.update(c['en'] for c in ev.get('categories', []))

@@ -11,12 +11,14 @@ export const native = typeof window !== 'undefined' && window.LifeStyleNative ? 
 // 3 = water & supplements widget, 4 = widget fixes (taps confirmed one by one, midnight refresh),
 // 5 = widget sizes (1x1 calories / weight, 2x2 water, 1x4 quick buttons) + 1x1 Food widget, 6 = weight widget "since last",
 // 7 = automatic weekly backup (saveAutoBackup).
-export const NATIVE_LATEST = 7;
+export const NATIVE_LATEST = 8; // 8 = widgets in the app's language (snapshot L + locale)
 export const nativeVersion = () => { try { return native && native.version ? native.version() : 0; } catch { return 0; } };
 // Opens in the phone's browser even from app version 1 (which can't download files itself).
 export const APK_URL = 'https://github.com/Why5XD/UltimateApp/raw/main/download/LifeStyle.apk';
 
 // The numbers the widgets show (read by android/src/.../Widgets.java — keep the field names in sync).
+// Every fixed text the Android widgets show (Widgets.java tr("...")); translated in data/i18n like the app's own texts.
+const WIDGET_TEXTS = ["Calories left", "open the app", "left", "kcal left", "over", "kcal over", "Macros today", "Protein", "Carbs", "Fat", "{cur} / {goal} g", "{eaten} of {goal} kcal", "Open the app once to start", "Workout", "Food", "Weigh in", "Last meal", "Start", "No routine yet", "Make one in the app and it shows up here", "Open Train", "Tap to weigh in", "4 weeks", "since last", "today ✓", "Weighed today", "Calories · avg {n}", "Calories / day", "Last 7 days", "Training", "{n} workout", "{n} workouts", "{kg} kg lifted", "Done", "Tap", "All done today ✨", "Water & supplements", "Tap to set up water & supplements", "Switch on water, creatine or vitamins in the app (Settings → Water & supplements)"];
 export async function widgetSnapshot() {
   const td = today();
   const tot = sumNutrients(await db.by('foodLog', 'date', td));
@@ -59,6 +61,8 @@ export async function widgetSnapshot() {
 
   return {
     date: td,
+    // app 1.7+: the widgets show these texts (English key → this language) and format numbers with this locale
+    locale: locale(), L: Object.fromEntries(WIDGET_TEXTS.map(k => [k, t(k)])),
     habits,
     kcal: { eaten: r(tot.kcal), goal: settings.kcal + (await dayBonus(td)).bonus }, // + half of what activities burned
     macros: { p: [r(tot.protein), settings.protein], c: [r(tot.carbs), settings.carbs], f: [r(tot.fat), settings.fat] },

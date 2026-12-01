@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="w_calories">Kalorier tilbage</string>
+    <string name="w_macros">Makroer i dag</string>
+    <string name="w_quick">Hurtigknapper</string>
+    <string name="w_next">Næste træningspas</string>
+    <string name="w_weight">Kropsvægt</string>
+    <string name="w_week">Sidste 7 dage</string>
+    <string name="w_habits">Vand &amp; kosttilskud</string>
+    <string name="d_habits">Tryk for et glas vand, eller sæt flueben ved kreatin og vitaminer</string>
+    <string name="w_food">Mad</string>
+    <string name="d_food">Tryk for at tilføje mad</string>
+    <string name="d_calories">Hvor mange kalorier du har tilbage i dag</string>
+    <string name="d_macros">Protein, kulhydrat og fedt i forhold til dine mål</string>
+    <string name="d_quick">Tilføj mad, vej dig, start dit næste træningspas, log dit sidste måltid igen</string>
+    <string name="d_next">Dit næste program med en startknap</string>
+    <string name="d_weight">Seneste vægt og din tendens over 4 uger</string>
+    <string name="d_week">Kalorier pr. dag og træningsdage, de sidste 7 dage</string>
+</resources>

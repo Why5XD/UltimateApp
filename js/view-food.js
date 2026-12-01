@@ -1,6 +1,6 @@
 // Food screen: daily calorie + macro tracking, food search, vitamins and minerals.
 import { h, add, db, fmt, num, today, addDays, niceDate, settings, sumNutrients, entryNutrients } from './core.js';
-import { data, searchFoods, searchShop, loadShop, foodName, foodAlt, fridaName, portionLabel, foodIconUrl, amountText, findByBarcode } from './data.js';
+import { data, searchFoods, searchShop, loadShop, foodName, foodAlt, fridaName, portionLabel, portionText, foodIconUrl, amountText, findByBarcode } from './data.js';
 import { sheet, bar, field, numInput, toast, header, ring, confirmBox } from './ui.js';
 import { refresh, state, openSettings } from './app.js';
 import { scanFood, foodForm, editOwnFood } from './scan.js';
@@ -138,7 +138,7 @@ async function recentFoods() {
 }
 
 function searchSheet(meal, date) {
-  const da = settings.lang === 'da';
+  const da = lang() === 'da';
   let redrawList = null; // the list below shows "Copy yesterday's <meal>": redraw when the meal changes
   const mealSel = h('select', { class: 'meal-select', 'aria-label': t('Meal'), onchange: e => { meal = e.target.value; redrawList && redrawList(); } }, MEALS.map(m => h('option', { value: m, selected: m === meal }, t(m))));
   sheet(h('span', { class: 'addto' }, t('Add to') + ' ', mealSel), async (b, close) => {
@@ -282,7 +282,7 @@ function amountSheet({ food, entry, meal, date, grams, after, redraw }) {
         // shop products come from volunteers: if the label says something else, save a corrected copy (found first next time)
         f.shop && !entry ? h('button', { class: 'link small', onclick: () => { close(); const back = row => { redraw && redraw(); if (row) amountSheet({ food: row, meal, date, after, redraw }); }; const mine = findByBarcode(f.barcode); if (mine) return editOwnFood(mine, back); /* already corrected once: change that copy */ foodForm({ start: { name: f.en, brand: f.brand, per100g: { ...f.n }, pack: f.pack }, barcode: f.barcode, note: t('Fix any number that differs from the label (per 100 g), then save. Next time this barcode is scanned, your version is used.') }, back); } }, t('Numbers wrong? Save my own copy ›')) : null)),
       field(pp ? t('Amount (portions)') : t('Amount (grams)'), g),
-      pp ? h('div', { class: 'chips' }, [[0.5, t('½ portion')], [1, (settings.lang === 'da' ? f.portion?.da : f.portion?.en) || t('1 portion')], [1.5, t('1½ portions')], [2, t('2 portions')], [3, t('3 portions')]].map(([v, l]) => h('button', { class: 'chip' + (v === start / 100 ? ' on' : ''), onclick: () => { g.value = v; upd(); } }, l))) :
+      pp ? h('div', { class: 'chips' }, [[0.5, t('½ portion')], [1, portionText(f.portion) || t('1 portion')], [1.5, t('1½ portions')], [2, t('2 portions')], [3, t('3 portions')]].map(([v, l]) => h('button', { class: 'chip' + (v === start / 100 ? ' on' : ''), onclick: () => { g.value = v; upd(); } }, l))) :
       h('div', { class: 'chips' }, f.portion && f.portion.g ? h('button', { class: 'chip on', onclick: () => { g.value = f.portion.g; upd(); } }, portionLabel(f)) : null,
         f.pack ? [[0.5, t('½ package')], [1, t('1 package')]].map(([k, label]) => h('button', { class: 'chip on', onclick: () => { g.value = Math.round(f.pack * k); upd(); } }, t('{label} ({n} g)', { label, n: fmt(f.pack * k) }))) : null,
         [50, 100, 150, 200, 250, 500].map(v => h('button', { class: 'chip', onclick: () => { g.value = v; upd(); } }, t('{n} g', { n: v })))),

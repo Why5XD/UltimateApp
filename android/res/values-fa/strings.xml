@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="w_calories">کالری باقی‌مانده</string>
+    <string name="w_macros">درشت‌مغذی‌های امروز</string>
+    <string name="w_quick">دکمه‌های سریع</string>
+    <string name="w_next">تمرین بعدی</string>
+    <string name="w_weight">وزن بدن</string>
+    <string name="w_week">۷ روز گذشته</string>
+    <string name="w_habits">آب و مکمل‌ها</string>
+    <string name="d_habits">برای یک لیوان آب بزنید، یا کراتین و ویتامین را تیک بزنید</string>
+    <string name="w_food">غذا</string>
+    <string name="d_food">برای افزودن غذا بزنید</string>
+    <string name="d_calories">چقدر کالری برای امروز باقی مانده</string>
+    <string name="d_macros">پروتئین، کربوهیدرات و چربی در برابر هدف‌هایتان</string>
+    <string name="d_quick">افزودن غذا، وزن‌کشی، شروع تمرین بعدی، ثبت دوباره‌ی آخرین وعده</string>
+    <string name="d_next">برنامه‌ی بعدی شما با دکمه‌ی شروع</string>
+    <string name="d_weight">آخرین وزن و روند ۴ هفته‌ی شما</string>
+    <string name="d_week">کالری روزانه و روزهای تمرین در ۷ روز گذشته</string>
+</resources>

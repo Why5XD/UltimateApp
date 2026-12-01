@@ -3,6 +3,6 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent"
     android:orientation="vertical" android:gravity="center" android:background="@drawable/w_bg" android:padding="4dp">
     <ImageView android:layout_width="36dp" android:layout_height="36dp" android:src="@drawable/h_food" android:scaleType="fitCenter" android:contentDescription="Add food" />
-    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Food" android:layout_marginTop="2dp"
+    <TextView android:id="@+id/L_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Food" android:layout_marginTop="2dp"
         android:textColor="@color/w_ink" android:textSize="12sp" android:textStyle="bold" android:maxLines="1" />
 </LinearLayout>

@@ -13,7 +13,6 @@ export async function settingsView(root) {
   const persisted = navigator.storage && navigator.storage.persisted ? await navigator.storage.persisted() : false;
   const MAX = { kcal: 10000, protein: 1000, carbs: 1500, fat: 1000, rest: 900 };
   const mk = key => numInput(settings[key], { onchange: async e => { const v = Math.round(num(e.target.value)); if (v > 0 && v <= (MAX[key] || 10000)) { await saveSettings({ [key]: v }); e.target.value = v; toast(t('Saved')); } else { e.target.value = settings[key]; toast(t('Use a number from 1 to {max}', { max: String(MAX[key] || 10000) }), 'warn'); } } }); // plain numbers in the box
-  const lang = h('select', { onchange: async e => { await saveSettings({ lang: e.target.value }); toast(t('Saved')); } }, [['en', 'English'], ['da', 'Dansk']].map(([v, l]) => h('option', { value: v, selected: settings.lang === v }, l)));
   const rare = h('input', { type: 'checkbox', checked: settings.showRare, onchange: async e => { await saveSettings({ showRare: e.target.checked }); } });
   const file = h('input', { type: 'file', accept: 'application/json,.json', hidden: true, onchange: async e => {
     const f = e.target.files[0]; if (!f) return;
@@ -27,7 +26,7 @@ export async function settingsView(root) {
   } });
   // App language (0.16.0): the three names are written in their own language, never translated
   const uiSeg = h('div', { class: 'seg', role: 'group', 'aria-label': t('Language') }, LANGS.map(([code, label]) => h('button', { class: settings.ui === code ? 'on' : '', 'aria-pressed': settings.ui === code ? 'true' : 'false', lang: code,
-    onclick: async () => { await saveSettings({ ui: code, ...(code === 'da' ? { lang: 'da' } : code === 'en' ? { lang: 'en' } : {}) }); await setLang(code); refresh(); } }, label)));
+    onclick: async () => { if (settings.ui === code) return; await saveSettings({ ui: code, lang: code === 'da' ? 'da' : 'en' }); location.reload(); } }, label))); // reload: every list (foods, exercises) in the new language
   const pick = (key, v, label) => h('button', { class: settings[key] === v ? 'on' : '', 'aria-pressed': settings[key] === v ? 'true' : 'false', onclick: async () => { await saveSettings({ [key]: v }); applyTheme(); refresh(); } }, label);
 
   add(root,
@@ -47,7 +46,7 @@ export async function settingsView(root) {
       h('button', { class: 'link', onclick: () => habitsSheet() }, t('Choose what to track ›'))),
     card(t('Preferences'), null,
       h('div', { class: 'field' }, h('span', {}, t('Language')), uiSeg),
-      field(t('Rest timer between sets (seconds)'), mk('rest')), field(t('Food names'), lang),
+      field(t('Rest timer between sets (seconds)'), mk('rest')),
       h('label', { class: 'check-row' }, rare, h('span', {}, t('Also show unusual foods (offal, game, baby food…)')))),
     card(t('Your data'), null,
       h('p', { class: 'muted' }, t('Everything you log is stored only on this phone. App updates never touch it. Save a backup file now and then in case the phone is lost or the browser data is cleared.')),
