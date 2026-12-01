@@ -531,3 +531,12 @@ body.has-running #view { padding-bottom: calc(150px + env(safe-area-inset-bottom
 .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .px.ph.star { display: grid; place-items: center; color: #e8a33a; font-size: 22px; background: var(--chip); }
 .pill-added { font-size: 13.5px; color: var(--good); font-weight: 600; margin-top: 2px; }
+/* 0.14.0: calorie coach + weekly report */
+.coach-due { outline: 2px solid var(--acc); }
+.coach-due .lead { font-size: 18px; font-weight: 700; margin: 4px 0 6px; }
+.week-report .wr-row { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid var(--line); font-size: 15px; }
+.week-report .wr-row b { text-align: right; font-weight: 650; }
+.week-report .tip { margin-top: 10px; background: var(--acc-soft); border-radius: 12px; padding: 10px 12px; font-size: 14.5px; }
+.good-text { color: var(--good); } .warn-text { color: var(--warn); }
+.trend-line { margin-top: 6px; } .trend-line .forecast { color: var(--ink); font-weight: 600; margin-top: 2px; }
+.seg.col { flex-direction: column; } .seg.col button { min-height: 44px; }

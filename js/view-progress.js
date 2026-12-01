@@ -7,6 +7,7 @@ import { refresh, openSettings, go, state } from './app.js';
 import { sportIcon, activityLabel, loadSportIcons, dayBonus } from './activity.js';
 import { exerciseSheet } from './view-train.js';
 import { habitsMini } from './habits.js';
+import { coachCard, weeklyReportCard, trendSeries, forecastLine, coachSettings } from './coach.js';
 
 // This week, Monday to Sunday (owner, 0.9.2: Monday always on the left; the week fills up day by day).
 const thisWeek = () => { const t = today(), mon = addDays(t, -((parseIso(t).getDay() + 6) % 7)); return [0, 1, 2, 3, 4, 5, 6].map(i => addDays(mon, i)); };
@@ -24,6 +25,9 @@ export async function progressView(root) {
   const weekW = workouts.filter(w => w.date >= week[0] && w.date <= week[6]);
 
   add(root, header('Progress', longDate(), { gear: openSettings }));
+  // weekly report (last Monday-Sunday, until hidden) + calorie coach (0.14.0)
+  const wr = await weeklyReportCard(); if (wr) add(root, wr);
+  if (settings.onboarded) add(root, await coachCard());
 
   // ----- body weight
   const last = weights[weights.length - 1];
@@ -36,6 +40,9 @@ export async function progressView(root) {
       change !== null && Math.abs(change) >= 0.05 ? h('div', { class: 'delta ' + (change < 0 ? 'down' : 'up') }, `${change < 0 ? '▼' : '▲'} ${fmt(Math.abs(change), 1)} kg`) : null)
       : h('p', { class: 'muted' }, 'Weigh yourself to start your trend line. Mornings, before breakfast, give the steadiest numbers.'),
     spark((recent.length > 1 ? recent : weights.slice(-12)).map(w => w.kg)),
+    // smoothed trend (what the coach uses) + "on track to reach X kg around <date>"
+    (() => { const ser = trendSeries(weights); if (weights.length < 3 || !ser.length) return null; const tr = ser[ser.length - 1].trend, fl = forecastLine(weights, coachSettings().goalKg);
+      return h('div', { class: 'muted small trend-line' }, `Trend ${kg1(tr)} kg (smoothed, so one heavy day doesn't fool you).`, fl ? h('div', { class: 'forecast' }, fl) : null); })(),
     h('div', { class: 'row gap' },
       h('button', { class: 'btn soft grow', onclick: () => weighSheet() }, weights.some(w => w.date === t) ? 'Update today' : '+ Weigh in'),
       weights.length ? h('button', { class: 'btn ghost', onclick: () => weightList() }, 'History') : null)));

@@ -153,6 +153,18 @@ phone's data is tied to the web address and database name, so never rename those
   kabab torsh nutrition box, a Persian site's mast-o-musir (0 g fat). STILL TO DO: gaz, poolaki, pashmak, masghati,
   lavashak, sweet ajil, sharbat khakshir, estamboli polo (meat version), khoresh aloo esfenaj, halim bademjan, kabab digi,
   kaleh pacheh.
+- **Calorie coach + weekly report, 0.14.0 (`js/coach.js`):** real burn = average intake on fully logged days (≥ 800 kcal)
+  over the last 21 days − best-fit weight slope (least squares through the window's weigh-ins, `fitLine`) × 7700 kcal/kg;
+  needs ≥ 10 logged days + ≥ 3 weigh-ins spanning ≥ 10 days (else a "learning" card says what is missing). Clamped
+  1200-5000. Suggested goal = burn + pace × 7700 / 7 − average workout bonus (the app already adds half of burned kcal on
+  workout days), ≥ 1200, loss ≤ 1 % body weight a week. Weekly check-in card (highlighted) when a new Monday started and the
+  suggestion differs ≥ 50 kcal: "Use X" (sets kcal; protein kept, fat 25 %, rest carbs) or "Keep" (asks next week).
+  `settings.coach` {pace, goalKg, burn, checked (Monday), hidden (Monday of hidden report)}; coach sheet (pace chips + goal
+  weight 30-300) from the card or Settings → Daily goals. Body weight card: smoothed trend (EMA 10 %/day, display only;
+  it lags ~10 days, so never used for maths) + "On track to reach X kg around <date>" (fitLine over 28 days). Weekly report
+  card on Progress (last Mon-Sun until "Hide"): avg kcal + protein on logged days vs goal, days logged, weight pace
+  (fitLine over that week + 2 before), workouts/activities/kg lifted, best lift (biggest e1RM gain vs before, ★ new best),
+  water-goal days, one rule-based tip (`tipFor`). Test t38 (24 seeded days: burn ≈ 2,500).
 - **Vitamins & minerals for Persian + takeaway dishes, 0.13.1 (owner: "calculate the vitamins of the things that do not
   have vitamins... find what the Persians are made of"):** `tools/foods/persian-micros-A.json` (batches 1-2) and `-B.json`
   (3a/3b/3c/4), merged by persian.py (`setdefault`: macros are never changed; `microNote` shown in the dish's Sources
@@ -317,7 +329,7 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.13.1)
+## The app (version 0.14.0)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.

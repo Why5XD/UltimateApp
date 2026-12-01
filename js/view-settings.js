@@ -1,4 +1,5 @@
 // Settings (opened with the gear on any screen): appearance, goals, preferences, backup, about.
+import { coachSheet } from './coach.js';
 import { h, add, db, num, today, settings, saveSettings, APP_VERSION, BACKUP_APPS } from './core.js';
 import { data } from './data.js';
 import { sheet, field, numInput, toast, confirmBox, header, card } from './ui.js';
@@ -35,7 +36,8 @@ export async function settingsView(root) {
       h('p', { class: 'muted small' }, "The phone's own button bar at the very bottom follows your phone's dark mode setting, not this one.")),
     card('Daily goals', null,
       h('div', { class: 'grid2' }, field('Calories (kcal)', mk('kcal')), field('Protein (g)', mk('protein')), field('Carbs (g)', mk('carbs')), field('Fat (g)', mk('fat'))),
-      h('button', { class: 'link', onclick: async () => { await onboarding(); refresh(); } }, 'Work out my goals from age, height and weight ›')),
+      h('button', { class: 'link', onclick: async () => { await onboarding(); refresh(); } }, 'Work out my goals from age, height and weight ›'),
+      h('button', { class: 'link', onclick: () => coachSheet() }, 'Calorie coach: pace and goal weight ›')),
     card('Water & supplements', null,
       h('p', { class: 'muted small' }, activeHabits().length ? 'Tracking: ' + activeHabits().map(x => x.name).join(', ') + '.' : 'Count glasses of water, tick off creatine and vitamins, or add your own.'),
       h('button', { class: 'link', onclick: () => habitsSheet() }, 'Choose what to track ›')),
