@@ -97,6 +97,18 @@ phone's data is tied to the web address and database name, so never rename those
   - Portions: `tools/foods/everyday-dtu.json` (DTU "Mål, vægt og portionsstørrelser" 2013 + DTU takeaway 2024 +
     Sundhedsstyrelsen "genstand", source per row) merged by everyday.py: 95 missing portions, 56 corrected, 98 new
     everyday foods (bakery, sweets, chips, cold cuts, sausage stand, drinks). Everyday list now 365 + 94 takeaway.
+- **Persian food, 0.12.0 (owner: "very important to me"; popular dishes, real calories, good sources):**
+  `tools/foods/persian-research.json` (16 dishes: ghormeh sabzi, kabab koobideh/barg, joojeh, chelo, chelo kabab plate,
+  mirza ghasemi = the eggplant + egg dish, fesenjan, gheymeh, kuku sabzi, zereshk polo ba morgh, tahdig, ash reshteh,
+  mast-o-khiar, salad shirazi, doogh; per dish: sources, notes, spelling variants, Persian script, short plain note)
+  → `tools/foods/persian.py` (Atwater check, stops on a mismatch) → `data/foods/persian.json`, keys `pe:<slug>`.
+  No lab-measured kcal exist for these dishes: values are calculated from full recipes (The Delicious Crescent) with USDA
+  FoodData Central ingredients, cross-checked against Mohammadi-Nasrabadi et al. 2021 (Food Sci Nutr, Tehran restaurant
+  plates: fat % + plate weight) and Sadaf can labels. Kabab barg and tahdig are "less sure" (said in their note).
+  Kashk-e bademjan and breads are not in yet (no recipe with amounts could be opened). Add food has a 4th tab "Persian"
+  (Recent | My foods | Persian | Browse) + Browse category "Persian food"; a dish's amount sheet has "Where these numbers
+  come from ›" (note + source links). Pixel icons `skewer` + `joojeh` (tools/food-icons/icons_more.py). Search now
+  splits on any non-letter (Unicode), so typing قورمه works.
 - **Small fixes 0.11.1 (owner said yes to the bug-check leftovers):** every delete asks first (`confirmBox`: weigh-in,
   food entry, routine, workout, activity, own food, own exercise). Week charts on Progress are full width, one under the
   other (day buttons ~40 px wide x 52+ px tall at 360 px; side by side they were ~15 px wide). Own exercises: the info sheet
@@ -223,7 +235,7 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.11.1)
+## The app (version 0.12.0)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.

@@ -5398,6 +5398,48 @@
         ".....kkkk.......",
         "................"
       ]
+    },
+    "skewer": {
+      "palette": {"b": "#9a5a2e", "h": "#c98a52", "d": "#5a3014", "s": "#c4ccd8", "w": "#ffffff", "n": "#6b4a2a", "r": "#e5393f", "o": "#ff9a8a", "g": "#5cc24a", "k": "#3f2a0c"},
+      "rows": [
+        "................",
+        "................",
+        "................",
+        "................",
+        "....k.kk.kk.k...",
+        "...khkhhkhhkhk..",
+        "..khbhbbhbbhbhk.",
+        "kkbbbbbbbbbbbbbk",
+        "nsbdbbdbbdbbdbsw",
+        "kkbbbbbbbbbbbbbk",
+        "..kbbbbbbbbbbbk.",
+        "...kkkkkkkkkkk..",
+        "..........kggk..",
+        ".........krorrk.",
+        "........krorrrrk",
+        ".........krrrrk."
+      ]
+    },
+    "joojeh": {
+      "palette": {"b": "#f0a830", "h": "#ffd27a", "d": "#c0701a", "s": "#c4ccd8", "w": "#ffffff", "n": "#6b4a2a", "r": "#e5393f", "o": "#ff9a8a", "g": "#5cc24a", "k": "#3f2a0c"},
+      "rows": [
+        "................",
+        "................",
+        "................",
+        "................",
+        "....k.kk.kk.k...",
+        "...khkhhkhhkhk..",
+        "..khbhbbhbbhbhk.",
+        "kkbbbbbbbbbbbbbk",
+        "nsbdbbdbbdbbdbsw",
+        "kkbbbbbbbbbbbbbk",
+        "..kbbbbbbbbbbbk.",
+        "...kkkkkkkkkkk..",
+        "..........kggk..",
+        ".........krorrk.",
+        "........krorrrrk",
+        ".........krrrrk."
+      ]
     }
   },
   "groupMap": {

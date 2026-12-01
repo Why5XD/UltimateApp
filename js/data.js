@@ -175,7 +175,7 @@ const stem = w => (w.length > 3 && w.endsWith('s') ? w.slice(0, -1) : w);
 const wordsOf = s => s.toLowerCase().split(/[^a-z0-9æøåäöüé%]+/).filter(Boolean).map(stem);
 // everydayOnly: search only the short everyday list (and the user's own foods).
 export function searchFoods(q, limit = 60, everydayOnly = false, list = null) {
-  const toks = q.toLowerCase().split(/[^a-z0-9æøåäöüé%]+/).filter(Boolean); // ignores commas and other punctuation
+  const toks = q.toLowerCase().split(/[^\p{L}\p{N}%]+/u).filter(Boolean); // ignores commas and other punctuation
   if (!toks.length) return [];
   const stems = toks.map(stem);
   const res = [];

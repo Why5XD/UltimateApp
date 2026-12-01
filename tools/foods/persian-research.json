@@ -1,0 +1,820 @@
+[
+ {
+  "slug": "ghormeh-sabzi",
+  "en": "Ghormeh sabzi (herb stew with meat and kidney beans, stew only)",
+  "fa_latin": "Ghormeh sabzi",
+  "fa": "قورمه سبزی",
+  "da": "Ghormeh sabzi – persisk grøn urtegryde med lam/okse og kidneybønner (kun gryderet)",
+  "per100g": {
+   "kcal": 134,
+   "protein": 6.8,
+   "carbs": 5.2,
+   "fat": 9.7,
+   "fibre": 1.6
+  },
+  "portion": {
+   "g": 250,
+   "label_en": "1 bowl",
+   "label_da": "1 skål"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.thedeliciouscrescent.com/persian-fresh-herb-stew-with-meat-and-kidney-beans/",
+    "what": "Recipe (The Delicious Crescent), yield stated as 8 cups; site nutrition per 1 cup",
+    "values": "Site: 275 kcal, P22, C17, F14 per 1 cup (≈240 g → ≈115 kcal/100 g). Ingredients used: parsley 4 cups (240 g), cilantro 3 cups (48 g), green onion 1 cup (100 g), dried fenugreek 5 g, oil 5.5 tbsp (75 g), 1 large onion (150 g), 1¼ lb boneless lamb (567 g), ½ cup dried kidney beans (92 g), turmeric 3 g"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy (bulk CSV https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip), ingredient values per 100 g",
+    "values": "parsley 170416, cilantro 169997, scallion 170005, olive oil 171413, onion 170000, lamb shoulder blade lean+fat 1/8in raw 172556 (244 kcal, P17.0, F19.0), kidney beans raw 173744, turmeric 172231; dried mint 172239 as proxy for dried fenugreek leaves. Batch 2570 kcal / 1920 g (8 cups × 240 g)"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/0052851166305",
+    "what": "Product label (Open Food Facts): Sadaf canned Khoresh Ghormeh Sabzi with beef",
+    "values": "130 kcal, P12, C7, F6 per 100 g"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8565229/",
+    "what": "Peer-reviewed lab analysis (Mohammadi-Nasrabadi et al. 2021, Food Sci Nutr 9:6150, doi 10.1002/fsn3.2563; read via Europe PMC full text https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8565229/fullTextXML): 14 restaurant samples per dish, Tehran 2021, fat by acid hydrolysis",
+    "values": "Koobideh kebab & rice: portion 450 ± 12 g, fat 9.35 ± 2.37 g/100 g; Ghormeh sabzi & rice: 480 ± 25 g, fat 5.35 ± 1.34 g/100 g; Joojeh kebab & rice: 630 ± 16 g, fat 4.40 ± 2.40 g/100 g (only fat/salt measured, no kcal)"
+   }
+  ],
+  "notes": "Atwater 4×6.8+4×5.2+9×9.7 = 135 ≈ 134 OK. Cross-checks agree: canned Sadaf beef ghormeh 130 kcal/100 g; recipe site ≈115/100 g (leaner meat). Lab study: plate with rice had 5.35 % fat; with ~280 g rice at ~4-5 % fat this implies ~7 g fat/100 g stew, a little below our 9.7 (we assume fatty lamb shoulder and all frying oil kept). Uncertain: cup weight (240 g assumed) and meat cut. Dried limes left out (not eaten). Portion: recipe serving is 1 cup (~240 g); the Iranian dish-based FFQ (Med J Islam Repub Iran 2020, PMC7787032) uses 'small bowl' as the ghormeh portion; 250 g chosen.",
+  "search_words": [
+   "ghormeh",
+   "ghorme",
+   "qormeh",
+   "gormeh",
+   "khoresh",
+   "khoresht",
+   "sabzi",
+   "sabzee",
+   "ghormeh sabzi",
+   "ghorme sabzi",
+   "qormeh sabzi",
+   "herb stew",
+   "persian stew",
+   "iranian stew",
+   "kidney bean stew",
+   "urtegryde"
+  ],
+  "note_short": "Stew only - log the rice (chelo) separately. Calculated from a Persian recipe with USDA ingredient values; a can of Sadaf ghormeh sabzi says 130 kcal per 100 g, almost the same."
+ },
+ {
+  "slug": "kabab-koobideh",
+  "en": "Kabab koobideh (grilled minced lamb/beef kebab)",
+  "fa_latin": "Kabab koobideh",
+  "fa": "کباب کوبیده",
+  "da": "Kabab koobideh – grillet hakket lam/okse-kebab på spyd",
+  "per100g": {
+   "kcal": 256,
+   "protein": 21.8,
+   "carbs": 2.0,
+   "fat": 17.8,
+   "fibre": 0.4
+  },
+  "portion": {
+   "g": 89,
+   "label_en": "1 skewer",
+   "label_da": "1 spyd"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.thedeliciouscrescent.com/kabob-koobideh-minced-meat-kebab/",
+    "what": "Recipe (The Delicious Crescent): 8 kabobs from 1 lb ground lamb 80 % lean + 1 lb ground beef 80 % lean + 1 large onion, 2 tbsp oil/butter for basting",
+    "values": "Site: 228 kcal, P20, C1, F15 per kabob"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy (bulk CSV https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip), ingredient values per 100 g",
+    "values": "raw ground beef 80/20 174036 → broiled 171797 (yield 0.667 from protein, 59 % of fat kept); raw ground lamb 174370 → broiled 172544 (yield 0.669, 56 % fat kept); onion 170000 (150 g, 60 % kept); half the basting fat (13.5 g) assumed on the meat. Cooked batch ≈710 g / 8 = 89 g per skewer (≈125 g raw mix)"
+   },
+   {
+    "url": "https://lunagrill.mymenuhd.com/MyMenu/Nutrition",
+    "what": "Restaurant (Luna Grill, US chain) official nutrition chart",
+    "values": "Koobideh Kabob, 1 serving: 320 kcal, F19, C8, P29 (no weight given)"
+   },
+   {
+    "url": "https://foods.fatsecret.com/calories-nutrition/moby-dick/kubideh-kabob",
+    "what": "Calorie database entry (Moby Dick House of Kabob, user/third-party, unverified)",
+    "values": "190 kcal per 100 g, ~52 % kcal from fat (leaner)"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8565229/",
+    "what": "Peer-reviewed lab analysis (Mohammadi-Nasrabadi et al. 2021, Food Sci Nutr 9:6150, doi 10.1002/fsn3.2563; read via Europe PMC full text https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8565229/fullTextXML): 14 restaurant samples per dish, Tehran 2021, fat by acid hydrolysis",
+    "values": "Koobideh kebab & rice: portion 450 ± 12 g, fat 9.35 ± 2.37 g/100 g; Ghormeh sabzi & rice: 480 ± 25 g, fat 5.35 ± 1.34 g/100 g; Joojeh kebab & rice: 630 ± 16 g, fat 4.40 ± 2.40 g/100 g (only fat/salt measured, no kcal)"
+   }
+  ],
+  "notes": "Atwater: 4×21.8+4×2+9×17.8 = 255 OK. Plate check vs lab study: 2 skewers (178 g) + 280 g chelo gives ~44 g fat in 458 g = 9.6 %, measured 9.35 ± 2.4 % — matches well. Fat varies a lot with the mince (Iranian koobideh uses 20-35 % fat raw mix): leaner meat ≈190-220 kcal/100 g. Per skewer ≈ 228 kcal (89 g). Raw mix per skewer ≈ 100-125 g in home/restaurant recipes.",
+  "search_words": [
+   "koobideh",
+   "kubideh",
+   "koubideh",
+   "kobide",
+   "kubide",
+   "koobide",
+   "kabab",
+   "kabob",
+   "kebab",
+   "kebab koobideh",
+   "kabob koobideh",
+   "minced kebab",
+   "ground meat kebab",
+   "persisk kebab",
+   "hakket kebab",
+   "spyd"
+  ],
+  "note_short": "One skewer is about 89 g = about 228 kcal. Calculated from a recipe (lamb + beef mince) with USDA values. Leaner mince gives less (190-220 kcal per 100 g). Checked against a 2021 lab study of restaurant plates in Tehran (Food Science & Nutrition)."
+ },
+ {
+  "slug": "joojeh-kabab",
+  "en": "Joojeh kabab (saffron chicken kebab)",
+  "fa_latin": "Joojeh kabab",
+  "fa": "جوجه کباب",
+  "da": "Joojeh kabab – grillet safran-kylling på spyd",
+  "per100g": {
+   "kcal": 199,
+   "protein": 23.9,
+   "carbs": 0.5,
+   "fat": 11.5
+  },
+  "portion": {
+   "g": 115,
+   "label_en": "1 skewer",
+   "label_da": "1 spyd"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.thedeliciouscrescent.com/persian-grilled-chicken-kabobs/",
+    "what": "Recipe (The Delicious Crescent): 2 lb boneless chicken thighs, saffron/onion/lemon marinade, 2 tbsp oil or butter for basting; 8 servings of 4 oz",
+    "values": "Site: 150 kcal, P22, C1, F6 per 4 oz (113 g) → ≈133 kcal/100 g"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy (bulk CSV https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip), ingredient values per 100 g",
+    "values": "raw thigh 173627 → roasted thigh 172388 (179 kcal, P24.8, F8.2), yield 0.794 from protein; all 27 g basting fat assumed on the meat; marinade discarded. Batch ≈747 g cooked"
+   },
+   {
+    "url": "https://lunagrill.mymenuhd.com/MyMenu/Nutrition",
+    "what": "Restaurant (Luna Grill) official nutrition chart",
+    "values": "Chicken Kabob 1 serving: 320 kcal, F13, C5, P46 (no weight)"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8565229/",
+    "what": "Peer-reviewed lab analysis (Mohammadi-Nasrabadi et al. 2021, Food Sci Nutr 9:6150, doi 10.1002/fsn3.2563; read via Europe PMC full text https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8565229/fullTextXML): 14 restaurant samples per dish, Tehran 2021, fat by acid hydrolysis",
+    "values": "Koobideh kebab & rice: portion 450 ± 12 g, fat 9.35 ± 2.37 g/100 g; Ghormeh sabzi & rice: 480 ± 25 g, fat 5.35 ± 1.34 g/100 g; Joojeh kebab & rice: 630 ± 16 g, fat 4.40 ± 2.40 g/100 g (only fat/salt measured, no kcal)"
+   }
+  ],
+  "notes": "Atwater 4×23.9+4×0.5+9×11.5 = 201 OK. Our value assumes thigh meat + all the butter basting; breast-meat joojeh or less butter ≈ 135-165 kcal/100 g (site value 133). Lab study: joojeh & rice plate 630 g with only 4.4 % fat. Portion 115 g = recipe serving (4 oz cooked); a restaurant plate usually has 1 large skewer (~150-200 g).",
+  "search_words": [
+   "joojeh",
+   "jujeh",
+   "jooje",
+   "juje",
+   "joje",
+   "jojeh",
+   "joojeh kabab",
+   "jujeh kabab",
+   "joojeh kabob",
+   "chicken kebab",
+   "saffron chicken",
+   "kylling kebab",
+   "safran kylling"
+  ],
+  "note_short": "Chicken thigh basted with butter. With breast meat or less butter it is lower (135-165 kcal per 100 g). A restaurant skewer is often bigger (150-200 g)."
+ },
+ {
+  "slug": "kabab-barg",
+  "en": "Kabab barg (grilled thin lamb/beef fillet kebab)",
+  "fa_latin": "Kabab barg",
+  "fa": "کباب برگ",
+  "da": "Kabab barg – grillet tynd okse-/lammefilet på spyd",
+  "per100g": {
+   "kcal": 290,
+   "protein": 25.1,
+   "carbs": 0,
+   "fat": 20.3
+  },
+  "portion": {
+   "g": 130,
+   "label_en": "1 skewer",
+   "label_da": "1 spyd"
+  },
+  "method": "database",
+  "sources": [
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy (bulk CSV https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip), ingredient values per 100 g",
+    "values": "Beef, tenderloin steak, lean and fat 1/8in trim, broiled 169543 (267 kcal, P26.5, F17.1), with 5 % butter basting (173410) assumed"
+   },
+   {
+    "url": "https://foods.fatsecret.com/calories-nutrition/moby-dick/barreh-kabob",
+    "what": "Calorie database entry (Moby Dick barreh kabob, unverified)",
+    "values": "330 kcal, F23, P27 for one 134 g kabob (≈246 kcal/100 g)"
+   }
+  ],
+  "notes": "LOW CONFIDENCE: no Persian recipe with amounts could be opened (sites blocked); value = USDA grilled tenderloin + assumed butter basting. Atwater 4×25.1+9×20.3 = 283 ≈ 290 OK. With trimmed lean fillet it can be ~200-250 kcal/100 g. Portion 130 g is an estimate (unverified Moby Dick entry 134 g).",
+  "search_words": [
+   "barg",
+   "kabab barg",
+   "kabob barg",
+   "kebab barg",
+   "barreh",
+   "bareh",
+   "fillet kebab",
+   "filet kebab",
+   "beef kebab",
+   "lamb kebab"
+  ],
+  "note_short": "Less sure: worked out from USDA grilled beef fillet plus butter basting (no Persian recipe with amounts could be opened). Trimmed lean fillet: about 200-250 kcal per 100 g."
+ },
+ {
+  "slug": "chelo",
+  "en": "Chelo (Persian steamed white rice with butter/oil)",
+  "fa_latin": "Chelo",
+  "fa": "چلو",
+  "da": "Chelo – persisk dampet hvid basmatiris med smør",
+  "per100g": {
+   "kcal": 164,
+   "protein": 2.4,
+   "carbs": 26.8,
+   "fat": 4.9,
+   "fibre": 0.4
+  },
+  "portion": {
+   "g": 280,
+   "label_en": "1 plate",
+   "label_da": "1 tallerken"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.thedeliciouscrescent.com/sabzi-polo-herb-rice/",
+    "what": "Recipe (The Delicious Crescent) used for the rice part: 3 cups basmati + 4 tbsp olive oil + 2 tbsp butter (12 cups)",
+    "values": "Site sabzi polo: 220 kcal, P4, C39, F5 per cup"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy (bulk CSV https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip), ingredient values per 100 g",
+    "values": "raw long-grain rice 169756 (cooked weight ×2.84 = carbs ratio raw 79.95 / cooked 168935 28.17), olive oil 171413 54 g, butter 173410 28 g; batch 1654 g"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FNDDS 2021-23 'Rice, white, cooked, made with butter' (FDC 2708405)",
+    "values": "147 kcal, P2.6, C27.2, F2.6 per 100 g"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8565229/",
+    "what": "Peer-reviewed lab analysis (Mohammadi-Nasrabadi et al. 2021, Food Sci Nutr 9:6150, doi 10.1002/fsn3.2563; read via Europe PMC full text https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8565229/fullTextXML): 14 restaurant samples per dish, Tehran 2021, fat by acid hydrolysis",
+    "values": "Koobideh kebab & rice: portion 450 ± 12 g, fat 9.35 ± 2.37 g/100 g; Ghormeh sabzi & rice: 480 ± 25 g, fat 5.35 ± 1.34 g/100 g; Joojeh kebab & rice: 630 ± 16 g, fat 4.40 ± 2.40 g/100 g (only fat/salt measured, no kcal)"
+   }
+  ],
+  "notes": "Atwater 4×2.4+4×26.8+9×4.9 = 161 OK. Plain cooked rice is 130 kcal/100 g; Persian chelo with butter ≈150-165. Plate size: lab study chelo kabab koobideh plate = 450 g; minus 2 skewers (~170-180 g) gives ≈280 g rice.",
+  "search_words": [
+   "chelo",
+   "chelow",
+   "chello",
+   "polo",
+   "berenj",
+   "persian rice",
+   "iranian rice",
+   "saffron rice",
+   "basmati",
+   "ris",
+   "safranris"
+  ],
+  "note_short": "Persian rice steamed with butter and oil (plain boiled rice is about 130 kcal per 100 g). A plate of about 280 g matches measured restaurant plates."
+ },
+ {
+  "slug": "chelo-kabab-koobideh",
+  "en": "Chelo kabab koobideh (plate: rice + 2 koobideh skewers)",
+  "fa_latin": "Chelo kabab koobideh",
+  "fa": "چلو کباب کوبیده",
+  "da": "Chelo kabab – tallerken med ris og 2 koobideh-spyd",
+  "per100g": {
+   "kcal": 198,
+   "protein": 9.7,
+   "carbs": 17.4,
+   "fat": 9.8,
+   "fibre": 0.3
+  },
+  "portion": {
+   "g": 450,
+   "label_en": "1 plate",
+   "label_da": "1 tallerken"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8565229/",
+    "what": "Peer-reviewed lab analysis (Mohammadi-Nasrabadi et al. 2021, Food Sci Nutr 9:6150, doi 10.1002/fsn3.2563; read via Europe PMC full text https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8565229/fullTextXML): 14 restaurant samples per dish, Tehran 2021, fat by acid hydrolysis",
+    "values": "Koobideh kebab & rice: portion 450 ± 12 g, fat 9.35 ± 2.37 g/100 g; Ghormeh sabzi & rice: 480 ± 25 g, fat 5.35 ± 1.34 g/100 g; Joojeh kebab & rice: 630 ± 16 g, fat 4.40 ± 2.40 g/100 g (only fat/salt measured, no kcal)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy (bulk CSV https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip), ingredient values per 100 g",
+    "values": "= 170 g koobideh (this file) + 280 g chelo (this file)"
+   }
+  ],
+  "notes": "Plate weight 450 g is MEASURED (14 restaurant plates, Tehran). Our calculated fat 9.8 g/100 g vs measured 9.35 ± 2.37 — good agreement. Atwater 4×9.7+4×17.4+9×9.8 = 197 OK. 1 plate ≈ 890 kcal. Grilled tomato, butter pat and sumac not included (a 10 g butter pat adds ~72 kcal).",
+  "search_words": [
+   "chelo kabab",
+   "chelow kabab",
+   "chelo kebab",
+   "chelokabab",
+   "koobideh plate",
+   "kabab ba berenj",
+   "kebab with rice",
+   "kebab med ris"
+  ],
+  "note_short": "A whole plate: rice + 2 koobideh skewers, 450 g as weighed in Tehran restaurants = about 890 kcal. The butter pat on the rice adds about 70 kcal more. Checked against a 2021 lab study of restaurant plates in Tehran (Food Science & Nutrition)."
+ },
+ {
+  "slug": "mirza-ghasemi",
+  "en": "Mirza ghasemi (smoky eggplant, garlic, tomato and egg)",
+  "fa_latin": "Mirza ghasemi",
+  "fa": "میرزا قاسمی",
+  "da": "Mirza ghasemi – røget aubergine med hvidløg, tomat og æg (fra Gilan)",
+  "per100g": {
+   "kcal": 106,
+   "protein": 3.9,
+   "carbs": 7.5,
+   "fat": 7.2,
+   "fibre": 2.7
+  },
+  "portion": {
+   "g": 240,
+   "label_en": "1 portion",
+   "label_da": "1 portion"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.thedeliciouscrescent.com/mirza-ghasemi-eggplant-eggs/",
+    "what": "Recipe (The Delicious Crescent), 6 portions: 2 lb eggplant, 1/3 cup olive oil, onion, 10 garlic cloves, 4 large tomatoes, 1 tbsp tomato paste, 6 eggs",
+    "values": "Site: 240 kcal, P8, C17, F17 per portion"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy (bulk CSV https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip), ingredient values per 100 g",
+    "values": "eggplant raw 169228 907 g, olive oil 72 g, onion 110 g, garlic 169230 30 g, tomatoes 170457 728 g, paste 170459 16 g, egg 171287 300 g; batch 1536 kcal, cooked weight estimated 1450 g (eggplant roasted+peeled ~65 %, tomatoes cooked down ~60 %)"
+   }
+  ],
+  "notes": "Atwater 4×3.9+4×7.5+9×7.2 = 110 OK. Batch kcal (1536) matches the site's 6×240 = 1440. Uncertain part is the cooked weight (water lost when roasting eggplant): if it cooks down to 1200 g the value is ≈128 kcal/100 g.",
+  "search_words": [
+   "mirza ghasemi",
+   "mirza qasemi",
+   "mirzaghasemi",
+   "mirza ghassemi",
+   "mirza gasemi",
+   "mirza",
+   "eggplant",
+   "aubergine",
+   "smoked eggplant",
+   "eggplant eggs",
+   "gilan",
+   "røget aubergine"
+  ],
+  "note_short": "Smoked eggplant, garlic, tomato and egg. Calculated from a Persian recipe with USDA values; the recipe site gets the same total."
+ },
+ {
+  "slug": "fesenjan",
+  "en": "Fesenjan (walnut-pomegranate stew with chicken)",
+  "fa_latin": "Fesenjan",
+  "fa": "فسنجان",
+  "da": "Fesenjan – gryderet med kylling, valnødder og granatæble",
+  "per100g": {
+   "kcal": 258,
+   "protein": 10.9,
+   "carbs": 17.1,
+   "fat": 17.3,
+   "fibre": 1.6
+  },
+  "portion": {
+   "g": 170,
+   "label_en": "1 portion (stew)",
+   "label_da": "1 portion (gryderet)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.thedeliciouscrescent.com/fesenjan-persian-stew/",
+    "what": "Recipe (The Delicious Crescent), 10 portions: ¾ lb walnuts, 3 tbsp oil, 2 lb chicken leg quarters (skinless, bone-in), 2 onions, ¾ cup pomegranate molasses, 2 tbsp sugar",
+    "values": "Site: 395 kcal, P16, C18, F30 per portion"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy (bulk CSV https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip), ingredient values per 100 g",
+    "values": "walnuts 170187 340 g, oil 40.5 g, chicken thigh meat raw 173627 635 g (70 % of leg quarters), onion 220 g, sugar 25 g, turmeric; pomegranate molasses 240 g from label below. Batch 4314 kcal, cooked weight estimated 1670 g"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/5285001401291",
+    "what": "Product label: Chtoura Garden pomegranate molasses (used as ingredient value)",
+    "values": "322 kcal, P0.9, C80, F0 per 100"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/0052851050987",
+    "what": "Product label: Sadaf canned Khoresh Fesenjan",
+    "values": "235 kcal, P5.3, C9.4, F21.8 per 100 g"
+   }
+  ],
+  "notes": "Atwater 4×10.9+4×17.1+9×17.3 = 268 (4 % off) OK. Canned Sadaf fesenjan 235 kcal/100 g agrees. Cooked weight (how thick the sauce is) is assumed; walnuts make it energy-dense whatever the weight. 1 portion ≈ 440 kcal without rice.",
+  "search_words": [
+   "fesenjan",
+   "fesenjoon",
+   "fesenjun",
+   "fesenjān",
+   "khoresh fesenjan",
+   "walnut stew",
+   "pomegranate stew",
+   "valnød",
+   "granatæble"
+  ],
+  "note_short": "Stew only - log the rice separately. Walnuts make it rich. A can of Sadaf fesenjan says 235 kcal per 100 g, close to this."
+ },
+ {
+  "slug": "gheymeh",
+  "en": "Gheymeh (split-pea and meat stew with fried potatoes)",
+  "fa_latin": "Gheymeh",
+  "fa": "قیمه",
+  "da": "Gheymeh – gryderet med kød, gule flækærter og pommes frites på toppen",
+  "per100g": {
+   "kcal": 187,
+   "protein": 8.5,
+   "carbs": 11.9,
+   "fat": 11.9,
+   "fibre": 2.7
+  },
+  "portion": {
+   "g": 205,
+   "label_en": "1 bowl",
+   "label_da": "1 skål"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.thedeliciouscrescent.com/khoresh-gheymeh/",
+    "what": "Recipe (The Delicious Crescent), 8 servings: ½-⅔ cup yellow split peas, 6 tbsp oil, 2 large onions, 1¼ lb lamb, 1 lb potatoes as fries, tomato, 3 tbsp paste, dried limes",
+    "values": "Site: 305 kcal, P20, C26, F15 per serving"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy (bulk CSV https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip), ingredient values per 100 g",
+    "values": "split peas raw 172428 114 g, oil 81 g, onion 300 g, lamb shoulder 172556 567 g, potato 170026 454 g, tomato 182 g, paste 48 g; batch 3066 kcal; cooked weight estimated 1640 g → 205 g per serving"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/7350145570009",
+    "what": "Product label (Sweden): Sima deli gheymeh med saffransris (ready meal incl. rice)",
+    "values": "131 kcal, P7.7, C15.2, F4.0 per 100 g (with rice, so not directly comparable)"
+   }
+  ],
+  "notes": "Atwater 4×8.5+4×11.9+9×11.9 = 189 OK. Includes the potato fries on top; without fries ≈150-160 kcal/100 g. Batch (3066 kcal) vs site 8×305 = 2440: we keep all oil (also the frying oil), site probably less. Cooked weight is an assumption.",
+  "search_words": [
+   "gheymeh",
+   "gheimeh",
+   "qeymeh",
+   "qeimeh",
+   "gheime",
+   "geymeh",
+   "khoresh gheymeh",
+   "khoresht gheimeh",
+   "split pea stew",
+   "flækærter"
+  ],
+  "note_short": "Includes the fried potatoes on top; without them about 150-160 kcal per 100 g. Stew only - log the rice separately."
+ },
+ {
+  "slug": "kuku-sabzi",
+  "en": "Kuku sabzi (herb frittata)",
+  "fa_latin": "Kuku sabzi",
+  "fa": "کوکو سبزی",
+  "da": "Kuku sabzi – persisk urteomelet/frittata",
+  "per100g": {
+   "kcal": 252,
+   "protein": 10.2,
+   "carbs": 5.7,
+   "fat": 21.4,
+   "fibre": 1.3
+  },
+  "portion": {
+   "g": 70,
+   "label_en": "1 wedge",
+   "label_da": "1 stykke"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.thedeliciouscrescent.com/kuku-sabzi-herb-frittata/",
+    "what": "Recipe (The Delicious Crescent), 8 wedges: 6-8 eggs, 4 cups herbs, 2 tbsp barberries, ⅓ cup walnuts, 3 tbsp olive oil, 1-2 tbsp butter, 1 tbsp flour",
+    "values": "Site: 132 kcal, P5, C5, F10 per wedge"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy (bulk CSV https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip), ingredient values per 100 g",
+    "values": "egg 171287 350 g, parsley 60 g, cilantro 16 g, chives 169994 48 g, dill 172233 9 g, walnuts 39 g, oil 40.5 g, butter 21 g, flour 8 g, garlic 6 g, barberries 10 g (label 0746646537035); raw 610 g, 10 % baking loss → 549 g, 1381 kcal"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/0850035127001",
+    "what": "Product label (Oyna 'Kuku - Zesty Fresh Herb / Sabzi', US)",
+    "values": "132 kcal, P7.9, C6.1, F9.2 per 100 g"
+   }
+  ],
+  "notes": "DISAGREEMENT: our calc (252) keeps ALL the oil and butter in the kuku; the packaged product is 132 kcal/100 g and the site gives 132 kcal per wedge (~190/100 g). Home kuku fried in a pan with generous oil is closer to our value; a lighter baked kuku closer to the label. Suggest 200-250; we report 252 (Atwater 256 OK). Label Atwater 4×7.9+4×6.1+9×9.2 = 139 OK.",
+  "search_words": [
+   "kuku",
+   "kookoo",
+   "kuku sabzi",
+   "kookoo sabzi",
+   "koukou",
+   "herb frittata",
+   "omelet",
+   "omelette",
+   "frittata",
+   "urteomelet"
+  ],
+  "note_short": "Pan-fried with plenty of oil, as at home. A lighter, baked kuku is lower (a shop-bought one says 132 kcal per 100 g)."
+ },
+ {
+  "slug": "zereshk-polo-ba-morgh",
+  "en": "Zereshk polo ba morgh (barberry saffron rice with chicken, plate)",
+  "fa_latin": "Zereshk polo ba morgh",
+  "fa": "زرشک پلو با مرغ",
+  "da": "Zereshk polo ba morgh – safranris med berberis og kylling (tallerken)",
+  "per100g": {
+   "kcal": 198,
+   "protein": 10.9,
+   "carbs": 18.8,
+   "fat": 8.5,
+   "fibre": 0.4
+  },
+  "portion": {
+   "g": 400,
+   "label_en": "1 plate",
+   "label_da": "1 tallerken"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.thedeliciouscrescent.com/barberry-quinoa-rice-with-saffron-chicken/",
+    "what": "Recipe (The Delicious Crescent) 'Zereshk Polo': 3 cups basmati, ¼ cup oil, 2½ tbsp ghee, onion, 2 tbsp sugar, 2 cups dried barberries, almonds, pistachios, yogurt crust, butter; saffron chicken (3 lb whole chicken)",
+    "values": "Site: 404 kcal, P12, C53, F16 per cup (incl. chicken)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy (bulk CSV https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip), ingredient values per 100 g",
+    "values": "rice part: rice 555 g, oil 54, ghee/butter oil 173412 32, onion 150, sugar 25, barberries 200 g (label 0746646537035), almonds 170158 14, pistachios 170184 15, yogurt 171284 30, butter 28 → 3927 kcal / 2120 g = 185 kcal/100 g (P2.6 C30.1 F6.0). Chicken: 'meat and skin, stewed' 171051 (219 kcal, P24.7, F12.6). Plate = 250 g rice + 150 g chicken"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8565229/",
+    "what": "Peer-reviewed lab analysis (Mohammadi-Nasrabadi et al. 2021, Food Sci Nutr 9:6150, doi 10.1002/fsn3.2563; read via Europe PMC full text https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8565229/fullTextXML): 14 restaurant samples per dish, Tehran 2021, fat by acid hydrolysis",
+    "values": "Koobideh kebab & rice: portion 450 ± 12 g, fat 9.35 ± 2.37 g/100 g; Ghormeh sabzi & rice: 480 ± 25 g, fat 5.35 ± 1.34 g/100 g; Joojeh kebab & rice: 630 ± 16 g, fat 4.40 ± 2.40 g/100 g (only fat/salt measured, no kcal)"
+   }
+  ],
+  "notes": "Atwater 4×10.9+4×18.8+9×8.5 = 195 OK. Plate composition (250 g rice + 150 g chicken with skin) is an assumption; lab study measured a joojeh+rice restaurant plate at 630 g, so restaurant plates can be much bigger. Barberry rice alone ≈185 kcal/100 g. Cup weight of the rice dish not needed (calculated by weight).",
+  "search_words": [
+   "zereshk",
+   "zereshk polo",
+   "zereshk polow",
+   "zereshk polo morgh",
+   "zereshk polo ba morgh",
+   "barberry rice",
+   "berberis",
+   "morgh",
+   "chicken rice",
+   "saffron chicken",
+   "kylling med ris"
+  ],
+  "note_short": "A plate: about 250 g barberry saffron rice + 150 g chicken. Restaurant plates can be much bigger."
+ },
+ {
+  "slug": "tahdig",
+  "en": "Tahdig (crispy rice crust from the pot)",
+  "fa_latin": "Tahdig",
+  "fa": "ته دیگ",
+  "da": "Tahdig – sprød risbund fra gryden",
+  "per100g": {
+   "kcal": 293,
+   "protein": 3.1,
+   "carbs": 29.8,
+   "fat": 17.9,
+   "fibre": 0.5
+  },
+  "portion": {
+   "g": 50,
+   "label_en": "1 piece",
+   "label_da": "1 stykke"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.thedeliciouscrescent.com/barberry-quinoa-rice-with-saffron-chicken/",
+    "what": "Recipe (The Delicious Crescent) crust method: 2 tbsp yogurt for the rice crust, ¼ cup oil + ghee in the pot bottom",
+    "values": "crust ingredients only"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy (bulk CSV https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip), ingredient values per 100 g",
+    "values": "assumed crust: 85 g raw rice (240 g cooked), 30 g yogurt 171284, 40 g oil kept in the crust; 25 % water lost when crisping → 232 g, 682 kcal"
+   }
+  ],
+  "notes": "LOW CONFIDENCE: no published tahdig nutrition; oil uptake (40 g per ~230 g crust) and water loss are assumptions. Atwater 293 OK. Potato or bread (lavash) tahdig is different. Piece size 50 g is an estimate.",
+  "search_words": [
+   "tahdig",
+   "tah dig",
+   "tahdiq",
+   "tadig",
+   "crispy rice",
+   "rice crust",
+   "sprød ris",
+   "risbund"
+  ],
+  "note_short": "Less sure: nobody publishes tahdig values; the oil it soaks up is estimated. Potato or bread tahdig is different."
+ },
+ {
+  "slug": "ash-reshteh",
+  "en": "Ash reshteh (herb, bean and noodle soup with kashk)",
+  "fa_latin": "Ash reshteh",
+  "fa": "آش رشته",
+  "da": "Ash reshteh – tyk suppe med urter, bønner, nudler og kashk",
+  "per100g": {
+   "kcal": 99,
+   "protein": 4.5,
+   "carbs": 13.1,
+   "fat": 3.5,
+   "fibre": 2.4
+  },
+  "portion": {
+   "g": 250,
+   "label_en": "1 bowl",
+   "label_da": "1 skål"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.thedeliciouscrescent.com/persian-noodle-soup-with-beans-and-herbs/",
+    "what": "Recipe (The Delicious Crescent), yield 12 cups; site nutrition per cup",
+    "values": "Site: 256 kcal, P10, C32, F10 per cup"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy (bulk CSV https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip), ingredient values per 100 g",
+    "values": "oil 81 g, onions 300, garlic 15, dried mint 3, dried chickpeas 173756 100, kidney 92, navy 173745 104, lentils 172420 96, spinach 60, cilantro 24, parsley 90, scallion 100, dill 4.5, flour 8, noodles (pasta dry 169736) 90, lemon 30; kashk 240 g from label below. 2914 kcal / 2940 g (12 cups × 245 g)"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/8720299935334",
+    "what": "Product label: Kambiz liquid kashk (ingredient value)",
+    "values": "86 kcal, P7.9, C5.8, F3.5 per 100 g"
+   }
+  ],
+  "notes": "DISAGREEMENT: our 2914 kcal per batch ≈ 99 kcal/100 g, but the site says 256 kcal per cup (12 × 256 = 3072 kcal, close to our batch total!) — so the difference is only the cup weight; site total and ours agree. Atwater 102 OK. Topping (fried onion/mint oil, extra kashk) adds more.",
+  "search_words": [
+   "ash",
+   "aash",
+   "ash reshteh",
+   "aash reshteh",
+   "ash-e reshteh",
+   "reshteh",
+   "noodle soup",
+   "persian soup",
+   "bean soup",
+   "suppe"
+  ],
+  "note_short": "Without the topping; fried onion, mint oil and extra kashk on top add more."
+ },
+ {
+  "slug": "mast-o-khiar",
+  "en": "Mast-o-khiar (yogurt with cucumber and herbs)",
+  "fa_latin": "Mast-o-khiar",
+  "fa": "ماست و خیار",
+  "da": "Mast-o-khiar – yoghurt med agurk og mynte",
+  "per100g": {
+   "kcal": 86,
+   "protein": 6.8,
+   "carbs": 5.3,
+   "fat": 4.4,
+   "fibre": 0.3
+  },
+  "portion": {
+   "g": 100,
+   "label_en": "1 small bowl",
+   "label_da": "1 lille skål"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.thedeliciouscrescent.com/mast-o-khiar-persian-cucumber-yogurt/",
+    "what": "Recipe (The Delicious Crescent): 1 English cucumber, 3½ cups whole-milk Greek yogurt, dill, green onion, mint, 2 tbsp raisins, 2 tbsp walnuts",
+    "values": "Site: 107 kcal, P6, C11, F5 per cup"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy (bulk CSV https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip), ingredient values per 100 g",
+    "values": "cucumber 168409 300 g, Greek whole yogurt 171304 858 g, garlic, dill, scallion, mint 173475, raisins 168164 18 g, walnuts 15 g; no cooking, 1220 g, 1046 kcal"
+   }
+  ],
+  "notes": "Atwater 88 OK. Made with plain (not Greek) whole-milk yogurt it is ≈55-60 kcal/100 g. Portion 100 g side dish is an estimate.",
+  "search_words": [
+   "mast o khiar",
+   "mast-o-khiar",
+   "mast khiar",
+   "maast o khiar",
+   "mast-e khiar",
+   "yogurt cucumber",
+   "cucumber yogurt",
+   "tzatziki",
+   "agurk yoghurt"
+  ],
+  "note_short": "Made with Greek yogurt. With plain whole-milk yogurt it is about 55-60 kcal per 100 g."
+ },
+ {
+  "slug": "salad-shirazi",
+  "en": "Salad shirazi (cucumber, tomato and onion salad)",
+  "fa_latin": "Salad shirazi",
+  "fa": "سالاد شیرازی",
+  "da": "Salad shirazi – agurk-, tomat- og løgsalat med lime og mynte",
+  "per100g": {
+   "kcal": 51,
+   "protein": 0.8,
+   "carbs": 4.2,
+   "fat": 3.9,
+   "fibre": 0.9
+  },
+  "portion": {
+   "g": 150,
+   "label_en": "1 cup",
+   "label_da": "1 portion"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.thedeliciouscrescent.com/tomato-cucumber-salad-with-fresh-herbs/",
+    "what": "Recipe (The Delicious Crescent), 7 cups: 1 lb cucumbers, 1 lb tomatoes, ⅓ red onion, herbs, ¼ cup lime juice, 3 tbsp olive oil, dried mint",
+    "values": "Site: 82 kcal, P1, C7, F6 per cup"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy (bulk CSV https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip), ingredient values per 100 g",
+    "values": "cucumber 454, tomato 454, onion 37, lemon juice 60, olive oil 40.5, parsley 15, scallion 25, cilantro 4, dill 2, dried mint 1.5 → 1093 g, 555 kcal (1 cup ≈ 156 g)"
+   }
+  ],
+  "notes": "Atwater 4×0.8+4×4.2+9×3.9 = 55 OK. Oil is optional in the recipe; without oil ≈19 kcal/100 g.",
+  "search_words": [
+   "shirazi",
+   "salad shirazi",
+   "salad-e shirazi",
+   "shirazi salad",
+   "cucumber tomato salad",
+   "persian salad",
+   "agurksalat",
+   "tomatsalat"
+  ],
+  "note_short": "With a little olive oil; without oil only about 19 kcal per 100 g."
+ },
+ {
+  "slug": "doogh",
+  "en": "Doogh (salted yogurt drink with mint)",
+  "fa_latin": "Doogh",
+  "fa": "دوغ",
+  "da": "Doogh – saltet yoghurtdrik med mynte",
+  "per100g": {
+   "kcal": 28,
+   "protein": 1.6,
+   "carbs": 2.1,
+   "fat": 1.5
+  },
+  "portion": {
+   "g": 250,
+   "label_en": "1 glass",
+   "label_da": "1 glas"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.thedeliciouscrescent.com/doogh-yogurt-drink/",
+    "what": "Recipe (The Delicious Crescent): 1 quart yogurt + 1-1½ quarts sparkling water, salt, dried mint",
+    "values": "Site: 79 kcal, P6, C9, F2 per cup"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy (bulk CSV https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip), ingredient values per 100 g",
+    "values": "whole-milk yogurt 171284 980 g + 1180 g water + 1.5 g dried mint → 2162 g, 602 kcal"
+   }
+  ],
+  "notes": "Atwater 28 OK. Depends on yogurt:water ratio and yogurt fat; bottled Iranian doogh is often low-fat (≈20-30 kcal/100 g). Site value 79 per cup (~33/100 g) agrees.",
+  "search_words": [
+   "doogh",
+   "dough",
+   "dugh",
+   "doog",
+   "ayran",
+   "yogurt drink",
+   "yoghurt drink",
+   "yoghurtdrik",
+   "laban"
+  ],
+  "note_short": "Yogurt drink with sparkling water; bottled doogh is about 20-30 kcal per 100 g."
+ }
+]

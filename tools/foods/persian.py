@@ -10,7 +10,7 @@ import json, os, sys
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 src = json.load(open(os.path.join(ROOT, 'tools', 'foods', 'persian-research.json')))
 ICON = {  # pixel icon from data/food-icons.json per dish (the keyword list does not know Persian names)
-    'kebab': 'kebab', 'koobideh': 'kebab', 'barg': 'kebab', 'joojeh': 'chickenbreast', 'chelo': 'rice', 'polo': 'rice', 'tahdig': 'rice',
+    'joojeh': 'joojeh', 'kebab': 'skewer', 'koobideh': 'skewer', 'barg': 'skewer', 'chelo': 'rice', 'polo': 'rice', 'tahdig': 'rice',
     'ghormeh': 'curry', 'gheymeh': 'curry', 'fesenjan': 'walnut', 'mirza': 'aubergine', 'bademjan': 'aubergine', 'kuku': 'herbs',
     'ash': 'soup', 'abgoosht': 'soup', 'dizi': 'soup', 'halim': 'soup', 'mast': 'yogurt', 'doogh': 'yogurt', 'shirazi': 'salad',
     'barbari': 'bread', 'sangak': 'bread', 'lavash': 'bread', 'sholeh': 'pudding', 'faloodeh': 'icecream', 'bastani': 'icecream',

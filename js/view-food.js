@@ -88,8 +88,7 @@ export async function openScan() {
   if (f) amountSheet({ food: f, meal, date });
 }
 
-// Widget button "Last meal": log the most recently logged meal again, today.
-export async // Persian dishes: the sources behind the numbers (owner wanted good sources, not guesses).
+// Persian dishes: the sources behind the numbers (owner wanted good sources, not guesses).
 function sourcesSheet(f) {
   sheet('Sources', b => add(b, h('h2', {}, foodName(f)),
     h('p', { class: 'muted' }, `${fmt(f.n.kcal)} kcal · protein ${fmt(f.n.protein || 0, 1)} g · carbs ${fmt(f.n.carbs || 0, 1)} g · fat ${fmt(f.n.fat || 0, 1)} g per 100 g. A normal portion (${f.portion.en}) is about ${fmt(f.portion.g)} g.`),
@@ -97,7 +96,8 @@ function sourcesSheet(f) {
     h('ul', { class: 'steps' }, f.sources.map(u => h('li', {}, h('a', { href: u, target: '_blank', rel: 'noopener' }, u.replace(/^https?:\/\/(www\.)?/, '').slice(0, 70)))))));
 }
 
-function relogSheet(date = today(), startMeal = mealNow()) {
+// Widget button "Last meal": log the most recently logged meal again, today.
+export async function relogSheet(date = today(), startMeal = mealNow()) {
   const all = (await db.all('foodLog')).sort((a, b) => b.id - a.id);
   if (!all.length) return toast('Nothing logged yet. Add some food first.', 'warn');
   const lastMeal = all.filter(e => e.date === all[0].date && e.meal === all[0].meal).reverse();
