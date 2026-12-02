@@ -16,7 +16,7 @@ for fn in sorted(files, key=lambda f: (len(f), f)):  # batch 1 first, then -2, -
         if it['slug'] in seen: sys.exit(f"{it['slug']} is in two research files")
         seen.add(it['slug']); src.append(it)
 ICON = {  # pixel icon from data/food-icons.json per dish (the keyword list does not know Persian names); first match wins
-    'kashk-e-bademjan': 'aubergine', 'khoresh-beh': 'quince', 'yakh-dar-behesht': 'pudding', 'sibzamini': 'potato', 'kotlet': 'meatballs', 'kufteh': 'meatballs', 'olivieh': 'mayosalad', 'albaloo': 'cherry',
+    'aloo-esfenaj': 'spinach', 'kashk-e-bademjan': 'aubergine', 'khoresh-beh': 'quince', 'yakh-dar-behesht': 'pudding', 'sibzamini': 'potato', 'kotlet': 'meatballs', 'kufteh': 'meatballs', 'olivieh': 'mayosalad', 'albaloo': 'cherry',
     'jigar': 'liver', 'mahi': 'fishfillet', 'dolmeh-felfel': 'greenpepper', 'dolmeh': 'springroll', 'adasi': 'lentils',
     'sabzi-khordan': 'herbs', 'panir': 'feta', 'zeytoon': 'olive', 'torshi': 'jar', 'nimroo': 'egg', 'omlet': 'egg',
     'kashk': 'yogurt', 'borani': 'yogurt', 'chai': 'tea', 'nabat': 'sugar', 'sharbat': 'juice', 'ajil': 'nuts', 'tokhmeh': 'seeds',
@@ -51,13 +51,13 @@ MEALS = {
              'zeytoon-parvardeh', 'sabzi-khordan', 'torshi', 'kashk', 'tahdig', 'soup-e-jo', 'ash-reshteh', 'dolmeh-barg',
              'kuku-sabzi', 'kuku-sibzamini', 'kuku-bademjan', 'doogh', 'chelo'],
     'dessert': ['yakh-dar-behesht', 'sholeh-zard', 'bastani-sonnati', 'faloodeh', 'fereni', 'shir-berenj', 'halva', 'baghlava', 'zoolbia-bamieh',
-                'ranginak'],
+                'ranginak', 'masghati'],
     'snack': ['ajil', 'tokhmeh', 'noghl', 'nabat', 'chai-nabat', 'sohan', 'nan-e-berenji', 'nan-e-nokhodchi', 'koloocheh',
-              'baghlava', 'zoolbia-bamieh', 'kotlet'],
+              'baghlava', 'zoolbia-bamieh', 'kotlet', 'gaz', 'poolaki'],
     'drink': ['doogh', 'sharbat-sekanjabin', 'chai-nabat'],
     'festive': ['albaloo-polo', 'reshteh-polo', 'sabzi-polo', 'mahi-sorkh-kardeh', 'kuku-sabzi', 'ash-reshteh', 'morasa-polo', 'shirin-polo', 'baghlava',
                 'nan-e-berenji', 'nan-e-nokhodchi', 'noghl', 'ajil', 'sholeh-zard', 'halva', 'fesenjan', 'tahchin',
-                'zereshk-polo-ba-morgh', 'sohan', 'baghali-polo', 'kalam-polo'],
+                'zereshk-polo-ba-morgh', 'sohan', 'baghali-polo', 'kalam-polo', 'gaz', 'masghati'],
 }
 # Vitamins & minerals (owner 0.13.1: "calculate the vitamins of the Persian dishes from what they are made of"):
 # tools/foods/persian-micros*.json {slug: {n: {vitC: .., iron: ..}, method, note}} — computed from the SAME recipes

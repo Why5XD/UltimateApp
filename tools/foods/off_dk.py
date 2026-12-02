@@ -3,7 +3,7 @@ Bilka, Rema 1000, Lidl, Coop...), with barcode, name, brand, package size and pe
 them (shown with their brand) and the barcode scanner finds them offline before asking the internet.
 
 Data: Open Food Facts, https://world.openfoodfacts.org — Open Database License (ODbL); the app credits it.
-Only products with a name, a barcode and kcal + protein + carbs + fat are kept, and only if the label adds up
+Only products with a name, a barcode and kcal + protein + carbs + fat are kept (see 'Missing fields'), and only if the label adds up
 (4 kcal/g protein and carbs, 9 kcal/g fat, 2 kcal/g fibre, 7 kcal/g alcohol, within a tolerance) — OFF is filled in
 by volunteers and has typos.
 
@@ -11,7 +11,35 @@ Run:  python3 tools/foods/off_dk.py   -> writes data/foods/off-dk.json   (takes 
 When OFF's search is overloaded (HTTP 503, happens often), use the full data export instead, filtered while it
 downloads (1.5 GB gzip, nothing big is stored):
   curl -sL https://static.openfoodfacts.org/data/en.openfoodfacts.org.products.csv.gz | gunzip \
-    | awk 'NR==1 || index($0, "en:denmark")' | python3 tools/foods/off_dk.py --dump
+    | python3 tools/foods/off_dk.py --dump
+(The whole export goes through the filter; awk-prefiltering on "en:denmark" would drop the extra rules below.)
+
+Which products count as "sold in Denmark" (--dump mode, 0.17.x; `dk_reason()`), one is enough:
+  1. countries_tags has en:denmark (OFF's own field; the only rule before).
+  2. stores names a chain that only exists in Denmark (Føtex, Bilka, Kvickly, SuperBrugsen, Dagli'Brugsen, Irma,
+     365discount, Løvbjerg, Salling, nemlig.com, Fakta) or says "Danmark"/"Denmark".
+  3. purchase_places names Denmark or a Danish town (someone bought it here).
+  4. The label is Danish: name / generic name / ingredients hold 2+ different words only Danish uses (mælk, fløde,
+     hvede, indeholder, vand, rapsolie, æg, gær, heraf, mættede, kulhydrat...; Norwegian/Swedish/Dutch spell them
+     differently; a word family counts once), so the pack with this EAN is made for the Danish market (often a Nordic
+     or DE/DK multi-language pack).
+  5. stores names a chain that also exists abroad (Netto, Rema 1000, Coop, Lidl, Aldi, Spar, Meny, 7-Eleven,
+     Circle K) AND the label has at least 1 Danish-only word (German Netto / Norwegian Rema products stay out).
+  6. popularity_tags has "top-...-dk-scans-..." (people scanned it in Denmark with the OFF app) AND one more sign:
+     a Danish barcode (GS1 Denmark, EAN-13 starting 57), a Danish-only word, a shop chain from rule 5, or OFF lists it
+     in 3+ countries including Sweden, Norway or Germany (one pan-European pack: Lidl's own brands, Barilla, Alpro,
+     Nutella...). A scan alone is not enough: Danes also scan food brought home from holidays (French Auchan ham), and
+     a pack listed only in Norway or Sweden (Coop Norge, ICA, Maarud) is a Norwegian/Swedish pack.
+  7. Danish barcode (57...) AND at least 1 Danish-only word.
+Not used: emb codes "DK-..." alone (Danish factory, often export-only packs), a Danish barcode alone (export packs),
+and a Swedish/Norwegian/German country list without a Danish sign.
+Missing fields (rule for the kcal/macro check unchanged): a missing protein, carbs or fat value counts as 0 only when the
+other numbers already explain the kcal within 8 % (or 5 kcal) — soft drinks, sugar, honey, shrimps, burger patties.
+Name: product_name, else the abbreviated or generic name (rule for kcal/protein/carbs/fat unchanged). For rules 2-7 the
+name must be in Latin letters (a Greek or Ukrainian name means an export pack or a name nobody here can search for).
+Same barcode written with/without leading zeros = one product (the app also matches it that way).
+Order: products OFF lists for Denmark first (rule 1, most scanned first), then the rest by scans; MAX caps the list
+so the file stays ~4 MB.
 """
 import json, os, re, sys, time, urllib.request, urllib.parse
 
@@ -21,6 +49,7 @@ URL = 'https://world.openfoodfacts.org/cgi/search.pl'
 UA = 'LifeStyle-calorie-app/1.0 (personal, non-commercial; github.com/Why5XD/UltimateApp)'
 FIELDS = 'code,product_name,product_name_da,product_name_en,brands,quantity,product_quantity,serving_quantity,nutriments,stores_tags,unique_scans_n'
 PAGE = 1000
+MAX = 32000   # products kept at most (~4 MB file, ~1.2 MB gzip)
 STORES = {  # OFF store tags -> short names that become search words
     'netto': 'Netto', 'fotex': 'Føtex', 'føtex': 'Føtex', 'bilka': 'Bilka', 'rema-1000': 'Rema 1000', 'lidl': 'Lidl',
     'coop': 'Coop', 'kvickly': 'Kvickly', 'superbrugsen': 'SuperBrugsen', 'brugsen': 'Brugsen', 'irma': 'Irma',
@@ -67,15 +96,28 @@ def keep(p):
     name = clean_name(p.get('product_name_da') or p.get('product_name') or p.get('product_name_en'))
     if len(name) < 2: return None
     n = p.get('nutriments') or {}
+    # energy: the kcal field, else kJ / 4.184. (Taking kJ when the kcal field does not add up was tried and rejected:
+    # sugar-free sweets have a right low kcal and a kJ that was typed/computed from the carbs; can't tell which is right.)
     kcal = num(n.get('energy-kcal_100g'))
     if kcal is None:
         kj = num(n.get('energy-kj_100g')) or num(n.get('energy_100g'))
         kcal = kj / 4.184 if kj is not None else None
+    tries = [kcal] if kcal is not None else []
     pr, cb, ft = num(n.get('proteins_100g')), num(n.get('carbohydrates_100g')), num(n.get('fat_100g'))
-    if None in (kcal, pr, cb, ft) or kcal > 900 or max(pr, cb, ft) > 100 or pr + cb + ft > 105: return None
     fi, al = num(n.get('fiber_100g')) or 0, num(n.get('alcohol_100g')) or 0
+    if not tries: return None
+    miss = [v is None for v in (pr, cb, ft)]
+    if all(miss): return None
+    if any(miss):
+        # one or two of protein/carbs/fat not typed in: they count as 0 ONLY when the typed ones already explain the
+        # kcal tightly (soft drink: kcal = 4 x carbs, so its protein and fat really are ~0); else the product is dropped
+        pr, cb, ft = pr or 0, cb or 0, ft or 0
+        calc = 4 * pr + 4 * cb + 9 * ft + 2 * fi + 7 * al * 0.789
+        tries = [k for k in tries if abs(calc - k) <= max(5, 0.08 * k)]
+    if max(pr, cb, ft) > 100 or pr + cb + ft > 105: return None
     calc = 4 * pr + 4 * cb + 9 * ft + 2 * fi + 7 * al * 0.789
-    if abs(calc - kcal) > max(40, 0.25 * kcal): return None   # the label does not add up: typo somewhere
+    kcal = next((k for k in tries if k <= 900 and abs(calc - k) <= max(40, 0.25 * k)), None)
+    if kcal is None: return None   # the label does not add up: typo somewhere
     row = {'c': code, 'n': name, 'k': round(kcal), 'p': round(pr, 1), 'cb': round(cb, 1), 'f': round(ft, 1)}
     b = clean_name((p.get('brands') or '').split(',')[0])
     b = BRAND_FIX.get(re.sub(r'[^a-z0-9]', '', b.lower()), b)
@@ -97,20 +139,74 @@ def keep(p):
     return row
 
 
+DK_ONLY = re.compile(r"f[øo]tex|bilka|kvickly|brugsen|\birma\b|365 ?discount|l[øo]vbjerg|salling|nemlig|\bfakta\b|danmark|denmark", re.I)
+SHARED = re.compile(r"netto|rema|\bcoop\b|lidl|aldi|\bspar\b|\bmeny\b|7-eleven|circle ?k", re.I)
+DK_PLACE = re.compile(r"danmark|denmark|k[øo]benhavn|copenhagen|aarhus|[åa]rhus|odense|aalborg|esbjerg|randers|kolding|horsens|"
+                      r"vejle|roskilde|herning|silkeborg|n[æa]stved|fredericia|viborg|k[øo]ge|holstebro|slagelse|hiller[øo]d|"
+                      r"svendborg|frederiksberg|gentofte|lyngby|helsing[øo]r|s[øo]nderborg|haderslev|holb[æa]k|r[øo]dovre|"
+                      r"hvidovre|glostrup|ballerup|valby|amager", re.I)
+# words only Danish spells this way (Norwegian: melk, fløte, hvete, inneholder, vann, rapsolje, egg, gjær, hvorav, mettede,
+# karbohydrat; Swedish: mjölk, grädde, vete, vatten, ägg, jäst, varav; Dutch: olie but raapzaad-/zonnebloem-/olijfolie).
+# Each family counts once (rapsolie + solsikkeolie = 1 word), so one repeated word never passes rule 4 alone.
+DA_WORDS = [(f, re.compile(r'(?<![a-zæøå])(' + rx + r')(?![a-zæøå])', re.I)) for f, rx in (
+    ('mælk', r'\w*mælk\w*'), ('fløde', r'\w*fløde\w*'), ('hvede', r'hvede\w*|\w*hvedemel'), ('indeholder', r'indeholder'),
+    ('vand', r'vand'), ('olie', r'(raps|solsikke|oliven|kokos|palme)olie'), ('æg', r'æg|æggeblomme|\w*ægge\w*'), ('gær', r'gær'),
+    ('heraf', r'heraf'), ('mættede', r'mættede?'), ('kulhydrat', r'kulhydrat\w*'), ('næringsindhold', r'næringsindhold'),
+    ('sødemiddel', r'sødemidl?e?r?|sødestof\w*'), ('surhed', r'surhedsregul\w*'), ('farvestof', r'farvestof\w*'),
+    ('spor', r'spor af'))]
+
+
+def da_words(*texts):
+    t = ' '.join(x or '' for x in texts)
+    return {f for f, rx in DA_WORDS if rx.search(t)}
+
+
+NEAR = ('en:sweden', 'en:norway', 'en:germany')   # neighbouring markets that often share packs (and EANs) with Denmark
+
+
+def dk_reason(g):
+    """Why a product counts as sold in Denmark (None = not). g(column) reads a CSV column. See the docstring."""
+    countries = g('countries_tags').split(',')
+    if 'en:denmark' in countries: return 'country'
+    stores, place = g('stores'), DK_PLACE.search(g('purchase_places'))
+    if DK_ONLY.search(stores): return 'store'
+    if place: return 'place'
+    words = da_words(g('product_name'), g('generic_name'), g('ingredients_text'))
+    if len(words) >= 2: return 'label'
+    if words and SHARED.search(stores): return 'store+label'
+    dk_code = re.sub(r'\D', '', g('code')).lstrip('0')[:2] == '57' and len(g('code').lstrip('0')) == 13
+    if '-dk-scans' in g('popularity_tags'):
+        if dk_code or words or SHARED.search(stores): return 'scans'
+        if len([c for c in countries if c]) >= 3 and any(c in countries for c in NEAR): return 'scans+intl'
+    if dk_code and words: return 'dk-code+label'
+    return None
+
+
+def LATIN(s):
+    """True when most letters are Latin (Danish/German/French... names), not Greek, Cyrillic, Arabic, Thai..."""
+    letters = [c for c in s if c.isalpha()]
+    return bool(letters) and sum(c < '\u0250' for c in letters) >= 0.8 * len(letters)
+
+
 def from_dump(lines):
-    """Rows of OFF's tab-separated export (header first) -> the same dicts the search API gives."""
+    """Rows of OFF's tab-separated export (header first) -> the same dicts the search API gives (+ 'why', 'pri')."""
     import csv
     csv.field_size_limit(10 ** 8)
     rd = csv.reader(lines, delimiter='\t', quoting=csv.QUOTE_NONE)
     head = next(rd); ix = {k: i for i, k in enumerate(head)}
-    get_ = lambda r, k: r[ix[k]] if k in ix and ix[k] < len(r) else ''
     nut = [k for k in head if k.endswith('_100g')]
     for r in rd:
-        if 'en:denmark' not in get_(r, 'countries_tags').split(','): continue
-        yield {'code': get_(r, 'code'), 'product_name': get_(r, 'product_name'), 'brands': get_(r, 'brands'),
-               'product_quantity': get_(r, 'product_quantity'), 'serving_quantity': get_(r, 'serving_quantity'),
-               'stores_tags': [re.sub(r'[^a-z0-9æøå]+', '-', t.strip().lower()).strip('-') for t in (get_(r, 'stores_tags') or get_(r, 'stores') or '').split(',') if t.strip()],
-               'unique_scans_n': get_(r, 'unique_scans_n'), 'nutriments': {k: get_(r, k) for k in nut if get_(r, k) != ''}}
+        get_ = lambda k: r[ix[k]] if k in ix and ix[k] < len(r) else ''
+        why = dk_reason(get_)
+        if not why: continue
+        names = [n for n in (get_('product_name'), get_('abbreviated_product_name'), get_('generic_name')) if n.strip()]
+        if why != 'country': names = [n for n in names if LATIN(n)]
+        if not names: continue
+        yield {'code': get_('code'), 'product_name': names[0],
+               'brands': get_('brands'), 'product_quantity': get_('product_quantity'), 'serving_quantity': get_('serving_quantity'),
+               'stores_tags': [re.sub(r'[^a-z0-9æøå]+', '-', t.strip().lower()).strip('-') for t in (get_('stores_tags') or get_('stores') or '').split(',') if t.strip()],
+               'unique_scans_n': get_('unique_scans_n'), 'why': why, 'pri': 0 if why == 'country' else 1,
+               'nutriments': {k: get_(k) for k in nut if get_(k) != ''}}
 
 
 def write(out):
@@ -122,12 +218,14 @@ def write(out):
 
 def main():
     if '--dump' in sys.argv:
-        rows = sorted(from_dump(sys.stdin), key=lambda p: -(num(p.get('unique_scans_n')) or 0))  # most scanned first
-        out, seen = [], set()
+        # listed for Denmark first, then the other Danish signs; most scanned first inside each
+        rows = sorted(from_dump(sys.stdin), key=lambda p: (p['pri'], -(num(p.get('unique_scans_n')) or 0)))
+        out, seen, why = [], set(), {}
         for p in rows:
             r = keep(p)
-            if r and r['c'] not in seen: seen.add(r['c']); out.append(r)
-        print(f'{len(rows)} Danish rows in the export, kept {len(out)}')
+            if r and r['c'].lstrip('0') not in seen and len(out) < MAX:
+                seen.add(r['c'].lstrip('0')); out.append(r); why[p['why']] = why.get(p['why'], 0) + 1
+        print(f'{len(rows)} Danish rows in the export, kept {len(out)}: {why}')
         return write(out)
     first = get(1)
     total = int(first.get('count') or 0)

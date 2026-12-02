@@ -208,6 +208,28 @@ phone's data is tied to the web address and database name, so never rename those
   typing; coach counts this morning's weigh-in; the 7-day widget counts activities; About's update note names what 1.7 adds;
   English dates keep capitals inside sentences (`dayInText`); 6 hidden drawn exercises got da/fa names; corrected shop
   copies keep their serving; Persian breads first for «نان» in Persian; calorie goal minimum 800.
+- **Tools tab, 0.18.0 (owner: "a fourth one called tools ... scientific ones, something that you calculate"; owner picked the 9
+  tools):** tabs Progress | Food | Train | Tools (`js/view-tools.js`, nav = 4 columns). "About you" card: `settings.profile`
+  {sex 'm'|'f', born (year), height cm, act, rhr, goal, trainMin} (the welcome sheet now saves it too). Measurements in kv
+  `bodyLog` [{date, kind: 'bodyfat'|'waist', ...}] (in backups; one per kind per day). Body: skinfold body fat (Jackson-Pollock
+  3-site: men chest/abdomen/thigh, women triceps/suprailiac/thigh; 7-site; Siri 495/BD − 450; ACE categories; where-to-pinch
+  text per site; history + spark), lean mass + FFMI (normalised to 1.80 m; Kouri 1995 ~25 limit; women bands −3), metabolism
+  (Mifflin-St Jeor, Harris-Benedict revised 1984, Katch-McArdle when body fat is known; TDEE = average × activity; shows the
+  coach's MEASURED burn when ready). Gym: 1RM = average of Epley + Brzycki (`oneRm`, 1–12 reps) + % table (rounded 2.5 kg) +
+  "From your workouts" (best per exercise); DOTS (2019 coefficients, bodyweight clamped 40–210/150; rough levels 200/300/400/500;
+  squat/bench/deadlift prefilled from logged lifts by English name); heart-rate zones (Tanaka max 208 − 0.7·age, Karvonen
+  reserve, 5 zones) + VO2max from the Cooper 12-min run ((m − 504.9)/44.73, rough rating vs age/sex average). Food: recipe
+  builder (raw ingredients + finished weight → per 100 g, nutrient left out when an ingredient lacks it; saved to customFoods
+  with `recipe` {items:[{key,g}], cooked} and pack = finished weight), protein (ISSN 2017 g/kg by goal) + water (35 ml/kg +
+  0.5 L per training hour) with "use as my goal" buttons, waist-to-height (0.4/0.5/0.6 bands, NICE 2022) + BMI, waist history.
+  Translated texts that reach t() via variables are listed in tools/i18n/dynamic.json. Tests t43 (flashlight), t44 (tools).
+  Same release (0.17.2 work): scanner flashlight button always shown (asks the phone again for torch support for ~4 s,
+  ImageCapture nudge; explains when the phone says no); Persian batch 5 (`persian-research-5.json`, 90 dishes: khoresh aloo
+  esfenaj, estamboli polo (less sure), gaz, poolaki, masghati (less sure); micros in `persian-micros-C.json`; dropped: halim
+  bademjan, kaleh pacheh, sharbat khakshir (no usable sources); "kabab digi" = search word of kabab tabei); shop products
+  19,528 → 22,857 (off_dk.py rules: Danish-only chains/places, Danish-only label words, scanned-in-DK + Danish EAN/word/chain or
+  pan-European pack, missing macro counted 0 only when kcal already adds up; filtered export kept in scratchpad offdk/).
+  STILL TO DO Persian: pashmak, lavashak, sweet ajil, halim bademjan (needs a recipe with oil amounts), kaleh pacheh.
 - **Calorie coach + weekly report, 0.14.0 (`js/coach.js`):** real burn = average intake on fully logged days (≥ 800 kcal)
   over the last 21 days − best-fit weight slope (least squares through the window's weigh-ins, `fitLine`) × 7700 kcal/kg;
   needs ≥ 10 logged days + ≥ 3 weigh-ins spanning ≥ 10 days (else a "learning" card says what is missing). Clamped
@@ -384,7 +406,7 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.17.1)
+## The app (version 0.18.0)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.

@@ -504,7 +504,7 @@
 "salt": 0.16
 },
 "icon": "skewer",
-"kw": "Kabab tabei کباب تابه‌ای kabab tabei kabab tabeh kabab tabe ee kebab tabei kabob tabei tabei tabeh pan kebab pan kabob persian pan kebab pandekebab کباب تابه‌ای کباب تابه ای کباب تابه persian iransk persisk",
+"kw": "Kabab tabei کباب تابه‌ای kabab tabei kabab tabeh kabab tabe ee kebab tabei kabob tabei tabei tabeh pan kebab pan kabob persian pan kebab pandekebab کباب تابه‌ای کباب تابه ای کباب تابه kabab digi kabob digi kebab digi کباب دیگی persian iransk persisk",
 "portion": {
 "g": 140,
 "en": "2 pan kebabs (2 strips)",
@@ -1102,6 +1102,64 @@
 "microNote_fa": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است (میانگین همان دو دستور پخت)؛ عدس آن را پر از فولات می‌کند.",
 "meals": [
 "breakfast",
+"main"
+]
+},
+{
+"id": "khoresh-aloo-esfenaj",
+"kind": "stew",
+"en": "Khoresh aloo esfenaj (lamb, spinach and sour plum stew, stew only)",
+"da": "Khoresh aloo esfenaj – persisk gryderet med lam, spinat og syrlige blommer (kun gryderet)",
+"fa": "خورش آلو اسفناج",
+"n": {
+"kcal": 187,
+"protein": 9.1,
+"carbs": 8.9,
+"fat": 13.4,
+"fibre": 2.3,
+"vitA": 336.0,
+"vitD": 0.04,
+"vitE": 1.9,
+"vitK": 356.0,
+"vitC": 23.0,
+"vitB1": 0.11,
+"vitB2": 0.23,
+"niacin": 2.8,
+"vitB6": 0.23,
+"folate": 149.0,
+"vitB12": 1.0,
+"sodium": 82.0,
+"potassium": 563.0,
+"calcium": 84.0,
+"magnesium": 69.0,
+"iron": 2.6,
+"zinc": 2.2,
+"selenium": 8.6,
+"phosphorus": 108.0,
+"sugar": 3.9,
+"satFat": 4.9,
+"salt": 0.2
+},
+"icon": "spinach",
+"kw": "Khoresh aloo esfenaj خورش آلو اسفناج khoresh aloo esfenaj khoresht aloo esfenaj khoresh-e aloo esfenaj aloo esfenaj alu esfenaj aloo esfenaaj alu esfenaj khoresh esfenaj aloo spinach prune stew spinach plum stew spinach stew prune stew spinat gryderet spinat svesker blommer خورش آلو اسفناج خورشت آلو اسفناج آلو اسفناج خورش اسفناج و آلو خورش اسفناج persian iransk persisk",
+"portion": {
+"g": 250,
+"en": "1 portion (stew)",
+"da": "1 portion (gryderet)"
+},
+"method": "calculated from recipe",
+"note": "Stew only (log the rice on its own): lamb, lots of spinach and sour golden plums.",
+"microNote": "Worked out from the same recipe as the calories, using USDA values for each ingredient; cooking lowers vitamin C and some B vitamins, so those can be a bit lower, and salt added while cooking is not counted (average of the same two recipes); the golden sour plums are counted as USDA prunes and the sour grape juice as lemon juice; the lamb's missing vitamins D, E and K come from a similar USDA lamb shoulder entry (FDC 172496); the spinach makes it very rich in vitamin K and vitamin A.",
+"sources": [
+"https://thecaspianchef.com/2020/04/khoresh-aloo-esfenaj-spinach-and-golden-plum-stew-with-lamb/",
+"https://www.hamisharafi.com/free-recipes/aloo-esfenaj",
+"https://fdc.nal.usda.gov/"
+],
+"note_da": "Kun gryderet (registrér risen for sig): lam, masser af spinat og syrlige gule blommer.",
+"microNote_da": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med (gennemsnit af de samme to opskrifter); de syrlige gule blommer er regnet som USDA-svesker og den sure druesaft som citronsaft; lammekødets manglende D-, E- og K-vitamin kommer fra en lignende USDA-post for lammebov (FDC 172496); spinaten giver rigtig meget K- og A-vitamin.",
+"note_fa": "فقط خورش (برنج را جدا ثبت کنید): گوشت گوسفند، مقدار زیادی اسفناج و آلو زرد ترش.",
+"microNote_fa": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است (میانگین همان دو دستور پخت)؛ آلو زرد ترش با مقادیر آلوی خشک USDA و آب‌غوره با مقادیر آب لیمو حساب شده؛ ویتامین‌های D، E و K گوشت گوسفند که نبود از یک ردیف مشابه سردست گوسفند در USDA (FDC ۱۷۲۴۹۶) آمده است؛ اسفناج ویتامین K و ویتامین A خیلی زیادی دارد.",
+"meals": [
 "main"
 ]
 },
@@ -1979,6 +2037,63 @@
 "microNote_fa": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است (میانگین همان دو دستور پخت)؛ برنج و رشته بدون غنی‌سازی حساب شده‌اند، مثل ایران و دانمارک.",
 "meals": [
 "festive",
+"main"
+]
+},
+{
+"id": "estamboli-polo",
+"kind": "rice",
+"en": "Estamboli polo (tomato rice with potatoes and ground beef)",
+"da": "Estamboli polo – persisk tomatris med kartofler og hakket oksekød",
+"fa": "استانبولی پلو",
+"n": {
+"kcal": 167,
+"protein": 4.7,
+"carbs": 22.8,
+"fat": 6.2,
+"fibre": 1.1,
+"vitA": 9.0,
+"vitD": 0.01,
+"vitE": 0.47,
+"vitK": 8.1,
+"vitC": 7.4,
+"vitB1": 0.05,
+"vitB2": 0.05,
+"niacin": 1.3,
+"vitB6": 0.17,
+"folate": 10.0,
+"vitB12": 0.3,
+"sodium": 14.0,
+"potassium": 219.0,
+"calcium": 16.0,
+"magnesium": 16.0,
+"iron": 0.72,
+"zinc": 0.94,
+"selenium": 5.6,
+"phosphorus": 67.0,
+"sugar": 1.3,
+"satFat": 1.6,
+"salt": 0.03
+},
+"icon": "rice",
+"kw": "Estamboli polo استانبولی پلو estamboli polo estamboli polow estanboli polo estanbuli polo eslamboli polo eslamboli polow istanbuli polo estamboli eslamboli tomato rice persian tomato rice rice with potatoes tomatris ris med tomat ris med kartofler استانبولی پلو استانبولی‌پلو استامبولی پلو استانبولی اسلامبولی پلو persian iransk persisk",
+"portion": {
+"g": 300,
+"en": "1 plate",
+"da": "1 tallerken"
+},
+"method": "calculated from recipe",
+"note": "Less sure: worked out from one recipe. Tomato rice with potatoes and ground beef, cooked in one pot.",
+"microNote": "Worked out from the same recipe as the calories, using USDA values for each ingredient; cooking lowers vitamin C and some B vitamins, so those can be a bit lower, and salt added while cooking is not counted; the beef gives vitamin B12 and zinc, the tomatoes and potatoes potassium.",
+"sources": [
+"https://cookingcounty.com/estamboli-polo",
+"https://fdc.nal.usda.gov/"
+],
+"note_da": "Mindre sikkert: regnet ud fra én opskrift. Tomatris med kartofler og hakket oksekød, kogt i én gryde.",
+"microNote_da": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; oksekødet giver B12-vitamin og zink, tomaterne og kartoflerne kalium.",
+"note_fa": "کمتر مطمئنیم: از یک دستور پخت حساب شده. پلوی گوجه‌ای با سیب‌زمینی و گوشت چرخ‌کرده که در یک قابلمه پخته می‌شود.",
+"microNote_fa": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است؛ گوشت گاو ویتامین B۱۲ و روی دارد، و گوجه‌فرنگی و سیب‌زمینی پتاسیم.",
+"meals": [
 "main"
 ]
 },
@@ -4021,6 +4136,159 @@
 "microNote_fa": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است (میانگین همان دو دستور پخت)؛ شیر کلسیم و ویتامین D دارد.",
 "meals": [
 "dessert"
+]
+},
+{
+"id": "gaz",
+"kind": "sweet",
+"en": "Gaz (Isfahan nougat with pistachios)",
+"da": "Gaz – persisk nougat fra Isfahan med pistacienødder",
+"fa": "گز",
+"n": {
+"kcal": 407,
+"protein": 6.8,
+"carbs": 75.9,
+"fat": 8.6,
+"sugar": 61.2,
+"salt": 0.2
+},
+"icon": "candy",
+"kw": "Gaz گز gaz gaz isfahan gaz esfahan gaz angebin gaz angabin gaz pistachio gaz-e esfahan gaz khonsar persian nougat nougat nougat isfahan pistacie nougat گز گز اصفهان گز انگبینی گز پسته‌ای گز پسته گز لقمه گز آردی persian iransk persisk",
+"portion": {
+"g": 20,
+"en": "2 pieces",
+"da": "2 stykker"
+},
+"method": "label",
+"note": "From two shop labels. Isfahan nougat with pistachios: the more pistachio, the more fat and calories.",
+"microNote": "",
+"sources": [
+"https://world.openfoodfacts.org/product/6260692400159",
+"https://world.openfoodfacts.org/product/6260277700018",
+"https://world.openfoodfacts.org/product/6261718000032",
+"https://fdc.nal.usda.gov/"
+],
+"note_da": "Fra to butiksetiketter. Nougat fra Isfahan med pistacienødder: jo flere pistacier, jo mere fedt og flere kalorier.",
+"note_fa": "از دو برچسب فروشگاهی. گز اصفهان با پسته: هر چه پسته بیشتر باشد، چربی و کالری هم بیشتر است.",
+"meals": [
+"snack",
+"festive"
+]
+},
+{
+"id": "poolaki",
+"kind": "sweet",
+"en": "Poolaki (thin saffron sugar candy from Isfahan)",
+"da": "Poolaki – tynde persiske safran-sukkerbolsjer fra Isfahan",
+"fa": "پولکی",
+"n": {
+"kcal": 388,
+"protein": 0.0,
+"carbs": 98.4,
+"fat": 0.0,
+"fibre": 0.0,
+"sugar": 98.4,
+"vitA": 0.0,
+"vitD": 0.0,
+"vitE": 0.0,
+"vitK": 0.0,
+"vitC": 0.0,
+"vitB1": 0.0,
+"vitB2": 0.02,
+"niacin": 0.0,
+"vitB6": 0.0,
+"folate": 0.0,
+"vitB12": 0.0,
+"sodium": 0.99,
+"potassium": 2.0,
+"calcium": 0.99,
+"magnesium": 0.0,
+"iron": 0.05,
+"zinc": 0.01,
+"selenium": 0.59,
+"phosphorus": 0.0,
+"satFat": 0.0,
+"salt": 0.0
+},
+"icon": "candy",
+"kw": "Poolaki پولکی poolaki pulaki poulaki poolaki esfahan poolaki isfahan sequin candy sugar candy saffron candy persian candy bolsjer sukkerbolsje safran bolsje پولکی پولکی اصفهان پولکی زعفرانی persian iransk persisk",
+"portion": {
+"g": 10,
+"en": "2 pieces",
+"da": "2 stykker"
+},
+"method": "calculated from recipe",
+"note": "Thin saffron sugar candy from Isfahan: almost pure sugar, about 19 kcal per piece.",
+"microNote": "Poolaki is cooked sugar, so it has practically no vitamins or minerals.",
+"sources": [
+"https://app.ckbk.com/recipe/food23478c08s001ss001r039/sequin-candies",
+"https://app.ckbk.com/recipe/silk23409c07s001ss001r019/persian-sequin-candy",
+"https://fdc.nal.usda.gov/"
+],
+"note_da": "Tyndt safran-sukkerbolsje fra Isfahan: næsten rent sukker, ca. 19 kcal pr. stk.",
+"microNote_da": "Poolaki er kogt sukker, så den har praktisk talt ingen vitaminer eller mineraler.",
+"note_fa": "آبنبات نازک زعفرانی اصفهان: تقریباً شکر خالص، هر دانه حدود ۱۹ kcal.",
+"microNote_fa": "پولکی شکر پخته است، پس عملاً هیچ ویتامین یا ماده‌ی معدنی ندارد.",
+"meals": [
+"snack"
+]
+},
+{
+"id": "masghati",
+"kind": "sweet",
+"en": "Masghati (rose-water and starch sweet with almonds and pistachios)",
+"da": "Masghati – persisk sødspise af stivelse og rosenvand med mandler og pistacier",
+"fa": "مسقطی",
+"n": {
+"kcal": 201,
+"protein": 2.9,
+"carbs": 27.9,
+"fat": 9.4,
+"fibre": 1.5,
+"vitA": 25.0,
+"vitD": 0.0,
+"vitE": 1.8,
+"vitC": 0.41,
+"vitB1": 0.08,
+"vitB2": 0.06,
+"niacin": 0.32,
+"vitB6": 0.13,
+"folate": 7.0,
+"vitB12": 0.01,
+"sodium": 2.5,
+"potassium": 118.0,
+"calcium": 24.0,
+"magnesium": 26.0,
+"iron": 0.54,
+"zinc": 0.36,
+"selenium": 1.1,
+"phosphorus": 68.0,
+"sugar": 18.6,
+"satFat": 2.4,
+"salt": 0.01
+},
+"icon": "candy",
+"kw": "Masghati مسقطی masghati masqati masghati shirazi masghati lari maskati rose water pudding rosewater sweet starch sweet persian turkish delight rosenvand sødspise مسقطی مسقطی لاری مسقطی شیرازی مسقطی گلاب persian iransk persisk",
+"portion": {
+"g": 55,
+"en": "1 piece (diamond)",
+"da": "1 stykke (rombe)"
+},
+"method": "calculated from recipe",
+"note": "Less sure: how much water boils off is a guess. Soft rose-water and starch sweet with almonds and pistachios; one diamond ≈ 110 kcal.",
+"microNote": "Worked out from the same recipe as the calories, using USDA values for each ingredient; cooking lowers vitamin C and some B vitamins, so those can be a bit lower, and salt added while cooking is not counted; vitamin K is left out because USDA has no value for pistachios; the almonds give vitamin E.",
+"sources": [
+"https://turmericsaffron.blogspot.com/2011/02/masghati-persian-rose-water-cardamom.html",
+"https://anselmasfoodblog.blogspot.com/2011/02",
+"https://fdc.nal.usda.gov/"
+],
+"note_da": "Mindre sikkert: hvor meget vand der koger væk, er et skøn. Blød sødspise af stivelse og rosenvand med mandler og pistacier; ét stykke ≈ 110 kcal.",
+"microNote_da": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; K-vitamin er udeladt, fordi USDA ikke har en værdi for pistacienødder; mandlerne giver E-vitamin.",
+"note_fa": "کمتر مطمئنیم: مقدار آبی که بخار می‌شود تخمینی است. شیرینی نرم از نشاسته و گلاب با بادام و پسته؛ هر لوزی ≈ ۱۱۰ kcal.",
+"microNote_fa": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است؛ ویتامین K حساب نشده چون USDA برای پسته مقداری ندارد؛ بادام ویتامین E دارد.",
+"meals": [
+"dessert",
+"festive"
 ]
 },
 {
