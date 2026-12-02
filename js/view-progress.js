@@ -154,7 +154,8 @@ export function onboarding() {
           const protein = Math.round(w * 1.8), fat = Math.round(kcal * 0.25 / 9);
           const carbs = Math.max(0, Math.round((kcal - protein * 4 - fat * 9) / 4));
           if (w) db.put('weights', { date: today(), kg: w });
-          finish({ kcal, protein, fat, carbs });
+          const profile = { sex: sex.value, born: new Date().getFullYear() - Math.round(a), height: Math.round(hgt), act: num(act.value) }; // remembered for the Tools tab (0.18.0)
+          finish({ kcal, protein, fat, carbs, profile });
         } }, t('Get started')));
     }, { full: true, onClose: () => { if (!settings.onboarded) saveSettings({ onboarded: true }).then(res); } });
   });

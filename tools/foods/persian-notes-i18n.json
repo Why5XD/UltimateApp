@@ -846,5 +846,53 @@
    "note": "تقریباً همه‌ی کالری از شاخه نبات می‌آید (≈ ۷۵ kcal، اگر کامل حل شود).",
    "microNote": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است (چای سیاه دم‌کرده‌ی USDA + یک شاخه نبات که شکر سفید حساب شده)؛ چای کمی پتاسیم دارد، بقیه‌اش قند است."
   }
+ },
+ "khoresh-aloo-esfenaj": {
+  "da": {
+   "note": "Kun gryderet (registrér risen for sig): lam, masser af spinat og syrlige gule blommer.",
+   "microNote": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med (gennemsnit af de samme to opskrifter); de syrlige gule blommer er regnet som USDA-svesker og den sure druesaft som citronsaft; lammekødets manglende D-, E- og K-vitamin kommer fra en lignende USDA-post for lammebov (FDC 172496); spinaten giver rigtig meget K- og A-vitamin."
+  },
+  "fa": {
+   "note": "فقط خورش (برنج را جدا ثبت کنید): گوشت گوسفند، مقدار زیادی اسفناج و آلو زرد ترش.",
+   "microNote": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است (میانگین همان دو دستور پخت)؛ آلو زرد ترش با مقادیر آلوی خشک USDA و آب‌غوره با مقادیر آب لیمو حساب شده؛ ویتامین‌های D، E و K گوشت گوسفند که نبود از یک ردیف مشابه سردست گوسفند در USDA (FDC ۱۷۲۴۹۶) آمده است؛ اسفناج ویتامین K و ویتامین A خیلی زیادی دارد."
+  }
+ },
+ "estamboli-polo": {
+  "da": {
+   "note": "Mindre sikkert: regnet ud fra én opskrift. Tomatris med kartofler og hakket oksekød, kogt i én gryde.",
+   "microNote": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; oksekødet giver B12-vitamin og zink, tomaterne og kartoflerne kalium."
+  },
+  "fa": {
+   "note": "کمتر مطمئنیم: از یک دستور پخت حساب شده. پلوی گوجه‌ای با سیب‌زمینی و گوشت چرخ‌کرده که در یک قابلمه پخته می‌شود.",
+   "microNote": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است؛ گوشت گاو ویتامین B۱۲ و روی دارد، و گوجه‌فرنگی و سیب‌زمینی پتاسیم."
+  }
+ },
+ "gaz": {
+  "da": {
+   "note": "Fra to butiksetiketter. Nougat fra Isfahan med pistacienødder: jo flere pistacier, jo mere fedt og flere kalorier."
+  },
+  "fa": {
+   "note": "از دو برچسب فروشگاهی. گز اصفهان با پسته: هر چه پسته بیشتر باشد، چربی و کالری هم بیشتر است."
+  }
+ },
+ "poolaki": {
+  "da": {
+   "note": "Tyndt safran-sukkerbolsje fra Isfahan: næsten rent sukker, ca. 19 kcal pr. stk.",
+   "microNote": "Poolaki er kogt sukker, så den har praktisk talt ingen vitaminer eller mineraler."
+  },
+  "fa": {
+   "note": "آبنبات نازک زعفرانی اصفهان: تقریباً شکر خالص، هر دانه حدود ۱۹ kcal.",
+   "microNote": "پولکی شکر پخته است، پس عملاً هیچ ویتامین یا ماده‌ی معدنی ندارد."
+  }
+ },
+ "masghati": {
+  "da": {
+   "note": "Mindre sikkert: hvor meget vand der koger væk, er et skøn. Blød sødspise af stivelse og rosenvand med mandler og pistacier; ét stykke ≈ 110 kcal.",
+   "microNote": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; K-vitamin er udeladt, fordi USDA ikke har en værdi for pistacienødder; mandlerne giver E-vitamin."
+  },
+  "fa": {
+   "note": "کمتر مطمئنیم: مقدار آبی که بخار می‌شود تخمینی است. شیرینی نرم از نشاسته و گلاب با بادام و پسته؛ هر لوزی ≈ ۱۱۰ kcal.",
+   "microNote": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است؛ ویتامین K حساب نشده چون USDA برای پسته مقداری ندارد؛ بادام ویتامین E دارد."
+  }
  }
 }

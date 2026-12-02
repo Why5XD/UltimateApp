@@ -1,0 +1,299 @@
+[
+ {
+  "slug": "khoresh-aloo-esfenaj",
+  "en": "Khoresh aloo esfenaj (lamb, spinach and sour plum stew, stew only)",
+  "fa_latin": "Khoresh aloo esfenaj",
+  "fa": "خورش آلو اسفناج",
+  "da": "Khoresh aloo esfenaj – persisk gryderet med lam, spinat og syrlige blommer (kun gryderet)",
+  "per100g": {
+   "kcal": 187,
+   "protein": 9.1,
+   "carbs": 8.9,
+   "fat": 13.4,
+   "fibre": 2.3
+  },
+  "portion": {
+   "g": 250,
+   "label_en": "1 portion (stew)",
+   "label_da": "1 portion (gryderet)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://thecaspianchef.com/2020/04/khoresh-aloo-esfenaj-spinach-and-golden-plum-stew-with-lamb/",
+    "what": "Recipe (The Caspian Chef), 4 servings: 1 large onion, 4 tbsp ghee, 1 lb lamb, 1 1/2 cups water, 1 cup aloo zard (golden sour plums), 4 tbsp ab ghooreh, 4 bunches spinach",
+    "values": "158 kcal, P8.4 C10.4 F10.0 fibre 2.9 per 100 g calculated (batch 2260 kcal / 1432 g cooked; 358 g per serving)"
+   },
+   {
+    "url": "https://www.hamisharafi.com/free-recipes/aloo-esfenaj",
+    "what": "Recipe (Hami Sharafi), 4 servings: 500 g lamb leg/shoulder, 500 g spinach, 6 tbsp vegetable oil, 10 golden sour prunes (aloo bokhara), 1 large onion, 3 garlic cloves, 3 tbsp lemon juice, 2 tsp sugar, 500 ml water",
+    "values": "216 kcal, P9.7 C7.4 F16.8 fibre 1.7 per 100 g calculated (batch 2288 kcal / 1059 g cooked; 265 g per serving)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredients: lamb shoulder blade 172556, ghee 171314, soybean oil 172370, spinach raw 168462, prunes (dried plums) 168162, lemon juice 167747, onion 170000, garlic 169230, sugar 169655",
+    "values": "per-ingredient values used in calc5.py"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (158 and 216 kcal/100 g: The Caspian Chef uses almost 3 times as much spinach, which thins it out; Hami Sharafi uses more oil). Atwater 4×9.1+4×8.9+9×13.4+2×2.3 = 197 vs 187 (5 %) OK. Cooked weight assumed: lamb ×0.7, onion fried ×0.5, spinach sautéed until dry ×0.45, plums soaked ×1.3, 150-200 g of the water left as sauce. USDA has no dried golden plums (aloo zard / aloo bokhara): prunes used (sour plums have less sugar, so carbs may be a little high); ab ghooreh counted as lemon juice; 1 cup plums ≈ 150 g with stones, 10 aloo bokhara ≈ 60 g with stones (85 % flesh); 1 bunch spinach = 340 g (USDA). Stew only; rice not included. Portion 250 g as other khoresh in the app.",
+  "note_short": "Stew only (log the rice on its own): lamb, lots of spinach and sour golden plums.",
+  "search_words": [
+   "khoresh aloo esfenaj",
+   "khoresht aloo esfenaj",
+   "khoresh-e aloo esfenaj",
+   "aloo esfenaj",
+   "alu esfenaj",
+   "aloo esfenaaj",
+   "alu esfenaj khoresh",
+   "esfenaj aloo",
+   "spinach prune stew",
+   "spinach plum stew",
+   "spinach stew",
+   "prune stew",
+   "spinat gryderet",
+   "spinat",
+   "svesker",
+   "blommer",
+   "خورش آلو اسفناج",
+   "خورشت آلو اسفناج",
+   "آلو اسفناج",
+   "خورش اسفناج و آلو",
+   "خورش اسفناج"
+  ]
+ },
+ {
+  "slug": "estamboli-polo",
+  "en": "Estamboli polo (tomato rice with potatoes and ground beef)",
+  "fa_latin": "Estamboli polo",
+  "fa": "استانبولی پلو",
+  "da": "Estamboli polo – persisk tomatris med kartofler og hakket oksekød",
+  "per100g": {
+   "kcal": 167,
+   "protein": 4.7,
+   "carbs": 22.8,
+   "fat": 6.2,
+   "fibre": 1.1
+  },
+  "portion": {
+   "g": 300,
+   "label_en": "1 plate",
+   "label_da": "1 tallerken"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://cookingcounty.com/estamboli-polo",
+    "what": "Recipe (Cooking County; page since removed, text read from a copy at freemanforpets56.blogspot.com/2022/05/persian-rice-with-tomato-and-beef.html), kateh method: 2 1/2 cups rice, 300 g ground beef, 2 medium onions, 2 medium potatoes, 3 medium tomatoes (pureed), 2 tbsp tomato paste, 5 tbsp oil",
+    "values": "167 kcal, P4.7 C22.8 F6.2 fibre 1.1 per 100 g calculated (batch 3563 kcal / 2134 g cooked; ~5 plates of 427 g)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredients: long-grain rice raw unenriched 169756, ground beef 80/20 174036, onion 170000, potato 170026, tomato 170457, tomato paste 170459, soybean oil 172370",
+    "values": "per-ingredient values used in calc5.py"
+   }
+  ],
+  "notes": "One recipe only (other English meat versions could not be opened; Turmeric & Saffron's version is vegetarian). Atwater 4×4.7+4×22.8+9×6.2+2×1.1 = 168 vs 167 OK. Cooked weight assumed: rice ×2.84 as chelo in the app (the tomato puree is part of its cooking water), beef ×0.75, onion fried ×0.5, potato ×0.9, all oil kept. Grams: rice 185 g/cup, medium onion 110 g, medium potato 213 g, medium tomato 123 g, oil 13.6 g/tbsp. 80/20 beef assumed (Iranian mince is often 15-20 % fat); with lean beef ≈ 155 kcal/100 g. A version with chunks of stew meat or fried potato tahdig on top is richer.",
+  "note_short": "Less sure: worked out from one recipe. Tomato rice with potatoes and ground beef, cooked in one pot.",
+  "search_words": [
+   "estamboli polo",
+   "estamboli polow",
+   "estanboli polo",
+   "estanbuli polo",
+   "eslamboli polo",
+   "eslamboli polow",
+   "istanbuli polo",
+   "estamboli",
+   "eslamboli",
+   "tomato rice",
+   "persian tomato rice",
+   "rice with potatoes",
+   "tomatris",
+   "ris med tomat",
+   "ris med kartofler",
+   "استانبولی پلو",
+   "استانبولی‌پلو",
+   "استامبولی پلو",
+   "استانبولی",
+   "اسلامبولی پلو"
+  ]
+ },
+ {
+  "slug": "gaz",
+  "en": "Gaz (Isfahan nougat with pistachios)",
+  "fa_latin": "Gaz",
+  "fa": "گز",
+  "da": "Gaz – persisk nougat fra Isfahan med pistacienødder",
+  "per100g": {
+   "kcal": 407,
+   "protein": 6.8,
+   "carbs": 75.9,
+   "fat": 8.6,
+   "sugar": 61.2,
+   "salt": 0.16
+  },
+  "portion": {
+   "g": 20,
+   "label_en": "2 pieces",
+   "label_da": "2 stykker"
+  },
+  "method": "label",
+  "sources": [
+   {
+    "url": "https://world.openfoodfacts.org/product/6260692400159",
+    "what": "Product label (Open Food Facts): Gaz, Kermani (Isfahan)",
+    "values": "424 kcal, P7, C69 (sugars 51), F14 (sat 2), salt 0.18 per 100 g"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/6260277700018",
+    "what": "Product label (Open Food Facts): Special Gaz, Meraj",
+    "values": "389 kcal, P6.6, C82.7 (sugars 71.3), F3.1 (sat 0.26), salt 0.14 per 100 g; serving 1 piece = 10 g"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/6261718000032",
+    "what": "Ingredients only (Open Food Facts): Asli Boldaji Gaz: sugar, rose water, glucose, egg white, angebin (manna), pistachios 28 %",
+    "values": "no nutrition table; used for the composition check in the notes"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central: pistachios raw 170184, egg white 172183, sugar 169655 (composition check)",
+    "values": "28 % pistachio + egg white + sugar/glucose with ~8 % water ≈ 395-420 kcal/100 g"
+   }
+  ],
+  "notes": "Mean of 2 labels. Atwater 4×6.8+4×75.9+9×8.6 = 408 vs 407 OK (Kermani 430 vs 424, Meraj 385 vs 389). The two labels differ in fat (14 vs 3.1 g) because gaz is sold with different amounts of pistachio (the 'special' Meraj gaz has little; Kermani sells a 42 % pistachio gaz). Composition check: a 28 % pistachio gaz (Asli Boldaji) works out at about 395-420 kcal/100 g, inside the label range. Gaz with 40 %+ pistachio is about 430-450 kcal/100 g. Piece size from the Meraj label (10 g); hand-cut pieces from a slab are often bigger. Portion: 2 pieces = 20 g ≈ 81 kcal.",
+  "note_short": "From two shop labels. Isfahan nougat with pistachios: the more pistachio, the more fat and calories.",
+  "search_words": [
+   "gaz",
+   "gaz isfahan",
+   "gaz esfahan",
+   "gaz angebin",
+   "gaz angabin",
+   "gaz pistachio",
+   "gaz-e esfahan",
+   "gaz khonsar",
+   "persian nougat",
+   "nougat",
+   "nougat isfahan",
+   "pistacie nougat",
+   "گز",
+   "گز اصفهان",
+   "گز انگبینی",
+   "گز پسته‌ای",
+   "گز پسته",
+   "گز لقمه",
+   "گز آردی"
+  ]
+ },
+ {
+  "slug": "poolaki",
+  "en": "Poolaki (thin saffron sugar candy from Isfahan)",
+  "fa_latin": "Poolaki",
+  "fa": "پولکی",
+  "da": "Poolaki – tynde persiske safran-sukkerbolsjer fra Isfahan",
+  "per100g": {
+   "kcal": 388,
+   "protein": 0.0,
+   "carbs": 98.4,
+   "fat": 0.0,
+   "fibre": 0.0,
+   "sugar": 98.4
+  },
+  "portion": {
+   "g": 10,
+   "label_en": "2 pieces",
+   "label_da": "2 stykker"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://app.ckbk.com/recipe/food23478c08s001ss001r039/sequin-candies",
+    "what": "Recipe (Najmieh Batmanglij, Food of Life): 1 cup (200 g) sugar, 1 tbsp wine vinegar, cardamom seeds, saffron water; cooked to caramel and dropped as teaspoon-sized discs",
+    "values": "200 g sugar → ~203 g candy (water and vinegar boil off; 1.3 % water left as in hard candy) = 382 kcal, C98.7 per 100 g"
+   },
+   {
+    "url": "https://app.ckbk.com/recipe/silk23409c07s001ss001r019/persian-sequin-candy",
+    "what": "Same recipe in Batmanglij's Silk Road Cooking: 1 cup sugar, 1 tbsp wine vinegar, cardamom, saffron",
+    "values": "same as above"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy: Candies, hard 167990; Sugars, granulated 169655",
+    "values": "hard candy 394 kcal, C98 per 100 g; sugar 387 kcal, C99.98"
+   }
+  ],
+  "notes": "Mean of the recipe calculation (382 kcal) and USDA hard candy (394 kcal), both practically pure sugar. Atwater 4×98.4 = 394 vs 388 (1.5 %) OK. Vinegar only keeps the sugar from crystallising; saffron and cardamom add nothing measurable. Piece weight is an estimate (a teaspoon of hot syrup ≈ 5 g; shop poolaki discs are similar). Sesame or butter poolaki (poolaki konjedi / karei) has more fat and is not covered here. Portion: 2 pieces ≈ 10 g ≈ 39 kcal.",
+  "note_short": "Thin saffron sugar candy from Isfahan: almost pure sugar, about 19 kcal per piece.",
+  "search_words": [
+   "poolaki",
+   "pulaki",
+   "poulaki",
+   "poolaki esfahan",
+   "poolaki isfahan",
+   "sequin candy",
+   "sugar candy",
+   "saffron candy",
+   "persian candy",
+   "bolsjer",
+   "sukkerbolsje",
+   "safran bolsje",
+   "پولکی",
+   "پولکی اصفهان",
+   "پولکی زعفرانی"
+  ]
+ },
+ {
+  "slug": "masghati",
+  "en": "Masghati (rose-water and starch sweet with almonds and pistachios)",
+  "fa_latin": "Masghati",
+  "fa": "مسقطی",
+  "da": "Masghati – persisk sødspise af stivelse og rosenvand med mandler og pistacier",
+  "per100g": {
+   "kcal": 201,
+   "protein": 2.9,
+   "carbs": 27.9,
+   "fat": 9.4,
+   "fibre": 1.5
+  },
+  "portion": {
+   "g": 55,
+   "label_en": "1 piece (diamond)",
+   "label_da": "1 stykke (rombe)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://turmericsaffron.blogspot.com/2011/02/masghati-persian-rose-water-cardamom.html",
+    "what": "Recipe (Turmeric & Saffron), about 30 diamonds: 1 cup cornstarch, 1 1/2 cups sugar, 4 tbsp butter, 1 cup blanched almonds, 1 cup pistachios (half on top), 1/3 cup rose water, 5 cups water, saffron, cardamom; ~30 min cooking uncovered",
+    "values": "201 kcal, P2.9 C27.9 F9.4 fibre 1.5 per 100 g calculated (batch 3383 kcal / 1686 g; 56 g = 113 kcal per diamond)"
+   },
+   {
+    "url": "https://anselmasfoodblog.blogspot.com/2011/02",
+    "what": "Same recipe reposted (Anselma's food blog), butter given as 4-6 tbsp",
+    "values": "with 6 tbsp butter ≈ 209 kcal/100 g"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredients: cornstarch 169698, sugar 169655, butter unsalted 173430, almonds blanched 170568, pistachios raw 170184",
+    "values": "per-ingredient values used in calc5.py"
+   }
+  ],
+  "notes": "One recipe (the second source is a repost). Atwater 4×2.9+4×27.9+9×9.4+2×1.5 = 211 vs 201 (5 %) OK. The big unknown is how much water boils off: assumed 25 % of the 1.3 l liquid in ~30 min uncovered simmering (final 1686 g). If only 10 % boils off it is ≈ 180 kcal/100 g, if 40 % ≈ 227. Grams: cornstarch 128 g/cup, sugar 200 g/cup, slivered almonds 108 g/cup, pistachios 123 g/cup. Lar/Shiraz shop masghati made with wheat starch and fewer nuts is lighter.",
+  "note_short": "Less sure: how much water boils off is a guess. Soft rose-water and starch sweet with almonds and pistachios; one diamond ≈ 110 kcal.",
+  "search_words": [
+   "masghati",
+   "masqati",
+   "masghati shirazi",
+   "masghati lari",
+   "maskati",
+   "rose water pudding",
+   "rosewater sweet",
+   "starch sweet",
+   "persian turkish delight",
+   "rosenvand",
+   "sødspise",
+   "مسقطی",
+   "مسقطی لاری",
+   "مسقطی شیرازی",
+   "مسقطی گلاب"
+  ]
+ }
+]

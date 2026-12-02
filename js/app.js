@@ -7,6 +7,7 @@ import { toast, closeAllSheets, backable } from './ui.js';
 import { progressView, onboarding, weighSheet } from './view-progress.js';
 import { foodView, openAddFood, openScan, relogSheet } from './view-food.js';
 import { trainView, startNext, wName } from './view-train.js';
+import { toolsView } from './view-tools.js';
 import { native, pushWidgets, setBars } from './native.js';
 import { syncWidgetTaps, activeHabits, habitsSheet } from './habits.js';
 import { loadShop } from './data.js';
@@ -17,6 +18,7 @@ const TABS = [
   { id: 'progress', label: 'Progress', icon: '<path d="M3 20h18M6 16l4-5 4 3 5-8"/>', view: progressView },
   { id: 'food', label: 'Food', icon: '<path d="M12 7c-2-3-7-2-7 3 0 5 3 10 7 10s7-5 7-10c0-5-5-6-7-3z"/><path d="M12 7c0-2 1-4 3-5"/>', view: foodView },
   { id: 'train', label: 'Train', icon: '<path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/>', view: trainView },
+  { id: 'tools', label: 'Tools', icon: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18.5h2M12 18.5h2M16 15v3.5"/>', view: toolsView }, // 0.18.0: calculators
 ];
 // tab labels stay English here; translated when drawn: t(tab.label)
 const VIEWS = { ...Object.fromEntries(TABS.map(tb => [tb.id, tb.view])), settings: settingsView };
