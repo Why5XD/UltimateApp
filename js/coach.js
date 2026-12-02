@@ -9,7 +9,7 @@
 // Settings: settings.coach = { pace: kg per week (−0.5 = lose half a kilo), goalKg, burn (last estimate), checked (Monday
 // of the last check-in), hidden (Monday of the hidden weekly report) }.
 import { data } from './data.js';
-import { h, add, db, fmt, num, today, addDays, parseIso, niceDate, settings, saveSettings, sumNutrients, workoutVolume, exerciseHistory } from './core.js';
+import { h, add, db, fmt, signed, num, today, addDays, parseIso, niceDate, settings, saveSettings, sumNutrients, workoutVolume, exerciseHistory } from './core.js';
 import { sheet, field, numInput, toast, card, confirmBox } from './ui.js';
 import { refresh } from './app.js';
 import { t, tn, locale } from './i18n.js';
@@ -112,7 +112,7 @@ export function forecastLine(weights, goalKg) {
   if (!f) return null;
   if (f.done) return t('🎯 You are at your goal of {kg} kg.', { kg: fmt(goalKg, 1) });
   if (f.stalled) return t('Goal {kg} kg: your trend is not moving that way yet ({left} kg to go).', { kg: fmt(goalKg, 1), left: fmt(Math.abs(f.left), 1) });
-  return t('On track to reach {kg} kg around {date} ({pace} kg a week).', { kg: fmt(goalKg, 1), date: longDay(f.date), pace: (f.perWeek < 0 ? '−' : '+') + fmt(Math.abs(f.perWeek), 2) });
+  return t('On track to reach {kg} kg around {date} ({pace} kg a week).', { kg: fmt(goalKg, 1), date: longDay(f.date), pace: signed(f.perWeek, 2) });
 }
 
 /* ---------- coach card on Progress ---------- */
@@ -141,7 +141,7 @@ export async function coachCard() {
   }
   return h('section', { class: 'card coach-due' },
     h('div', { class: 'lbl' }, h('span', {}, t('Weekly check-in')), h('small', {}, t('calorie coach'))),
-    h('p', { class: 'lead' }, t('To {pace}: eat {goal} kcal a day', { pace: paceText, goal: fmt(goal) }), h('small', { class: 'muted' }, ' ' + t('(now {kcal}, {diff})', { kcal: fmt(settings.kcal), diff: (diff > 0 ? '+' : '−') + fmt(Math.abs(diff)) }))),
+    h('p', { class: 'lead' }, t('To {pace}: eat {goal} kcal a day', { pace: paceText, goal: fmt(goal) }), h('small', { class: 'muted' }, ' ' + t('(now {kcal}, {diff})', { kcal: fmt(settings.kcal), diff: signed(diff) }))),
     explain,
     h('div', { class: 'row gap' },
       h('button', { class: 'btn primary grow', onclick: () => useGoal(goal) }, t('Use {kcal}', { kcal: fmt(goal) })),

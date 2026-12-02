@@ -1,11 +1,12 @@
 // Food screen: daily calorie + macro tracking, food search, vitamins and minerals.
-import { h, add, db, fmt, num, numK, today, addDays, niceDate, dayInText, settings, sumNutrients, entryNutrients } from './core.js';
+import { h, add, db, fmt, signed, num, numK, today, addDays, niceDate, dayInText, settings, sumNutrients, entryNutrients } from './core.js';
 import { data, searchFoods, searchShop, loadShop, entryName, foodName, foodAlt, fridaName, portionLabel, portionText, foodIconUrl, amountText, findByBarcode } from './data.js';
 import { sheet, bar, field, numInput, toast, header, ring, confirmBox } from './ui.js';
 import { refresh, state, openSettings } from './app.js';
 import { scanFood, foodForm, editOwnFood } from './scan.js';
 import { dayBonus, loadSportIcons, sportIcon, activityLabel } from './activity.js';
 import { habitsCard, pillsOn, pillOf, activeHabits } from './habits.js';
+import { wName } from './view-train.js';
 import { quickAddSheet, mealOn, copyEntries, undoToast, savedMeals, saveMealSheet, savedMealRow } from './meals.js';
 import { t, tn, tl, lang, sep } from './i18n.js';
 
@@ -50,7 +51,7 @@ export async function foodView(root) {
             bar(tot[k] || 0, settings[k], cls)]))),
       h('div', { class: 'kcal-line' },
         h('span', {}, t('Eaten') + ' ', h('b', { class: 'num' }, fmt(tot.kcal || 0))),
-        act.bonus ? h('button', { class: 'earned', onclick: () => earnedSheet(act, date) }, '🔥 ' + t('Earned') + ' ', h('b', { class: 'num' }, '+' + fmt(act.bonus))) : null,
+        act.bonus ? h('button', { class: 'earned', onclick: () => earnedSheet(act, date) }, '🔥 ' + t('Earned') + ' ', h('b', { class: 'num' }, signed(act.bonus))) : null,
         h('span', {}, t('Goal') + ' ', h('b', { class: 'num' }, fmt(goal)))),
       h('div', { class: 'row gap' },
         h('button', { class: 'btn primary grow', onclick: () => searchSheet(startMeal, date) }, t('+ Add food')),
@@ -81,8 +82,8 @@ function earnedSheet(act, date) {
   sheet(t('Calories earned'), b => add(b,
     h('p', { class: 'muted' }, t('Half of what you burned is added to your food budget. Burn estimates tend to run high, so this keeps you on the safe side.')),
     act.list.map(a => h('div', { class: 'row' }, sportIcon(a.sport), h('div', { class: 'grow' }, h('div', { class: 'nm' }, activityLabel(a)), h('div', { class: 'muted small' }, t('{n} kcal burned', { n: fmt(a.kcal) }))), h('b', { class: 'num kc' }, '+' + fmt(a.bonus)))),
-    act.gym.map(w => h('div', { class: 'row' }, sportIcon('gym'), h('div', { class: 'grow' }, h('div', { class: 'nm' }, w.name), h('div', { class: 'muted small' }, t('{n} kcal burned (low estimate)', { n: fmt(w.kcal) }))), h('b', { class: 'num kc' }, '+' + fmt(w.bonus)))),
-    h('div', { class: 'row' }, h('div', { class: 'grow nm' }, t('Total for {day}', { day: dayInText(date) })), h('b', { class: 'num kc' }, '+' + fmt(act.bonus)))));
+    act.gym.map(w => h('div', { class: 'row' }, sportIcon('gym'), h('div', { class: 'grow' }, h('div', { class: 'nm' }, wName(w)), h('div', { class: 'muted small' }, t('{n} kcal burned (low estimate)', { n: fmt(w.kcal) }))), h('b', { class: 'num kc' }, '+' + fmt(w.bonus)))),
+    h('div', { class: 'row' }, h('div', { class: 'grow nm' }, t('Total for {day}', { day: dayInText(date) })), h('b', { class: 'num kc' }, signed(act.bonus)))));
 }
 
 // Widget button "+ Food".
@@ -199,7 +200,7 @@ function searchSheet(meal, date) {
         if (!recents.length) add(list, h('div', { class: 'empty' }, t('Foods you log show up here, ready to add again with one tap.')));
         else add(list, h('button', { class: 'menu-row', onclick: () => { close(); relogSheet(date, meal); } }, t('↻  Log your last meal again')),
           meals.length ? h('h3', {}, t('Foods')) : null,
-          recents.map(r => row(r.f, r.grams)),
+          recents.map(r => ({ ...r, f: data.foodByKey.get(r.f.key) })).filter(r => r.f).map(r => row(r.f, r.grams)), // the CURRENT food (an own food may have been changed or deleted meanwhile)
           h('p', { class: 'muted small center' }, t('The + adds the same amount as last time. Tap a name to change the amount.')));
       } else if (tab === 'mine') {
         const mine = data.foods.filter(f => f.custom);
@@ -254,7 +255,7 @@ function copyBtn(list, date, meal, cls = 'menu-row', after) {
 const pcf = n => ['protein', 'carbs', 'fat'].every(k => n[k] == null) ? '' : t('P {p} · C {c} · F {f}', { p: n.protein == null ? '–' : fmt(n.protein, 1), c: n.carbs == null ? '–' : fmt(n.carbs, 1), f: n.fat == null ? '–' : fmt(n.fat, 1) });
 
 function amountSheet({ food, entry, meal, date, grams, after, redraw }) {
-  const f = food || data.foodByKey.get(entry.foodKey) || { en: entry.name, da: entry.name, n: entry.n, group: '' };
+  const f = food || data.foodByKey.get(entry.foodKey) || { en: entry.name, da: entry.name, n: entry.n, group: '', custom: /^c:/.test(entry.foodKey) }; // a deleted own food: no "Data:" line
   const per = entry ? entry.n : f.n;
   // chain items without a published weight are counted in portions (stored as grams = portions × 100)
   const pp = !!(f.perPortion || (entry && entry.unit === 'portion'));
@@ -285,7 +286,7 @@ function amountSheet({ food, entry, meal, date, grams, after, redraw }) {
       field(pp ? t('Amount (portions)') : t('Amount (grams)'), g),
       pp ? h('div', { class: 'chips' }, [[0.5, t('½ portion')], [1, portionText(f.portion) || t('1 portion')], [1.5, t('1½ portions')], [2, t('2 portions')], [3, t('3 portions')]].map(([v, l]) => h('button', { class: 'chip' + (v === start / 100 ? ' on' : ''), onclick: () => { g.value = v; upd(); } }, l))) :
       h('div', { class: 'chips' }, f.portion && f.portion.g ? h('button', { class: 'chip on', onclick: () => { g.value = f.portion.g; upd(); } }, portionLabel(f)) : null,
-        f.pack ? [[0.5, t('½ package')], [1, t('1 package')]].map(([k, label]) => h('button', { class: 'chip on', onclick: () => { g.value = Math.round(f.pack * k); upd(); } }, t('{label} ({n} g)', { label, n: fmt(f.pack * k) }))) : null,
+        f.pack ? (f.recipe ? [[0.5, t('½ recipe')], [1, t('Whole recipe')]] : [[0.5, t('½ package')], [1, t('1 package')]]).map(([k, label]) => h('button', { class: 'chip on', onclick: () => { g.value = Math.round(f.pack * k); upd(); } }, t('{label} ({n} g)', { label, n: fmt(f.pack * k) }))) : null,
         [50, 100, 150, 200, 250, 500].map(v => h('button', { class: 'chip', onclick: () => { g.value = v; upd(); } }, t('{n} g', { n: v })))),
       out,
       f.custom && !entry ? h('button', { class: 'link', onclick: () => { close(); editOwnFood(f, row => { redraw && redraw(); if (row) amountSheet({ food: row, meal, date, grams: num(g.value), after, redraw }); }); } }, t('Edit this food (name, icon, numbers, barcode) ›')) : null,

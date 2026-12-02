@@ -94,11 +94,13 @@ export function scanSheet() {
         // Flashlight (owner 0.17.2: "add a flash ... when it's dark"). Many Android phones only report the torch a moment
         // after the camera shows its first picture (or after an ImageCapture is made), so ask again a few times. The button
         // is always shown: when the phone says no, a tap explains it instead of the button being missing.
-        let on = false, torchOk = !!caps.torch;
+        let on = false, torchOk = !!caps.torch, switching = false;
         const fl = h('button', { class: 'chip torch', 'aria-pressed': 'false', onclick: async () => {
           if (!torchOk) return toast(t('This phone does not let the app turn on the flashlight here. Turn on more light, or type the barcode numbers.'), 'warn');
-          try { await track.applyConstraints({ advanced: [{ torch: !on }] }); on = !on; }
-          catch { return toast(t('The flashlight could not be turned on.'), 'warn'); }
+          if (switching) return; switching = true; const want = !on; // a quick double tap must not get out of step with the light
+          try { await track.applyConstraints({ advanced: [{ torch: want }] }); on = want; }
+          catch { switching = false; return toast(t('The flashlight could not be turned on.'), 'warn'); }
+          switching = false;
           fl.classList.toggle('on', on); fl.setAttribute('aria-pressed', String(on)); fl.textContent = on ? t('🔦 Light off') : t('🔦 Light on');
         } }, t('🔦 Light on'));
         tools.append(fl);
@@ -135,7 +137,7 @@ export function scanSheet() {
 
 function typeCode(finish) {
   sheet(t('Type the barcode'), (b, close) => {
-    const inp = h('input', { type: 'text', inputMode: 'numeric', autocomplete: 'off', placeholder: t('e.g. 5701234567890'), maxLength: 14 });
+    const inp = h('input', { type: 'text', inputMode: 'numeric', autocomplete: 'off', placeholder: t('e.g. 5701234567890'), maxLength: 24 }); // spaces as printed on the pack are allowed
     const go = () => {
       const code = normDigits(inp.value).replace(/\D/g, ''); // Persian digits too
       if (code.length < 8) return toast(t('A barcode has 8 or 13 digits (the numbers under the stripes).'), 'warn');
@@ -259,8 +261,8 @@ export function foodForm({ rec = null, start = {}, barcode = '', note = '', onCa
       if (!name) return toast(t('Give the food a name.'), 'warn');
       if (!inputs.kcal.value.trim()) return toast(t('Type the energy (kcal) from the label.'), 'warn');
       if (busy) return; // double tap must not make two own foods
-      const per100g = {};
-      for (const [k] of LABEL) { const t = inputs[k].value.trim(); if (t !== '') per100g[k] = num(t); } // empty = "no data", not 0
+      const per100g = { ...(rec ? rec.per100g : {}) }; // keep nutrients the form does not show (vitamins of a recipe)
+      for (const [k] of LABEL) { const t = inputs[k].value.trim(); if (t !== '') per100g[k] = num(t); else delete per100g[k]; } // empty = "no data", not 0
       if (Object.values(per100g).some(x => !(x >= 0))) return toast(t('Numbers can\'t be negative.'), 'warn');
       if (per100g.kcal > 900) return toast(t('More than 900 kcal per 100 g is not possible. Check the label (kcal, not kJ).'), 'warn');
       if (['protein', 'carbs', 'fat'].some(k => per100g[k] > 100)) return toast(t('Protein, carbs and fat can\'t be more than 100 g per 100 g.'), 'warn');

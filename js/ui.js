@@ -37,7 +37,10 @@ export function closeAllSheets() { while (openSheets.length) openSheets.pop()();
 export function sheet(title, build, opts = {}) {
   const wrap = h('div', { class: 'sheet-wrap' });
   let closed = false;
-  const shut = () => { if (closed) return; closed = true; wrap.style.pointerEvents = 'none'; /* no taps while it slides away */ wrap.classList.remove('open'); setTimeout(() => wrap.remove(), 180); opts.onClose && opts.onClose(); };
+  // While it slides away the sheet still CATCHES taps (and does nothing with them): a quick second tap on "Add" must not
+  // fall through to the tab bar or page underneath (0.18.1). The box itself is inert, so nothing in it reacts any more.
+  const shut = () => { if (closed) return; closed = true; box.inert = true; wrap.classList.add('closing'); wrap.classList.remove('open'); setTimeout(() => wrap.remove(), 350); opts.onClose && opts.onClose(); };
+  const opened = Date.now();
   const close = () => {
     const i = openSheets.indexOf(shut); if (i >= 0) openSheets.splice(i, 1); shut();
     // last sheet closed with ✕ / Save / the scrim: remove the spare history entry, so the next Back leaves the app
@@ -51,7 +54,8 @@ export function sheet(title, build, opts = {}) {
   const box = h('div', { class: 'sheet' + (opts.full ? ' full' : '') },
     h('div', { class: 'sheet-head' }, h('span', { class: 'tag' }, title), h('button', { class: 'x', onclick: close, 'aria-label': t('Close') }, '✕')),
     body);
-  wrap.append(h('div', { class: 'scrim', onclick: close }), box);
+  // a double tap that opened this sheet must not close it again with its second tap on the dark background
+  wrap.append(h('div', { class: 'scrim', onclick: () => { if (Date.now() - opened > 350) close(); } }), box);
   $('#sheets').append(wrap);
   build(body, close);
   requestAnimationFrame(() => wrap.classList.add('open'));
