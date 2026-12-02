@@ -2,10 +2,11 @@
 // ("my usual breakfast"). Saved meals live in IndexedDB kv 'savedMeals' (so they are in every backup):
 // [{ id, name, items: [{ foodKey, name, grams, n, unit? }] }]. Quick-add entries are normal foodLog rows with
 // foodKey 'q:quick', grams 100 and unit 'quick' (n = the typed totals), so every total and chart counts them.
-import { h, add, db, fmt, num, today, addDays, niceDate, sumNutrients } from './core.js';
+import { h, add, db, fmt, num, numK, today, addDays, niceDate, sumNutrients } from './core.js';
 import { sheet, field, numInput, toast, confirmBox } from './ui.js';
 import { refresh } from './app.js';
-import { t, tn, tl, sep } from './i18n.js';
+import { t, tn, tl, sep, normDigits } from './i18n.js';
+import { entryName, QUICK_NAMES } from './data.js';
 
 export const MEALS = ['Breakfast', 'Lunch', 'Dinner', 'Snacks'];
 const entryOf = (e, date, meal) => ({ date, meal, foodKey: e.foodKey, name: e.name, grams: e.grams, n: e.n, ...(e.unit ? { unit: e.unit } : {}) });
@@ -20,7 +21,7 @@ export async function copyEntries(list, date, meal) {
   return ids;
 }
 export function undoToast(text, ids) {
-  toast(text, '', { label: 'Undo', fn: async () => { for (const id of ids) await db.del('foodLog', id); refresh(); } });
+  toast(text, '', { label: t('Undo'), fn: async () => { for (const id of ids) await db.del('foodLog', id); refresh(); } });
 }
 // "Copy yesterday's Lunch (3 foods · 640 kcal)": a one-tap button, or null when that meal was empty yesterday.
 export async function copyYesterdayButton(date, meal, after, cls = 'menu-row') {
@@ -44,7 +45,7 @@ export function saveMealSheet(list, meal) {
     let busy = false;
     add(b, h('p', { class: 'muted' }, tn(list.length, '{n} food · {kcal} kcal. Saved meals are in Add food (Recent and My foods): one tap adds them all.', '{n} foods · {kcal} kcal. Saved meals are in Add food (Recent and My foods): one tap adds them all.', { kcal: fmt(kcalOf(list)) })),
       field(t('Name'), nm),
-      h('ul', { class: 'steps' }, list.map(e => h('li', {}, e.name))),
+      h('ul', { class: 'steps' }, list.map(e => h('li', {}, entryName(e)))),
       h('button', { class: 'btn primary block', onclick: async () => {
         if (busy) return;
         const name = nm.value.trim();
@@ -68,7 +69,7 @@ export function savedMealRow(m, getDate, getMeal, after) {
   return h('div', { class: 'row food-row' },
     h('button', { class: 'row tap grow', onclick: () => savedMealSheet(m, getDate, getMeal, after) },
       h('span', { class: 'px ph star' }, '★'),
-      h('div', { class: 'grow' }, h('div', { class: 'nm' }, m.name), h('div', { class: 'muted small' }, m.items.map(i => i.name).join(sep()))),
+      h('div', { class: 'grow' }, h('div', { class: 'nm' }, m.name), h('div', { class: 'muted small' }, m.items.map(entryName).join(sep()))),
       h('b', { class: 'num kc' }, fmt(kcalOf(m.items)), h('small', { class: 'muted' }, ' ' + t('kcal')))),
     plus);
 }
@@ -76,7 +77,7 @@ function savedMealSheet(m, getDate, getMeal, after) {
   sheet(m.name, (b, close) => {
     let busy = false;
     add(b, h('p', { class: 'muted' }, tn(m.items.length, '{n} food · {kcal} kcal', '{n} foods · {kcal} kcal', { kcal: fmt(kcalOf(m.items)) })),
-      h('ul', { class: 'steps' }, m.items.map(e => h('li', {}, e.name))),
+      h('ul', { class: 'steps' }, m.items.map(e => h('li', {}, entryName(e)))),
       h('div', { class: 'row gap' },
         h('button', { class: 'btn danger', onclick: async () => {
           if (!await confirmBox(t('Delete the saved meal "{name}"? Food you already logged stays in your diary.', { name: m.name }))) return;
@@ -93,18 +94,18 @@ function savedMealSheet(m, getDate, getMeal, after) {
 /* ---------- quick add: just calories (and macros if known) ---------- */
 export function quickAddSheet({ date, meal, entry }) {
   sheet(entry ? t('Quick add') : t('Quick add calories'), (b, close) => {
-    const nm = h('input', { type: 'text', value: entry ? entry.name : '', placeholder: t('e.g. Cake at work'), maxLength: 40, 'aria-label': t('Name') });
+    const nm = h('input', { type: 'text', value: entry && !QUICK_NAMES.includes(entry.name) ? entry.name : '', placeholder: t('e.g. Cake at work'), maxLength: 40, 'aria-label': t('Name') });
     const kc = numInput(entry ? Math.round(entry.n.kcal) : '', { inputMode: 'numeric', 'aria-label': t('Calories (kcal)') });
     const mac = k => numInput(entry && entry.n[k] != null ? entry.n[k] : '', { inputMode: 'decimal', placeholder: '–', 'aria-label': t(k) });
     const p = mac('protein'), c = mac('carbs'), f = mac('fat');
     let busy = false;
     const save = async () => {
       if (busy) return;
-      const kcal = num(kc.value);
-      if (!(kcal >= 1 && kcal <= 5000) || !/^\s*\d+([.,]\d+)?\s*$/.test(kc.value)) return toast(t('Type the calories, a number from 1 to 5000.'), 'warn');
+      const kcal = numK(kc.value); // Persian digits and "1,200" (= 1200) understood
+      if (!(kcal >= 1 && kcal <= 5000) || !/^\s*\d+([.,' ]\d+)*\s*$/.test(normDigits(kc.value))) return toast(t('Type the calories, a number from 1 to 5000.'), 'warn');
       const n = { kcal };
       for (const [k, inp] of [['protein', p], ['carbs', c], ['fat', f]]) {
-        const s = String(inp.value).trim();
+        const s = normDigits(inp.value).trim();
         if (s === '') continue; // empty = no data, not zero
         const v = num(s);
         if (!(v >= 0 && v <= 500) || !/^\d+([.,]\d+)?$/.test(s)) return toast({ protein: t('Protein must be a number from 0 to 500 g.'), carbs: t('Carbs must be a number from 0 to 500 g.'), fat: t('Fat must be a number from 0 to 500 g.') }[k], 'warn');
@@ -121,7 +122,7 @@ export function quickAddSheet({ date, meal, entry }) {
       h('div', { class: 'grid3' }, field(t('Protein g'), p), field(t('Carbs g'), c), field(t('Fat g'), f)),
       h('div', { class: 'row gap' },
         entry ? h('button', { class: 'btn danger', onclick: async () => {
-          if (!await confirmBox(t('Remove "{name}" ({n} kcal) from your diary?', { name: entry.name, n: fmt(entry.n.kcal) }), t('Remove'))) return;
+          if (!await confirmBox(t('Remove "{name}" ({n} kcal) from your diary?', { name: entryName(entry), n: fmt(entry.n.kcal) }), t('Remove'))) return;
           await db.del('foodLog', entry.id); close(); toast(t('Removed from your diary')); refresh();
         } }, t('Delete')) : null,
         h('button', { class: 'btn primary grow', onclick: save }, entry ? t('Save') : t('Add'))));

@@ -82,6 +82,14 @@ for it in src:
     items.append({'id': it['slug'], 'kind': kind, 'en': it['en'], 'da': it.get('da') or it['en'], 'fa': it.get('fa', ''), 'n': n, 'icon': icon, 'kw': words,
                   'portion': {'g': it['portion']['g'], 'en': it['portion'].get('label_en', '1 portion'), 'da': it['portion'].get('label_da', '1 portion')},
                   'method': it.get('method', ''), 'note': it.get('note_short', ''), 'microNote': (MICROS.get(it['slug']) or {}).get('note', ''), 'sources': [s['url'] for s in it.get('sources', []) if s.get('url')]})
+# Danish + Persian versions of the plain note and the vitamins note (0.17.1, tools/foods/persian-notes-i18n.json
+# {slug: {da: {note, microNote}, fa: {...}}}); the app shows the one for its language, English when one is missing
+NOTES = json.load(open(os.path.join(ROOT, 'tools', 'foods', 'persian-notes-i18n.json'), encoding='utf-8')) if os.path.exists(os.path.join(ROOT, 'tools', 'foods', 'persian-notes-i18n.json')) else {}
+for x in items:
+    for lg in ('da', 'fa'):
+        tr = (NOTES.get(x['id']) or {}).get(lg) or {}
+        if tr.get('note') and x['note']: x['note_' + lg] = tr['note']
+        if tr.get('microNote') and x['microNote']: x['microNote_' + lg] = tr['microNote']
 for x in items:
     m = [k for k, ids in MEALS.items() if x['id'] in ids]
     if x['kind'] in ('kebab', 'stew', 'rice') and 'main' not in m: m.append('main')

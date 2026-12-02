@@ -1,6 +1,6 @@
 // Settings (opened with the gear on any screen): appearance, goals, preferences, backup, about.
 import { coachSheet } from './coach.js';
-import { h, add, db, num, today, niceDate, settings, saveSettings, APP_VERSION, BACKUP_APPS } from './core.js';
+import { h, add, db, num, wholeNum, fmt, today, niceDate, settings, saveSettings, APP_VERSION, BACKUP_APPS } from './core.js';
 import { data } from './data.js';
 import { sheet, field, numInput, toast, confirmBox, header, card } from './ui.js';
 import { refresh, closeSettings, applyTheme } from './app.js';
@@ -11,8 +11,9 @@ import { t, setLang, LANGS, sep } from './i18n.js';
 
 export async function settingsView(root) {
   const persisted = navigator.storage && navigator.storage.persisted ? await navigator.storage.persisted() : false;
-  const MAX = { kcal: 10000, protein: 1000, carbs: 1500, fat: 1000, rest: 900 };
-  const mk = key => numInput(settings[key], { onchange: async e => { const v = Math.round(num(e.target.value)); if (v > 0 && v <= (MAX[key] || 10000)) { await saveSettings({ [key]: v }); e.target.value = v; toast(t('Saved')); } else { e.target.value = settings[key]; toast(t('Use a number from 1 to {max}', { max: String(MAX[key] || 10000) }), 'warn'); } } }); // plain numbers in the box
+  const MAX = { kcal: 10000, protein: 1000, carbs: 1500, fat: 1000, rest: 900 }, MIN = { kcal: 800 };
+  // whole numbers; "2,500" / "2.500" mean 2500 (wholeNum), never 2.5
+  const mk = key => numInput(settings[key], { onchange: async e => { const v = wholeNum(e.target.value), lo = MIN[key] || 1, hi = MAX[key] || 10000; if (v >= lo && v <= hi) { await saveSettings({ [key]: v }); e.target.value = v; toast(t('Saved')); } else { e.target.value = settings[key]; toast(t('Use a number from {min} to {max}', { min: fmt(lo), max: fmt(hi) }), 'warn'); } } }); // plain numbers in the box
   const rare = h('input', { type: 'checkbox', checked: settings.showRare, onchange: async e => { await saveSettings({ showRare: e.target.checked }); } });
   const file = h('input', { type: 'file', accept: 'application/json,.json', hidden: true, onchange: async e => {
     const f = e.target.files[0]; if (!f) return;
@@ -59,7 +60,7 @@ export async function settingsView(root) {
     card(t('About'), null,
       h('p', { class: 'muted small' }, t('LifeStyle version {v}', { v: APP_VERSION }) + (native ? ' · ' + t('Android app') : '')),
       native ? null : h('a', { class: 'link', href: 'download/LifeStyle.apk', download: 'LifeStyle.apk' }, t('Get the Android app (home-screen widgets) ›')),
-      native && nativeVersion() < NATIVE_LATEST ? h('p', { class: 'note' }, t('A new version of the Android app is ready (automatic weekly backup). Tap below, let it download, open the file and tap Update. Your data stays.')) : null,
+      native && nativeVersion() < NATIVE_LATEST ? h('p', { class: 'note' }, (nativeVersion() < 7 ? t('A new version of the Android app is ready (automatic weekly backup). Tap below, let it download, open the file and tap Update. Your data stays.') : t('A new version of the Android app is ready (widgets in your language). Tap below, let it download, open the file and tap Update. Your data stays.'))) : null,
       native && nativeVersion() < NATIVE_LATEST ? h('a', { class: 'btn primary block', href: APK_URL }, t('Update the Android app')) : null,
       h('button', { class: 'link', onclick: checkUpdate }, t('Check for update ›')),
       h('button', { class: 'link', onclick: credits }, t('Credits & data sources ›'))));

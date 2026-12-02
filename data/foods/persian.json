@@ -53,6 +53,10 @@
 "https://foods.fatsecret.com/calories-nutrition/moby-dick/kubideh-kabob",
 "https://pmc.ncbi.nlm.nih.gov/articles/PMC8565229/"
 ],
+"note_da": "Ét spyd er ca. 89 g = ca. 228 kcal. Regnet ud fra en opskrift (lamme- + oksefars) med USDA-værdier. Mere mager fars giver mindre (190-220 kcal pr. 100 g). Tjekket mod et laboratoriestudie fra 2021 af restaurantretter i Teheran (Food Science & Nutrition).",
+"microNote_da": "Regnet ud fra den samme opskrift med USDA-værdier for grillet hakket okse- og lammekød. Salt tilsat \"efter smag\" er ikke talt med, så det reelle indhold af natrium/salt er højere.",
+"note_fa": "هر سیخ حدود ۸۹ g است = حدود ۲۲۸ kcal. از یک دستور پخت (گوشت چرخ‌کرده‌ی گوسفند + گوساله) با مقادیر USDA حساب شده. با گوشت کم‌چرب‌تر کمتر می‌شود (۱۹۰ تا ۲۲۰ kcal در هر ۱۰۰ g). با یک پژوهش آزمایشگاهی سال ۲۰۲۱ روی بشقاب‌های رستوران‌های تهران (Food Science & Nutrition) مقایسه شده است.",
+"microNote_fa": "از همان دستور پخت با مقادیر USDA برای گوشت چرخ‌کرده‌ی گوساله و گوسفند کبابی حساب شده. نمکی که «به اندازه‌ی لازم» اضافه می‌شود حساب نشده، پس سدیم/نمک واقعی بیشتر است.",
 "meals": [
 "main"
 ]
@@ -108,6 +112,10 @@
 "https://lunagrill.mymenuhd.com/MyMenu/Nutrition",
 "https://pmc.ncbi.nlm.nih.gov/articles/PMC8565229/"
 ],
+"note_da": "Kyllingelår pensles med smør. Med brystkød eller mindre smør er det lavere (135-165 kcal pr. 100 g). Et spyd på restaurant er ofte større (150-200 g).",
+"microNote_da": "Regnet ud fra USDA-værdier for ovnstegt kyllingelår plus smørret til pensling. Salt tilsat \"efter smag\" er ikke talt med, så det reelle indhold af natrium/salt er højere.",
+"note_fa": "ران مرغ که با کره رویش مالیده می‌شود. با گوشت سینه یا کره‌ی کمتر، کالری کمتر است (۱۳۵ تا ۱۶۵ kcal در هر ۱۰۰ g). سیخ رستوران معمولاً بزرگ‌تر است (۱۵۰ تا ۲۰۰ g).",
+"microNote_fa": "از ران مرغ کبابی USDA به‌علاوه‌ی کره‌ای که رویش مالیده می‌شود حساب شده. نمکی که «به اندازه‌ی لازم» اضافه می‌شود حساب نشده، پس سدیم/نمک واقعی بیشتر است.",
 "meals": [
 "main"
 ]
@@ -161,6 +169,10 @@
 "https://fdc.nal.usda.gov/",
 "https://foods.fatsecret.com/calories-nutrition/moby-dick/barreh-kabob"
 ],
+"note_da": "Mindre sikkert: regnet ud fra USDA-værdier for grillet oksemørbrad plus smør til pensling (ingen persisk opskrift med mængder kunne åbnes). Trimmet, mager mørbrad: ca. 200-250 kcal pr. 100 g.",
+"microNote_da": "Ud fra USDA grillet oksemørbrad med lidt smør (samme mindre sikre grundlag som kalorierne). Salt tilsat \"efter smag\" er ikke talt med, så det reelle indhold af natrium/salt er højere.",
+"note_fa": "کمتر مطمئنیم: از فیله‌ی گوساله‌ی کبابی USDA به‌علاوه‌ی کره‌ای که رویش مالیده می‌شود حساب شده (هیچ دستور پخت ایرانی با مقدار مواد پیدا نشد که باز شود). فیله‌ی کم‌چرب و تمیزشده: حدود ۲۰۰ تا ۲۵۰ kcal در هر ۱۰۰ g.",
+"microNote_fa": "از فیله‌ی گوساله‌ی کبابی USDA با کمی کره (همان پایه‌ی نامطمئن کالری‌ها). نمکی که «به اندازه‌ی لازم» اضافه می‌شود حساب نشده، پس سدیم/نمک واقعی بیشتر است.",
 "meals": [
 "main"
 ]
@@ -214,6 +226,10 @@
 "https://pmc.ncbi.nlm.nih.gov/articles/PMC8565229/",
 "https://fdc.nal.usda.gov/"
 ],
+"note_da": "En hel tallerken: ris + 2 spyd koobideh, 450 g som vejet på restauranter i Teheran = ca. 890 kcal. Smørklatten på risen giver ca. 70 kcal mere. Tjekket mod et laboratoriestudie fra 2021 af restaurantretter i Teheran (Food Science & Nutrition).",
+"microNote_da": "Tallerken med 170 g koobideh + 280 g ris med smør, hver del regnet ud med USDA-værdier. Salt tilsat \"efter smag\" er ikke talt med, så det reelle indhold af natrium/salt er højere.",
+"note_fa": "یک بشقاب کامل: برنج + ۲ سیخ کوبیده، ۴۵۰ g طبق وزن‌کشی در رستوران‌های تهران = حدود ۸۹۰ kcal. تکه کره‌ی روی برنج حدود ۷۰ kcal دیگر اضافه می‌کند. با یک پژوهش آزمایشگاهی سال ۲۰۲۱ روی بشقاب‌های رستوران‌های تهران (Food Science & Nutrition) مقایسه شده است.",
+"microNote_fa": "بشقاب ۱۷۰ g کوبیده + ۲۸۰ g برنج کره‌ای، هر کدام با مقادیر USDA حساب شده. نمکی که «به اندازه‌ی لازم» اضافه می‌شود حساب نشده، پس سدیم/نمک واقعی بیشتر است.",
 "meals": [
 "main"
 ]
@@ -267,6 +283,10 @@
 "https://www.thedeliciouscrescent.com/kotlet-meat-patties/",
 "https://fdc.nal.usda.gov/"
 ],
+"note_da": "Én stegt frikadelle (kød, løg, æg). Regnet ud fra en opskrift uden kartoffel; med kartoffel er den lidt lettere. Stegte frikadeller varierer med olien.",
+"microNote_da": "Regnet ud fra den samme opskrift med USDA-værdier for ingredienserne; tilberedning sænker C-vitamin og nogle B-vitaminer lidt, og salt \"efter smag\" er ikke talt med.",
+"note_fa": "یک کتلت سرخ‌شده (گوشت، پیاز، تخم‌مرغ). از دستور پختی بدون سیب‌زمینی حساب شده؛ با سیب‌زمینی کمی سبک‌تر است. کتلت سرخ‌کرده بسته به روغن فرق می‌کند.",
+"microNote_fa": "از همان دستور پخت با مقادیر USDA برای مواد اولیه حساب شده؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کمی کم می‌کند، و نمک «به اندازه‌ی لازم» حساب نشده است.",
 "meals": [
 "main",
 "snack"
@@ -322,6 +342,10 @@
 "https://www.unicornsinthekitchen.com/kabob-torsh-persian-pomegranate-walnut-kabobs/",
 "https://fdc.nal.usda.gov/"
 ],
+"note_da": "Mindre sikkert: hvor meget af valnødde-granatæble-pastaen der bliver på kødet, er gættet. Kun kød, uden ris eller brød.",
+"microNote_da": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med (gennemsnit af de samme to opskrifter); de manglende D-, E- og K-vitaminer i ribeye-bøffen kommer fra en lignende USDA-ribeye (FDC 173393), og myntens fra frisk basilikum; granatæblesiruppen er et skøn (USDA-granatæblejuice koncentreret 5,6 gange op til sirupens sukkerindhold).",
+"note_fa": "کمتر مطمئنیم: اینکه چقدر از سس گردو و انار روی گوشت می‌ماند حدسی است. فقط گوشت، بدون برنج یا نان.",
+"microNote_fa": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است (میانگین همان دو دستور پخت)؛ ویتامین‌های D، E و K که در ریب‌آی گوساله نبود از یک ریب‌آی مشابه در USDA (FDC ۱۷۳۳۹۳) آمده و برای نعناع از ریحان تازه؛ رب انار تخمینی است (آب انار USDA که ۵٫۶ برابر غلیظ شده تا قندش به اندازه‌ی رب برسد).",
 "meals": [
 "main"
 ]
@@ -376,6 +400,10 @@
 "https://familyspice.com/persian-meatballs-rice-koofteh-berenji/",
 "https://fdc.nal.usda.gov/"
 ],
+"note_da": "Én stor kødbolle af kød, ris og krydderurter med lidt af tomatsuppen. Brød er ikke med.",
+"microNote_da": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med (gennemsnit af de samme to opskrifter); krydderurterne giver meget K-vitamin, og suppen tilføjer salt.",
+"note_fa": "یک کوفته‌ی بزرگ از گوشت، برنج و سبزی با کمی از آب گوجه‌اش. نان حساب نشده.",
+"microNote_fa": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است (میانگین همان دو دستور پخت)؛ سبزی‌ها ویتامین K زیادی دارند و آب خورش نمک اضافه می‌کند.",
 "meals": [
 "main"
 ]
@@ -431,6 +459,10 @@
 "https://fdc.nal.usda.gov/food-details/2706258/nutrients",
 "https://fdc.nal.usda.gov/food-details/2706256/nutrients"
 ],
+"note_da": "Kun den stegte fisk – registrér krydderurterisen (sabzi polo) for sig. Hvid fisk; laks er federe.",
+"microNote_da": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; fisken giver selen, fosfor og B12-vitamin.",
+"note_fa": "فقط ماهی سرخ‌شده – سبزی‌پلو را جدا ثبت کنید. ماهی سفید؛ سالمون چرب‌تر است.",
+"microNote_fa": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است؛ ماهی سلنیوم، فسفر و ویتامین B1۲ دارد.",
 "meals": [
 "festive",
 "main"
@@ -486,6 +518,10 @@
 "https://fdc.nal.usda.gov/food-details/171798/nutrients",
 "https://fdc.nal.usda.gov/"
 ],
+"note_da": "Kun kød – registrér ris eller brød og grillet tomat for sig. Regnet ud fra en hel opskrift med oksekød 80/20.",
+"microNote_da": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; oksekødet giver zink, jern og B12-vitamin.",
+"note_fa": "فقط گوشت – برنج یا نان و گوجه‌ی کبابی را جدا ثبت کنید. از یک دستور پخت کامل با گوشت گوساله‌ی ۸۰/۲۰ حساب شده.",
+"microNote_fa": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است؛ گوشت گوساله روی، آهن و ویتامین B1۲ دارد.",
 "meals": [
 "main"
 ]
@@ -541,6 +577,10 @@
 "https://fdc.nal.usda.gov/",
 "https://world.openfoodfacts.org/product/0746646537035"
 ],
+"note_da": "Én stor fyldt kødbolle med lidt af saucen. Mindre sikkert: olien i de stegte løg er et skøn. Brød til tilit er ikke med.",
+"microNote_da": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; de tørrede berberisbær har ingen data og er ikke talt med (under 3 % af retten).",
+"note_fa": "یک کوفته‌ی بزرگ پرشده با کمی از سسش. کمتر مطمئنیم: روغن پیاز داغ تخمینی است. نان برای تیلیت حساب نشده.",
+"microNote_fa": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است؛ برای زرشک خشک داده‌ای نیست و حساب نشده (کمتر از ۳ % غذا).",
 "meals": [
 "main"
 ]
@@ -591,6 +631,10 @@
 "https://fdc.nal.usda.gov/food-details/172533/nutrients",
 "https://fdc.nal.usda.gov/food-details/172614/nutrients"
 ],
+"note_da": "Kun lever – stykker af lammehalefedt (donbeh) på spyddet, brød og løg er ikke med.",
+"microNote_da": "Taget fra den samme USDA-post som kalorierne; lever er ekstremt rig på A-vitamin, B12-vitamin og jern – én portion har flere dages A-vitamin, så spis den hellere en gang imellem end hver dag.",
+"note_fa": "فقط جگر – تکه‌های دنبه‌ی روی سیخ، نان و پیاز حساب نشده.",
+"microNote_fa": "از همان ردیف USDA برداشته شده که کالری‌ها از آن آمده؛ جگر خیلی پر از ویتامین A، ویتامین B1۲ و آهن است – یک پرس به اندازه‌ی چند روز ویتامین A دارد، پس بهتر است گاهی خورده شود، نه هر روز.",
 "meals": [
 "main"
 ]
@@ -646,6 +690,10 @@
 "https://world.openfoodfacts.org/product/0052851166305",
 "https://pmc.ncbi.nlm.nih.gov/articles/PMC8565229/"
 ],
+"note_da": "Kun gryderet – registrér risen (chelo) for sig. Regnet ud fra en persisk opskrift med USDA-værdier for ingredienserne; en dåse Sadaf ghormeh sabzi siger 130 kcal pr. 100 g, næsten det samme.",
+"microNote_da": "Regnet ud fra den samme opskrift med USDA-værdier for ingredienserne (lammekødets K-, D- og E-vitamin taget fra USDA hel lammebov, FDC 172496, fordi posten for bladstykket mangler dem); tilberedning sænker C-vitamin, og salt efter smag er ikke talt med.",
+"note_fa": "فقط خورش – برنج (چلو) را جدا ثبت کنید. از یک دستور پخت ایرانی با مقادیر USDA حساب شده؛ روی قوطی قورمه سبزی صدف (Sadaf) نوشته ۱۳۰ kcal در هر ۱۰۰ g، تقریباً همین.",
+"microNote_fa": "از همان دستور پخت با مقادیر USDA حساب شده (ویتامین‌های K، D و E گوشت گوسفند از سردست کامل گوسفند در USDA، FDC ۱۷۲۴۹۶، آمده، چون ردیف تکه‌ی شانه آن‌ها را ندارد)؛ پختن ویتامین C را کم می‌کند و نمک به اندازه‌ی لازم حساب نشده است.",
 "meals": [
 "main"
 ]
@@ -701,6 +749,10 @@
 "https://world.openfoodfacts.org/product/5285001401291",
 "https://world.openfoodfacts.org/product/0052851050987"
 ],
+"note_da": "Kun gryderet – registrér risen for sig. Valnødder gør den fed. En dåse Sadaf fesenjan siger 235 kcal pr. 100 g, tæt på dette.",
+"microNote_da": "Regnet ud fra den samme opskrift med USDA-værdier; granatæblesiruppen er et skøn (taget som USDA-granatæblejuice kogt ca. 6 gange ind). Tilberedning sænker C-vitamin; salt efter smag er ikke talt med.",
+"note_fa": "فقط خورش – برنج را جدا ثبت کنید. گردو آن را چرب و پرکالری می‌کند. روی قوطی فسنجان صدف (Sadaf) نوشته ۲۳۵ kcal در هر ۱۰۰ g، نزدیک به همین.",
+"microNote_fa": "از همان دستور پخت با مقادیر USDA حساب شده؛ رب انار تخمینی است (آب انار USDA که حدود ۶ برابر جوشانده و غلیظ شده). پختن ویتامین C را کم می‌کند؛ نمک به اندازه‌ی لازم حساب نشده است.",
 "meals": [
 "festive",
 "main"
@@ -756,6 +808,10 @@
 "https://fdc.nal.usda.gov/",
 "https://world.openfoodfacts.org/product/7350145570009"
 ],
+"note_da": "Med de stegte kartofler på toppen; uden dem ca. 150-160 kcal pr. 100 g. Kun gryderet – registrér risen for sig.",
+"microNote_da": "Regnet ud fra den samme opskrift med USDA-værdier for ingredienserne (lammekødets K-, D- og E-vitamin taget fra USDA hel lammebov, FDC 172496); tilberedning sænker C-vitamin, og salt efter smag er ikke talt med.",
+"note_fa": "با سیب‌زمینی سرخ‌کرده‌ی رویش؛ بدون آن حدود ۱۵۰ تا ۱۶۰ kcal در هر ۱۰۰ g. فقط خورش – برنج را جدا ثبت کنید.",
+"microNote_fa": "از همان دستور پخت با مقادیر USDA حساب شده (ویتامین‌های K، D و E گوشت گوسفند از سردست کامل گوسفند در USDA، FDC ۱۷۲۴۹۶)؛ پختن ویتامین C را کم می‌کند و نمک به اندازه‌ی لازم حساب نشده است.",
 "meals": [
 "main"
 ]
@@ -808,6 +864,10 @@
 "https://fdc.nal.usda.gov/",
 "https://world.openfoodfacts.org/product/8720299935334"
 ],
+"note_da": "Uden topping; stegte løg, mynteolie og ekstra kashk på toppen giver mere.",
+"microNote_da": "Regnet ud fra den samme opskrift med USDA-værdier; kashk er regnet som græsk yoghurt (ingen laboratoriedata), så natrium er udeladt. Tilberedning sænker C-vitamin og nogle B-vitaminer.",
+"note_fa": "بدون تزیین؛ پیاز داغ، نعناع داغ و کشک اضافه روی آن کالری بیشتری دارد.",
+"microNote_fa": "از همان دستور پخت با مقادیر USDA حساب شده؛ کشک مثل ماست یونانی حساب شده (داده‌ی آزمایشگاهی ندارد)، برای همین سدیم کنار گذاشته شده. پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند.",
 "meals": [
 "main",
 "side",
@@ -863,6 +923,10 @@
 "https://www.thedeliciouscrescent.com/khoresh-bademjan-eggplant-stew/",
 "https://fdc.nal.usda.gov/"
 ],
+"note_da": "Kun gryderet – registrér risen for sig. Regnet ud fra en hel opskrift; stegt aubergine suger olie, så en restaurantportion kan være federe.",
+"microNote_da": "Regnet ud fra den samme opskrift med USDA-værdier for ingredienserne (lammekødets K-, D- og E-vitamin taget fra USDA hel lammebov, FDC 172496); tilberedning sænker C-vitamin, og salt efter smag er ikke talt med.",
+"note_fa": "فقط خورش – برنج را جدا ثبت کنید. از یک دستور پخت کامل حساب شده؛ بادمجان سرخ‌کرده روغن به خودش می‌گیرد، پس پرس رستوران ممکن است چرب‌تر باشد.",
+"microNote_fa": "از همان دستور پخت با مقادیر USDA حساب شده (ویتامین‌های K، D و E گوشت گوسفند از سردست کامل گوسفند در USDA، FDC ۱۷۲۴۹۶)؛ پختن ویتامین C را کم می‌کند و نمک به اندازه‌ی لازم حساب نشده است.",
 "meals": [
 "main"
 ]
@@ -916,6 +980,10 @@
 "https://www.thedeliciouscrescent.com/abgoosht-meat-potato-soup/",
 "https://fdc.nal.usda.gov/"
 ],
+"note_da": "Mindre sikkert: mængden af suppe og fedt varierer meget (halefedt er ikke med). Brød er ikke med – registrér det for sig.",
+"microNote_da": "Regnet ud fra den samme opskrift med USDA-værdier for ingredienserne (lammeskankens K- og D-vitamin taget fra USDA lammebov, FDC 172496); tilberedning sænker C-vitamin, og salt efter smag er ikke talt med.",
+"note_fa": "کمتر مطمئنیم: مقدار آب و چربی خیلی فرق می‌کند (دنبه حساب نشده). نان حساب نشده – آن را جدا ثبت کنید.",
+"microNote_fa": "از همان دستور پخت با مقادیر USDA حساب شده (ویتامین‌های K و D ماهیچه‌ی گوسفند از سردست گوسفند در USDA، FDC ۱۷۲۴۹۶)؛ پختن ویتامین C را کم می‌کند و نمک به اندازه‌ی لازم حساب نشده است.",
 "meals": [
 "main"
 ]
@@ -970,6 +1038,10 @@
 "https://thecaspianchef.com/2021/10/khoresh-beh-beef-and-yellow-split-pea-stew-with-quince/",
 "https://fdc.nal.usda.gov/"
 ],
+"note_da": "Mindre sikkert: de to opskrifter er meget forskellige (den ene bruger meget mere olie og sukker). Kun gryderet; ris er ikke med.",
+"microNote_da": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med (gennemsnit af de samme to opskrifter); kvæde har ingen USDA-værdier for E-vitamin, K-vitamin eller sukker, så rå æbles bruges i stedet; granatæblesiruppen er et skøn (USDA-granatæblejuice koncentreret 5,6 gange op til sirupens sukkerindhold).",
+"note_fa": "کمتر مطمئنیم: دو دستور پخت خیلی با هم فرق دارند (یکی روغن و شکر خیلی بیشتری دارد). فقط خورش؛ برنج حساب نشده.",
+"microNote_fa": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است (میانگین همان دو دستور پخت)؛ برای به در USDA مقدار ویتامین E، ویتامین K و قند نیست، پس مقادیر سیب خام به جایش استفاده شده؛ رب انار تخمینی است (آب انار USDA که ۵٫۶ برابر غلیظ شده تا قندش به اندازه‌ی رب برسد).",
 "meals": [
 "main"
 ]
@@ -1024,6 +1096,10 @@
 "https://www.proportionalplate.com/adasi",
 "https://fdc.nal.usda.gov/"
 ],
+"note_da": "Linsesuppe med løg (én opskrift har også kartoffel). Olie eller stegte løg på toppen kommer oveni.",
+"microNote_da": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med (gennemsnit af de samme to opskrifter); linser gør den rig på folat.",
+"note_fa": "سوپ عدس با پیاز (یکی از دستورها سیب‌زمینی هم دارد). روغن یا پیاز داغ روی آن جداست.",
+"microNote_fa": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است (میانگین همان دو دستور پخت)؛ عدس آن را پر از فولات می‌کند.",
 "meals": [
 "breakfast",
 "main"
@@ -1080,6 +1156,10 @@
 "https://fdc.nal.usda.gov/",
 "https://www.thedeliciouscrescent.com/khoresh-gheymeh/"
 ],
+"note_da": "Kun gryderet – registrér risen for sig. Mindre sikkert: regnet ud fra gheymeh-opskriften med stegt aubergine i stedet for pommes frites; aubergine på restaurant holder ofte på mere olie.",
+"microNote_da": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; lammekødets manglende D-, E- og K-vitamin og sukker er taget fra en lignende USDA-post for lammebov (FDC 172496).",
+"note_fa": "فقط خورش – برنج را جدا ثبت کنید. کمتر مطمئنیم: از دستور قیمه با بادمجان سرخ‌کرده به جای سیب‌زمینی سرخ‌کرده حساب شده؛ بادمجان رستوران معمولاً روغن بیشتری دارد.",
+"microNote_fa": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است؛ ویتامین‌های D، E و K و قندِ گوشت گوسفند که نبود از یک ردیف مشابه سردست گوسفند در USDA (FDC ۱۷۲۴۹۶) آمده است.",
 "meals": [
 "main"
 ]
@@ -1133,6 +1213,10 @@
 "https://www.thedeliciouscrescent.com/khoresh-karafs-celery-stew/",
 "https://fdc.nal.usda.gov/"
 ],
+"note_da": "Kun gryderet – registrér risen for sig. Regnet ud fra en hel opskrift med lam; en udgave med okse eller kylling er lidt lettere.",
+"microNote_da": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; lammekødets manglende D-, E- og K-vitamin er taget fra en lignende USDA-post for lammebov (FDC 172496) og myntens manglende K-vitamin fra frisk basilikum; selleri, persille og mynte gør den rig på K-vitamin.",
+"note_fa": "فقط خورش – برنج را جدا ثبت کنید. از یک دستور پخت کامل با گوشت گوسفند حساب شده؛ نوع گوساله یا مرغ کمی سبک‌تر است.",
+"microNote_fa": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است؛ ویتامین‌های D، E و K گوشت گوسفند که نبود از یک ردیف مشابه سردست گوسفند در USDA (FDC ۱۷۲۴۹۶) آمده و ویتامین K نعناع از ریحان تازه؛ کرفس، جعفری و نعناع آن را پر از ویتامین K می‌کنند.",
 "meals": [
 "main"
 ]
@@ -1186,6 +1270,10 @@
 "https://figandquince.com/haleem-persian-recipe-wheat-turkey/",
 "https://fdc.nal.usda.gov/"
 ],
+"note_da": "Kun hvede- og kødgrød – læg smørret og sukkeret på toppen til for sig (1 spsk. smør ≈ 100 kcal, 1 spsk. sukker ≈ 50 kcal). Mindre sikkert: vægten efter kogning er et skøn.",
+"microNote_da": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; hvede og kalkun giver selen og niacin; toppingen af smør, sukker og kanel er ikke med.",
+"note_fa": "فقط حلیم گندم و گوشت – کره و شکر رویش را جدا اضافه کنید (۱ قاشق غذاخوری کره ≈ ۱۰۰ kcal، ۱ قاشق غذاخوری شکر ≈ ۵۰ kcal). کمتر مطمئنیم: وزن بعد از پخت تخمینی است.",
+"microNote_fa": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است؛ گندم و بوقلمون سلنیوم و نیاسین دارند؛ کره، شکر و دارچین روی آن حساب نشده است.",
 "meals": [
 "breakfast",
 "main"
@@ -1242,6 +1330,10 @@
 "https://world.openfoodfacts.org/product/8720299935334",
 "https://world.openfoodfacts.org/product/6260142540305"
 ],
+"note_da": "Med kashk, stegte løg og mynte på toppen som i opskriften. En tyndere eller tykkere gryde ændrer værdierne pr. 100 g; en normal skål er ca. 170 kcal.",
+"microNote_da": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; kashk er regnet som fedtfattig græsk yoghurt med saltet fra en kashk-etiket (Somayeh), fordi der ikke findes vitamindata for kashk.",
+"note_fa": "با کشک، پیاز داغ و نعناع داغ روی آن، مثل دستور پخت. آش رقیق‌تر یا غلیظ‌تر مقادیر هر ۱۰۰ g را تغییر می‌دهد؛ یک کاسه‌ی معمولی حدود ۱۷۰ kcal است.",
+"microNote_fa": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است؛ کشک مثل ماست یونانی کم‌چرب حساب شده، با نمکِ برچسب یک کشک (Somayeh)، چون داده‌ی ویتامین برای کشک وجود ندارد.",
 "meals": [
 "main"
 ]
@@ -1298,6 +1390,10 @@
 "https://world.openfoodfacts.org/product/9313839014355",
 "https://world.openfoodfacts.org/product/8684523222006"
 ],
+"note_da": "Med de små kødboller. Mindre sikkert: grydens vægt til sidst er et skøn; sukker (valgfrit) er ikke med.",
+"microNote_da": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; granatæblesiruppen er et skøn (USDA-granatæblejuice koncentreret 5,6 gange op til sirupens sukkerindhold), så tag dens kalium, K-vitamin og folat som cirka-tal.",
+"note_fa": "با کوفته‌ریزه‌ها. کمتر مطمئنیم: وزن آخر آش تخمینی است؛ شکر (اختیاری) حساب نشده.",
+"microNote_fa": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است؛ رب انار تخمینی است (آب انار USDA که ۵٫۶ برابر غلیظ شده تا قندش به اندازه‌ی رب برسد)، پس پتاسیم، ویتامین K و فولاتِ آن را تقریبی بدانید.",
 "meals": [
 "main"
 ]
@@ -1352,6 +1448,10 @@
 "https://fdc.nal.usda.gov/",
 "https://world.openfoodfacts.org/product/0052851628155"
 ],
+"note_da": "Den cremede bygsuppe som på restaurant, med mælk og smør. En tynd bygsuppe på dåse er ca. det halve.",
+"microNote_da": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; mælken giver calcium og hønsefonden det meste af saltet.",
+"note_fa": "سوپ جوی خامه‌ای به سبک رستوران، با شیر و کره. سوپ جوی رقیق کنسروی حدود نصف این است.",
+"microNote_fa": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است؛ شیر کلسیم دارد و بیشترِ نمک از آب مرغ می‌آید.",
 "meals": [
 "side",
 "main"
@@ -1408,6 +1508,10 @@
 "https://fdc.nal.usda.gov/",
 "https://pmc.ncbi.nlm.nih.gov/articles/PMC8565229/"
 ],
+"note_da": "Persisk ris dampet med smør og olie (almindelig kogt ris er ca. 130 kcal pr. 100 g). En tallerken på ca. 280 g svarer til målte restauranttallerkener.",
+"microNote_da": "Regnet ud fra den samme opskrift med USDA-værdier for ingredienserne; tilberedning sænker C-vitamin og nogle B-vitaminer lidt, og salt \"efter smag\" er ikke talt med.",
+"note_fa": "برنج ایرانی که با کره و روغن دم شده (برنج آب‌پز ساده حدود ۱۳۰ kcal در هر ۱۰۰ g است). یک بشقاب حدود ۲۸۰ g با بشقاب‌های اندازه‌گیری‌شده‌ی رستوران جور است.",
+"microNote_fa": "از همان دستور پخت با مقادیر USDA برای مواد اولیه حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کمی کم می‌کند، و نمک «به اندازه‌ی لازم» حساب نشده است.",
 "meals": [
 "side",
 "main"
@@ -1463,6 +1567,10 @@
 "https://fdc.nal.usda.gov/",
 "https://pmc.ncbi.nlm.nih.gov/articles/PMC8565229/"
 ],
+"note_da": "En tallerken: ca. 250 g ris med berberis og safran + 150 g kylling. Tallerkener på restaurant kan være meget større.",
+"microNote_da": "Regnet ud fra risopskriften plus USDA simret kylling; berberisbærrene tæller kun med de få tal, som deres etiket giver. Salt tilsat \"efter smag\" er ikke talt med, så det reelle indhold af natrium/salt er højere.",
+"note_fa": "یک بشقاب: حدود ۲۵۰ g زرشک‌پلوی زعفرانی + ۱۵۰ g مرغ. بشقاب رستوران ممکن است خیلی بزرگ‌تر باشد.",
+"microNote_fa": "از دستور برنج به‌علاوه‌ی مرغ آب‌پز USDA حساب شده؛ زرشک فقط با همان چند عددی که روی برچسبش آمده حساب شده. نمکی که «به اندازه‌ی لازم» اضافه می‌شود حساب نشده، پس سدیم/نمک واقعی بیشتر است.",
 "meals": [
 "festive",
 "main"
@@ -1517,6 +1625,10 @@
 "https://www.thedeliciouscrescent.com/barberry-quinoa-rice-with-saffron-chicken/",
 "https://fdc.nal.usda.gov/"
 ],
+"note_da": "Mindre sikkert: ingen offentliggør værdier for tahdig; den olie, den suger, er et skøn. Tahdig af kartoffel eller brød er anderledes.",
+"microNote_da": "Regnet ud fra den samme opskrift med USDA-værdier for ingredienserne; tilberedning sænker C-vitamin og nogle B-vitaminer lidt, og salt \"efter smag\" er ikke talt med.",
+"note_fa": "کمتر مطمئنیم: هیچ‌کس مقادیر ته‌دیگ را منتشر نکرده؛ روغنی که به خودش می‌گیرد تخمینی است. ته‌دیگ سیب‌زمینی یا نان فرق دارد.",
+"microNote_fa": "از همان دستور پخت با مقادیر USDA برای مواد اولیه حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کمی کم می‌کند، و نمک «به اندازه‌ی لازم» حساب نشده است.",
 "meals": [
 "side",
 "main"
@@ -1571,6 +1683,10 @@
 "https://persianmama.com/tahchin-morgh/",
 "https://fdc.nal.usda.gov/"
 ],
+"note_da": "Hele retten: ris, kylling og den sprøde bund. Regnet ud fra én opskrift; udgaver med mere æggeblomme/smør er federe.",
+"microNote_da": "Regnet ud fra den samme opskrift med USDA-værdier for ingredienserne; tilberedning sænker C-vitamin og nogle B-vitaminer lidt, og salt \"efter smag\" er ikke talt med.",
+"note_fa": "کل غذا: برنج، مرغ و ته‌دیگ ترد. از یک دستور پخت حساب شده؛ نوع‌هایی که زرده یا کره‌ی بیشتری دارند چرب‌ترند.",
+"microNote_fa": "از همان دستور پخت با مقادیر USDA برای مواد اولیه حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کمی کم می‌کند، و نمک «به اندازه‌ی لازم» حساب نشده است.",
 "meals": [
 "festive",
 "main"
@@ -1625,6 +1741,10 @@
 "https://www.thedeliciouscrescent.com/baghali-polo-persian-dill-rice/",
 "https://fdc.nal.usda.gov/"
 ],
+"note_da": "Kun ris (med kartoffelbunden) – registrér lammeskank eller kylling for sig. Regnet ud fra én opskrift.",
+"microNote_da": "Regnet ud fra den samme opskrift med USDA-værdier for ingredienserne (bønnernes E- og K-vitamin taget fra USDA kogte små limabønner, FDC 169956); tilberedning sænker C-vitamin, og salt efter smag er ikke talt med.",
+"note_fa": "فقط برنج (با ته‌دیگ سیب‌زمینی‌اش) – ماهیچه یا مرغ را جدا ثبت کنید. از یک دستور پخت حساب شده.",
+"microNote_fa": "از همان دستور پخت با مقادیر USDA حساب شده (ویتامین E و K باقالی از لوبیا لیمای ریز پخته در USDA، FDC ۱۶۹۹۵۶)؛ پختن ویتامین C را کم می‌کند و نمک به اندازه‌ی لازم حساب نشده است.",
 "meals": [
 "festive",
 "main"
@@ -1679,6 +1799,10 @@
 "https://persianmama.com/adas-polo-ba-kadoo-halvaii/",
 "https://fdc.nal.usda.gov/"
 ],
+"note_da": "Mindre sikkert: regnet ud fra en udgave med ristet græskar; den klassiske med rosiner og dadler er lidt federe. Æg på toppen er ikke med.",
+"microNote_da": "Regnet ud fra den samme opskrift med USDA-værdier for ingredienserne; tilberedning sænker C-vitamin og nogle B-vitaminer lidt, og salt \"efter smag\" er ikke talt med.",
+"note_fa": "کمتر مطمئنیم: از نوعی با کدو حلوایی تفت‌داده حساب شده؛ نوع کلاسیک با کشمش و خرما کمی پرکالری‌تر است. تخم‌مرغ روی آن حساب نشده.",
+"microNote_fa": "از همان دستور پخت با مقادیر USDA برای مواد اولیه حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کمی کم می‌کند، و نمک «به اندازه‌ی لازم» حساب نشده است.",
 "meals": [
 "main"
 ]
@@ -1732,6 +1856,10 @@
 "https://www.thedeliciouscrescent.com/persian-lubia-polo/",
 "https://fdc.nal.usda.gov/"
 ],
+"note_da": "Hele retten (ris, bønner og kød). Regnet ud fra én opskrift; passer med opskriftsidens egne tal.",
+"microNote_da": "Regnet ud fra den samme opskrift med USDA-værdier for ingredienserne (lammefarsens K-vitamin og folat taget fra USDA hakket lam, FDC 174370); tilberedning sænker C-vitamin, og salt efter smag er ikke talt med.",
+"note_fa": "کل غذا (برنج، لوبیا و گوشت). از یک دستور پخت حساب شده؛ با عددهای خودِ سایت دستور پخت جور است.",
+"microNote_fa": "از همان دستور پخت با مقادیر USDA حساب شده (ویتامین K و فولات گوشت چرخ‌کرده‌ی گوسفند از گوشت چرخ‌کرده‌ی گوسفند USDA، FDC ۱۷۴۳۷۰)؛ پختن ویتامین C را کم می‌کند و نمک به اندازه‌ی لازم حساب نشده است.",
 "meals": [
 "main"
 ]
@@ -1786,6 +1914,10 @@
 "https://familyspice.com/albaloo-polo-sour-cherry-rice",
 "https://fdc.nal.usda.gov/"
 ],
+"note_da": "Kirsebærrisen med de små kødboller og den sprøde bund. Sød: kirsebærrene koges med sukker.",
+"microNote_da": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med (gennemsnit af de samme to opskrifter); kødbollerne giver B12-vitamin og zink.",
+"note_fa": "آلبالو‌پلو با کوفته‌ریزه و ته‌دیگ ترد. شیرین است: آلبالو با شکر پخته می‌شود.",
+"microNote_fa": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است (میانگین همان دو دستور پخت)؛ کوفته‌ریزه‌ها ویتامین B1۲ و روی دارند.",
 "meals": [
 "festive",
 "main"
@@ -1841,6 +1973,10 @@
 "https://thecaspianchef.com/2020/08/reshteh-polo-rice-layered-with-noodles-raisins-and-dates/",
 "https://fdc.nal.usda.gov/"
 ],
+"note_da": "Nudelrisen med stegte løg og rosiner (og dadler i én opskrift). Kød, der serveres til, er ikke med.",
+"microNote_da": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med (gennemsnit af de samme to opskrifter); ris og nudler er regnet uden tilsatte vitaminer og jern, som i Iran og Danmark.",
+"note_fa": "رشته‌پلو با پیاز داغ و کشمش (و در یکی از دستورها خرما). گوشتی که کنارش سرو می‌شود حساب نشده.",
+"microNote_fa": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است (میانگین همان دو دستور پخت)؛ برنج و رشته بدون غنی‌سازی حساب شده‌اند، مثل ایران و دانمارک.",
 "meals": [
 "festive",
 "main"
@@ -1896,6 +2032,10 @@
 "https://fdc.nal.usda.gov/",
 "https://persianmama.com/kalam-polo/"
 ],
+"note_da": "Ris med kødboller og tahdig – et helt måltid. Regnet ud fra en hel opskrift.",
+"microNote_da": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; krydderurterne giver en god portion K-vitamin.",
+"note_fa": "برنج با کوفته‌ریزه و ته‌دیگ – یک وعده‌ی کامل. از یک دستور پخت کامل حساب شده.",
+"microNote_fa": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است؛ سبزی‌ها مقدار خوبی ویتامین K به آن می‌دهند.",
 "meals": [
 "festive",
 "main"
@@ -1949,6 +2089,10 @@
 "https://fdc.nal.usda.gov/",
 "https://world.openfoodfacts.org/product/0746646537035"
 ],
+"note_da": "Kun ris – kyllingen, der serveres til, er ikke med. Regnet ud fra en hel opskrift; sød (honning, rosiner), så mere kulhydrat end almindelig ris.",
+"microNote_da": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; K-vitamin og sukker er udeladt, fordi berberisbærrene og appelsinskallen ikke har værdier for dem.",
+"note_fa": "فقط برنج – مرغی که کنارش سرو می‌شود حساب نشده. از یک دستور پخت کامل حساب شده؛ شیرین است (عسل، کشمش)، پس کربوهیدراتش از برنج ساده بیشتر است.",
+"microNote_fa": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است؛ ویتامین K و قند کنار گذاشته شده‌اند چون زرشک و پوست پرتقال مقداری برای آن‌ها ندارند.",
 "meals": [
 "festive",
 "main"
@@ -2003,6 +2147,10 @@
 "https://persianmama.com/persian-steamed-rice-with-tahdig/",
 "https://fdc.nal.usda.gov/"
 ],
+"note_da": "Kun ris – kylling, der serveres til, er ikke med. Regnet ud fra en hel opskrift; sød, så mere kulhydrat end almindelig ris.",
+"microNote_da": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; K-vitamin er udeladt, fordi appelsinskallen ikke har en værdi for det.",
+"note_fa": "فقط برنج – مرغی که کنارش سرو می‌شود حساب نشده. از یک دستور پخت کامل حساب شده؛ شیرین است، پس کربوهیدراتش از برنج ساده بیشتر است.",
+"microNote_fa": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است؛ ویتامین K کنار گذاشته شده چون پوست پرتقال مقداری برای آن ندارد.",
 "meals": [
 "festive",
 "main"
@@ -2058,6 +2206,10 @@
 "https://fdc.nal.usda.gov/",
 "https://persianmama.com/sabzi-polo-ba-mahi/"
 ],
+"note_da": "Kun krydderurteris – registrér fisken (mahi) eller tahdig for sig. Regnet ud fra en hel opskrift.",
+"microNote_da": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; dild, persille og koriander gør den rig på K-vitamin.",
+"note_fa": "فقط سبزی‌پلو – ماهی یا ته‌دیگ را جدا ثبت کنید. از یک دستور پخت کامل حساب شده.",
+"microNote_fa": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است؛ شوید، جعفری و گشنیز آن را پر از ویتامین K می‌کنند.",
 "meals": [
 "festive",
 "main"
@@ -2113,6 +2265,10 @@
 "https://persianmama.com/how-to-fry-onions-for-persian-cooking/",
 "https://fdc.nal.usda.gov/"
 ],
+"note_da": "Tomatris uden kød; den sprøde brød-/tahdig-bund er ikke med. Regnet ud fra en hel opskrift – ret meget smør/olie.",
+"microNote_da": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; tomater og peberfrugt giver C-vitamin (noget går tabt ved kogning).",
+"note_fa": "دمی گوجه بدون گوشت؛ ته‌دیگ نان یا برنج حساب نشده. از یک دستور پخت کامل حساب شده – نسبتاً پرکره و پرروغن است.",
+"microNote_fa": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است؛ گوجه و فلفل دلمه ویتامین C دارند (مقداری از آن در پخت از بین می‌رود).",
 "meals": [
 "main"
 ]
@@ -2166,6 +2322,10 @@
 "https://www.thedeliciouscrescent.com/mirza-ghasemi-eggplant-eggs/",
 "https://fdc.nal.usda.gov/"
 ],
+"note_da": "Røget aubergine, hvidløg, tomat og æg. Regnet ud fra en persisk opskrift med USDA-værdier; opskriftsiden får samme total.",
+"microNote_da": "Regnet ud fra den samme opskrift med USDA-værdier for ingredienserne; tilberedning sænker C-vitamin og nogle B-vitaminer lidt, og salt \"efter smag\" er ikke talt med.",
+"note_fa": "بادمجان کبابی، سیر، گوجه و تخم‌مرغ. از یک دستور پخت ایرانی با مقادیر USDA حساب شده؛ سایت دستور پخت هم به همین عدد کل رسیده.",
+"microNote_fa": "از همان دستور پخت با مقادیر USDA برای مواد اولیه حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کمی کم می‌کند، و نمک «به اندازه‌ی لازم» حساب نشده است.",
 "meals": [
 "main",
 "side"
@@ -2221,6 +2381,10 @@
 "https://fdc.nal.usda.gov/",
 "https://world.openfoodfacts.org/product/0850035127001"
 ],
+"note_da": "Stegt på panden med rigeligt olie, som derhjemme. En lettere, ovnbagt kuku er lavere (en købt siger 132 kcal pr. 100 g).",
+"microNote_da": "Regnet ud fra den samme opskrift med USDA-værdier for ingredienserne; tilberedning sænker C-vitamin og nogle B-vitaminer lidt, og salt \"efter smag\" er ikke talt med.",
+"note_fa": "در تابه با روغن زیاد سرخ شده، مثل خانه. کوکوی سبک‌ترِ پخته در فر کالری کمتری دارد (روی یک نوع آماده‌ی فروشگاهی نوشته ۱۳۲ kcal در هر ۱۰۰ g).",
+"microNote_fa": "از همان دستور پخت با مقادیر USDA برای مواد اولیه حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کمی کم می‌کند، و نمک «به اندازه‌ی لازم» حساب نشده است.",
 "meals": [
 "breakfast",
 "main",
@@ -2277,6 +2441,10 @@
 "https://www.thedeliciouscrescent.com/mast-o-khiar-persian-cucumber-yogurt/",
 "https://fdc.nal.usda.gov/"
 ],
+"note_da": "Lavet med græsk yoghurt. Med almindelig sødmælksyoghurt er den ca. 55-60 kcal pr. 100 g.",
+"microNote_da": "Regnet ud fra den samme opskrift med USDA-værdier; salt efter smag er ikke talt med.",
+"note_fa": "با ماست یونانی درست شده. با ماست پرچرب معمولی حدود ۵۵ تا ۶۰ kcal در هر ۱۰۰ g است.",
+"microNote_fa": "از همان دستور پخت با مقادیر USDA حساب شده؛ نمک به اندازه‌ی لازم حساب نشده است.",
 "meals": [
 "side"
 ]
@@ -2330,6 +2498,10 @@
 "https://www.thedeliciouscrescent.com/tomato-cucumber-salad-with-fresh-herbs/",
 "https://fdc.nal.usda.gov/"
 ],
+"note_da": "Med lidt olivenolie; uden olie kun ca. 19 kcal pr. 100 g.",
+"microNote_da": "Regnet ud fra den samme opskrift på rå salat med USDA-værdier; salt efter smag er ikke talt med.",
+"note_fa": "با کمی روغن زیتون؛ بدون روغن فقط حدود ۱۹ kcal در هر ۱۰۰ g.",
+"microNote_fa": "از همان دستور سالاد خام با مقادیر USDA حساب شده؛ نمک به اندازه‌ی لازم حساب نشده است.",
 "meals": [
 "side"
 ]
@@ -2384,6 +2556,10 @@
 "https://fdc.nal.usda.gov/",
 "https://world.openfoodfacts.org/product/8720299935334"
 ],
+"note_da": "Auberginedip uden brød – registrér brødet for sig. Regnet ud fra én opskrift (med yoghurt i stedet for kashk, næsten samme kalorier); lidt mindre sikker, fordi auberginens vægt og olien varierer meget.",
+"microNote_da": "Regnet ud fra den samme opskrift med USDA-værdier for ingredienserne; tilberedning sænker C-vitamin og nogle B-vitaminer lidt, og salt \"efter smag\" er ikke talt med.",
+"note_fa": "کشک بادمجان بدون نان – نان را جدا ثبت کنید. از یک دستور پخت حساب شده (با ماست به جای کشک، کالری تقریباً همان است)؛ کمی کمتر مطمئنیم چون وزن بادمجان و مقدار روغن خیلی فرق می‌کند.",
+"microNote_fa": "از همان دستور پخت با مقادیر USDA برای مواد اولیه حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کمی کم می‌کند، و نمک «به اندازه‌ی لازم» حساب نشده است.",
 "meals": [
 "side"
 ]
@@ -2437,6 +2613,10 @@
 "https://www.thedeliciouscrescent.com/chicken-potato-salad-olivieh/",
 "https://fdc.nal.usda.gov/"
 ],
+"note_da": "Lavet med almindelig mayonnaise; deli-udgaver med mere mayo er federe. Brød er ikke med.",
+"microNote_da": "Regnet ud fra den samme opskrift med USDA-værdier (syltede agurker, oliven og mayo giver natriummet); ekstra salt er ikke talt med.",
+"note_fa": "با سس مایونز معمولی درست شده؛ الویه‌ی ساندویچی‌ها که مایونز بیشتری دارد چرب‌تر است. نان حساب نشده.",
+"microNote_fa": "از همان دستور پخت با مقادیر USDA حساب شده (خیارشور، زیتون و مایونز سدیمش را می‌آورند)؛ نمک اضافه حساب نشده است.",
 "meals": [
 "main"
 ]
@@ -2490,6 +2670,10 @@
 "https://world.openfoodfacts.org/product/6260661006108",
 "https://fdc.nal.usda.gov/"
 ],
+"note_da": "Fra en butiksetiket (Haraz). Hjemmelavet med fed, tyk yoghurt er lidt mere, ca. 95 kcal pr. 100 g.",
+"microNote_da": "Værdierne kommer fra USDA tyk (græsk) yoghurt med 10 % skalotteløg, med saltet fra Haraz-etiketten; en god kilde til calcium.",
+"note_fa": "از برچسب یک محصول فروشگاهی (هراز / Haraz). نوع خانگی با ماست چکیده‌ی پرچرب کمی بیشتر است، حدود ۹۵ kcal در هر ۱۰۰ g.",
+"microNote_fa": "مقادیر از ماست غلیظ (یونانی) USDA با ۱۰ % موسیر آمده، با نمکِ برچسب هراز (Haraz)؛ منبع خوبی برای کلسیم.",
 "meals": [
 "side"
 ]
@@ -2545,6 +2729,10 @@
 "https://fdc.nal.usda.gov/food-details/2709064/nutrients",
 "https://persianmama.com/dolmeh-barg-stuffed-grape-leaves/"
 ],
+"note_da": "Mindre sikkert: USDA-værdier for vinblade fyldt med kød og ris (tæt på den persiske ret). Yoghurt på toppen er ikke med.",
+"microNote_da": "Taget fra den samme USDA-post som kalorierne; vinbladene giver A- og K-vitamin, og saltet er med.",
+"note_fa": "کمتر مطمئنیم: مقادیر USDA برای برگ مو پرشده با گوشت و برنج (نزدیک به غذای ایرانی). ماست روی آن حساب نشده.",
+"microNote_fa": "از همان ردیف USDA برداشته شده که کالری‌ها از آن آمده؛ برگ مو ویتامین A و K دارد و نمک هم حساب شده است.",
 "meals": [
 "main",
 "side"
@@ -2599,6 +2787,10 @@
 "https://fdc.nal.usda.gov/food-details/2709073/nutrients",
 "https://fdc.nal.usda.gov/food-details/2709074/nutrients"
 ],
+"note_da": "Mindre sikkert: USDA-værdier for en peberfrugt fyldt med kød og ris, ikke en persisk opskrift. Hel peberfrugt inkl. fyld.",
+"microNote_da": "Taget fra den samme USDA-post som kalorierne; peberfrugten giver C-vitamin, og saltet er med.",
+"note_fa": "کمتر مطمئنیم: مقادیر USDA برای فلفل دلمه‌ای پرشده با گوشت و برنج، نه یک دستور پخت ایرانی. کل فلفل همراه با مواد داخلش.",
+"microNote_fa": "از همان ردیف USDA برداشته شده که کالری‌ها از آن آمده؛ فلفل ویتامین C دارد و نمک هم حساب شده است.",
 "meals": [
 "main"
 ]
@@ -2653,6 +2845,10 @@
 "https://fdc.nal.usda.gov/",
 "https://fdc.nal.usda.gov/food-details/2709510/nutrients"
 ],
+"note_da": "Stegt på panden med lidt olie. Friturestegte frikadeller suger mere olie – registrér lidt mere, hvis dine er blanke.",
+"microNote_da": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; æg og kartoffel giver B12-vitamin, kalium og selen.",
+"note_fa": "در تابه با روغن کم پخته شده. کوکوهایی که در روغن زیاد سرخ می‌شوند روغن بیشتری می‌گیرند – اگر کوکوی شما براق است، کمی بیشتر ثبت کنید.",
+"microNote_fa": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است؛ تخم‌مرغ و سیب‌زمینی ویتامین B1۲، پتاسیم و سلنیوم دارند.",
 "meals": [
 "main",
 "side"
@@ -2707,6 +2903,10 @@
 "https://persianmama.com/kuku-bademjan-eggplant-frittata/",
 "https://fdc.nal.usda.gov/"
 ],
+"note_da": "Stegte grøntsager suger olie, så den er federe, end den ser ud. Mindre sikkert: auberginens størrelse og den opsugede olie er skøn.",
+"microNote_da": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; aubergine, squash og kartoffel giver den meget kalium.",
+"note_fa": "سبزیجات سرخ‌شده روغن به خودشان می‌گیرند، پس این غذا از آنچه به نظر می‌آید پرکالری‌تر است. کمتر مطمئنیم: اندازه‌ی بادمجان و روغنی که جذب می‌کند تخمینی است.",
+"microNote_fa": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است؛ بادمجان، کدو سبز و سیب‌زمینی آن را پرپتاسیم می‌کنند.",
 "meals": [
 "main",
 "side"
@@ -2760,6 +2960,10 @@
 "sources": [
 "https://fdc.nal.usda.gov/food-details/2707229/nutrients"
 ],
+"note_da": "Værdi fra en amerikansk database for æg røret med tomater og fedtstof. Brød er ikke med.",
+"microNote_da": "Taget fra den samme USDA-post som kalorierne; æggene giver D-vitamin, B12-vitamin og selen.",
+"note_fa": "عدد از پایگاه داده‌ی آمریکایی برای تخم‌مرغ هم‌زده با گوجه و چربی. نان حساب نشده.",
+"microNote_fa": "از همان ردیف USDA برداشته شده که کالری‌ها از آن آمده؛ تخم‌مرغ ویتامین D، B1۲ و سلنیوم دارد.",
 "meals": [
 "breakfast"
 ]
@@ -2813,6 +3017,10 @@
 "https://fdc.nal.usda.gov/food-details/2707159/nutrients",
 "https://fdc.nal.usda.gov/food-details/2707158/nutrients"
 ],
+"note_da": "To æg stegt i smør, uden brød.",
+"microNote_da": "Taget fra den samme USDA-post som kalorierne; æggene giver D-vitamin, B12-vitamin og selen.",
+"note_fa": "دو تخم‌مرغ که در کره سرخ شده، بدون نان.",
+"microNote_fa": "از همان ردیف USDA برداشته شده که کالری‌ها از آن آمده؛ تخم‌مرغ ویتامین D، B1۲ و سلنیوم دارد.",
 "meals": [
 "breakfast"
 ]
@@ -2867,6 +3075,10 @@
 "https://fdc.nal.usda.gov/",
 "https://fdc.nal.usda.gov/food-details/2705447/nutrients"
 ],
+"note_da": "Med valnødder og stegte løg som i opskriften; uden valnødder er den ca. en tredjedel lettere. Brød er ikke med.",
+"microNote_da": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; spinat gør den meget rig på K-vitamin, folat og A-vitamin, og yoghurten tilføjer calcium.",
+"note_fa": "با گردو و پیاز داغ، مثل دستور پخت؛ بدون گردو حدود یک‌سوم سبک‌تر است. نان حساب نشده.",
+"microNote_fa": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است؛ اسفناج آن را خیلی پر از ویتامین K، فولات و ویتامین A می‌کند و ماست کلسیم اضافه می‌کند.",
 "meals": [
 "side"
 ]
@@ -2921,6 +3133,10 @@
 "https://fdc.nal.usda.gov/",
 "https://fdc.nal.usda.gov/food-details/2710049/nutrients"
 ],
+"note_da": "Aubergine kogt i olie med tomat, toppet med yoghurt og valnødder. Mindre sikkert: auberginens størrelse og den opsugede olie er skøn.",
+"microNote_da": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; aubergine og yoghurt giver kalium og calcium.",
+"note_fa": "بادمجان پخته در روغن با گوجه، با ماست و گردو روی آن. کمتر مطمئنیم: اندازه‌ی بادمجان و روغنی که جذب می‌کند تخمینی است.",
+"microNote_fa": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است؛ بادمجان و ماست پتاسیم و کلسیم دارند.",
 "meals": [
 "side"
 ]
@@ -2976,6 +3192,10 @@
 "https://world.openfoodfacts.org/product/0052851935222",
 "https://world.openfoodfacts.org/product/0052851935246"
 ],
+"note_da": "Gennemsnit af to butiksetiketter for flydende kashk. Brug den til den kashk, du hælder på ash eller bademjan.",
+"microNote_da": "USDA har ikke kashk, så vitaminer og mineraler kommer fra fedtfattig græsk yoghurt (lignende protein og fedt), med salt, sukker og mættet fedt fra kashk-etiketterne; mindre sikkert, ægte kashk kan have mere calcium.",
+"note_fa": "میانگین دو برچسب کشک مایع فروشگاهی. برای کشکی که روی آش یا بادمجان می‌ریزید از این استفاده کنید.",
+"microNote_fa": "USDA کشک ندارد، پس ویتامین‌ها و مواد معدنی از ماست یونانی کم‌چرب آمده (پروتئین و چربی مشابه)، با نمک، قند و چربی اشباع از برچسب‌های کشک؛ کمتر مطمئنیم، کشک واقعی ممکن است کلسیم بیشتری داشته باشد.",
 "meals": [
 "side"
 ]
@@ -3032,6 +3252,10 @@
 "https://world.openfoodfacts.org/product/9313839014355",
 "https://world.openfoodfacts.org/product/8684523222006"
 ],
+"note_da": "Oliven, valnødder og granatæblesirup: lækkert, men fedt – ca. 130 kcal i 3 spiseskefulde.",
+"microNote_da": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; granatæblesiruppen er et skøn (USDA-granatæblejuice koncentreret 5,6 gange op til sirupens sukkerindhold); oliven og valnødder giver E-vitamin, og oliven det meste af saltet.",
+"note_fa": "زیتون، گردو و رب انار: خوشمزه ولی پرکالری – حدود ۱۳۰ kcal در ۳ قاشق غذاخوری.",
+"microNote_fa": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است؛ رب انار تخمینی است (آب انار USDA که ۵٫۶ برابر غلیظ شده تا قندش به اندازه‌ی رب برسد)؛ زیتون و گردو ویتامین E دارند و بیشترِ نمک از زیتون است.",
 "meals": [
 "side"
 ]
@@ -3085,6 +3309,10 @@
 "https://persianmama.com/sabzi-khordan-fresh-herbs/",
 "https://fdc.nal.usda.gov/"
 ],
+"note_da": "Kun friske krydderurter – næsten ingen kalorier. Ost, valnødder og brød registreres for sig.",
+"microNote_da": "Taget fra den samme USDA-post som kalorierne (de samme seks USDA-krydderurter som kalorierne); frisk mynte har ingen USDA-værdier for E- og K-vitamin, selen og sukker, så frisk basilikums bruges for myntedelen; meget rig på K-vitamin.",
+"note_fa": "فقط سبزی تازه – تقریباً بی‌کالری. پنیر، گردو و نان جدا ثبت می‌شوند.",
+"microNote_fa": "از همان ردیف USDA برداشته شده که کالری‌ها از آن آمده (همان شش سبزی USDA که کالری‌ها با آن حساب شده)؛ برای نعناع تازه در USDA مقدار ویتامین E و K، سلنیوم و قند نیست، پس برای سهم نعناع از مقادیر ریحان تازه استفاده شده؛ خیلی پر از ویتامین K است.",
 "meals": [
 "breakfast",
 "side"
@@ -3140,6 +3368,10 @@
 "https://world.openfoodfacts.org/product/0763961999775",
 "https://fdc.nal.usda.gov/food-details/173420/nutrients"
 ],
+"note_da": "Gennemsnit af to etiketter for iransk hvid ost. Lighvan (fåremælk) er federe end den bløde UF-ost.",
+"microNote_da": "Vitaminer og mineraler kommer fra USDA feta (den nærmeste ost), med salt, sukker og mættet fedt fra de to iranske osteetiketter; en god kilde til calcium.",
+"note_fa": "میانگین برچسب دو پنیر سفید ایرانی. پنیر لیقوان (گوسفندی) از پنیر نرم UF چرب‌تر است.",
+"microNote_fa": "ویتامین‌ها و مواد معدنی از پنیر فتای USDA (نزدیک‌ترین پنیر) آمده، با نمک، قند و چربی اشباع از برچسب دو پنیر ایرانی؛ منبع خوبی برای کلسیم.",
 "meals": [
 "breakfast"
 ]
@@ -3194,6 +3426,10 @@
 "https://world.openfoodfacts.org/product/0763961999775",
 "https://fdc.nal.usda.gov/"
 ],
+"note_da": "Ost, krydderurter og et par valnødder – uden brød. Mindre sikkert: blandingen er en typisk tallerken, ikke en målt.",
+"microNote_da": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; osten er regnet som feta (USDA) med de iranske etiketters salt, så calcium er højt, og krydderurterne tilføjer K-vitamin (frisk basilikums værdier fylder hullerne, som USDA har for frisk mynte).",
+"note_fa": "پنیر، سبزی و چند گردو – بدون نان. کمتر مطمئنیم: این ترکیب یک بشقاب معمولی است، نه اندازه‌گیری‌شده.",
+"microNote_fa": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است؛ پنیر مثل فتا (USDA) با نمکِ برچسب‌های ایرانی حساب شده، پس کلسیمش بالاست و سبزی‌ها ویتامین K اضافه می‌کنند (جاهای خالی USDA برای نعناع تازه با مقادیر ریحان تازه پر شده).",
 "meals": [
 "breakfast"
 ]
@@ -3248,6 +3484,10 @@
 "https://fdc.nal.usda.gov/food-details/2710074/nutrients",
 "https://figandquince.com/torshi-persian-pickle/"
 ],
+"note_da": "Næsten ingen kalorier (ca. 15 kcal i 2 spiseskefulde), men meget salt. Mindre sikkert: amerikansk værdi for blandede pickles.",
+"microNote_da": "Taget fra den samme USDA-post som kalorierne; pickles er salte, så det meste af værdien er natrium.",
+"note_fa": "تقریباً بی‌کالری (حدود ۱۵ kcal در ۲ قاشق غذاخوری)، ولی نمک زیادی دارد. کمتر مطمئنیم: عدد آمریکایی برای ترشی مخلوط.",
+"microNote_fa": "از همان ردیف USDA برداشته شده که کالری‌ها از آن آمده؛ ترشی شور است، پس بیشترِ مقدارش سدیم است.",
 "meals": [
 "side"
 ]
@@ -3297,6 +3537,10 @@
 "https://world.openfoodfacts.org/product/0870839001307",
 "https://world.openfoodfacts.org/product/0634855676402"
 ],
+"note_da": "Gennemsnit af tre bageri-etiketter. Et helt brød er ca. 350-550 g, så stykker, man river af og deler, løber hurtigt op.",
+"microNote_da": "Taget fra den nærmeste USDA-fødevare (almindelig hvid pita uden tilsatte vitaminer og jern), pr. 100 g.",
+"note_fa": "میانگین سه برچسب نانوایی. یک نان کامل حدود ۳۵۰ تا ۵۵۰ g است، پس تکه‌هایی که می‌کنید و با هم می‌خورید زود زیاد می‌شود.",
+"microNote_fa": "از نزدیک‌ترین خوراکی USDA (نان پیتای سفید ساده، بدون غنی‌سازی) برداشته شده، در هر ۱۰۰ g.",
 "meals": [
 "breakfast"
 ]
@@ -3352,6 +3596,10 @@
 "https://world.openfoodfacts.org/product/0813432000896",
 "https://world.openfoodfacts.org/product/0605258117090"
 ],
+"note_da": "Gennemsnit af tre bageri-etiketter, der ikke er enige (196-286 kcal/100 g), så mindre sikkert. Et helt stykke er ca. 450-500 g.",
+"microNote_da": "Taget fra den nærmeste USDA-fødevare (fuldkornspita), pr. 100 g.",
+"note_fa": "میانگین سه برچسب نانوایی که با هم فرق دارند (۱۹۶ تا ۲۸۶ kcal در ۱۰۰ g)، پس کمتر مطمئنیم. یک نان کامل حدود ۴۵۰ تا ۵۰۰ g است.",
+"microNote_fa": "از نزدیک‌ترین خوراکی USDA (نان پیتای سبوس‌دار) برداشته شده، در هر ۱۰۰ g.",
 "meals": [
 "breakfast"
 ]
@@ -3402,6 +3650,10 @@
 "https://world.openfoodfacts.org/product/0794711003312",
 "https://world.openfoodfacts.org/product/0091037705259"
 ],
+"note_da": "Gennemsnit af fire butiksetiketter. Tynd, tør lavash har lidt flere kalorier pr. gram end blød lavash.",
+"microNote_da": "Taget fra den nærmeste USDA-fødevare (almindelig hvid pita uden tilsatte vitaminer og jern), pr. 100 g.",
+"note_fa": "میانگین چهار برچسب فروشگاهی. لواش نازک و خشک در هر گرم کمی کالری بیشتری از لواش نرم دارد.",
+"microNote_fa": "از نزدیک‌ترین خوراکی USDA (نان پیتای سفید ساده، بدون غنی‌سازی) برداشته شده، در هر ۱۰۰ g.",
 "meals": [
 "breakfast"
 ]
@@ -3449,6 +3701,10 @@
 "sources": [
 "https://world.openfoodfacts.org/product/0870839000508"
 ],
+"note_da": "Mindre sikkert: kun én butiksetiket fundet (og den kan være et generelt skøn fra bageriet).",
+"microNote_da": "Taget fra den nærmeste USDA-fødevare (almindelig hvid pita uden tilsatte vitaminer og jern), pr. 100 g.",
+"note_fa": "کمتر مطمئنیم: فقط یک برچسب فروشگاهی پیدا شد (و شاید فقط یک تخمین کلی نانوایی باشد).",
+"microNote_fa": "از نزدیک‌ترین خوراکی USDA (نان پیتای سفید ساده، بدون غنی‌سازی) برداشته شده، در هر ۱۰۰ g.",
 "meals": [
 "breakfast"
 ]
@@ -3502,6 +3758,10 @@
 "https://www.thedeliciouscrescent.com/doogh-yogurt-drink/",
 "https://fdc.nal.usda.gov/"
 ],
+"note_da": "Yoghurtdrik med danskvand; doogh på flaske er ca. 20-30 kcal pr. 100 g.",
+"microNote_da": "Regnet ud fra yoghurt + vand med USDA-værdier; saltet, der røres i, er ikke talt med, så det reelle natrium er højere.",
+"note_fa": "نوشیدنی ماست با آب گازدار؛ دوغ بطری حدود ۲۰ تا ۳۰ kcal در هر ۱۰۰ g است.",
+"microNote_fa": "از ماست + آب با مقادیر USDA حساب شده؛ نمکی که هم زده می‌شود حساب نشده، پس سدیم واقعی بیشتر است.",
 "meals": [
 "side",
 "drink"
@@ -3556,6 +3816,10 @@
 "https://persianmama.com/sholeh-zard-persian-saffron-rice-pudding/",
 "https://fdc.nal.usda.gov/"
 ],
+"note_da": "Mest ris og sukker, intet fedt. Mindre sikker på den færdige vægt; nøddepynt er ikke med.",
+"microNote_da": "Regnet ud fra ris og sukker med USDA-værdier; næsten ingen vitaminer eller mineraler.",
+"note_fa": "بیشتر برنج و شکر، بدون چربی. درباره‌ی وزن نهایی کمتر مطمئنیم؛ مغزهای تزیینی روی آن حساب نشده.",
+"microNote_fa": "از برنج و شکر با مقادیر USDA حساب شده؛ تقریباً هیچ ویتامین یا ماده‌ی معدنی ندارد.",
 "meals": [
 "dessert",
 "festive"
@@ -3610,6 +3874,10 @@
 "https://www.thedeliciouscrescent.com/persian-saffron-ice-cream/",
 "https://fdc.nal.usda.gov/"
 ],
+"note_da": "Fed flødeis, én kugle. Vaffelsandwich er ikke med.",
+"microNote_da": "Regnet ud fra mælk, fløde, sukker og pistacienødder med USDA-værdier (mælk uden tilsatte vitaminer, som i Danmark).",
+"note_fa": "بستنی خامه‌ای پرچرب، یک اسکوپ. نان بستنی (ساندویچی) حساب نشده.",
+"microNote_fa": "از شیر، خامه، شکر و پسته با مقادیر USDA حساب شده (شیر بدون ویتامین افزوده، مثل دانمارک).",
 "meals": [
 "dessert"
 ]
@@ -3640,6 +3908,8 @@
 "https://world.openfoodfacts.org/product/0643333910037",
 "https://world.openfoodfacts.org/product/0689076162210"
 ],
+"note_da": "Fra to butiksetiketter. Sirup på toppen er ikke med.",
+"note_fa": "از دو برچسب فروشگاهی. شربت روی آن حساب نشده.",
 "meals": [
 "dessert"
 ]
@@ -3686,6 +3956,10 @@
 "https://fdc.nal.usda.gov/food-details/2708035/nutrients",
 "https://world.openfoodfacts.org/product/0684834003125"
 ],
+"note_da": "Mindre sikkert: intet persisk bageri offentliggør værdier, så her bruges det nærmeste USDA-match (friturestegt dej i sirup). En butiksetiket sagde 330 kcal, men med for lidt fedt til noget friturestegt. Portionen er et gæt (ca. 3 små stykker).",
+"microNote_da": "Fra den samme USDA-fødevare (friturestegt dej i sirup) som kalorierne; jern, B-vitaminer og natrium er udeladt, fordi den amerikanske udgave bruger mel med tilsatte vitaminer og jern og saltet dej.",
+"note_fa": "کمتر مطمئنیم: هیچ قنادی ایرانی مقادیرش را منتشر نمی‌کند، پس از نزدیک‌ترین مورد USDA (خمیر سرخ‌شده در شربت) استفاده شده. یک برچسب فروشگاهی ۳۳۰ kcal نوشته بود، ولی چربی‌اش برای چیزی که در روغن سرخ می‌شود خیلی کم بود. اندازه‌ی پرس حدسی است (حدود ۳ تکه‌ی کوچک).",
+"microNote_fa": "از همان خوراکی USDA (خمیر سرخ‌شده در شربت) که کالری‌ها از آن آمده؛ آهن، ویتامین‌های گروه B و سدیم کنار گذاشته شده‌اند، چون نوع آمریکایی آرد غنی‌شده و خمیر نمک‌دار دارد.",
 "meals": [
 "dessert",
 "snack"
@@ -3741,6 +4015,10 @@
 "https://ribbonstopastas.com/wprm_print/yakh-dar-behesht",
 "https://fdc.nal.usda.gov/"
 ],
+"note_da": "Budding af mælk og rismel med rosenvand. Nødder på toppen er ikke med.",
+"microNote_da": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med (gennemsnit af de samme to opskrifter); mælken giver calcium og D-vitamin.",
+"note_fa": "دسر شیر و آرد برنج با گلاب. مغزهای روی آن حساب نشده.",
+"microNote_fa": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است (میانگین همان دو دستور پخت)؛ شیر کلسیم و ویتامین D دارد.",
 "meals": [
 "dessert"
 ]
@@ -3794,6 +4072,10 @@
 "https://world.openfoodfacts.org/product/6260860705512",
 "https://world.openfoodfacts.org/product/0091122101027"
 ],
+"note_da": "Fra to butiksetiketter. Meget fed: smør, sukker og nødder.",
+"microNote_da": "USDA har ikke sohan, så værdierne kommer fra smørkaramel/toffee (samme base af smør og sukker); mindre sikkert – ægte sohan har også nødder og hvedemel, så dens mineraler er nok noget højere.",
+"note_fa": "از دو برچسب فروشگاهی. خیلی پرکالری: کره، شکر و مغزها.",
+"microNote_fa": "USDA سوهان ندارد، پس مقادیر از تافی کره‌ای آمده (همان پایه‌ی کره و شکر)؛ کمتر مطمئنیم – سوهان واقعی مغز و آرد گندم هم دارد، پس احتمالاً مواد معدنی‌اش کمی بیشتر است.",
 "meals": [
 "snack",
 "festive"
@@ -3849,6 +4131,10 @@
 "https://www.unicornsinthekitchen.com/nan-e-berenji-persian-rice-cookies/",
 "https://fdc.nal.usda.gov/"
 ],
+"note_da": "Gennemsnit af to hjemmeopskrifter. Småkager fra bageriet kan være mindre; én småkage ≈ 120 kcal.",
+"microNote_da": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med (gennemsnit af de samme to småkageopskrifter); mest sukker, smør og rismel, så få vitaminer.",
+"note_fa": "میانگین دو دستور پخت خانگی. شیرینی قنادی ممکن است کوچک‌تر باشد؛ هر دانه ≈ ۱۲۰ kcal.",
+"microNote_fa": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است (میانگین همان دو دستور پخت شیرینی)؛ بیشتر شکر، کره و آرد برنج است، پس ویتامین کمی دارد.",
 "meals": [
 "snack",
 "festive"
@@ -3904,6 +4190,10 @@
 "https://www.unicornsinthekitchen.com/persian-chickpea-cookies-nan-nokhodchi/",
 "https://fdc.nal.usda.gov/"
 ],
+"note_da": "Gennemsnit af to hjemmeopskrifter. Lille men fed: én småkage ≈ 70 kcal.",
+"microNote_da": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med (gennemsnit af de samme to småkageopskrifter); kikærtemel giver overraskende meget folat og magnesium.",
+"note_fa": "میانگین دو دستور پخت خانگی. کوچک ولی پرکالری: هر دانه ≈ ۷۰ kcal.",
+"microNote_fa": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است (میانگین همان دو دستور پخت شیرینی)؛ آرد نخودچی آن را به‌طور غافلگیرکننده‌ای پر از فولات و منیزیم می‌کند.",
 "meals": [
 "snack",
 "festive"
@@ -3953,6 +4243,10 @@
 "https://world.openfoodfacts.org/product/6260197400012",
 "https://world.openfoodfacts.org/product/0052851749065"
 ],
+"note_da": "Fra to butiksetiketter; én småkage (50 g) er ca. 210 kcal.",
+"microNote_da": "USDA har ikke koloocheh, så værdierne kommer fra en almindelig smørsmåkage; mindre sikkert – valnøddefyldet er ikke med i tallene.",
+"note_fa": "از دو برچسب فروشگاهی؛ هر کلوچه (۵۰ g) حدود ۲۱۰ kcal است.",
+"microNote_fa": "USDA کلوچه ندارد، پس مقادیر از یک بیسکویت کره‌ای ساده آمده؛ کمتر مطمئنیم – مغز گردوی داخلش در عددها نیامده.",
 "meals": [
 "snack"
 ]
@@ -4007,6 +4301,10 @@
 "https://fdc.nal.usda.gov/",
 "https://fdc.nal.usda.gov/food-details/2708044/nutrients"
 ],
+"note_da": "Hjemmeopskrift med mange nødder og ghee; ét stykke ≈ 135 kcal. Stykker fra butikken kan være større.",
+"microNote_da": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; den eneste filodej i USDA er lavet af amerikansk mel med tilsatte vitaminer og jern, så dens jern, B1, B2, niacin og folat er skiftet ud med almindeligt mel uden tilsætning (skaleret efter filodejens andel af mel) – et skøn.",
+"note_fa": "دستور پخت خانگی با مغز و روغن حیوانی زیاد؛ هر تکه ≈ ۱۳۵ kcal. تکه‌های فروشگاهی ممکن است بزرگ‌تر باشند.",
+"microNote_fa": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است؛ تنها خمیر یوفکای USDA با آرد غنی‌شده‌ی آمریکایی درست شده، پس آهن، B1، B2، نیاسین و فولاتِ آن با مقادیر آرد ساده‌ی غنی‌نشده عوض شده (به نسبت سهم آرد در خمیر یوفکا) – یک تخمین است.",
 "meals": [
 "dessert",
 "snack",
@@ -4063,6 +4361,10 @@
 "https://persianmama.com/tar-halva/",
 "https://fdc.nal.usda.gov/"
 ],
+"note_da": "Mindre sikkert: den færdige vægt er vores skøn. Én portion (1/8 af en pande) ≈ 310 kcal.",
+"microNote_da": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; mest sukker, mel og fedt, så få vitaminer.",
+"note_fa": "کمتر مطمئنیم: وزن نهایی تخمین خودمان است. هر پرس (یک‌هشتم تابه، ۱/۸) ≈ ۳۱۰ kcal.",
+"microNote_fa": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است؛ بیشتر شکر، آرد و چربی است، پس ویتامین کمی دارد.",
 "meals": [
 "dessert",
 "festive"
@@ -4117,6 +4419,10 @@
 "https://persianmama.com/creamy-rice-custard-fereni/",
 "https://fdc.nal.usda.gov/"
 ],
+"note_da": "Hjemmeopskrift med sødmælk og sukker. En stor portionsform er ca. 320 kcal.",
+"microNote_da": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; mælken giver calcium, D-vitamin og B12-vitamin.",
+"note_fa": "دستور پخت خانگی با شیر پرچرب و شکر. یک ظرف بزرگ فرنی حدود ۳۲۰ kcal است.",
+"microNote_fa": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است؛ شیر کلسیم، ویتامین D و B1۲ دارد.",
 "meals": [
 "breakfast",
 "dessert"
@@ -4166,6 +4472,10 @@
 "https://persianmama.com/shir-berenj/",
 "https://fdc.nal.usda.gov/"
 ],
+"note_da": "Almindelig risengrød uden sukker. Honning, syltetøj eller sukker på toppen kommer oveni.",
+"microNote_da": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; mælken giver calcium, D-vitamin og B12-vitamin; A-, E- og K-vitamin, selen, sukker og kostfibre er udeladt, fordi USDA's rundkornede ris ikke har værdier for dem.",
+"note_fa": "شیر برنج ساده بدون شکر. عسل، مربا یا شکر روی آن جداست.",
+"microNote_fa": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است؛ شیر کلسیم، ویتامین D و B1۲ دارد؛ ویتامین‌های A، E و K، سلنیوم، قند و فیبر کنار گذاشته شده‌اند، چون برنج دانه‌کوتاه USDA مقداری برای آن‌ها ندارد.",
 "meals": [
 "dessert"
 ]
@@ -4218,6 +4528,10 @@
 "https://www.unicornsinthekitchen.com/ranginak-persian-date-walnut-dessert/",
 "https://fdc.nal.usda.gov/"
 ],
+"note_da": "Gennemsnit af to hjemmeopskrifter; ét stykke ≈ 160 kcal.",
+"microNote_da": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med (gennemsnit af de samme to opskrifter); dadler og valnødder giver kalium og magnesium; E-vitamin og selen er udeladt, fordi dadlerne ikke har værdier for dem.",
+"note_fa": "میانگین دو دستور پخت خانگی؛ هر تکه ≈ ۱۶۰ kcal.",
+"microNote_fa": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است (میانگین همان دو دستور پخت)؛ خرما و گردو پتاسیم و منیزیم دارند؛ ویتامین E و سلنیوم کنار گذاشته شده‌اند، چون خرما مقداری برای آن‌ها ندارد.",
 "meals": [
 "dessert"
 ]
@@ -4270,6 +4584,10 @@
 "sources": [
 "https://world.openfoodfacts.org/product/0030603208244"
 ],
+"note_da": "Mindre sikkert: fra én butiksetiket for sukkerovertrukne mandler. Mest sukker.",
+"microNote_da": "Værdierne kommer fra USDA sukkerovertrukne mandler, som er det samme slik som noghl.",
+"note_fa": "کمتر مطمئنیم: از برچسب یک نقل بادامی فروشگاهی (بادام با روکش شکر). بیشترش شکر است.",
+"microNote_fa": "مقادیر از بادام با روکش شکرِ USDA آمده، که همان نقل است.",
 "meals": [
 "snack",
 "festive"
@@ -4326,6 +4644,10 @@
 "https://fdc.nal.usda.gov/food-details/169415/nutrients",
 "https://fdc.nal.usda.gov/food-details/2707509/nutrients"
 ],
+"note_da": "Saltet nøddeblanding, ca. 180 kcal pr. håndfuld. Sød ajil med tørret frugt er lavere.",
+"microNote_da": "Taget fra den samme USDA-post som kalorierne (de samme fire ristede nødder og kerner, lige dele); rig på magnesium, E-vitamin og fosfor, og saltet; K-vitamin er udeladt, fordi USDA ikke har en værdi for hasselnødder.",
+"note_fa": "آجیل شور، حدود ۱۸۰ kcal در هر مشت. آجیل شیرین با میوه‌ی خشک کمتر است.",
+"microNote_fa": "از همان ردیف USDA برداشته شده که کالری‌ها از آن آمده (همان چهار مغز و تخمه‌ی بوداده، به یک اندازه)؛ پر از منیزیم، ویتامین E و فسفر، و شور است؛ ویتامین K کنار گذاشته شده، چون USDA برای فندق مقداری ندارد.",
 "meals": [
 "snack",
 "festive"
@@ -4380,6 +4702,10 @@
 "https://fdc.nal.usda.gov/food-details/169418/nutrients",
 "https://fdc.nal.usda.gov/food-details/169407/nutrients"
 ],
+"note_da": "Tæller kun kernerne, ikke skallerne. En håndfuld kerner ≈ 160 kcal.",
+"microNote_da": "Taget fra den samme USDA-post som kalorierne; solsikkekerner er rige på E-vitamin, selen og folat, og disse er saltede.",
+"note_fa": "فقط مغز تخمه حساب شده، نه پوستش. یک مشت مغز ≈ ۱۶۰ kcal.",
+"microNote_fa": "از همان ردیف USDA برداشته شده که کالری‌ها از آن آمده؛ تخمه آفتابگردان پر از ویتامین E، سلنیوم و فولات است و این تخمه‌ها شورند.",
 "meals": [
 "snack"
 ]
@@ -4433,6 +4759,10 @@
 "https://www.unicornsinthekitchen.com/sekanjabin/",
 "https://fdc.nal.usda.gov/"
 ],
+"note_da": "Mindre sikkert: afhænger af, hvor meget sirup du hælder i. 2 spiseskefulde i et glas ≈ 75 kcal.",
+"microNote_da": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; det er sukker, eddike og vand, så næsten intet andet end sukker.",
+"note_fa": "کمتر مطمئنیم: بستگی دارد چقدر شربت بریزید. ۲ قاشق غذاخوری در یک لیوان ≈ ۷۵ kcal.",
+"microNote_fa": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است؛ شکر، سرکه و آب است، پس تقریباً چیزی جز قند ندارد.",
 "meals": [
 "drink"
 ]
@@ -4487,6 +4817,10 @@
 "https://world.openfoodfacts.org/product/0691027387917",
 "https://fdc.nal.usda.gov/food-details/2710258/nutrients"
 ],
+"note_da": "Rent sukker. Én pind ≈ 75 kcal, hvis den opløses helt.",
+"microNote_da": "Nabat er rent sukker, så den har praktisk talt ingen vitaminer eller mineraler.",
+"note_fa": "شکر خالص. هر شاخه نبات ≈ ۷۵ kcal، اگر کامل حل شود.",
+"microNote_fa": "نبات شکر خالص است، پس عملاً هیچ ویتامین یا ماده‌ی معدنی ندارد.",
 "meals": [
 "snack"
 ]
@@ -4541,6 +4875,10 @@
 "https://world.openfoodfacts.org/product/0628942324857",
 "https://www.unicornsinthekitchen.com/how-to-brew-persian-tea-at-home/"
 ],
+"note_da": "Næsten alle kalorier kommer fra nabat-pinden (≈ 75 kcal, hvis den opløses helt).",
+"microNote_da": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med (USDA brygget sort te + én nabat-pind regnet som hvidt sukker); te giver lidt kalium, resten er sukker.",
+"note_fa": "تقریباً همه‌ی کالری از شاخه نبات می‌آید (≈ ۷۵ kcal، اگر کامل حل شود).",
+"microNote_fa": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است (چای سیاه دم‌کرده‌ی USDA + یک شاخه نبات که شکر سفید حساب شده)؛ چای کمی پتاسیم دارد، بقیه‌اش قند است.",
 "meals": [
 "breakfast",
 "snack",

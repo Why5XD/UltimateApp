@@ -1,6 +1,6 @@
 // Progress screen (the app opens here): body weight, this week's calories and training, strength trends.
 // Also: weigh-in sheet, weigh-in history, and the first-launch goal setup.
-import { h, add, db, fmt, num, today, addDays, parseIso, niceDate, settings, saveSettings, sumNutrients, exerciseHistory, workoutVolume } from './core.js';
+import { h, add, db, fmt, signed, num, today, addDays, parseIso, niceDate, dayInText, settings, saveSettings, sumNutrients, exerciseHistory, workoutVolume } from './core.js';
 import { data } from './data.js';
 import { sheet, field, numInput, toast, header, card, spark, confirmBox } from './ui.js';
 import { refresh, openSettings, go, state } from './app.js';
@@ -96,8 +96,8 @@ export async function progressView(root) {
     lifts.length ? lifts.map(l => h('button', { class: 'row tap', onclick: () => exerciseSheet(l.ex) },
       h('div', { class: 'grow' }, h('div', { class: 'nm' }, l.ex.name), h('div', { class: 'muted small' }, (l.weighted ? t('can lift about {kg} kg once', { kg: fmt(l.now, 1) }) : t('latest: {n} reps', { n: fmt(l.now) })) + (l.best > l.now ? ' · ' + t('best {v}', { v: fmt(l.best, l.weighted ? 1 : 0) }) : ''))),
       spark(l.vals, { w: 90, hgt: 30, fill: false, cls: 'mini' }),
-      (() => { const dl = l.now - l.first, dp = l.weighted ? 1 : 0, u = v => (l.weighted ? t('{v} kg', { v: fmt(v, dp) }) : t('{v} reps', { v: fmt(v, dp) }));
-        return Math.abs(dl) < (l.weighted ? 0.05 : 0.5) ? h('div', { class: 'delta flat' }, '±' + fmt(0)) : dl > 0 ? h('div', { class: 'delta up good' }, '+' + u(dl)) : h('div', { class: 'delta up' }, '−' + u(-dl)); })()))
+      (() => { const dl = l.now - l.first, dp = l.weighted ? 1 : 0, ud = v => (l.weighted ? t('{v} kg', { v: signed(v, dp) }) : t('{v} reps', { v: signed(v, dp) }));
+        return Math.abs(dl) < (l.weighted ? 0.05 : 0.5) ? h('div', { class: 'delta flat' }, '±' + fmt(0)) : dl > 0 ? h('div', { class: 'delta up good' }, ud(dl)) : h('div', { class: 'delta up' }, ud(dl)); })()))
       : h('p', { class: 'muted' }, t('Finish a workout and your strongest lifts show up here, with how much they have grown.'))));
 }
 
@@ -105,7 +105,7 @@ export async function weighSheet(date = today()) {
   const cur = await db.get('weights', date);
   sheet(t('Weigh-in'), (b, close) => {
     const inp = numInput(cur ? cur.kg : '', { placeholder: t('e.g. 78.4') }); // plain number (never fmt) so it reads back
-    add(b, field(t('Body weight on {day} (kg)', { day: niceDate(date).toLowerCase() }), inp),
+    add(b, field(date === today() ? t('Body weight today (kg)') : t('Body weight on {day} (kg)', { day: dayInText(date) }), inp),
       h('button', { class: 'btn primary block', onclick: async () => {
         const kg = num(inp.value);
         if (kg < 20 || kg > 400) return toast(t('Enter a weight between 20 and 400 kg.'), 'warn');
@@ -123,7 +123,7 @@ async function weightList() {
       const prev = weights[i + 1], d = prev ? w.kg - prev.kg : 0;
       return h('div', { class: 'row' },
         h('div', { class: 'grow' }, h('div', { class: 'nm' }, t('{kg} kg', { kg: kg1(w.kg) })), h('div', { class: 'muted small' }, niceDate(w.date))),
-        prev ? h('span', { class: 'muted small' }, `${d > 0 ? '+' : ''}${fmt(d, 1)}`) : null,
+        prev ? h('span', { class: 'muted small' }, signed(d, 1)) : null,
         h('button', { class: 'round small', 'aria-label': t('Delete {day}', { day: niceDate(w.date) }), onclick: async () => { if (!await confirmBox(t('Delete the weigh-in from {day} ({kg} kg)?', { day: niceDate(w.date), kg: fmt(w.kg, 1) }))) return; await db.del('weights', w.date); close(); toast(t('Weigh-in deleted')); refresh(); } }, '✕'));
     }));
   }, { full: true });

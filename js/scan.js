@@ -3,11 +3,11 @@
 // when the phone has none). The barcode is only a product number, so it is looked up in the user's own foods
 // first (works offline), then in Open Food Facts (free product database, needs internet). If it is not there,
 // the user types the numbers from the label once and the barcode is remembered with the food.
-import { h, add, db, fmt, num } from './core.js';
+import { h, add, db, fmt, num, numK } from './core.js';
 import { data, customFoodRow, findByBarcode, findShopBarcode, loadShop, iconUrl, iconNameFor, searchFoods } from './data.js';
 import { sheet, numInput, toast, confirmBox } from './ui.js';
 import { nativeVersion, NATIVE_LATEST } from './native.js';
-import { t } from './i18n.js';
+import { t, normDigits, lang } from './i18n.js';
 
 // The lines of a Danish varedeklaration ("næringsdeklaration"), in the same order.
 export const LABEL = [
@@ -121,7 +121,7 @@ function typeCode(finish) {
   sheet(t('Type the barcode'), (b, close) => {
     const inp = h('input', { type: 'text', inputMode: 'numeric', autocomplete: 'off', placeholder: t('e.g. 5701234567890'), maxLength: 14 });
     const go = () => {
-      const code = inp.value.replace(/\D/g, '');
+      const code = normDigits(inp.value).replace(/\D/g, ''); // Persian digits too
       if (code.length < 8) return toast(t('A barcode has 8 or 13 digits (the numbers under the stripes).'), 'warn');
       close(); finish(code);
     };
@@ -208,7 +208,7 @@ function pickIcon(current, done) {
 // rec: a saved customFoods record to edit. start: values to begin with (from Open Food Facts).
 // done(row) runs after saving (row = the food) or deleting (row = null); onCancel when closed without saving.
 export function foodForm({ rec = null, start = {}, barcode = '', note = '', onCancel } = {}, done) {
-  const v = rec ? { ...rec, per100g: { ...rec.per100g } } : { name: start.name || '', brand: start.brand || '', per100g: { ...(start.per100g || {}) }, pack: start.pack || 0, barcode, icon: '' };
+  const v = rec ? { ...rec, per100g: { ...rec.per100g } } : { name: start.name || '', brand: start.brand || '', per100g: { ...(start.per100g || {}) }, pack: start.pack || 0, barcode, icon: '', ...(start.portion ? { portion: start.portion } : {}) }; // a shop copy keeps its serving ("1 portion (30 g)")
   let icon = v.icon || suggestIcon(v.name, start.cats || []), iconChosen = !!v.icon, saved = false;
   sheet(rec ? t('Edit my food') : t('My own food'), (b, close) => {
     const nm = h('input', { type: 'text', value: v.name, placeholder: t('e.g. Skyr vanilla'), maxLength: 60 });
@@ -220,7 +220,7 @@ export function foodForm({ rec = null, start = {}, barcode = '', note = '', onCa
     const lines = LABEL.map(([k, en, da, unit]) => {
       inputs[k] = numInput(v.per100g[k] ?? '', { 'aria-label': t('{label} ({unit} per 100 g)', { label: t(en), unit }) });
       return h('label', { class: 'lrow' + (en.startsWith('of which') ? ' sub' : '') },
-        h('span', {}, t(en), h('small', {}, da)), inputs[k], h('em', {}, unit));
+        h('span', {}, t(en), lang() === 'da' ? null : h('small', {}, da)), inputs[k], h('em', {}, unit)); // the Danish label words help when the app is not in Danish
     });
     const pack = numInput(v.pack || '', { placeholder: t('optional'), 'aria-label': t('Package size in grams') });
     const warn = h('p', { class: 'warnline' });
@@ -248,9 +248,9 @@ export function foodForm({ rec = null, start = {}, barcode = '', note = '', onCa
       if (Object.values(per100g).some(x => !(x >= 0))) return toast(t('Numbers can\'t be negative.'), 'warn');
       if (per100g.kcal > 900) return toast(t('More than 900 kcal per 100 g is not possible. Check the label (kcal, not kJ).'), 'warn');
       if (['protein', 'carbs', 'fat'].some(k => per100g[k] > 100)) return toast(t('Protein, carbs and fat can\'t be more than 100 g per 100 g.'), 'warn');
-      if (num(pack.value) < 0) return toast(t('The package size can\'t be negative.'), 'warn');
+      if (numK(pack.value) < 0) return toast(t('The package size can\'t be negative.'), 'warn');
       busy = true;
-      const out = { ...(rec || {}), name, brand: br.value.trim(), per100g, pack: Math.round(num(pack.value)) || 0, barcode: v.barcode || '', icon };
+      const out = { ...(rec || {}), name, brand: br.value.trim(), per100g, pack: Math.round(numK(pack.value)) || 0, barcode: v.barcode || '', icon, ...(v.portion ? { portion: v.portion } : {}) };
       out.id = await db.put('customFoods', out);
       const row = customFoodRow(out);
       const i = data.foods.findIndex(f => f.key === row.key);

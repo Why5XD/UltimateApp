@@ -218,7 +218,7 @@ export async function habitsSheet() {
     const addTyped = async () => {
       const nm = name.value.trim();
       if (!nm) return false;
-      if (list.some(x => x.name.toLowerCase() === nm.toLowerCase())) { toast(t('"{name}" is already on the list', { name: nm }), 'warn'); return null; }
+      if (list.some(x => x.name.toLowerCase() === nm.toLowerCase() || habitName(x).toLowerCase() === nm.toLowerCase())) { toast(t('"{name}" is already on the list', { name: nm }), 'warn'); return null; }
       const goal = Math.max(1, Math.min(50, Math.round(num(times.value)) || 1));
       list.push({ id: 'h' + Date.now().toString(36), name: nm, on: true, goal, icon });
       await save(); draw();
