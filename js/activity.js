@@ -3,7 +3,7 @@
 // Compendium of Physical Activities (Ainsworth et al.): kcal = (MET − 1) × body weight (kg) × hours. The "− 1"
 // leaves out what the body burns anyway at rest, which is already part of the daily calorie goal.
 // HALF of the burned calories is added to the day's food budget (owner's choice): estimates tend to run high.
-import { h, add, db, fmt, num, today, addDays, niceDate } from './core.js';
+import { h, add, db, fmt, num, today, addDays, niceDate, dayInText } from './core.js';
 import { sheet, numInput, toast, confirmBox, backable } from './ui.js';
 import { t } from './i18n.js';
 
@@ -152,7 +152,7 @@ export function celebrate(a) { // a: { kcal, bonus, date, sport (icon id), label
       counter, h('span', { class: 'unit' }, t('kcal burned')),
       h('div', { class: 'what' }, a.label || activityLabel(a)),
       h('div', { class: 'bonus' }, a.date === today() ? t('+{kcal} kcal added to today\'s food budget', { kcal: a.bonus })
-        : t('+{kcal} kcal added to {day}\'s food budget', { kcal: a.bonus, day: niceDate(a.date).toLowerCase() })),
+        : t('+{kcal} kcal added to {day}\'s food budget', { kcal: a.bonus, day: dayInText(a.date) })),
       h('button', { class: 'btn block', onclick: close }, t('Nice!'))));
   wrap.addEventListener('click', e => { if (e.target === wrap) close(); });
   document.getElementById('sheets').append(wrap);

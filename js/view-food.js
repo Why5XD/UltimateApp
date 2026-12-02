@@ -1,6 +1,6 @@
 // Food screen: daily calorie + macro tracking, food search, vitamins and minerals.
-import { h, add, db, fmt, num, today, addDays, niceDate, settings, sumNutrients, entryNutrients } from './core.js';
-import { data, searchFoods, searchShop, loadShop, foodName, foodAlt, fridaName, portionLabel, portionText, foodIconUrl, amountText, findByBarcode } from './data.js';
+import { h, add, db, fmt, num, numK, today, addDays, niceDate, dayInText, settings, sumNutrients, entryNutrients } from './core.js';
+import { data, searchFoods, searchShop, loadShop, entryName, foodName, foodAlt, fridaName, portionLabel, portionText, foodIconUrl, amountText, findByBarcode } from './data.js';
 import { sheet, bar, field, numInput, toast, header, ring, confirmBox } from './ui.js';
 import { refresh, state, openSettings } from './app.js';
 import { scanFood, foodForm, editOwnFood } from './scan.js';
@@ -82,7 +82,7 @@ function earnedSheet(act, date) {
     h('p', { class: 'muted' }, t('Half of what you burned is added to your food budget. Burn estimates tend to run high, so this keeps you on the safe side.')),
     act.list.map(a => h('div', { class: 'row' }, sportIcon(a.sport), h('div', { class: 'grow' }, h('div', { class: 'nm' }, activityLabel(a)), h('div', { class: 'muted small' }, t('{n} kcal burned', { n: fmt(a.kcal) }))), h('b', { class: 'num kc' }, '+' + fmt(a.bonus)))),
     act.gym.map(w => h('div', { class: 'row' }, sportIcon('gym'), h('div', { class: 'grow' }, h('div', { class: 'nm' }, w.name), h('div', { class: 'muted small' }, t('{n} kcal burned (low estimate)', { n: fmt(w.kcal) }))), h('b', { class: 'num kc' }, '+' + fmt(w.bonus)))),
-    h('div', { class: 'row' }, h('div', { class: 'grow nm' }, t('Total for {day}', { day: niceDate(date).toLowerCase() })), h('b', { class: 'num kc' }, '+' + fmt(act.bonus)))));
+    h('div', { class: 'row' }, h('div', { class: 'grow nm' }, t('Total for {day}', { day: dayInText(date) })), h('b', { class: 'num kc' }, '+' + fmt(act.bonus)))));
 }
 
 // Widget button "+ Food".
@@ -98,9 +98,9 @@ export async function openScan() {
 // Persian dishes: the sources behind the numbers (owner wanted good sources, not guesses).
 function sourcesSheet(f) {
   sheet(t('Sources'), b => add(b, h('h2', {}, foodName(f)),
-    h('p', { class: 'muted' }, t('{kcal} kcal · protein {protein} g · carbs {carbs} g · fat {fat} g per 100 g. A normal portion ({portion}) is about {g} g.', { kcal: fmt(f.n.kcal), protein: fmt(f.n.protein || 0, 1), carbs: fmt(f.n.carbs || 0, 1), fat: fmt(f.n.fat || 0, 1), portion: settings.lang === 'da' ? f.portion.da : f.portion.en, g: fmt(f.portion.g) })),
-    f.note ? h('p', {}, f.note) : null,
-    f.microNote ? h('p', { class: 'muted small' }, t('Vitamins & minerals: {note}', { note: f.microNote })) : null,
+    h('p', { class: 'muted' }, t('{kcal} kcal · protein {protein} g · carbs {carbs} g · fat {fat} g per 100 g. A normal portion ({portion}) is about {g} g.', { kcal: fmt(f.n.kcal), protein: fmt(f.n.protein || 0, 1), carbs: fmt(f.n.carbs || 0, 1), fat: fmt(f.n.fat || 0, 1), portion: portionText(f.portion), g: fmt(f.portion.g) })),
+    f.note ? h('p', {}, f['note_' + lang()] || f.note) : null, // Danish / Persian versions since 0.17.1
+    f.microNote ? h('p', { class: 'muted small' }, t('Vitamins & minerals: {note}', { note: f['microNote_' + lang()] || f.microNote })) : null,
     h('ul', { class: 'steps' }, f.sources.map(u => h('li', {}, h('a', { href: u, target: '_blank', rel: 'noopener' }, u.replace(/^https?:\/\/(www\.)?/, '').slice(0, 70)))))));
 }
 
@@ -121,7 +121,7 @@ export async function relogSheet(date = today(), startMeal = mealNow()) {
       close(); toast(tn(lastMeal.length, 'Added {n} food to {meal}', 'Added {n} foods to {meal}', { meal: tl(meal) })); state.foodDate = date; refresh();
     };
     const kc = Math.round(sumNutrients(lastMeal).kcal || 0);
-    add(b, h('p', { class: 'muted' }, t('{meal}, {day} · {kcal} kcal', { meal: t(all[0].meal), day: niceDate(all[0].date).toLowerCase(), kcal: fmt(kc) })),
+    add(b, h('p', { class: 'muted' }, t('{meal}, {day} · {kcal} kcal', { meal: t(all[0].meal), day: dayInText(all[0].date), kcal: fmt(kc) })),
       lastMeal.map(e => h('div', { class: 'row' }, icon(data.foodByKey.get(e.foodKey) || { en: e.name, group: '' }),
         h('div', { class: 'grow' }, h('div', { class: 'nm' }, entryName(e)), h('div', { class: 'muted small' }, amountText(e, e.grams))),
         h('b', { class: 'num kc' }, fmt(entryNutrients(e).kcal || 0)))),
@@ -148,7 +148,7 @@ function searchSheet(meal, date) {
     const reloadMeals = async () => { meals = await savedMeals(); draw(); };
     const mealRows = () => meals.length ? [h('h3', {}, t('My meals')), meals.map(m => savedMealRow(m, () => date, () => meal, reloadMeals))] : null;
     const quickBtn = () => h('button', { class: 'menu-row', onclick: () => { close(); quickAddSheet({ date, meal }); } }, t('⚡  Quick add calories'));
-    const q = h('input', { type: 'search', placeholder: t('Search food (English or Danish)'), autocomplete: 'off' });
+    const q = h('input', { type: 'search', placeholder: t('Search food'), autocomplete: 'off' });
     const list = h('div', { class: 'results' });
     const recents = await recentFoods();
     const kcalFor = (f, g) => fmt((f.n.kcal || 0) * g / 100);
@@ -173,7 +173,7 @@ function searchSheet(meal, date) {
             : h('b', { class: 'num kc' }, fmt(f.n.kcal || 0), h('small', { class: 'muted' }, ' ' + (f.perPortion ? t('/portion') : t('/100 g'))))),
         quick);
     };
-    const createBtn = () => h('button', { class: 'add', onclick: () => foodForm({ start: { name: q.value.trim() } }, f => { draw(); if (f) amountSheet({ food: f, meal, date, after: close, redraw: draw }); }) }, t('+ Create my own food (type from the label)'));
+    const createBtn = () => h('button', { class: 'btn ghost block', onclick: () => foodForm({ start: { name: q.value.trim() } }, f => { draw(); if (f) amountSheet({ food: f, meal, date, after: close, redraw: draw }); }) }, t('+ Create my own food (type from the label)'));
     const tabs = h('div', { class: 'tabs', role: 'tablist' });
     const drawTabs = () => tabs.replaceChildren(...[['recent', t('Recent')], ['mine', t('My foods')], ['persian', t('Persian')], ['browse', t('Browse')]].map(([k, l]) =>
       h('button', { role: 'tab', class: k === tab ? 'on' : '', 'aria-selected': k === tab ? 'true' : 'false', onclick: () => { tab = k; drawTabs(); draw(); } }, l)));
@@ -238,8 +238,7 @@ function searchSheet(meal, date) {
 
 // A logged food's name in the CURRENT language when the app knows the food (own foods keep what was typed)
 // quick adds saved with the default name show it in the current language (the name was stored in the language used then)
-const QUICK_NAMES = ['Quick add', 'Hurtig tilføjelse', 'افزودن سریع'];
-const entryName = e => { if (e.foodKey === 'q:quick' && QUICK_NAMES.includes(e.name)) return t('Quick add'); const fd = data.foodByKey.get(e.foodKey); return fd && !fd.custom ? foodName(fd) : e.name; };
+
 
 // "Copy yesterday's lunch (3 foods · 640 kcal)": one tap copies them, with Undo
 function copyBtn(list, date, meal, cls = 'menu-row', after) {
@@ -264,14 +263,14 @@ function amountSheet({ food, entry, meal, date, grams, after, redraw }) {
     const g = numInput(pp ? String(Math.round(start / 100 * 100) / 100) : start); // plain number: fmt() is for showing only
     const out = h('div', { class: 'preview' });
     const upd = () => {
-      const k = Math.max(0, num(g.value)) / (pp ? 1 : 100);
+      const k = Math.max(0, pp ? num(g.value) : numK(g.value)) / (pp ? 1 : 100);
       out.replaceChildren(...[['kcal', t('kcal'), ''], ['protein', t('Protein'), t('g')], ['carbs', t('Carbs'), t('g')], ['fat', t('Fat'), t('g')]].map(([key, label, u]) => h('div', {}, h('b', {}, per[key] == null ? '–' : fmt(per[key] * k, key === 'kcal' ? 0 : 1) + u), h('span', {}, label))));
     };
     g.addEventListener('input', upd);
     let busy = false; // a quick double tap must not log the food twice
     const save = async () => {
       if (busy) return;
-      const v = num(g.value);
+      const v = pp ? num(g.value) : numK(g.value); // grams: "1,200" / "1.200" = 1200 g, not 1.2
       if (pp ? !(v >= 0.25 && v <= 20) : !(v >= 1 && v <= 5000)) return toast(pp ? t('Enter between ¼ and 20 portions.') : t('Enter an amount between 1 and 5000 g.'), 'warn');
       const grams = pp ? Math.round(v * 100) : v;
       busy = true;
@@ -282,7 +281,7 @@ function amountSheet({ food, entry, meal, date, grams, after, redraw }) {
     add(b, 
       h('div', { class: 'row' }, icon(f), h('div', { class: 'grow' }, h('div', { class: 'nm' }, entry ? entryName(entry) : foodName(f)), h('div', { class: 'muted small' }, pp ? t('{n} kcal per portion', { n: fmt(per.kcal || 0) }) : t('{n} kcal per 100 g', { n: fmt(per.kcal || 0) })), f.n ? h('div', { class: 'muted small' }, t('Data: {source}', { source: fridaName(f) })) : null, f.persian && f.sources.length ? h('button', { class: 'link', onclick: () => sourcesSheet(f) }, t('Where these numbers come from ›')) : null,
         // shop products come from volunteers: if the label says something else, save a corrected copy (found first next time)
-        f.shop && !entry ? h('button', { class: 'link small', onclick: () => { close(); const back = row => { redraw && redraw(); if (row) amountSheet({ food: row, meal, date, after, redraw }); }; const mine = findByBarcode(f.barcode); if (mine) return editOwnFood(mine, back); /* already corrected once: change that copy */ foodForm({ start: { name: f.en, brand: f.brand, per100g: { ...f.n }, pack: f.pack }, barcode: f.barcode, note: t('Fix any number that differs from the label (per 100 g), then save. Next time this barcode is scanned, your version is used.') }, back); } }, t('Numbers wrong? Save my own copy ›')) : null)),
+        f.shop && !entry ? h('button', { class: 'link small', onclick: () => { close(); const back = row => { redraw && redraw(); if (row) amountSheet({ food: row, meal, date, after, redraw }); }; const mine = findByBarcode(f.barcode); if (mine) return editOwnFood(mine, back); /* already corrected once: change that copy */ foodForm({ start: { name: f.en, brand: f.brand, per100g: { ...f.n }, pack: f.pack, portion: f.portion }, barcode: f.barcode, note: t('Fix any number that differs from the label (per 100 g), then save. Next time this barcode is scanned, your version is used.') }, back); } }, t('Numbers wrong? Save my own copy ›')) : null)),
       field(pp ? t('Amount (portions)') : t('Amount (grams)'), g),
       pp ? h('div', { class: 'chips' }, [[0.5, t('½ portion')], [1, portionText(f.portion) || t('1 portion')], [1.5, t('1½ portions')], [2, t('2 portions')], [3, t('3 portions')]].map(([v, l]) => h('button', { class: 'chip' + (v === start / 100 ? ' on' : ''), onclick: () => { g.value = v; upd(); } }, l))) :
       h('div', { class: 'chips' }, f.portion && f.portion.g ? h('button', { class: 'chip on', onclick: () => { g.value = f.portion.g; upd(); } }, portionLabel(f)) : null,

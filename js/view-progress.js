@@ -1,6 +1,6 @@
 // Progress screen (the app opens here): body weight, this week's calories and training, strength trends.
 // Also: weigh-in sheet, weigh-in history, and the first-launch goal setup.
-import { h, add, db, fmt, signed, num, today, addDays, parseIso, niceDate, settings, saveSettings, sumNutrients, exerciseHistory, workoutVolume } from './core.js';
+import { h, add, db, fmt, signed, num, today, addDays, parseIso, niceDate, dayInText, settings, saveSettings, sumNutrients, exerciseHistory, workoutVolume } from './core.js';
 import { data } from './data.js';
 import { sheet, field, numInput, toast, header, card, spark, confirmBox } from './ui.js';
 import { refresh, openSettings, go, state } from './app.js';
@@ -105,7 +105,7 @@ export async function weighSheet(date = today()) {
   const cur = await db.get('weights', date);
   sheet(t('Weigh-in'), (b, close) => {
     const inp = numInput(cur ? cur.kg : '', { placeholder: t('e.g. 78.4') }); // plain number (never fmt) so it reads back
-    add(b, field(date === today() ? t('Body weight today (kg)') : t('Body weight on {day} (kg)', { day: niceDate(date).toLowerCase() }), inp),
+    add(b, field(date === today() ? t('Body weight today (kg)') : t('Body weight on {day} (kg)', { day: dayInText(date) }), inp),
       h('button', { class: 'btn primary block', onclick: async () => {
         const kg = num(inp.value);
         if (kg < 20 || kg > 400) return toast(t('Enter a weight between 20 and 400 kg.'), 'warn');

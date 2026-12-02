@@ -188,6 +188,26 @@ phone's data is tied to the web address and database name, so never rename those
   - Danish meal names inside sentences are lower case (`tl()` in i18n.js: "tilføjet til frokost"). Context keys added:
     `Front|view` / `Back|view` (muscle diagram: Forfra/Bagfra). Quick adds with the default name show it in the current
     language. A Danish and a Persian reviewer agent checked all UI texts (33 + 46 fixes). Test t41.
+- **Bug hunt 0.17.1 (owner: "search for bugs and fix them"; 3 hunter agents Food / Train / Progress+Settings+shell, all
+  3 languages, every bug reproduced, fixed, re-checked with their scripts + test t42):** typed numbers: `numK()` / `wholeNum()`
+  in core.js read "1,200" / "1.200" / "2 500" / "۲٬۵۰۰" as thousands (goals, quick-add kcal, grams, package size; "1,5" stays
+  1.5); «۶۲/۵» = 62.5 (normDigits); quick add + typed barcode accept Persian digits. Backup import refuses a file whose
+  `stores` is not an object holding at least one list (an empty one used to wipe everything); core.js messages use `tr()`
+  (extract.py now reads tr() too — it found "Tomorrow" untranslated). Android Back: Settings and the "+X kcal burned"
+  pop-up register with `backable()` in ui.js (Back closes them; before it left the app). Routines: workouts store `rid`
+  (routine id; empty workouts `rid: null`); `ofRoutine(w, r)` matches by id, old workouts by name; renaming a routine
+  links its old workouts; "Save as routine" saves the shown name once (no duplicates). Shown names follow the language:
+  running strip (`wName`), "done ✓ · next" toast and new-best pop-up (exOf), saved meals / quick adds (`entryName` +
+  `QUICK_NAMES` now in data.js), Undo button, Sources portion; Persian dish notes `note_da/_fa`, `microNote_da/_fa` from
+  `tools/foods/persian-notes-i18n.json` (merged by persian.py; numbers unchanged). RTL: charts are `direction:ltr`, signed
+  numbers use `signed()` (LRI…PDI), user names in the strip are `<bdi>`, week-card titles/numbers at the right, Persian
+  list comma `sep()`, Logbook style uses Vazirmatn first in Persian. Layout: long one-word workout names wrap (`.hd h1`),
+  Add food tabs share the width (Danish fit at 320 px), sport grid `minmax(0,1fr)`, links/chips/selects/name buttons ≥ 44 px.
+  Also: exercise search matches without spaces ("deadlift" → "Dead Lifts") and ranks by the better of the shown and English
+  name; "From last time" shows the plan, not today's changes; activity Add has a double-tap guard; the minutes chip follows
+  typing; coach counts this morning's weigh-in; the 7-day widget counts activities; About's update note names what 1.7 adds;
+  English dates keep capitals inside sentences (`dayInText`); 6 hidden drawn exercises got da/fa names; corrected shop
+  copies keep their serving; Persian breads first for «نان» in Persian; calorie goal minimum 800.
 - **Calorie coach + weekly report, 0.14.0 (`js/coach.js`):** real burn = average intake on fully logged days (≥ 800 kcal)
   over the last 21 days − best-fit weight slope (least squares through the window's weigh-ins, `fitLine`) × 7700 kcal/kg;
   needs ≥ 10 logged days + ≥ 3 weigh-ins spanning ≥ 10 days (else a "learning" card says what is missing). Clamped
@@ -364,7 +384,7 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.17.0)
+## The app (version 0.17.1)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.

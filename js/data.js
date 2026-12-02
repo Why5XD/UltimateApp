@@ -85,7 +85,7 @@ export async function loadData() {
   if (persian.items.length && !data.categories.some(c => c.key === 'persian')) data.categories.splice(1, 0, { key: 'persian', da: 'Persisk mad', en: 'Persian food' });
   for (const t of persian.items) {
     const f = { key: 'pe:' + t.id, en: t.en, da: t.da, fa: t.fa || '', niceEn: t.en, niceDa: t.da, group: 'Persian', common: true, everyday: true, persian: true,
-      cat: 'persian', kind: t.kind || 'side', meals: t.meals || [], icon: t.icon || '', n: t.n, portion: t.portion, kw: t.kw || '', method: t.method || '', sources: t.sources || [], note: t.note || '', microNote: t.microNote || '', rank: data.everyday.length,
+      cat: 'persian', kind: t.kind || 'side', meals: t.meals || [], icon: t.icon || '', n: t.n, portion: t.portion, kw: t.kw || '', method: t.method || '', sources: t.sources || [], note: t.note || '', microNote: t.microNote || '', note_da: t.note_da, note_fa: t.note_fa, microNote_da: t.microNote_da, microNote_fa: t.microNote_fa, rank: data.everyday.length,
       s: (t.en + ' | ' + t.da + ' | ' + (t.kw || '')).toLowerCase() };
     data.foods.push(f); data.foodByKey.set(f.key, f); data.everyday.push(f);
   }
@@ -131,7 +131,7 @@ export async function loadData() {
 // The user's own foods (typed in or scanned). Optional fields: brand, barcode, icon (pixel icon name), pack (grams).
 export const customFoodRow = c => ({
   key: 'c:' + c.id, id: c.id, en: c.name, da: c.name, group: 'My foods', common: true, custom: true, everyday: true, cat: 'mine',
-  n: c.per100g, brand: c.brand || '', barcode: c.barcode || '', icon: c.icon || '', pack: c.pack || 0,
+  n: c.per100g, brand: c.brand || '', barcode: c.barcode || '', icon: c.icon || '', pack: c.pack || 0, ...(c.portion && c.portion.g ? { portion: c.portion } : {}),
   s: [c.name, c.brand || '', c.barcode || ''].join(' | ').toLowerCase(),
 });
 // Same barcode written as 12 (UPC-A) or 13 (EAN-13) digits counts as the same product.
@@ -195,6 +195,10 @@ async function loadLangData() {
 // One language for everything (0.17.0, owner: no separate food-names setting): Danish → Danish names, Persian → Persian names
 // (data/i18n/foods-fa.json + Persian dishes; English when a food has none yet), English → English.
 export const foodName = f => (lang() === 'fa' ? f.fa || f.niceEn || f.en : lang() === 'da' ? f.niceDa || f.da || f.en : f.niceEn || f.en);
+// The name of a logged food in the CURRENT language (own foods keep their typed name; quick adds with the default name
+// "Quick add" are shown in the current language — it was stored in the language used then)
+export const QUICK_NAMES = ['Quick add', 'Hurtig tilføjelse', 'افزودن سریع'];
+export const entryName = e => { if (e.foodKey === 'q:quick' && QUICK_NAMES.includes(e.name)) return t('Quick add'); const fd = data.foodByKey.get(e.foodKey); return fd && !fd.custom ? foodName(fd) : e.name; };
 // Second line under a name: nothing (the whole app is in one language now)
 export const foodAlt = () => '';
 // The exact food in the Danish food database, shown so it is clear where the numbers come from.
@@ -252,7 +256,7 @@ export function searchFoods(q, limit = 60, everydayOnly = false, list = null) {
     if (f.measured) score += 2; // weighed by DTU beats an estimate with a similar name (kebab dürüm before chicken dürüm)
     // shorter names first; among everyday foods the list order (most common first) breaks ties
     score -= Math.min((nice ? f.niceEn : f.en).length, 60) / (nice ? 30 : 4);
-    if (nice) score -= f.rank * 0.1;
+    if (nice && !(f.cat === 'persian' && lang() === 'fa')) score -= f.rank * 0.1; // Persian UI: Persian dishes are not "last in the list"
     res.push([score, f]);
   }
   return res.sort((a, b) => b[0] - a[0]).slice(0, limit).map(r => r[1]);
