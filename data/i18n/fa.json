@@ -381,7 +381,6 @@
  "First time: set the kg and reps below": "بار اول: وزنه (kg) و تکرار را پایین تنظیم کنید",
  "Fish & seafood": "ماهی و غذای دریایی",
  "Fix any number that differs from the label (per 100 g), then save. Next time this barcode is scanned, your version is used.": "هر عددی را که با برچسب (در ۱۰۰ g) فرق دارد درست کنید، بعد ذخیره کنید. دفعه‌ی بعد که این بارکد اسکن شود، نسخه‌ی شما استفاده می‌شود.",
- "Flashlight": "چراغ‌قوه",
  "Folate": "فولات",
  "Follow phone": "مطابق گوشی",
  "Fonts (Logbook style)": "قلم‌ها (سبک دفترچه)",
@@ -723,6 +722,7 @@
  "The camera could not start. Close other apps that use the camera and try again, or type the barcode numbers.": "دوربین روشن نشد. اپ‌های دیگری را که از دوربین استفاده می‌کنند ببندید و دوباره امتحان کنید، یا عددهای بارکد را وارد کنید.",
  "The coach learns how much you really burn from your food log and your weight trend. To start: {need} (over about 3 weeks).": "مربی از روی غذاهای ثبت‌شده و روند وزنتان یاد می‌گیرد که واقعاً چقدر کالری می‌سوزانید. برای شروع: {need} (در حدود ۳ هفته).",
  "The coach works out how much you really burn from your food log and weight trend, and suggests a daily goal every Monday. Nothing changes until you tap \"Use\".": "مربی از روی غذاهای ثبت‌شده و روند وزنتان حساب می‌کند که واقعاً چقدر کالری می‌سوزانید و هر دوشنبه یک هدف روزانه پیشنهاد می‌دهد. تا «استفاده» را نزنید، چیزی تغییر نمی‌کند.",
+ "The flashlight could not be turned on.": "چراغ‌قوه روشن نشد.",
  "The package size can't be negative.": "اندازه‌ی بسته نمی‌تواند منفی باشد.",
  "The phone's own button bar at the very bottom follows your phone's dark mode setting, not this one.": "نوار دکمه‌های خود گوشی در پایین صفحه از حالت تیره‌ی گوشی پیروی می‌کند، نه از این تنظیم.",
  "The product database didn't answer. Type the numbers from the label (per 100 g), or close this and scan again later.": "پایگاه داده‌ی محصولات جواب نداد. عددها را از روی برچسب وارد کنید (در ۱۰۰ g)، یا این را ببندید و بعداً دوباره اسکن کنید.",
@@ -734,6 +734,7 @@
  "This exercise no longer exists. Remove it with ✕.": "این حرکت دیگر وجود ندارد. با ✕ آن را بردارید.",
  "This food was deleted.": "این غذا حذف شده است.",
  "This is not a LifeStyle backup file.": "این فایل، پشتیبان LifeStyle نیست.",
+ "This phone does not let the app turn on the flashlight here. Turn on more light, or type the barcode numbers.": "این گوشی اجازه نمی‌دهد اپ چراغ‌قوه را اینجا روشن کند. نور بیشتری روشن کنید یا عددهای بارکد را تایپ کنید.",
  "This product isn't in the database yet. Type the numbers from the label (per 100 g) once. Next time you scan it, it is found straight away.": "این محصول هنوز در پایگاه داده نیست. یک بار عددها را از روی برچسب وارد کنید (در ۱۰۰ g). دفعه‌ی بعد که اسکنش کنید، فوراً پیدا می‌شود.",
  "Ticking it off only counts it.": "تیک زدن فقط آن را می‌شمارد.",
  "Times a day": "چند بار در روز",
@@ -1046,5 +1047,7 @@
  "💊 {name} added to the vitamins": "💊 {name} به ویتامین‌ها اضافه شد",
  "💊 {n} × {name} added to the vitamins": "💊 {n} × {name} به ویتامین‌ها اضافه شد",
  "💧 Water goal reached!": "💧 به هدف آب رسیدید!",
- "🔥 Add {kcal} kcal burned": "🔥 افزودن {kcal} kcal سوزانده‌شده"
+ "🔥 Add {kcal} kcal burned": "🔥 افزودن {kcal} kcal سوزانده‌شده",
+ "🔦 Light off": "🔦 خاموش کردن چراغ",
+ "🔦 Light on": "🔦 روشن کردن چراغ"
 }

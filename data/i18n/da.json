@@ -381,7 +381,6 @@
  "First time: set the kg and reps below": "Første gang: indstil kg og gentagelser herunder",
  "Fish & seafood": "Fisk & skaldyr",
  "Fix any number that differs from the label (per 100 g), then save. Next time this barcode is scanned, your version is used.": "Ret de tal, der afviger fra etiketten (pr. 100 g), og gem. Næste gang stregkoden scannes, bruges din version.",
- "Flashlight": "Lommelygte",
  "Folate": "Folat",
  "Follow phone": "Følg telefonen",
  "Fonts (Logbook style)": "Skrifttyper (Logbog-stil)",
@@ -723,6 +722,7 @@
  "The camera could not start. Close other apps that use the camera and try again, or type the barcode numbers.": "Kameraet kunne ikke starte. Luk andre apps, der bruger kameraet, og prøv igen, eller skriv stregkodens tal.",
  "The coach learns how much you really burn from your food log and your weight trend. To start: {need} (over about 3 weeks).": "Coachen lærer, hvor meget du reelt forbrænder, ud fra din madlog og din vægttendens. For at starte: {need} (over ca. 3 uger).",
  "The coach works out how much you really burn from your food log and weight trend, and suggests a daily goal every Monday. Nothing changes until you tap \"Use\".": "Coachen regner ud, hvor meget du reelt forbrænder, ud fra din madlog og vægttendens, og foreslår et dagligt mål hver mandag. Intet ændres, før du trykker på \"Brug\".",
+ "The flashlight could not be turned on.": "Lommelygten kunne ikke tændes.",
  "The package size can't be negative.": "Pakkestørrelsen kan ikke være negativ.",
  "The phone's own button bar at the very bottom follows your phone's dark mode setting, not this one.": "Telefonens egen knaplinje helt nederst følger telefonens indstilling for mørk tilstand, ikke denne.",
  "The product database didn't answer. Type the numbers from the label (per 100 g), or close this and scan again later.": "Varedatabasen svarede ikke. Skriv tallene af fra etiketten (pr. 100 g), eller luk dette og scan igen senere.",
@@ -734,6 +734,7 @@
  "This exercise no longer exists. Remove it with ✕.": "Denne øvelse findes ikke længere. Fjern den med ✕.",
  "This food was deleted.": "Denne madvare er slettet.",
  "This is not a LifeStyle backup file.": "Det er ikke en sikkerhedskopi fra LifeStyle.",
+ "This phone does not let the app turn on the flashlight here. Turn on more light, or type the barcode numbers.": "Telefonen lader ikke appen tænde lommelygten her. Tænd mere lys, eller skriv stregkodens tal.",
  "This product isn't in the database yet. Type the numbers from the label (per 100 g) once. Next time you scan it, it is found straight away.": "Denne vare er ikke i databasen endnu. Skriv tallene af fra etiketten (pr. 100 g) én gang. Næste gang du scanner den, bliver den fundet med det samme.",
  "Ticking it off only counts it.": "Et flueben tæller den bare med.",
  "Times a day": "Gange om dagen",
@@ -1046,5 +1047,7 @@
  "💊 {name} added to the vitamins": "💊 {name} lagt til vitaminerne",
  "💊 {n} × {name} added to the vitamins": "💊 {n} × {name} lagt til vitaminerne",
  "💧 Water goal reached!": "💧 Vandmålet er nået!",
- "🔥 Add {kcal} kcal burned": "🔥 Tilføj {kcal} kcal forbrændt"
+ "🔥 Add {kcal} kcal burned": "🔥 Tilføj {kcal} kcal forbrændt",
+ "🔦 Light off": "🔦 Sluk lys",
+ "🔦 Light on": "🔦 Tænd lys"
 }

@@ -381,7 +381,6 @@
 "First time: set the kg and reps below",
 "Fish & seafood",
 "Fix any number that differs from the label (per 100 g), then save. Next time this barcode is scanned, your version is used.",
-"Flashlight",
 "Folate",
 "Follow phone",
 "Fonts (Logbook style)",
@@ -723,6 +722,7 @@
 "The camera could not start. Close other apps that use the camera and try again, or type the barcode numbers.",
 "The coach learns how much you really burn from your food log and your weight trend. To start: {need} (over about 3 weeks).",
 "The coach works out how much you really burn from your food log and weight trend, and suggests a daily goal every Monday. Nothing changes until you tap \"Use\".",
+"The flashlight could not be turned on.",
 "The package size can't be negative.",
 "The phone's own button bar at the very bottom follows your phone's dark mode setting, not this one.",
 "The product database didn't answer. Type the numbers from the label (per 100 g), or close this and scan again later.",
@@ -734,6 +734,7 @@
 "This exercise no longer exists. Remove it with ✕.",
 "This food was deleted.",
 "This is not a LifeStyle backup file.",
+"This phone does not let the app turn on the flashlight here. Turn on more light, or type the barcode numbers.",
 "This product isn't in the database yet. Type the numbers from the label (per 100 g) once. Next time you scan it, it is found straight away.",
 "Ticking it off only counts it.",
 "Times a day",
@@ -1046,5 +1047,7 @@
 "💊 {name} added to the vitamins",
 "💊 {n} × {name} added to the vitamins",
 "💧 Water goal reached!",
-"🔥 Add {kcal} kcal burned"
+"🔥 Add {kcal} kcal burned",
+"🔦 Light off",
+"🔦 Light on"
 ]

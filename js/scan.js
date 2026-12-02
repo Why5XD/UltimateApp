@@ -91,11 +91,27 @@ export function scanSheet() {
         const track = stream.getVideoTracks()[0];
         const caps = track.getCapabilities ? track.getCapabilities() : {};
         if (caps.focusMode && caps.focusMode.includes('continuous')) track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }).catch(() => {});
-        if (caps.torch) {
-          let on = false;
-          const fl = h('button', { class: 'chip', onclick: () => { on = !on; track.applyConstraints({ advanced: [{ torch: on }] }).catch(() => {}); fl.classList.toggle('on', on); } }, t('Flashlight'));
-          tools.append(fl);
-        }
+        // Flashlight (owner 0.17.2: "add a flash ... when it's dark"). Many Android phones only report the torch a moment
+        // after the camera shows its first picture (or after an ImageCapture is made), so ask again a few times. The button
+        // is always shown: when the phone says no, a tap explains it instead of the button being missing.
+        let on = false, torchOk = !!caps.torch;
+        const fl = h('button', { class: 'chip torch', 'aria-pressed': 'false', onclick: async () => {
+          if (!torchOk) return toast(t('This phone does not let the app turn on the flashlight here. Turn on more light, or type the barcode numbers.'), 'warn');
+          try { await track.applyConstraints({ advanced: [{ torch: !on }] }); on = !on; }
+          catch { return toast(t('The flashlight could not be turned on.'), 'warn'); }
+          fl.classList.toggle('on', on); fl.setAttribute('aria-pressed', String(on)); fl.textContent = on ? t('🔦 Light off') : t('🔦 Light on');
+        } }, t('🔦 Light on'));
+        tools.append(fl);
+        (async () => {
+          for (const wait of [0, 400, 1200, 2500]) {
+            if (torchOk || finished) return;
+            await new Promise(r => setTimeout(r, wait));
+            try { if (wait === 400 && window.ImageCapture) await new ImageCapture(track).getPhotoCapabilities(); } catch { /* not supported */ }
+            const c = track.getCapabilities ? track.getCapabilities() : {};
+            if (c.torch) torchOk = true;
+          }
+          if (!torchOk) fl.classList.add('dim');
+        })();
         msg.textContent = t('Point the camera at the barcode on the package.');
         let read;
         try { read = await makeReader(video); } catch { return fail(t('The barcode reader could not load. Type the barcode numbers instead.')); }
