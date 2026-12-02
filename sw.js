@@ -1,5 +1,5 @@
 // Offline support. Bump VERSION on every release so phones pick up the update.
-const VERSION = '0.17.1';
+const VERSION = '0.18.0';
 const SHELL = 'ua-shell-' + VERSION;
 // Exercise drawings have their own cache (big, kept across app versions). Bump DRAW_VERSION (here AND in js/core.js)
 // whenever drawing files are changed or replaced under the same name, or phones keep showing the old picture.
