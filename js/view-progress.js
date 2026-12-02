@@ -5,7 +5,7 @@ import { data } from './data.js';
 import { sheet, field, numInput, toast, header, card, spark, confirmBox } from './ui.js';
 import { refresh, openSettings, go, state } from './app.js';
 import { sportIcon, activityLabel, loadSportIcons, dayBonus } from './activity.js';
-import { exerciseSheet } from './view-train.js';
+import { exerciseSheet, wName } from './view-train.js';
 import { habitsMini } from './habits.js';
 import { coachCard, weeklyReportCard, trendSeries, forecastLine, coachSettings } from './coach.js';
 import { t, tn, locale } from './i18n.js';
@@ -131,12 +131,14 @@ async function weightList() {
 
 // First launch: optional name + calorie/macro goals.
 export function onboarding() {
-  return new Promise(res => {
+  return new Promise(async res => {
+    // filled in from what the app already knows (Tools "About you", last weigh-in), so redoing it never resets anything
+    const pf = settings.profile || {}, ws = (await db.all('weights')).sort((a, b) => a.date.localeCompare(b.date)), lastKg = ws.length ? ws[ws.length - 1].kg : '';
     sheet(t('Welcome'), (b, close) => {
       const name = h('input', { type: 'text', placeholder: t('Your name (optional)'), maxLength: 24, value: settings.name || '' });
-      const sex = h('select', {}, h('option', { value: 'm' }, t('Male')), h('option', { value: 'f' }, t('Female')));
-      const age = numInput('', { placeholder: t('years') }), height = numInput('', { placeholder: t('cm') }), weight = numInput('', { placeholder: t('kg') });
-      const act = h('select', {}, [['1.2', 'Mostly sitting'], ['1.375', 'Lightly active'], ['1.55', 'Train 3–5 days a week'], ['1.725', 'Train 6–7 days a week']].map(([v, l]) => h('option', { value: v, selected: v === '1.55' }, t(l))));
+      const sex = h('select', {}, h('option', { value: 'm' }, t('Male')), h('option', { value: 'f', selected: pf.sex === 'f' }, t('Female')));
+      const age = numInput(pf.born ? String(new Date().getFullYear() - pf.born) : '', { placeholder: t('years') }), height = numInput(pf.height ? String(pf.height) : '', { placeholder: t('cm') }), weight = numInput(lastKg ? String(lastKg) : '', { placeholder: t('kg') });
+      const act = h('select', {}, [['1.2', 'Mostly sitting'], ['1.375', 'Lightly active'], ['1.55', 'Train 3–5 days a week'], ['1.725', 'Train 6–7 days a week']].map(([v, l]) => h('option', { value: v, selected: v === String(pf.act || '1.55') }, t(l))));
       const goal = h('select', {}, [['-400', 'Lose fat'], ['0', 'Stay the same'], ['300', 'Build muscle']].map(([v, l]) => h('option', { value: v, selected: v === '0' }, t(l))));
       const finish = async patch => { await saveSettings({ ...patch, name: name.value.trim(), onboarded: true }); close(); res(); };
       add(b,
@@ -153,8 +155,8 @@ export function onboarding() {
           const kcal = Math.round((bmr * num(act.value) + num(goal.value)) / 10) * 10;
           const protein = Math.round(w * 1.8), fat = Math.round(kcal * 0.25 / 9);
           const carbs = Math.max(0, Math.round((kcal - protein * 4 - fat * 9) / 4));
-          if (w) db.put('weights', { date: today(), kg: w });
-          const profile = { sex: sex.value, born: new Date().getFullYear() - Math.round(a), height: Math.round(hgt), act: num(act.value) }; // remembered for the Tools tab (0.18.0)
+          if (w && w !== lastKg) db.put('weights', { date: today(), kg: w }); // an unchanged prefilled weight is not a new weigh-in
+          const profile = { ...(settings.profile || {}), sex: sex.value, born: new Date().getFullYear() - Math.round(a), height: Math.round(hgt), act: num(act.value) }; // remembered for the Tools tab (0.18.0)
           finish({ kcal, protein, fat, carbs, profile });
         } }, t('Get started')));
     }, { full: true, onClose: () => { if (!settings.onboarded) saveSettings({ onboarded: true }).then(res); } });
@@ -168,7 +170,7 @@ async function trainingDay(d) {
   sheet(niceDate(d), (b, close) => add(b,
     !ws.length && !as.length ? h('p', { class: 'muted' }, d > today() ? t('This day has not come yet.') : t('No training this day.')) : null,
     ws.map(w => { const v = workoutVolume(w); return h('div', { class: 'row' }, sportIcon('gym'),
-      h('div', { class: 'grow' }, h('div', { class: 'nm' }, w.name), h('div', { class: 'muted small' }, tn(v.sets, '{n} set', '{n} sets') + ' · ' + t('{kg} kg lifted', { kg: fmt(v.volume) }) + (w.end ? ' · ' + t('{n} min', { n: Math.max(1, Math.round((w.end - w.start) / 60000)) }) : ''))),
+      h('div', { class: 'grow' }, h('div', { class: 'nm' }, wName(w)), h('div', { class: 'muted small' }, tn(v.sets, '{n} set', '{n} sets') + ' · ' + t('{kg} kg lifted', { kg: fmt(v.volume) }) + (w.end ? ' · ' + t('{n} min', { n: Math.max(1, Math.round((w.end - w.start) / 60000)) }) : ''))),
       w.kcal ? h('b', { class: 'num kc burnt' }, t('{kcal} kcal', { kcal: fmt(w.kcal) })) : null); }),
     as.map(a => h('div', { class: 'row' }, sportIcon(a.sport), h('div', { class: 'grow' }, h('div', { class: 'nm' }, activityLabel(a))), h('b', { class: 'num kc burnt' }, t('{kcal} kcal', { kcal: fmt(a.kcal) })))),
     h('button', { class: 'btn ghost block', onclick: () => { close(); state.foodDate = d; go('food'); } }, t('See the food for this day ›'))));

@@ -41,7 +41,7 @@ Same barcode written with/without leading zeros = one product (the app also matc
 Order: products OFF lists for Denmark first (rule 1, most scanned first), then the rest by scans; MAX caps the list
 so the file stays ~4 MB.
 """
-import json, os, re, sys, time, urllib.request, urllib.parse
+import html, json, os, re, sys, time, urllib.request, urllib.parse
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 OUT = os.path.join(ROOT, 'data', 'foods', 'off-dk.json')
@@ -86,7 +86,8 @@ def num(v):
 
 
 def clean_name(s):
-    s = re.sub(r'\s+', ' ', (s or '').strip())
+    s = html.unescape(html.unescape(s or ''))  # OFF has double-escaped names ("hot &amp;amp; spicy")
+    s = re.sub(r'\s+', ' ', s.strip())
     return s[:80]
 
 
@@ -105,6 +106,7 @@ def keep(p):
     tries = [kcal] if kcal is not None else []
     pr, cb, ft = num(n.get('proteins_100g')), num(n.get('carbohydrates_100g')), num(n.get('fat_100g'))
     fi, al = num(n.get('fiber_100g')) or 0, num(n.get('alcohol_100g')) or 0
+    if al > 60: return None  # % vol typed as grams or a typo (a white wine at 94 g alcohol = 660 kcal); spirits are ~32 g
     if not tries: return None
     miss = [v is None for v in (pr, cb, ft)]
     if all(miss): return None
@@ -116,7 +118,9 @@ def keep(p):
         tries = [k for k in tries if abs(calc - k) <= max(5, 0.08 * k)]
     if max(pr, cb, ft) > 100 or pr + cb + ft > 105: return None
     calc = 4 * pr + 4 * cb + 9 * ft + 2 * fi + 7 * al * 0.789
-    kcal = next((k for k in tries if k <= 900 and abs(calc - k) <= max(40, 0.25 * k)), None)
+    # tolerance: 25 % (fibre/polyol rules differ between labels), but at least 15 kcal — 40 let wrong low-kcal labels through
+    # (a drinking yoghurt typed as 22 kcal whose macros and kJ say 55)
+    kcal = next((k for k in tries if k <= 900 and abs(calc - k) <= max(15, 0.25 * k)), None)
     if kcal is None: return None   # the label does not add up: typo somewhere
     row = {'c': code, 'n': name, 'k': round(kcal), 'p': round(pr, 1), 'cb': round(cb, 1), 'f': round(ft, 1)}
     b = clean_name((p.get('brands') or '').split(',')[0])
@@ -125,6 +129,8 @@ def keep(p):
     for key, src in (('su', 'sugars_100g'), ('sf', 'saturated-fat_100g'), ('fi', 'fiber_100g'), ('sa', 'salt_100g')):
         v = num(n.get(src))
         if v is not None and v <= 100: row[key] = round(v, 2 if key == 'sa' else 1)
+    if row.get('su', 0) > cb + 0.5: row.pop('su')   # sugars are part of the carbs: a bigger number is a typo
+    if row.get('sf', 0) > ft + 0.5: row.pop('sf')   # saturated fat is part of the fat
     pq = num(p.get('product_quantity'))
     if pq and 5 <= pq <= 5000: row['pq'] = round(pq)            # package size in g/ml -> "1 package" button
     sq = num(p.get('serving_quantity'))

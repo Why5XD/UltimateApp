@@ -3,7 +3,7 @@
 // Compendium of Physical Activities (Ainsworth et al.): kcal = (MET − 1) × body weight (kg) × hours. The "− 1"
 // leaves out what the body burns anyway at rest, which is already part of the daily calorie goal.
 // HALF of the burned calories is added to the day's food budget (owner's choice): estimates tend to run high.
-import { h, add, db, fmt, num, today, addDays, niceDate, dayInText } from './core.js';
+import { h, add, db, fmt, signed, num, today, addDays, niceDate, dayInText } from './core.js';
 import { sheet, numInput, toast, confirmBox, backable } from './ui.js';
 import { t } from './i18n.js';
 
@@ -145,7 +145,7 @@ export function celebrate(a) { // a: { kcal, bonus, date, sport (icon id), label
   let release = null, gone = false;
   const close = () => { if (gone) return; gone = true; if (release) { const r = release; release = null; r(); } wrap.classList.add('out'); setTimeout(() => wrap.remove(), 250); };
   release = backable(() => { release = null; close(); });
-  const counter = h('b', { class: 'count' }, '+' + fmt(0));
+  const counter = h('b', { class: 'count' }, signed(0) || '+0');
   wrap.append(h('div', { class: 'confetti-box' }, confetti),
     h('div', { class: 'burst' },
       sportIcon(a.sport, 'px huge'),
@@ -158,7 +158,7 @@ export function celebrate(a) { // a: { kcal, bonus, date, sport (icon id), label
   document.getElementById('sheets').append(wrap);
   // count up
   const t0 = performance.now(), dur = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 900;
-  const tick = now => { const k = dur ? Math.min(1, (now - t0) / dur) : 1; counter.textContent = '+' + fmt(Math.round(a.kcal * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(tick); };
+  const tick = now => { const k = dur ? Math.min(1, (now - t0) / dur) : 1; counter.textContent = signed(Math.round(a.kcal * (1 - Math.pow(1 - k, 3)))) || '+0'; if (k < 1) requestAnimationFrame(tick); };
   requestAnimationFrame(tick);
   requestAnimationFrame(() => wrap.classList.add('in'));
 }
@@ -167,7 +167,7 @@ export function celebrate(a) { // a: { kcal, bonus, date, sport (icon id), label
 export function activityDetail(a, done) {
   sheet(t(sportById(a.sport).name), (b, close) => {
     add(b, h('div', { class: 'row' }, sportIcon(a.sport, 'px big'), h('div', { class: 'grow' }, h('div', { class: 'nm' }, activityLabel(a)), h('div', { class: 'muted small' }, niceDate(a.date)))),
-      h('div', { class: 'preview' }, h('div', {}, h('b', {}, fmt(a.kcal)), h('span', {}, t('kcal burned'))), h('div', {}, h('b', {}, '+' + fmt(a.bonus)), h('span', {}, t('food budget'))), h('div', {}, h('b', {}, fmt(a.minutes)), h('span', {}, t('minutes')))),
+      h('div', { class: 'preview' }, h('div', {}, h('b', {}, fmt(a.kcal)), h('span', {}, t('kcal burned'))), h('div', {}, h('b', {}, signed(a.bonus)), h('span', {}, t('food budget'))), h('div', {}, h('b', {}, fmt(a.minutes)), h('span', {}, t('minutes')))),
       h('button', { class: 'btn danger block', onclick: async () => { if (!await confirmBox(t('Delete this activity?'))) return; await db.del('activities', a.id); close(); toast(t('Activity deleted')); done && done(); } }, t('Delete')));
   });
 }

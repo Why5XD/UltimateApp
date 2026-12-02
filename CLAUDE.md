@@ -230,6 +230,21 @@ phone's data is tied to the web address and database name, so never rename those
   19,528 → 22,857 (off_dk.py rules: Danish-only chains/places, Danish-only label words, scanned-in-DK + Danish EAN/word/chain or
   pan-European pack, missing macro counted 0 only when kcal already adds up; filtered export kept in scratchpad offdk/).
   STILL TO DO Persian: pashmak, lavashak, sweet ajil, halim bademjan (needs a recipe with oil amounts), kaleh pacheh.
+- **Bug hunt 0.18.1 (owner: "run through some bugs... make sure everything works"; 3 hunters: Tools / Food+scanner+data /
+  Train+Progress+shell; test t45):** Tools: `logBody` really keeps one entry per kind per day; recipes appear in Add food at
+  once (customFoodRow pushed into data.foods) + double-tap guard; DOTS prefills only whitelisted barbell lifts (ids in
+  dotsSheet); an empty box is "no value" (not 0) in every tool; `show()` skips null children (no "null" text); `need(out,
+  {sex, age, height, weight})` asks only for what a tool uses; impossible body fat (< 2 % or past the formula's turning
+  point) and Cooper < 1000 m refused; bands use the rounded number shown; protein "use" refuses when protein + fat > kcal.
+  Sheets: while closing (350 ms) the sheet still catches taps (box `inert`), so a double tap on Add never falls through
+  to the tab bar; the scrim ignores taps for 350 ms after opening. Food: Recent rows read the CURRENT food (edited/deleted
+  own foods); editing an own food keeps nutrients the form doesn't show (recipe vitamins); recipe chips "½ recipe / Whole
+  recipe"; flashlight double-tap guard; typed barcode maxLength 24 (spaces). Shop data rebuilt (22,789): html.unescape in
+  names, alcohol > 60 g dropped, kcal tolerance max(15, 25 %) (was 40 kcal), sugar > carbs / satFat > fat sub-values dropped.
+  Persian: `t()` wraps every number+unit / signed number in LRI…PDI (so "مجموع ۶۲۰ kg · ۱ فعالیت" no longer reads 1620);
+  coach/celebration/earned signs use `signed()`. Celebration pop-up wraps long names. "Work out my goals" starts from
+  settings.profile + last weigh-in and merges into the profile (rhr/goal/trainMin kept; unchanged weight not re-logged).
+  Empty-workout name translated on the Progress day sheet + Food earned sheet (`wName`).
 - **Calorie coach + weekly report, 0.14.0 (`js/coach.js`):** real burn = average intake on fully logged days (≥ 800 kcal)
   over the last 21 days − best-fit weight slope (least squares through the window's weigh-ins, `fitLine`) × 7700 kcal/kg;
   needs ≥ 10 logged days + ≥ 3 weigh-ins spanning ≥ 10 days (else a "learning" card says what is missing). Clamped
@@ -406,7 +421,7 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.18.0)
+## The app (version 0.18.1)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.

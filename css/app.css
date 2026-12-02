@@ -358,7 +358,7 @@ h3 { font-size: 14px; }
 #nav button { font-size: 12.5px; }
 .left { text-align: start; } button.left { min-height: 44px; } .center { text-align: center; }
 .daynav { min-width: 44px; height: 44px; border-radius: 22px; font-size: 26px; }
-.daylabel { font-size: 14.5px; padding: 8px 12px; }
+.daylabel { font-size: 14.5px; padding: 8px 12px; min-height: 44px; display: inline-flex; align-items: center; }
 .round.add-meal { width: 44px; height: 44px; font-size: 26px; color: var(--acc); background: var(--acc-soft); }
 /* nothing floats over the page any more: the running-workout bar is a full-width strip on top of the tab bar */
 #running { left: 0; right: 0; max-width: none; bottom: calc(66px + env(safe-area-inset-bottom, 0px)); }
@@ -431,13 +431,13 @@ body.has-running #view { padding-bottom: calc(150px + env(safe-area-inset-bottom
 .act-rest { scroll-margin-top: 20px; }
 .seg.wrap button { display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.15; padding: 6px 2px; min-height: 48px; font-size: 14px; }
 .seg button small { font-size: 11.5px; color: var(--dim); font-weight: 500; }
-.celebrate { position: fixed; inset: 0; z-index: 60; background: #000000b3; display: grid; place-items: center; padding: 24px; opacity: 0; transition: opacity .2s; }
+.celebrate { position: fixed; inset: 0; z-index: 60; background: #000000b3; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 24px; opacity: 0; transition: opacity .2s; }
 .celebrate.in { opacity: 1; } .celebrate.out { opacity: 0; }
 .burst { position: relative; width: 100%; max-width: 360px; background: linear-gradient(135deg, #ff8a3d, #ff4d6d); border-radius: 28px; padding: 24px 20px 18px; text-align: center; color: #fff; box-shadow: 0 20px 60px #ff4d6d66; transform: scale(.7); transition: transform .4s cubic-bezier(.2, 1.6, .4, 1); }
 .celebrate.in .burst { transform: scale(1); }
 .burst .count { display: block; font-size: 70px; font-weight: 900; letter-spacing: -2px; line-height: 1; margin-top: 6px; font-variant-numeric: tabular-nums; }
 .burst .unit { font-size: 19px; font-weight: 700; }
-.burst .what { margin-top: 10px; font-size: 15px; opacity: .95; }
+.burst .what { margin-top: 10px; font-size: 15px; opacity: .95; overflow-wrap: anywhere; } .burst { max-width: 100%; min-width: 0; }
 .burst .bonus { margin: 10px 0 16px; font-size: 15.5px; font-weight: 750; background: #ffffff2e; border-radius: 12px; padding: 9px; }
 .burst .btn { background: #fff; color: #d63a4f; border: 0; }
 .confetti-box { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
