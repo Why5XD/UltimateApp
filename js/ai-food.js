@@ -1,4 +1,4 @@
-// 📷 Food photo → AI (owner 0.19.0). Flow: take/choose a photo → Claude Haiku 5.5 reads the skills it needs, searches the
+// 📷 Food photo → AI (owner 0.19.0). Flow: take/choose a photo → Claude Sonnet 5.5 reads the skills it needs, searches the
 // app's own food list, asks short questions when unsure, and proposes rows (food + grams). Accept logs them as normal diary
 // rows with the app's real nutrients (kcal, macros, vitamins, minerals); "Something's wrong" sends a correction; "New photo"
 // starts again. The conversation lives only in this sheet: closing it, accepting or a new photo forgets everything.

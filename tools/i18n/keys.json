@@ -885,7 +885,7 @@
 "The coach learns how much you really burn from your food log and your weight trend. To start: {need} (over about 3 weeks).",
 "The coach works out how much you really burn from your food log and weight trend, and suggests a daily goal every Monday. Nothing changes until you tap \"Use\".",
 "The flashlight could not be turned on.",
-"The food photo and the coach chat use Claude through your own API key. The cost comes from your API credit (a food photo is a fraction of a cent).",
+"The food photo and the coach chat use Claude through your own API key. The cost comes from your API credit (a food photo is about 1 US cent, a talk with the coach about 10-40 cents).",
 "The foods are now separate lines.",
 "The key could not be checked.",
 "The package size can't be negative.",

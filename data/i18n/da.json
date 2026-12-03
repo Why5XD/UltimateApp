@@ -878,7 +878,6 @@
  "The coach learns how much you really burn from your food log and your weight trend. To start: {need} (over about 3 weeks).": "Coachen lærer, hvor meget du reelt forbrænder, ud fra din madlog og din vægttendens. For at starte: {need} (over ca. 3 uger).",
  "The coach works out how much you really burn from your food log and weight trend, and suggests a daily goal every Monday. Nothing changes until you tap \"Use\".": "Coachen regner ud, hvor meget du reelt forbrænder, ud fra din madlog og vægttendens, og foreslår et dagligt mål hver mandag. Intet ændres, før du trykker på \"Brug\".",
  "The flashlight could not be turned on.": "Lommelygten kunne ikke tændes.",
- "The food photo and the coach chat use Claude through your own API key. The cost comes from your API credit (a food photo is a fraction of a cent).": "Madfotoet og coach-chatten bruger Claude via din egen API-nøgle. Prisen trækkes fra din API-kredit (et madfoto koster en brøkdel af en cent).",
  "The key could not be checked.": "Nøglen kunne ikke tjekkes.",
  "The package size can't be negative.": "Pakkestørrelsen kan ikke være negativ.",
  "The phone's own button bar at the very bottom follows your phone's dark mode setting, not this one.": "Telefonens egen knaplinje helt nederst følger telefonens indstilling for mørk tilstand, ikke denne.",
@@ -1311,5 +1310,6 @@
  "Split into separate foods": "Del op i enkelte madvarer",
  "Tap a food to change its amount or remove it.": "Tryk på en madvare for at ændre mængden eller fjerne den.",
  "The foods are now separate lines.": "Madvarerne står nu hver for sig.",
- "What it is made of": "Det består af"
+ "What it is made of": "Det består af",
+ "The food photo and the coach chat use Claude through your own API key. The cost comes from your API credit (a food photo is about 1 US cent, a talk with the coach about 10-40 cents).": "Madfotoet og coach-chatten bruger Claude med din egen API-nøgle. Prisen trækkes fra din API-kredit (et madfoto koster ca. 1 amerikansk cent, en snak med coachen ca. 10-40 cent)."
 }

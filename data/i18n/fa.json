@@ -878,7 +878,6 @@
  "The coach learns how much you really burn from your food log and your weight trend. To start: {need} (over about 3 weeks).": "مربی از روی غذاهای ثبت‌شده و روند وزنتان یاد می‌گیرد که واقعاً چقدر کالری می‌سوزانید. برای شروع: {need} (در حدود ۳ هفته).",
  "The coach works out how much you really burn from your food log and weight trend, and suggests a daily goal every Monday. Nothing changes until you tap \"Use\".": "مربی از روی غذاهای ثبت‌شده و روند وزنتان حساب می‌کند که واقعاً چقدر کالری می‌سوزانید و هر دوشنبه یک هدف روزانه پیشنهاد می‌دهد. تا «استفاده» را نزنید، چیزی تغییر نمی‌کند.",
  "The flashlight could not be turned on.": "چراغ‌قوه روشن نشد.",
- "The food photo and the coach chat use Claude through your own API key. The cost comes from your API credit (a food photo is a fraction of a cent).": "عکس غذا و گفت‌وگو با مربی از طریق کلید API خودتان از Claude استفاده می‌کنند. هزینه از اعتبار API شما کم می‌شود (هر عکس غذا کسری از یک سنت).",
  "The key could not be checked.": "کلید بررسی نشد.",
  "The package size can't be negative.": "اندازه‌ی بسته نمی‌تواند منفی باشد.",
  "The phone's own button bar at the very bottom follows your phone's dark mode setting, not this one.": "نوار دکمه‌های خود گوشی در پایین صفحه از حالت تیره‌ی گوشی پیروی می‌کند، نه از این تنظیم.",
@@ -1311,5 +1310,6 @@
  "Split into separate foods": "جدا کردن به غذاهای جداگانه",
  "Tap a food to change its amount or remove it.": "روی هر غذا بزنید تا مقدارش را عوض کنید یا آن را بردارید.",
  "The foods are now separate lines.": "غذاها حالا جدا جدا نوشته شده‌اند.",
- "What it is made of": "از چه چیزهایی درست شده"
+ "What it is made of": "از چه چیزهایی درست شده",
+ "The food photo and the coach chat use Claude through your own API key. The cost comes from your API credit (a food photo is about 1 US cent, a talk with the coach about 10-40 cents).": "عکس غذا و گفتگو با مربی از Claude با کلید API خود شما استفاده می‌کنند. هزینه از اعتبار API شما کم می‌شود (هر عکس غذا حدود ۱ سنت آمریکا، هر گفتگو با مربی حدود ۱۰ تا ۴۰ سنت)."
 }

@@ -8,10 +8,10 @@ import { sheet, field, toast } from './ui.js';
 import { t, lang } from './i18n.js';
 
 const KEY = 'lifestyle.aiKey', USAGE = 'lifestyle.aiUsage';
-export const FOOD_MODEL = 'claude-haiku-5-5';   // cheap and fast: reads the photo, asks, proposes
+export const FOOD_MODEL = 'claude-sonnet-5-5';  // owner's pick (0.19.0): better at recognising food than Haiku; ~1 cent a photo
 export const COACH_MODEL = 'claude-opus-5-5';   // the coach you talk to
-// $ per million tokens (input, output) — for the "used this month" line in Settings (an estimate)
-const PRICES = { 'claude-haiku-5-5': [0.10, 0.50], 'claude-opus-5-5': [4, 20] };
+// $ per million tokens (input, output, cache read) — for the "used this month" line in Settings (an estimate)
+const PRICES = { 'claude-haiku-5-5': [0.10, 0.50, 0.01], 'claude-sonnet-5-5': [2, 10, 0.10], 'claude-opus-5-5': [4, 20, 0.20] };
 
 export const aiKey = () => { try { return localStorage.getItem(KEY) || ''; } catch { return ''; } };
 export const setAiKey = k => { try { if (k) localStorage.setItem(KEY, k); else localStorage.removeItem(KEY); } catch { /* private mode */ } };
@@ -31,9 +31,8 @@ export async function aiClient() {
 /* ---------- what it cost (an estimate, per phone) ---------- */
 export function addUsage(model, u) {
   if (!u) return;
-  const [pin, pout] = PRICES[model] || PRICES[COACH_MODEL];
-  const input = (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) * 1.25 + (u.cache_read_input_tokens || 0) * 0.1;
-  const usd = input / 1e6 * pin + (u.output_tokens || 0) / 1e6 * pout;
+  const [pin, pout, pcache] = PRICES[model] || PRICES[COACH_MODEL];
+  const usd = ((u.input_tokens || 0) * pin + (u.cache_creation_input_tokens || 0) * pin * 1.25 + (u.cache_read_input_tokens || 0) * pcache + (u.output_tokens || 0) * pout) / 1e6;
   const month = new Date().toISOString().slice(0, 7);
   try {
     const cur = JSON.parse(localStorage.getItem(USAGE) || '{}');
@@ -136,7 +135,7 @@ export function aiKeySheet(after) {
     };
     const btn = h('button', { class: 'btn primary block', onclick: save }, t('Save key'));
     add(b,
-      h('p', {}, t('The food photo and the coach chat use Claude through your own API key. The cost comes from your API credit (a food photo is a fraction of a cent).')),
+      h('p', {}, t('The food photo and the coach chat use Claude through your own API key. The cost comes from your API credit (a food photo is about 1 US cent, a talk with the coach about 10-40 cents).')),
       h('ol', { class: 'steps' },
         h('li', {}, t('Open platform.claude.com and sign in (the account linked to your Claude plan).')),
         h('li', {}, t('Go to API keys → Create key, and copy it.')),

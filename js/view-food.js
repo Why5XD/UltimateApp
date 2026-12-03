@@ -104,7 +104,7 @@ function dishSheet(g, meal, date) {
   sheet(g.name, (b, close) => {
     let busy = false;
     const nm = h('input', { type: 'text', value: g.name, maxLength: 60, 'aria-label': t('Name of the dish') });
-    nm.addEventListener('change', async () => { const v = nm.value.trim(); if (!v) return; for (const e of g.parts) await db.put('foodLog', { ...e, dishName: v }); toast(t('Name saved')); refresh(); });
+    nm.addEventListener('change', async () => { const v = nm.value.trim(); if (!v) return; for (const e of g.parts) { e.dishName = v; await db.put('foodLog', e); } g.name = v; toast(t('Name saved')); refresh(); });
     const once = fn => async () => { if (busy) return; busy = true; try { await fn(); } finally { busy = false; } };
     add(b,
       h('div', { class: 'preview' }, ...[['kcal', t('kcal')], ['protein', t('Protein')], ['carbs', t('Carbs')], ['fat', t('Fat')]].map(([k, l]) => h('div', {}, h('b', {}, tot[k] == null ? '–' : fmt(tot[k])), h('small', {}, k === 'kcal' ? l : l + ' (' + t('g') + ')')))),
