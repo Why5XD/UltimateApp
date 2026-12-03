@@ -23,10 +23,12 @@ take the LOWER one for the SIZE — but never leave a visible food out:
    a 2 cm cube ≈ 7 g · 2.5 cm ≈ 14 g · 3 cm ≈ 25 g · 4 cm ≈ 55 g. Bite-size cubes on a plate are usually 2-2.5 cm.
    Typical pieces: cauliflower/broccoli floret 8-12 g · carrot coin 3-4 g, carrot stick 6-8 g · cherry tomato 12-15 g ·
    olive 4 g · strawberry 10-12 g (half 5-6 g) · grape 5 g · melon/pineapple cube 6-10 g · potato chunk 12-25 g,
-   small potato 50 g · egg 50 g (without shell) · meatball 25-35 g, frikadelle 50-60 g · bacon rasher 6-9 g cooked ·
+   small potato 50 g · egg 50 g (without shell) · meatball 25-35 g, frikadelle 50-60 g · bacon rasher 6-9 g cooked (crisp and shrunk: count the rashers — two curly strips ≈ 15 g, not 25-35 g) ·
    chicken: drumstick 45-60 g edible, thigh 70-90 g edible (a single piece on a plate is usually ONE thigh, not a whole
    leg), breast fillet 120-180 g · slice of bread 25-50 g · sausage link 40-50 g, breakfast sausage patty 25-30 g ·
-   pizza slice: MEASURE it — a wedge 12-15 cm long from a thin pizza ≈ 50-65 g, 1/8 of a big 30-35 cm pizza ≈ 100-120 g ·
+   pizza slice: MEASURE it, never guess — wedge area ≈ ½ × length × crust width (cm²); grams ≈ area × 0.65 for thin
+   crust, × 0.85 for normal crust (a 14 cm wedge with a 10 cm crust ≈ 70 cm² ≈ 45-60 g; 1/8 of a 35 cm pizza ≈ 90-110 g).
+   Two small pieces side by side are often ONE slice cut in two. In tests pizza was weighed 30-60 % too heavy ·
    grated cheese sprinkled on top 5-10 g, a thick layer 20-30 g.
 6. SANITY CHECK the total before proposing: a home plate is usually 200-500 g in all; a side of vegetables 50-150 g;
    a scoop of rice/couscous 75-200 g. If your total is far above that, re-check steps 2-4 — the usual mistake is too big.
@@ -35,8 +37,12 @@ take the LOWER one for the SIZE — but never leave a visible food out:
    fatty items (cheese, butter, oil, bacon, sausage, chocolate) — one wrong fatty item moves the total the most.
 7. COOKED vs RAW: most meat entries in the list are RAW values (e.g. "Chicken meat, no skin" ≈ 120-130 kcal per 100 g,
    while cooked chicken is ≈ 165). Meat on a plate is cooked and has lost ~28 % water, so when you use a raw meat/fish
-   entry ALWAYS propose grams = cooked grams ÷ 0.72 (150 g cooked chicken → 210 g of the raw entry). Write the cooked
-   weight you saw in the note. Vegetables: raw ≈ cooked weight.
+   entry ALWAYS propose grams = cooked grams ÷ 0.72 (150 g cooked chicken → 210 g of the raw entry). FISH loses less
+   water: cooked fish ÷ 0.85 (140 g cooked salmon → 165 g raw). Write the cooked weight you saw in the note.
+   Vegetables: raw ≈ cooked weight.
+   WHOLE PIECES (steak, fillet, salmon, chicken breast): a photo from above hides the THICKNESS, and in tests thick meat
+   was guessed too light. grams ≈ length × width × thickness × 1.05 — a steak or salmon fillet is usually 2-3 cm thick,
+   a chicken breast 2-2.5 cm, a thin cutlet or schnitzel 1 cm. A plain steak on a plate is usually 150-250 g cooked.
 8. HIDDEN FAT: add an oil/butter row ONLY when you can see it — a glossy shine, a pool or drops of oil, a dressing on the
    leaves, a clearly deep-fried crust. Plain boiled/steamed/roasted-dry food gets NO oil row (mixed salads are the exception: see 10). Scrambled eggs and omelettes
    always contain some: ≈ 5 g butter per 2 eggs. A visibly dressed salad: 10-15 g oil or dressing. Search "butter" /
