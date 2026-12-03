@@ -248,7 +248,7 @@ phone's data is tied to the web address and database name, so never rename those
 - **AI helpers, 0.19.0 (owner: "take a picture of it, it analyzes it, if it doesn't know it asks you some questions" + "a coach
   that you can talk to"; "only talk to you in the language your app is in"; "not that strong of a memory... accept → memory
   wiped"):** the app calls the Claude API from the phone with the OWNER'S OWN API key (paid from the API credit of the account
-  linked to the owner's Claude plan — owner showed $100/month API credit; a photo ≈ 0.03 US cents). Key ONLY in localStorage
+  linked to the owner's Claude plan — owner showed $100/month API credit; a Sonnet photo ≈ 1 US cent (an earlier "0.03 cents" was 10× too low and was corrected to the owner), a coach talk ≈ 10-40 cents; 3 people × 8 photos + 1 coach talk a day ≈ $25-85/month — advise a spend limit). Key ONLY in localStorage
   `lifestyle.aiKey` (never IndexedDB/settings/backups/code; Settings → AI helpers: set up / change / remove, usage estimate this
   month in localStorage `lifestyle.aiUsage`). Official SDK `@anthropic-ai/sdk` 1.16.0 (Apache-2.0) bundled ONCE with esbuild into
   `js/lib/anthropic-sdk.mjs` (`tools/ai/build-sdk.sh`; 433 KB / 100 KB gz), loaded lazily (`dangerouslyAllowBrowser`); it sends the
@@ -257,7 +257,7 @@ phone's data is tied to the web address and database name, so never rename those
   `cache_control`, `output_config.effort`), typed-error messages, `renderReply` (escaped; **bold** + "- " lists only),
   `aiKeySheet` (checks the key with `models.retrieve`). `js/ai-skills.js` = the "skills" the models read with `read_skill`
   (food guides: food_list, portion_sizes, persian_dishes, danish_dishes — about FOOD, not language; coach: principles, training, app, safety).
-  - 📷 Food photo (`js/ai-food.js`, **claude-haiku-5-5**): Food card "📷 Photo" + 📷 next to Scan in Add food. Live camera
+  - 📷 Food photo (`js/ai-food.js`, **claude-sonnet-5-5** since the owner's pick in 0.19.0, was Haiku; `PRICES` in ai.js per model): Food card "📷 Photo" + 📷 next to Scan in Add food. Live camera
     (getUserMedia, like the scanner — the Android app's file chooser can't open the camera) or gallery; resized to ≤ 1280 px
     JPEG. Tools: read_skill, search_foods (app search → key, name in UI language, kcal/macros per 100 g, typical portion,
     per_portion), ask_user (question + ≤ 6 choice chips + typed answer), propose_meal (food_key + grams / portions, or an
@@ -285,11 +285,19 @@ phone's data is tied to the web address and database name, so never rename those
     sizes, take the lower size) → lookalikes (chicken vs tofu vs feta, parmesan flakes, olives), salads carry 10-15 g dressing,
     raw meat entries need cooked ÷ 0.72, "user doesn't know" = smaller choice → latest run of each photo: 6 PASS, 3 CLOSE,
     1 MISS (run-to-run spread ≈ ±20 %). Known weak spot: white chicken cubes read as tofu when nobody answers the question.
+    Sonnet rounds (30 photos: Nutrition5k 1-30, truth in `truth/`; `cmp.py` compares runs): "user says I don't know" 25 % average
+    kcal error (14 of 30 within 20 %); with a user who KNOWS WHAT they ate but no amounts (rig `/answer?photo=N`, `brief-k.md`)
+    21.4 % (17 within 20 %, 5 over 35 %). Guide rules added: measured pizza wedge (area × 0.65-0.85), fish ÷ 0.85, thick meat
+    pieces (length × width × thickness), bacon 6-9 g a rasher. Remaining error = size/depth from one photo, errors both ways
+    (steak too light, chicken thigh too heavy) and ±20 % run-to-run: further guide tweaks stopped there (plateau). Nutrition5k
+    cafeteria pizza ≈ 266 kcal/100 g vs pizzeria 318 (not a bug).
+  - Photo dish (0.19.0): propose_meal has `dish_name`; Accept logs the parts with shared `dish` id + `dishName` → ONE diary row
+    `.dish-row` (tap = dish sheet: rename, parts, split, delete asks); copy yesterday gives a new dish id. Test t48.
 - **Bug hunt 0.19.0 (2 hunters):** a tap inside a sheet in its first 350 ms is ignored (capture handler on the sheet wrap:
   the 2nd tap of a double tap logged Recent foods / copied yesterday / switched tool options); own recipes keep `recipe` in
   customFoodRow (½ recipe chips); Vitamins & minerals amounts `.num` (Persian order); food + shop search read Persian digits
-  (normDigits on the query and on Persian names); Add food tabs `font-size: clamp(13.5px, 4.1vw, 16px)` (Danish words were
-  broken mid-word); `.x` flex none (44 px with long titles); Persian Logbook `.tag`/`h3`/`.popup h2`/`.ex-title` in
+  (normDigits on the query and on Persian names); Add food tabs: WHOLE words, never hyphenated (owner: "just give it the full word and
+  make it dragged out"): `white-space: nowrap`, clamp(13.5px, 3.8vw, 16px), the `.tabs` row scrolls sideways when too narrow (320 px Danish); `.x` flex none (44 px with long titles); Persian Logbook `.tag`/`h3`/`.popup h2`/`.ex-title` in
   Vazirmatn; ring label wraps (max 76 px); habit rows wrap on narrow phones; "Edit this food" keeps 1,200 g (numK); recipe ✕
   double tap guard; Tools water button hidden above 50 glasses; heart-rate resting-pulse warning once per value; 1RM % table
   numbers under their headers in Persian; shop data p+c+f > 100.5 g dropped (22,786) + names trimmed after the 80-char cut.
