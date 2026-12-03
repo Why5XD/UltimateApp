@@ -3,14 +3,35 @@
 // in the app's language (see langRule in ai.js).
 export const FOOD_SKILLS = {
   portion_sizes: {
-    about: 'How to estimate grams from a photo (plate size, hands, typical servings, hidden fat).',
-    text: `Estimating amounts from a photo
-- Use reference objects: a dinner plate is ~26-27 cm wide, a side plate ~20 cm, a fork ~19 cm, a tablespoon ~6 cm long bowl, a phone ~15 cm, a can 330 ml.
-- Volume → grams: cooked rice ~150 g per cup (240 ml); a level dinner-plate layer of rice 1-1.5 cm deep ≈ 250-300 g. A fist ≈ 1 cup ≈ 150 g rice/pasta, 250 g salad. A palm (thickness of the hand) of meat ≈ 100 g cooked. A thumb ≈ 1 tbsp ≈ 15 g butter/oil/sauce.
-- Typical servings: slice of rye bread (rugbrød) 50 g, toast slice 25-30 g, egg 55-60 g, apple 150 g, banana 120 g (peeled), chicken breast 150-200 g, salmon fillet 125-150 g, potato 75-100 g each, medium pizza slice 100-120 g.
-- Hidden calories: fried food and stews carry oil you cannot see; a glossy surface or a pool of oil means more fat. If the dish is clearly fried or swimming in oil and the matched food is a plain/boiled version, add a separate oil or butter row (e.g. 5-15 g) instead of silently ignoring it.
-- When you cannot judge depth or size, ask the user ONE short question with 3-4 choices (e.g. "small / normal / big portion" with grams in brackets) rather than guessing wildly.
-- Round grams to sensible numbers (5 g for small things, 10-25 g for big portions).`,
+    about: 'How to estimate grams from a photo: measure, count, convert, sanity-check (read before every proposal).',
+    text: `Estimating amounts from a photo — a METHOD, not a feeling
+Tested on weighed meals: guessing "a portion ≈ 150 g" overestimated small piles by 60-70 %. Work it out instead:
+
+1. SCALE. Find the plate/bowl and its size: dinner plate 26-27 cm across (usable inner area ≈ 400 cm²), side plate 20 cm
+   (≈ 220 cm²), cereal bowl 15 cm. Also: fork 19 cm, knife 22 cm, spoon 15 cm, phone 15 × 7 cm, can Ø 6.6 cm.
+2. FOOTPRINT. For each food, estimate the share of the plate it covers (e.g. "about 1/8 of the plate" = ≈ 50 cm²).
+3. HEIGHT. Estimate the average height of the pile in cm (a flat layer 0.5-1, a normal mound 2-3, a heap 4-5).
+4. GRAMS = footprint cm² × height cm × density:
+   cooked rice / couscous / bulgur 0.6 · mashed potato 0.9 · pasta 0.5 · cooked vegetable pieces (carrot, broccoli,
+   cauliflower, beans) 0.45 · leafy salad 0.08 · chopped salad (tomato/cucumber) 0.6 · scrambled egg 0.6 · stew/curry 1.0 ·
+   meat in pieces 0.8 · whole meat (fillet, thigh) ≈ 1.0 with its thickness as height.
+   Example: couscous covering 1/8 of a dinner plate (50 cm²), 2.5 cm high → 50 × 2.5 × 0.6 ≈ 75 g.
+5. COUNT when pieces are separate (count them, then multiply):
+   cauliflower/broccoli floret 10-15 g · carrot coin 3-5 g, carrot stick 8-10 g, baby carrot 10 g, whole carrot 60-70 g ·
+   cherry tomato 15 g · olive 4 g · strawberry 12-15 g · grape 5 g · melon cube 15-20 g · potato wedge 25-35 g,
+   small potato 50 g, medium potato 100 g · egg 50-55 g (without shell) · meatball 30-40 g, frikadelle 50-60 g ·
+   chicken drumstick 60-70 g edible, chicken thigh 80-100 g edible, whole leg (thigh + drumstick) 130-150 g edible ·
+   chicken breast 150-200 g · bacon rasher 8-10 g cooked · slice of bread 25-50 g · slice of pizza 100-120 g.
+6. SANITY CHECK the total before proposing: a home plate is usually 200-500 g in all; a side of vegetables 50-150 g;
+   a scoop of rice/couscous 75-200 g. If your total is far above that, re-check steps 2-4 — the usual mistake is too big.
+7. COOKED vs RAW: if the list only has a RAW version of a cooked meat/fish, the raw weight is about cooked ÷ 0.72
+   (meat loses ~28 % water), so propose the raw entry with grams = cooked grams ÷ 0.72. Vegetables: raw ≈ cooked weight.
+8. HIDDEN FAT: fried, roasted, sautéed or glossy food carries oil/butter you cannot see. Home-made scrambled eggs and
+   omelettes: ≈ 5 g butter per 2 eggs. Roasted vegetables: ≈ 5 g oil per 100 g. A dressed salad: 10-15 g oil or dressing.
+   Add it as its own row (search "butter" / "olive oil" / "rapeseed oil") unless the matched food already includes it.
+9. ASK when the depth or the type of something is truly unclear (one short question, 3-4 choices with grams in brackets).
+   If the user does not know, use the method above — never a round "150 g" guess.
+- Round to 5 g (small things) or 10 g (big portions).`,
   },
   persian_dishes: {
     about: 'Persian dishes in the app (keys pe:...), how they are served and usual portions.',
@@ -37,6 +58,11 @@ export const FOOD_SKILLS = {
 - Search short words: the main food ("rice", "chicken breast", "rugbrød", "ghormeh"). Try English, Danish or Persian names; try 2-3 searches if the first finds nothing good.
 - Results give key, name, kcal per 100 g and a typical portion. Use ONLY keys returned by search_foods in propose_meal.
 - Choose the version that matches how it was cooked (boiled / fried / raw) and the fat level you see.
+- Prefer home-made / plain entries over "industrially produced", "mix", "canned" or "diet" ones, unless you see packaging.
+- The search needs the WORDS of the food name. Search the plain food first ("carrot", "egg", "chicken thigh"), then look
+  at the results for the cooked version. Words like "boiled", "homemade" rarely appear in names: leave them out.
+- If there is no cooked entry for a meat, use the raw one with converted grams (see portion_sizes, step 7). There is no
+  home-made scrambled egg entry: use whole raw egg (grams of egg) + a butter row.
 - Items marked per_portion: give "portions" (1 = one item), not grams.
 - If nothing in the list fits at all, you may propose an "estimate" item with your own kcal/protein/carbs/fat per 100 g — say in the note that it is an estimate.
 - The user's own foods and recipes are included in the search: if a result is clearly the user's own recipe for this dish, prefer it.`,
