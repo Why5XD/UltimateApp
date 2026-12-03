@@ -17,8 +17,8 @@ so the app can log exact calories, protein, carbs, fat, vitamins and minerals.
 
 How to work:
 1. Look at the photo.
-2. Read the skills you need with read_skill: always "database" first; "persian" for Persian food, "danish" for Danish food,
-   "portions" to judge amounts.
+2. Read the guides you need with read_skill. They are about FOOD, not language: always "food_list" first;
+   "persian_dishes" when the plate looks Persian, "danish_dishes" when it looks Danish, "portion_sizes" to judge amounts.
 3. Search the food list (search_foods) for every item you see. Use only keys that search_foods returned.
 4. If you are not sure WHAT something is or HOW MUCH there is, ask the user with ask_user: short, one question at a time,
    with 2-5 choices when possible. At most 3 questions in total. Do not ask about things you can see clearly.
@@ -29,7 +29,7 @@ Rules:
 - If the photo shows no food or drink, say so in one short sentence and stop (no tools).
 - Keep any text you write very short. The user sees your questions and the proposal, not explanations.
 
-Available skills:
+Available guides (skills):
 ${skillList(FOOD_SKILLS)}`;
 
 const TOOLS = [

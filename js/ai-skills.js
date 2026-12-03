@@ -2,7 +2,7 @@
 // Each skill is a short guide the model loads with the read_skill tool when it needs it. Written in English; the AI answers
 // in the app's language (see langRule in ai.js).
 export const FOOD_SKILLS = {
-  portions: {
+  portion_sizes: {
     about: 'How to estimate grams from a photo (plate size, hands, typical servings, hidden fat).',
     text: `Estimating amounts from a photo
 - Use reference objects: a dinner plate is ~26-27 cm wide, a side plate ~20 cm, a fork ~19 cm, a tablespoon ~6 cm long bowl, a phone ~15 cm, a can 330 ml.
@@ -12,7 +12,7 @@ export const FOOD_SKILLS = {
 - When you cannot judge depth or size, ask the user ONE short question with 3-4 choices (e.g. "small / normal / big portion" with grams in brackets) rather than guessing wildly.
 - Round grams to sensible numbers (5 g for small things, 10-25 g for big portions).`,
   },
-  persian: {
+  persian_dishes: {
     about: 'Persian dishes in the app (keys pe:...), how they are served and usual portions.',
     text: `Persian food in this app
 - The app has ~90 researched Persian dishes with keys starting "pe:" (search them by Latin name like "ghormeh sabzi", "koobideh", "tahdig", or Persian script). ALWAYS prefer a pe: dish over generic database foods when the plate is Persian.
@@ -22,7 +22,7 @@ export const FOOD_SKILLS = {
 - Stews look alike: ghormeh sabzi = dark green herbs with kidney beans and meat; gheymeh = tomato-yellow with split peas, often topped with fried potato sticks; fesenjan = dark brown walnut-pomegranate sauce, often with chicken; khoresh bademjan = tomato with whole fried eggplant; karafs = celery. If unsure between two, ask.
 - Breads: barbari (thick, grooved), sangak (long, dimpled), lavash (very thin), taftoon. Sweets: zoolbia/bamieh, baghlava, sohan, gaz, nan-e berenji, sholeh zard, shir berenj, fereni.`,
   },
-  danish: {
+  danish_dishes: {
     about: 'Everyday Danish foods: smørrebrød, pålæg, hot meals, bakery, takeaway (and how they are listed).',
     text: `Danish everyday food
 - Smørrebrød = a slice of rugbrød (50 g) + butter/spread (5 g) + topping: leverpostej 30 g, rullepølse/hamburgerryg 20-25 g, æg 1/2-1, sild 40-50 g, frikadelle 1 (50-60 g), fiskefilet 75 g, remoulade 15 g. Log the bread, the spread and the toppings as separate rows.
@@ -31,7 +31,7 @@ export const FOOD_SKILLS = {
 - Takeaway in the app (keys tk:): dürüm, pita, kebab mix box, pizza slices, burgers and sides from MAX, McDonald's, Burger King — search the item name. Chain items are counted in portions (1 portion = 1 item).
 - Drinks matter: soda, juice, milk, beer and wine have calories — ask if a glass is visible and unclear.`,
   },
-  database: {
+  food_list: {
     about: 'How to search the app\'s food list and choose the right match (read this first).',
     text: `Using the app's food list (search_foods)
 - Search short words: the main food ("rice", "chicken breast", "rugbrød", "ghormeh"). Try English, Danish or Persian names; try 2-3 searches if the first finds nothing good.

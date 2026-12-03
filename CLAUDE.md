@@ -256,7 +256,7 @@ phone's data is tied to the web address and database name, so never rename those
   results of a turn in ONE user message, `pause_turn`, refusal → `Refused`, `Stop` ends on purpose, max 24 steps, top-level
   `cache_control`, `output_config.effort`), typed-error messages, `renderReply` (escaped; **bold** + "- " lists only),
   `aiKeySheet` (checks the key with `models.retrieve`). `js/ai-skills.js` = the "skills" the models read with `read_skill`
-  (food: database, portions, persian, danish; coach: principles, training, app, safety).
+  (food guides: food_list, portion_sizes, persian_dishes, danish_dishes — about FOOD, not language; coach: principles, training, app, safety).
   - 📷 Food photo (`js/ai-food.js`, **claude-haiku-5-5**): Food card "📷 Photo" + 📷 next to Scan in Add food. Live camera
     (getUserMedia, like the scanner — the Android app's file chooser can't open the camera) or gallery; resized to ≤ 1280 px
     JPEG. Tools: read_skill, search_foods (app search → key, name in UI language, kcal/macros per 100 g, typical portion,
