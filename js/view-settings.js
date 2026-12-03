@@ -8,6 +8,7 @@ import { onboarding } from './view-progress.js';
 import { native, saveFile, nativeVersion, NATIVE_LATEST, APK_URL, canAutoBackup, lastAutoBackup, autoBackup } from './native.js';
 import { habitsSheet, activeHabits, habitName } from './habits.js';
 import { t, setLang, LANGS, sep } from './i18n.js';
+import { hasAiKey, setAiKey, aiKeySheet, usageThisMonth } from './ai.js';
 
 export async function settingsView(root) {
   const persisted = navigator.storage && navigator.storage.persisted ? await navigator.storage.persisted() : false;
@@ -57,6 +58,13 @@ export async function settingsView(root) {
       autoBackupBlock(),
       h('p', { class: 'muted small' }, persisted ? t('● Storage is protected from automatic clean-up.') : t('○ Storage is not yet protected from automatic clean-up.')),
       persisted || !(navigator.storage && navigator.storage.persist) ? null : h('button', { class: 'link', onclick: async () => { const ok = await navigator.storage.persist(); toast(ok ? t('Storage is now protected.') : t('The browser said no for now. Installing the app to the home screen usually fixes this.'), ok ? '' : 'warn'); refresh(); } }, t('Protect my data ›'))),
+    // AI helpers (0.19.0): the food photo and the coach chat use the owner's own Claude API key (kept only on this phone)
+    (() => { const u = usageThisMonth(); return card(t('AI helpers'), hasAiKey() ? t('ready') : t('not set up'),
+      h('p', { class: 'muted' }, t('📷 Food photo and 💬 coach chat use Claude with your own API key. Photos and the data the coach looks at are sent to Anthropic only when you use them.')),
+      hasAiKey() ? h('p', { class: 'muted small' }, t('✓ Key saved on this phone (not in backups). Used this month: about {usd} ({n} requests).', { usd: '$' + (u.usd || 0).toFixed(2), n: u.n || 0 })) : null,
+      h('div', { class: 'row gap' },
+        h('button', { class: 'btn ' + (hasAiKey() ? 'ghost' : 'primary') + ' grow', onclick: () => aiKeySheet(() => refresh()) }, hasAiKey() ? t('Change key') : t('Set up')),
+        hasAiKey() ? h('button', { class: 'btn danger', onclick: async () => { if (!(await confirmBox(t('Remove the API key from this phone? The AI helpers stop working until you add it again.'), t('Remove')))) return; setAiKey(''); toast(t('Key removed')); refresh(); } }, t('Remove key')) : null)); })(),
     card(t('About'), null,
       h('p', { class: 'muted small' }, t('LifeStyle version {v}', { v: APP_VERSION }) + (native ? ' · ' + t('Android app') : '')),
       native ? null : h('a', { class: 'link', href: 'download/LifeStyle.apk', download: 'LifeStyle.apk' }, t('Get the Android app (home-screen widgets) ›')),
@@ -120,6 +128,7 @@ function credits() {
       h('h3', {}, t('Muscle diagram')), h('p', { class: 'muted' }, t('Shapes from react-body-highlighter by GV79 (MIT licence).')),
       h('h3', {}, t('Shop products & scanned products')), h('p', { class: 'muted' }, t('Product data from Open Food Facts (openfoodfacts.org), Open Database License (ODbL): the products sold in Denmark are built into the app (search "From the shops" and offline barcode scanning). Other barcodes are looked up online; only the barcode number is sent.')),
       h('h3', {}, t('Persian dishes')), h('p', { class: 'muted' }, t('Values from published food composition data and nutrition studies, or calculated from traditional recipes with USDA FoodData Central ingredient values. Each dish lists its own sources: Add food → Persian → tap a dish → "Where these numbers come from".')),
+      h('h3', {}, t('AI helpers')), h('p', { class: 'muted' }, t('Food photo and coach chat: Claude by Anthropic, through the official Anthropic TypeScript SDK (github.com/anthropics/anthropic-sdk-typescript), Apache License 2.0.')),
       h('h3', {}, t('Barcode reader')), h('p', { class: 'muted' }, t('ZXing for JavaScript (github.com/zxing-js/library), Apache License 2.0, used on phones without a built-in barcode reader.')),
       h('h3', {}, t('Fonts (Logbook style)')), h('p', { class: 'muted' }, t('Caveat and Courier Prime, SIL Open Font License 1.1.')),
       h('h3', {}, t('Persian font')), h('p', { class: 'muted' }, t('Vazirmatn by Saber Rastikerdar, SIL Open Font License 1.1.')),

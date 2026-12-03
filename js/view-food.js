@@ -55,7 +55,8 @@ export async function foodView(root) {
         h('span', {}, t('Goal') + ' ', h('b', { class: 'num' }, fmt(goal)))),
       h('div', { class: 'row gap' },
         h('button', { class: 'btn primary grow', onclick: () => searchSheet(startMeal, date) }, t('+ Add food')),
-        h('button', { class: 'btn ghost', 'aria-label': t('Scan a barcode'), onclick: async () => { const f = await scanFood(); if (f) amountSheet({ food: f, meal: startMeal, date }); refresh(); } }, t('Scan'))),
+        h('button', { class: 'btn ghost', 'aria-label': t('Scan a barcode'), onclick: async () => { const f = await scanFood(); if (f) amountSheet({ food: f, meal: startMeal, date }); refresh(); } }, t('Scan')),
+        h('button', { class: 'btn ghost', 'aria-label': t('Photo of your food (AI)'), onclick: () => import('./ai-food.js').then(m => m.photoFood({ date, meal: startMeal })) }, t('📷 Photo'))),
       h('button', { class: 'link small', onclick: () => microSheet(tot, date) }, pills.taken.length ? t('Vitamins & minerals · incl. {names} ›', { names: pills.taken.map(p => p.name.replace(/^Solaray /, '')).join(sep()) }) : t('Vitamins & minerals ›'))),
     habits,
     MEALS.map(meal => {
@@ -232,7 +233,8 @@ function searchSheet(meal, date) {
       if (f) amountSheet({ food: f, meal, date, after: close, redraw: draw });
     }, html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10.5 8v8M14 8v8M17 8v8"/></svg><span>' + t('Scan') + '</span>' });
     drawTabs();
-    add(b, h('div', { class: 'searchrow' }, q, scan), tabs, list); draw();
+    const photo = h('button', { class: 'scanbtn ghostish', 'aria-label': t('Photo of your food (AI)'), onclick: () => { close(); import('./ai-food.js').then(m => m.photoFood({ date, meal })); } }, '📷');
+    add(b, h('div', { class: 'searchrow' }, q, scan, photo), tabs, list); draw();
     loadShop().then(() => { if (q.value.trim()) draw(); }); // shop products: search them as soon as they are loaded
   }, { full: true });
 }

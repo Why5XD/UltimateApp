@@ -1,0 +1,213 @@
+// 📷 Food photo → AI (owner 0.19.0). Flow: take/choose a photo → Claude Haiku 5.5 reads the skills it needs, searches the
+// app's own food list, asks short questions when unsure, and proposes rows (food + grams). Accept logs them as normal diary
+// rows with the app's real nutrients (kcal, macros, vitamins, minerals); "Something's wrong" sends a correction; "New photo"
+// starts again. The conversation lives only in this sheet: closing it, accepting or a new photo forgets everything.
+import { h, add, db, fmt, num, numK, today } from './core.js';
+import { sheet, field, numInput, toast } from './ui.js';
+import { data, searchFoods, foodName, portionText, foodIconUrl } from './data.js';
+import { refresh } from './app.js';
+import { undoToast } from './meals.js';
+import { t, tn, tl } from './i18n.js';
+import { FOOD_MODEL, hasAiKey, langRule, runLoop, aiErrorText, Stop, aiKeySheet, AnthropicCls } from './ai.js';
+import { FOOD_SKILLS, skillList } from './ai-skills.js';
+
+const SYSTEM = () => `You are the food-photo helper inside LifeStyle, a calorie and gym tracker app.
+Your job: work out what food is on the user's photo and roughly how much, then propose it as rows from the app's own food list,
+so the app can log exact calories, protein, carbs, fat, vitamins and minerals.
+
+How to work:
+1. Look at the photo.
+2. Read the skills you need with read_skill: always "database" first; "persian" for Persian food, "danish" for Danish food,
+   "portions" to judge amounts.
+3. Search the food list (search_foods) for every item you see. Use only keys that search_foods returned.
+4. If you are not sure WHAT something is or HOW MUCH there is, ask the user with ask_user: short, one question at a time,
+   with 2-5 choices when possible. At most 3 questions in total. Do not ask about things you can see clearly.
+5. Call propose_meal with all the items. If the user then asks for changes, adjust and call propose_meal again.
+
+Rules:
+- ${langRule()}
+- If the photo shows no food or drink, say so in one short sentence and stop (no tools).
+- Keep any text you write very short. The user sees your questions and the proposal, not explanations.
+
+Available skills:
+${skillList(FOOD_SKILLS)}`;
+
+const TOOLS = [
+  { name: 'read_skill', description: 'Read one of the helper guides (skills) listed in the system prompt.', input_schema: { type: 'object', properties: { name: { type: 'string', enum: Object.keys(FOOD_SKILLS) } }, required: ['name'] } },
+  { name: 'search_foods', description: "Search the app's food list (everyday foods, the full Danish food database, Persian dishes, takeaway, the user's own foods and recipes). Returns up to 8 matches with key, name, kcal and macros per 100 g and a typical portion.", input_schema: { type: 'object', properties: { query: { type: 'string', description: 'A short food name, e.g. "chicken breast", "rugbrød", "ghormeh sabzi".' } }, required: ['query'] } },
+  { name: 'ask_user', description: 'Ask the user one short question when you are unsure what a food is or how much there is. Returns the answer.', input_schema: { type: 'object', properties: { question: { type: 'string' }, choices: { type: 'array', items: { type: 'string' }, maxItems: 6, description: 'Short answer buttons (optional). The user can also type an answer.' } }, required: ['question'] } },
+  { name: 'propose_meal', description: 'Show the user the foods and amounts to log. The user can accept, change the grams, or ask for changes (returned to you).', input_schema: { type: 'object', properties: {
+    items: { type: 'array', minItems: 1, items: { type: 'object', properties: {
+      food_key: { type: 'string', description: 'A key returned by search_foods.' },
+      grams: { type: 'number', description: 'Amount in grams (not for per_portion foods).' },
+      portions: { type: 'number', description: 'Number of items for per_portion foods.' },
+      name: { type: 'string', description: 'Only for an estimate item (no food_key): what it is.' },
+      estimate_per_100g: { type: 'object', description: 'Only when nothing in the food list fits: your own values per 100 g.', properties: { kcal: { type: 'number' }, protein: { type: 'number' }, carbs: { type: 'number' }, fat: { type: 'number' } }, required: ['kcal'] },
+    } } },
+    note: { type: 'string', description: 'One short sentence for the user (optional).' },
+  }, required: ['items'] } },
+];
+
+/* ---------- photo → small JPEG (base64) ---------- */
+const MAX_SIDE = 1280; // enough detail for food, fewer tokens
+function toJpeg(src, w, hgt) {
+  const k = Math.min(1, MAX_SIDE / Math.max(w, hgt)), cv = document.createElement('canvas');
+  cv.width = Math.round(w * k); cv.height = Math.round(hgt * k);
+  cv.getContext('2d').drawImage(src, 0, 0, cv.width, cv.height);
+  const url = cv.toDataURL('image/jpeg', 0.82);
+  return { url, b64: url.slice(url.indexOf(',') + 1) };
+}
+async function fileToJpeg(file) {
+  const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }).catch(() => null);
+  if (bmp) return toJpeg(bmp, bmp.width, bmp.height);
+  const img = new Image(); img.src = URL.createObjectURL(file); await img.decode();
+  return toJpeg(img, img.naturalWidth, img.naturalHeight);
+}
+
+/* ---------- entry point ---------- */
+export function photoFood({ date = today(), meal = 'Lunch' } = {}) {
+  if (!hasAiKey()) return aiKeySheet(() => photoFood({ date, meal }));
+  sheet(t('Photo of your food'), (b, close) => {
+    let stream = null;
+    const stop = () => { if (stream) stream.getTracks().forEach(x => x.stop()); stream = null; };
+    const video = h('video', { muted: true, autoplay: true, playsInline: true }); video.setAttribute('playsinline', '');
+    const box = h('div', { class: 'scanbox photo' }, video);
+    const note = h('input', { type: 'text', maxLength: 120, placeholder: t('Anything I should know? (optional, e.g. "fried in butter")'), 'aria-label': t('Note for the AI') });
+    const gallery = h('input', { type: 'file', accept: 'image/*', hidden: true, onchange: async e => { const f = e.target.files[0]; if (!f) return; go(await fileToJpeg(f)); } });
+    const msg = h('p', { class: 'muted center' }, t('Starting the camera…'));
+    let busy = false;
+    const go = img => { if (busy) return; busy = true; stop(); close(); analyse({ img, date, meal, note: note.value.trim() }); };
+    const snap = h('button', { class: 'btn primary block', disabled: true, onclick: () => { if (!video.videoWidth) return; go(toJpeg(video, video.videoWidth, video.videoHeight)); } }, t('📷 Take photo'));
+    add(b, box, msg, snap, h('button', { class: 'btn ghost block', onclick: () => gallery.click() }, t('Choose a photo from the gallery')), gallery, field(t('Note for the AI'), note),
+      h('p', { class: 'muted small' }, t('The photo is sent to Claude (Anthropic) to be analysed, paid from your own API credit. Nothing is kept after you finish.')));
+    (async () => {
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } } });
+        video.srcObject = stream; await video.play().catch(() => {});
+        msg.textContent = t('Hold the phone above the plate so the whole meal is in the picture.'); snap.disabled = false;
+      } catch { box.classList.add('off'); msg.textContent = t('The camera could not start. Choose a photo from the gallery instead.'); }
+    })();
+  }, { full: true, onClose: () => { /* camera stopped in go(); also when closed without a photo */ document.querySelectorAll('.scanbox.photo video').forEach(v => v.srcObject && v.srcObject.getTracks().forEach(x => x.stop())); } });
+}
+
+/* ---------- the conversation ---------- */
+function analyse({ img, date, meal, note }) {
+  const ctl = new AbortController();
+  let messages = [], ended = false;
+  sheet(t('Photo of your food'), (b, close) => {
+    const log = h('div', { class: 'ai-log' }), status = h('p', { class: 'ai-status' });
+    add(b, h('img', { class: 'ai-photo', src: img.url, alt: '' }), log, status);
+    const say = (cls, ...kids) => { const el = h('div', { class: 'ai-msg ' + cls, dir: 'auto' }, ...kids); log.append(el); el.scrollIntoView({ block: 'nearest' }); return el; };
+    const setStatus = s => { status.textContent = s; status.hidden = !s; };
+    const restart = () => { ended = true; ctl.abort(); messages = []; close(); photoFood({ date, meal }); };
+    const STATUS = { read_skill: t('Reading my notes…'), search_foods: t('Searching the food list…') };
+
+    // ask_user: show the question with answer buttons and a text box; resolves with the answer
+    const ask = ({ question, choices }) => new Promise(res => {
+      setStatus('');
+      const inp = h('input', { type: 'text', maxLength: 120, placeholder: t('Or type your answer'), 'aria-label': t('Your answer') });
+      let done = false;
+      const answer = a => { if (done || !String(a).trim()) return; done = true; card.querySelectorAll('button, input').forEach(x => (x.disabled = true)); say('me', String(a)); res(String(a)); };
+      const card = say('ai', h('p', {}, String(question || '')),
+        Array.isArray(choices) && choices.length ? h('div', { class: 'chips' }, choices.slice(0, 6).map(c => h('button', { class: 'chip', onclick: () => answer(c) }, String(c)))) : null,
+        h('div', { class: 'row gap' }, inp, h('button', { class: 'btn primary', onclick: () => answer(inp.value) }, t('Send'))));
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter') answer(inp.value); });
+    });
+
+    // propose_meal: editable rows → Accept / tell what's wrong / new photo
+    const propose = input => new Promise((res, rej) => {
+      setStatus('');
+      const rows = [];
+      for (const it of input.items || []) {
+        const f = it.food_key ? data.foodByKey.get(it.food_key) : null;
+        if (it.food_key && !f) return res({ error: `Unknown food_key "${it.food_key}". Use keys returned by search_foods.` });
+        if (f) {
+          const pp = !!f.perPortion, amount = pp ? num(it.portions) || 1 : num(it.grams);
+          if (!pp && !(amount >= 1 && amount <= 3000)) return res({ error: `grams for ${it.food_key} must be 1-3000.` });
+          rows.push({ f, pp, amount: pp ? Math.min(20, Math.max(0.25, amount)) : Math.round(amount) });
+        } else if (it.estimate_per_100g && it.name) {
+          const e = it.estimate_per_100g, g = num(it.grams);
+          if (!(g >= 1 && g <= 3000) || !(num(e.kcal) >= 0 && num(e.kcal) <= 900)) return res({ error: 'An estimate item needs grams 1-3000 and kcal 0-900 per 100 g.' });
+          rows.push({ est: { name: String(it.name).slice(0, 60), n: { kcal: num(e.kcal), ...(e.protein != null ? { protein: num(e.protein) } : {}), ...(e.carbs != null ? { carbs: num(e.carbs) } : {}), ...(e.fat != null ? { fat: num(e.fat) } : {}) } }, amount: Math.round(g) });
+        } else return res({ error: 'Every item needs a food_key from search_foods, or a name + estimate_per_100g.' });
+      }
+      if (!rows.length) return res({ error: 'No items.' });
+      const per = r => (r.f ? r.f.n : r.est.n), mult = r => (r.pp ? r.amount : r.amount / 100);
+      const tot = h('div', { class: 'preview ai-total' }); // the same 4 boxes as the normal amount sheet
+      const sum = () => {
+        const s = { kcal: 0, protein: 0, carbs: 0, fat: 0 };
+        for (const r of rows) if (!r.gone) for (const k in s) s[k] += (per(r)[k] || 0) * mult(r);
+        tot.replaceChildren(...[['kcal', t('kcal')], ['protein', t('Protein')], ['carbs', t('Carbs')], ['fat', t('Fat')]].map(([k, l]) => h('div', {}, h('b', {}, fmt(s[k])), h('small', {}, k === 'kcal' ? l : l + ' (' + t('g') + ')'))));
+      };
+      const list = rows.map(r => {
+        const inp = numInput(String(r.amount), { inputMode: 'decimal', 'aria-label': t('Amount') });
+        const kc = h('b', { class: 'num kc' });
+        const upd = () => { const v = r.pp ? num(inp.value) : numK(inp.value); if (v > 0) r.amount = v; kc.textContent = t('{kcal} kcal', { kcal: fmt((per(r).kcal || 0) * mult(r)) }); sum(); };
+        inp.addEventListener('input', upd); upd();
+        // two lines: the name gets the full width (long Persian names), the amount and kcal below it
+        const row = h('div', { class: 'ai-item' },
+          h('div', { class: 'row' }, r.f ? h('img', { class: 'px', src: foodIconUrl(r.f), alt: '' }) : h('span', { class: 'px ph' }, '≈'),
+            h('div', { class: 'grow' }, h('div', { class: 'nm' }, r.f ? foodName(r.f) : r.est.name),
+              r.f ? null : h('div', { class: 'muted small' }, t('AI estimate (not in the food list)'))),
+            h('button', { class: 'round small', 'aria-label': t('Remove'), onclick: () => { r.gone = true; row.remove(); sum(); } }, '✕')),
+          h('div', { class: 'row ai-amt' }, inp, h('span', { class: 'muted' }, r.pp ? (portionText(r.f.portion) || t('portions')) : t('grams')), h('span', { class: 'grow' }), kc));
+        return row;
+      });
+      const fix = h('input', { type: 'text', maxLength: 200, placeholder: t('e.g. "the rice was half that" or "it was chicken, not fish"'), 'aria-label': t('What is wrong?') });
+      let acted = false;
+      const accept = async () => {
+        if (acted) return; const keep = rows.filter(r => !r.gone && r.amount > 0); if (!keep.length) return toast(t('Nothing left to add.'), 'warn');
+        acted = true; ended = true;
+        const ids = [];
+        for (const r of keep) {
+          const e = r.f
+            ? { date, meal, foodKey: r.f.key, name: foodName(r.f), grams: r.pp ? Math.round(r.amount * 100) : r.amount, n: r.f.n, ...(r.pp ? { unit: 'portion' } : {}), ai: true }
+            : { date, meal, foodKey: 'q:quick', name: r.est.name, grams: 100, unit: 'quick', n: Object.fromEntries(Object.entries(r.est.n).map(([k, v]) => [k, Math.round(v * r.amount / 100 * 10) / 10])), ai: true };
+          ids.push(await db.put('foodLog', e));
+        }
+        messages = []; ctl.abort(); close();
+        undoToast(tn(keep.length, 'Added {n} food to {meal}', 'Added {n} foods to {meal}', { meal: tl(meal) }), ids); refresh();
+        rej(new Stop());
+      };
+      const change = () => { const v = fix.value.trim(); if (!v || acted) return; acted = true; card.querySelectorAll('button, input').forEach(x => (x.disabled = true)); say('me', v); setStatus(t('Thinking…'));
+        res(`The user wants changes: ${v}. Current amounts on screen: ${rows.filter(r => !r.gone).map(r => `${r.f ? r.f.key : r.est.name} = ${r.amount}${r.pp ? ' portions' : ' g'}`).join(', ')}. Propose again.`); };
+      fix.addEventListener('keydown', e => { if (e.key === 'Enter') change(); });
+      const card = say('ai proposal', input.note ? h('p', {}, String(input.note)) : null, list, tot,
+        h('button', { class: 'btn primary block', onclick: accept }, t('Add to {meal}', { meal: tl(meal) })),
+        h('div', { class: 'row gap' }, fix, h('button', { class: 'btn ghost', onclick: change }, t('Send'))),
+        h('button', { class: 'link', onclick: restart }, t('Wrong? Take a new photo ›')));
+      sum();
+    });
+
+    const run = async (name, input) => {
+      if (ended) throw new Stop();
+      if (name === 'read_skill') return (FOOD_SKILLS[input.name] || {}).text || { error: 'Unknown skill' };
+      if (name === 'search_foods') {
+        const r = searchFoods(String(input.query || ''), 8).filter(f => f.n && f.n.kcal != null);
+        return r.map(f => ({ key: f.key, name: foodName(f), english: f.niceEn || f.en, kcal_100g: Math.round(f.n.kcal), protein: f.n.protein, carbs: f.n.carbs, fat: f.n.fat,
+          ...(f.perPortion ? { per_portion: true, kcal_per_portion: Math.round(f.n.kcal) } : {}), ...(f.portion && f.portion.g ? { typical_portion: `${portionText(f.portion)} = ${f.portion.g} g` } : {}), ...(f.custom ? { own_food: true } : {}) }));
+      }
+      if (name === 'ask_user') return ask(input);
+      if (name === 'propose_meal') return propose(input);
+      return { error: 'Unknown tool' };
+    };
+
+    messages.push({ role: 'user', content: [
+      { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: img.b64 } },
+      { type: 'text', text: `Meal: ${meal}. ${note ? `The user's note: "${note}". ` : ''}What is on this photo and how much? Propose it for logging.` },
+    ] });
+    setStatus(t('Looking at your photo…'));
+    runLoop({ model: FOOD_MODEL, system: SYSTEM(), tools: TOOLS, messages, run, signal: ctl.signal, onStatus: n => setStatus(STATUS[n] || '') })
+      .then(({ msg }) => {
+        if (ended) return;
+        setStatus('');
+        const text = msg.content.filter(x => x.type === 'text').map(x => x.text).join('\n').trim();
+        say('ai', h('p', {}, text || t('I could not find any food on this photo.')), h('button', { class: 'btn primary block', onclick: restart }, t('Take a new photo')));
+      })
+      .catch(async err => {
+        if (err instanceof Stop || ended) return;
+        const txt = aiErrorText(err, AnthropicCls()); if (!txt) return;
+        setStatus(''); say('ai err', h('p', {}, txt), h('button', { class: 'btn ghost block', onclick: restart }, t('Try again')));
+      });
+  }, { full: true, onClose: () => { ended = true; ctl.abort(); messages = []; } }); // memory wiped when the sheet closes
+}

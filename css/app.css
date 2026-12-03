@@ -566,3 +566,24 @@ body.has-running #view { padding-bottom: calc(150px + env(safe-area-inset-bottom
 .site { margin-bottom: 4px; }
 table.pct { width: 100%; border-collapse: collapse; font-size: 15px; } table.pct th { text-align: start; color: var(--dim); font-weight: 600; font-size: 13.5px; padding: 6px 4px; }
 table.pct td { padding: 7px 4px; border-top: 1px solid var(--line); }
+/* AI helpers (0.19.0): food photo + coach chat */
+.ai-photo { width: 100%; max-height: 32vh; object-fit: cover; border-radius: 16px; display: block; }
+.ai-log { display: grid; gap: 10px; margin: 12px 0; }
+.ai-msg { padding: 12px 14px; border-radius: 16px; background: var(--chip); color: var(--ink); max-width: 100%; min-width: 0; overflow-wrap: anywhere; display: grid; gap: 8px; }
+.ai-msg p { margin: 0; line-height: 1.45; } .ai-msg ul { margin: 0; padding-inline-start: 20px; } .ai-msg li { margin: 3px 0; }
+.ai-msg.me { background: var(--primary); color: var(--primary-ink); justify-self: end; max-width: 85%; white-space: pre-wrap; }
+.ai-msg.ai { justify-self: start; } .ai-msg.err { border: 1.5px solid var(--warn, #d9822b); }
+.ai-msg.proposal { background: var(--card); border: 1.5px solid var(--line); width: 100%; box-sizing: border-box; }
+.ai-msg .chips { flex-wrap: wrap; } .chips.wrap { flex-wrap: wrap; }
+.ai-msg .row input[type="text"] { flex: 1; min-width: 0; }
+.ai-status { color: var(--dim); font-size: 14px; margin: 4px 0; min-height: 20px; } .ai-status::before { content: '● '; color: var(--acc); animation: aipulse 1s ease-in-out infinite alternate; }
+@keyframes aipulse { from { opacity: .3; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ai-status::before { animation: none; } }
+.ai-item .row { border-top: 0; padding-top: 0; padding-bottom: 0; } .ai-item { display: grid; gap: 6px; padding: 8px 0; border-top: 1px solid var(--line); } .ai-item:first-of-type { border-top: 0; } .ai-item .grow { min-width: 0; }
+.ai-amt { gap: 8px; align-items: center; padding-inline-start: 44px; } .ai-amt input { width: 84px; min-height: 44px; text-align: center; }
+.ai-total { margin: 6px 0; }
+.chips[hidden], .ai-status[hidden] { display: none; }
+.chat-input { align-items: flex-end; } .chat-input textarea { flex: 1; min-width: 0; min-height: 44px; resize: none; font: inherit; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--line); background: var(--field, var(--chip)); color: var(--ink); }
+.scanbtn.ghostish { background: var(--chip); color: var(--ink); font-size: 20px; padding: 0 12px; }
+.coach-talk { margin-top: 10px; }
+[data-style="logbook"] .ai-msg, [data-style="logbook"] .ai-photo, [data-style="logbook"] .chat-input textarea { border-radius: 4px; }
