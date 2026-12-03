@@ -1,6 +1,6 @@
 // Bundled offline data: foods (Frida), exercises + drawings, muscle map, pixel food icons.
 import { db, settings, DRAW_VERSION, fmt } from './core.js';
-import { t, tn, lang, locale } from './i18n.js';
+import { t, tn, lang, locale, normDigits } from './i18n.js';
 
 export const data = { foods: [], foodByKey: new Map(), everyday: [], categories: [], foodSource: '', units: {}, exercises: [], exById: new Map(), muscleMap: null, icons: null };
 
@@ -131,7 +131,7 @@ export async function loadData() {
 // The user's own foods (typed in or scanned). Optional fields: brand, barcode, icon (pixel icon name), pack (grams).
 export const customFoodRow = c => ({
   key: 'c:' + c.id, id: c.id, en: c.name, da: c.name, group: 'My foods', common: true, custom: true, everyday: true, cat: 'mine',
-  n: c.per100g, brand: c.brand || '', barcode: c.barcode || '', icon: c.icon || '', pack: c.pack || 0, ...(c.portion && c.portion.g ? { portion: c.portion } : {}),
+  n: c.per100g, brand: c.brand || '', barcode: c.barcode || '', icon: c.icon || '', pack: c.pack || 0, ...(c.portion && c.portion.g ? { portion: c.portion } : {}), ...(c.recipe ? { recipe: c.recipe } : {}),
   s: [c.name, c.brand || '', c.barcode || ''].join(' | ').toLowerCase(),
 });
 // Same barcode written as 12 (UPC-A) or 13 (EAN-13) digits counts as the same product.
@@ -189,7 +189,7 @@ async function loadLangData() {
   data.exercises.sort((a, b) => (b.drawings.length > 0) - (a.drawings.length > 0) || coll.compare(a.name, b.name));
   if (code === 'fa') {
     const names = await getJson('data/i18n/foods-fa.json', {});
-    for (const f of data.foods) { const n = names[f.key]; if (n && !f.fa) { f.fa = n; f.s += ' | ' + n.toLowerCase(); } }
+    for (const f of data.foods) { const n = names[f.key]; if (n && !f.fa) { f.fa = n; f.s += ' | ' + normDigits(n).toLowerCase(); } /* «۱٫۵٪» is found by 1.5 and ۱٫۵ */ }
   }
 }
 // One language for everything (0.17.0, owner: no separate food-names setting): Danish → Danish names, Persian → Persian names
@@ -215,7 +215,7 @@ const stem = w => (w.length > 3 && w.endsWith('s') ? w.slice(0, -1) : w);
 const wordsOf = s => s.toLowerCase().replace(/\u200c/g, '').split(/[^\p{L}\p{N}%]+/u).filter(Boolean).map(stem);
 // everydayOnly: search only the short everyday list (and the user's own foods).
 export function searchFoods(q, limit = 60, everydayOnly = false, list = null) {
-  const toks = q.toLowerCase().replace(/\u200c/g, '').split(/[^\p{L}\p{N}%]+/u).filter(Boolean); // ignores commas and other punctuation
+  const toks = normDigits(q).toLowerCase().replace(/\u200c/g, '').split(/[^\p{L}\p{N}%]+/u).filter(Boolean); // ignores commas and other punctuation
   if (!toks.length) return [];
   const stems = toks.map(stem);
   const res = [];
@@ -264,7 +264,7 @@ export function searchFoods(q, limit = 60, everydayOnly = false, list = null) {
 
 const squash = s => s.replace(/[\s\-_\u200c]/g, '');
 export function searchExercises(q, part, equip, limit = 80) {
-  const toks = q.toLowerCase().split(/\s+/).filter(Boolean);
+  const toks = normDigits(q).toLowerCase().split(/\s+/).filter(Boolean);
   const want = part && part !== 'All' ? BODY_PARTS[part] : null;
   const out = [];
   for (const e of data.exercises) {

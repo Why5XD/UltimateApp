@@ -276,6 +276,25 @@ phone's data is tied to the web address and database name, so never rename those
     message, ask → propose → accept logs rows with DB nutrients and makes no further call, coach streaming + tool, fallback opt-in
     and retry, chat forgotten on close). Not tested against the real API from the cloud session (would mean storing the owner's
     key in the shared environment): the owner tests on the phone.
+  - Photo accuracy test (owner: "find concrete food pictures... what the grams are... run a sub agent with the skills... improve
+    it"): 10 overhead photos from Nutrition5k (Google, CC BY 4.0, every ingredient weighed) in scratchpad `n5k/` (NOT kept
+    between sessions; re-download from the Nutrition5k bucket if needed). `rig.js` serves the app's REAL system prompt, skills,
+    search and a scorer on :8799 (restart it after editing ai-skills.js); Haiku subagents play the in-app AI (`brief.md`,
+    ask_user always answered "I don't know"); `score.py r5-` = kcal error per photo (PASS ≤ 20 %, CLOSE ≤ 35 %). Results:
+    round 1 mostly +40-110 % (sizes too big, oil added) → METHOD guide (scale → footprint × height × density, measured piece
+    sizes, take the lower size) → lookalikes (chicken vs tofu vs feta, parmesan flakes, olives), salads carry 10-15 g dressing,
+    raw meat entries need cooked ÷ 0.72, "user doesn't know" = smaller choice → latest run of each photo: 6 PASS, 3 CLOSE,
+    1 MISS (run-to-run spread ≈ ±20 %). Known weak spot: white chicken cubes read as tofu when nobody answers the question.
+- **Bug hunt 0.19.0 (2 hunters):** a tap inside a sheet in its first 350 ms is ignored (capture handler on the sheet wrap:
+  the 2nd tap of a double tap logged Recent foods / copied yesterday / switched tool options); own recipes keep `recipe` in
+  customFoodRow (½ recipe chips); Vitamins & minerals amounts `.num` (Persian order); food + shop search read Persian digits
+  (normDigits on the query and on Persian names); Add food tabs `font-size: clamp(13.5px, 4.1vw, 16px)` (Danish words were
+  broken mid-word); `.x` flex none (44 px with long titles); Persian Logbook `.tag`/`h3`/`.popup h2`/`.ex-title` in
+  Vazirmatn; ring label wraps (max 76 px); habit rows wrap on narrow phones; "Edit this food" keeps 1,200 g (numK); recipe ✕
+  double tap guard; Tools water button hidden above 50 glasses; heart-rate resting-pulse warning once per value; 1RM % table
+  numbers under their headers in Persian; shop data p+c+f > 100.5 g dropped (22,786) + names trimmed after the 80-char cut.
+  Train/shell: "Done" and steppers have a 450 ms tap lock, Start workout too; onboarding keeps the profile goal + "Hard
+  physical job + training" (1.9); celebration names isolated (FSI…PDI); Persian number+unit uses a no-break space. Test t47.
 - **Calorie coach + weekly report, 0.14.0 (`js/coach.js`):** real burn = average intake on fully logged days (≥ 800 kcal)
   over the last 21 days − best-fit weight slope (least squares through the window's weigh-ins, `fitLine`) × 7700 kcal/kg;
   needs ≥ 10 logged days + ≥ 3 weigh-ins spanning ≥ 10 days (else a "learning" card says what is missing). Clamped
@@ -452,7 +471,7 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.18.1)
+## The app (version 0.19.0)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.

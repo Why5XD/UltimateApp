@@ -56,6 +56,9 @@ export function sheet(title, build, opts = {}) {
     body);
   // a double tap that opened this sheet must not close it again with its second tap on the dark background
   wrap.append(h('div', { class: 'scrim', onclick: () => { if (Date.now() - opened > 350) close(); } }), box);
+  // ...and the second tap of a double tap on the button that opened it must not hit a button INSIDE the new sheet
+  // (it logged a Recent food / copied yesterday's meal / switched a tool's option, 0.19.0)
+  wrap.addEventListener('click', e => { if (Date.now() - opened < 350) { e.stopPropagation(); e.preventDefault(); } }, true);
   $('#sheets').append(wrap);
   build(body, close);
   requestAnimationFrame(() => wrap.classList.add('open'));

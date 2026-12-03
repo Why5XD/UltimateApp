@@ -132,7 +132,7 @@ input:focus, select:focus { border-color: var(--acc); outline: none; }
 .ring.over .val { stroke: var(--warn); }
 .rc { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
 .rc b { font-size: 25px; font-weight: 750; letter-spacing: -.5px; font-variant-numeric: tabular-nums; }
-.rc span { font-size: 12px; color: var(--dim); }
+.rc span { font-size: 12px; color: var(--dim); max-width: 76px; margin: 0 auto; line-height: 1.15; } /* "kcal tilbage" wraps inside the ring */
 .macros .mr { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--dim); }
 .macros .mr b { color: var(--ink); font-weight: 650; }
 .macros .mr { gap: 6px; flex-wrap: wrap; } .macros .mr span { min-width: 0; overflow-wrap: anywhere; } .macros .mr b { white-space: nowrap; margin-inline-start: auto; } /* "300 / 250 g" never splits; a long label wraps instead */
@@ -236,7 +236,7 @@ body.typing #view { padding-bottom: 24px; }
 .sheet-head { display: flex; align-items: center; justify-content: space-between; padding: 10px 8px 4px 20px; }
 .sheet-head::before { content: ""; position: absolute; left: 50%; top: 7px; width: 38px; height: 4px; margin-left: -19px; border-radius: 2px; background: var(--line); }
 .tag { font-size: 18px; font-weight: 750; padding-top: 8px; }
-.x { width: 44px; height: 44px; color: var(--dim); text-align: center; font-size: 16px; border-radius: 50%; }
+.x { flex: none; width: 44px; height: 44px; color: var(--dim); text-align: center; font-size: 16px; border-radius: 50%; }
 .sheet-body { padding: 6px 20px calc(24px + env(safe-area-inset-bottom, 0px)); overflow-y: auto; overscroll-behavior: contain; }
 .popup-wrap { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: 24px; background: var(--scrim); animation: fade .2s; }
 .popup { width: 100%; max-width: 360px; background: var(--card); border-radius: 26px; padding: 26px 22px 20px; text-align: center; animation: pop .22s; }
@@ -410,7 +410,7 @@ body.has-running #view { padding-bottom: calc(150px + env(safe-area-inset-bottom
 .meal-select, select.meal-select { width: auto; min-height: 44px; padding: 0 12px; border-radius: 12px; font-weight: 700; font-size: 16px; background: var(--chip); border: 0; color: var(--ink); }
 .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin: 12px 0 4px; }
 .tabs[hidden] { display: none; }
-.tabs button { flex: 1 1 0; min-width: 44px; min-height: 44px; text-align: center; overflow-wrap: anywhere; line-height: 1.15; padding: 8px 2px; font-size: 16px; font-weight: 650; color: var(--dim); border-bottom: 3px solid transparent; margin-bottom: -1px; }
+.tabs button { flex: 1 1 0; min-width: 44px; min-height: 44px; text-align: center; overflow-wrap: anywhere; line-height: 1.15; padding: 8px 2px; font-size: clamp(13.5px, 4.1vw, 16px); font-weight: 650; color: var(--dim); border-bottom: 3px solid transparent; margin-bottom: -1px; }
 .tabs button.on { color: var(--ink); border-color: var(--acc); }
 .food-row { gap: 8px; } .food-row > .row.tap { border-top: 0; padding: 0; min-height: 54px; }
 .addq { width: 46px; height: 46px; border-radius: 50%; background: var(--acc-soft); color: var(--acc); font-size: 26px; flex: none; display: grid; place-items: center; }
@@ -497,6 +497,7 @@ body.has-running #view { padding-bottom: calc(150px + env(safe-area-inset-bottom
 .htile .hcount { font-size: 13.5px; color: var(--dim); }
 .hrow { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); }
 .hrow > * { min-width: 0; } .hrow b { overflow-wrap: anywhere; }
+.hrow { flex-wrap: wrap; } .hrow > .grow { flex: 1 1 110px; } /* narrow phones: the buttons go under the name instead of squeezing it */
 .lbl + .hrow { border-top: 0; }
 .hrow .round { width: 44px; height: 44px; }
 .hrow .round.plus { background: var(--acc-soft); color: var(--acc); }
@@ -552,7 +553,7 @@ body.has-running #view { padding-bottom: calc(150px + env(safe-area-inset-bottom
 /* 0.16.0: Persian (right-to-left). The layout mostly flips by itself (flex rows, text-align start/end, inline margins). */
 [lang="fa"] body { font-family: Vazirmatn, Tahoma, system-ui, sans-serif; line-height: 1.6; }
 [lang="fa"][data-style="logbook"] body, [lang="fa"][data-style="logbook"] .lbl small, [lang="fa"][data-style="logbook"] #nav button { font-family: Vazirmatn, 'Courier Prime', sans-serif; } /* Persian text first: Courier's spaces are too wide between Persian words */
-[lang="fa"][data-style="logbook"] .hd h1, [lang="fa"][data-style="logbook"] .lbl { font-family: 'Caveat', Vazirmatn, cursive; }
+[lang="fa"][data-style="logbook"] .hd h1, [lang="fa"][data-style="logbook"] .lbl, [lang="fa"][data-style="logbook"] .tag, [lang="fa"][data-style="logbook"] h3, [lang="fa"][data-style="logbook"] .popup h2, [lang="fa"][data-style="logbook"] .ex-title { font-family: 'Caveat', Vazirmatn, cursive; }
 [lang="fa"] .hd h1 { letter-spacing: 0; }
 [dir="rtl"] .daynav, [dir="rtl"] .flip-rtl { transform: scaleX(-1); } /* ‹ › arrows point the reading way */
 [dir="rtl"] [data-style="logbook"] .hd h1, [dir="rtl"][data-style="logbook"] .hd h1 { transform-origin: right bottom; transform: rotate(1.5deg); }
@@ -566,6 +567,7 @@ body.has-running #view { padding-bottom: calc(150px + env(safe-area-inset-bottom
 .site { margin-bottom: 4px; }
 table.pct { width: 100%; border-collapse: collapse; font-size: 15px; } table.pct th { text-align: start; color: var(--dim); font-weight: 600; font-size: 13.5px; padding: 6px 4px; }
 table.pct td { padding: 7px 4px; border-top: 1px solid var(--line); }
+[dir="rtl"] table.pct td.num { text-align: right; } /* under their headers */
 /* AI helpers (0.19.0): food photo + coach chat */
 .ai-photo { width: 100%; max-height: 32vh; object-fit: cover; border-radius: 16px; display: block; }
 .ai-log { display: grid; gap: 10px; margin: 12px 0; }

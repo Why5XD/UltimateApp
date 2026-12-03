@@ -291,7 +291,7 @@ function amountSheet({ food, entry, meal, date, grams, after, redraw }) {
         f.pack ? (f.recipe ? [[0.5, t('½ recipe')], [1, t('Whole recipe')]] : [[0.5, t('½ package')], [1, t('1 package')]]).map(([k, label]) => h('button', { class: 'chip on', onclick: () => { g.value = Math.round(f.pack * k); upd(); } }, t('{label} ({n} g)', { label, n: fmt(f.pack * k) }))) : null,
         [50, 100, 150, 200, 250, 500].map(v => h('button', { class: 'chip', onclick: () => { g.value = v; upd(); } }, t('{n} g', { n: v })))),
       out,
-      f.custom && !entry ? h('button', { class: 'link', onclick: () => { close(); editOwnFood(f, row => { redraw && redraw(); if (row) amountSheet({ food: row, meal, date, grams: num(g.value), after, redraw }); }); } }, t('Edit this food (name, icon, numbers, barcode) ›')) : null,
+      f.custom && !entry ? h('button', { class: 'link', onclick: () => { close(); editOwnFood(f, row => { redraw && redraw(); if (row) amountSheet({ food: row, meal, date, grams: numK(g.value), after, redraw }); }); } }, t('Edit this food (name, icon, numbers, barcode) ›')) : null,
       h('div', { class: 'row gap' },
         entry ? h('button', { class: 'btn danger', onclick: async () => { if (!await confirmBox(t('Remove {name} ({amount}) from your diary?', { name: entryName(entry) || foodName(f), amount: amountText(entry.unit === 'portion' ? entry : f, entry.grams) }), t('Remove'))) return; await db.del('foodLog', entry.id); close(); toast(t('Removed from your diary')); refresh(); } }, t('Delete')) : null,
         h('button', { class: 'btn primary grow', onclick: save }, entry ? t('Save') : t('Add'))));
@@ -305,7 +305,7 @@ async function microSheet(food, date) {
   const pills = await pillsOn(date), tot = { ...food };
   for (const [k, v] of Object.entries(pills.n)) tot[k] = (tot[k] || 0) + v;
   const line = (label, v, unit, ref, cls = 'ok') => h('div', { class: 'micro' },
-    h('div', { class: 'mrow' }, h('span', {}, label), h('b', {}, `${fmt(v, v < 10 ? 1 : 0)} ${unit}` + (ref ? ` · ${fmt(v / ref * 100)}%` : ''))),
+    h('div', { class: 'mrow' }, h('span', {}, label), h('b', { class: 'num' }, `${fmt(v, v < 10 ? 1 : 0)} ${unit}` + (ref ? ` · ${fmt(v / ref * 100)}%` : ''))),
     ref ? bar(v, ref, cls) : null);
   const vit = activeHabits().find(x => pillOf(x));
   sheet(t('Vitamins & minerals'), b => {
