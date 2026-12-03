@@ -48,6 +48,14 @@ const TOOLS = [
   }, required: ['items'] } },
 ];
 
+// search_foods tool (exported for the photo test rig, tools/ai/)
+export function searchTool(query) {
+  const r = searchFoods(String(query || ''), 8).filter(f => f.n && f.n.kcal != null);
+  return r.map(f => ({ key: f.key, name: foodName(f), english: f.niceEn || f.en, kcal_100g: Math.round(f.n.kcal), protein: f.n.protein, carbs: f.n.carbs, fat: f.n.fat,
+    ...(f.perPortion ? { per_portion: true, kcal_per_portion: Math.round(f.n.kcal) } : {}), ...(f.portion && f.portion.g ? { typical_portion: `${portionText(f.portion)} = ${f.portion.g} g` } : {}), ...(f.custom ? { own_food: true } : {}) }));
+}
+export const foodSystem = () => SYSTEM();
+
 /* ---------- photo → small JPEG (base64) ---------- */
 const MAX_SIDE = 1280; // enough detail for food, fewer tokens
 function toJpeg(src, w, hgt) {
@@ -182,11 +190,7 @@ function analyse({ img, date, meal, note }) {
     const run = async (name, input) => {
       if (ended) throw new Stop();
       if (name === 'read_skill') return (FOOD_SKILLS[input.name] || {}).text || { error: 'Unknown skill' };
-      if (name === 'search_foods') {
-        const r = searchFoods(String(input.query || ''), 8).filter(f => f.n && f.n.kcal != null);
-        return r.map(f => ({ key: f.key, name: foodName(f), english: f.niceEn || f.en, kcal_100g: Math.round(f.n.kcal), protein: f.n.protein, carbs: f.n.carbs, fat: f.n.fat,
-          ...(f.perPortion ? { per_portion: true, kcal_per_portion: Math.round(f.n.kcal) } : {}), ...(f.portion && f.portion.g ? { typical_portion: `${portionText(f.portion)} = ${f.portion.g} g` } : {}), ...(f.custom ? { own_food: true } : {}) }));
-      }
+      if (name === 'search_foods') return searchTool(input.query);
       if (name === 'ask_user') return ask(input);
       if (name === 'propose_meal') return propose(input);
       return { error: 'Unknown tool' };
