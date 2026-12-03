@@ -493,7 +493,7 @@ body.has-running #view { padding-bottom: calc(150px + env(safe-area-inset-bottom
 .htiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(70px, 1fr)); gap: 8px; }
 .htile { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 10px 4px 8px; min-width: 0; border-radius: 16px; background: var(--chip); min-height: 44px; }
 .htile:active { transform: scale(.97); }
-.htile .hname { font-size: 13.5px; font-weight: 600; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.htile .hname { font-size: 13.5px; font-weight: 600; max-width: 100%; overflow-wrap: anywhere; line-height: 1.2; } /* long names ("Vitaminer" in Logbook) wrap instead of being cut */
 .htile .hcount { font-size: 13.5px; color: var(--dim); }
 .hrow { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); }
 .hrow > * { min-width: 0; } .hrow b { overflow-wrap: anywhere; }
@@ -513,7 +513,7 @@ body.has-running #view { padding-bottom: calc(150px + env(safe-area-inset-bottom
 .hfield .seg { margin: 0; flex: 1; max-width: 320px; }
 .hfield input[type=text] { flex: 1; max-width: 230px; }
 .small-in { width: 76px !important; text-align: center; }
-.seg .small-in { width: 64px !important; min-height: 38px; border: 0; background: transparent; }
+.seg .small-in { width: 64px !important; min-height: 44px; border: 0; background: transparent; }
 .hadd { margin-top: 12px; padding: 12px; border-radius: 16px; background: var(--chip); }
 .hicons { display: flex; flex-wrap: wrap; gap: 6px; }
 .hicon { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; background: var(--card); border: 2px solid transparent; }

@@ -138,8 +138,9 @@ export function onboarding() {
       const name = h('input', { type: 'text', placeholder: t('Your name (optional)'), maxLength: 24, value: settings.name || '' });
       const sex = h('select', {}, h('option', { value: 'm' }, t('Male')), h('option', { value: 'f', selected: pf.sex === 'f' }, t('Female')));
       const age = numInput(pf.born ? String(new Date().getFullYear() - pf.born) : '', { placeholder: t('years') }), height = numInput(pf.height ? String(pf.height) : '', { placeholder: t('cm') }), weight = numInput(lastKg ? String(lastKg) : '', { placeholder: t('kg') });
-      const act = h('select', {}, [['1.2', 'Mostly sitting'], ['1.375', 'Lightly active'], ['1.55', 'Train 3–5 days a week'], ['1.725', 'Train 6–7 days a week']].map(([v, l]) => h('option', { value: v, selected: v === String(pf.act || '1.55') }, t(l))));
-      const goal = h('select', {}, [['-400', 'Lose fat'], ['0', 'Stay the same'], ['300', 'Build muscle']].map(([v, l]) => h('option', { value: v, selected: v === '0' }, t(l))));
+      const act = h('select', {}, [['1.2', 'Mostly sitting'], ['1.375', 'Lightly active'], ['1.55', 'Train 3–5 days a week'], ['1.725', 'Train 6–7 days a week'], ['1.9', 'Hard physical job + training']].map(([v, l]) => h('option', { value: v, selected: v === String(pf.act || '1.55') }, t(l))));
+      const goalOf = { lose: '-400', keep: '0', build: '300' }, pgoal = goalOf[pf.goal] || '0'; // from Tools → protein needs, if set
+      const goal = h('select', {}, [['-400', 'Lose fat'], ['0', 'Stay the same'], ['300', 'Build muscle']].map(([v, l]) => h('option', { value: v, selected: v === pgoal }, t(l))));
       const finish = async patch => { await saveSettings({ ...patch, name: name.value.trim(), onboarded: true }); close(); res(); };
       add(b,
         h('p', { class: 'lead' }, t('Track what you eat and what you lift, and watch your progress. Everything stays on this phone.')),
@@ -156,7 +157,7 @@ export function onboarding() {
           const protein = Math.round(w * 1.8), fat = Math.round(kcal * 0.25 / 9);
           const carbs = Math.max(0, Math.round((kcal - protein * 4 - fat * 9) / 4));
           if (w && w !== lastKg) db.put('weights', { date: today(), kg: w }); // an unchanged prefilled weight is not a new weigh-in
-          const profile = { ...(settings.profile || {}), sex: sex.value, born: new Date().getFullYear() - Math.round(a), height: Math.round(hgt), act: num(act.value) }; // remembered for the Tools tab (0.18.0)
+          const profile = { ...(settings.profile || {}), sex: sex.value, born: new Date().getFullYear() - Math.round(a), height: Math.round(hgt), act: num(act.value), goal: { '-400': 'lose', '0': 'keep', '300': 'build' }[goal.value] }; // remembered for the Tools tab (0.18.0)
           finish({ kcal, protein, fat, carbs, profile });
         } }, t('Get started')));
     }, { full: true, onClose: () => { if (!settings.onboarded) saveSettings({ onboarded: true }).then(res); } });

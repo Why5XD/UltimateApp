@@ -44,6 +44,7 @@ async function newItem(exId) {
   const sets = last ? last.map(s => ({ w: s.w, r: s.r, pw: s.w, pr: s.r, done: false })) : [1, 2, 3].map(() => ({ w: '', r: '', pw: '', pr: '', done: false }));
   return { exId, name: ex ? ex.name : 'Exercise', sets };
 }
+let tapLock = 0; // after Done / Start the next 450 ms of taps are ignored (the screen is redrawn under the finger)
 let starting = false; // a double tap on Start must not make two running workouts
 // rid: the routine it was started from (null = empty workout), so renaming a routine keeps its history
 async function startWorkout(name, exIds = [], rid = null) {
@@ -52,7 +53,7 @@ async function startWorkout(name, exIds = [], rid = null) {
     if ((await db.all('workouts')).some(x => !x.finished)) return refresh(); // one is already running: show it
     const w = { date: today(), start: Date.now(), name, rid, items: [], finished: false };
     for (const id of exIds) if (data.exById.has(id)) w.items.push(await newItem(id));
-    await save(w); refresh();
+    tapLock = Date.now() + 450; await save(w); refresh();
   } finally { starting = false; }
 }
 
@@ -147,7 +148,7 @@ function planLine(it, plan = false) {
 }
 // − [number] +  (tap the number to type)
 function stepper(input, step, label) {
-  const bump = d => { const v = Math.max(0, Math.round((num(input.value) + d) * 100) / 100); input.value = v ? String(v) : (d < 0 ? '0' : String(v)); input.dispatchEvent(new Event('input')); };
+  const bump = d => { if (Date.now() < tapLock) return; const v = Math.max(0, Math.round((num(input.value) + d) * 100) / 100); input.value = v ? String(v) : (d < 0 ? '0' : String(v)); input.dispatchEvent(new Event('input')); };
   return h('div', { class: 'stepper' },
     h('button', { class: 'pm', 'aria-label': t('{label} minus {step}', { label, step: fmt(step, 1) }), onclick: () => bump(-step) }, '−'),
     h('label', { class: 'numbox' }, input, h('span', {}, label)),
@@ -191,6 +192,7 @@ function activeView(root, w) {
     reps.addEventListener('input', () => { s.r = reps.value; save(w); label(); pillNow(); });
     label();
     doneBtn.onclick = async () => {
+      if (Date.now() < tapLock) return; tapLock = Date.now() + 450; // a double tap must not also hit the next card drawn under the finger
       const ck = checkSet(kg.value, reps.value);
       if (ck.err) return toast(ck.err, 'warn');
       s.w = ck.w; s.r = ck.r; s.done = true;
@@ -309,7 +311,7 @@ async function finishNow(w) {
   w.kcal = workoutBurn(w, await currentWeight()); w.bonus = bonusOf(w.kcal);
   await save(w);
   const mins = Math.max(1, Math.round((w.end - w.start) / 60000));
-  const summary = tn(sets, '{name} · {n} set · {kg} kg lifted · {mins} min', '{name} · {n} sets · {kg} kg lifted · {mins} min', { name: wName(w), kg: fmt(volume), mins });
+  const summary = tn(sets, '{name} · {n} set · {kg} kg lifted · {mins} min', '{name} · {n} sets · {kg} kg lifted · {mins} min', { name: '\u2068' + wName(w) + '\u2069', kg: fmt(volume), mins });
   celebrate({ sport: 'gym', kcal: w.kcal, bonus: w.bonus, date: w.date,
     label: prs.length ? t('{summary} · ★ new best: {names}', { summary, names: prs.map(p => exOf(p).name).join(sep()) }) : summary });
   refresh();
