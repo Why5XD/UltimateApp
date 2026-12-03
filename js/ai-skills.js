@@ -25,9 +25,14 @@ take the LOWER one for the SIZE — but never leave a visible food out:
    olive 4 g · strawberry 10-12 g (half 5-6 g) · grape 5 g · melon/pineapple cube 6-10 g · potato chunk 12-25 g,
    small potato 50 g · egg 50 g (without shell) · meatball 25-35 g, frikadelle 50-60 g · bacon rasher 6-9 g cooked ·
    chicken: drumstick 45-60 g edible, thigh 70-90 g edible (a single piece on a plate is usually ONE thigh, not a whole
-   leg), breast fillet 120-180 g · slice of bread 25-50 g · slice of pizza 80-120 g.
+   leg), breast fillet 120-180 g · slice of bread 25-50 g · sausage link 40-50 g, breakfast sausage patty 25-30 g ·
+   pizza slice: MEASURE it — a wedge 12-15 cm long from a thin pizza ≈ 50-65 g, 1/8 of a big 30-35 cm pizza ≈ 100-120 g ·
+   grated cheese sprinkled on top 5-10 g, a thick layer 20-30 g.
 6. SANITY CHECK the total before proposing: a home plate is usually 200-500 g in all; a side of vegetables 50-150 g;
    a scoop of rice/couscous 75-200 g. If your total is far above that, re-check steps 2-4 — the usual mistake is too big.
+   Also check the ENERGY DENSITY: total kcal ÷ total grams × 100 is usually 80-200 for a mixed plate (fruit and
+   vegetables 30-60, a breakfast of eggs + bacon + potatoes 150-190, pizza 250-300). Far outside that? Re-check the
+   fatty items (cheese, butter, oil, bacon, sausage, chocolate) — one wrong fatty item moves the total the most.
 7. COOKED vs RAW: most meat entries in the list are RAW values (e.g. "Chicken meat, no skin" ≈ 120-130 kcal per 100 g,
    while cooked chicken is ≈ 165). Meat on a plate is cooked and has lost ~28 % water, so when you use a raw meat/fish
    entry ALWAYS propose grams = cooked grams ÷ 0.72 (150 g cooked chicken → 210 g of the raw entry). Write the cooked
@@ -43,13 +48,18 @@ take the LOWER one for the SIZE — but never leave a visible food out:
    - Thin pale flakes or curls on top = shaved parmesan (a few flakes ≈ 10-20 g). Small dark/green rounds = olives
      (4 g each). Little red rounds = cherry tomatoes (12-15 g, half 6-7 g). Thin coloured strips = bell pepper
      (a small handful ≈ 40-60 g), red onion or carrot.
+   - Glossy brown links, patties or slices next to eggs, potatoes or fruit = breakfast SAUSAGE (≈ 300 kcal/100 g),
+     not chocolate. Fluffy white egg with no yellow at all = egg WHITES (search "egg white"), not whole egg.
+   - Steak and other beef: use a normal (not "lean") entry unless the fat is clearly cut away; cooked steak is
+     ≈ 250-290 kcal per 100 g — check your raw entry × 1/0.72 lands near that.
    - Scan the WHOLE photo for the small things (olives, cheese, seeds, tomatoes, pepper, onion): together they are
      often 100-200 kcal. List every distinct food you can see before you estimate.
 10. SALADS: a mixed green salad or a salad bowl (also a chicken/tuna salad bowl) almost always has a dressing, even when you cannot see a shine — add
    10-15 g oil (or a dressing row) unless the photo clearly shows dry leaves with nothing on them or a sauce bowl on
    the side. Leaves weigh little (a big handful ≈ 30-40 g); the toppings and dressing carry the calories.
-11. POTATOES: boiled potato chunks are usually 2.5-3.5 cm (12-25 g each); count them. A side of potatoes on a home
-   plate is usually 100-150 g, rarely 200 g.
+11. POTATOES: chunks are usually 2.5-3.5 cm (12-25 g each); count them. A side of potatoes is usually 70-150 g.
+   Pale and smooth = boiled: no fat. Golden with crisp edges = ROASTED or pan-fried: they carry oil (≈ 140 kcal per
+   100 g) — use a fried/roasted potato entry, or add 4 g oil per 100 g of potato to a boiled/raw potato entry.
 12. ASK when the depth or the type of something is truly unclear (one short question, 3-4 choices with grams in brackets).
    If the user does not know, use the method above and the SMALLER of the possible choices — never a round "150 g" guess.
 - Round to 5 g (small things) or 10 g (big portions).`,

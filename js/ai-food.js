@@ -24,7 +24,10 @@ How to work:
 4. Search the food list (search_foods) for every item you see. Use only keys that search_foods returned.
 5. If you are not sure WHAT something is or HOW MUCH there is, ask the user with ask_user: short, one question at a time,
    with 2-5 choices when possible. At most 3 questions in total. Do not ask about things you can see clearly.
-6. Call propose_meal with all the items. If the user then asks for changes, adjust and call propose_meal again.
+6. Call propose_meal with all the items and a dish_name: a short, natural name for the whole plate as a person would say
+   it, in the user's language (e.g. "Chicken salad with parmesan", "Ghormeh sabzi with rice", "Scrambled eggs with
+   bacon"). The foods are saved together under that name. If the user then asks for changes, adjust and call
+   propose_meal again.
 
 Rules:
 - ${langRule()}
@@ -46,8 +49,9 @@ const TOOLS = [
       name: { type: 'string', description: 'Only for an estimate item (no food_key): what it is.' },
       estimate_per_100g: { type: 'object', description: 'Only when nothing in the food list fits: your own values per 100 g.', properties: { kcal: { type: 'number' }, protein: { type: 'number' }, carbs: { type: 'number' }, fat: { type: 'number' } }, required: ['kcal'] },
     } } },
+    dish_name: { type: 'string', description: "Short natural name for the whole plate, in the user's language (2-6 words), e.g. \"Chicken salad with parmesan\"." },
     note: { type: 'string', description: 'One short sentence for the user (optional).' },
-  }, required: ['items'] } },
+  }, required: ['items', 'dish_name'] } },
 ];
 
 // search_foods tool (exported for the photo test rig, tools/ai/)
@@ -163,26 +167,28 @@ function analyse({ img, date, meal, note }) {
           h('div', { class: 'row ai-amt' }, inp, h('span', { class: 'muted' }, r.pp ? (portionText(r.f.portion) || t('portions')) : t('grams')), h('span', { class: 'grow' }), kc));
         return row;
       });
+      // the AI's name for the whole plate (changeable): 2+ foods are saved as ONE dish under it (tap it later to see the parts)
+      const dishIn = h('input', { type: 'text', maxLength: 60, value: String(input.dish_name || '').trim().slice(0, 60), placeholder: t('Name of the dish'), 'aria-label': t('Name of the dish') });
       const fix = h('input', { type: 'text', maxLength: 200, placeholder: t('e.g. "the rice was half that" or "it was chicken, not fish"'), 'aria-label': t('What is wrong?') });
       let acted = false;
       const accept = async () => {
         if (acted) return; const keep = rows.filter(r => !r.gone && r.amount > 0); if (!keep.length) return toast(t('Nothing left to add.'), 'warn');
         acted = true; ended = true;
-        const ids = [];
+        const ids = [], dishName = dishIn.value.trim() || t('Meal from a photo'), dish = keep.length > 1 ? { dish: Date.now(), dishName } : {};
         for (const r of keep) {
           const e = r.f
-            ? { date, meal, foodKey: r.f.key, name: foodName(r.f), grams: r.pp ? Math.round(r.amount * 100) : r.amount, n: r.f.n, ...(r.pp ? { unit: 'portion' } : {}), ai: true }
-            : { date, meal, foodKey: 'q:quick', name: r.est.name, grams: 100, unit: 'quick', n: Object.fromEntries(Object.entries(r.est.n).map(([k, v]) => [k, Math.round(v * r.amount / 100 * 10) / 10])), ai: true };
+            ? { date, meal, foodKey: r.f.key, name: foodName(r.f), grams: r.pp ? Math.round(r.amount * 100) : r.amount, n: r.f.n, ...(r.pp ? { unit: 'portion' } : {}), ai: true, ...dish }
+            : { date, meal, foodKey: 'q:quick', name: r.est.name, grams: 100, unit: 'quick', n: Object.fromEntries(Object.entries(r.est.n).map(([k, v]) => [k, Math.round(v * r.amount / 100 * 10) / 10])), ai: true, ...dish };
           ids.push(await db.put('foodLog', e));
         }
         messages = []; ctl.abort(); close();
-        undoToast(tn(keep.length, 'Added {n} food to {meal}', 'Added {n} foods to {meal}', { meal: tl(meal) }), ids); refresh();
+        undoToast(keep.length > 1 ? t('Added "{name}" to {meal}', { name: dishName, meal: tl(meal) }) : tn(1, 'Added {n} food to {meal}', 'Added {n} foods to {meal}', { meal: tl(meal) }), ids); refresh();
         rej(new Stop());
       };
       const change = () => { const v = fix.value.trim(); if (!v || acted) return; acted = true; card.querySelectorAll('button, input').forEach(x => (x.disabled = true)); say('me', v); setStatus(t('Thinking…'));
         res(`The user wants changes: ${v}. Current amounts on screen: ${rows.filter(r => !r.gone).map(r => `${r.f ? r.f.key : r.est.name} = ${r.amount}${r.pp ? ' portions' : ' g'}`).join(', ')}. Propose again.`); };
       fix.addEventListener('keydown', e => { if (e.key === 'Enter') change(); });
-      const card = say('ai proposal', input.note ? h('p', {}, String(input.note)) : null, list, tot,
+      const card = say('ai proposal', field(t('Name of the dish'), dishIn), input.note ? h('p', {}, String(input.note)) : null, list, tot,
         h('button', { class: 'btn primary block', onclick: accept }, t('Add to {meal}', { meal: tl(meal) })),
         h('div', { class: 'row gap' }, fix, h('button', { class: 'btn ghost', onclick: change }, t('Send'))),
         h('button', { class: 'link', onclick: restart }, t('Wrong? Take a new photo ›')));

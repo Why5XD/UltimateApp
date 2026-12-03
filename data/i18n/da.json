@@ -1302,5 +1302,14 @@
  "📷 Take photo": "📷 Tag billede",
  "🔥 Add {kcal} kcal burned": "🔥 Tilføj {kcal} kcal forbrændt",
  "🔦 Light off": "🔦 Sluk lys",
- "🔦 Light on": "🔦 Tænd lys"
+ "🔦 Light on": "🔦 Tænd lys",
+ "Meal from a photo": "Måltid fra et foto",
+ "Name of the dish": "Rettens navn",
+ "Name saved": "Navnet er gemt",
+ "Remove \"{name}\" ({n} food, {kcal} kcal) from your diary?": "Fjern \"{name}\" ({n} madvare, {kcal} kcal) fra din dagbog?",
+ "Remove \"{name}\" ({n} foods, {kcal} kcal) from your diary?": "Fjern \"{name}\" ({n} madvarer, {kcal} kcal) fra din dagbog?",
+ "Split into separate foods": "Del op i enkelte madvarer",
+ "Tap a food to change its amount or remove it.": "Tryk på en madvare for at ændre mængden eller fjerne den.",
+ "The foods are now separate lines.": "Madvarerne står nu hver for sig.",
+ "What it is made of": "Det består af"
 }

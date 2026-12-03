@@ -1302,5 +1302,14 @@
  "📷 Take photo": "📷 گرفتن عکس",
  "🔥 Add {kcal} kcal burned": "🔥 افزودن {kcal} kcal سوزانده‌شده",
  "🔦 Light off": "🔦 خاموش کردن چراغ",
- "🔦 Light on": "🔦 روشن کردن چراغ"
+ "🔦 Light on": "🔦 روشن کردن چراغ",
+ "Meal from a photo": "وعده از روی عکس",
+ "Name of the dish": "نام غذا",
+ "Name saved": "نام ذخیره شد",
+ "Remove \"{name}\" ({n} food, {kcal} kcal) from your diary?": "«{name}» ({n} غذا، {kcal} kcal) از دفتر روزانه برداشته شود؟",
+ "Remove \"{name}\" ({n} foods, {kcal} kcal) from your diary?": "«{name}» ({n} غذا، {kcal} kcal) از دفتر روزانه برداشته شود؟",
+ "Split into separate foods": "جدا کردن به غذاهای جداگانه",
+ "Tap a food to change its amount or remove it.": "روی هر غذا بزنید تا مقدارش را عوض کنید یا آن را بردارید.",
+ "The foods are now separate lines.": "غذاها حالا جدا جدا نوشته شده‌اند.",
+ "What it is made of": "از چه چیزهایی درست شده"
 }
