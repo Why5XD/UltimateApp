@@ -255,9 +255,10 @@ async function heartSheet() {
     const p = prof(), restIn = numInput(p.rhr || '', { inputMode: 'numeric', placeholder: '60', 'aria-label': t('Resting pulse') });
     const distIn = numInput('', { inputMode: 'numeric', placeholder: 'm', 'aria-label': t('Distance in 12 minutes (m)') });
     const zones = res(), vo2 = res();
+    let warned = ''; // warn once per typed value, not on every key in the distance box
     const calc = async () => {
       const who = await need(zones, { weight: false, height: false }); if (!who) return;
-      if (restIn.value.trim() && n(restIn, 30, 120) == null) toast(t('Resting pulse: a number from 30 to 120. Using 60 for now.'), 'warn');
+      if (restIn.value.trim() && n(restIn, 30, 120) == null && restIn.value !== warned && (warned = restIn.value)) toast(t('Resting pulse: a number from 30 to 120. Using 60 for now.'), 'warn');
       const rest = n(restIn, 30, 120) || 60, max = 208 - 0.7 * who.age, hrr = max - rest;
       if (n(restIn, 30, 120)) saveSettings({ profile: { ...prof(), rhr: n(restIn, 30, 120) } });
       zones.replaceChildren(h('p', { class: 'muted small' }, t('Max pulse ≈ {max} (Tanaka: 208 − 0.7 × age). Zones use your heart-rate reserve (Karvonen).', { max: fmt(Math.round(max)) })),
@@ -297,7 +298,7 @@ async function needsSheet() {
           const carbs = Math.round(left / 4);
           await saveSettings({ protein: pg, carbs }); toast(t('Protein goal set to {g} g (carbs adjusted, calories the same).', { g: pg })); calc(); refresh(); } }, t('Use {g} g as my protein goal', { g: pg })),
         big(t('{l} L', { l: fmt(ml / 1000, 1) }), t('water a day'), tn(glasses, 'about {n} glass of {ml} ml', 'about {n} glasses of {ml} ml', { ml: water.ml || 250 }) + ' · ' + t('35 ml per kg + 0.5 L per hour of training, food water not counted')),
-        h('button', { class: 'btn ghost block', onclick: async () => {
+        glasses > 50 ? null : h('button', { class: 'btn ghost block', onclick: async () => { // the water goal allows 1-50 glasses
           const hs = (settings.habits || []).map(x => (x.id === 'water' ? { ...x, on: true, goal: glasses } : x));
           await saveSettings({ habits: hs, habitsSetUp: true }); toast(t('Water goal set to {n} glasses.', { n: glasses })); refresh(); } }, t('Use {n} glasses as my water goal', { n: glasses })));
     };
@@ -345,9 +346,10 @@ async function recipeSheet() {
       for (const k of keys) if (items.every(x => x.f.n && x.f.n[k] != null)) tot[k] = items.reduce((a, x) => a + x.f.n[k] * x.g / 100, 0); // missing in one ingredient = no data
       return { raw, tot };
     };
+    let rmLock = 0;
     const draw = () => {
       list.replaceChildren(...items.map((x, i) => h('div', { class: 'row' }, h('div', { class: 'grow' }, h('div', { class: 'nm' }, foodName(x.f)), h('div', { class: 'muted small' }, t('{g} g · {kcal} kcal', { g: fmt(x.g), kcal: fmt(Math.round((x.f.n.kcal || 0) * x.g / 100)) }))),
-        h('button', { class: 'round small', 'aria-label': t('Remove {name}', { name: foodName(x.f) }), onclick: () => { items.splice(i, 1); draw(); } }, '✕'))));
+        h('button', { class: 'round small', 'aria-label': t('Remove {name}', { name: foodName(x.f) }), onclick: () => { if (Date.now() < rmLock) return; rmLock = Date.now() + 400; items.splice(i, 1); draw(); } }, '✕')))); // a double tap must not remove the next row too
       const { raw, tot } = totals(), ck = n(cooked, 10, 50000) || raw;
       if (!items.length) return out.replaceChildren(h('p', { class: 'muted small' }, t('Add every ingredient with its RAW weight (before cooking). Then weigh the finished pot without the pot: water that cooks away or soaks in changes the weight, and that is what makes the per-100-g numbers right.')));
       out.replaceChildren(h('div', { class: 'preview' }, ...[['kcal', t('kcal')], ['protein', t('Protein')], ['carbs', t('Carbs')], ['fat', t('Fat')]].map(([k, l]) => h('div', {}, h('b', {}, tot[k] == null ? '–' : fmt(tot[k] / ck * 100, k === 'kcal' ? 0 : 1)), h('small', {}, l)))),

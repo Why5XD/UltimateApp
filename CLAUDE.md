@@ -245,6 +245,64 @@ phone's data is tied to the web address and database name, so never rename those
   coach/celebration/earned signs use `signed()`. Celebration pop-up wraps long names. "Work out my goals" starts from
   settings.profile + last weigh-in and merges into the profile (rhr/goal/trainMin kept; unchanged weight not re-logged).
   Empty-workout name translated on the Progress day sheet + Food earned sheet (`wName`).
+- **AI helpers, 0.19.0 (owner: "take a picture of it, it analyzes it, if it doesn't know it asks you some questions" + "a coach
+  that you can talk to"; "only talk to you in the language your app is in"; "not that strong of a memory... accept → memory
+  wiped"):** the app calls the Claude API from the phone with the OWNER'S OWN API key (paid from the API credit of the account
+  linked to the owner's Claude plan — owner showed $100/month API credit; a Sonnet photo ≈ 1 US cent (an earlier "0.03 cents" was 10× too low and was corrected to the owner), a coach talk ≈ 10-40 cents; 3 people × 8 photos + 1 coach talk a day ≈ $25-85/month — advise a spend limit). Key ONLY in localStorage
+  `lifestyle.aiKey` (never IndexedDB/settings/backups/code; Settings → AI helpers: set up / change / remove, usage estimate this
+  month in localStorage `lifestyle.aiUsage`). Official SDK `@anthropic-ai/sdk` 1.16.0 (Apache-2.0) bundled ONCE with esbuild into
+  `js/lib/anthropic-sdk.mjs` (`tools/ai/build-sdk.sh`; 433 KB / 100 KB gz), loaded lazily (`dangerouslyAllowBrowser`); it sends the
+  key as `Authorization: Bearer` with API version 2026-10-21. `js/ai.js`: key, client, `runLoop` (manual tool loop: all tool
+  results of a turn in ONE user message, `pause_turn`, refusal → `Refused`, `Stop` ends on purpose, max 24 steps, top-level
+  `cache_control`, `output_config.effort`), typed-error messages, `renderReply` (escaped; **bold** + "- " lists only),
+  `aiKeySheet` (checks the key with `models.retrieve`). `js/ai-skills.js` = the "skills" the models read with `read_skill`
+  (food guides: food_list, portion_sizes, persian_dishes, danish_dishes — about FOOD, not language; coach: principles, training, app, safety).
+  - 📷 Food photo (`js/ai-food.js`, **claude-sonnet-5-5** since the owner's pick in 0.19.0, was Haiku; `PRICES` in ai.js per model): Food card "📷 Photo" + 📷 next to Scan in Add food. Live camera
+    (getUserMedia, like the scanner — the Android app's file chooser can't open the camera) or gallery; resized to ≤ 1280 px
+    JPEG. Tools: read_skill, search_foods (app search → key, name in UI language, kcal/macros per 100 g, typical portion,
+    per_portion), ask_user (question + ≤ 6 choice chips + typed answer), propose_meal (food_key + grams / portions, or an
+    "estimate" item with own per-100 g values when nothing fits). Proposal = editable rows (name line, amount + kcal line) +
+    kcal/protein/carbs/fat boxes; Accept logs normal foodLog rows (`ai: true`; DB nutrients incl. vitamins; estimates as quick
+    add) with Undo; "Send" a correction → the model proposes again; "Wrong? Take a new photo" restarts. Memory = the sheet:
+    accept / new photo / close wipes the messages.
+  - 💬 Coach chat (`js/ai-coach.js`, **claude-opus-5-5**, effort medium, streamed, server-side refusal fallback
+    `fallbacks: "default"` + beta `server-side-fallback-2026-07-01`, retried without it if the API refuses that option):
+    Progress coach card "💬 Talk to your coach". READ-ONLY tools: get_food_days, get_day_foods, get_weights (+ fitLine trend),
+    get_training (workouts with best sets, activities), get_body (profile, bodyLog) — ranges max 92 days — plus read_skill.
+    The first question carries an "[App data snapshot]" (today, goals, eaten today, last weight + 4-week trend, coach pace,
+    measured burn). Starter chips; "New chat"; closing the sheet forgets everything.
+  - Language: system prompts say "Always write to the user in <app language>" (Persian: everyday Iranian Persian, شما form).
+  - Test t46 (fake API via page routes: key refused/saved/not in backup, Haiku + JPEG image, language rule, tool results in one
+    message, ask → propose → accept logs rows with DB nutrients and makes no further call, coach streaming + tool, fallback opt-in
+    and retry, chat forgotten on close). Not tested against the real API from the cloud session (would mean storing the owner's
+    key in the shared environment): the owner tests on the phone.
+  - Photo accuracy test (owner: "find concrete food pictures... what the grams are... run a sub agent with the skills... improve
+    it"): 10 overhead photos from Nutrition5k (Google, CC BY 4.0, every ingredient weighed) in scratchpad `n5k/` (NOT kept
+    between sessions; re-download from the Nutrition5k bucket if needed). `rig.js` serves the app's REAL system prompt, skills,
+    search and a scorer on :8799 (restart it after editing ai-skills.js); Haiku subagents play the in-app AI (`brief.md`,
+    ask_user always answered "I don't know"); `score.py r5-` = kcal error per photo (PASS ≤ 20 %, CLOSE ≤ 35 %). Results:
+    round 1 mostly +40-110 % (sizes too big, oil added) → METHOD guide (scale → footprint × height × density, measured piece
+    sizes, take the lower size) → lookalikes (chicken vs tofu vs feta, parmesan flakes, olives), salads carry 10-15 g dressing,
+    raw meat entries need cooked ÷ 0.72, "user doesn't know" = smaller choice → latest run of each photo: 6 PASS, 3 CLOSE,
+    1 MISS (run-to-run spread ≈ ±20 %). Known weak spot: white chicken cubes read as tofu when nobody answers the question.
+    Sonnet rounds (30 photos: Nutrition5k 1-30, truth in `truth/`; `cmp.py` compares runs): "user says I don't know" 25 % average
+    kcal error (14 of 30 within 20 %); with a user who KNOWS WHAT they ate but no amounts (rig `/answer?photo=N`, `brief-k.md`)
+    21.4 % (17 within 20 %, 5 over 35 %). Guide rules added: measured pizza wedge (area × 0.65-0.85), fish ÷ 0.85, thick meat
+    pieces (length × width × thickness), bacon 6-9 g a rasher. Remaining error = size/depth from one photo, errors both ways
+    (steak too light, chicken thigh too heavy) and ±20 % run-to-run: further guide tweaks stopped there (plateau). Nutrition5k
+    cafeteria pizza ≈ 266 kcal/100 g vs pizzeria 318 (not a bug).
+  - Photo dish (0.19.0): propose_meal has `dish_name`; Accept logs the parts with shared `dish` id + `dishName` → ONE diary row
+    `.dish-row` (tap = dish sheet: rename, parts, split, delete asks); copy yesterday gives a new dish id. Test t48.
+- **Bug hunt 0.19.0 (2 hunters):** a tap inside a sheet in its first 350 ms is ignored (capture handler on the sheet wrap:
+  the 2nd tap of a double tap logged Recent foods / copied yesterday / switched tool options); own recipes keep `recipe` in
+  customFoodRow (½ recipe chips); Vitamins & minerals amounts `.num` (Persian order); food + shop search read Persian digits
+  (normDigits on the query and on Persian names); Add food tabs: WHOLE words, never hyphenated (owner: "just give it the full word and
+  make it dragged out"): `white-space: nowrap`, clamp(13.5px, 3.8vw, 16px), the `.tabs` row scrolls sideways when too narrow (320 px Danish); `.x` flex none (44 px with long titles); Persian Logbook `.tag`/`h3`/`.popup h2`/`.ex-title` in
+  Vazirmatn; ring label wraps (max 76 px); habit rows wrap on narrow phones; "Edit this food" keeps 1,200 g (numK); recipe ✕
+  double tap guard; Tools water button hidden above 50 glasses; heart-rate resting-pulse warning once per value; 1RM % table
+  numbers under their headers in Persian; shop data p+c+f > 100.5 g dropped (22,786) + names trimmed after the 80-char cut.
+  Train/shell: "Done" and steppers have a 450 ms tap lock, Start workout too; onboarding keeps the profile goal + "Hard
+  physical job + training" (1.9); celebration names isolated (FSI…PDI); Persian number+unit uses a no-break space. Test t47.
 - **Calorie coach + weekly report, 0.14.0 (`js/coach.js`):** real burn = average intake on fully logged days (≥ 800 kcal)
   over the last 21 days − best-fit weight slope (least squares through the window's weigh-ins, `fitLine`) × 7700 kcal/kg;
   needs ≥ 10 logged days + ≥ 3 weigh-ins spanning ≥ 10 days (else a "learning" card says what is missing). Clamped
@@ -421,7 +479,7 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.18.1)
+## The app (version 0.19.0)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.
@@ -434,6 +492,7 @@ Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `js/scan.js` — barcode scanner, Open Food Facts lookup, own-food form, icon picker.
 - `js/native.js` — bridge to the Android app (`window.LifeStyleNative`); does nothing in a normal browser.
 - `js/habits.js` — water & supplements tracker (pixel art, Progress tiles, Food card, setup sheet, widget taps).
+- `js/ai.js`, `js/ai-food.js`, `js/ai-coach.js`, `js/ai-skills.js` — AI helpers (Claude API with the owner's key), see "AI helpers, 0.19.0".
 
 ### Android app + home-screen widgets (since 0.7.0)
 PWAs cannot have Android widgets, so `android/` is a tiny native app (package `io.github.why5xd.lifestyle`):

@@ -116,13 +116,15 @@ export function forecastLine(weights, goalKg) {
 }
 
 /* ---------- coach card on Progress ---------- */
+// 💬 the AI coach you can talk to (0.19.0; loaded only when tapped)
+const talk = () => h('button', { class: 'btn soft block coach-talk', onclick: () => import('./ai-coach.js').then(m => m.coachChat()) }, t('💬 Talk to your coach'));
 export async function coachCard() {
   const c = coachSettings(), mon = mondayOf(today());
   const est = await estimateBurn();
   if (!est.ready) {
     return card(t('Calorie coach'), t('learning'), h('p', { class: 'muted' }, t('The coach learns how much you really burn from your food log and your weight trend. To start: {need} (over about 3 weeks).', { need: est.need }) + ' ' +
         t('So far: {days}, {weighins}.', { days: tn(est.days, '{n} fully logged day', '{n} fully logged days'), weighins: tn(est.weighins, '{n} weigh-in', '{n} weigh-ins') })),
-      h('button', { class: 'link small', onclick: () => coachSheet() }, t('Pace and goal weight ›')));
+      h('button', { class: 'link small', onclick: () => coachSheet() }, t('Pace and goal weight ›')), talk());
   }
   const weights = await db.all('weights'), kg = weights.length ? [...weights].sort((a, b) => a.date.localeCompare(b.date)).pop().kg : 0;
   const goal = goalFor(est, c.pace, kg), diff = goal - settings.kcal;
@@ -137,7 +139,7 @@ export async function coachCard() {
   if (!due) {
     return card(t('Calorie coach'), t('real burn ≈ {burn}', { burn: fmt(est.burn) }), h('p', {}, Math.abs(diff) < 50 ? t('Your goal of {kcal} kcal fits: {pace}.', { kcal: fmt(settings.kcal), pace: paceText }) : t('For {pace}: {goal} kcal a day (you use {kcal}).', { pace: paceText, goal: fmt(goal), kcal: fmt(settings.kcal) })), explain,
       h('div', { class: 'row gap' }, Math.abs(diff) >= 50 ? h('button', { class: 'btn soft', onclick: () => useGoal(goal) }, t('Use {kcal}', { kcal: fmt(goal) })) : null,
-        h('button', { class: 'link small', onclick: () => coachSheet() }, t('Pace and goal weight ›'))));
+        h('button', { class: 'link small', onclick: () => coachSheet() }, t('Pace and goal weight ›'))), talk());
   }
   return h('section', { class: 'card coach-due' },
     h('div', { class: 'lbl' }, h('span', {}, t('Weekly check-in')), h('small', {}, t('calorie coach'))),
@@ -146,7 +148,7 @@ export async function coachCard() {
     h('div', { class: 'row gap' },
       h('button', { class: 'btn primary grow', onclick: () => useGoal(goal) }, t('Use {kcal}', { kcal: fmt(goal) })),
       h('button', { class: 'btn ghost', onclick: async () => { await saveCoach({ checked: mon, burn: est.burn }); toast(t('Kept {kcal} kcal. The coach asks again next week.', { kcal: fmt(settings.kcal) })); refresh(); } }, t('Keep {kcal}', { kcal: fmt(settings.kcal) }))),
-    h('button', { class: 'link small', onclick: () => coachSheet() }, t('Pace and goal weight ›')));
+    h('button', { class: 'link small', onclick: () => coachSheet() }, t('Pace and goal weight ›')), talk());
 }
 async function useGoal(kcal) {
   const est = await estimateBurn();

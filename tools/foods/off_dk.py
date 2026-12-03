@@ -88,7 +88,7 @@ def num(v):
 def clean_name(s):
     s = html.unescape(html.unescape(s or ''))  # OFF has double-escaped names ("hot &amp;amp; spicy")
     s = re.sub(r'\s+', ' ', s.strip())
-    return s[:80]
+    return s[:80].strip()
 
 
 def keep(p):
@@ -116,7 +116,7 @@ def keep(p):
         pr, cb, ft = pr or 0, cb or 0, ft or 0
         calc = 4 * pr + 4 * cb + 9 * ft + 2 * fi + 7 * al * 0.789
         tries = [k for k in tries if abs(calc - k) <= max(5, 0.08 * k)]
-    if max(pr, cb, ft) > 100 or pr + cb + ft > 105: return None
+    if max(pr, cb, ft) > 100 or pr + cb + ft > 100.5: return None  # more than 100 g in 100 g: a typo (0.19.0; was 105)
     calc = 4 * pr + 4 * cb + 9 * ft + 2 * fi + 7 * al * 0.789
     # tolerance: 25 % (fibre/polyol rules differ between labels), but at least 15 kcal — 40 let wrong low-kcal labels through
     # (a drinking yoghurt typed as 22 kcal whose macros and kJ say 55)

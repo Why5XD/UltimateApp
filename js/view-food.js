@@ -55,7 +55,8 @@ export async function foodView(root) {
         h('span', {}, t('Goal') + ' ', h('b', { class: 'num' }, fmt(goal)))),
       h('div', { class: 'row gap' },
         h('button', { class: 'btn primary grow', onclick: () => searchSheet(startMeal, date) }, t('+ Add food')),
-        h('button', { class: 'btn ghost', 'aria-label': t('Scan a barcode'), onclick: async () => { const f = await scanFood(); if (f) amountSheet({ food: f, meal: startMeal, date }); refresh(); } }, t('Scan'))),
+        h('button', { class: 'btn ghost', 'aria-label': t('Scan a barcode'), onclick: async () => { const f = await scanFood(); if (f) amountSheet({ food: f, meal: startMeal, date }); refresh(); } }, t('Scan')),
+        h('button', { class: 'btn ghost', 'aria-label': t('Photo of your food (AI)'), onclick: () => import('./ai-food.js').then(m => m.photoFood({ date, meal: startMeal })) }, t('📷 Photo'))),
       h('button', { class: 'link small', onclick: () => microSheet(tot, date) }, pills.taken.length ? t('Vitamins & minerals · incl. {names} ›', { names: pills.taken.map(p => p.name.replace(/^Solaray /, '')).join(sep()) }) : t('Vitamins & minerals ›'))),
     habits,
     MEALS.map(meal => {
@@ -64,7 +65,8 @@ export async function foodView(root) {
       return h('section', { class: 'card meal' },
         h('div', { class: 'lbl' }, h('span', {}, t(meal)), h('small', { class: 'num' }, list.length ? t('{n} kcal', { n: fmt(kc) }) : ''),
           h('button', { class: 'round add-meal', 'aria-label': t('Add food to {meal}', { meal: tl(meal) }), onclick: () => searchSheet(meal, date) }, '+')),
-        list.length ? list.map(e => {
+        list.length ? dishGroups(list).map(e => {
+          if (e.parts) return dishRow(e, meal, date); // a photo meal: one line, tap = its parts
           const n = entryNutrients(e);
           return h('button', { class: 'row tap', onclick: () => (e.unit === 'quick' ? quickAddSheet({ entry: e }) : amountSheet({ entry: e })) },
             icon(data.foodByKey.get(e.foodKey) || { en: e.name, group: '' }),
@@ -75,6 +77,56 @@ export async function foodView(root) {
         !list.length && yest[meal].length ? copyBtn(yest[meal], date, meal, 'link small') : null,
         list.length > 1 ? h('button', { class: 'link small', onclick: () => saveMealSheet(list, meal) }, t('★ Save as my meal')) : null);
     }));
+}
+
+/* ---------- dishes (0.19.0): a photo meal is saved as one line; the parts stay real diary rows ---------- */
+// rows that share a `dish` id (2+ of them) become one { dish, name, parts } item, in the place of its first row
+function dishGroups(list) {
+  const count = new Map(); for (const e of list) if (e.dish) count.set(e.dish, (count.get(e.dish) || 0) + 1);
+  const out = [], seen = new Map();
+  for (const e of list) {
+    if (!e.dish || count.get(e.dish) < 2) { out.push(e); continue; }
+    if (!seen.has(e.dish)) { const g = { dish: e.dish, name: e.dishName || t('Meal from a photo'), parts: [] }; seen.set(e.dish, g); out.push(g); }
+    seen.get(e.dish).parts.push(e);
+  }
+  return out;
+}
+function dishRow(g, meal, date) {
+  const n = sumNutrients(g.parts);
+  return h('button', { class: 'row tap dish-row', onclick: () => dishSheet(g, meal, date) },
+    h('span', { class: 'px ph dish' }, '🍽'),
+    h('div', { class: 'grow' }, h('div', { class: 'nm' }, g.name),
+      h('div', { class: 'muted small' }, [tn(g.parts.length, '{n} food', '{n} foods'), n.protein == null ? '' : t('protein {n} g', { n: fmt(n.protein) })].filter(Boolean).join(' · '))),
+    h('b', { class: 'num kc' }, fmt(n.kcal || 0), h('small', { class: 'muted' }, ' ' + t('kcal'))));
+}
+function dishSheet(g, meal, date) {
+  const tot = sumNutrients(g.parts);
+  sheet(g.name, (b, close) => {
+    let busy = false;
+    const nm = h('input', { type: 'text', value: g.name, maxLength: 60, 'aria-label': t('Name of the dish') });
+    nm.addEventListener('change', async () => { const v = nm.value.trim(); if (!v) return; for (const e of g.parts) { e.dishName = v; await db.put('foodLog', e); } g.name = v; toast(t('Name saved')); refresh(); });
+    const once = fn => async () => { if (busy) return; busy = true; try { await fn(); } finally { busy = false; } };
+    add(b,
+      h('div', { class: 'preview' }, ...[['kcal', t('kcal')], ['protein', t('Protein')], ['carbs', t('Carbs')], ['fat', t('Fat')]].map(([k, l]) => h('div', {}, h('b', {}, tot[k] == null ? '–' : fmt(tot[k])), h('small', {}, k === 'kcal' ? l : l + ' (' + t('g') + ')')))),
+      field(t('Name of the dish'), nm),
+      h('div', { class: 'lbl' }, h('span', {}, t('What it is made of'))),
+      g.parts.map(e => { const n = entryNutrients(e); return h('button', { class: 'row tap', onclick: () => { close(); (e.unit === 'quick' ? quickAddSheet({ entry: e }) : amountSheet({ entry: e })); } },
+        icon(data.foodByKey.get(e.foodKey) || { en: e.name, group: '' }),
+        h('div', { class: 'grow' }, h('div', { class: 'nm' }, entryName(e)), h('div', { class: 'muted small' }, [amountText(e, e.grams), n.protein == null ? '' : t('protein {n} g', { n: fmt(n.protein) })].filter(Boolean).join(' · '))),
+        h('b', { class: 'num kc' }, fmt(n.kcal || 0), h('small', { class: 'muted' }, ' ' + t('kcal')))); }),
+      h('p', { class: 'muted small' }, t('Tap a food to change its amount or remove it.')),
+      h('button', { class: 'link', onclick: () => { close(); saveMealSheet(g.parts.map(e => ({ ...e, dishName: nm.value.trim() || g.name })), meal); } }, t('★ Save as my meal')),
+      h('div', { class: 'row gap' },
+        h('button', { class: 'btn danger', onclick: once(async () => {
+          if (!await confirmBox(tn(g.parts.length, 'Remove "{name}" ({n} food, {kcal} kcal) from your diary?', 'Remove "{name}" ({n} foods, {kcal} kcal) from your diary?', { name: g.name, kcal: fmt(tot.kcal || 0) }), t('Remove'))) return;
+          for (const e of g.parts) await db.del('foodLog', e.id);
+          close(); toast(t('Removed from your diary')); refresh();
+        }) }, t('Delete')),
+        h('button', { class: 'btn ghost grow', onclick: once(async () => {
+          for (const e of g.parts) { const { dish, dishName, ...rest } = e; await db.put('foodLog', rest); }
+          close(); toast(t('The foods are now separate lines.')); refresh();
+        }) }, t('Split into separate foods'))));
+  });
 }
 
 // What earned the extra calories today (activities + gym workouts).
@@ -232,7 +284,8 @@ function searchSheet(meal, date) {
       if (f) amountSheet({ food: f, meal, date, after: close, redraw: draw });
     }, html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10.5 8v8M14 8v8M17 8v8"/></svg><span>' + t('Scan') + '</span>' });
     drawTabs();
-    add(b, h('div', { class: 'searchrow' }, q, scan), tabs, list); draw();
+    const photo = h('button', { class: 'scanbtn ghostish', 'aria-label': t('Photo of your food (AI)'), onclick: () => { close(); import('./ai-food.js').then(m => m.photoFood({ date, meal })); } }, '📷');
+    add(b, h('div', { class: 'searchrow' }, q, scan, photo), tabs, list); draw();
     loadShop().then(() => { if (q.value.trim()) draw(); }); // shop products: search them as soon as they are loaded
   }, { full: true });
 }
@@ -289,7 +342,7 @@ function amountSheet({ food, entry, meal, date, grams, after, redraw }) {
         f.pack ? (f.recipe ? [[0.5, t('½ recipe')], [1, t('Whole recipe')]] : [[0.5, t('½ package')], [1, t('1 package')]]).map(([k, label]) => h('button', { class: 'chip on', onclick: () => { g.value = Math.round(f.pack * k); upd(); } }, t('{label} ({n} g)', { label, n: fmt(f.pack * k) }))) : null,
         [50, 100, 150, 200, 250, 500].map(v => h('button', { class: 'chip', onclick: () => { g.value = v; upd(); } }, t('{n} g', { n: v })))),
       out,
-      f.custom && !entry ? h('button', { class: 'link', onclick: () => { close(); editOwnFood(f, row => { redraw && redraw(); if (row) amountSheet({ food: row, meal, date, grams: num(g.value), after, redraw }); }); } }, t('Edit this food (name, icon, numbers, barcode) ›')) : null,
+      f.custom && !entry ? h('button', { class: 'link', onclick: () => { close(); editOwnFood(f, row => { redraw && redraw(); if (row) amountSheet({ food: row, meal, date, grams: numK(g.value), after, redraw }); }); } }, t('Edit this food (name, icon, numbers, barcode) ›')) : null,
       h('div', { class: 'row gap' },
         entry ? h('button', { class: 'btn danger', onclick: async () => { if (!await confirmBox(t('Remove {name} ({amount}) from your diary?', { name: entryName(entry) || foodName(f), amount: amountText(entry.unit === 'portion' ? entry : f, entry.grams) }), t('Remove'))) return; await db.del('foodLog', entry.id); close(); toast(t('Removed from your diary')); refresh(); } }, t('Delete')) : null,
         h('button', { class: 'btn primary grow', onclick: save }, entry ? t('Save') : t('Add'))));
@@ -303,7 +356,7 @@ async function microSheet(food, date) {
   const pills = await pillsOn(date), tot = { ...food };
   for (const [k, v] of Object.entries(pills.n)) tot[k] = (tot[k] || 0) + v;
   const line = (label, v, unit, ref, cls = 'ok') => h('div', { class: 'micro' },
-    h('div', { class: 'mrow' }, h('span', {}, label), h('b', {}, `${fmt(v, v < 10 ? 1 : 0)} ${unit}` + (ref ? ` · ${fmt(v / ref * 100)}%` : ''))),
+    h('div', { class: 'mrow' }, h('span', {}, label), h('b', { class: 'num' }, `${fmt(v, v < 10 ? 1 : 0)} ${unit}` + (ref ? ` · ${fmt(v / ref * 100)}%` : ''))),
     ref ? bar(v, ref, cls) : null);
   const vit = activeHabits().find(x => pillOf(x));
   sheet(t('Vitamins & minerals'), b => {

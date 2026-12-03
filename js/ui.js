@@ -34,6 +34,8 @@ export function backable(onBack) {
 // Close every open sheet (a widget button opens its own screen; it must not stack on an old sheet).
 export function closeAllSheets() { while (openSheets.length) openSheets.pop()(); if (guard && !skipPop) { guard = false; skipPop = true; history.back(); } }
 
+let lastDown = null; // where and when the last finger/mouse press was (see the double-tap guard in sheet())
+addEventListener('pointerdown', e => { lastDown = { x: e.clientX, y: e.clientY, t: Date.now() }; }, true);
 export function sheet(title, build, opts = {}) {
   const wrap = h('div', { class: 'sheet-wrap' });
   let closed = false;
@@ -56,6 +58,13 @@ export function sheet(title, build, opts = {}) {
     body);
   // a double tap that opened this sheet must not close it again with its second tap on the dark background
   wrap.append(h('div', { class: 'scrim', onclick: () => { if (Date.now() - opened > 350) close(); } }), box);
+  // ...and the second tap of a double tap on the button that opened it must not hit a button INSIDE the new sheet
+  // (it logged a Recent food / copied yesterday's meal / switched a tool's option, 0.19.0). Only a tap on the SAME spot
+  // as the opening tap, within 400 ms, is ignored: a quick deliberate tap elsewhere in the sheet still works.
+  const opener = lastDown && opened - lastDown.t < 1000 ? lastDown : null;
+  wrap.addEventListener('click', e => {
+    if (opener && Date.now() - opened < 400 && Math.hypot(e.clientX - opener.x, e.clientY - opener.y) < 40) { e.stopPropagation(); e.preventDefault(); }
+  }, true);
   $('#sheets').append(wrap);
   build(body, close);
   requestAnimationFrame(() => wrap.classList.add('open'));

@@ -9,15 +9,20 @@ import { t, tn, tl, sep, normDigits } from './i18n.js';
 import { entryName, QUICK_NAMES } from './data.js';
 
 export const MEALS = ['Breakfast', 'Lunch', 'Dinner', 'Snacks'];
-const entryOf = (e, date, meal) => ({ date, meal, foodKey: e.foodKey, name: e.name, grams: e.grams, n: e.n, ...(e.unit ? { unit: e.unit } : {}) });
+// a dish (0.19.0: a photo meal saved as ONE diary line) = rows sharing `dish` (an id) + `dishName`; copies keep it together
+const entryOf = (e, date, meal) => ({ date, meal, foodKey: e.foodKey, name: e.name, grams: e.grams, n: e.n, ...(e.unit ? { unit: e.unit } : {}), ...(e.dish ? { dish: e.dish, dishName: e.dishName || '' } : {}) });
 const kcalOf = list => Math.round(sumNutrients(list).kcal || 0);
 
 /* ---------- copy a meal from another day ---------- */
 export async function mealOn(date, meal) { return (await db.by('foodLog', 'date', date)).filter(e => e.meal === meal).sort((a, b) => a.id - b.id); }
 // Adds the foods; returns the new ids (for Undo).
 export async function copyEntries(list, date, meal) {
-  const ids = [];
-  for (const e of list) ids.push(await db.put('foodLog', entryOf(e, date, meal)));
+  const ids = [], newId = new Map(); // each copied dish gets its own new id (two copies are two dishes)
+  for (const e of list) {
+    const row = entryOf(e, date, meal);
+    if (row.dish) { if (!newId.has(row.dish)) newId.set(row.dish, Date.now() + newId.size + Math.random()); row.dish = newId.get(row.dish); }
+    ids.push(await db.put('foodLog', row));
+  }
   return ids;
 }
 export function undoToast(text, ids) {
@@ -41,7 +46,8 @@ const storeMeals = list => db.setKv('savedMeals', list);
 export function saveMealSheet(list, meal) {
   if (!list.length) return;
   sheet(t('Save as my meal'), (b, close) => {
-    const nm = h('input', { type: 'text', value: t('My {meal}', { meal: t(meal).toLowerCase() }), maxLength: 40, 'aria-label': t('Name') });
+    const dish = list[0].dishName && list.every(e => e.dish === list[0].dish) ? list[0].dishName : ''; // one dish: its own name
+    const nm = h('input', { type: 'text', value: dish || t('My {meal}', { meal: t(meal).toLowerCase() }), maxLength: 40, 'aria-label': t('Name') });
     let busy = false;
     add(b, h('p', { class: 'muted' }, tn(list.length, '{n} food · {kcal} kcal. Saved meals are in Add food (Recent and My foods): one tap adds them all.', '{n} foods · {kcal} kcal. Saved meals are in Add food (Recent and My foods): one tap adds them all.', { kcal: fmt(kcalOf(list)) })),
       field(t('Name'), nm),
