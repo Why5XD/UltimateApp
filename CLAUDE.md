@@ -245,6 +245,37 @@ phone's data is tied to the web address and database name, so never rename those
   coach/celebration/earned signs use `signed()`. Celebration pop-up wraps long names. "Work out my goals" starts from
   settings.profile + last weigh-in and merges into the profile (rhr/goal/trainMin kept; unchanged weight not re-logged).
   Empty-workout name translated on the Progress day sheet + Food earned sheet (`wName`).
+- **AI helpers, 0.19.0 (owner: "take a picture of it, it analyzes it, if it doesn't know it asks you some questions" + "a coach
+  that you can talk to"; "only talk to you in the language your app is in"; "not that strong of a memory... accept → memory
+  wiped"):** the app calls the Claude API from the phone with the OWNER'S OWN API key (paid from the API credit of the account
+  linked to the owner's Claude plan — owner showed $100/month API credit; a photo ≈ 0.03 US cents). Key ONLY in localStorage
+  `lifestyle.aiKey` (never IndexedDB/settings/backups/code; Settings → AI helpers: set up / change / remove, usage estimate this
+  month in localStorage `lifestyle.aiUsage`). Official SDK `@anthropic-ai/sdk` 1.16.0 (Apache-2.0) bundled ONCE with esbuild into
+  `js/lib/anthropic-sdk.mjs` (`tools/ai/build-sdk.sh`; 433 KB / 100 KB gz), loaded lazily (`dangerouslyAllowBrowser`); it sends the
+  key as `Authorization: Bearer` with API version 2026-10-21. `js/ai.js`: key, client, `runLoop` (manual tool loop: all tool
+  results of a turn in ONE user message, `pause_turn`, refusal → `Refused`, `Stop` ends on purpose, max 24 steps, top-level
+  `cache_control`, `output_config.effort`), typed-error messages, `renderReply` (escaped; **bold** + "- " lists only),
+  `aiKeySheet` (checks the key with `models.retrieve`). `js/ai-skills.js` = the "skills" the models read with `read_skill`
+  (food: database, portions, persian, danish; coach: principles, training, app, safety).
+  - 📷 Food photo (`js/ai-food.js`, **claude-haiku-5-5**): Food card "📷 Photo" + 📷 next to Scan in Add food. Live camera
+    (getUserMedia, like the scanner — the Android app's file chooser can't open the camera) or gallery; resized to ≤ 1280 px
+    JPEG. Tools: read_skill, search_foods (app search → key, name in UI language, kcal/macros per 100 g, typical portion,
+    per_portion), ask_user (question + ≤ 6 choice chips + typed answer), propose_meal (food_key + grams / portions, or an
+    "estimate" item with own per-100 g values when nothing fits). Proposal = editable rows (name line, amount + kcal line) +
+    kcal/protein/carbs/fat boxes; Accept logs normal foodLog rows (`ai: true`; DB nutrients incl. vitamins; estimates as quick
+    add) with Undo; "Send" a correction → the model proposes again; "Wrong? Take a new photo" restarts. Memory = the sheet:
+    accept / new photo / close wipes the messages.
+  - 💬 Coach chat (`js/ai-coach.js`, **claude-opus-5-5**, effort medium, streamed, server-side refusal fallback
+    `fallbacks: "default"` + beta `server-side-fallback-2026-07-01`, retried without it if the API refuses that option):
+    Progress coach card "💬 Talk to your coach". READ-ONLY tools: get_food_days, get_day_foods, get_weights (+ fitLine trend),
+    get_training (workouts with best sets, activities), get_body (profile, bodyLog) — ranges max 92 days — plus read_skill.
+    The first question carries an "[App data snapshot]" (today, goals, eaten today, last weight + 4-week trend, coach pace,
+    measured burn). Starter chips; "New chat"; closing the sheet forgets everything.
+  - Language: system prompts say "Always write to the user in <app language>" (Persian: everyday Iranian Persian, شما form).
+  - Test t46 (fake API via page routes: key refused/saved/not in backup, Haiku + JPEG image, language rule, tool results in one
+    message, ask → propose → accept logs rows with DB nutrients and makes no further call, coach streaming + tool, fallback opt-in
+    and retry, chat forgotten on close). Not tested against the real API from the cloud session (would mean storing the owner's
+    key in the shared environment): the owner tests on the phone.
 - **Calorie coach + weekly report, 0.14.0 (`js/coach.js`):** real burn = average intake on fully logged days (≥ 800 kcal)
   over the last 21 days − best-fit weight slope (least squares through the window's weigh-ins, `fitLine`) × 7700 kcal/kg;
   needs ≥ 10 logged days + ≥ 3 weigh-ins spanning ≥ 10 days (else a "learning" card says what is missing). Clamped
@@ -434,6 +465,7 @@ Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `js/scan.js` — barcode scanner, Open Food Facts lookup, own-food form, icon picker.
 - `js/native.js` — bridge to the Android app (`window.LifeStyleNative`); does nothing in a normal browser.
 - `js/habits.js` — water & supplements tracker (pixel art, Progress tiles, Food card, setup sheet, widget taps).
+- `js/ai.js`, `js/ai-food.js`, `js/ai-coach.js`, `js/ai-skills.js` — AI helpers (Claude API with the owner's key), see "AI helpers, 0.19.0".
 
 ### Android app + home-screen widgets (since 0.7.0)
 PWAs cannot have Android widgets, so `android/` is a tiny native app (package `io.github.why5xd.lifestyle`):

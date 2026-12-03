@@ -71,11 +71,17 @@ export async function runLoop({ model, system, tools, messages, run, onText, onS
     let msg;
     if (onText) {
       // Claude Opus 5.5: a server-side fallback answers when a safety check declines (beta, opted in by default)
-      const stream = fallbacks
+      const open = fb => (fb
         ? client.beta.messages.stream({ ...params, betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' }, { signal })
-        : client.messages.stream(params, { signal });
-      stream.on('text', d => onText(d));
-      msg = await stream.finalMessage();
+        : client.messages.stream(params, { signal }));
+      let stream = open(fallbacks), got = false;
+      stream.on('text', d => { got = true; onText(d); });
+      try { msg = await stream.finalMessage(); }
+      catch (err) {
+        // safety net: if the fallback option itself is refused (400 before any text), ask again without it
+        if (!(fallbacks && !got && err instanceof Anthropic.BadRequestError)) throw err;
+        fallbacks = false; stream = open(false); stream.on('text', d => onText(d)); msg = await stream.finalMessage();
+      }
     } else {
       msg = await client.messages.create(params, { signal });
     }
