@@ -93,7 +93,7 @@ export function goalFor(est, pace, kg) {
   return Math.round(Math.max(1200, goal) / 10) * 10;
 }
 // Macros for a new calorie goal: keep protein, fat 25 % of calories, the rest carbs (like the first-launch goals).
-const macrosFor = kcal => { const protein = settings.protein, fat = Math.round(kcal * 0.25 / 9); return { kcal, protein, fat, carbs: Math.max(0, Math.round((kcal - protein * 4 - fat * 9) / 4)) }; };
+export const macrosFor = kcal => { const protein = settings.protein, fat = Math.round(kcal * 0.25 / 9); return { kcal, protein, fat, carbs: Math.max(0, Math.round((kcal - protein * 4 - fat * 9) / 4)) }; };
 
 /* ---------- "On track to reach X kg around <date>" ---------- */
 export function forecast(weights, goalKg) {
@@ -182,7 +182,7 @@ export async function weekReport(mon) {
   const sun = addDays(mon, 6), ds = [0, 1, 2, 3, 4, 5, 6].map(i => addDays(mon, i));
   const log = (await db.all('foodLog')).filter(e => e.date >= mon && e.date <= sun);
   const perDay = ds.map(d => sumNutrients(log.filter(e => e.date === d)));
-  const logged = perDay.map((n, i) => ({ d: ds[i], kcal: n.kcal || 0, protein: n.protein || 0 })).filter(x => x.kcal >= FULL_DAY);
+  const logged = perDay.map((n, i) => ({ d: ds[i], kcal: n.kcal || 0, protein: n.protein || 0, fibre: n.fibre || 0 })).filter(x => x.kcal >= FULL_DAY);
   const avg = k => (logged.length ? logged.reduce((a, x) => a + x[k], 0) / logged.length : 0);
   // weight pace: best-fit line through the weigh-ins of this week and the two before it (one week alone is too noisy)
   const weights = [...(await db.all('weights'))].sort((a, b) => a.date.localeCompare(b.date)), fit = fitLine(weights, addDays(mon, -14), sun);
@@ -201,14 +201,15 @@ export async function weekReport(mon) {
   const water = (settings.habits || []).find(x => x.id === 'water' && x.on);
   let waterDays = 0;
   if (water) for (const d of ds) { const r = await db.get('habitLog', d); if (r && r.c && (r.c.water || 0) >= water.goal) waterDays++; }
-  return { mon, sun, days: logged.length, kcal: Math.round(avg('kcal')), protein: Math.round(avg('protein')), goal: settings.kcal, proteinGoal: settings.protein,
-    over: logged.filter(x => x.kcal > settings.kcal * 1.1).length, lowProtein: logged.filter(x => x.protein < settings.protein * 0.8).length,
+  return { mon, sun, days: logged.length, kcal: Math.round(avg('kcal')), protein: Math.round(avg('protein')), goal: settings.kcal, proteinGoal: settings.protein, fibre: Math.round(avg('fibre')), fibreGoal: settings.fibre || 30,
+    over: logged.filter(x => x.kcal > settings.kcal * 1.1).length, lowProtein: logged.filter(x => x.protein < settings.protein * 0.8).length, lowFibre: logged.filter(x => x.fibre < (settings.fibre || 30) * 0.7).length,
     trendChange: fit ? fit.perDay * 7 : null, workouts: workouts.length, activities: acts.length, lifted, best, water: water ? { days: waterDays, goal: water.goal } : null };
 }
 // One tip, the most useful first.
 export function tipFor(r) {
   if (r.days < 4) return t('Log your food on more days ({days} of 7 last week): the coach and these numbers get much better with full weeks.', { days: r.days });
   if (r.lowProtein >= 3) return t('Protein was under goal on {low} of {days} days. Easy wins: skyr, chicken, eggs, tuna or a protein shake.', { low: r.lowProtein, days: r.days });
+  if (r.lowFibre >= 4) return t('Fibre was low on {low} of {days} days. Fibre keeps you full: oats, rye bread, beans, lentils, vegetables and fruit.', { low: r.lowFibre, days: r.days });
   if (r.over >= 3) return t('{n} days went more than 10 % over your calories. Planning dinner first or saving a usual meal can help.', { n: r.over });
   if (r.workouts === 0 && r.activities === 0) return t('No workouts or activities logged last week. Even two short sessions keep your strength going.');
   if (r.water && r.water.days < 4) return t('You hit your water goal on {n} of 7 days. A glass with every meal makes it easy.', { n: r.water.days });
@@ -226,6 +227,7 @@ export async function weeklyReportCard() {
     h('div', { class: 'lbl' }, h('span', {}, t('Last week · {from} – {to}', { from: dShort(r.mon), to: dShort(r.sun) })), h('button', { class: 'link small', 'aria-label': t('Hide until next week'), onclick: async () => { await saveCoach({ hidden: lastMon }); refresh(); } }, t('Hide'))),
     r.days ? line(t('Calories'), t('{kcal} a day · goal {goal}', { kcal: fmt(r.kcal), goal: fmt(r.goal) }), r.kcal > r.goal * 1.05 ? 'warn-text' : 'good-text') : null,
     r.days ? line(t('Protein'), t('{g} g a day · goal {goal}', { g: fmt(r.protein), goal: fmt(r.proteinGoal) }), r.protein < r.proteinGoal * 0.9 ? 'warn-text' : 'good-text') : null,
+    r.days ? line(t('Fibre'), t('{g} g a day · goal {goal}', { g: fmt(r.fibre), goal: fmt(r.fibreGoal) }), r.fibre < r.fibreGoal * 0.8 ? 'warn-text' : 'good-text') : null,
     line(t('Food logged'), t('{n} of 7 days', { n: r.days })),
     r.trendChange != null ? line(t('Weight trend'), `${r.trendChange <= -0.05 ? '▼ ' : r.trendChange >= 0.05 ? '▲ ' : ''}${Math.abs(r.trendChange) < 0.05 ? t('steady') : t('{kg} kg a week', { kg: fmt(Math.abs(r.trendChange), 1) })}`) : null,
     line(t('Training'), tn(r.workouts, '{n} workout', '{n} workouts') + (r.activities ? ' · ' + tn(r.activities, '{n} activity', '{n} activities') : '') + (r.lifted ? ' · ' + t('{kg} kg lifted', { kg: fmt(r.lifted) }) : '')),

@@ -43,7 +43,8 @@ export async function toolsView(root) {
     card(t('Body'), null,
       row('📏', t('Body fat (skinfold calipers)'), bf ? t('Last: {pct} % · {day}', { pct: f1(bf.pct), day: niceDate(bf.date) }) : t('Jackson-Pollock 3 or 7 sites'), () => bodyFatSheet()),
       row('💪', t('Lean mass + FFMI'), t('How muscular you are for your height'), () => ffmiSheet()),
-      row('🔥', t('Metabolism (BMR / TDEE)'), t('What you burn at rest and per day, 3 formulas'), () => metabolismSheet())),
+      row('🔥', t('Metabolism (BMR / TDEE)'), t('What you burn at rest and per day, 3 formulas'), () => metabolismSheet()),
+      row('🎯', t('Target weight'), t('How much to eat to reach your weight, and when'), () => import('./target.js').then(m => m.targetSheet()))),
     card(t('Gym'), null,
       row('🏋️', t('1-rep max + % table'), t('From any weight × reps, or your logged lifts'), () => oneRmSheet()),
       row('🏆', t('Strength score (DOTS)'), t('Squat + bench + deadlift, fair for every body weight'), () => dotsSheet()),
@@ -352,7 +353,7 @@ async function recipeSheet() {
         h('button', { class: 'round small', 'aria-label': t('Remove {name}', { name: foodName(x.f) }), onclick: () => { if (Date.now() < rmLock) return; rmLock = Date.now() + 400; items.splice(i, 1); draw(); } }, '✕')))); // a double tap must not remove the next row too
       const { raw, tot } = totals(), ck = n(cooked, 10, 50000) || raw;
       if (!items.length) return out.replaceChildren(h('p', { class: 'muted small' }, t('Add every ingredient with its RAW weight (before cooking). Then weigh the finished pot without the pot: water that cooks away or soaks in changes the weight, and that is what makes the per-100-g numbers right.')));
-      out.replaceChildren(h('div', { class: 'preview' }, ...[['kcal', t('kcal')], ['protein', t('Protein')], ['carbs', t('Carbs')], ['fat', t('Fat')]].map(([k, l]) => h('div', {}, h('b', {}, tot[k] == null ? '–' : fmt(tot[k] / ck * 100, k === 'kcal' ? 0 : 1)), h('small', {}, l)))),
+      out.replaceChildren(h('div', { class: 'preview five' }, ...[['kcal', t('kcal')], ['protein', t('Protein')], ['carbs', t('Carbs')], ['fat', t('Fat')], ['fibre', t('Fibre')]].map(([k, l]) => h('div', {}, h('b', {}, tot[k] == null ? '–' : fmt(tot[k] / ck * 100, k === 'kcal' ? 0 : 1)), h('small', {}, l)))),
         h('p', { class: 'muted small' }, t('Per 100 g of the finished food. Whole recipe: {kcal} kcal, {g} g ({raw} g raw).', { kcal: fmt(Math.round(tot.kcal || 0)), g: fmt(ck), raw: fmt(raw) })),
         h('button', { class: 'btn primary block', onclick: async () => {
           if (saving) return;

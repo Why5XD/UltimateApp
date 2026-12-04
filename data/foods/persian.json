@@ -409,6 +409,37 @@
 ]
 },
 {
+"id": "kabab-chenjeh",
+"kind": "kebab",
+"en": "Kabab chenjeh (grilled marinated lamb cubes, meat only)",
+"da": "Kabab chenjeh – grillede marinerede lammeterninger (kun kødet)",
+"fa": "کباب چنجه",
+"n": {
+"kcal": 280,
+"protein": 23.6,
+"carbs": 2.3,
+"fat": 19.5,
+"fibre": 0.4
+},
+"icon": "skewer",
+"kw": "Kabab chenjeh کباب چنجه kabab chenjeh kebab chenjeh chenjeh kabab chenje kabab chenjeh chanjeh chengeh lamb kabab lamb skewers lamb cubes lammespyd lammekød spyd کباب چنجه چنجه کباب گوشت persian iransk persisk",
+"portion": {
+"g": 150,
+"en": "1 portion (3-4 pieces on a skewer)",
+"da": "1 portion (3-4 stykker på spyd)"
+},
+"method": "calculated from recipe",
+"note": "Lamb cubes marinated in onion, saffron and lime, then grilled. Meat only: log the rice or bread separately.",
+"microNote": "",
+"sources": [
+"https://marga.org/food/int/iran/kebab.html",
+"https://fdc.nal.usda.gov/"
+],
+"meals": [
+"main"
+]
+},
+{
 "id": "mahi-sorkh-kardeh",
 "kind": "kebab",
 "en": "Mahi sorkh kardeh (pan-fried white fish, lightly floured, the fish for sabzi polo ba mahi)",
@@ -1160,6 +1191,105 @@
 "note_fa": "فقط خورش (برنج را جدا ثبت کنید): گوشت گوسفند، مقدار زیادی اسفناج و آلو زرد ترش.",
 "microNote_fa": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است (میانگین همان دو دستور پخت)؛ آلو زرد ترش با مقادیر آلوی خشک USDA و آب‌غوره با مقادیر آب لیمو حساب شده؛ ویتامین‌های D، E و K گوشت گوسفند که نبود از یک ردیف مشابه سردست گوسفند در USDA (FDC ۱۷۲۴۹۶) آمده است؛ اسفناج ویتامین K و ویتامین A خیلی زیادی دارد.",
 "meals": [
+"main"
+]
+},
+{
+"id": "baghala-ghatogh",
+"kind": "stew",
+"en": "Baghala ghatogh (Gilani fava or lima beans with dill and eggs)",
+"da": "Baghala ghatogh – gilansk bønner med dild og æg",
+"fa": "باقالا قاتوق",
+"n": {
+"kcal": 239,
+"protein": 8.3,
+"carbs": 13.1,
+"fat": 17.5,
+"fibre": 3.9
+},
+"icon": "beans",
+"kw": "Baghala ghatogh باقالا قاتوق baghala ghatogh baghali ghatogh baghala qatoq baghali ghatogh bagheli ghatogh baghala ghatoq bakla ghatogh fava bean stew broad bean stew dill and egg dill eggs beans lima beans with dill and eggs gilan bønner med dild dild æg bønner باقالا قاتوق باقلا قاتوق باقالی قاتوق باقالا قاتوق persian iransk persisk",
+"portion": {
+"g": 250,
+"en": "1 portion",
+"da": "1 portion"
+},
+"method": "calculated from recipe",
+"note": "Gilan stew: beans, lots of dill and garlic, eggs set on top. Butter and oil make it rich.",
+"microNote": "",
+"sources": [
+"https://www.thedeliciouscrescent.com/baghali-ghatogh-beans-eggs/",
+"https://hamisharafi.com/free-recipes/baghali-ghatogh",
+"https://fdc.nal.usda.gov/"
+],
+"meals": [
+"main"
+]
+},
+{
+"id": "eshkeneh",
+"kind": "stew",
+"en": "Eshkeneh (Persian onion and egg soup with fenugreek)",
+"da": "Eshkeneh – persisk løgsuppe med æg og bukkehornsklø",
+"fa": "اشکنه",
+"n": {
+"kcal": 72,
+"protein": 2.7,
+"carbs": 4.1,
+"fat": 5.0,
+"fibre": 0.7
+},
+"icon": "soup",
+"kw": "Eshkeneh اشکنه eshkeneh eshkaneh esh-kaneh eshkeneh eshkene onion soup egg drop soup fenugreek soup persian onion soup løgsuppe suppe bukkehornsklø اشکنه اشکنه پیاز اشکنه شنبلیله persian iransk persisk",
+"portion": {
+"g": 300,
+"en": "1 bowl",
+"da": "1 skål"
+},
+"method": "calculated from recipe",
+"note": "A thin soup of onions, turmeric and fenugreek with eggs stirred in. Light: about 215 kcal a bowl.",
+"microNote": "",
+"sources": [
+"https://thecaspianchef.com/2022/01/eshkeneh-fenugreek-egg-drop-soup/",
+"https://www.hamisharafi.com/free-recipes/eshkeneh",
+"https://fdc.nal.usda.gov/"
+],
+"meals": [
+"breakfast",
+"main"
+]
+},
+{
+"id": "khoresh-e-mast",
+"kind": "stew",
+"en": "Khoresh-e mast (Isfahani sweet saffron yogurt dish with lamb)",
+"da": "Khoresh-e mast – sød safranyoghurt fra Isfahan med lam",
+"fa": "خورش ماست",
+"n": {
+"kcal": 143,
+"protein": 6.2,
+"carbs": 16.9,
+"fat": 5.9,
+"fibre": 0.1
+},
+"icon": "yogurt",
+"kw": "Khoresh-e mast خورش ماست khoresh mast khoresht mast khoresh-e mast khoresht-e mast khoreshte mast khorest mast yogurt khoresh sweet yogurt stew saffron yogurt dessert esfahan isfahan yoghurt yoghurt med lam sød yoghurt خورش ماست خورشت ماست خورشت ماست اصفهانی ماست persian iransk persisk",
+"portion": {
+"g": 150,
+"en": "1 serving (side or dessert)",
+"da": "1 portion (tilbehør eller dessert)"
+},
+"method": "calculated from recipe",
+"note": "A sweet, set yogurt dish with saffron and a little shredded lamb. Served cold as a side or dessert.",
+"microNote": "",
+"sources": [
+"https://hamisharafi.com/free-recipes/khoresh-mast",
+"https://en.wikipedia.org/wiki/Khoresht_mast",
+"https://fdc.nal.usda.gov/"
+],
+"meals": [
+"side",
+"dessert",
 "main"
 ]
 },
@@ -2098,6 +2228,70 @@
 ]
 },
 {
+"id": "kateh-polo",
+"kind": "rice",
+"en": "Kateh (Gilani pot-cooked rice, no draining)",
+"da": "Kateh – gilansk gryderis (uden afhældning)",
+"fa": "کته",
+"n": {
+"kcal": 153,
+"protein": 2.6,
+"carbs": 28.6,
+"fat": 2.9,
+"fibre": 0.5
+},
+"icon": "rice",
+"kw": "Kateh کته kateh kata katteh kateh rice gilani rice gilan rice stovetop rice persian rice rice no draining ris persisk ris کته کته برنج کته گیلانی persian iransk persisk",
+"portion": {
+"g": 200,
+"en": "1 portion",
+"da": "1 portion"
+},
+"method": "calculated from recipe",
+"note": "Rice cooked in just enough water with butter or oil, no draining, so no loss. A bit richer per gram than chelo.",
+"microNote": "",
+"sources": [
+"https://cupofyum.com/recipes/kateh",
+"https://patient.info/recipes/vegan-recipes/kateh-persian-stove-top-rice",
+"https://fdc.nal.usda.gov/"
+],
+"meals": [
+"side",
+"main"
+]
+},
+{
+"id": "dampokhtak-polo",
+"kind": "rice",
+"en": "Dampokhtak (turmeric rice with split fava beans)",
+"da": "Dampokhtak – gurkemejeris med flækkede favabønner",
+"fa": "دمپختک",
+"n": {
+"kcal": 169,
+"protein": 4.8,
+"carbs": 28.7,
+"fat": 3.8,
+"fibre": 3.1
+},
+"icon": "rice",
+"kw": "Dampokhtak دمپختک dampokhtak dam pokhtak dampukhtak dam-pokhtak dampokht dampokhtak polo dam pokht fava bean rice split fava rice turmeric rice bønneris ris med bønner دمپختک دم پخت ک دمپخت persian iransk persisk",
+"portion": {
+"g": 250,
+"en": "1 portion",
+"da": "1 portion"
+},
+"method": "calculated from recipe",
+"note": "Rice cooked together with split fava beans, onion and turmeric. Filling, a good amount of plant protein and fibre.",
+"microNote": "",
+"sources": [
+"https://www.hamisharafi.com/free-recipes/dam-pokhtak",
+"https://fdc.nal.usda.gov/"
+],
+"meals": [
+"main"
+]
+},
+{
 "id": "kalam-polo",
 "kind": "rice",
 "en": "Kalam polo (Shirazi cabbage rice with small meatballs and herbs, meat included)",
@@ -2790,6 +2984,70 @@
 "note_fa": "از برچسب یک محصول فروشگاهی (هراز / Haraz). نوع خانگی با ماست چکیده‌ی پرچرب کمی بیشتر است، حدود ۹۵ kcal در هر ۱۰۰ g.",
 "microNote_fa": "مقادیر از ماست غلیظ (یونانی) USDA با ۱۰ % موسیر آمده، با نمکِ برچسب هراز (Haraz)؛ منبع خوبی برای کلسیم.",
 "meals": [
+"side"
+]
+},
+{
+"id": "nargesi",
+"kind": "side",
+"en": "Nargesi (spinach and onion fried eggs)",
+"da": "Nargesi – persiske spinat- og løgæg",
+"fa": "نرگسی",
+"n": {
+"kcal": 226,
+"protein": 7.4,
+"carbs": 7.9,
+"fat": 19.1,
+"fibre": 2.5
+},
+"icon": "spinach",
+"kw": "Nargesi نرگسی nargesi nargesi esfenaj nargesi-e esfenaj nargesi spinach narges narcissus eggs spinach eggs persian spinach eggs persian eggs spinat og æg æg og spinat نرگسی نرگسی اسفناج نرگسی اسفناج و پیاز persian iransk persisk",
+"portion": {
+"g": 200,
+"en": "1 portion (about 1.5 eggs)",
+"da": "1 portion (ca. 1,5 æg)"
+},
+"method": "calculated from recipe",
+"note": "Spinach and onions fried soft, eggs cracked on top. Quick breakfast; most of the kcal come from the oil and butter.",
+"microNote": "",
+"sources": [
+"https://hamisharafi.com/free-recipes/nargesi-e-esfenaj",
+"https://fdc.nal.usda.gov/"
+],
+"meals": [
+"breakfast",
+"main"
+]
+},
+{
+"id": "yatimcheh",
+"kind": "side",
+"en": "Yatimcheh (eggplant, potato and tomato stew)",
+"da": "Yatimcheh – auberginegryderet med kartofler og tomat",
+"fa": "یتیمچه",
+"n": {
+"kcal": 173,
+"protein": 1.8,
+"carbs": 12.0,
+"fat": 13.9,
+"fibre": 3.3
+},
+"icon": "aubergine",
+"kw": "Yatimcheh یتیمچه yatimcheh yatimche yetimcheh yatim cheh yatimcheh bademjan eggplant stew aubergine stew eggplant potato tomato persian eggplant stew auberginegryderet aubergine یتیمچه یتیمچه بادمجان یتیمچه بادمجان و سیب زمینی persian iransk persisk",
+"portion": {
+"g": 200,
+"en": "1 portion",
+"da": "1 portion"
+},
+"method": "calculated from recipe",
+"note": "A vegetarian eggplant stew with potato and tomato. Eggplant soaks up a lot of oil, so it is richer than it looks.",
+"microNote": "",
+"sources": [
+"https://eatinglove.com/recipe-depth/125167/Yatimcheh-Iranian-Eggplant-Tomato-Potato-Stew",
+"https://fdc.nal.usda.gov/"
+],
+"meals": [
+"main",
 "side"
 ]
 },

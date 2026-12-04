@@ -29,7 +29,7 @@ ${skillList(COACH_SKILLS)}`;
 const range = { from: { type: 'string', description: 'First date, YYYY-MM-DD' }, to: { type: 'string', description: 'Last date, YYYY-MM-DD' } };
 const TOOLS = [
   { name: 'read_skill', description: 'Read one of the coaching guides (skills) listed in the system prompt.', input_schema: { type: 'object', properties: { name: { type: 'string', enum: Object.keys(COACH_SKILLS) } }, required: ['name'] } },
-  { name: 'get_food_days', description: 'Daily totals (kcal, protein, carbs, fat, number of foods, the day\'s calorie budget incl. earned exercise calories) for a date range (max 92 days).', input_schema: { type: 'object', properties: range, required: ['from', 'to'] } },
+  { name: 'get_food_days', description: 'Daily totals (kcal, protein, carbs, fat, fibre, number of foods, the day\'s calorie budget incl. earned exercise calories) for a date range (max 92 days).', input_schema: { type: 'object', properties: range, required: ['from', 'to'] } },
   { name: 'get_day_foods', description: 'Every food logged on one day, with meal, amount, kcal and protein.', input_schema: { type: 'object', properties: { date: { type: 'string', description: 'YYYY-MM-DD' } }, required: ['date'] } },
   { name: 'get_weights', description: 'Weigh-ins in a date range, plus the best-fit weekly trend.', input_schema: { type: 'object', properties: range, required: ['from', 'to'] } },
   { name: 'get_training', description: 'Finished gym workouts (exercises with best set and sets done) and activities (sport, minutes, kcal) in a date range (max 92 days).', input_schema: { type: 'object', properties: range, required: ['from', 'to'] } },
@@ -52,9 +52,9 @@ async function tool(name, input) {
     for (let d = from; d <= to; d = addDays(d, 1)) {
       const day = log.filter(e => e.date === d); if (!day.length) { out.push({ date: d, logged: false }); continue; }
       const s = sumNutrients(day), bonus = ((await dayBonus(d).catch(() => null)) || {}).bonus || 0;
-      out.push({ date: d, kcal: Math.round(s.kcal || 0), protein: r1(s.protein), carbs: r1(s.carbs), fat: r1(s.fat), foods: day.length, budget: settings.kcal + (bonus || 0) });
+      out.push({ date: d, kcal: Math.round(s.kcal || 0), protein: r1(s.protein), carbs: r1(s.carbs), fat: r1(s.fat), fibre: r1(s.fibre), foods: day.length, budget: settings.kcal + (bonus || 0) });
     }
-    return { goals: { kcal: settings.kcal, protein: settings.protein, carbs: settings.carbs, fat: settings.fat }, days: out };
+    return { goals: { kcal: settings.kcal, protein: settings.protein, carbs: settings.carbs, fat: settings.fat, fibre: settings.fibre }, days: out };
   }
   if (name === 'get_day_foods') {
     if (!okDate(input.date)) return { error: 'date must be YYYY-MM-DD' };
@@ -93,8 +93,8 @@ async function snapshot() {
   const fit = fitLine(ws, addDays(td, -27), td), c = coachSettings(), est = await estimateBurn().catch(() => ({}));
   const bonus = ((await dayBonus(td).catch(() => null)) || {}).bonus || 0;
   return [`Today is ${td} (${new Date().toLocaleDateString('en-GB', { weekday: 'long' })}). Current time ${new Date().toTimeString().slice(0, 5)}.`,
-    `Daily goals: ${settings.kcal} kcal, protein ${settings.protein} g, carbs ${settings.carbs} g, fat ${settings.fat} g.`,
-    `Eaten so far today: ${Math.round(s.kcal || 0)} kcal, protein ${r1(s.protein)} g (${log.length} foods). Earned from exercise today: +${bonus || 0} kcal budget.`,
+    `Daily goals: ${settings.kcal} kcal, protein ${settings.protein} g, carbs ${settings.carbs} g, fat ${settings.fat} g, fibre ${settings.fibre} g.`,
+    `Eaten so far today: ${Math.round(s.kcal || 0)} kcal, protein ${r1(s.protein)} g, fibre ${r1(s.fibre)} g (${log.length} foods). Earned from exercise today: +${bonus || 0} kcal budget.`,
     last ? `Last weigh-in ${last.kg} kg on ${last.date}; 4-week trend ${fit ? Math.round(fit.perDay * 7 * 100) / 100 + ' kg/week' : 'not enough weigh-ins'}.` : 'No weigh-ins yet.',
     `Coach settings: pace ${c.pace} kg/week${c.goalKg ? `, goal weight ${c.goalKg} kg` : ''}. Measured burn: ${est.ready ? est.burn + ' kcal/day' : 'still learning'}.`].join('\n');
 }

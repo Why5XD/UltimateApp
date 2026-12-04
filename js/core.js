@@ -150,6 +150,7 @@ export const db = {
 /* ---------- Settings ---------- */
 export const DEFAULTS = {
   name: '', kcal: 2200, protein: 130, carbs: 250, fat: 70,
+  fibre: 30, // 0.20.0: fibre is the 4th main number (owner: "fibre holds you not hungry"); Danish advice 25-35 g a day
   rest: 90, lang: 'en', showRare: false, onboarded: false,
   ui: 'en', // app language (0.16.0): 'en' | 'da' | 'fa' (Persian, right-to-left); `lang` = food names (Danish/English)
   theme: 'light', // 'light' | 'dark' | 'auto' (follow the phone)

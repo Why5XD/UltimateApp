@@ -7,6 +7,7 @@ import { sheet, toast, numInput, confirmBox } from './ui.js';
 import { refresh } from './app.js';
 import { native, pushWidgets } from './native.js';
 import { t } from './i18n.js';
+import { data, foodName } from './data.js';
 
 /* ---------- pixel art ---------- */
 let icons = null;
@@ -52,24 +53,55 @@ const pic = (hb, n, cls) => {
 // Keys = the food database's nutrient keys (same units); `extra` = nutrients the food database does not track.
 export const PILLS = {
   spektro: {
-    name: 'Solaray Spektro', dose: '1 capsule',
+    name: 'Solaray Spektro', short: 'Spektro', dose: '1 capsule', kind: 'multi',
     n: { vitA: 300, vitD: 10, vitE: 30, vitK: 25, vitC: 90, vitB1: 2.4, vitB2: 2.9, niacin: 10, vitB6: 3.0, folate: 230, vitB12: 10,
          calcium: 200, magnesium: 90, iron: 5.0, zinc: 4.0, selenium: 32 },
     extra: [['Biotin', 56, 'µg', 50], ['Pantothenic acid (B5)', 4.7, 'mg', 6], ['Copper', 0.5, 'mg', 1], ['Manganese', 1.6, 'mg', 2], ['Chromium', 63, 'µg', 40]],
   },
+  // 0.20.0: the owner's own bottles, photographed 4 Dec 2026 (numbers copied in tools/supplements/labels.md).
+  // Webber Naturals Multi for Men 50+: vitamin A = 275 µg retinol + 1000 µg beta-carotene ÷ 6 = 442 µg (the label's 49 %).
+  'webber-men50': {
+    name: 'Webber Naturals Multi Men 50+', short: 'Multi Men 50+', dose: '1 capsule', kind: 'multi',
+    n: { vitA: 442, vitD: 25, vitE: 23, vitK: 60, vitC: 150, vitB1: 5, vitB2: 5, niacin: 32.5, vitB6: 10, folate: 250, vitB12: 20,
+         calcium: 100, magnesium: 65, zinc: 15, potassium: 10, selenium: 60, iodine: 25 },
+    extra: [['Biotin', 50, 'µg', 50], ['Pantothenic acid (B5)', 20, 'mg', 6], ['Copper', 0.75, 'mg', 1], ['Manganese', 1.5, 'mg', 2], ['Chromium', 100, 'µg', 40],
+      ['Molybdenum', 20, 'µg', 50], ['Vanadium', 25, 'µg', 0], ['Choline', 5, 'mg', 0], ['Inositol', 12.5, 'mg', 0], ['Lutein', 500, 'µg', 0], ['Lycopene', 15, 'µg', 0]],
+  },
+  // One softgel = 900 mg omega-3 (600 EPA + 300 DHA); reference = EFSA's 250 mg EPA + DHA a day.
+  'webber-omega3': {
+    name: 'Webber Naturals Omega-3 900 mg', short: 'Omega-3', dose: '1 softgel', kind: 'other', item: 'Omega-3', icon: 'drop', goal: 1,
+    n: {}, extra: [['Omega-3 (EPA + DHA)', 900, 'mg', 250], ['EPA', 600, 'mg', 0], ['DHA', 300, 'mg', 0]],
+  },
+  // 300 tablets = a 100-day supply (Costco), so 3 a day by default.
+  'kirkland-gcm': {
+    name: 'Kirkland Glucosamine Chondroitin & MSM', short: 'Glucosamine', dose: '1 tablet', kind: 'other', item: 'Glucosamine', icon: 'pill', goal: 3,
+    n: {}, extra: [['Glucosamine sulfate', 500, 'mg', 0], ['Chondroitin sulfate', 400, 'mg', 0], ['MSM', 400, 'mg', 0]],
+  },
 };
-// The Vitamins item counts as Spektro unless switched to "nothing" in the setup sheet.
-export const pillOf = hb => (hb && hb.id === 'vitamins' ? PILLS[hb.contents === undefined ? 'spektro' : hb.contents] || null : null);
+const MULTIS = Object.keys(PILLS).filter(k => PILLS[k].kind === 'multi');
+const READY = Object.keys(PILLS).filter(k => PILLS[k].kind === 'other');
+// The Vitamins item counts as Spektro unless another multivitamin (or "nothing") was picked in the setup sheet;
+// items added from "Ready-made supplements" carry their product in `contents`.
+export const pillOf = hb => {
+  if (!hb) return null;
+  if (hb.id === 'vitamins') return PILLS[hb.contents === undefined ? 'spektro' : hb.contents] || null;
+  return hb.contents ? PILLS[hb.contents] || null : null;
+};
 // Supplements taken on a day, as nutrient totals: { n: {vitC: 90...}, extra: [[label, amount, unit, ref]], taken: [{name, count, dose}] }
+// (the same extra from two products, e.g. biotin, is one line)
 export async function pillsOn(date) {
-  const c = await habitDay(date), out = { n: {}, extra: [], taken: [] };
+  const c = await habitDay(date), out = { n: {}, extra: [], taken: [] }, ex = new Map();
   for (const hb of allHabits()) {
     const pill = pillOf(hb), k = c[hb.id] || 0;
     if (!pill || !hb.on || k <= 0) continue;
-    out.taken.push({ name: pill.name, count: k, dose: t(pill.dose) }); // translated for showing (the data stays English)
+    out.taken.push({ name: pill.name, short: pill.short || pill.name, count: k, dose: t(pill.dose) }); // translated for showing (the data stays English)
     for (const [key, v] of Object.entries(pill.n)) out.n[key] = (out.n[key] || 0) + v * k;
-    for (const [label, v, unit, ref] of pill.extra) out.extra.push([t(label), v * k, unit, ref]);
+    for (const [label, v, unit, ref] of pill.extra) {
+      const key = label + '|' + unit, cur = ex.get(key);
+      if (cur) cur[1] += v * k; else ex.set(key, [t(label), v * k, unit, ref || 0]);
+    }
   }
+  out.extra = [...ex.values()];
   return out;
 }
 
@@ -87,7 +119,7 @@ export const allHabits = () => {
 // Built-in items keep their English name in settings (data); it is translated only when shown. Typed names stay as typed.
 const BUILT_NAMES = { water: 'Water', creatine: 'Creatine', vitamins: 'Vitamins', tea: 'Tea', coffee: 'Coffee' };
 export const BUILT_IDS = Object.keys(BUILT_NAMES);
-export const habitName = hb => (hb && BUILT_NAMES[hb.id] === hb.name ? t(hb.name) : hb ? hb.name : '');
+export const habitName = hb => (!hb ? '' : BUILT_NAMES[hb.id] === hb.name || (pillOf(hb) && pillOf(hb).item === hb.name) ? t(hb.name) : hb.name);
 export const activeHabits = () => allHabits().filter(x => x.on);
 // Water always counts glasses; tea and coffee count cups (mode 'count') or are ticked off (mode 'tick') — the user picks.
 // Counted items go past their goal; ticked items stop at it.
@@ -110,7 +142,27 @@ function change(date, id, decide) {
   queue = run.catch(() => {});
   return run;
 }
-export const bump = async (date, id, delta) => (await change(date, id, n => n + delta)).after;
+export const bump = async (date, id, delta) => { const hb = allHabits().find(x => x.id === id), r = await change(date, id, n => n + delta); if (hb) await syncDrink(date, hb, r.before, r.after); return r.after; };
+
+/* ---------- coffee type (0.20.0, owner: "different coffee types like latte") ---------- */
+// The Coffee item can be a café drink (latte, cappuccino...). Every cup counted then also logs one normal cup of that
+// drink in the food diary (row marked habit: 'coffee'); one cup less takes the newest one off again. Black coffee
+// (under 10 kcal a cup) is only counted here.
+export const drinkOf = hb => {
+  if (!hb || hb.id !== 'coffee' || !data.foodByKey) return null;
+  return data.foodByKey.get('cf:' + (hb.drink || 'filter-coffee')) || null;
+};
+const cupKcal = f => Math.round((f.n.kcal || 0) * f.portion.g / 100);
+const mealAt = date => { if (date !== today()) return 'Snacks'; const m = new Date().getHours() * 60 + new Date().getMinutes(); return m < 630 ? 'Breakfast' : m < 900 ? 'Lunch' : m < 1260 ? 'Dinner' : 'Snacks'; };
+async function syncDrink(date, hb, before, after) {
+  const f = drinkOf(hb);
+  if (!f || f.black || after === before) return;
+  if (after > before) for (let i = before; i < after; i++) await db.put('foodLog', { date, meal: mealAt(date), foodKey: f.key, name: foodName(f), grams: f.portion.g, n: f.n, habit: 'coffee' });
+  else {
+    const mine = (await db.by('foodLog', 'date', date)).filter(e => e.habit === 'coffee').sort((a, b) => b.id - a.id);
+    for (const e of mine.slice(0, before - after)) await db.del('foodLog', e.id);
+  }
+}
 
 const litres = ml => fmt(ml / 1000, 2).replace(/(\.\d)0$/, '$1');
 export function habitLine(hb, n, date = today()) {
@@ -129,6 +181,7 @@ export function habitLine(hb, n, date = today()) {
 // The decision uses the count at the moment of saving, not the one on screen.
 async function tapHabit(date, hb) {
   const { before, after } = await change(date, hb.id, n => (isCount(hb) ? n + 1 : isOnce(hb) ? (n >= 1 ? 0 : 1) : Math.min(hb.goal, n + 1)));
+  await syncDrink(date, hb, before, after);
   if (after === before && !isCount(hb)) toast(date === today() ? t('{name}: all {goal} done for today.', { name: habitName(hb), goal: hb.goal }) : t('{name}: all {goal} done.', { name: habitName(hb), goal: hb.goal }));
   else if (after > before) celebrate(date, hb, after);
   refresh();
@@ -179,6 +232,7 @@ export async function habitsCard(date) {
       return h('div', { class: 'hrow' },
         pic(hb, n, 'big'),
         h('div', { class: 'grow' }, h('b', {}, habitName(hb)), h('div', { class: 'muted small num' }, habitLine(hb, n, date)),
+          drinkOf(hb) && !drinkOf(hb).black ? h('div', { class: 'muted small' }, t('{drink} · {kcal} kcal a cup, added to your food', { drink: foodName(drinkOf(hb)), kcal: cupKcal(drinkOf(hb)) })) : null,
           // the multivitamin counts in the day's Vitamins & minerals: say so where it is ticked
           pillOf(hb) && n ? h('div', { class: 'pill-added' }, n > 1 ? t('💊 {n} × {name} added to the vitamins', { n, name: pillOf(hb).name }) : t('💊 {name} added to the vitamins', { name: pillOf(hb).name })) : null),
         isOnce(hb)
@@ -209,7 +263,7 @@ export async function habitsSheet() {
       const toggle = h('input', { type: 'checkbox', checked: hb.on, 'aria-label': t('Track {name}', { name: habitName(hb) }), onchange: async e => { hb.on = e.target.checked; await save(); draw(); } });
       return h('div', { class: 'hset' + (hb.on ? ' on' : '') },
         h('label', { class: 'check-row' }, toggle, h('span', { class: 'hpic small' }, h('img', { src: habitIconUrl(hb.icon, 0.7), alt: '' })), h('b', { class: 'grow' }, habitName(hb)),
-          own ? h('button', { class: 'hremove danger-text', 'aria-label': t('Remove {name}', { name: habitName(hb) }), onclick: async ev => { ev.preventDefault(); if (await confirmBox(t('Remove "{name}" from your list?', { name: habitName(hb) }), t('Remove'))) { list = list.filter(x => x !== hb); await save(); draw(); } } }, t('Remove')) : null),
+          own ? h('button', { class: 'hremove danger-text', 'aria-label': t('Remove {name}', { name: habitName(hb) }), onclick: async ev => { ev.preventDefault(); if (await confirmBox(t('Remove "{name}" from your list?', { name: habitName(hb) }), t('Remove'))) { list = list.filter(x => x !== hb); await save(); draw(); drawReady(); } } }, t('Remove')) : null),
         hb.on && hb.id === 'water' ? h('div', { class: 'hopts' },
           goalIn(hb, t('Glasses a day')),
           h('div', { class: 'hfield col' }, h('span', {}, t('Glass size')),
@@ -228,15 +282,38 @@ export async function habitsSheet() {
                   if (cur === k) return;
                   hb.mode = k; if (k === 'tick') hb.goal = 1; // ticking is usually once a day; "Times a day" can change it
                   await save(); draw(); } }, t(label)); }))),
+          hb.id === 'coffee' && data.foods ? h('label', { class: 'hfield col' }, h('span', {}, t('What do you usually drink?')),
+            h('select', { 'aria-label': t('What do you usually drink?'), onchange: async e => { hb.drink = e.target.value; await save(); draw(); } },
+              data.foods.filter(f => f.coffee).map(f => h('option', { value: f.key.slice(3), selected: f.key === 'cf:' + (hb.drink || 'filter-coffee') }, `${foodName(f)} · ${t('{kcal} kcal', { kcal: cupKcal(f) })}`)))) : null,
+          hb.id === 'coffee' && drinkOf(hb) ? h('p', { class: 'muted small' }, drinkOf(hb).black ? t('Black coffee has almost no calories, so it is only counted here.') : t('Every cup also adds one {drink} (about {kcal} kcal) to your food diary. One cup less takes it off again.', { drink: foodName(drinkOf(hb)), kcal: cupKcal(drinkOf(hb)) })) : null,
           goalIn(hb, isCup(hb) ? t('Cups a day') : t('Times a day')),
           h('p', { class: 'muted small' }, isCup(hb) ? t('Tap + for every cup, like water. You can go past the goal.') : t('Tap to tick it off when you have had it.'))) : null,
         hb.on && hb.id !== 'water' && !drink ? h('div', { class: 'hopts' }, goalIn(hb, t('Times a day')),
           hb.id === 'vitamins' ? h('div', { class: 'hfield col' }, h('span', {}, t('What\'s in it')),
             h('div', { class: 'seg wrap2', role: 'group', 'aria-label': t('What is in your vitamins') },
-              [['spektro', 'Solaray Spektro'], ['none', 'Nothing, just tick it']].map(([k, label]) => { const cur = hb.contents === undefined ? 'spektro' : hb.contents;
-                return h('button', { class: cur === k ? 'on' : '', 'aria-pressed': cur === k ? 'true' : 'false', onclick: async () => { hb.contents = k; await save(); draw(); } }, t(label)); })),
-            h('p', { class: 'muted small' }, pillOf(hb) ? t('Each capsule you tick off is added to the day\'s Vitamins & minerals on Food.') : t('Ticking it off only counts it.'))) : null) : null);
+              [...MULTIS.map(k => [k, PILLS[k].name]), ['none', 'Nothing, just tick it']].map(([k, label]) => { const cur = hb.contents === undefined ? 'spektro' : hb.contents;
+                return h('button', { class: cur === k ? 'on' : '', 'aria-pressed': cur === k ? 'true' : 'false', onclick: async () => { hb.contents = k; await save(); draw(); } }, k === 'none' ? t(label) : label); })),
+            h('p', { class: 'muted small' }, pillOf(hb) ? t('Each capsule you tick off is added to the day\'s Vitamins & minerals on Food.') : t('Ticking it off only counts it.'))) : null,
+          hb.id !== 'vitamins' && pillOf(hb) ? h('p', { class: 'muted small' }, t('{name}, {dose} each time. Every one you tick off is added to the day\'s Vitamins & minerals on Food.', { name: pillOf(hb).name, dose: t(pillOf(hb).dose) })) : null) : null);
     }));
+
+    // Ready-made supplements (0.20.0, the owner's bottles): one tap adds an item that knows what is in it
+    const ready = h('div', { class: 'hadd' });
+    const drawReady = () => {
+      const left = READY.filter(k => !list.some(x => x.contents === k));
+      ready.hidden = !left.length;
+      ready.replaceChildren(h('b', {}, t('Ready-made supplements')),
+        h('p', { class: 'muted small' }, t('Tap one to add it. What is in it counts in Vitamins & minerals on Food.')),
+        ...left.map(k => { const p = PILLS[k];
+          return h('button', { class: 'ready-pill', onclick: async () => {
+            if (list.some(x => x.contents === k)) return;
+            list.push({ id: 'p-' + k, name: p.item, on: true, goal: p.goal, icon: p.icon, contents: k });
+            await save(); draw(); drawReady();
+          } }, h('span', { class: 'hpic small' }, h('img', { src: habitIconUrl(p.icon), alt: '' })),
+            h('span', { class: 'grow' }, h('b', {}, '+ ' + t(p.item)), h('span', { class: 'muted small block' }, `${p.name} · ${t(p.dose)}`)));
+        }));
+    };
+    drawReady();
 
     // "Add your own" is built once, so typing a name survives switching other items on and off
     let icon = 'pill';
@@ -263,7 +340,7 @@ export async function habitsSheet() {
       h('div', { class: 'hfield col' }, h('span', {}, t('Picture')), pick),
       h('button', { class: 'btn primary block', onclick: async () => { const r = await addTyped(); if (r === false) { toast(t('Type a name first'), 'warn'); name.focus(); } } }, t('+ Add')));
 
-    body.append(h('p', { class: 'muted small' }, t('Switch on what you want to track. It shows on the Progress and Food screens and in the "Water & supplements" home-screen widget.')), rows, addBox);
+    body.append(h('p', { class: 'muted small' }, t('Switch on what you want to track. It shows on the Progress and Food screens and in the "Water & supplements" home-screen widget.')), rows, ready, addBox);
     draw();
     // a typed name that was never added with "+ Add" is added on Done instead of being thrown away
     b.append(body, h('button', { class: 'btn primary block', onclick: async () => { if ((await addTyped()) !== null) close(); } }, t('Done')));

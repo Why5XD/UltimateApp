@@ -1,0 +1,2849 @@
+{
+ "generated": "2026-12-04",
+ "notes": {
+  "density": "milk drinks 1 ml = 1.03 g, black coffee/espresso 1.0 g. ml counts liquid only (foam and ice not counted). per100ml is per ml of liquid.",
+  "espresso_ingredient": "12 kcal/100 g, P0.7 C1.5 F0.2 fibre0.5, from Starbucks Doppio sheet (7 kcal for 60 ml)",
+  "milk": "letmaelk 46 kcal P3.5 C4.7 F1.5 per 100 g (brief); whole milk 64 kcal",
+  "chain_check": "chain kcal scaled by protein (recipe protein / chain protein); Coffee#1 whole milk converted to semi by subtracting 18 kcal per 100 g milk",
+  "unreadable": {
+   "costa": "costa.co.uk guide PDFs return HTML/blocked; nutrition page has no numbers",
+   "espresso_house": "dk.espressohouse.com page has no numbers (links to /en/menu)",
+   "mcdonalds_dk": "mcdonalds.com DK product pages 403",
+   "joe_and_the_juice": "only a search-snippet of a UK menu (latte 45-260 kcal, cappuccino 140, flat white 105) - not opened, not used",
+   "starbucks_dk": "no .dk nutrition read; UK/IRE sheet used"
+  }
+ },
+ "drinks": [
+  {
+   "slug": "espresso",
+   "en": "Espresso (single)",
+   "da": "Espresso",
+   "fa": "اسپرسو",
+   "search": [
+    "espreso",
+    "expresso",
+    "espresso",
+    "kaffe"
+   ],
+   "recipe": {
+    "espresso_ml": 30,
+    "milk_ml": 0,
+    "other": "",
+    "cup_ml": 30,
+    "text": "1 single shot of espresso (about 30 ml)"
+   },
+   "milk": "none",
+   "milk_g": 0,
+   "syrup_g": 0,
+   "sugar_g": 0,
+   "cocoa_g": 0,
+   "other_g": {
+    "espresso": 30
+   },
+   "per_cup": {
+    "g": 30,
+    "ml": 30,
+    "kcal": 4,
+    "protein": 0.2,
+    "carbs": 0.5,
+    "fat": 0.1,
+    "fibre": 0.1,
+    "sugar": 0.0
+   },
+   "per100g": {
+    "kcal": 13.3,
+    "protein": 0.7,
+    "carbs": 1.7,
+    "fat": 0.3,
+    "fibre": 0.3,
+    "sugar": 0.0
+   },
+   "per100ml": {
+    "kcal": 13.3,
+    "protein": 0.7,
+    "carbs": 1.7,
+    "fat": 0.3,
+    "fibre": 0.3,
+    "sugar": 0.0
+   },
+   "density_g_per_ml": 1.0,
+   "atwater": {
+    "computed_kcal": 3.5,
+    "listed_kcal": 4,
+    "deviation_pct": 12.5,
+    "ok": true
+   },
+   "chains": [
+    {
+     "chain": "Starbucks UK/IRE (Spring FY25 beverage sheet)",
+     "size": "Single",
+     "milk": "none",
+     "kcal": 4,
+     "protein": 0.2,
+     "carbs": 0.4,
+     "fat": 0.1,
+     "sugar": 0,
+     "fibre": 0.1,
+     "url": "https://www.starbucks.ie/sites/starbucks-ie-pwa/files/2025-04/Bev%20nut.pdf"
+    },
+    {
+     "chain": "Coffee#1 UK (core beverage sheet, Apr 2026)",
+     "size": "Single",
+     "milk": "whole",
+     "kcal": 3,
+     "protein": 0.2,
+     "carbs": 0.3,
+     "fat": 0.1,
+     "sugar": 0.1,
+     "fibre": 0,
+     "url": "https://www.coffee1.co.uk/wp-content/uploads/2026/04/C1-Core-Beverage-Allergen-Nutritional-Information-April-26-v1.pdf"
+    }
+   ],
+   "chain_check_vs_recipe": [],
+   "recipe_vs_chain_pct": null,
+   "chosen": {
+    "size_label_en": "1 shot (30 ml)",
+    "size_label_da": "1 shot (30 ml)",
+    "ml": 30,
+    "kcal": 4,
+    "protein": 0.2,
+    "carbs": 0.5,
+    "fat": 0.1,
+    "fibre": 0.1,
+    "sugar": 0.0
+   },
+   "sizes": [
+    {
+     "label_en": "Single (30 ml)",
+     "ml": 30
+    },
+    {
+     "label_en": "Double (60 ml)",
+     "ml": 60
+    }
+   ],
+   "note": "One 30 ml shot. Chains list 3-4 kcal for a single; the recipe uses the Starbucks Doppio numbers halved.",
+   "sources": [
+    {
+     "url": "https://www.starbucks.ie/sites/starbucks-ie-pwa/files/2025-04/Bev%20nut.pdf",
+     "what": "Starbucks UK/IRE beverage nutritional information, Spring FY25 (official PDF, semi-skimmed milk rows, Tall = 12 oz)",
+     "values": "per drink, see chains"
+    },
+    {
+     "url": "https://www.coffee1.co.uk/wp-content/uploads/2026/04/C1-Core-Beverage-Allergen-Nutritional-Information-April-26-v1.pdf",
+     "what": "Coffee#1 core beverage allergen + nutritional sheet (official PDF, per 100 ml and per product, whole milk)",
+     "values": "see chains"
+    }
+   ]
+  },
+  {
+   "slug": "double-espresso",
+   "en": "Double espresso (doppio)",
+   "da": "Dobbelt espresso",
+   "fa": "دبل اسپرسو",
+   "search": [
+    "doppio",
+    "double shot",
+    "dobbelt"
+   ],
+   "recipe": {
+    "espresso_ml": 60,
+    "milk_ml": 0,
+    "other": "",
+    "cup_ml": 60,
+    "text": "2 shots of espresso (about 60 ml)"
+   },
+   "milk": "none",
+   "milk_g": 0,
+   "syrup_g": 0,
+   "sugar_g": 0,
+   "cocoa_g": 0,
+   "other_g": {
+    "espresso": 60
+   },
+   "per_cup": {
+    "g": 60,
+    "ml": 60,
+    "kcal": 7,
+    "protein": 0.4,
+    "carbs": 0.9,
+    "fat": 0.1,
+    "fibre": 0.3,
+    "sugar": 0.1
+   },
+   "per100g": {
+    "kcal": 11.7,
+    "protein": 0.7,
+    "carbs": 1.5,
+    "fat": 0.2,
+    "fibre": 0.5,
+    "sugar": 0.2
+   },
+   "per100ml": {
+    "kcal": 11.7,
+    "protein": 0.7,
+    "carbs": 1.5,
+    "fat": 0.2,
+    "fibre": 0.5,
+    "sugar": 0.2
+   },
+   "density_g_per_ml": 1.0,
+   "atwater": {
+    "computed_kcal": 5.5,
+    "listed_kcal": 7,
+    "deviation_pct": 21.4,
+    "ok": true
+   },
+   "chains": [
+    {
+     "chain": "Starbucks UK/IRE (Spring FY25 beverage sheet)",
+     "size": "Doppio",
+     "milk": "none",
+     "kcal": 7,
+     "protein": 0.4,
+     "carbs": 0.9,
+     "fat": 0.1,
+     "sugar": 0.1,
+     "fibre": 0.3,
+     "url": "https://www.starbucks.ie/sites/starbucks-ie-pwa/files/2025-04/Bev%20nut.pdf"
+    },
+    {
+     "chain": "Coffee#1 UK (core beverage sheet, Apr 2026)",
+     "size": "Double",
+     "milk": "whole",
+     "kcal": 5,
+     "protein": 0.4,
+     "carbs": 0.6,
+     "fat": 0.1,
+     "sugar": 0.3,
+     "fibre": 0,
+     "url": "https://www.coffee1.co.uk/wp-content/uploads/2026/04/C1-Core-Beverage-Allergen-Nutritional-Information-April-26-v1.pdf"
+    }
+   ],
+   "chain_check_vs_recipe": [],
+   "recipe_vs_chain_pct": null,
+   "chosen": {
+    "size_label_en": "1 double (60 ml)",
+    "size_label_da": "1 dobbelt (60 ml)",
+    "ml": 60,
+    "kcal": 7,
+    "protein": 0.4,
+    "carbs": 0.9,
+    "fat": 0.1,
+    "fibre": 0.3,
+    "sugar": 0.1
+   },
+   "sizes": [
+    {
+     "label_en": "Double (60 ml)",
+     "ml": 60
+    }
+   ],
+   "note": "Two shots. Starbucks Doppio sheet value (7 kcal) is the basis for the espresso ingredient numbers.",
+   "sources": [
+    {
+     "url": "https://www.starbucks.ie/sites/starbucks-ie-pwa/files/2025-04/Bev%20nut.pdf",
+     "what": "Starbucks UK/IRE beverage nutritional information, Spring FY25 (official PDF, semi-skimmed milk rows, Tall = 12 oz)",
+     "values": "per drink, see chains"
+    },
+    {
+     "url": "https://www.coffee1.co.uk/wp-content/uploads/2026/04/C1-Core-Beverage-Allergen-Nutritional-Information-April-26-v1.pdf",
+     "what": "Coffee#1 core beverage allergen + nutritional sheet (official PDF, per 100 ml and per product, whole milk)",
+     "values": "see chains"
+    }
+   ]
+  },
+  {
+   "slug": "americano",
+   "en": "Americano",
+   "da": "Americano",
+   "fa": "آمریکانو",
+   "search": [
+    "americano",
+    "amerikano",
+    "long black",
+    "lungo"
+   ],
+   "recipe": {
+    "espresso_ml": 60,
+    "milk_ml": 0,
+    "other": "hot water 190 ml",
+    "cup_ml": 250,
+    "text": "Double espresso topped up with hot water"
+   },
+   "milk": "none",
+   "milk_g": 0,
+   "syrup_g": 0,
+   "sugar_g": 0,
+   "cocoa_g": 0,
+   "other_g": {
+    "espresso": 60
+   },
+   "per_cup": {
+    "g": 250,
+    "ml": 250,
+    "kcal": 7,
+    "protein": 0.4,
+    "carbs": 0.9,
+    "fat": 0.1,
+    "fibre": 0.3,
+    "sugar": 0.1
+   },
+   "per100g": {
+    "kcal": 2.8,
+    "protein": 0.2,
+    "carbs": 0.4,
+    "fat": 0.0,
+    "fibre": 0.1,
+    "sugar": 0.0
+   },
+   "per100ml": {
+    "kcal": 2.8,
+    "protein": 0.2,
+    "carbs": 0.4,
+    "fat": 0.0,
+    "fibre": 0.1,
+    "sugar": 0.0
+   },
+   "density_g_per_ml": 1.0,
+   "atwater": {
+    "computed_kcal": 5.5,
+    "listed_kcal": 7,
+    "deviation_pct": 21.4,
+    "ok": true
+   },
+   "chains": [
+    {
+     "chain": "Starbucks UK/IRE (Spring FY25 beverage sheet)",
+     "size": "Tall 12 oz",
+     "milk": "none",
+     "kcal": 7,
+     "protein": 0.4,
+     "carbs": 0.9,
+     "fat": 0.1,
+     "sugar": 0.1,
+     "fibre": 0.3,
+     "url": "https://www.starbucks.ie/sites/starbucks-ie-pwa/files/2025-04/Bev%20nut.pdf"
+    },
+    {
+     "chain": "Coffee#1 UK (core beverage sheet, Apr 2026)",
+     "size": "Regular",
+     "milk": "whole",
+     "kcal": 5,
+     "protein": 0.4,
+     "carbs": 0.6,
+     "fat": 0.1,
+     "sugar": 0.3,
+     "fibre": 0,
+     "url": "https://www.coffee1.co.uk/wp-content/uploads/2026/04/C1-Core-Beverage-Allergen-Nutritional-Information-April-26-v1.pdf"
+    }
+   ],
+   "chain_check_vs_recipe": [],
+   "recipe_vs_chain_pct": null,
+   "chosen": {
+    "size_label_en": "1 cup (250 ml)",
+    "size_label_da": "1 kop (250 ml)",
+    "ml": 250,
+    "kcal": 7,
+    "protein": 0.4,
+    "carbs": 0.9,
+    "fat": 0.1,
+    "fibre": 0.3,
+    "sugar": 0.1
+   },
+   "sizes": [
+    {
+     "label_en": "Small (250 ml)",
+     "label_da": "Lille (250 ml)",
+     "ml": 250
+    },
+    {
+     "label_en": "Medium (350 ml)",
+     "label_da": "Mellem (350 ml)",
+     "ml": 350
+    },
+    {
+     "label_en": "Large (470 ml)",
+     "label_da": "Stor (470 ml)",
+     "ml": 470
+    }
+   ],
+   "note": "Double espresso + hot water; practically zero calories. Chains list 5-7 kcal. Milk added at the table is not counted.",
+   "sources": [
+    {
+     "url": "https://www.starbucks.ie/sites/starbucks-ie-pwa/files/2025-04/Bev%20nut.pdf",
+     "what": "Starbucks UK/IRE beverage nutritional information, Spring FY25 (official PDF, semi-skimmed milk rows, Tall = 12 oz)",
+     "values": "per drink, see chains"
+    },
+    {
+     "url": "https://www.coffee1.co.uk/wp-content/uploads/2026/04/C1-Core-Beverage-Allergen-Nutritional-Information-April-26-v1.pdf",
+     "what": "Coffee#1 core beverage allergen + nutritional sheet (official PDF, per 100 ml and per product, whole milk)",
+     "values": "see chains"
+    }
+   ]
+  },
+  {
+   "slug": "filter-coffee",
+   "en": "Black filter coffee",
+   "da": "Filterkaffe (sort)",
+   "fa": "قهوه فیلتر (ساده)",
+   "search": [
+    "kaffe",
+    "coffee",
+    "filter",
+    "brygget kaffe",
+    "sort kaffe",
+    "drip",
+    "pressekande"
+   ],
+   "recipe": {
+    "espresso_ml": 0,
+    "milk_ml": 0,
+    "other": "brewed coffee 250 ml",
+    "cup_ml": 250,
+    "text": "Brewed filter coffee, black"
+   },
+   "milk": "none",
+   "milk_g": 0,
+   "syrup_g": 0,
+   "sugar_g": 0,
+   "cocoa_g": 0,
+   "other_g": {},
+   "per_cup": {
+    "g": 250,
+    "ml": 250,
+    "kcal": 2,
+    "protein": 0.2,
+    "carbs": 0.0,
+    "fat": 0.0,
+    "fibre": 0.0,
+    "sugar": 0.0
+   },
+   "per100g": {
+    "kcal": 0.8,
+    "protein": 0.1,
+    "carbs": 0.0,
+    "fat": 0.0,
+    "fibre": 0.0,
+    "sugar": 0.0
+   },
+   "per100ml": {
+    "kcal": 0.8,
+    "protein": 0.1,
+    "carbs": 0.0,
+    "fat": 0.0,
+    "fibre": 0.0,
+    "sugar": 0.0
+   },
+   "density_g_per_ml": 1.0,
+   "atwater": {
+    "computed_kcal": 0.8,
+    "listed_kcal": 2,
+    "deviation_pct": 60.0,
+    "ok": true
+   },
+   "chains": [
+    {
+     "chain": "Coffee#1 UK (core beverage sheet, Apr 2026)",
+     "size": "Regular americano (black), closest chain item",
+     "milk": "whole",
+     "kcal": 5,
+     "protein": 0.4,
+     "carbs": 0.6,
+     "fat": 0.1,
+     "sugar": 0.3,
+     "fibre": 0,
+     "url": "https://www.coffee1.co.uk/wp-content/uploads/2026/04/C1-Core-Beverage-Allergen-Nutritional-Information-April-26-v1.pdf",
+     "note": "Coffee#1 has no filter coffee; black americano used. Starbucks lists Freshly Brewed Tall at 25 kcal (1.1 g fat, 1.1 g protein) - looks like it includes milk, so NOT used as black coffee."
+    }
+   ],
+   "chain_check_vs_recipe": [],
+   "recipe_vs_chain_pct": null,
+   "chosen": {
+    "size_label_en": "1 cup (250 ml)",
+    "size_label_da": "1 kop (250 ml)",
+    "ml": 250,
+    "kcal": 2,
+    "protein": 0.2,
+    "carbs": 0.0,
+    "fat": 0.0,
+    "fibre": 0.0,
+    "sugar": 0.0
+   },
+   "sizes": [
+    {
+     "label_en": "Cup (200 ml)",
+     "ml": 200
+    },
+    {
+     "label_en": "Mug (300 ml)",
+     "ml": 300
+    },
+    {
+     "label_en": "Large mug (400 ml)",
+     "ml": 400
+    }
+   ],
+   "note": "Brewed coffee is about 1 kcal per 100 ml (brief + Coffee#1 black Americano 1 kcal/100 ml). Milk or sugar are extra.",
+   "sources": [
+    {
+     "url": "https://www.coffee1.co.uk/wp-content/uploads/2026/04/C1-Core-Beverage-Allergen-Nutritional-Information-April-26-v1.pdf",
+     "what": "Coffee#1 core beverage allergen + nutritional sheet (official PDF, per 100 ml and per product, whole milk)",
+     "values": "see chains"
+    },
+    {
+     "url": "https://www.starbucks.ie/sites/starbucks-ie-pwa/files/2025-04/Bev%20nut.pdf",
+     "what": "Starbucks Freshly Brewed Tall 25 kcal (not used, see doubt)",
+     "values": "25 kcal, F1.1, C2.2, P1.1"
+    }
+   ]
+  },
+  {
+   "slug": "cappuccino",
+   "en": "Cappuccino",
+   "da": "Cappuccino",
+   "fa": "کاپوچینو",
+   "search": [
+    "capuccino",
+    "cappucino",
+    "cappuchino",
+    "kapuchino",
+    "cappucino",
+    "kapucino"
+   ],
+   "recipe": {
+    "espresso_ml": 30,
+    "milk_ml": 165,
+    "other": "foam",
+    "cup_ml": 250,
+    "text": "1 shot espresso + about 165 ml steamed milk with thick foam"
+   },
+   "milk": "semi-skimmed 1.5%",
+   "milk_g": 165,
+   "syrup_g": 0,
+   "sugar_g": 0,
+   "cocoa_g": 0,
+   "other_g": {
+    "espresso": 30
+   },
+   "per_cup": {
+    "g": 195,
+    "ml": 189,
+    "kcal": 80,
+    "protein": 6.0,
+    "carbs": 8.2,
+    "fat": 2.5,
+    "fibre": 0.1,
+    "sugar": 7.8
+   },
+   "per100g": {
+    "kcal": 41.0,
+    "protein": 3.1,
+    "carbs": 4.2,
+    "fat": 1.3,
+    "fibre": 0.1,
+    "sugar": 4.0
+   },
+   "per100ml": {
+    "kcal": 42.3,
+    "protein": 3.2,
+    "carbs": 4.3,
+    "fat": 1.3,
+    "fibre": 0.1,
+    "sugar": 4.1
+   },
+   "density_g_per_ml": 1.03,
+   "atwater": {
+    "computed_kcal": 79.1,
+    "listed_kcal": 80,
+    "deviation_pct": 1.1,
+    "ok": true
+   },
+   "chains": [
+    {
+     "chain": "Starbucks UK/IRE (Spring FY25 beverage sheet)",
+     "size": "Tall 12 oz",
+     "milk": "semi-skimmed",
+     "kcal": 103,
+     "protein": 7.4,
+     "carbs": 10.3,
+     "fat": 3.5,
+     "sugar": 9.5,
+     "fibre": 0.3,
+     "url": "https://www.starbucks.ie/sites/starbucks-ie-pwa/files/2025-04/Bev%20nut.pdf"
+    },
+    {
+     "chain": "Starbucks UK/IRE (Spring FY25 beverage sheet)",
+     "size": "Grande 16 oz",
+     "milk": "semi-skimmed",
+     "kcal": 130,
+     "protein": 9.4,
+     "carbs": 12.9,
+     "fat": 4.5,
+     "sugar": 12.1,
+     "fibre": 0.3,
+     "url": "https://www.starbucks.ie/sites/starbucks-ie-pwa/files/2025-04/Bev%20nut.pdf"
+    },
+    {
+     "chain": "Coffee#1 UK (core beverage sheet, Apr 2026)",
+     "size": "Regular (~200 ml)",
+     "milk": "whole",
+     "kcal": 112,
+     "protein": 6.0,
+     "carbs": 8.1,
+     "fat": 6.2,
+     "sugar": 7.7,
+     "fibre": 0,
+     "url": "https://www.coffee1.co.uk/wp-content/uploads/2026/04/C1-Core-Beverage-Allergen-Nutritional-Information-April-26-v1.pdf",
+     "ml_from_kcal_per_100ml": 200,
+     "kcal_per_100ml": 56
+    }
+   ],
+   "chain_check_vs_recipe": [
+    {
+     "chain": "Starbucks UK/IRE (Spring FY25 beverage sheet)",
+     "kcal_scaled_to_recipe_protein_semi_skimmed": 84
+    },
+    {
+     "chain": "Starbucks UK/IRE (Spring FY25 beverage sheet)",
+     "kcal_scaled_to_recipe_protein_semi_skimmed": 83
+    },
+    {
+     "chain": "Coffee#1 UK (core beverage sheet, Apr 2026)",
+     "kcal_scaled_to_recipe_protein_semi_skimmed": 112
+    }
+   ],
+   "recipe_vs_chain_pct": -14,
+   "chosen": {
+    "size_label_en": "1 cup (200 ml)",
+    "size_label_da": "1 kop (200 ml)",
+    "ml": 189,
+    "kcal": 80,
+    "protein": 6.0,
+    "carbs": 8.2,
+    "fat": 2.5,
+    "fibre": 0.1,
+    "sugar": 7.8
+   },
+   "sizes": [
+    {
+     "label_en": "Small (200 ml)",
+     "label_da": "Lille (200 ml)",
+     "ml": 200
+    },
+    {
+     "label_en": "Medium (300 ml)",
+     "label_da": "Mellem (300 ml)",
+     "ml": 300
+    },
+    {
+     "label_en": "Large (400 ml)",
+     "label_da": "Stor (400 ml)",
+     "ml": 400
+    }
+   ],
+   "note": "One shot of espresso with steamed milk and foam, about 200 ml of liquid. Recipe maths; the Starbucks Tall (211 g of milk) and Coffee#1 Regular (whole milk) are bigger/richer.",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Cappuccino",
+     "what": "cappuccino: espresso + milk + foam, 150-180 ml cup, Italy 25 ml espresso",
+     "values": "recipe volumes"
+    },
+    {
+     "url": "https://www.starbucks.ie/sites/starbucks-ie-pwa/files/2025-04/Bev%20nut.pdf",
+     "what": "Starbucks UK/IRE beverage nutritional information, Spring FY25 (official PDF, semi-skimmed milk rows, Tall = 12 oz)",
+     "values": "per drink, see chains"
+    },
+    {
+     "url": "https://www.coffee1.co.uk/wp-content/uploads/2026/04/C1-Core-Beverage-Allergen-Nutritional-Information-April-26-v1.pdf",
+     "what": "Coffee#1 core beverage allergen + nutritional sheet (official PDF, per 100 ml and per product, whole milk)",
+     "values": "see chains"
+    }
+   ]
+  },
+  {
+   "slug": "latte",
+   "en": "Caffe latte",
+   "da": "Café latte",
+   "fa": "کافه لاته",
+   "search": [
+    "cafe latte",
+    "caffe latte",
+    "latte",
+    "kaffe latte",
+    "late",
+    "lattee"
+   ],
+   "recipe": {
+    "espresso_ml": 30,
+    "milk_ml": 250,
+    "other": "thin foam",
+    "cup_ml": 330,
+    "text": "1 shot espresso + about 250 ml steamed milk, thin foam"
+   },
+   "milk": "semi-skimmed 1.5%",
+   "milk_g": 250,
+   "syrup_g": 0,
+   "sugar_g": 0,
+   "cocoa_g": 0,
+   "other_g": {
+    "espresso": 30
+   },
+   "per_cup": {
+    "g": 280,
+    "ml": 272,
+    "kcal": 119,
+    "protein": 9.0,
+    "carbs": 12.2,
+    "fat": 3.8,
+    "fibre": 0.1,
+    "sugar": 11.8
+   },
+   "per100g": {
+    "kcal": 42.5,
+    "protein": 3.2,
+    "carbs": 4.4,
+    "fat": 1.4,
+    "fibre": 0.0,
+    "sugar": 4.2
+   },
+   "per100ml": {
+    "kcal": 43.8,
+    "protein": 3.3,
+    "carbs": 4.5,
+    "fat": 1.4,
+    "fibre": 0.0,
+    "sugar": 4.3
+   },
+   "density_g_per_ml": 1.03,
+   "atwater": {
+    "computed_kcal": 118.8,
+    "listed_kcal": 119,
+    "deviation_pct": 0.2,
+    "ok": true
+   },
+   "chains": [
+    {
+     "chain": "Starbucks UK/IRE (Spring FY25 beverage sheet)",
+     "size": "Tall 12 oz",
+     "milk": "semi-skimmed",
+     "kcal": 124,
+     "protein": 8.9,
+     "carbs": 12.3,
+     "fat": 4.3,
+     "sugar": 11.5,
+     "fibre": 0.3,
+     "url": "https://www.starbucks.ie/sites/starbucks-ie-pwa/files/2025-04/Bev%20nut.pdf"
+    },
+    {
+     "chain": "Starbucks UK/IRE (Spring FY25 beverage sheet)",
+     "size": "Grande 16 oz",
+     "milk": "semi-skimmed",
+     "kcal": 151,
+     "protein": 10.9,
+     "carbs": 15,
+     "fat": 5.2,
+     "sugar": 14.2,
+     "fibre": 0.3,
+     "url": "https://www.starbucks.ie/sites/starbucks-ie-pwa/files/2025-04/Bev%20nut.pdf"
+    },
+    {
+     "chain": "Coffee#1 UK (core beverage sheet, Apr 2026)",
+     "size": "Regular (~274 ml)",
+     "milk": "whole",
+     "kcal": 156,
+     "protein": 8.3,
+     "carbs": 11.2,
+     "fat": 8.8,
+     "sugar": 10.8,
+     "fibre": 0,
+     "url": "https://www.coffee1.co.uk/wp-content/uploads/2026/04/C1-Core-Beverage-Allergen-Nutritional-Information-April-26-v1.pdf",
+     "ml_from_kcal_per_100ml": 274,
+     "kcal_per_100ml": 57
+    },
+    {
+     "chain": "Coffee#1 UK (core beverage sheet, Apr 2026)",
+     "size": "Large (~324 ml)",
+     "milk": "whole",
+     "kcal": 188,
+     "protein": 9.9,
+     "carbs": 13.4,
+     "fat": 10.6,
+     "sugar": 13.0,
+     "fibre": 0,
+     "url": "https://www.coffee1.co.uk/wp-content/uploads/2026/04/C1-Core-Beverage-Allergen-Nutritional-Information-April-26-v1.pdf",
+     "ml_from_kcal_per_100ml": 324,
+     "kcal_per_100ml": 58
+    }
+   ],
+   "chain_check_vs_recipe": [
+    {
+     "chain": "Starbucks UK/IRE (Spring FY25 beverage sheet)",
+     "kcal_scaled_to_recipe_protein_semi_skimmed": 125
+    },
+    {
+     "chain": "Starbucks UK/IRE (Spring FY25 beverage sheet)",
+     "kcal_scaled_to_recipe_protein_semi_skimmed": 125
+    },
+    {
+     "chain": "Coffee#1 UK (core beverage sheet, Apr 2026)",
+     "kcal_scaled_to_recipe_protein_semi_skimmed": 169
+    },
+    {
+     "chain": "Coffee#1 UK (core beverage sheet, Apr 2026)",
+     "kcal_scaled_to_recipe_protein_semi_skimmed": 170
+    }
+   ],
+   "recipe_vs_chain_pct": -19,
+   "chosen": {
+    "size_label_en": "1 cup (300 ml)",
+    "size_label_da": "1 kop (300 ml)",
+    "ml": 272,
+    "kcal": 119,
+    "protein": 9.0,
+    "carbs": 12.2,
+    "fat": 3.8,
+    "fibre": 0.1,
+    "sugar": 11.8
+   },
+   "sizes": [
+    {
+     "label_en": "Small (250 ml)",
+     "label_da": "Lille (250 ml)",
+     "ml": 250
+    },
+    {
+     "label_en": "Medium (350 ml)",
+     "label_da": "Mellem (350 ml)",
+     "ml": 350
+    },
+    {
+     "label_en": "Large (470 ml)",
+     "label_da": "Stor (470 ml)",
+     "ml": 470
+    }
+   ],
+   "note": "One shot of espresso and about 250 ml steamed milk. Matches the Starbucks Tall (8.9 g protein) closely; Coffee#1 uses whole milk so it is higher.",
+   "sources": [
+    {
+     "url": "https://www.starbucks.ie/sites/starbucks-ie-pwa/files/2025-04/Bev%20nut.pdf",
+     "what": "Starbucks UK/IRE beverage nutritional information, Spring FY25 (official PDF, semi-skimmed milk rows, Tall = 12 oz)",
+     "values": "per drink, see chains"
+    },
+    {
+     "url": "https://www.coffee1.co.uk/wp-content/uploads/2026/04/C1-Core-Beverage-Allergen-Nutritional-Information-April-26-v1.pdf",
+     "what": "Coffee#1 core beverage allergen + nutritional sheet (official PDF, per 100 ml and per product, whole milk)",
+     "values": "see chains"
+    }
+   ]
+  },
+  {
+   "slug": "flat-white",
+   "en": "Flat white",
+   "da": "Flat white",
+   "fa": "فلت وایت",
+   "search": [
+    "flatwhite",
+    "flat whit",
+    "flat-white"
+   ],
+   "recipe": {
+    "espresso_ml": 60,
+    "milk_ml": 120,
+    "other": "very thin microfoam",
+    "cup_ml": 180,
+    "text": "Double (ristretto) espresso + about 120 ml steamed milk, almost no foam"
+   },
+   "milk": "semi-skimmed 1.5%",
+   "milk_g": 120,
+   "syrup_g": 0,
+   "sugar_g": 0,
+   "cocoa_g": 0,
+   "other_g": {
+    "espresso": 60
+   },
+   "per_cup": {
+    "g": 180,
+    "ml": 175,
+    "kcal": 62,
+    "protein": 4.6,
+    "carbs": 6.5,
+    "fat": 1.9,
+    "fibre": 0.3,
+    "sugar": 5.7
+   },
+   "per100g": {
+    "kcal": 34.4,
+    "protein": 2.6,
+    "carbs": 3.6,
+    "fat": 1.1,
+    "fibre": 0.2,
+    "sugar": 3.2
+   },
+   "per100ml": {
+    "kcal": 35.4,
+    "protein": 2.6,
+    "carbs": 3.7,
+    "fat": 1.1,
+    "fibre": 0.2,
+    "sugar": 3.3
+   },
+   "density_g_per_ml": 1.03,
+   "atwater": {
+    "computed_kcal": 60.9,
+    "listed_kcal": 62,
+    "deviation_pct": 1.8,
+    "ok": true
+   },
+   "chains": [
+    {
+     "chain": "Starbucks UK/IRE (Spring FY25 beverage sheet)",
+     "size": "Short 8 oz",
+     "milk": "semi-skimmed",
+     "kcal": 59,
+     "protein": 4.2,
+     "carbs": 6.0,
+     "fat": 2.0,
+     "sugar": 5.1,
+     "fibre": 0.3,
+     "url": "https://www.starbucks.ie/sites/starbucks-ie-pwa/files/2025-04/Bev%20nut.pdf"
+    },
+    {
+     "chain": "Coffee#1 UK (core beverage sheet, Apr 2026)",
+     "size": "Small (~161 ml)",
+     "milk": "whole",
+     "kcal": 87,
+     "protein": 4.6,
+     "carbs": 6.3,
+     "fat": 4.8,
+     "sugar": 6.0,
+     "fibre": 0,
+     "url": "https://www.coffee1.co.uk/wp-content/uploads/2026/04/C1-Core-Beverage-Allergen-Nutritional-Information-April-26-v1.pdf",
+     "ml_from_kcal_per_100ml": 161,
+     "kcal_per_100ml": 54
+    }
+   ],
+   "chain_check_vs_recipe": [
+    {
+     "chain": "Starbucks UK/IRE (Spring FY25 beverage sheet)",
+     "kcal_scaled_to_recipe_protein_semi_skimmed": 65
+    },
+    {
+     "chain": "Coffee#1 UK (core beverage sheet, Apr 2026)",
+     "kcal_scaled_to_recipe_protein_semi_skimmed": 87
+    }
+   ],
+   "recipe_vs_chain_pct": -18,
+   "chosen": {
+    "size_label_en": "1 cup (180 ml)",
+    "size_label_da": "1 kop (180 ml)",
+    "ml": 175,
+    "kcal": 62,
+    "protein": 4.6,
+    "carbs": 6.5,
+    "fat": 1.9,
+    "fibre": 0.3,
+    "sugar": 5.7
+   },
+   "sizes": [
+    {
+     "label_en": "Small (160 ml)",
+     "ml": 160
+    },
+    {
+     "label_en": "Medium (240 ml)",
+     "ml": 240
+    },
+    {
+     "label_en": "Large (300 ml)",
+     "ml": 300
+    }
+   ],
+   "note": "Double shot and little milk in a small cup, so stronger and smaller than a latte. Starbucks Short sheet value is 59 kcal.",
+   "sources": [
+    {
+     "url": "https://www.starbucks.ie/sites/starbucks-ie-pwa/files/2025-04/Bev%20nut.pdf",
+     "what": "Starbucks UK/IRE beverage nutritional information, Spring FY25 (official PDF, semi-skimmed milk rows, Tall = 12 oz)",
+     "values": "per drink, see chains"
+    },
+    {
+     "url": "https://www.coffee1.co.uk/wp-content/uploads/2026/04/C1-Core-Beverage-Allergen-Nutritional-Information-April-26-v1.pdf",
+     "what": "Coffee#1 core beverage allergen + nutritional sheet (official PDF, per 100 ml and per product, whole milk)",
+     "values": "see chains"
+    }
+   ]
+  },
+  {
+   "slug": "cortado",
+   "en": "Cortado",
+   "da": "Cortado",
+   "fa": "کورتادو",
+   "search": [
+    "cortado",
+    "gibraltar",
+    "piccolo"
+   ],
+   "recipe": {
+    "espresso_ml": 60,
+    "milk_ml": 80,
+    "other": "no foam",
+    "cup_ml": 140,
+    "text": "Double espresso + about 80 ml warm milk, no foam"
+   },
+   "milk": "semi-skimmed 1.5%",
+   "milk_g": 80,
+   "syrup_g": 0,
+   "sugar_g": 0,
+   "cocoa_g": 0,
+   "other_g": {
+    "espresso": 60
+   },
+   "per_cup": {
+    "g": 140,
+    "ml": 136,
+    "kcal": 44,
+    "protein": 3.2,
+    "carbs": 4.7,
+    "fat": 1.3,
+    "fibre": 0.3,
+    "sugar": 3.8
+   },
+   "per100g": {
+    "kcal": 31.4,
+    "protein": 2.3,
+    "carbs": 3.4,
+    "fat": 0.9,
+    "fibre": 0.2,
+    "sugar": 2.7
+   },
+   "per100ml": {
+    "kcal": 32.4,
+    "protein": 2.4,
+    "carbs": 3.5,
+    "fat": 1.0,
+    "fibre": 0.2,
+    "sugar": 2.8
+   },
+   "density_g_per_ml": 1.03,
+   "atwater": {
+    "computed_kcal": 42.7,
+    "listed_kcal": 44,
+    "deviation_pct": 3.0,
+    "ok": true
+   },
+   "chains": [
+    {
+     "chain": "Starbucks UK/IRE (Spring FY25 beverage sheet)",
+     "size": "Short 8 oz",
+     "milk": "semi-skimmed",
+     "kcal": 54,
+     "protein": 3.9,
+     "carbs": 6.0,
+     "fat": 1.7,
+     "sugar": 4.6,
+     "fibre": 0,
+     "url": "https://www.starbucks.ie/sites/starbucks-ie-pwa/files/2025-04/Bev%20nut.pdf"
+    },
+    {
+     "chain": "Coffee#1 UK (core beverage sheet, Apr 2026)",
+     "size": "Piccolo Small (closest, whole milk)",
+     "milk": "whole",
+     "kcal": 47,
+     "protein": 2.5,
+     "carbs": 3.4,
+     "fat": 2.6,
+     "sugar": 3.2,
+     "fibre": 0,
+     "url": "https://www.coffee1.co.uk/wp-content/uploads/2026/04/C1-Core-Beverage-Allergen-Nutritional-Information-April-26-v1.pdf"
+    }
+   ],
+   "chain_check_vs_recipe": [
+    {
+     "chain": "Starbucks UK/IRE (Spring FY25 beverage sheet)",
+     "kcal_scaled_to_recipe_protein_semi_skimmed": 44
+    },
+    {
+     "chain": "Coffee#1 UK (core beverage sheet, Apr 2026)",
+     "kcal_scaled_to_recipe_protein_semi_skimmed": 60
+    }
+   ],
+   "recipe_vs_chain_pct": -15,
+   "chosen": {
+    "size_label_en": "1 cup (140 ml)",
+    "size_label_da": "1 kop (140 ml)",
+    "ml": 136,
+    "kcal": 44,
+    "protein": 3.2,
+    "carbs": 4.7,
+    "fat": 1.3,
+    "fibre": 0.3,
+    "sugar": 3.8
+   },
+   "sizes": [
+    {
+     "label_en": "Small (100 ml)",
+     "ml": 100
+    },
+    {
+     "label_en": "Normal (140 ml)",
+     "ml": 140
+    },
+    {
+     "label_en": "Large (200 ml)",
+     "ml": 200
+    }
+   ],
+   "note": "Espresso cut with about the same amount of warm milk (1:1 to 1:2). Starbucks uses a little more milk (3.9 g protein).",
+   "sources": [
+    {
+     "url": "https://www.starbucks.ie/sites/starbucks-ie-pwa/files/2025-04/Bev%20nut.pdf",
+     "what": "Starbucks UK/IRE beverage nutritional information, Spring FY25 (official PDF, semi-skimmed milk rows, Tall = 12 oz)",
+     "values": "per drink, see chains"
+    },
+    {
+     "url": "https://www.coffee1.co.uk/wp-content/uploads/2026/04/C1-Core-Beverage-Allergen-Nutritional-Information-April-26-v1.pdf",
+     "what": "Coffee#1 core beverage allergen + nutritional sheet (official PDF, per 100 ml and per product, whole milk)",
+     "values": "see chains"
+    }
+   ]
+  },
+  {
+   "slug": "espresso-macchiato",
+   "en": "Espresso macchiato",
+   "da": "Espresso macchiato",
+   "fa": "اسپرسو ماکیاتو",
+   "search": [
+    "macchiato",
+    "makiato",
+    "machiato",
+    "macciato"
+   ],
+   "recipe": {
+    "espresso_ml": 30,
+    "milk_ml": 8,
+    "other": "dollop of foam",
+    "cup_ml": 40,
+    "text": "1 shot espresso \"marked\" with a spoon of milk foam"
+   },
+   "milk": "semi-skimmed 1.5%",
+   "milk_g": 8,
+   "syrup_g": 0,
+   "sugar_g": 0,
+   "cocoa_g": 0,
+   "other_g": {
+    "espresso": 30
+   },
+   "per_cup": {
+    "g": 38,
+    "ml": 37,
+    "kcal": 7,
+    "protein": 0.5,
+    "carbs": 0.8,
+    "fat": 0.2,
+    "fibre": 0.1,
+    "sugar": 0.4
+   },
+   "per100g": {
+    "kcal": 18.4,
+    "protein": 1.3,
+    "carbs": 2.1,
+    "fat": 0.5,
+    "fibre": 0.3,
+    "sugar": 1.1
+   },
+   "per100ml": {
+    "kcal": 18.9,
+    "protein": 1.4,
+    "carbs": 2.2,
+    "fat": 0.5,
+    "fibre": 0.3,
+    "sugar": 1.1
+   },
+   "density_g_per_ml": 1.03,
+   "atwater": {
+    "computed_kcal": 6.8,
+    "listed_kcal": 7,
+    "deviation_pct": 2.9,
+    "ok": true
+   },
+   "chains": [
+    {
+     "chain": "Starbucks UK/IRE (Spring FY25 beverage sheet)",
+     "size": "Single",
+     "milk": "semi-skimmed",
+     "kcal": 6,
+     "protein": 0.4,
+     "carbs": 0.7,
+     "fat": 0.2,
+     "sugar": 0.3,
+     "fibre": 0.1,
+     "url": "https://www.starbucks.ie/sites/starbucks-ie-pwa/files/2025-04/Bev%20nut.pdf"
+    },
+    {
+     "chain": "Coffee#1 UK (core beverage sheet, Apr 2026)",
+     "size": "Single",
+     "milk": "whole",
+     "kcal": 9,
+     "protein": 0.5,
+     "carbs": 0.7,
+     "fat": 0.4,
+     "sugar": 0.6,
+     "fibre": 0,
+     "url": "https://www.coffee1.co.uk/wp-content/uploads/2026/04/C1-Core-Beverage-Allergen-Nutritional-Information-April-26-v1.pdf"
+    }
+   ],
+   "chain_check_vs_recipe": [],
+   "recipe_vs_chain_pct": null,
+   "chosen": {
+    "size_label_en": "1 cup (40 ml)",
+    "size_label_da": "1 kop (40 ml)",
+    "ml": 37,
+    "kcal": 7,
+    "protein": 0.5,
+    "carbs": 0.8,
+    "fat": 0.2,
+    "fibre": 0.1,
+    "sugar": 0.4
+   },
+   "sizes": [
+    {
+     "label_en": "Single (40 ml)",
+     "ml": 40
+    },
+    {
+     "label_en": "Double (70 ml)",
+     "ml": 70
+    }
+   ],
+   "note": "Espresso with a dollop of milk foam. Starbucks lists 6 kcal single, 15 kcal double.",
+   "sources": [
+    {
+     "url": "https://www.starbucks.ie/sites/starbucks-ie-pwa/files/2025-04/Bev%20nut.pdf",
+     "what": "Starbucks UK/IRE beverage nutritional information, Spring FY25 (official PDF, semi-skimmed milk rows, Tall = 12 oz)",
+     "values": "per drink, see chains"
+    },
+    {
+     "url": "https://www.coffee1.co.uk/wp-content/uploads/2026/04/C1-Core-Beverage-Allergen-Nutritional-Information-April-26-v1.pdf",
+     "what": "Coffee#1 core beverage allergen + nutritional sheet (official PDF, per 100 ml and per product, whole milk)",
+     "values": "see chains"
+    }
+   ]
+  },
+  {
+   "slug": "latte-macchiato",
+   "en": "Latte macchiato",
+   "da": "Latte macchiato",
+   "fa": "لاته ماکیاتو",
+   "search": [
+    "lattemacchiato",
+    "latte makiato",
+    "latte machiato"
+   ],
+   "recipe": {
+    "espresso_ml": 30,
+    "milk_ml": 230,
+    "other": "milk foam layer",
+    "cup_ml": 300,
+    "text": "Glass of steamed milk with foam, 1 shot of espresso poured through the top"
+   },
+   "milk": "semi-skimmed 1.5%",
+   "milk_g": 230,
+   "syrup_g": 0,
+   "sugar_g": 0,
+   "cocoa_g": 0,
+   "other_g": {
+    "espresso": 30
+   },
+   "per_cup": {
+    "g": 260,
+    "ml": 252,
+    "kcal": 109,
+    "protein": 8.3,
+    "carbs": 11.3,
+    "fat": 3.5,
+    "fibre": 0.1,
+    "sugar": 10.8
+   },
+   "per100g": {
+    "kcal": 41.9,
+    "protein": 3.2,
+    "carbs": 4.3,
+    "fat": 1.3,
+    "fibre": 0.0,
+    "sugar": 4.2
+   },
+   "per100ml": {
+    "kcal": 43.3,
+    "protein": 3.3,
+    "carbs": 4.5,
+    "fat": 1.4,
+    "fibre": 0.0,
+    "sugar": 4.3
+   },
+   "density_g_per_ml": 1.03,
+   "atwater": {
+    "computed_kcal": 109.7,
+    "listed_kcal": 109,
+    "deviation_pct": 0.6,
+    "ok": true
+   },
+   "chains": [
+    {
+     "chain": "Starbucks UK/IRE (Spring FY25 beverage sheet)",
+     "size": "Tall 12 oz",
+     "milk": "semi-skimmed",
+     "kcal": 113,
+     "protein": 8.1,
+     "carbs": 11.3,
+     "fat": 3.9,
+     "sugar": 10.5,
+     "fibre": 0.3,
+     "url": "https://www.starbucks.ie/sites/starbucks-ie-pwa/files/2025-04/Bev%20nut.pdf"
+    },
+    {
+     "chain": "Starbucks UK/IRE (Spring FY25 beverage sheet)",
+     "size": "Grande 16 oz",
+     "milk": "semi-skimmed",
+     "kcal": 147,
+     "protein": 10.6,
+     "carbs": 14.6,
+     "fat": 5.1,
+     "sugar": 13.7,
+     "fibre": 0.3,
+     "url": "https://www.starbucks.ie/sites/starbucks-ie-pwa/files/2025-04/Bev%20nut.pdf"
+    }
+   ],
+   "chain_check_vs_recipe": [
+    {
+     "chain": "Starbucks UK/IRE (Spring FY25 beverage sheet)",
+     "kcal_scaled_to_recipe_protein_semi_skimmed": 116
+    },
+    {
+     "chain": "Starbucks UK/IRE (Spring FY25 beverage sheet)",
+     "kcal_scaled_to_recipe_protein_semi_skimmed": 115
+    }
+   ],
+   "recipe_vs_chain_pct": -6,
+   "chosen": {
+    "size_label_en": "1 glass (270 ml)",
+    "size_label_da": "1 glas (270 ml)",
+    "ml": 252,
+    "kcal": 109,
+    "protein": 8.3,
+    "carbs": 11.3,
+    "fat": 3.5,
+    "fibre": 0.1,
+    "sugar": 10.8
+   },
+   "sizes": [
+    {
+     "label_en": "Small (250 ml)",
+     "label_da": "Lille (250 ml)",
+     "ml": 250
+    },
+    {
+     "label_en": "Medium (350 ml)",
+     "label_da": "Mellem (350 ml)",
+     "ml": 350
+    },
+    {
+     "label_en": "Large (470 ml)",
+     "label_da": "Stor (470 ml)",
+     "ml": 470
+    }
+   ],
+   "note": "More milk than espresso, layered in a glass. Starbucks Tall has 8.1 g protein, matching the recipe.",
+   "sources": [
+    {
+     "url": "https://www.starbucks.ie/sites/starbucks-ie-pwa/files/2025-04/Bev%20nut.pdf",
+     "what": "Starbucks UK/IRE beverage nutritional information, Spring FY25 (official PDF, semi-skimmed milk rows, Tall = 12 oz)",
+     "values": "per drink, see chains"
+    }
+   ]
+  },
+  {
+   "slug": "mocha",
+   "en": "Caffe mocha",
+   "da": "Café mocha",
+   "fa": "موکا",
+   "search": [
+    "mocha",
+    "mokka",
+    "caffe mocha",
+    "cafe mocha",
+    "mochaccino",
+    "moka"
+   ],
+   "recipe": {
+    "espresso_ml": 30,
+    "milk_ml": 200,
+    "other": "chocolate sauce 30 g (+ optional 20 g whipped cream)",
+    "cup_ml": 300,
+    "text": "1 shot espresso + chocolate sauce + steamed milk; often topped with whipped cream"
+   },
+   "milk": "semi-skimmed 1.5%",
+   "milk_g": 200,
+   "syrup_g": 30,
+   "sugar_g": 0,
+   "cocoa_g": 0,
+   "other_g": {
+    "espresso": 30,
+    "choc_sauce": 30
+   },
+   "per_cup": {
+    "g": 260,
+    "ml": 252,
+    "kcal": 171,
+    "protein": 8.1,
+    "carbs": 24.9,
+    "fat": 4.6,
+    "fibre": 1.3,
+    "sugar": 22.9
+   },
+   "per100g": {
+    "kcal": 65.8,
+    "protein": 3.1,
+    "carbs": 9.6,
+    "fat": 1.8,
+    "fibre": 0.5,
+    "sugar": 8.8
+   },
+   "per100ml": {
+    "kcal": 67.9,
+    "protein": 3.2,
+    "carbs": 9.9,
+    "fat": 1.8,
+    "fibre": 0.5,
+    "sugar": 9.1
+   },
+   "density_g_per_ml": 1.03,
+   "atwater": {
+    "computed_kcal": 170.8,
+    "listed_kcal": 171,
+    "deviation_pct": 0.1,
+    "ok": true
+   },
+   "chains": [
+    {
+     "chain": "Starbucks UK/IRE (Spring FY25 beverage sheet)",
+     "size": "Tall 12 oz (served with reduced-fat whipped cream)",
+     "milk": "semi-skimmed",
+     "kcal": 230,
+     "protein": 9.4,
+     "carbs": 25,
+     "fat": 9.7,
+     "sugar": 23.2,
+     "fibre": 2.2,
+     "url": "https://www.starbucks.ie/sites/starbucks-ie-pwa/files/2025-04/Bev%20nut.pdf",
+     "note": "ingredient list in the UK allergen book shows reduced fat whipped cream on mocha"
+    },
+    {
+     "chain": "Coffee#1 UK (core beverage sheet, Apr 2026)",
+     "size": "Regular (~243 ml, no cream)",
+     "milk": "whole",
+     "kcal": 226,
+     "protein": 8.6,
+     "carbs": 29,
+     "fat": 8.1,
+     "sugar": 28,
+     "fibre": 1.9,
+     "url": "https://www.coffee1.co.uk/wp-content/uploads/2026/04/C1-Core-Beverage-Allergen-Nutritional-Information-April-26-v1.pdf",
+     "ml_from_kcal_per_100ml": 243,
+     "kcal_per_100ml": 93
+    }
+   ],
+   "chain_check_vs_recipe": [
+    {
+     "chain": "Starbucks UK/IRE (Spring FY25 beverage sheet)",
+     "kcal_scaled_to_recipe_protein_semi_skimmed": 198
+    },
+    {
+     "chain": "Coffee#1 UK (core beverage sheet, Apr 2026)",
+     "kcal_scaled_to_recipe_protein_semi_skimmed": 212
+    }
+   ],
+   "recipe_vs_chain_pct": -17,
+   "chosen": {
+    "size_label_en": "1 cup (250 ml)",
+    "size_label_da": "1 kop (250 ml)",
+    "ml": 252,
+    "kcal": 171,
+    "protein": 8.1,
+    "carbs": 24.9,
+    "fat": 4.6,
+    "fibre": 1.3,
+    "sugar": 22.9
+   },
+   "sizes": [
+    {
+     "label_en": "Small (250 ml)",
+     "label_da": "Lille (250 ml)",
+     "ml": 250
+    },
+    {
+     "label_en": "Medium (350 ml)",
+     "label_da": "Mellem (350 ml)",
+     "ml": 350
+    },
+    {
+     "label_en": "Large (470 ml)",
+     "label_da": "Stor (470 ml)",
+     "ml": 470
+    }
+   ],
+   "note": "Chocolate sauce + espresso + milk, no cream in the chosen numbers; the whipped-cream version is listed under variants (+about 70 kcal), which is what Starbucks sells.",
+   "sources": [
+    {
+     "url": "https://www.starbucks.ie/sites/starbucks-ie-pwa/files/2025-04/Bev%20nut.pdf",
+     "what": "Starbucks UK/IRE beverage nutritional information, Spring FY25 (official PDF, semi-skimmed milk rows, Tall = 12 oz)",
+     "values": "per drink, see chains"
+    },
+    {
+     "url": "https://www.coffee1.co.uk/wp-content/uploads/2026/04/C1-Core-Beverage-Allergen-Nutritional-Information-April-26-v1.pdf",
+     "what": "Coffee#1 core beverage allergen + nutritional sheet (official PDF, per 100 ml and per product, whole milk)",
+     "values": "see chains"
+    }
+   ],
+   "variants": [
+    {
+     "name_en": "with 20 g whipped cream",
+     "g": 280,
+     "ml": 272,
+     "kcal": 240,
+     "protein": 8.5,
+     "carbs": 25.5,
+     "fat": 11.8,
+     "fibre": 1.3,
+     "sugar": 23.5
+    }
+   ]
+  },
+  {
+   "slug": "white-mocha",
+   "en": "White mocha",
+   "da": "Hvid mocha",
+   "fa": "وایت موکا",
+   "search": [
+    "white chocolate mocha",
+    "white choc mocha",
+    "hvid chokolade mocha",
+    "white mocca"
+   ],
+   "recipe": {
+    "espresso_ml": 30,
+    "milk_ml": 200,
+    "other": "white chocolate sauce 30 g (+ optional whipped cream)",
+    "cup_ml": 300,
+    "text": "1 shot espresso + white chocolate sauce + steamed milk, often whipped cream"
+   },
+   "milk": "semi-skimmed 1.5%",
+   "milk_g": 200,
+   "syrup_g": 30,
+   "sugar_g": 0,
+   "cocoa_g": 0,
+   "other_g": {
+    "espresso": 30,
+    "white_choc_sauce": 30
+   },
+   "per_cup": {
+    "g": 260,
+    "ml": 252,
+    "kcal": 210,
+    "protein": 7.8,
+    "carbs": 27.9,
+    "fat": 7.0,
+    "fibre": 0.1,
+    "sugar": 26.8
+   },
+   "per100g": {
+    "kcal": 80.8,
+    "protein": 3.0,
+    "carbs": 10.7,
+    "fat": 2.7,
+    "fibre": 0.0,
+    "sugar": 10.3
+   },
+   "per100ml": {
+    "kcal": 83.3,
+    "protein": 3.1,
+    "carbs": 11.1,
+    "fat": 2.8,
+    "fibre": 0.0,
+    "sugar": 10.6
+   },
+   "density_g_per_ml": 1.03,
+   "atwater": {
+    "computed_kcal": 205.6,
+    "listed_kcal": 210,
+    "deviation_pct": 2.1,
+    "ok": true
+   },
+   "chains": [
+    {
+     "chain": "Starbucks UK/IRE (Spring FY25 beverage sheet)",
+     "size": "Tall 12 oz (with whipped cream)",
+     "milk": "semi-skimmed",
+     "kcal": 265,
+     "protein": 8.1,
+     "carbs": 34.4,
+     "fat": 10.5,
+     "sugar": 33.6,
+     "fibre": 0.3,
+     "url": "https://www.starbucks.ie/sites/starbucks-ie-pwa/files/2025-04/Bev%20nut.pdf"
+    },
+    {
+     "chain": "Coffee#1 UK (core beverage sheet, Apr 2026)",
+     "size": "Regular (~262 ml, no cream)",
+     "milk": "whole",
+     "kcal": 254,
+     "protein": 7.5,
+     "carbs": 35.6,
+     "fat": 8.0,
+     "sugar": 31.4,
+     "fibre": 0.2,
+     "url": "https://www.coffee1.co.uk/wp-content/uploads/2026/04/C1-Core-Beverage-Allergen-Nutritional-Information-April-26-v1.pdf",
+     "ml_from_kcal_per_100ml": 262,
+     "kcal_per_100ml": 97
+    }
+   ],
+   "chain_check_vs_recipe": [
+    {
+     "chain": "Starbucks UK/IRE (Spring FY25 beverage sheet)",
+     "kcal_scaled_to_recipe_protein_semi_skimmed": 255
+    },
+    {
+     "chain": "Coffee#1 UK (core beverage sheet, Apr 2026)",
+     "kcal_scaled_to_recipe_protein_semi_skimmed": 264
+    }
+   ],
+   "recipe_vs_chain_pct": -19,
+   "chosen": {
+    "size_label_en": "1 cup (250 ml)",
+    "size_label_da": "1 kop (250 ml)",
+    "ml": 252,
+    "kcal": 210,
+    "protein": 7.8,
+    "carbs": 27.9,
+    "fat": 7.0,
+    "fibre": 0.1,
+    "sugar": 26.8
+   },
+   "sizes": [
+    {
+     "label_en": "Small (250 ml)",
+     "label_da": "Lille (250 ml)",
+     "ml": 250
+    },
+    {
+     "label_en": "Medium (350 ml)",
+     "label_da": "Mellem (350 ml)",
+     "ml": 350
+    },
+    {
+     "label_en": "Large (470 ml)",
+     "label_da": "Stor (470 ml)",
+     "ml": 470
+    }
+   ],
+   "note": "Very sweet: about 30 g of sugar. Whipped cream adds about 70 kcal.",
+   "sources": [
+    {
+     "url": "https://www.starbucks.ie/sites/starbucks-ie-pwa/files/2025-04/Bev%20nut.pdf",
+     "what": "Starbucks UK/IRE beverage nutritional information, Spring FY25 (official PDF, semi-skimmed milk rows, Tall = 12 oz)",
+     "values": "per drink, see chains"
+    },
+    {
+     "url": "https://www.coffee1.co.uk/wp-content/uploads/2026/04/C1-Core-Beverage-Allergen-Nutritional-Information-April-26-v1.pdf",
+     "what": "Coffee#1 core beverage allergen + nutritional sheet (official PDF, per 100 ml and per product, whole milk)",
+     "values": "see chains"
+    }
+   ],
+   "variants": [
+    {
+     "name_en": "with 20 g whipped cream",
+     "g": 280,
+     "ml": 272,
+     "kcal": 279,
+     "protein": 8.2,
+     "carbs": 28.5,
+     "fat": 14.2,
+     "fibre": 0.1,
+     "sugar": 27.4
+    }
+   ]
+  },
+  {
+   "slug": "iced-latte",
+   "en": "Iced latte",
+   "da": "Iced latte",
+   "fa": "آیس لاته",
+   "search": [
+    "icedlatte",
+    "ice latte",
+    "iskaffe latte",
+    "iced coffee",
+    "is latte"
+   ],
+   "recipe": {
+    "espresso_ml": 30,
+    "milk_ml": 180,
+    "other": "ice (not counted)",
+    "cup_ml": 350,
+    "text": "1 shot espresso + cold milk over ice"
+   },
+   "milk": "semi-skimmed 1.5%",
+   "milk_g": 180,
+   "syrup_g": 0,
+   "sugar_g": 0,
+   "cocoa_g": 0,
+   "other_g": {
+    "espresso": 30
+   },
+   "per_cup": {
+    "g": 210,
+    "ml": 204,
+    "kcal": 86,
+    "protein": 6.5,
+    "carbs": 8.9,
+    "fat": 2.8,
+    "fibre": 0.1,
+    "sugar": 8.5
+   },
+   "per100g": {
+    "kcal": 41.0,
+    "protein": 3.1,
+    "carbs": 4.2,
+    "fat": 1.3,
+    "fibre": 0.0,
+    "sugar": 4.0
+   },
+   "per100ml": {
+    "kcal": 42.2,
+    "protein": 3.2,
+    "carbs": 4.4,
+    "fat": 1.4,
+    "fibre": 0.0,
+    "sugar": 4.2
+   },
+   "density_g_per_ml": 1.03,
+   "atwater": {
+    "computed_kcal": 86.6,
+    "listed_kcal": 86,
+    "deviation_pct": 0.7,
+    "ok": true
+   },
+   "chains": [
+    {
+     "chain": "Starbucks UK/IRE (Spring FY25 beverage sheet)",
+     "size": "Tall 12 oz",
+     "milk": "semi-skimmed",
+     "kcal": 83,
+     "protein": 5.9,
+     "carbs": 8.3,
+     "fat": 2.8,
+     "sugar": 7.5,
+     "fibre": 0.3,
+     "url": "https://www.starbucks.ie/sites/starbucks-ie-pwa/files/2025-04/Bev%20nut.pdf"
+    },
+    {
+     "chain": "Coffee#1 UK (core beverage sheet, Apr 2026)",
+     "size": "Regular (~182 ml of drink)",
+     "milk": "whole",
+     "kcal": 100,
+     "protein": 5.3,
+     "carbs": 7.2,
+     "fat": 5.5,
+     "sugar": 6.9,
+     "fibre": 0,
+     "url": "https://www.coffee1.co.uk/wp-content/uploads/2026/04/C1-Core-Beverage-Allergen-Nutritional-Information-April-26-v1.pdf",
+     "ml_from_kcal_per_100ml": 182,
+     "kcal_per_100ml": 55
+    }
+   ],
+   "chain_check_vs_recipe": [
+    {
+     "chain": "Starbucks UK/IRE (Spring FY25 beverage sheet)",
+     "kcal_scaled_to_recipe_protein_semi_skimmed": 91
+    },
+    {
+     "chain": "Coffee#1 UK (core beverage sheet, Apr 2026)",
+     "kcal_scaled_to_recipe_protein_semi_skimmed": 122
+    }
+   ],
+   "recipe_vs_chain_pct": -19,
+   "chosen": {
+    "size_label_en": "1 glass (350 ml with ice)",
+    "size_label_da": "1 glas (350 ml med is)",
+    "ml": 204,
+    "kcal": 86,
+    "protein": 6.5,
+    "carbs": 8.9,
+    "fat": 2.8,
+    "fibre": 0.1,
+    "sugar": 8.5
+   },
+   "sizes": [
+    {
+     "label_en": "Small (250 ml)",
+     "label_da": "Lille (250 ml)",
+     "ml": 250
+    },
+    {
+     "label_en": "Medium (350 ml)",
+     "label_da": "Mellem (350 ml)",
+     "ml": 350
+    },
+    {
+     "label_en": "Large (470 ml)",
+     "label_da": "Stor (470 ml)",
+     "ml": 470
+    }
+   ],
+   "note": "Espresso + cold milk poured over ice; the ice has no calories, the ml here is the milk and coffee only (about 200 ml). Starbucks Tall 83 kcal.",
+   "sources": [
+    {
+     "url": "https://www.starbucks.ie/sites/starbucks-ie-pwa/files/2025-04/Bev%20nut.pdf",
+     "what": "Starbucks UK/IRE beverage nutritional information, Spring FY25 (official PDF, semi-skimmed milk rows, Tall = 12 oz)",
+     "values": "per drink, see chains"
+    },
+    {
+     "url": "https://www.coffee1.co.uk/wp-content/uploads/2026/04/C1-Core-Beverage-Allergen-Nutritional-Information-April-26-v1.pdf",
+     "what": "Coffee#1 core beverage allergen + nutritional sheet (official PDF, per 100 ml and per product, whole milk)",
+     "values": "see chains"
+    }
+   ]
+  },
+  {
+   "slug": "iced-americano",
+   "en": "Iced americano",
+   "da": "Iced americano",
+   "fa": "آیس آمریکانو",
+   "search": [
+    "ice americano",
+    "iced americano",
+    "iskaffe"
+   ],
+   "recipe": {
+    "espresso_ml": 60,
+    "milk_ml": 0,
+    "other": "cold water + ice",
+    "cup_ml": 350,
+    "text": "Double espresso over water and ice"
+   },
+   "milk": "none",
+   "milk_g": 0,
+   "syrup_g": 0,
+   "sugar_g": 0,
+   "cocoa_g": 0,
+   "other_g": {
+    "espresso": 60
+   },
+   "per_cup": {
+    "g": 250,
+    "ml": 250,
+    "kcal": 7,
+    "protein": 0.4,
+    "carbs": 0.9,
+    "fat": 0.1,
+    "fibre": 0.3,
+    "sugar": 0.1
+   },
+   "per100g": {
+    "kcal": 2.8,
+    "protein": 0.2,
+    "carbs": 0.4,
+    "fat": 0.0,
+    "fibre": 0.1,
+    "sugar": 0.0
+   },
+   "per100ml": {
+    "kcal": 2.8,
+    "protein": 0.2,
+    "carbs": 0.4,
+    "fat": 0.0,
+    "fibre": 0.1,
+    "sugar": 0.0
+   },
+   "density_g_per_ml": 1.0,
+   "atwater": {
+    "computed_kcal": 5.5,
+    "listed_kcal": 7,
+    "deviation_pct": 21.4,
+    "ok": true
+   },
+   "chains": [
+    {
+     "chain": "Starbucks UK/IRE (Spring FY25 beverage sheet)",
+     "size": "Tall 12 oz",
+     "milk": "none",
+     "kcal": 7,
+     "protein": 0.4,
+     "carbs": 0.9,
+     "fat": 0.1,
+     "sugar": 0.1,
+     "fibre": 0.3,
+     "url": "https://www.starbucks.ie/sites/starbucks-ie-pwa/files/2025-04/Bev%20nut.pdf"
+    },
+    {
+     "chain": "Coffee#1 UK (core beverage sheet, Apr 2026)",
+     "size": "Regular",
+     "milk": "whole",
+     "kcal": 5,
+     "protein": 0.4,
+     "carbs": 0.6,
+     "fat": 0.1,
+     "sugar": 0.3,
+     "fibre": 0,
+     "url": "https://www.coffee1.co.uk/wp-content/uploads/2026/04/C1-Core-Beverage-Allergen-Nutritional-Information-April-26-v1.pdf"
+    }
+   ],
+   "chain_check_vs_recipe": [],
+   "recipe_vs_chain_pct": null,
+   "chosen": {
+    "size_label_en": "1 glass (350 ml with ice)",
+    "size_label_da": "1 glas (350 ml med is)",
+    "ml": 250,
+    "kcal": 7,
+    "protein": 0.4,
+    "carbs": 0.9,
+    "fat": 0.1,
+    "fibre": 0.3,
+    "sugar": 0.1
+   },
+   "sizes": [
+    {
+     "label_en": "Small (250 ml)",
+     "label_da": "Lille (250 ml)",
+     "ml": 250
+    },
+    {
+     "label_en": "Medium (350 ml)",
+     "label_da": "Mellem (350 ml)",
+     "ml": 350
+    },
+    {
+     "label_en": "Large (470 ml)",
+     "label_da": "Stor (470 ml)",
+     "ml": 470
+    }
+   ],
+   "note": "Same as an Americano, served cold.",
+   "sources": [
+    {
+     "url": "https://www.starbucks.ie/sites/starbucks-ie-pwa/files/2025-04/Bev%20nut.pdf",
+     "what": "Starbucks UK/IRE beverage nutritional information, Spring FY25 (official PDF, semi-skimmed milk rows, Tall = 12 oz)",
+     "values": "per drink, see chains"
+    },
+    {
+     "url": "https://www.coffee1.co.uk/wp-content/uploads/2026/04/C1-Core-Beverage-Allergen-Nutritional-Information-April-26-v1.pdf",
+     "what": "Coffee#1 core beverage allergen + nutritional sheet (official PDF, per 100 ml and per product, whole milk)",
+     "values": "see chains"
+    }
+   ]
+  },
+  {
+   "slug": "chai-latte",
+   "en": "Chai latte",
+   "da": "Chai latte",
+   "fa": "چای لاته",
+   "search": [
+    "chai tea latte",
+    "spiced chai",
+    "chai",
+    "tchai",
+    "masala chai latte"
+   ],
+   "recipe": {
+    "espresso_ml": 0,
+    "milk_ml": 200,
+    "other": "sweet chai concentrate 90 g",
+    "cup_ml": 300,
+    "text": "Spiced sweet tea concentrate + steamed milk (no coffee)"
+   },
+   "milk": "semi-skimmed 1.5%",
+   "milk_g": 200,
+   "syrup_g": 90,
+   "sugar_g": 0,
+   "cocoa_g": 0,
+   "other_g": {
+    "chai_conc": 90
+   },
+   "per_cup": {
+    "g": 290,
+    "ml": 282,
+    "kcal": 164,
+    "protein": 7.3,
+    "carbs": 27.4,
+    "fat": 3.0,
+    "fibre": 0.0,
+    "sugar": 27.4
+   },
+   "per100g": {
+    "kcal": 56.6,
+    "protein": 2.5,
+    "carbs": 9.4,
+    "fat": 1.0,
+    "fibre": 0.0,
+    "sugar": 9.4
+   },
+   "per100ml": {
+    "kcal": 58.2,
+    "protein": 2.6,
+    "carbs": 9.7,
+    "fat": 1.1,
+    "fibre": 0.0,
+    "sugar": 9.7
+   },
+   "density_g_per_ml": 1.03,
+   "atwater": {
+    "computed_kcal": 165.8,
+    "listed_kcal": 164,
+    "deviation_pct": 1.1,
+    "ok": true
+   },
+   "chains": [
+    {
+     "chain": "Starbucks UK/IRE (Spring FY25 beverage sheet)",
+     "size": "Tall 12 oz",
+     "milk": "semi-skimmed",
+     "kcal": 129,
+     "protein": 5.1,
+     "carbs": 21.4,
+     "fat": 2.5,
+     "sugar": 21.4,
+     "fibre": 0.2,
+     "url": "https://www.starbucks.ie/sites/starbucks-ie-pwa/files/2025-04/Bev%20nut.pdf"
+    },
+    {
+     "chain": "Starbucks UK/IRE (Spring FY25 beverage sheet)",
+     "size": "Grande 16 oz",
+     "milk": "semi-skimmed",
+     "kcal": 181,
+     "protein": null,
+     "carbs": 29.4,
+     "fat": 3.7,
+     "sugar": 29.3,
+     "fibre": 0.3,
+     "url": "https://www.starbucks.ie/sites/starbucks-ie-pwa/files/2025-04/Bev%20nut.pdf",
+     "note": "protein not read"
+    },
+    {
+     "chain": "Coffee#1 UK (core beverage sheet, Apr 2026)",
+     "size": "Regular (~265 ml) Spiced Chai Latte",
+     "milk": "whole",
+     "kcal": 249,
+     "protein": 8.0,
+     "carbs": 34.5,
+     "fat": 8.7,
+     "sugar": 23.6,
+     "fibre": 0.6,
+     "url": "https://www.coffee1.co.uk/wp-content/uploads/2026/04/C1-Core-Beverage-Allergen-Nutritional-Information-April-26-v1.pdf",
+     "ml_from_kcal_per_100ml": 265,
+     "kcal_per_100ml": 94
+    }
+   ],
+   "chain_check_vs_recipe": [
+    {
+     "chain": "Starbucks UK/IRE (Spring FY25 beverage sheet)",
+     "kcal_scaled_to_recipe_protein_semi_skimmed": 185
+    },
+    {
+     "chain": "Coffee#1 UK (core beverage sheet, Apr 2026)",
+     "kcal_scaled_to_recipe_protein_semi_skimmed": 227
+    }
+   ],
+   "recipe_vs_chain_pct": -20,
+   "chosen": {
+    "size_label_en": "1 cup (270 ml)",
+    "size_label_da": "1 kop (270 ml)",
+    "ml": 282,
+    "kcal": 164,
+    "protein": 7.3,
+    "carbs": 27.4,
+    "fat": 3.0,
+    "fibre": 0.0,
+    "sugar": 27.4
+   },
+   "sizes": [
+    {
+     "label_en": "Small (250 ml)",
+     "label_da": "Lille (250 ml)",
+     "ml": 250
+    },
+    {
+     "label_en": "Medium (350 ml)",
+     "label_da": "Mellem (350 ml)",
+     "ml": 350
+    },
+    {
+     "label_en": "Large (470 ml)",
+     "label_da": "Stor (470 ml)",
+     "ml": 470
+    }
+   ],
+   "note": "Sweet chai concentrate (about 20 g sugar per 100 g, chain-derived) with steamed milk. Sits between the Starbucks Tall (129) and Coffee#1 whole milk (249).",
+   "sources": [
+    {
+     "url": "https://www.starbucks.ie/sites/starbucks-ie-pwa/files/2025-04/Bev%20nut.pdf",
+     "what": "Starbucks UK/IRE beverage nutritional information, Spring FY25 (official PDF, semi-skimmed milk rows, Tall = 12 oz)",
+     "values": "per drink, see chains"
+    },
+    {
+     "url": "https://www.coffee1.co.uk/wp-content/uploads/2026/04/C1-Core-Beverage-Allergen-Nutritional-Information-April-26-v1.pdf",
+     "what": "Coffee#1 core beverage allergen + nutritional sheet (official PDF, per 100 ml and per product, whole milk)",
+     "values": "see chains"
+    }
+   ]
+  },
+  {
+   "slug": "hot-chocolate",
+   "en": "Hot chocolate / kakao",
+   "da": "Varm kakao / chokolade",
+   "fa": "شکلات داغ",
+   "search": [
+    "kakao",
+    "cacao",
+    "cocoa",
+    "varm chokolade",
+    "chokolade",
+    "hot choc",
+    "chocolate milk hot",
+    "kakaomælk"
+   ],
+   "recipe": {
+    "espresso_ml": 0,
+    "milk_ml": 240,
+    "other": "cocoa powder 12 g + sugar 20 g",
+    "cup_ml": 300,
+    "text": "Hot milk with cocoa and sugar (café versions use chocolate sauce and often cream)"
+   },
+   "milk": "semi-skimmed 1.5%",
+   "milk_g": 240,
+   "syrup_g": 0,
+   "sugar_g": 20,
+   "cocoa_g": 12,
+   "other_g": {},
+   "per_cup": {
+    "g": 272,
+    "ml": 264,
+    "kcal": 218,
+    "protein": 10.8,
+    "carbs": 38.2,
+    "fat": 5.2,
+    "fibre": 4.0,
+    "sugar": 31.5
+   },
+   "per100g": {
+    "kcal": 80.1,
+    "protein": 4.0,
+    "carbs": 14.0,
+    "fat": 1.9,
+    "fibre": 1.5,
+    "sugar": 11.6
+   },
+   "per100ml": {
+    "kcal": 82.6,
+    "protein": 4.1,
+    "carbs": 14.5,
+    "fat": 2.0,
+    "fibre": 1.5,
+    "sugar": 11.9
+   },
+   "density_g_per_ml": 1.03,
+   "atwater": {
+    "computed_kcal": 234.8,
+    "listed_kcal": 218,
+    "deviation_pct": 7.7,
+    "ok": true
+   },
+   "chains": [
+    {
+     "chain": "Starbucks UK/IRE (Spring FY25 beverage sheet)",
+     "size": "Tall 12 oz Classic Hot Chocolate",
+     "milk": "semi-skimmed",
+     "kcal": 247,
+     "protein": 10.5,
+     "carbs": 27.2,
+     "fat": 10.3,
+     "sugar": 26.1,
+     "fibre": 2.1,
+     "url": "https://www.starbucks.ie/sites/starbucks-ie-pwa/files/2025-04/Bev%20nut.pdf",
+     "note": "cream/topping content not verified"
+    },
+    {
+     "chain": "Coffee#1 UK (core beverage sheet, Apr 2026)",
+     "size": "Regular (~266 ml, no cream)",
+     "milk": "whole",
+     "kcal": 247,
+     "protein": 9.6,
+     "carbs": 30,
+     "fat": 9.4,
+     "sugar": 29,
+     "fibre": 1.9,
+     "url": "https://www.coffee1.co.uk/wp-content/uploads/2026/04/C1-Core-Beverage-Allergen-Nutritional-Information-April-26-v1.pdf",
+     "ml_from_kcal_per_100ml": 266,
+     "kcal_per_100ml": 93
+    }
+   ],
+   "chain_check_vs_recipe": [
+    {
+     "chain": "Starbucks UK/IRE (Spring FY25 beverage sheet)",
+     "kcal_scaled_to_recipe_protein_semi_skimmed": 254
+    },
+    {
+     "chain": "Coffee#1 UK (core beverage sheet, Apr 2026)",
+     "kcal_scaled_to_recipe_protein_semi_skimmed": 277
+    }
+   ],
+   "recipe_vs_chain_pct": -18,
+   "chosen": {
+    "size_label_en": "1 cup (250 ml)",
+    "size_label_da": "1 kop (250 ml)",
+    "ml": 264,
+    "kcal": 218,
+    "protein": 10.8,
+    "carbs": 38.2,
+    "fat": 5.2,
+    "fibre": 4.0,
+    "sugar": 31.5
+   },
+   "sizes": [
+    {
+     "label_en": "Small (250 ml)",
+     "label_da": "Lille (250 ml)",
+     "ml": 250
+    },
+    {
+     "label_en": "Medium (350 ml)",
+     "label_da": "Mellem (350 ml)",
+     "ml": 350
+    },
+    {
+     "label_en": "Large (470 ml)",
+     "label_da": "Stor (470 ml)",
+     "ml": 470
+    }
+   ],
+   "note": "Homemade-style: 240 g milk + 12 g cocoa + 20 g sugar. Chains use richer chocolate and whole milk, so they list 250 kcal.",
+   "sources": [
+    {
+     "url": "https://www.starbucks.ie/sites/starbucks-ie-pwa/files/2025-04/Bev%20nut.pdf",
+     "what": "Starbucks UK/IRE beverage nutritional information, Spring FY25 (official PDF, semi-skimmed milk rows, Tall = 12 oz)",
+     "values": "per drink, see chains"
+    },
+    {
+     "url": "https://www.coffee1.co.uk/wp-content/uploads/2026/04/C1-Core-Beverage-Allergen-Nutritional-Information-April-26-v1.pdf",
+     "what": "Coffee#1 core beverage allergen + nutritional sheet (official PDF, per 100 ml and per product, whole milk)",
+     "values": "see chains"
+    },
+    {
+     "url": "https://fdc.nal.usda.gov",
+     "what": "cocoa powder unsweetened 228 kcal/100 g (USDA; known value, page not opened)",
+     "values": "228 kcal, P19.6, C57.9, F13.7"
+    }
+   ],
+   "variants": [
+    {
+     "name_en": "with 20 g whipped cream",
+     "g": 292,
+     "ml": 283,
+     "kcal": 287,
+     "protein": 11.2,
+     "carbs": 38.8,
+     "fat": 12.4,
+     "fibre": 4.0,
+     "sugar": 32.1
+    }
+   ]
+  },
+  {
+   "slug": "frappuccino",
+   "en": "Iced blended coffee (frappuccino-style)",
+   "da": "Iskaffe-shake (frappuccino)",
+   "fa": "فراپوچینو",
+   "search": [
+    "frappe",
+    "frappuccino",
+    "frappucino",
+    "frappé",
+    "blended coffee",
+    "frappe coffee",
+    "iskaffe"
+   ],
+   "recipe": {
+    "espresso_ml": 30,
+    "milk_ml": 120,
+    "other": "sweet coffee base 35 g + ice, blended; whipped cream optional",
+    "cup_ml": 350,
+    "text": "Coffee, milk, sugar syrup and ice blended; usually whipped cream on top"
+   },
+   "milk": "semi-skimmed 1.5%",
+   "milk_g": 120,
+   "syrup_g": 35,
+   "sugar_g": 0,
+   "cocoa_g": 0,
+   "other_g": {
+    "espresso": 30,
+    "frappe_base": 35
+   },
+   "per_cup": {
+    "g": 185,
+    "ml": 180,
+    "kcal": 219,
+    "protein": 4.9,
+    "carbs": 29.4,
+    "fat": 9.1,
+    "fibre": 0.1,
+    "sugar": 29.0
+   },
+   "per100g": {
+    "kcal": 81.1,
+    "protein": 2.4,
+    "carbs": 15.6,
+    "fat": 1.0,
+    "fibre": 0.1,
+    "sugar": 15.4
+   },
+   "per100ml": {
+    "kcal": 83.3,
+    "protein": 2.4,
+    "carbs": 16.0,
+    "fat": 1.1,
+    "fibre": 0.1,
+    "sugar": 15.8
+   },
+   "density_g_per_ml": 1.03,
+   "atwater": {
+    "computed_kcal": 149.7,
+    "listed_kcal": 219,
+    "deviation_pct": 0.2,
+    "ok": true
+   },
+   "chains": [
+    {
+     "chain": "Starbucks UK/IRE (Spring FY25 beverage sheet)",
+     "size": "Tall 12 oz Coffee Frappuccino",
+     "milk": "semi-skimmed",
+     "kcal": 212,
+     "protein": 3.7,
+     "carbs": 25.2,
+     "fat": 10.6,
+     "sugar": 24.4,
+     "fibre": 0.1,
+     "url": "https://www.starbucks.ie/sites/starbucks-ie-pwa/files/2025-04/Bev%20nut.pdf",
+     "note": "fat 10.6 g suggests whipped cream/cream base; not verified"
+    },
+    {
+     "chain": "Coffee#1 UK (core beverage sheet, Apr 2026)",
+     "size": "Regular Espresso Frappe",
+     "milk": "whole",
+     "kcal": 244,
+     "protein": 5.6,
+     "carbs": 13.4,
+     "fat": 18.6,
+     "sugar": 13.1,
+     "fibre": 0.1,
+     "url": "https://www.coffee1.co.uk/wp-content/uploads/2026/04/C1-Core-Beverage-Allergen-Nutritional-Information-April-26-v1.pdf",
+     "ml_from_kcal_per_100ml": 212,
+     "kcal_per_100ml": 115,
+     "note": "cream-rich; different product"
+    }
+   ],
+   "chain_check_vs_recipe": [
+    {
+     "chain": "Starbucks UK/IRE (Spring FY25 beverage sheet)",
+     "kcal_scaled_to_recipe_protein_semi_skimmed": 252
+    },
+    {
+     "chain": "Coffee#1 UK (core beverage sheet, Apr 2026)",
+     "kcal_scaled_to_recipe_protein_semi_skimmed": 191
+    }
+   ],
+   "recipe_vs_chain_pct": -32,
+   "chosen": {
+    "size_label_en": "1 glass (350 ml with ice, with whipped cream)",
+    "size_label_da": "1 glas (350 ml med is, med flødeskum)",
+    "ml": 180,
+    "kcal": 219,
+    "protein": 4.9,
+    "carbs": 29.4,
+    "fat": 9.1,
+    "fibre": 0.1,
+    "sugar": 29.0
+   },
+   "sizes": [
+    {
+     "label_en": "Small (250 ml)",
+     "label_da": "Lille (250 ml)",
+     "ml": 250
+    },
+    {
+     "label_en": "Medium (350 ml)",
+     "label_da": "Mellem (350 ml)",
+     "ml": 350
+    },
+    {
+     "label_en": "Large (470 ml)",
+     "label_da": "Stor (470 ml)",
+     "ml": 470
+    }
+   ],
+   "note": "Blended iced coffee. Without cream about 150 kcal, with the usual 20 g cream about 220 kcal (Starbucks Tall 212). Very recipe-dependent.",
+   "sources": [
+    {
+     "url": "https://www.starbucks.ie/sites/starbucks-ie-pwa/files/2025-04/Bev%20nut.pdf",
+     "what": "Starbucks UK/IRE beverage nutritional information, Spring FY25 (official PDF, semi-skimmed milk rows, Tall = 12 oz)",
+     "values": "per drink, see chains"
+    },
+    {
+     "url": "https://www.coffee1.co.uk/wp-content/uploads/2026/04/C1-Core-Beverage-Allergen-Nutritional-Information-April-26-v1.pdf",
+     "what": "Coffee#1 core beverage allergen + nutritional sheet (official PDF, per 100 ml and per product, whole milk)",
+     "values": "see chains"
+    }
+   ],
+   "variants": [
+    {
+     "name_en": "with 20 g whipped cream",
+     "g": 205,
+     "ml": 199,
+     "kcal": 219,
+     "protein": 4.9,
+     "carbs": 29.4,
+     "fat": 9.1,
+     "fibre": 0.1,
+     "sugar": 29.0
+    }
+   ]
+  },
+  {
+   "slug": "caramel-latte",
+   "en": "Caramel latte",
+   "da": "Karamel latte",
+   "fa": "کارامل لاته",
+   "search": [
+    "karamel latte",
+    "caramel macchiato",
+    "karamellatte",
+    "caramel latte",
+    "salted caramel latte"
+   ],
+   "recipe": {
+    "espresso_ml": 30,
+    "milk_ml": 250,
+    "other": "flavour syrup 12 g + caramel sauce 8 g",
+    "cup_ml": 330,
+    "text": "Latte with caramel syrup and a caramel sauce drizzle"
+   },
+   "milk": "semi-skimmed 1.5%",
+   "milk_g": 250,
+   "syrup_g": 20,
+   "sugar_g": 0,
+   "cocoa_g": 0,
+   "other_g": {
+    "espresso": 30,
+    "syrup": 12,
+    "caramel_sauce": 8
+   },
+   "per_cup": {
+    "g": 300,
+    "ml": 291,
+    "kcal": 174,
+    "protein": 9.1,
+    "carbs": 24.8,
+    "fat": 4.3,
+    "fibre": 0.1,
+    "sugar": 23.6
+   },
+   "per100g": {
+    "kcal": 58.0,
+    "protein": 3.0,
+    "carbs": 8.3,
+    "fat": 1.4,
+    "fibre": 0.0,
+    "sugar": 7.9
+   },
+   "per100ml": {
+    "kcal": 59.8,
+    "protein": 3.1,
+    "carbs": 8.5,
+    "fat": 1.5,
+    "fibre": 0.0,
+    "sugar": 8.1
+   },
+   "density_g_per_ml": 1.03,
+   "atwater": {
+    "computed_kcal": 174.1,
+    "listed_kcal": 174,
+    "deviation_pct": 0.1,
+    "ok": true
+   },
+   "chains": [
+    {
+     "chain": "Starbucks UK/IRE (Spring FY25 beverage sheet)",
+     "size": "Tall 12 oz Caramel Macchiato",
+     "milk": "semi-skimmed",
+     "kcal": 167,
+     "protein": 8.5,
+     "carbs": 22.2,
+     "fat": 4.9,
+     "sugar": 21,
+     "fibre": 0.3,
+     "url": "https://www.starbucks.ie/sites/starbucks-ie-pwa/files/2025-04/Bev%20nut.pdf"
+    },
+    {
+     "chain": "Coffee#1 UK (core beverage sheet, Apr 2026)",
+     "size": "12 oz Caramel Macchiato (~288 ml)",
+     "milk": "whole",
+     "kcal": 219,
+     "protein": 9.0,
+     "carbs": 25,
+     "fat": 9.1,
+     "sugar": 24.1,
+     "fibre": 0,
+     "url": "https://www.coffee1.co.uk/wp-content/uploads/2026/04/C1-Core-Beverage-Allergen-Nutritional-Information-April-26-v1.pdf",
+     "ml_from_kcal_per_100ml": 288,
+     "kcal_per_100ml": 76
+    }
+   ],
+   "chain_check_vs_recipe": [
+    {
+     "chain": "Starbucks UK/IRE (Spring FY25 beverage sheet)",
+     "kcal_scaled_to_recipe_protein_semi_skimmed": 179
+    },
+    {
+     "chain": "Coffee#1 UK (core beverage sheet, Apr 2026)",
+     "kcal_scaled_to_recipe_protein_semi_skimmed": 221
+    }
+   ],
+   "recipe_vs_chain_pct": -13,
+   "chosen": {
+    "size_label_en": "1 cup (300 ml)",
+    "size_label_da": "1 kop (300 ml)",
+    "ml": 291,
+    "kcal": 174,
+    "protein": 9.1,
+    "carbs": 24.8,
+    "fat": 4.3,
+    "fibre": 0.1,
+    "sugar": 23.6
+   },
+   "sizes": [
+    {
+     "label_en": "Small (250 ml)",
+     "label_da": "Lille (250 ml)",
+     "ml": 250
+    },
+    {
+     "label_en": "Medium (350 ml)",
+     "label_da": "Mellem (350 ml)",
+     "ml": 350
+    },
+    {
+     "label_en": "Large (470 ml)",
+     "label_da": "Stor (470 ml)",
+     "ml": 470
+    }
+   ],
+   "note": "Latte plus about 20 g of syrup and sauce; Starbucks Tall caramel macchiato 167 kcal.",
+   "sources": [
+    {
+     "url": "https://www.starbucks.ie/sites/starbucks-ie-pwa/files/2025-04/Bev%20nut.pdf",
+     "what": "Starbucks UK/IRE beverage nutritional information, Spring FY25 (official PDF, semi-skimmed milk rows, Tall = 12 oz)",
+     "values": "per drink, see chains"
+    },
+    {
+     "url": "https://www.coffee1.co.uk/wp-content/uploads/2026/04/C1-Core-Beverage-Allergen-Nutritional-Information-April-26-v1.pdf",
+     "what": "Coffee#1 core beverage allergen + nutritional sheet (official PDF, per 100 ml and per product, whole milk)",
+     "values": "see chains"
+    }
+   ]
+  },
+  {
+   "slug": "vanilla-latte",
+   "en": "Vanilla latte",
+   "da": "Vanille latte",
+   "fa": "وانیل لاته",
+   "search": [
+    "vanilje latte",
+    "vanilla latte",
+    "vanillelatte"
+   ],
+   "recipe": {
+    "espresso_ml": 30,
+    "milk_ml": 250,
+    "other": "vanilla syrup 25 g (about 3 pumps)",
+    "cup_ml": 330,
+    "text": "Latte with vanilla syrup"
+   },
+   "milk": "semi-skimmed 1.5%",
+   "milk_g": 250,
+   "syrup_g": 25,
+   "sugar_g": 0,
+   "cocoa_g": 0,
+   "other_g": {
+    "espresso": 30,
+    "syrup": 25
+   },
+   "per_cup": {
+    "g": 305,
+    "ml": 296,
+    "kcal": 184,
+    "protein": 9.0,
+    "carbs": 28.4,
+    "fat": 3.8,
+    "fibre": 0.1,
+    "sugar": 28.0
+   },
+   "per100g": {
+    "kcal": 60.3,
+    "protein": 3.0,
+    "carbs": 9.3,
+    "fat": 1.2,
+    "fibre": 0.0,
+    "sugar": 9.2
+   },
+   "per100ml": {
+    "kcal": 62.2,
+    "protein": 3.0,
+    "carbs": 9.6,
+    "fat": 1.3,
+    "fibre": 0.0,
+    "sugar": 9.5
+   },
+   "density_g_per_ml": 1.03,
+   "atwater": {
+    "computed_kcal": 183.6,
+    "listed_kcal": 184,
+    "deviation_pct": 0.2,
+    "ok": true
+   },
+   "chains": [
+    {
+     "chain": "Coffee#1 UK (core beverage sheet, Apr 2026)",
+     "size": "Regular Vanilla Iced Latte (~182 ml, iced only, closest)",
+     "milk": "whole",
+     "kcal": 140,
+     "protein": 5.4,
+     "carbs": 17.2,
+     "fat": 5.5,
+     "sugar": 16.9,
+     "fibre": 0,
+     "url": "https://www.coffee1.co.uk/wp-content/uploads/2026/04/C1-Core-Beverage-Allergen-Nutritional-Information-April-26-v1.pdf",
+     "ml_from_kcal_per_100ml": 182,
+     "kcal_per_100ml": 77,
+     "note": "iced version, whole milk"
+    }
+   ],
+   "chain_check_vs_recipe": [
+    {
+     "chain": "Coffee#1 UK (core beverage sheet, Apr 2026)",
+     "kcal_scaled_to_recipe_protein_semi_skimmed": 233
+    }
+   ],
+   "recipe_vs_chain_pct": -21,
+   "chosen": {
+    "size_label_en": "1 cup (300 ml)",
+    "size_label_da": "1 kop (300 ml)",
+    "ml": 296,
+    "kcal": 184,
+    "protein": 9.0,
+    "carbs": 28.4,
+    "fat": 3.8,
+    "fibre": 0.1,
+    "sugar": 28.0
+   },
+   "sizes": [
+    {
+     "label_en": "Small (250 ml)",
+     "label_da": "Lille (250 ml)",
+     "ml": 250
+    },
+    {
+     "label_en": "Medium (350 ml)",
+     "label_da": "Mellem (350 ml)",
+     "ml": 350
+    },
+    {
+     "label_en": "Large (470 ml)",
+     "label_da": "Stor (470 ml)",
+     "ml": 470
+    }
+   ],
+   "note": "Latte + about 2-3 pumps of vanilla syrup (25 g, about 65 kcal). McDonald's DK and others could not be read (403/blocked); syrup calories checked against Coffee#1 iced vanilla latte.",
+   "sources": [
+    {
+     "url": "https://www.coffee1.co.uk/wp-content/uploads/2026/04/C1-Core-Beverage-Allergen-Nutritional-Information-April-26-v1.pdf",
+     "what": "Coffee#1 core beverage allergen + nutritional sheet (official PDF, per 100 ml and per product, whole milk)",
+     "values": "see chains"
+    }
+   ]
+  },
+  {
+   "slug": "cafe-au-lait",
+   "en": "Café au lait",
+   "da": "Café au lait",
+   "fa": "کافه او لِه",
+   "search": [
+    "cafe au lait",
+    "kaffe med mælk",
+    "kaffe au lait",
+    "coffee with milk"
+   ],
+   "recipe": {
+    "espresso_ml": 0,
+    "milk_ml": 125,
+    "other": "filter coffee 125 ml",
+    "cup_ml": 250,
+    "text": "Half strong filter coffee, half hot milk"
+   },
+   "milk": "semi-skimmed 1.5%",
+   "milk_g": 125,
+   "syrup_g": 0,
+   "sugar_g": 0,
+   "cocoa_g": 0,
+   "other_g": {},
+   "per_cup": {
+    "g": 250,
+    "ml": 243,
+    "kcal": 59,
+    "protein": 4.5,
+    "carbs": 5.9,
+    "fat": 1.9,
+    "fibre": 0.0,
+    "sugar": 5.9
+   },
+   "per100g": {
+    "kcal": 23.6,
+    "protein": 1.8,
+    "carbs": 2.4,
+    "fat": 0.8,
+    "fibre": 0.0,
+    "sugar": 2.4
+   },
+   "per100ml": {
+    "kcal": 24.3,
+    "protein": 1.9,
+    "carbs": 2.4,
+    "fat": 0.8,
+    "fibre": 0.0,
+    "sugar": 2.4
+   },
+   "density_g_per_ml": 1.03,
+   "atwater": {
+    "computed_kcal": 58.7,
+    "listed_kcal": 59,
+    "deviation_pct": 0.5,
+    "ok": true
+   },
+   "chains": [],
+   "chain_check_vs_recipe": [],
+   "recipe_vs_chain_pct": null,
+   "chosen": {
+    "size_label_en": "1 bowl/cup (250 ml)",
+    "size_label_da": "1 skål/kop (250 ml)",
+    "ml": 243,
+    "kcal": 59,
+    "protein": 4.5,
+    "carbs": 5.9,
+    "fat": 1.9,
+    "fibre": 0.0,
+    "sugar": 5.9
+   },
+   "sizes": [
+    {
+     "label_en": "Cup (250 ml)",
+     "ml": 250
+    },
+    {
+     "label_en": "Bowl (350 ml)",
+     "ml": 350
+    }
+   ],
+   "note": "Recipe maths only (no chain publishes it).",
+   "sources": []
+  },
+  {
+   "slug": "irish-coffee",
+   "en": "Irish coffee",
+   "da": "Irish coffee",
+   "fa": "آیریش کافی",
+   "search": [
+    "irish",
+    "irish whiskey coffee",
+    "irsk kaffe"
+   ],
+   "recipe": {
+    "espresso_ml": 0,
+    "milk_ml": 0,
+    "other": "whiskey 40 ml, sugar 5 g, cream 30 g",
+    "cup_ml": 250,
+    "text": "Hot coffee + 4 cl whiskey + 1 tsp sugar, floating cream"
+   },
+   "milk": "cream",
+   "milk_g": 0,
+   "syrup_g": 0,
+   "sugar_g": 5,
+   "cocoa_g": 0,
+   "other_g": {
+    "whisky": 40,
+    "cream": 30,
+    "whisky_ml": 40
+   },
+   "per_cup": {
+    "g": 225,
+    "ml": 225,
+    "kcal": 213,
+    "protein": 0.8,
+    "carbs": 5.9,
+    "fat": 10.8,
+    "fibre": 0.0,
+    "sugar": 5.9
+   },
+   "per100g": {
+    "kcal": 94.7,
+    "protein": 0.4,
+    "carbs": 2.6,
+    "fat": 4.8,
+    "fibre": 0.0,
+    "sugar": 2.6
+   },
+   "per100ml": {
+    "kcal": 94.7,
+    "protein": 0.4,
+    "carbs": 2.6,
+    "fat": 4.8,
+    "fibre": 0.0,
+    "sugar": 2.6
+   },
+   "density_g_per_ml": 1.0,
+   "atwater": {
+    "computed_kcal": 212.5,
+    "listed_kcal": 213,
+    "deviation_pct": 0.2,
+    "ok": true
+   },
+   "chains": [],
+   "chain_check_vs_recipe": [],
+   "recipe_vs_chain_pct": null,
+   "chosen": {
+    "size_label_en": "1 glass (220 ml)",
+    "size_label_da": "1 glas (220 ml)",
+    "ml": 225,
+    "kcal": 213,
+    "protein": 0.8,
+    "carbs": 5.9,
+    "fat": 10.8,
+    "fibre": 0.0,
+    "sugar": 5.9
+   },
+   "sizes": [
+    {
+     "label_en": "Glass (220 ml)",
+     "ml": 220
+    }
+   ],
+   "note": "Recipe maths only: alcohol counted at 7 kcal/g (40 ml of 40% whiskey = 12.6 g alcohol, 88 kcal). Cream 30 g about 100 kcal.",
+   "sources": []
+  }
+ ]
+}

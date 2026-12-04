@@ -1,5 +1,5 @@
 // Food screen: daily calorie + macro tracking, food search, vitamins and minerals.
-import { h, add, db, fmt, signed, num, numK, today, addDays, niceDate, dayInText, settings, sumNutrients, entryNutrients } from './core.js';
+import { h, add, db, fmt, signed, num, numK, today, addDays, niceDate, dayInText, settings, DEFAULTS, sumNutrients, entryNutrients } from './core.js';
 import { data, searchFoods, searchShop, loadShop, entryName, foodName, foodAlt, fridaName, portionLabel, portionText, foodIconUrl, amountText, findByBarcode } from './data.js';
 import { sheet, bar, field, numInput, toast, header, ring, confirmBox } from './ui.js';
 import { refresh, state, openSettings } from './app.js';
@@ -46,9 +46,9 @@ export async function foodView(root) {
       h('div', { class: 'summary' },
         ring((tot.kcal || 0) / goal, fmt(Math.abs(left)), left >= 0 ? t('kcal left') : t('kcal over')),
         h('div', { class: 'grow macros' },
-          [['protein', t('Protein'), 'p'], ['carbs', t('Carbs'), 'c'], ['fat', t('Fat'), 'f']].map(([k, label, cls]) => [
-            h('div', { class: 'mr' }, h('span', {}, label), h('b', { class: 'num' }, t('{n} / {goal} g', { n: fmt(tot[k] || 0), goal: fmt(settings[k], 1) }))),
-            bar(tot[k] || 0, settings[k], cls)]))),
+          [['protein', t('Protein'), 'p'], ['carbs', t('Carbs'), 'c'], ['fat', t('Fat'), 'f'], ['fibre', t('Fibre'), 'fb']].map(([k, label, cls]) => [
+            h('div', { class: 'mr' }, h('span', {}, label), h('b', { class: 'num' }, t('{n} / {goal} g', { n: fmt(tot[k] || 0), goal: fmt(settings[k] || DEFAULTS[k], 1) }))),
+            bar(tot[k] || 0, settings[k] || DEFAULTS[k], cls)]))),
       h('div', { class: 'kcal-line' },
         h('span', {}, t('Eaten') + ' ', h('b', { class: 'num' }, fmt(tot.kcal || 0))),
         act.bonus ? h('button', { class: 'earned', onclick: () => earnedSheet(act, date) }, '🔥 ' + t('Earned') + ' ', h('b', { class: 'num' }, signed(act.bonus))) : null,
@@ -57,7 +57,7 @@ export async function foodView(root) {
         h('button', { class: 'btn primary grow', onclick: () => searchSheet(startMeal, date) }, t('+ Add food')),
         h('button', { class: 'btn ghost', 'aria-label': t('Scan a barcode'), onclick: async () => { const f = await scanFood(); if (f) amountSheet({ food: f, meal: startMeal, date }); refresh(); } }, t('Scan')),
         h('button', { class: 'btn ghost', 'aria-label': t('Photo of your food (AI)'), onclick: () => import('./ai-food.js').then(m => m.photoFood({ date, meal: startMeal })) }, t('📷 Photo'))),
-      h('button', { class: 'link small', onclick: () => microSheet(tot, date) }, pills.taken.length ? t('Vitamins & minerals · incl. {names} ›', { names: pills.taken.map(p => p.name.replace(/^Solaray /, '')).join(sep()) }) : t('Vitamins & minerals ›'))),
+      h('button', { class: 'link small', onclick: () => microSheet(tot, date) }, pills.taken.length ? t('Vitamins & minerals · incl. {names} ›', { names: pills.taken.map(p => p.short).join(sep()) }) : t('Vitamins & minerals ›'))),
     habits,
     MEALS.map(meal => {
       const list = entries.filter(e => e.meal === meal);
@@ -107,8 +107,8 @@ function dishSheet(g, meal, date) {
     nm.addEventListener('change', async () => { const v = nm.value.trim(); if (!v) return; for (const e of g.parts) { e.dishName = v; await db.put('foodLog', e); } g.name = v; toast(t('Name saved')); refresh(); });
     const once = fn => async () => { if (busy) return; busy = true; try { await fn(); } finally { busy = false; } };
     add(b,
-      h('div', { class: 'preview' }, ...[['kcal', t('kcal')], ['protein', t('Protein')], ['carbs', t('Carbs')], ['fat', t('Fat')]].map(([k, l]) => h('div', {}, h('b', {}, tot[k] == null ? '–' : fmt(tot[k])), h('small', {}, k === 'kcal' ? l : l + ' (' + t('g') + ')')))),
-      h('div', { class: 'row gap dish-micro' }, h('span', { class: 'muted small grow' }, t('Fibre {g} g', { g: fmt(tot.fibre || 0, 1) })),
+      h('div', { class: 'preview five' }, ...[['kcal', t('kcal')], ['protein', t('Protein')], ['carbs', t('Carbs')], ['fat', t('Fat')], ['fibre', t('Fibre')]].map(([k, l]) => h('div', {}, h('b', {}, tot[k] == null ? '–' : fmt(tot[k], k === 'fibre' ? 1 : 0)), h('small', {}, k === 'kcal' ? l : l + ' (' + t('g') + ')')))),
+      h('div', { class: 'row gap dish-micro' }, h('span', { class: 'grow' }),
         h('button', { class: 'link small', onclick: () => microSheet(tot, date, { dish: nm.value.trim() || g.name }) }, t('Vitamins & minerals ›'))),
       field(t('Name of the dish'), nm),
       h('div', { class: 'lbl' }, h('span', {}, t('What it is made of'))),
@@ -317,10 +317,10 @@ function amountSheet({ food, entry, meal, date, grams, after, redraw }) {
   sheet(entry ? t('Edit entry') : t('Amount'), (b, close) => {
     const start = entry ? entry.grams : grams || (f.portion ? f.portion.g : 100);
     const g = numInput(pp ? String(Math.round(start / 100 * 100) / 100) : start); // plain number: fmt() is for showing only
-    const out = h('div', { class: 'preview' });
+    const out = h('div', { class: 'preview five' });
     const upd = () => {
       const k = Math.max(0, pp ? num(g.value) : numK(g.value)) / (pp ? 1 : 100);
-      out.replaceChildren(...[['kcal', t('kcal'), ''], ['protein', t('Protein'), t('g')], ['carbs', t('Carbs'), t('g')], ['fat', t('Fat'), t('g')]].map(([key, label, u]) => h('div', {}, h('b', {}, per[key] == null ? '–' : fmt(per[key] * k, key === 'kcal' ? 0 : 1) + u), h('span', {}, label))));
+      out.replaceChildren(...[['kcal', t('kcal'), ''], ['protein', t('Protein'), t('g')], ['carbs', t('Carbs'), t('g')], ['fat', t('Fat'), t('g')], ['fibre', t('Fibre'), t('g')]].map(([key, label, u]) => h('div', {}, h('b', {}, per[key] == null ? '–' : fmt(per[key] * k, key === 'kcal' ? 0 : 1) + u), h('span', {}, label))));
     };
     g.addEventListener('input', upd);
     let busy = false; // a quick double tap must not log the food twice
@@ -361,7 +361,7 @@ async function microSheet(food, date, { dish } = {}) {
   const line = (label, v, unit, ref, cls = 'ok') => h('div', { class: 'micro' },
     h('div', { class: 'mrow' }, h('span', {}, label), h('b', { class: 'num' }, `${fmt(v, v < 10 ? 1 : 0)} ${unit}` + (ref ? ` · ${fmt(v / ref * 100)}%` : ''))),
     ref ? bar(v, ref, cls) : null);
-  const vit = dish ? null : activeHabits().find(x => pillOf(x));
+  const vit = dish ? null : activeHabits().find(x => x.id === 'vitamins' && pillOf(x));
   sheet(t('Vitamins & minerals'), b => {
     add(b, h('p', { class: 'muted' }, dish ? t('What "{name}" gives you, compared with the EU daily reference for adults. Foods with no data for a nutrient count as zero.', { name: dish }) : t('Totals for this day compared with the EU daily reference for adults. Foods with no data for a nutrient count as zero, so real intake can be higher.')),
       pills.taken.length ? h('p', { class: 'pill-note' }, t('💊 Includes {list}.', { list: pills.taken.map(p => `${p.count > 1 ? fmt(p.count) + ' × ' : ''}${p.name} (${p.dose})`).join(sep()) }))
