@@ -958,5 +958,69 @@
   "fa": {
    "note": "تکه‌های گوشت بره خوابانده در پیاز، زعفران و لیمو، سپس کبابی. فقط گوشت: برنج یا نان را جدا ثبت کنید."
   }
+ },
+ "shami-lapeh": {
+  "da": {
+   "note": "Frikadeller fra Rasht af kød og gule flækærter, stegt på panden. Flækærterne giver kostfibre."
+  },
+  "fa": {
+   "note": "کتلت‌های رشتی از گوشت و لپه که در تابه سرخ می‌شوند. لپه به آن فیبر می‌دهد."
+  }
+ },
+ "khoresh-kadoo": {
+  "da": {
+   "note": "Gryderet med squash og tomat, med kylling eller lam. Stegt squash suger olie, så den er federe, end den ser ud."
+  },
+  "fa": {
+   "note": "خورش کدو و گوجه با مرغ یا گوشت. کدوی سرخ‌شده روغن زیادی جذب می‌کند، پس از آنچه به نظر می‌رسد چرب‌تر است."
+  }
+ },
+ "ghalieh-mahi": {
+  "da": {
+   "note": "Fiskegryde fra Bushehr: fisk i en syrlig tamarindsauce med masser af stegt koriander og bukkehorn."
+  },
+  "fa": {
+   "note": "خورش ماهی بوشهری: ماهی در سس ترش تمر هندی با مقدار زیادی گشنیز و شنبلیله سرخ‌شده."
+  }
+ },
+ "havij-polo": {
+  "da": {
+   "note": "Sødlig gulerodsris fra Shiraz. Kylling eller kød ved siden af registreres for sig."
+  },
+  "fa": {
+   "note": "پلوی هویج شیرین و نمکی شیرازی. مرغ یا گوشت کنار آن را جداگانه ثبت کنید."
+  }
+ },
+ "laboo": {
+  "da": {
+   "note": "Bare kogte rødbeder, nogle gange med lidt sukkerlage: meget få kalorier."
+  },
+  "fa": {
+   "note": "فقط لبوی پخته، گاهی با کمی شیره: کالری بسیار کم."
+  }
+ },
+ "baghali-pokhteh": {
+  "da": {
+   "note": "Dampede friske hestebønner med golpar og eddike: mætter godt og har få kalorier."
+  },
+  "fa": {
+   "note": "باقالی تازهٔ بخارپز با گلپر و سرکه: سیرکننده و کم‌کالری."
+  }
+ },
+ "nan-e-khamei": {
+  "da": {
+   "note": "Vandbakkelser fyldt med sød flødeskum med rosenvand og pistacienødder. Mest fløde, så de er fede."
+  },
+  "fa": {
+   "note": "نان‌های خامه‌ای با خامهٔ شیرین گلاب‌دار و پسته. بیشترش خامه است، پس پرکالری است."
+  }
+ },
+ "khagineh": {
+  "da": {
+   "note": "Æg og lidt mel stegt i smør og derefter dyppet i safransirup. Regn den som en dessert."
+  },
+  "fa": {
+   "note": "تخم‌مرغ و کمی آرد که در کره سرخ و بعد در شیرهٔ زعفرانی خوابانده می‌شود. آن را دسر حساب کنید."
+  }
  }
 }

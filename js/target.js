@@ -41,11 +41,13 @@ export function plan({ nowKg, targetKg, pace, burn, pf, adaptive }) {
   const floored = kcal < FLOOR;
   kcal = r10(Math.max(FLOOR, kcal));
   const gap = kcal - (burn.kcal - (burn.bonus || 0)); // − = deficit
+  if (floored) p = gap * 7 / KCAL_PER_KG; // the floor makes the real pace slower (0.20.1: it showed and saved the asked pace)
   const slope = perKg(pf);
   let days, endKcal = kcal, levelOff = null;
   if (adaptive) {
     // the goal follows the weight down, so the gap (and the pace) stays the same
-    days = gap ? Math.ceil(Math.abs(targetKg - nowKg) * KCAL_PER_KG / Math.abs(gap)) : Infinity;
+    days = dir * gap > 0 ? Math.ceil(Math.abs(targetKg - nowKg) * KCAL_PER_KG / Math.abs(gap)) : Infinity; // (a burn under the floor never gets there)
+    if (!Number.isFinite(days)) levelOff = nowKg;
     endKcal = r10(Math.max(FLOOR, kcal - slope * (nowKg - targetKg)));
   } else {
     // fixed goal: every kg lost burns `slope` kcal less, so the gap shrinks and the loss slows down
@@ -58,7 +60,7 @@ export function plan({ nowKg, targetKg, pace, burn, pf, adaptive }) {
     }
     if (dir < 0 ? w > targetKg + 0.05 : w < targetKg - 0.05) { days = Infinity; levelOff = nowKg + gap / slope; } // never gets there
   }
-  return { kcal, gap, days, date: Number.isFinite(days) ? addDays(today(), days) : null, endKcal, levelOff, capped, floored, pace: p };
+  return { kcal, gap, days, date: Number.isFinite(days) ? addDays(today(), days) : null, endKcal, levelOff, capped: capped && !floored, floored, pace: p }; // floored: the 1 % cap no longer matters
 }
 
 const longDay = d => parseIso(d).toLocaleDateString(locale(), { day: 'numeric', month: 'long', year: 'numeric' });
@@ -89,6 +91,8 @@ export async function targetSheet() {
     const paceRow = h('div', { class: 'seg wrap', role: 'group', 'aria-label': t('Pace') });
     const adaptBox = h('input', { type: 'checkbox', checked: adaptive, onchange: e => { adaptive = e.target.checked; calc(); } });
     const out = h('div', { class: 'tool-out tg-out' });
+    const adaptRow = h('label', { class: 'check-row' }, adaptBox, h('span', {}, h('b', {}, t('Lower my calories as my weight goes down')), h('br'),
+        h('small', { class: 'muted' }, t('A lighter body burns less. With this on, your daily goal drops a little after each weigh-in, so you keep losing at the same pace.'))));
     let cur = null;
     const readPf = () => {
       const a = num(ageIn.value), hc = num(hIn.value);
@@ -103,17 +107,24 @@ export async function targetSheet() {
       if (!list.some(([v]) => Math.abs(v) === pace)) pace = dir > 0 ? 0.25 : 0.5;
       paceRow.replaceChildren(...list.map(([v, l, sub]) => h('button', { class: Math.abs(v) === pace ? 'on' : '', 'aria-pressed': Math.abs(v) === pace ? 'true' : 'false', onclick: () => { pace = Math.abs(v); calc(); } }, h('b', {}, t(l)), h('small', {}, t(sub)))));
     };
+    let seq = 0, burnMemo = null; // seq: only the newest calc() may draw (the burn is read from the whole food log)
     const calc = async () => {
+      const id = ++seq;
       const now = num(nowIn.value), tgt = num(tgtIn.value), p = readPf();
       cur = null;
       const dir = tgt ? Math.sign(tgt - now) : -1;
       drawPace(dir);
+      adaptRow.hidden = dir > 0; // "lower my calories" only exists for losing weight
+      const adapt = adaptive && dir < 0;
       if (!(now >= 30 && now <= 300)) { out.replaceChildren(h('p', { class: 'muted' }, t('Type your weight now (or weigh in on Progress).'))); return; }
       if (!(tgt >= 30 && tgt <= 300)) { out.replaceChildren(h('p', { class: 'muted' }, t('Type the weight you want to reach.'))); return; }
-      const burn = await burnNow(now, p);
+      const memoKey = JSON.stringify([now, p]);
+      const burn = burnMemo && burnMemo.key === memoKey ? burnMemo.burn : await burnNow(now, p);
+      if (id !== seq) return; // a newer keystroke already started its own calc()
+      burnMemo = { key: memoKey, burn };
       if (!burn) { out.replaceChildren(h('p', { class: 'muted' }, t('Fill in sex, age and height above, so the app can work out what you burn.'))); return; }
-      const r = plan({ nowKg: now, targetKg: tgt, pace, burn, pf: p, adaptive });
-      cur = { r, now, tgt, p, burn };
+      const r = plan({ nowKg: now, targetKg: tgt, pace, burn, pf: p, adaptive: adapt });
+      cur = { r, now, tgt, p, burn, adapt };
       const burnText = burn.measured ? t('You burn about {kcal} kcal a day (measured by your coach from your food log and weight).', { kcal: fmt(r10(burn.kcal)) })
         : t('You burn about {kcal} kcal a day (worked out from your age, height, weight and activity).', { kcal: fmt(r10(burn.kcal)) });
       if (r.keep) {
@@ -121,16 +132,17 @@ export async function targetSheet() {
         return;
       }
       const weeks = Number.isFinite(r.days) ? Math.max(1, Math.round(r.days / 7)) : 0;
-      out.replaceChildren(
+      out.replaceChildren(...[
         h('div', { class: 'tool-big' }, h('b', { class: 'num' }, fmt(r.kcal)), h('span', {}, ' ' + t('kcal a day')),
           h('small', {}, r.gap < 0 ? t('{n} kcal under what you burn', { n: fmt(-r.gap) }) : t('{n} kcal over what you burn', { n: fmt(r.gap) }))),
         r.date ? h('p', { class: 'lead' }, t('🎯 {kg} kg around {date} (about {weeks} weeks).', { kg: fmt(tgt, 1), date: longDay(r.date), weeks: fmt(weeks) }))
-          : h('p', { class: 'lead warn-text' }, t('With the same calories every day you would level off around {kg} kg. Switch on "Lower my calories as my weight goes down" to get all the way.', { kg: fmt(r.levelOff, 1) })),
-        adaptive && r.date ? h('p', { class: 'muted small' }, t('Your goal goes down step by step as you weigh in, to about {kcal} kcal at {kg} kg. The pace stays the same.', { kcal: fmt(r.endKcal), kg: fmt(tgt, 1) }))
+          : h('p', { class: 'lead warn-text' }, r.gap < 0 ? t('With the same calories every day you would level off around {kg} kg. Switch on "Lower my calories as my weight goes down" to get all the way.', { kg: fmt(r.levelOff, 1) })
+            : t('With the same calories every day you would level off around {kg} kg. Pick a faster pace, or raise your goal when you get close.', { kg: fmt(r.levelOff, 1) })),
+        adapt && r.date ? h('p', { class: 'muted small' }, t('Your goal goes down step by step as you weigh in, to about {kcal} kcal at {kg} kg. The pace stays the same.', { kcal: fmt(r.endKcal), kg: fmt(tgt, 1) }))
           : !adaptive && r.date && r.gap < 0 ? h('p', { class: 'muted small' }, t('With the same calories every day, the last kilos come off slower: a lighter body burns about {n} kcal less a day for every kg.', { n: fmt(Math.round(perKg(p))) })) : null,
         r.capped ? h('p', { class: 'note' }, t('Limited to {kg} kg a week (1 % of your weight) so you lose fat, not muscle.', { kg: fmt(-r.pace, 2) })) : null,
         r.floored ? h('p', { class: 'note' }, t('Not under {kcal} kcal a day: eating less than that makes it hard to get enough protein, vitamins and minerals. It takes a bit longer instead.', { kcal: fmt(FLOOR) })) : null,
-        h('p', { class: 'muted small' }, burnText));
+        h('p', { class: 'muted small' }, burnText)].filter(Boolean));
     };
     for (const el of [nowIn, tgtIn, ageIn, hIn]) el.addEventListener('input', calc);
     for (const el of [sexSel, actSel]) el.addEventListener('change', calc);
@@ -141,16 +153,15 @@ export async function targetSheet() {
       h('div', { class: 'grid2' }, field(t('Weight now (kg)'), nowIn), field(t('Target (kg)'), tgtIn)),
       about,
       h('div', { class: 'field' }, h('span', {}, t('Pace')), paceRow),
-      h('label', { class: 'check-row' }, adaptBox, h('span', {}, h('b', {}, t('Lower my calories as my weight goes down')), h('br'),
-        h('small', { class: 'muted' }, t('A lighter body burns less. With this on, your daily goal drops a little after each weigh-in, so you keep losing at the same pace.')))),
+      adaptRow,
       out,
       h('button', { class: 'btn primary block', onclick: async () => {
         if (!cur) return toast(t('Fill in your weight now and your target first.'), 'warn');
-        const { r, now, tgt, p } = cur;
+        const { r, now, tgt, p, adapt } = cur;
         if (!hasProfile(settings.profile) && hasProfile(p)) await saveSettings({ profile: { ...(settings.profile || {}), ...p } });
         else if (settings.profile && p.act !== settings.profile.act) await saveSettings({ profile: { ...settings.profile, act: p.act } });
-        await saveSettings({ ...macrosFor(r.kcal), target: { kg: tgt, startKg: now, startKcal: r.kcal, lastSet: r.kcal, pace: r.keep ? 0 : r.pace, adaptive: !r.keep && adaptive, since: today() },
-          coach: { ...coachSettings(), goalKg: tgt, pace: r.keep ? 0 : Math.max(-0.75, Math.min(0.25, Math.round(r.pace * 4) / 4)) } });
+        await saveSettings({ ...macrosFor(r.kcal), target: { kg: tgt, startKg: now, startKcal: r.kcal, lastSet: r.kcal, pace: r.keep ? 0 : r.pace, adaptive: !r.keep && adapt, since: today() },
+          coach: { ...coachSettings(), goalKg: tgt, pace: r.keep ? 0 : Math.max(-0.75, Math.min(0.5, Math.round(r.pace * 4) / 4)) } });
         close(); toast(t('New daily goal: {kcal} kcal (protein stays {protein} g).', { kcal: fmt(r.kcal), protein: settings.protein })); refresh();
       } }, t('Use this as my daily goal')));
     calc();

@@ -160,10 +160,10 @@ FOODS = [
     (982, 'Medisterpølse', 'Medister sausage', 'meat', None, 'pølse'),
     (1143, 'Wienerpølse', 'Hot dog sausage', 'meat', PIECE(50), 'pølse hotdog'),
     (796, 'Lammekølle', 'Leg of lamb', 'meat', None, 'lam'),
-    (597, 'Kødboller', 'Meatballs', 'meat', None, 'frikadeller'),
+    (597, 'Kødboller', 'Meatballs', 'meat', P('1 frikadelle', '1 meatball', 55), 'frikadeller'),  # 0.20.1: one frikadelle 50-60 g
     (1974, 'Kebabkød (shawarma)', 'Kebab meat (shawarma)', 'meat', None, 'kebab'),
     (1786, 'Plantefars (soja)', 'Plant-based mince (soy)', 'meat', PORTION(125), 'vegetar vegansk'),
-    (272, 'Tofu', 'Tofu', 'meat', None, 'vegetar vegansk'),
+    (272, 'Tofu', 'Tofu', 'meat', P('1 portion', '1 portion', 125), 'vegetar vegansk'),  # USDA FDC: ½ cup = 126 g
 
     # ---- fish & seafood
     (1658, 'Laks', 'Salmon', 'fish', P('1 filet', '1 fillet', 125), 'laksefilet'),
@@ -188,7 +188,7 @@ FOODS = [
     # ---- potatoes, rice & pasta
     (4, 'Kartofler, rå', 'Potatoes, raw', 'carbs', P('1 kartoffel', '1 potato', 100), 'kartoffel'),
     (801, 'Kartofler, kogte', 'Potatoes, boiled', 'carbs', P('1 kartoffel', '1 potato', 100), 'kartoffel'),
-    (714, 'Søde kartofler', 'Sweet potato', 'carbs', None, 'batat'),
+    (714, 'Søde kartofler', 'Sweet potato', 'carbs', P('1 sød kartoffel', '1 sweet potato', 130), 'batat'),  # USDA FDC: 1 medium = 130 g
     (1209, 'Pommes frites', 'French fries', 'carbs', PORTION(150), 'fritter'),
     (1847, 'Pommes frites, frost (til ovn)', 'Oven fries (frozen)', 'carbs', None, 'fritter'),
     (1252, 'Ris, ukogte', 'Rice, uncooked', 'carbs', PORTION(75), 'ris jasmin basmati'),
@@ -258,7 +258,7 @@ FOODS = [
     (1819, 'Jordbær, frost', 'Strawberries (frozen)', 'fruit', None, 'bær'),
     (1855, 'Ananas', 'Pineapple', 'fruit', None, ''),
     (1859, 'Mango', 'Mango', 'fruit', None, ''),
-    (36, 'Vandmelon', 'Watermelon', 'fruit', None, 'melon'),
+    (36, 'Vandmelon', 'Watermelon', 'fruit', P('1 skive', '1 slice', 280), 'melon'),  # USDA FDC: 1 wedge (1/16 melon) = 286 g
     (447, 'Melon (netmelon)', 'Cantaloupe melon', 'fruit', None, 'melon'),
     (1853, 'Fersken', 'Peach', 'fruit', PIECE(120), ''),
     (1852, 'Blomme', 'Plum', 'fruit', PIECE(60), 'blommer'),
@@ -315,8 +315,8 @@ FOODS = [
     (81, 'Vand / danskvand', 'Water / sparkling water', 'drink', GLASS(330), 'vand water'),
     (142, 'Kaffe', 'Coffee', 'drink', P('1 kop', '1 cup', 200), ''),
     (115, 'Te', 'Tea', 'drink', P('1 kop', '1 cup', 250), ''),
-    (1889, 'Sodavand / cola, med sukker', 'Soft drink / cola, with sugar', 'drink', P('1 dåse', '1 can', 330), 'cola pepsi fanta sprite'),
-    (1890, 'Sodavand / cola, light / zero', 'Soft drink / cola, light / zero', 'drink', P('1 dåse', '1 can', 330), 'cola zero max pepsi'),
+    (1889, 'Sodavand / cola, med sukker', 'Soft drink / cola, with sugar', 'drink', P('1 dåse', '1 can', 330), 'cola coke coca pepsi fanta sprite'),
+    (1890, 'Sodavand / cola, light / zero', 'Soft drink / cola, light / zero', 'drink', P('1 dåse', '1 can', 330), 'cola coke coca zero max pepsi'),
     (1863, 'Appelsinjuice', 'Orange juice', 'drink', GLASS(200), 'juice'),
     (1866, 'Æblejuice', 'Apple juice', 'drink', GLASS(200), 'juice'),
     (1872, 'Smoothie', 'Smoothie', 'drink', GLASS(250), ''),

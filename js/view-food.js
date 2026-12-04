@@ -53,7 +53,7 @@ export async function foodView(root) {
         h('span', {}, t('Eaten') + ' ', h('b', { class: 'num' }, fmt(tot.kcal || 0))),
         act.bonus ? h('button', { class: 'earned', onclick: () => earnedSheet(act, date) }, '🔥 ' + t('Earned') + ' ', h('b', { class: 'num' }, signed(act.bonus))) : null,
         h('span', {}, t('Goal') + ' ', h('b', { class: 'num' }, fmt(goal)))),
-      h('div', { class: 'row gap' },
+      h('div', { class: 'row gap add-row' },
         h('button', { class: 'btn primary grow', onclick: () => searchSheet(startMeal, date) }, t('+ Add food')),
         h('button', { class: 'btn ghost', 'aria-label': t('Scan a barcode'), onclick: async () => { const f = await scanFood(); if (f) amountSheet({ food: f, meal: startMeal, date }); refresh(); } }, t('Scan')),
         h('button', { class: 'btn ghost', 'aria-label': t('Photo of your food (AI)'), onclick: () => import('./ai-food.js').then(m => m.photoFood({ date, meal: startMeal })) }, t('📷 Photo'))),
@@ -75,7 +75,7 @@ export async function foodView(root) {
         }) : h('p', { class: 'muted small empty-meal' }, t('Nothing yet')),
         // one tap: the same as yesterday (empty meal), or keep this meal for later (saved meals in Add food)
         !list.length && yest[meal].length ? copyBtn(yest[meal], date, meal, 'link small') : null,
-        list.length > 1 ? h('button', { class: 'link small', onclick: () => saveMealSheet(list, meal) }, t('★ Save as my meal')) : null);
+        list.filter(e => !e.habit).length > 1 ? h('button', { class: 'link small', onclick: () => saveMealSheet(list, meal) }, t('★ Save as my meal')) : null);
     }));
 }
 
@@ -161,7 +161,7 @@ function sourcesSheet(f) {
 
 // Widget button "Last meal": log the most recently logged meal again, today.
 export async function relogSheet(date = today(), startMeal = mealNow()) {
-  const all = (await db.all('foodLog')).sort((a, b) => b.id - a.id);
+  const all = (await db.all('foodLog')).filter(e => !e.habit).sort((a, b) => b.id - a.id); // not the coffee tracker's cups
   if (!all.length) return toast(t('Nothing logged yet. Add some food first.'), 'warn');
   const lastMeal = all.filter(e => e.date === all[0].date && e.meal === all[0].meal).reverse();
   let meal = startMeal;
@@ -172,14 +172,18 @@ export async function relogSheet(date = today(), startMeal = mealNow()) {
     draw();
     btn.onclick = async () => {
       if (btn.disabled) return; btn.disabled = true; // double tap = once
-      for (const e of lastMeal) await db.put('foodLog', { date, meal, foodKey: e.foodKey, name: e.name, grams: e.grams, n: e.n, ...(e.unit ? { unit: e.unit } : {}) });
+      await copyEntries(lastMeal, date, meal); // a photo dish stays ONE dish (new id), like "Copy yesterday"
       close(); toast(tn(lastMeal.length, 'Added {n} food to {meal}', 'Added {n} foods to {meal}', { meal: tl(meal) })); state.foodDate = date; refresh();
     };
     const kc = Math.round(sumNutrients(lastMeal).kcal || 0);
     add(b, h('p', { class: 'muted' }, t('{meal}, {day} · {kcal} kcal', { meal: t(all[0].meal), day: dayInText(all[0].date), kcal: fmt(kc) })),
-      lastMeal.map(e => h('div', { class: 'row' }, icon(data.foodByKey.get(e.foodKey) || { en: e.name, group: '' }),
-        h('div', { class: 'grow' }, h('div', { class: 'nm' }, entryName(e)), h('div', { class: 'muted small' }, amountText(e, e.grams))),
-        h('b', { class: 'num kc' }, fmt(entryNutrients(e).kcal || 0)))),
+      lastMeal.filter((e, i) => !e.dish || lastMeal.findIndex(x => x.dish === e.dish) === i).map(e => {
+        const parts = e.dish ? lastMeal.filter(x => x.dish === e.dish) : [e];
+        return h('div', { class: 'row' }, icon(data.foodByKey.get(e.foodKey) || { en: e.name, group: '' }),
+          h('div', { class: 'grow' }, h('div', { class: 'nm' }, e.dish ? '🍽 ' + (e.dishName || t('Meal from a photo')) : entryName(e)),
+            h('div', { class: 'muted small' }, e.dish ? tn(parts.length, '{n} food', '{n} foods') : amountText(e, e.grams))),
+          h('b', { class: 'num kc' }, fmt(sumNutrients(parts).kcal || 0)));
+      }),
       h('h3', {}, t('Add to')), seg, btn);
   });
 }
@@ -296,14 +300,18 @@ function searchSheet(meal, date) {
 // quick adds saved with the default name show it in the current language (the name was stored in the language used then)
 
 
-// "Copy yesterday's lunch (3 foods · 640 kcal)": one tap copies them, with Undo
+// "Copy yesterday's lunch (3 foods · 640 kcal)": one tap copies them, with Undo. On an older day it is "the day before" (0.20.1).
 function copyBtn(list, date, meal, cls = 'menu-row', after) {
   let busy = false;
+  const y = date === today(), vars = { meal: tl(meal) };
   return h('button', { class: cls, onclick: async () => {
     if (busy) return; busy = true;
     const ids = await copyEntries(list, date, meal);
-    after && after(); undoToast(tn(list.length, 'Copied {n} food from yesterday to {meal}', 'Copied {n} foods from yesterday to {meal}', { meal: tl(meal) }), ids); refresh();
-  } }, tn(list.length, '⧉ Copy yesterday\'s {meal} ({n} food · {kcal} kcal)', '⧉ Copy yesterday\'s {meal} ({n} foods · {kcal} kcal)', { meal: t(meal).toLowerCase(), kcal: fmt(Math.round(sumNutrients(list).kcal || 0)) }));
+    after && after();
+    undoToast(y ? tn(list.length, 'Copied {n} food from yesterday to {meal}', 'Copied {n} foods from yesterday to {meal}', vars)
+      : tn(list.length, 'Copied {n} food from the day before to {meal}', 'Copied {n} foods from the day before to {meal}', vars), ids); refresh();
+  } }, y ? tn(list.length, '⧉ Copy yesterday\'s {meal} ({n} food · {kcal} kcal)', '⧉ Copy yesterday\'s {meal} ({n} foods · {kcal} kcal)', { meal: t(meal).toLowerCase(), kcal: fmt(Math.round(sumNutrients(list).kcal || 0)) })
+    : tn(list.length, '⧉ Copy {meal} from the day before ({n} food · {kcal} kcal)', '⧉ Copy {meal} from the day before ({n} foods · {kcal} kcal)', { meal: t(meal).toLowerCase(), kcal: fmt(Math.round(sumNutrients(list).kcal || 0)) }));
 }
 
 // "P 8.2 · C 14 · F 1.1"; a missing value is "–" (no data, not zero); all missing (chain items with only kcal) = ''
@@ -366,7 +374,7 @@ async function microSheet(food, date, { dish } = {}) {
     add(b, h('p', { class: 'muted' }, dish ? t('What "{name}" gives you, compared with the EU daily reference for adults. Foods with no data for a nutrient count as zero.', { name: dish }) : t('Totals for this day compared with the EU daily reference for adults. Foods with no data for a nutrient count as zero, so real intake can be higher.')),
       pills.taken.length ? h('p', { class: 'pill-note' }, t('💊 Includes {list}.', { list: pills.taken.map(p => `${p.count > 1 ? fmt(p.count) + ' × ' : ''}${p.name} (${p.dose})`).join(sep()) }))
         : vit ? h('p', { class: 'muted small' }, date === today() ? t('{name} not ticked off today yet. Tick Vitamins and it is added here.', { name: pillOf(vit).name }) : t('{name} not ticked off this day yet. Tick Vitamins and it is added here.', { name: pillOf(vit).name })) : null,
-      MICROS.map(([k, label, ref]) => line(t(label), tot[k] || 0, (data.units[k] || 'g').split(' ')[0], ref, k === 'salt' ? 'f' : 'ok')),
+      MICROS.map(([k, label, ref]) => line(t(label), tot[k] || 0, (data.units[k] || 'g').split(' ')[0], k === 'fibre' ? settings.fibre || DEFAULTS.fibre || 30 : ref, k === 'salt' ? 'f' : 'ok')), // fibre % of the user's goal, as in the Food summary
       pills.extra.length ? [h('h3', {}, t('Only from your supplements')), pills.extra.map(([label, v, unit, ref]) => line(label, v, unit, ref))] : null);
   }, { full: true });
 }

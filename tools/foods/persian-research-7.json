@@ -1,0 +1,494 @@
+[
+ {
+  "slug": "shami-lapeh",
+  "en": "Shami lapeh (Gilan patties of beef and yellow split peas)",
+  "fa_latin": "Shami lapeh",
+  "fa": "شامی لپه",
+  "da": "Shami lapeh – stegte frikadeller af oksekød og gule flækærter",
+  "per100g": {
+   "kcal": 243,
+   "protein": 15.6,
+   "carbs": 17.9,
+   "fat": 12.3,
+   "fibre": 6.1
+  },
+  "portion": {
+   "g": 150,
+   "label_en": "3 patties",
+   "label_da": "3 frikadeller"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://thecaspianchef.com/2019/06/shami-e-lapeh/",
+    "what": "Recipe (The Caspian Chef), 6 portions: 1 lb beef or lamb, 1 large onion, 1 1/2 cups yellow split peas, 2 eggs, 1-2 tbsp rice or wheat flour, cumin, cinnamon, turmeric; fried in a pan (1 cup oil in the list, 'add more as needed')",
+    "values": "210 kcal, P16.6 C18.8 F7.9 fibre 6.2 per 100 g calculated with stew beef (2299 kcal / ~1100 g fried)"
+   },
+   {
+    "url": "https://timesofoman.com/article/11267-global-ramadan-recipes-persian-shami-lapeh",
+    "what": "Recipe (Times of Oman, 'Global Ramadan recipes: Persian shami lapeh'; amounts read from the search snippet, the page itself did not load): 1 1/2 cups (300 g) yellow split peas, 1/2 kg ground beef, 2 tbsp canola oil, 1 medium onion, 2 eggs, turmeric, saffron",
+    "values": "276 kcal, P14.7 C17.0 F16.8 fibre 5.9 per 100 g calculated with 80/20 ground beef (3185 kcal / ~1150 g fried)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g, read from the downloaded SR Legacy table (each at https://fdc.nal.usda.gov/food-details/<id>/nutrients): beef chuck for stew raw 171206, ground beef 80/20 raw 174036, split peas raw 172428 (yellow split peas are not in SR Legacy; green split peas used), onion raw 170000, egg whole raw 171287, wheat flour 169761, soybean oil 172370",
+    "values": "per-ingredient values used in calc7.py"
+   }
+  ],
+  "notes": "One full recipe (The Caspian Chef) plus one recipe whose amounts could only be read from a search snippet (less sure). Average of the two (210 and 276 kcal/100 g: lean stew beef vs 80/20 ground beef; both use the same meat : split pea ratio of about 1.6 : 1). Atwater 4×15.6+4×17.9+9×12.3+2×6.1 = 257 vs 243 (6 %) OK. Cooked weight assumed: meat simmered first loses ~30 % (ground beef 25 %), onion ~40 %, split peas cooked until soft and dry ×2.2, then the patties lose ~10 % in the pan; ~45 g of the frying oil is taken up (about 4 % of the batch, as for kotlet). Fresh herbs, bread, pickles and tomato served with it are not included. Patty ≈ 50 g fried (4-5 tbsp of mixture). Portion 3 patties = 150 g.",
+  "note_short": "Rasht-style patties of meat and yellow split peas, pan-fried. The split peas add fibre.",
+  "search_words": [
+   "shami",
+   "shami lapeh",
+   "shami-e lapeh",
+   "shami kabab",
+   "shami kebab",
+   "shami rashti",
+   "shami gilani",
+   "shomal",
+   "gilan",
+   "rasht",
+   "meat patties",
+   "split pea patties",
+   "beef patties",
+   "frikadeller",
+   "flækærter",
+   "kødfrikadeller",
+   "شامی",
+   "شامی لپه",
+   "شامی کباب",
+   "شامی رشتی",
+   "شامی گیلانی",
+   "شامي"
+  ]
+ },
+ {
+  "slug": "khoresh-kadoo",
+  "en": "Khoresh kadoo (courgette and tomato stew with chicken or lamb)",
+  "fa_latin": "Khoresh kadoo",
+  "fa": "خورش کدو",
+  "da": "Khoresh kadoo – gryderet med squash, tomat og kylling eller lam",
+  "per100g": {
+   "kcal": 144,
+   "protein": 6.6,
+   "carbs": 5.3,
+   "fat": 11.0,
+   "fibre": 1.4
+  },
+  "portion": {
+   "g": 250,
+   "label_en": "1 serving (stew only)",
+   "label_da": "1 portion (kun gryderet)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.thedeliciouscrescent.com/persian-zucchini-stew-khoresht-kadoo/",
+    "what": "Recipe (The Delicious Crescent), 10 × 1 cup: 2 lb chicken leg quarters, 1 lb zucchini, 1/2 lb eggplant, 2 tomatoes, 1 1/4 cups crushed tomatoes, 2 cups sliced onion, 4-4 1/2 tbsp olive oil, 4 tbsp chana dal, 3 garlic cloves, 3 1/2 tbsp lemon juice, 1/2-1 cup water, spices",
+    "values": "124 kcal, P6.7 C6.2 F8.4 fibre 1.6 per 100 g calculated (2453 kcal / ~1970 g); the site's own label: 223 kcal, P22 C14 F9 fibre 4 per 1-cup serving"
+   },
+   {
+    "url": "https://www.hamisharafi.com/free-recipes/khoresh-e-kadoo-sabz",
+    "what": "Recipe (Hami Sharafi), 4 portions: 500 g lamb leg or shoulder, 1 kg courgette, 1 onion, 250 g cherry tomatoes, 3 garlic cloves, 5 tbsp tomato paste, 8 tbsp vegetable oil, turmeric, 2 cups water (sour grapes without an amount: not counted)",
+    "values": "164 kcal, P6.4 C4.5 F13.7 fibre 1.2 per 100 g calculated (2638 kcal / ~1610 g)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g, read from the downloaded SR Legacy table (each at https://fdc.nal.usda.gov/food-details/<id>/nutrients): chicken leg meat and skin raw 172378, lamb shoulder lean and fat raw 172496, zucchini raw 169291, eggplant raw 169228, tomatoes raw 170457, crushed tomatoes canned 170501, tomato paste 170459, onion 170000, garlic 169230, chickpeas raw 173756 (for chana dal), lemon juice 167747, cilantro 169997, olive oil 171413, soybean oil 172370",
+    "values": "per-ingredient values used in calc7.py"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (124 and 164 kcal/100 g; Hami Sharafi fries the courgettes in 8 tbsp oil and uses lamb). Atwater 4×6.6+4×5.3+9×11.0+2×1.4 = 149 vs 144 (4 %) OK. Cooked weight assumed: chicken leg quarters 70 % edible (bone out) and lose 25 % when cooked; lamb loses 35 %; courgette roasted or fried loses 30-40 % of its weight, eggplant 35 %, onion 40 %; chana dal swells ×2.4; about 100-200 g of the water stays as sauce. All oil counted as eaten. Chicken skin counted (leg with skin); without skin it is lower. Salt, turmeric, advieh, saffron counted as 0. Stew only, no rice. Portion 250 g.",
+  "note_short": "Courgette and tomato stew with chicken or lamb. Fried courgettes soak up oil, so it is richer than it looks.",
+  "search_words": [
+   "khoresh kadoo",
+   "khoresht kadoo",
+   "khoresh-e kadoo",
+   "khoresh kadoo sabz",
+   "khoresh-e kadoo sabz",
+   "khoresht-e kadu",
+   "khoresh kadu",
+   "zucchini stew",
+   "courgette stew",
+   "squash stew",
+   "chicken zucchini stew",
+   "lamb courgette stew",
+   "squash",
+   "squashgryde",
+   "gryderet med squash",
+   "courgette",
+   "خورش کدو",
+   "خورشت کدو",
+   "خورش کدو سبز",
+   "خورشت کدو سبز",
+   "کدو"
+  ]
+ },
+ {
+  "slug": "ghalieh-mahi",
+  "en": "Ghalieh mahi (southern fish stew with cilantro and tamarind)",
+  "fa_latin": "Ghalieh mahi",
+  "fa": "قلیه ماهی",
+  "da": "Ghalieh mahi – sydiransk fiskegryde med koriander og tamarind",
+  "per100g": {
+   "kcal": 157,
+   "protein": 12.6,
+   "carbs": 8.0,
+   "fat": 8.4,
+   "fibre": 1.1
+  },
+  "portion": {
+   "g": 250,
+   "label_en": "1 serving (stew only)",
+   "label_da": "1 portion (kun gryderet)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://turmericsaffron.blogspot.com/2012/04/ghalieh-mahi-southern-iranian-spicy.html",
+    "what": "Recipe (Turmeric & Saffron), 4-6 portions: 2 lb fish fillet, 3 cups chopped cilantro, 1 cup fresh fenugreek, 7 garlic cloves, 2 medium onions, 6 oz tamarind pulp with seeds, 2 tbsp flour, 6 tbsp oil, red pepper, turmeric, 1-2 cups water",
+    "values": "150 kcal, P13.4 C8.7 F7.0 fibre 0.9 per 100 g calculated (1925 kcal / ~1280 g)"
+   },
+   {
+    "url": "https://thecaspianchef.com/2021/01/ghalieh-mahi-fish-in-a-tamarind-and-herb-sauce/",
+    "what": "Recipe (The Caspian Chef), 4 portions: 2 lb cod or halibut, 5 oz tamarind paste in 3 cups water, 1 large onion, 6 garlic cloves, 3 bunches cilantro (about 2 cups), 10 green onions, 2 tbsp dried fenugreek, 10 tbsp olive oil in all, turmeric, chili",
+    "values": "164 kcal, P11.9 C7.4 F9.9 fibre 1.2 per 100 g calculated (2391 kcal / ~1460 g)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g, read from the downloaded SR Legacy table (each at https://fdc.nal.usda.gov/food-details/<id>/nutrients): cod Atlantic raw 171955, tamarinds raw 167763, cilantro 169997 (also used for fresh fenugreek leaves, which are not in SR Legacy), fenugreek seed 171324 (for 2 tbsp dried leaves), green onion 170005, onion 170000, garlic 169230, wheat flour 169761, olive oil 171413, soybean oil 172370",
+    "values": "per-ingredient values used in calc7.py"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (150 and 164 kcal/100 g). Atwater 4×12.6+4×8.0+9×8.4+2×1.1 = 160 vs 157 (2 %) OK. Cooked weight assumed: fish fried or seared loses 20 %; onions fried down to ~50 %, herbs fried down to ~40 %; tamarind soaked and pushed through a sieve (about 65-80 % of the pulp gets through, seeds and strings stay behind); the tamarind water simmers down to about 300-400 g of sauce. All oil counted as eaten. White fish (cod) used; with salmon it is about 200 kcal/100 g. Salt, turmeric, chili counted as 0. Stew only, no rice. Portion 250 g.",
+  "note_short": "Bushehr-style fish stew: fish in a sour tamarind sauce with lots of fried cilantro and fenugreek.",
+  "search_words": [
+   "ghalieh mahi",
+   "ghalie mahi",
+   "ghaliyeh mahi",
+   "ghelye mahi",
+   "qalieh mahi",
+   "qalia mahi",
+   "ghalyeh mahi",
+   "galieh mahi",
+   "fish stew",
+   "tamarind fish",
+   "spicy fish stew",
+   "bushehr",
+   "bandar",
+   "south iran",
+   "fiskegryde",
+   "fisk",
+   "tamarind",
+   "koriander",
+   "قلیه ماهی",
+   "قليه ماهی",
+   "قلیه‌ماهی",
+   "قلیه",
+   "ماهی"
+  ]
+ },
+ {
+  "slug": "havij-polo",
+  "en": "Havij polo (saffron carrot rice with orange peel and pistachios)",
+  "fa_latin": "Havij polo",
+  "fa": "هویج پلو",
+  "da": "Havij polo – safranris med gulerødder, appelsinskal og pistacienødder",
+  "per100g": {
+   "kcal": 168,
+   "protein": 2.4,
+   "carbs": 27.0,
+   "fat": 5.5,
+   "fibre": 1.3
+  },
+  "portion": {
+   "g": 280,
+   "label_en": "1 plate (rice only)",
+   "label_da": "1 tallerken (kun ris)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://hamisharafi.com/free-recipes/havij-polo",
+    "what": "Recipe (Hami Sharafi), 4 portions: 400 g basmati, 250 g carrots, 4 tbsp vegetable oil, 4 tbsp dried bitter orange peel, 7 tsp sugar, 2 tbsp butter, 2 tbsp slivered pistachios, cinnamon, saffron (salt water rinsed out)",
+    "values": "169 kcal, P2.4 C26.3 F6.0 fibre 1.2 per 100 g calculated (2475 kcal / ~1460 g)"
+   },
+   {
+    "url": "https://thecaspianchef.com/wprm_print/havij-polo-2",
+    "what": "Recipe (The Caspian Chef), 4 portions; rice part only: 2 cups basmati, 4 medium carrots, 2 tbsp olive oil, 2 tbsp neutral oil, 1 navel orange candied in 1/2 cup sugar + 1/2 cup water, 1/4 cup pistachios, saffron (the braised chicken is left out)",
+    "values": "166 kcal, P2.5 C27.7 F5.0 fibre 1.5 per 100 g calculated (2353 kcal / ~1420 g)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g, read from the downloaded SR Legacy table (each at https://fdc.nal.usda.gov/food-details/<id>/nutrients): rice white long-grain raw unenriched 169756, carrots raw 170393, orange peel raw 169103, sugar 169655, butter 173430, pistachios raw 170184, olive oil 171413, soybean oil 172370",
+    "values": "per-ingredient values used in calc7.py"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (169 and 166 kcal/100 g). Atwater 4×2.4+4×27.0+9×5.5+2×1.3 = 170 vs 168 (1 %) OK. Cooked weight assumed: rice ×2.84 (same as the other polo dishes), carrots sautéed lose 30 %, butter loses its water (×0.84). Dried bitter orange peel (12 g) counted as 30 g fresh orange peel. Of the Caspian Chef's candying syrup, half the sugar (50 g) is assumed to end up on the rice. All oil counted. RICE ONLY: the chicken or meat served with it is not included (log it separately, e.g. joojeh or chicken). Portion 280 g = same plate as chelo.",
+  "note_short": "Sweet-savoury carrot rice from Shiraz. Chicken or meat on the side is logged separately.",
+  "search_words": [
+   "havij polo",
+   "havij polow",
+   "haveej polo",
+   "havij pulao",
+   "carrot rice",
+   "carrot pilaf",
+   "saffron carrot rice",
+   "jeweled carrot rice",
+   "shiraz",
+   "gulerodsris",
+   "ris med gulerødder",
+   "gulerod",
+   "ris",
+   "هویج پلو",
+   "هویج‌پلو",
+   "پلو هویج",
+   "هويج پلو",
+   "هویج"
+  ]
+ },
+ {
+  "slug": "laboo",
+  "en": "Laboo (cooked beetroot, winter street food)",
+  "fa_latin": "Laboo",
+  "fa": "لبو",
+  "da": "Laboo – kogte rødbeder (iransk gademad om vinteren)",
+  "per100g": {
+   "kcal": 57,
+   "protein": 1.6,
+   "carbs": 11.3,
+   "fat": 0.2,
+   "fibre": 1.9
+  },
+  "portion": {
+   "g": 150,
+   "label_en": "1 bowl (about 1 large beet)",
+   "label_da": "1 skål (ca. 1 stor rødbede)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://persianmama.com/beets-in-syrup-labu/",
+    "what": "Recipe (Persian Mama, 'Laboo | beets in syrup'; amounts read from the search snippet, the page did not load): 6 medium red beets with skin, 2 cups water, 1/8 cup sugar, simmered until soft, then the liquid is boiled down to a syrup",
+    "values": "54 kcal, P1.5 C12.6 F0.2 fibre 1.8 per 100 g calculated (383 kcal / ~710 g: peeled beets + syrup)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/food-details/169146/nutrients",
+    "what": "USDA SR Legacy 'Beets, cooked, boiled, drained' (street laboo without sugar)",
+    "values": "44 kcal, P1.7 C10.0 F0.2 fibre 2.0 per 100 g"
+   },
+   {
+    "url": "https://thecaspianchef.com/2020/08/borani-laboo-yogurt-with-beets/",
+    "what": "The Caspian Chef: laboo as one of the original Iranian street foods (background, no amounts)",
+    "values": "-"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g, read from the downloaded SR Legacy table (each at https://fdc.nal.usda.gov/food-details/<id>/nutrients): beets cooked boiled drained 169146, sugar 169655",
+    "values": "per-ingredient values used in calc7.py"
+   }
+  ],
+  "notes": "Average of the sweetened Persian Mama version (54) and plain boiled beets (44); many carts sell it plain or with a little of its own syrup. Atwater with the standard factors gives 4×1.6+4×11.3+9×0.2+2×1.9 = 57; USDA's own energy for beets is lower (49 average; beet-specific factors, fibre inside carbs), so kcal is set to the standard-factor value 57 (same rule as sabzi khordan: the higher value is kept on purpose for a weight-loss app; ~12 kcal per bowl). Cooked weight assumed: 6 beets of ~120 g, ~10 % skin peeled off when eaten, syrup ~60 g. Portion 150 g = a bowl from the cart.",
+  "note_short": "Just boiled beetroot, sometimes with a little sugar syrup: very few calories.",
+  "search_words": [
+   "laboo",
+   "labu",
+   "laboo street food",
+   "beets",
+   "beetroot",
+   "boiled beets",
+   "beets in syrup",
+   "rødbede",
+   "rødbeder",
+   "kogte rødbeder",
+   "لبو",
+   "لبوی داغ"
+  ]
+ },
+ {
+  "slug": "baghali-pokhteh",
+  "en": "Baghali pokhteh (boiled fresh fava beans with golpar and vinegar)",
+  "fa_latin": "Baghali pokhteh",
+  "fa": "باقالی پخته",
+  "da": "Baghali pokhteh – kogte hestebønner med golpar og eddike",
+  "per100g": {
+   "kcal": 71,
+   "protein": 4.8,
+   "carbs": 10.1,
+   "fat": 0.5,
+   "fibre": 3.6
+  },
+  "portion": {
+   "g": 100,
+   "label_en": "1 bowl (beans out of the pods)",
+   "label_da": "1 skål (bønner uden bælg)"
+  },
+  "method": "database",
+  "sources": [
+   {
+    "url": "https://turmericsaffron.blogspot.com/2010/07/baghali-pokhteh-cooked-fava-beans.html",
+    "what": "Recipe (Turmeric & Saffron), 4-6 portions: 3 lb fresh fava beans in pods, salt, 1-2 tbsp golpar; served with golpar, salt, lemon or lime juice or sumac; no oil or butter",
+    "values": "composition only (beans + seasonings)"
+   },
+   {
+    "url": "https://figandquince.com/baghali-pokhteh-cooked-fava-beans-persian-edamame/",
+    "what": "Recipe (Fig & Quince): 2-3 lb fresh fava bean pods, steamed with salt; optional golpar and vinegar or lemon juice; beans squeezed out of their skins; no oil",
+    "values": "composition only (beans + seasonings)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/food-details/170378/nutrients",
+    "what": "USDA SR Legacy 'Broadbeans, immature seeds, cooked, boiled, drained, without salt'",
+    "values": "62 kcal, P4.8 C10.1 F0.5 fibre 3.6 per 100 g"
+   }
+  ],
+  "notes": "USDA boiled immature broad beans; the recipes add only salt, golpar, vinegar or lemon (counted as 0). Atwater with the standard factors gives 4×4.8+4×10.1+9×0.5+2×3.6 = 71 vs USDA's 62 (15 %, USDA uses bean-specific factors), so kcal is set to 71 (same rule as sabzi khordan and laboo: the higher value on purpose, ~9 kcal per bowl). Pods are not eaten. Dried fava beans soaked and boiled (also sold in winter) are denser: about 110 kcal/100 g (USDA 173753). Portion 100 g of shelled beans (3 lb of pods for 4-6 people gives roughly 80-110 g of beans each).",
+  "note_short": "Steamed fresh broad beans with golpar and vinegar: filling and low in calories.",
+  "search_words": [
+   "baghali pokhteh",
+   "baghali pokhte",
+   "baghala pokhteh",
+   "baghali",
+   "baghala",
+   "fava beans",
+   "broad beans",
+   "boiled fava beans",
+   "persian edamame",
+   "golpar",
+   "street food",
+   "hestebønner",
+   "bondebønner",
+   "kogte bønner",
+   "باقالی پخته",
+   "باقلا پخته",
+   "باقالی",
+   "باقلا",
+   "گلپر"
+  ]
+ },
+ {
+  "slug": "nan-e-khamei",
+  "en": "Nan-e khamei (Persian cream puffs with rosewater cream)",
+  "fa_latin": "Nan-e khamei",
+  "fa": "نان خامه‌ای",
+  "da": "Nan-e khamei – persiske vandbakkelser med rosenvandsflødeskum",
+  "per100g": {
+   "kcal": 387,
+   "protein": 6.2,
+   "carbs": 25.2,
+   "fat": 29.7,
+   "fibre": 0.8
+  },
+  "portion": {
+   "g": 45,
+   "label_en": "1 cream puff",
+   "label_da": "1 vandbakkelse"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.sbs.com.au/food/article/noon-khamei-the-persian-cream-puffs-of-your-dreams/tqtt2u9sl",
+    "what": "Recipe (SBS Food, Hoda Alzubaidi), 15 puffs: choux 60 g water, 60 g milk, 55 g butter, 1 tbsp sugar, 75 g flour, 2 eggs; filling 430 g thickened cream, 50 g icing sugar, 1 tbsp rosewater; 50 g chopped pistachios + icing sugar on top",
+    "values": "390 kcal, P6.1 C21.6 F31.9 fibre 1.0 per 100 g calculated (2871 kcal / ~740 g; 49 g and 191 kcal a puff)"
+   },
+   {
+    "url": "https://labsalliebe.com/en/noon-e-khame-i-rose-and-pistachio-persian-cream-puffs/",
+    "what": "Recipe (Labsalliebe), 12 puffs: choux 125 ml water, 50 g butter, 75 g flour, 1 tsp sugar, 2 eggs (+1 for egg wash); filling 200 ml whipping cream, 60 g powdered sugar, 1 tsp rosewater, 10 g pistachios; powdered sugar to dust",
+    "values": "384 kcal, P6.3 C28.9 F27.5 fibre 0.7 per 100 g calculated (1800 kcal / ~470 g; 39 g and 150 kcal a puff)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/food-details/174986/nutrients",
+    "what": "USDA SR Legacy 'Cream puff shell, prepared from recipe' (cross-check)",
+    "values": "360 kcal, P9.0 C22.8 F25.9 per 100 g (shell only; sweetened whipped cream is about the same energy)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g, read from the downloaded SR Legacy table (each at https://fdc.nal.usda.gov/food-details/<id>/nutrients): heavy whipping cream 170859, butter 173430, wheat flour 169761, egg whole raw 171287, whole milk 171265, sugar 169655, powdered sugar 169656, pistachios raw 170184",
+    "values": "per-ingredient values used in calc7.py"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (390 and 384 kcal/100 g, very close). Atwater 4×6.2+4×25.2+9×29.7+2×0.8 = 394 vs 387 (2 %) OK. Cooked weight assumed: the choux dough bakes down to about 50 % of its weight (most of the water from water, milk and eggs goes); the whipped cream keeps its weight. Australian 'thickened cream' (~35 % fat) taken as USDA heavy whipping cream (36 %). Rosewater and vanilla counted as 0. Home-made puffs are 39-49 g; small bakery puffs (often sold by weight in Iran) are about 20-25 g each. Portion 1 puff = 45 g ≈ 175 kcal.",
+  "note_short": "Choux puffs filled with sweet rosewater whipped cream and pistachios. Mostly cream, so rich.",
+  "search_words": [
+   "nan-e khamei",
+   "nan khamei",
+   "naan khamei",
+   "noon khamei",
+   "noon-e khamei",
+   "noon khame-i",
+   "nan-e khame'i",
+   "nan khamehei",
+   "cream puff",
+   "cream puffs",
+   "choux",
+   "profiterole",
+   "rosewater cream",
+   "vandbakkelse",
+   "vandbakkelser",
+   "flødeskum",
+   "kage",
+   "نان خامه‌ای",
+   "نان خامه ای",
+   "نون خامه‌ای",
+   "نون خامه ای",
+   "نان خامه اي",
+   "خامه‌ای"
+  ]
+ },
+ {
+  "slug": "khagineh",
+  "en": "Khagineh (sweet Persian omelette with saffron syrup)",
+  "fa_latin": "Khagineh",
+  "fa": "خاگینه",
+  "da": "Khagineh – sød persisk omelet med safransirup",
+  "per100g": {
+   "kcal": 239,
+   "protein": 7.5,
+   "carbs": 28.1,
+   "fat": 10.9,
+   "fibre": 0.2
+  },
+  "portion": {
+   "g": 120,
+   "label_en": "1 serving (half a pan)",
+   "label_da": "1 portion (en halv pande)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://turmericsaffron.blogspot.com/2018/01/khagineh-iranian-sweet-omelette-from.html",
+    "what": "Recipe (Turmeric & Saffron), 2 portions: 3 large eggs, 1 tbsp flour, 2 tbsp butter; syrup 1/2 cup sugar + 1/2 cup water, cardamom, saffron",
+    "values": "258 kcal, P8.0 C23.1 F15.0 fibre 0.1 per 100 g calculated (638 kcal / ~250 g, half the syrup)"
+   },
+   {
+    "url": "https://www.thelondoneconomic.com/food-drink/recipes/how-to-make-iranian-khagineh-pancakes-220734/",
+    "what": "Recipe (The London Economic, by chef Marwa Alkhala of Nutshell, London), 2 portions: 2 medium eggs, 3 tbsp flour, 2 tbsp yogurt, baking powder, cardamom, saffron, oil to brush the pan; rose syrup 1/2 cup sugar + 1/2 cup water + rose water",
+    "values": "221 kcal, P6.9 C33.1 F6.9 fibre 0.3 per 100 g calculated (469 kcal / ~210 g, half the syrup)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g, read from the downloaded SR Legacy table (each at https://fdc.nal.usda.gov/food-details/<id>/nutrients): egg whole raw 171287, wheat flour 169761, butter 173430, whole-milk yogurt 171284, soybean oil 172370, sugar 169655",
+    "values": "per-ingredient values used in calc7.py"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (258 and 221 kcal/100 g). Atwater 4×7.5+4×28.1+9×10.9+2×0.2 = 241 vs 239 (1 %) OK. Less sure about the syrup: both recipes make a syrup of 1/2 cup sugar but neither says how much of it goes on the khagineh; HALF (50 g sugar for 2 portions, ~30 g water left after simmering) is assumed. With all the syrup it is about 290 kcal/100 g; with honey or grape molasses instead, similar. Cooked weight: batter loses ~10 % in the pan. Butter counted as eaten (2 tbsp for 2 portions). Portion 120 g = half the pan.",
+  "note_short": "Eggs and a little flour fried in butter, then soaked in saffron sugar syrup. Treat it as a dessert.",
+  "search_words": [
+   "khagineh",
+   "khagine",
+   "khaagineh",
+   "khageeneh",
+   "sweet omelette",
+   "sweet omelet",
+   "sugar omelet",
+   "persian pancake",
+   "tabriz",
+   "omelet",
+   "sød omelet",
+   "pandekage",
+   "sirup",
+   "خاگینه",
+   "خاگینه تبریزی",
+   "خاگينه"
+  ]
+ }
+]

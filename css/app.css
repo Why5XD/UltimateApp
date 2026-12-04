@@ -86,6 +86,7 @@ body.has-running #view { padding-bottom: calc(220px + env(safe-area-inset-bottom
 .row > .grow, .row .grow { min-width: 0; } /* long one-word names (Fuldkornshvidløgsbaguettes) must not push the page sideways */
 .nm { font-weight: 600; font-size: 15px; overflow-wrap: anywhere; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .kc { font-weight: 700; white-space: nowrap; }
+@media (max-width: 340px) { .spark.mini { display: none; } } /* Strength card: room for whole words (Skulderpres) on 320 px phones */
 .px { width: 34px; height: 34px; image-rendering: pixelated; flex: none; }
 .px.ph { border-radius: 8px; background: var(--chip); }
 .empty-meal { padding: 2px 0 4px; }
@@ -114,9 +115,15 @@ body.has-running .fab-slot { bottom: calc(150px + env(safe-area-inset-bottom, 0p
 /* ----- forms ----- */
 .field { display: block; margin: 10px 0; }
 .field > span { display: block; font-size: 13.5px; color: var(--dim); margin-bottom: 5px; font-weight: 550; }
-input[type=text], input[type=search], select { width: 100%; min-height: 48px; padding: 0 14px; background: var(--card2); border: 1.5px solid var(--line); border-radius: 14px; font-size: 16px; color: var(--ink); }
+input[type=text], input[type=search], input[type=password], select { width: 100%; min-height: 48px; padding: 0 14px; background: var(--card2); border: 1.5px solid var(--line); border-radius: 14px; font-size: 16px; color: var(--ink); }
 input:focus, select:focus { border-color: var(--acc); outline: none; }
+input.bad, input.bad:focus { border-color: var(--warn); } /* a typed amount the app refuses */
 .check-row { display: flex; gap: 10px; align-items: center; min-height: 44px; font-size: 14px; }
+.check-row[hidden] { display: none; }
+/* Food card: "+ Add food" is the main button, it keeps one line; Scan / Photo give way on narrow phones */
+.add-row .btn.primary { flex: 1 0 auto; white-space: nowrap; }
+.add-row .btn.ghost { flex: 0 1 auto; min-width: 0; }
+@media (max-width: 360px) { .add-row { gap: 6px; } .add-row .btn { padding-inline: 10px; } }
 .check-row input { width: 20px; height: 20px; accent-color: var(--acc); }
 
 /* ----- bars, rings, sparklines ----- */
@@ -169,7 +176,11 @@ input:focus, select:focus { border-color: var(--acc); outline: none; }
 
 /* ----- food sheet ----- */
 .preview { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0; text-align: center; }
-.preview.five { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; } .preview.five b { font-size: 16px; } .preview.five span, .preview.five small { overflow-wrap: anywhere; }
+/* 5 boxes (kcal, protein, carbs, fat, fibre): 3 on top + 2 below, so whole words fit at 320 px (0.20.1: one row broke
+   "Kulhydra|t" in the middle and 11.5 px labels were too small); a wide sheet shows all 5 in one row */
+.preview.five { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; } .preview.five > div { grid-column: span 2; } .preview.five > div:nth-child(n+4) { grid-column: span 3; }
+.preview.five b { font-size: 16px; } .preview.five span, .preview.five small { display: block; font-size: 13.5px; overflow-wrap: normal; hyphens: none; }
+@media (min-width: 540px) { .preview.five { grid-template-columns: repeat(5, minmax(0, 1fr)); } .preview.five > div, .preview.five > div:nth-child(n+4) { grid-column: auto; } }
 .preview div { background: var(--card2); border-radius: 14px; padding: 10px 2px; }
 .preview b { display: block; font-size: 17px; font-variant-numeric: tabular-nums; } .preview span { font-size: 11.5px; color: var(--dim); }
 .results { margin-top: 4px; }
@@ -299,7 +310,7 @@ img.draw { background: #fff; }
 [data-style="logbook"] .nm { font-weight: 700; }
 [data-style="logbook"] .big, [data-style="logbook"] .mid, [data-style="logbook"] .rc b { font-family: 'Courier Prime', monospace; font-weight: 700; letter-spacing: -1px; }
 [data-style="logbook"] .btn, [data-style="logbook"] .fab, [data-style="logbook"] .chip, [data-style="logbook"] .seg, [data-style="logbook"] .seg button,
-[data-style="logbook"] input[type=text], [data-style="logbook"] input[type=search], [data-style="logbook"] select, [data-style="logbook"] .check,
+[data-style="logbook"] input[type=text], [data-style="logbook"] input[type=search], [data-style="logbook"] input[type=password], [data-style="logbook"] select, [data-style="logbook"] .check,
 [data-style="logbook"] .toast, [data-style="logbook"] .running, [data-style="logbook"] #rest, [data-style="logbook"] .preview div, [data-style="logbook"] .daylabel { border-radius: 4px; }
 [data-style="logbook"] .btn.primary, [data-style="logbook"] .fab { box-shadow: var(--fab-shadow); }
 [data-style="logbook"] .round { border-radius: 4px; }
@@ -432,7 +443,7 @@ body.has-running #view { padding-bottom: calc(150px + env(safe-area-inset-bottom
 .sport.on { outline: 2.5px solid var(--acc); background: var(--acc-soft); }
 .act-rest { scroll-margin-top: 20px; }
 .seg.wrap button { display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.15; padding: 6px 2px; min-height: 48px; font-size: 14px; }
-.seg button small { font-size: 11.5px; color: var(--dim); font-weight: 500; }
+.seg button small { font-size: 13.5px; color: var(--dim); font-weight: 500; }
 .celebrate { position: fixed; inset: 0; z-index: 60; background: #000000b3; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 24px; opacity: 0; transition: opacity .2s; }
 .celebrate.in { opacity: 1; } .celebrate.out { opacity: 0; }
 .burst { position: relative; width: 100%; max-width: 360px; background: linear-gradient(135deg, #ff8a3d, #ff4d6d); border-radius: 28px; padding: 24px 20px 18px; text-align: center; color: #fff; box-shadow: 0 20px 60px #ff4d6d66; transform: scale(.7); transition: transform .4s cubic-bezier(.2, 1.6, .4, 1); }
@@ -529,7 +540,7 @@ body.has-running #view { padding-bottom: calc(150px + env(safe-area-inset-bottom
 .hedit { min-height: 44px; min-width: 44px; padding: 0 4px; display: inline-flex; align-items: center; justify-content: flex-end; margin: -12px -4px -12px 0; }
 .hremove { min-height: 44px; padding: 0 6px; font-size: 13.5px; font-weight: 600; }
 .seg.wrap2 { flex-wrap: wrap; max-width: none; }
-.seg.wrap2 button { min-width: 64px; white-space: nowrap; }
+.seg.wrap2 button { flex: 1 1 auto; min-width: 64px; max-width: 100%; overflow-wrap: normal; padding-inline: 10px; } /* basis = its text: a long name moves to the next line instead of overlapping (0.20.1) */
 .seg.wrap2 .small-in.on { background: var(--card); border-radius: 11px; }
 .hrow .round.plus:disabled { opacity: .35; }
 /* narrow phones (320 px): the running workout's − [number] + row and routine pictures must fit */

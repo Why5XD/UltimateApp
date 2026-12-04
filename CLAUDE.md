@@ -230,7 +230,12 @@ phone's data is tied to the web address and database name, so never rename those
   19,528 → 22,857 (off_dk.py rules: Danish-only chains/places, Danish-only label words, scanned-in-DK + Danish EAN/word/chain or
   pan-European pack, missing macro counted 0 only when kcal already adds up; filtered export kept in scratchpad offdk/).
   STILL TO DO Persian: pashmak, lavashak, sweet ajil, halim bademjan (needs a recipe with oil amounts), kaleh pacheh; after batch 6
-  (0.20.0): khagineh, keshmesh polo, shishlik, kabab bakhtiari, ash-e doogh (need recipes with amounts), micros for batch 6.
+  (0.20.0): keshmesh polo, shishlik, kabab bakhtiari, ash-e doogh (need recipes with amounts), micros for batch 6 + 7.
+  Persian batch 7 (0.20.1, `persian-research-7.json`, 106 dishes; real USDA SR Legacy values with FDC ids, maths in scratchpad
+  calc7.py, not kept): shami lapeh (less sure), khoresh kadoo, ghalieh mahi, havij polo (rice only), laboo, baghali pokhteh
+  (kcal from the macro formula, USDA's own kcal is 15-20 % lower), nan-e khamei, khagineh (less sure: syrup amount). Rejected:
+  dopiazeh aloo, sambuseh (not tried), pashmak/lavashak (no believable label), ash-e doogh, shishlik (pages blocked). da/fa
+  notes in persian-notes-i18n.json; 'ghalieh' is listed under stew in KIND (else 'mahi' put it under kebab).
 - **Bug hunt 0.18.1 (owner: "run through some bugs... make sure everything works"; 3 hunters: Tools / Food+scanner+data /
   Train+Progress+shell; test t45):** Tools: `logBody` really keeps one entry per kind per day; recipes appear in Add food at
   once (customFoodRow pushed into data.foods) + double-tap guard; DOTS prefills only whitelisted barbell lifts (ids in
@@ -292,6 +297,12 @@ phone's data is tied to the web address and database name, so never rename those
     pieces (length × width × thickness), bacon 6-9 g a rasher. Remaining error = size/depth from one photo, errors both ways
     (steak too light, chicken thigh too heavy) and ±20 % run-to-run: further guide tweaks stopped there (plateau). Nutrition5k
     cafeteria pizza ≈ 266 kcal/100 g vs pizzeria 318 (not a bug).
+  - Photo round 3 (0.20.1, 50 photos: Nutrition5k 1-50, truth for 31-50 also in scratchpad `truth/`): guide v2 ("take the
+    MIDDLE, bowls are deep") fixed bowls (31-50: 34 → 26 %) but broke plates (1-30: 21 → 35 %, chicken cubes ×2). v3 = plates
+    take the LOWER size again, deep bowls the middle + "Is there something under the fruit?" question, whole-fruit 0.45·d³ rule,
+    meat cubes 0.6 × l·w·h, meat in one plate/bowl usually 80-200 g cooked. Result v3: 24.9 % average (old 26.6, v2 31.2),
+    mean +0.4 %, 25 PASS / 13 CLOSE / 12 MISS. Still weak: steel-bowl salads with hidden chicken, big egg-white heaps.
+    Also: propose_meal with `portions` for a gram food now uses portions × its typical portion (was an error round trip).
   - Photo dish (0.19.0): propose_meal has `dish_name`; Accept logs the parts with shared `dish` id + `dishName` → ONE diary row
     `.dish-row` (tap = dish sheet: rename, parts, split, delete asks); copy yesterday gives a new dish id. Test t48.
 - **0.19.1 (owner: photo meals "don't count the vitamins and fibers"; owner's dad: tea + coffee):**
@@ -342,6 +353,23 @@ phone's data is tied to the web address and database name, so never rename those
     khoresh-e mast, kabab chenjeh (5 "less sure": one recipe each). Ingredient values USDA SR Legacy (typed by the researcher,
     not looked up per row); no micros yet. Rejected: khagineh, keshmesh polo, shishlik, kabab bakhtiari, ash-e doogh (no recipe
     with amounts). Test t50 (en/da/fa).
+- **Bug hunt 0.20.1 (owner: "run some checkers for bugs"; 3 checkers: A = 0.20.0 features, B = Food + photo AI + data,
+  C = coach chat / target / Tools / Train; every bug reproduced with their scripts, fixed, re-run; test t51 en/da/fa):**
+  coffee tracker rows (`habit: 'coffee'`) are never copied or saved (mealOn / copyEntries / saveMealSheet / Log again: the
+  latte was counted twice); Log again keeps a photo dish as one dish; copy texts say "the day before" when Food shows another
+  day. Photo AI: an impossible typed amount marks the row (`input.bad`, left out of the totals, Accept refused); a photo
+  that can't be opened says so; propose_meal `portions` for a gram food = portions × its typical portion. Own-food form
+  refuses non-numbers. Search: Persian café names, "-oes" plurals, joined Persian words, rice/potato head words first.
+  Coach chat: "New chat" during an answer no longer mixes the old answer into the new chat (each send keeps its own
+  conversation + signal). Target planner: no "null" text, the "lower my calories" switch is hidden for gain plans, a typing
+  race can't show an older result; when the 1,200 kcal floor applies the plan shows and saves the REAL slower pace (gap × 7 /
+  7700) and no 1 % cap note; a burn under the floor gives no finish date; coach PACES gained "Gain 0.5 kg a week" (Use no
+  longer clamps it to 0.25). Tools: FFMI doesn't ask for age. Supplements: brand names wrapped in FSI…PDI (`iso()` in
+  i18n.js) so "Omega-3 900 mg" / "Multi Men 50+" stay whole in Persian; short names translated; a once-a-day tick has a
+  450 ms tap lock. Layout: the 5 nutrient boxes are 3 + 2 on phones (one row from 540 px), labels 13.5 px, whole words
+  (Danish "Kulhydra|t" was cut); `.seg.wrap2` choice buttons wrap instead of overlapping; `.seg button small` 13.5 px;
+  password box styled; Add food button row fits at 320 px. Data: Persian sugar ≤ carbs / satFat ≤ fat (sohan, nabat), new
+  everyday portions, English "Hot chocolate / cocoa".
 - **Bug hunt 0.19.0 (2 hunters):** a tap inside a sheet in its first 350 ms is ignored (capture handler on the sheet wrap:
   the 2nd tap of a double tap logged Recent foods / copied yesterday / switched tool options); own recipes keep `recipe` in
   customFoodRow (½ recipe chips); Vitamins & minerals amounts `.num` (Persian order); food + shop search read Persian digits
@@ -528,7 +556,7 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.20.0)
+## The app (version 0.20.1)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.

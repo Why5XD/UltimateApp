@@ -138,11 +138,11 @@ async function bodyFatSheet() {
 /* ---------- FFMI ---------- */
 async function ffmiSheet() {
   sheet(t('Lean mass + FFMI'), async b => {
-    const out = res(), who0 = await need(out);
+    const out = res(), who0 = await need(out, { age: false });
     const bfLast = lastOf(await bodyLog(), 'bodyfat');
     const bfIn = numInput(bfLast ? String(bfLast.pct) : '', { 'aria-label': t('Body fat %'), placeholder: '%' });
     const calc = async () => {
-      const who = await need(out); if (!who) return;
+      const who = await need(out, { age: false }); if (!who) return;
       const bf = n(bfIn, 3, 60); if (bf == null) return out.replaceChildren(h('p', { class: 'muted' }, t('Type your body fat % (measure it with the skinfold tool).')));
       const m = who.height / 100, lean = who.kg * (1 - bf / 100), ffmi = lean / (m * m), norm = ffmi + 6.1 * (1.8 - m);
       const sh = who.sex === 'f' ? 3 : 0;

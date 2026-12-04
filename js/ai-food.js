@@ -110,7 +110,10 @@ export function photoFood({ date = today(), meal = 'Lunch' } = {}) {
     const video = h('video', { muted: true, autoplay: true, playsInline: true }); video.setAttribute('playsinline', '');
     const box = h('div', { class: 'scanbox photo' }, video);
     const note = h('input', { type: 'text', maxLength: 120, placeholder: t('Anything I should know? (optional, e.g. "fried in butter")'), 'aria-label': t('Note for the AI') });
-    const gallery = h('input', { type: 'file', accept: 'image/*', hidden: true, onchange: async e => { const f = e.target.files[0]; if (!f) return; go(await fileToJpeg(f)); } });
+    const gallery = h('input', { type: 'file', accept: 'image/*', hidden: true, onchange: async e => {
+      const f = e.target.files[0]; e.target.value = ''; if (!f) return; // reset: the same photo can be picked again
+      let jpg; try { jpg = await fileToJpeg(f); } catch { return toast(t('This photo could not be opened. Try another one, or take a new photo.'), 'warn'); }
+      go(jpg); } });
     const msg = h('p', { class: 'muted center' }, t('Starting the camera…'));
     let busy = false;
     const go = img => { if (busy) return; busy = true; stop(); close(); analyse({ img, date, meal, note: note.value.trim() }); };
@@ -159,7 +162,9 @@ function analyse({ img, date, meal, note }) {
         const f = it.food_key ? data.foodByKey.get(it.food_key) : null;
         if (it.food_key && !f) return res({ error: `Unknown food_key "${it.food_key}". Use keys returned by search_foods.` });
         if (f) {
-          const pp = !!f.perPortion, amount = pp ? num(it.portions) || 1 : num(it.grams);
+          const pp = !!f.perPortion;
+          // "2 slices" of a food weighed in grams: use its typical portion instead of asking the model again
+          const amount = pp ? num(it.portions) || 1 : num(it.grams) || (num(it.portions) > 0 && f.portion && f.portion.g ? num(it.portions) * f.portion.g : NaN);
           if (!pp && !(amount >= 1 && amount <= 3000)) return res({ error: `grams for ${it.food_key} must be 1-3000.` });
           rows.push({ f, pp, amount: pp ? Math.min(20, Math.max(0.25, amount)) : Math.round(amount) });
         } else if (it.estimate_per_100g && it.name) {
@@ -176,7 +181,7 @@ function analyse({ img, date, meal, note }) {
       const extra = h('p', { class: 'muted small ai-fibre' });
       const sum = () => {
         const s = { kcal: 0, protein: 0, carbs: 0, fat: 0, fibre: 0 };
-        for (const r of rows) if (!r.gone) for (const k in s) s[k] += (per(r)[k] || 0) * mult(r);
+        for (const r of rows) if (!r.gone && !r.bad) for (const k in s) s[k] += (per(r)[k] || 0) * mult(r);
         tot.replaceChildren(...[['kcal', t('kcal')], ['protein', t('Protein')], ['carbs', t('Carbs')], ['fat', t('Fat')], ['fibre', t('Fibre')]].map(([k, l]) => h('div', {}, h('b', {}, fmt(s[k] || 0, k === 'fibre' ? 1 : 0)), h('small', {}, k === 'kcal' ? l : l + ' (' + t('g') + ')'))));
         // owner 0.19.1: fibre, vitamins and minerals are logged too — say so where the meal is accepted
         extra.textContent = t('Vitamins and minerals are counted too.'); // fibre has its own box (0.20.0)
@@ -184,7 +189,12 @@ function analyse({ img, date, meal, note }) {
       const list = rows.map(r => {
         const inp = numInput(String(r.amount), { inputMode: 'decimal', 'aria-label': t('Amount') });
         const kc = h('b', { class: 'num kc' });
-        const upd = () => { const v = r.pp ? num(inp.value) : numK(inp.value); if (v > 0) r.amount = v; kc.textContent = t('{kcal} kcal', { kcal: fmt((per(r).kcal || 0) * mult(r)) }); sum(); };
+        const upd = () => { // the same limits as the normal amount sheet; an empty or wrong box blocks "Add" (no silent old value)
+          const v = r.pp ? num(inp.value) : numK(inp.value);
+          r.bad = r.pp ? !(v >= 0.25 && v <= 20) : !(v >= 1 && v <= 5000);
+          if (!r.bad) r.amount = r.pp ? v : Math.round(v);
+          inp.classList.toggle('bad', r.bad); inp.setAttribute('aria-invalid', r.bad ? 'true' : 'false');
+          kc.textContent = r.bad ? '–' : t('{kcal} kcal', { kcal: fmt((per(r).kcal || 0) * mult(r)) }); sum(); };
         inp.addEventListener('input', upd); upd();
         // two lines: the name gets the full width (long Persian names), the amount and kcal below it
         const row = h('div', { class: 'ai-item' },
@@ -200,7 +210,10 @@ function analyse({ img, date, meal, note }) {
       const fix = h('input', { type: 'text', maxLength: 200, placeholder: t('e.g. "the rice was half that" or "it was chicken, not fish"'), 'aria-label': t('What is wrong?') });
       let acted = false;
       const accept = async () => {
-        if (acted) return; const keep = rows.filter(r => !r.gone && r.amount > 0); if (!keep.length) return toast(t('Nothing left to add.'), 'warn');
+        if (acted) return;
+        const wrong = rows.find(r => !r.gone && r.bad);
+        if (wrong) return toast(wrong.pp ? t('Enter between ¼ and 20 portions.') : t('Enter an amount between 1 and 5000 g.'), 'warn');
+        const keep = rows.filter(r => !r.gone && r.amount > 0); if (!keep.length) return toast(t('Nothing left to add.'), 'warn');
         acted = true; ended = true;
         const ids = [], dishName = dishIn.value.trim() || t('Meal from a photo'), dish = keep.length > 1 ? { dish: Date.now(), dishName } : {};
         for (const r of keep) {

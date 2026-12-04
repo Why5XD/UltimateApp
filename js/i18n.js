@@ -36,6 +36,8 @@ export function t(s, vars) {
 // a word used inside a sentence (meal names): Danish writes it in lower case there ("tilføjet til frokost")
 export const tl = s => (code === 'da' ? t(s).toLowerCase() : t(s));
 // list separator: Persian uses the Persian comma «،»
+// a brand / product name kept in one piece inside a Persian sentence ("Omega-3 900 mg", "Multi Men 50+" got scrambled; 0.20.1)
+export const iso = s => (code === 'fa' ? '\u2068' + s + '\u2069' : String(s));
 export const sep = () => (code === 'fa' ? '، ' : ', ');
 // plural: English needs it; Danish has one/many too; Persian uses the singular after numbers (the translation decides)
 export const tn = (n, one, many, vars = {}) => t(n === 1 ? one : many, { n, ...vars });
