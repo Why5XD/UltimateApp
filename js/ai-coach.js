@@ -119,23 +119,28 @@ export function coachChat() {
       text = String(text || '').trim(); if (!text || busy) return;
       busy = true; sendBtn.disabled = true; inp.value = ''; starters.hidden = true;
       say('me', text);
-      const before = messages.length;
-      messages.push({ role: 'user', content: messages.length ? text : `[App data snapshot]\n${await snapshot()}\n\n[The user asks]\n${text}` });
+      const conv = messages, signal = ctl.signal; // "New chat" during this turn gives a NEW list: this turn only touches its own
+      const before = conv.length;
+      conv.push({ role: 'user', content: conv.length ? text : `[App data snapshot]\n${await snapshot()}\n\n[The user asks]\n${text}` });
+      if (conv !== messages) return;
       setStatus(t('Thinking…'));
       let bubble = null, acc = '', timer = 0;
       const flush = () => { timer = 0; if (bubble) { renderReply(bubble, acc); bubble.scrollIntoView({ block: 'nearest' }); } };
       try {
-        await runLoop({ model: COACH_MODEL, system: SYSTEM(), tools: TOOLS, messages, run: tool, signal: ctl.signal, effort: 'medium', fallbacks: true,
-          onStatus: n => setStatus(t(STATUS[n] || 'Thinking…')),
-          onText: d => { setStatus(''); if (!bubble) bubble = say('ai', ''); acc += d; if (!timer) timer = setTimeout(flush, 60); } });
+        await runLoop({ model: COACH_MODEL, system: SYSTEM(), tools: TOOLS, messages: conv, run: tool, signal, effort: 'medium', fallbacks: true,
+          onStatus: n => { if (conv === messages) setStatus(t(STATUS[n] || 'Thinking…')); },
+          onText: d => { if (conv !== messages) return; setStatus(''); if (!bubble) bubble = say('ai', ''); acc += d; if (!timer) timer = setTimeout(flush, 60); } });
         clearTimeout(timer); flush();
+        if (conv !== messages) return;
         if (!bubble) say('ai', t('(no answer)'));
       } catch (err) {
-        clearTimeout(timer); flush();
+        clearTimeout(timer);
+        conv.length = before; // a failed turn is taken out again, so the chat can continue
+        if (conv !== messages) return; // the chat was reset meanwhile: say nothing in the new one
+        flush();
         const txt = aiErrorText(err, AnthropicCls());
         if (txt) say('ai err', txt);
-        messages.length = before; // a failed turn is taken out again, so the chat can continue
-      } finally { setStatus(''); busy = false; sendBtn.disabled = false; }
+      } finally { if (conv === messages) { setStatus(''); busy = false; sendBtn.disabled = false; } }
     }
     inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(inp.value); } });
     inp.addEventListener('input', () => { inp.style.height = 'auto'; inp.style.height = Math.min(140, inp.scrollHeight) + 'px'; });
