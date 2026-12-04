@@ -348,6 +348,23 @@ phone's data is tied to the web address and database name, so never rename those
     khoresh-e mast, kabab chenjeh (5 "less sure": one recipe each). Ingredient values USDA SR Legacy (typed by the researcher,
     not looked up per row); no micros yet. Rejected: khagineh, keshmesh polo, shishlik, kabab bakhtiari, ash-e doogh (no recipe
     with amounts). Test t50 (en/da/fa).
+- **Bug hunt 0.20.1 (owner: "run some checkers for bugs"; 3 checkers: A = 0.20.0 features, B = Food + photo AI + data,
+  C = coach chat / target / Tools / Train; every bug reproduced with their scripts, fixed, re-run; test t51 en/da/fa):**
+  coffee tracker rows (`habit: 'coffee'`) are never copied or saved (mealOn / copyEntries / saveMealSheet / Log again: the
+  latte was counted twice); Log again keeps a photo dish as one dish; copy texts say "the day before" when Food shows another
+  day. Photo AI: an impossible typed amount marks the row (`input.bad`, left out of the totals, Accept refused); a photo
+  that can't be opened says so; propose_meal `portions` for a gram food = portions × its typical portion. Own-food form
+  refuses non-numbers. Search: Persian café names, "-oes" plurals, joined Persian words, rice/potato head words first.
+  Coach chat: "New chat" during an answer no longer mixes the old answer into the new chat (each send keeps its own
+  conversation + signal). Target planner: no "null" text, the "lower my calories" switch is hidden for gain plans, a typing
+  race can't show an older result; when the 1,200 kcal floor applies the plan shows and saves the REAL slower pace (gap × 7 /
+  7700) and no 1 % cap note; a burn under the floor gives no finish date; coach PACES gained "Gain 0.5 kg a week" (Use no
+  longer clamps it to 0.25). Tools: FFMI doesn't ask for age. Supplements: brand names wrapped in FSI…PDI (`iso()` in
+  i18n.js) so "Omega-3 900 mg" / "Multi Men 50+" stay whole in Persian; short names translated; a once-a-day tick has a
+  450 ms tap lock. Layout: the 5 nutrient boxes are 3 + 2 on phones (one row from 540 px), labels 13.5 px, whole words
+  (Danish "Kulhydra|t" was cut); `.seg.wrap2` choice buttons wrap instead of overlapping; `.seg button small` 13.5 px;
+  password box styled; Add food button row fits at 320 px. Data: Persian sugar ≤ carbs / satFat ≤ fat (sohan, nabat), new
+  everyday portions, English "Hot chocolate / cocoa".
 - **Bug hunt 0.19.0 (2 hunters):** a tap inside a sheet in its first 350 ms is ignored (capture handler on the sheet wrap:
   the 2nd tap of a double tap logged Recent foods / copied yesterday / switched tool options); own recipes keep `recipe` in
   customFoodRow (½ recipe chips); Vitamins & minerals amounts `.num` (Persian order); food + shop search read Persian digits
