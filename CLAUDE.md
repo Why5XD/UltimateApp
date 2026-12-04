@@ -57,7 +57,7 @@ phone's data is tied to the web address and database name, so never rename those
   No XP/levels (still dropped).
   Research, usability check and sketches behind this: `docs/layout-research.md`, `docs/layout/`.
   Screenshots of 0.5.0: `docs/app-0.5-light.jpg`, `docs/app-0.5-dark.jpg`.
-- **Water & supplements (owner, 0.10.0):** optional tracker (each item switched on/off in Settings → Water &
+- **Water & supplements (owner, 0.10.0; tea + coffee 0.19.1, see below):** optional tracker (each item switched on/off in Settings → Water &
   supplements, or the "Set up" card on Progress): Water in GLASSES (goal, glass size 250/330/500/typed ml, litres shown),
   Creatine, Vitamins (times a day), plus ANY NUMBER of the user's own items (typed name, times a day, picked pixel icon).
   NO reminders/notifications (owner chose "just tracking"). Small tiles on Progress (tap = +1 glass / tick off), full
@@ -293,6 +293,22 @@ phone's data is tied to the web address and database name, so never rename those
     cafeteria pizza ≈ 266 kcal/100 g vs pizzeria 318 (not a bug).
   - Photo dish (0.19.0): propose_meal has `dish_name`; Accept logs the parts with shared `dish` id + `dishName` → ONE diary row
     `.dish-row` (tap = dish sheet: rename, parts, split, delete asks); copy yesterday gives a new dish id. Test t48.
+- **0.19.1 (owner: photo meals "don't count the vitamins and fibers"; owner's dad: tea + coffee):**
+  - Photo: foods from the list always carried all nutrients; the gap was AI ESTIMATE items (nothing in the list fits, e.g.
+    hash browns, a sauce): they had only kcal/protein/carbs/fat. Now propose_meal estimates take fibre/sugar/sat_fat/salt
+    and a `like_food_key` (closest search_foods result); `estimateNutrients(e, like)` in ai-food.js borrows every other
+    nutrient from it scaled by energy (½–2×; sugar ≤ carbs, satFat ≤ fat; water/alcohol not borrowed; no like food = only
+    what the AI gave). Estimate rows keep 3 decimals for micros (was rounded to 0.1 → small mg/µg values became 0). Editing
+    the estimate later (quick-add form, meals.js) keeps the extra nutrients scaled to the new kcal. Proposal shows "Fibre X g
+    · vitamins and minerals are counted too"; the dish sheet shows fibre + "Vitamins & minerals ›" (microSheet with `{dish}`:
+    that dish only, no supplements). Guides (system prompt step 6, food_list skill) ask for like_food_key.
+  - Tea & coffee: built-in habits `tea` (goal 3) / `coffee` (goal 2), `mode` 'count' (cups like water: − / +, past the goal,
+    "2 of 3 cups", no ✓) or 'tick' (once a day by default, "Had it" / "✓ Had it" instead of Taken). `allHabits()` adds them
+    (switched off) to older saved lists (LATER_BUILT); `BUILT_IDS`, `isCount()`. Setup sheet: "How do you want to track it?"
+    Count cups / Just tick it off + "Cups a day"/"Times a day". Pixel icons `tea` (Persian estekan on a saucer, steam) and
+    `coffee` (mug with steam) in tools/habit-icons/build.py. The Android widget still shows only water/creatine/vitamins
+    (would need a new APK). Test t49 (en/da/fa: estimate maths, accept → fibre/vitamins in the day, dish micro sheet,
+    quick-add edit keeps them, tea/coffee on an old list, count past goal, tick, Progress tiles, widget unchanged).
 - **Bug hunt 0.19.0 (2 hunters):** a tap inside a sheet in its first 350 ms is ignored (capture handler on the sheet wrap:
   the 2nd tap of a double tap logged Recent foods / copied yesterday / switched tool options); own recipes keep `recipe` in
   customFoodRow (½ recipe chips); Vitamins & minerals amounts `.num` (Persian order); food + shop search read Persian digits
@@ -479,7 +495,7 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.19.0)
+## The app (version 0.19.1)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.
