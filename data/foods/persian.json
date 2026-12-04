@@ -442,6 +442,41 @@
 ]
 },
 {
+"id": "shami-lapeh",
+"kind": "kebab",
+"en": "Shami lapeh (Gilan patties of beef and yellow split peas)",
+"da": "Shami lapeh – stegte frikadeller af oksekød og gule flækærter",
+"fa": "شامی لپه",
+"n": {
+"kcal": 243,
+"protein": 15.6,
+"carbs": 17.9,
+"fat": 12.3,
+"fibre": 6.1
+},
+"icon": "meatballs",
+"kw": "Shami lapeh شامی لپه shami shami lapeh shami-e lapeh shami kabab shami kebab shami rashti shami gilani shomal gilan rasht meat patties split pea patties beef patties frikadeller flækærter kødfrikadeller شامی شامی لپه شامی کباب شامی رشتی شامی گیلانی شامي persian iransk persisk",
+"portion": {
+"g": 150,
+"en": "3 patties",
+"da": "3 frikadeller"
+},
+"method": "calculated from recipe",
+"note": "Rasht-style patties of meat and yellow split peas, pan-fried. The split peas add fibre.",
+"microNote": "",
+"sources": [
+"https://thecaspianchef.com/2019/06/shami-e-lapeh/",
+"https://timesofoman.com/article/11267-global-ramadan-recipes-persian-shami-lapeh",
+"https://fdc.nal.usda.gov/"
+],
+"note_da": "Frikadeller fra Rasht af kød og gule flækærter, stegt på panden. Flækærterne giver kostfibre.",
+"note_fa": "کتلت‌های رشتی از گوشت و لپه که در تابه سرخ می‌شوند. لپه به آن فیبر می‌دهد.",
+"meals": [
+"snack",
+"main"
+]
+},
+{
 "id": "mahi-sorkh-kardeh",
 "kind": "kebab",
 "en": "Mahi sorkh kardeh (pan-fried white fish, lightly floured, the fish for sabzi polo ba mahi)",
@@ -1298,6 +1333,74 @@
 "meals": [
 "side",
 "dessert",
+"main"
+]
+},
+{
+"id": "khoresh-kadoo",
+"kind": "stew",
+"en": "Khoresh kadoo (courgette and tomato stew with chicken or lamb)",
+"da": "Khoresh kadoo – gryderet med squash, tomat og kylling eller lam",
+"fa": "خورش کدو",
+"n": {
+"kcal": 144,
+"protein": 6.6,
+"carbs": 5.3,
+"fat": 11.0,
+"fibre": 1.4
+},
+"icon": "courgette",
+"kw": "Khoresh kadoo خورش کدو khoresh kadoo khoresht kadoo khoresh-e kadoo khoresh kadoo sabz khoresh-e kadoo sabz khoresht-e kadu khoresh kadu zucchini stew courgette stew squash stew chicken zucchini stew lamb courgette stew squash squashgryde gryderet med squash courgette خورش کدو خورشت کدو خورش کدو سبز خورشت کدو سبز کدو persian iransk persisk",
+"portion": {
+"g": 250,
+"en": "1 serving (stew only)",
+"da": "1 portion (kun gryderet)"
+},
+"method": "calculated from recipe",
+"note": "Courgette and tomato stew with chicken or lamb. Fried courgettes soak up oil, so it is richer than it looks.",
+"microNote": "",
+"sources": [
+"https://www.thedeliciouscrescent.com/persian-zucchini-stew-khoresht-kadoo/",
+"https://www.hamisharafi.com/free-recipes/khoresh-e-kadoo-sabz",
+"https://fdc.nal.usda.gov/"
+],
+"note_da": "Gryderet med squash og tomat, med kylling eller lam. Stegt squash suger olie, så den er federe, end den ser ud.",
+"note_fa": "خورش کدو و گوجه با مرغ یا گوشت. کدوی سرخ‌شده روغن زیادی جذب می‌کند، پس از آنچه به نظر می‌رسد چرب‌تر است.",
+"meals": [
+"main"
+]
+},
+{
+"id": "ghalieh-mahi",
+"kind": "stew",
+"en": "Ghalieh mahi (southern fish stew with cilantro and tamarind)",
+"da": "Ghalieh mahi – sydiransk fiskegryde med koriander og tamarind",
+"fa": "قلیه ماهی",
+"n": {
+"kcal": 157,
+"protein": 12.6,
+"carbs": 8.0,
+"fat": 8.4,
+"fibre": 1.1
+},
+"icon": "fishfillet",
+"kw": "Ghalieh mahi قلیه ماهی ghalieh mahi ghalie mahi ghaliyeh mahi ghelye mahi qalieh mahi qalia mahi ghalyeh mahi galieh mahi fish stew tamarind fish spicy fish stew bushehr bandar south iran fiskegryde fisk tamarind koriander قلیه ماهی قليه ماهی قلیه‌ماهی قلیه ماهی persian iransk persisk",
+"portion": {
+"g": 250,
+"en": "1 serving (stew only)",
+"da": "1 portion (kun gryderet)"
+},
+"method": "calculated from recipe",
+"note": "Bushehr-style fish stew: fish in a sour tamarind sauce with lots of fried cilantro and fenugreek.",
+"microNote": "",
+"sources": [
+"https://turmericsaffron.blogspot.com/2012/04/ghalieh-mahi-southern-iranian-spicy.html",
+"https://thecaspianchef.com/2021/01/ghalieh-mahi-fish-in-a-tamarind-and-herb-sauce/",
+"https://fdc.nal.usda.gov/"
+],
+"note_da": "Fiskegryde fra Bushehr: fisk i en syrlig tamarindsauce med masser af stegt koriander og bukkehorn.",
+"note_fa": "خورش ماهی بوشهری: ماهی در سس ترش تمر هندی با مقدار زیادی گشنیز و شنبلیله سرخ‌شده.",
+"meals": [
 "main"
 ]
 },
@@ -2304,6 +2407,41 @@
 ]
 },
 {
+"id": "havij-polo",
+"kind": "rice",
+"en": "Havij polo (saffron carrot rice with orange peel and pistachios)",
+"da": "Havij polo – safranris med gulerødder, appelsinskal og pistacienødder",
+"fa": "هویج پلو",
+"n": {
+"kcal": 168,
+"protein": 2.4,
+"carbs": 27.0,
+"fat": 5.5,
+"fibre": 1.3
+},
+"icon": "carrot",
+"kw": "Havij polo هویج پلو havij polo havij polow haveej polo havij pulao carrot rice carrot pilaf saffron carrot rice jeweled carrot rice shiraz gulerodsris ris med gulerødder gulerod ris هویج پلو هویج‌پلو پلو هویج هويج پلو هویج persian iransk persisk",
+"portion": {
+"g": 280,
+"en": "1 plate (rice only)",
+"da": "1 tallerken (kun ris)"
+},
+"method": "calculated from recipe",
+"note": "Sweet-savoury carrot rice from Shiraz. Chicken or meat on the side is logged separately.",
+"microNote": "",
+"sources": [
+"https://hamisharafi.com/free-recipes/havij-polo",
+"https://thecaspianchef.com/wprm_print/havij-polo-2",
+"https://fdc.nal.usda.gov/"
+],
+"note_da": "Sødlig gulerodsris fra Shiraz. Kylling eller kød ved siden af registreres for sig.",
+"note_fa": "پلوی هویج شیرین و نمکی شیرازی. مرغ یا گوشت کنار آن را جداگانه ثبت کنید.",
+"meals": [
+"festive",
+"main"
+]
+},
+{
 "id": "kalam-polo",
 "kind": "rice",
 "en": "Kalam polo (Shirazi cabbage rice with small meatballs and herbs, meat included)",
@@ -3065,6 +3203,77 @@
 "meals": [
 "main",
 "side"
+]
+},
+{
+"id": "laboo",
+"kind": "side",
+"en": "Laboo (cooked beetroot, winter street food)",
+"da": "Laboo – kogte rødbeder (iransk gademad om vinteren)",
+"fa": "لبو",
+"n": {
+"kcal": 57,
+"protein": 1.6,
+"carbs": 11.3,
+"fat": 0.2,
+"fibre": 1.9
+},
+"icon": "beetroot",
+"kw": "Laboo لبو laboo labu laboo street food beets beetroot boiled beets beets in syrup rødbede rødbeder kogte rødbeder لبو لبوی داغ persian iransk persisk",
+"portion": {
+"g": 150,
+"en": "1 bowl (about 1 large beet)",
+"da": "1 skål (ca. 1 stor rødbede)"
+},
+"method": "calculated from recipe",
+"note": "Just boiled beetroot, sometimes with a little sugar syrup: very few calories.",
+"microNote": "",
+"sources": [
+"https://persianmama.com/beets-in-syrup-labu/",
+"https://fdc.nal.usda.gov/food-details/169146/nutrients",
+"https://thecaspianchef.com/2020/08/borani-laboo-yogurt-with-beets/",
+"https://fdc.nal.usda.gov/"
+],
+"note_da": "Bare kogte rødbeder, nogle gange med lidt sukkerlage: meget få kalorier.",
+"note_fa": "فقط لبوی پخته، گاهی با کمی شیره: کالری بسیار کم.",
+"meals": [
+"side",
+"snack"
+]
+},
+{
+"id": "baghali-pokhteh",
+"kind": "side",
+"en": "Baghali pokhteh (boiled fresh fava beans with golpar and vinegar)",
+"da": "Baghali pokhteh – kogte hestebønner med golpar og eddike",
+"fa": "باقالی پخته",
+"n": {
+"kcal": 71,
+"protein": 4.8,
+"carbs": 10.1,
+"fat": 0.5,
+"fibre": 3.6
+},
+"icon": "beans",
+"kw": "Baghali pokhteh باقالی پخته baghali pokhteh baghali pokhte baghala pokhteh baghali baghala fava beans broad beans boiled fava beans persian edamame golpar street food hestebønner bondebønner kogte bønner باقالی پخته باقلا پخته باقالی باقلا گلپر persian iransk persisk",
+"portion": {
+"g": 100,
+"en": "1 bowl (beans out of the pods)",
+"da": "1 skål (bønner uden bælg)"
+},
+"method": "database",
+"note": "Steamed fresh broad beans with golpar and vinegar: filling and low in calories.",
+"microNote": "",
+"sources": [
+"https://turmericsaffron.blogspot.com/2010/07/baghali-pokhteh-cooked-fava-beans.html",
+"https://figandquince.com/baghali-pokhteh-cooked-fava-beans-persian-edamame/",
+"https://fdc.nal.usda.gov/food-details/170378/nutrients"
+],
+"note_da": "Dampede friske hestebønner med golpar og eddike: mætter godt og har få kalorier.",
+"note_fa": "باقالی تازهٔ بخارپز با گلپر و سرکه: سیرکننده و کم‌کالری.",
+"meals": [
+"side",
+"snack"
 ]
 },
 {
@@ -4563,6 +4772,79 @@
 "meals": [
 "dessert",
 "festive"
+]
+},
+{
+"id": "nan-e-khamei",
+"kind": "sweet",
+"en": "Nan-e khamei (Persian cream puffs with rosewater cream)",
+"da": "Nan-e khamei – persiske vandbakkelser med rosenvandsflødeskum",
+"fa": "نان خامه‌ای",
+"n": {
+"kcal": 387,
+"protein": 6.2,
+"carbs": 25.2,
+"fat": 29.7,
+"fibre": 0.8
+},
+"icon": "creampuff",
+"kw": "Nan-e khamei نان خامه‌ای nan-e khamei nan khamei naan khamei noon khamei noon-e khamei noon khame-i nan-e khame'i nan khamehei cream puff cream puffs choux profiterole rosewater cream vandbakkelse vandbakkelser flødeskum kage نان خامه‌ای نان خامه ای نون خامه‌ای نون خامه ای نان خامه اي خامه‌ای persian iransk persisk",
+"portion": {
+"g": 45,
+"en": "1 cream puff",
+"da": "1 vandbakkelse"
+},
+"method": "calculated from recipe",
+"note": "Choux puffs filled with sweet rosewater whipped cream and pistachios. Mostly cream, so rich.",
+"microNote": "",
+"sources": [
+"https://www.sbs.com.au/food/article/noon-khamei-the-persian-cream-puffs-of-your-dreams/tqtt2u9sl",
+"https://labsalliebe.com/en/noon-e-khame-i-rose-and-pistachio-persian-cream-puffs/",
+"https://fdc.nal.usda.gov/food-details/174986/nutrients",
+"https://fdc.nal.usda.gov/"
+],
+"note_da": "Vandbakkelser fyldt med sød flødeskum med rosenvand og pistacienødder. Mest fløde, så de er fede.",
+"note_fa": "نان‌های خامه‌ای با خامهٔ شیرین گلاب‌دار و پسته. بیشترش خامه است، پس پرکالری است.",
+"meals": [
+"dessert",
+"snack",
+"festive"
+]
+},
+{
+"id": "khagineh",
+"kind": "sweet",
+"en": "Khagineh (sweet Persian omelette with saffron syrup)",
+"da": "Khagineh – sød persisk omelet med safransirup",
+"fa": "خاگینه",
+"n": {
+"kcal": 239,
+"protein": 7.5,
+"carbs": 28.1,
+"fat": 10.9,
+"fibre": 0.2
+},
+"icon": "egg",
+"kw": "Khagineh خاگینه khagineh khagine khaagineh khageeneh sweet omelette sweet omelet sugar omelet persian pancake tabriz omelet sød omelet pandekage sirup خاگینه خاگینه تبریزی خاگينه persian iransk persisk",
+"portion": {
+"g": 120,
+"en": "1 serving (half a pan)",
+"da": "1 portion (en halv pande)"
+},
+"method": "calculated from recipe",
+"note": "Eggs and a little flour fried in butter, then soaked in saffron sugar syrup. Treat it as a dessert.",
+"microNote": "",
+"sources": [
+"https://turmericsaffron.blogspot.com/2018/01/khagineh-iranian-sweet-omelette-from.html",
+"https://www.thelondoneconomic.com/food-drink/recipes/how-to-make-iranian-khagineh-pancakes-220734/",
+"https://fdc.nal.usda.gov/"
+],
+"note_da": "Æg og lidt mel stegt i smør og derefter dyppet i safransirup. Regn den som en dessert.",
+"note_fa": "تخم‌مرغ و کمی آرد که در کره سرخ و بعد در شیرهٔ زعفرانی خوابانده می‌شود. آن را دسر حساب کنید.",
+"meals": [
+"breakfast",
+"dessert",
+"snack"
 ]
 },
 {
