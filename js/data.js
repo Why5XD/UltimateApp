@@ -93,7 +93,8 @@ export async function loadData() {
   // Coffee & café drinks (owner 0.20.0): latte, cappuccino... per 100 g with a normal cup as the portion.
   if (coffee.items.length && !data.categories.some(c => c.key === 'coffee')) data.categories.splice(2, 0, { key: 'coffee', da: 'Kaffe & cafédrikke', en: 'Coffee & café drinks' });
   for (const t of coffee.items) {
-    const f = { key: 'cf:' + t.id, en: t.en, da: t.da, fa: t.fa || '', niceEn: t.en, niceDa: t.da, group: 'Coffee', common: true, everyday: true, coffee: true, black: !!t.black,
+    const f = { key: 'cf:' + t.id, en: t.en, da: t.da, fa: lang() === 'fa' ? t.fa || '' : '', // Persian name only in the Persian app (like Frida foods)
+      niceEn: t.en, niceDa: t.da, group: 'Coffee', common: true, everyday: true, coffee: true, black: !!t.black,
       cat: 'coffee', icon: /chocolate/.test(t.id) ? 'cocoa' : /chai/.test(t.id) ? 'tea' : 'coffee', n: t.n, portion: t.portion, kw: t.kw || '', note: t.note || '', recipe: t.recipe || '', sources: t.sources || [], rank: data.everyday.length,
       s: (t.en + ' | ' + t.da + ' | ' + (t.kw || '')).toLowerCase() };
     data.foods.push(f); data.foodByKey.set(f.key, f); data.everyday.push(f);
