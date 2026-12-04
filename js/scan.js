@@ -262,6 +262,9 @@ export function foodForm({ rec = null, start = {}, barcode = '', note = '', onCa
       if (!inputs.kcal.value.trim()) return toast(t('Type the energy (kcal) from the label.'), 'warn');
       if (busy) return; // double tap must not make two own foods
       const per100g = { ...(rec ? rec.per100g : {}) }; // keep nutrients the form does not show (vitamins of a recipe)
+      // a typo ("2o0", "abc") must not be saved as 2 or 0: only plain numbers like 12, 0,5 or ۱۲٫۵
+      const bad = [...LABEL.map(([k]) => inputs[k].value), pack.value].map(x => normDigits(x).trim()).find(x => x !== '' && !/^\d+([.,]\d+)*$/.test(x.replace(/\s/g, '')));
+      if (bad != null) return toast(t('"{text}" is not a number. Check the label and type only the number.', { text: bad }), 'warn');
       for (const [k] of LABEL) { const t = inputs[k].value.trim(); if (t !== '') per100g[k] = num(t); else delete per100g[k]; } // empty = "no data", not 0
       if (Object.values(per100g).some(x => !(x >= 0))) return toast(t('Numbers can\'t be negative.'), 'warn');
       if (per100g.kcal > 900) return toast(t('More than 900 kcal per 100 g is not possible. Check the label (kcal, not kJ).'), 'warn');

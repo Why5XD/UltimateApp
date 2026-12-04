@@ -96,7 +96,7 @@ export async function loadData() {
     const f = { key: 'cf:' + t.id, en: t.en, da: t.da, fa: lang() === 'fa' ? t.fa || '' : '', // Persian name only in the Persian app (like Frida foods)
       niceEn: t.en, niceDa: t.da, group: 'Coffee', common: true, everyday: true, coffee: true, black: !!t.black,
       cat: 'coffee', icon: /chocolate/.test(t.id) ? 'cocoa' : /chai/.test(t.id) ? 'tea' : 'coffee', n: t.n, portion: t.portion, kw: t.kw || '', note: t.note || '', recipe: t.recipe || '', sources: t.sources || [], rank: data.everyday.length,
-      s: (t.en + ' | ' + t.da + ' | ' + (t.kw || '')).toLowerCase() };
+      s: (t.en + ' | ' + t.da + ' | ' + (t.kw || '') + (lang() === 'fa' && t.fa ? ' | ' + normDigits(t.fa) : '')).toLowerCase() }; // لاته finds the latte
     data.foods.push(f); data.foodByKey.set(f.key, f); data.everyday.push(f);
   }
   data.muscleMap = mm; data.icons = icons;
@@ -220,7 +220,7 @@ export const portionLabel = f => (!f.portion ? '' : f.perPortion ? portionText(f
 
 // Food search. Whole-word matches beat partial ones ("cola" should not find "chocolate"),
 // and foods whose name starts with the search word come first.
-const stem = w => (w.length > 3 && w.endsWith('s') ? w.slice(0, -1) : w);
+const stem = w => (w.length > 5 && w.endsWith('oes') ? w.slice(0, -2) : w.length > 3 && w.endsWith('s') ? w.slice(0, -1) : w); // potatoes → potato
 // ZWNJ (Persian half-space) joins one word: «سیب‌زمینی» (potato) is one word, not «سیب» (apple) + «زمینی»
 const wordsOf = s => s.toLowerCase().replace(/\u200c/g, '').split(/[^\p{L}\p{N}%]+/u).filter(Boolean).map(stem);
 // everydayOnly: search only the short everyday list (and the user's own foods).
@@ -228,6 +228,7 @@ export function searchFoods(q, limit = 60, everydayOnly = false, list = null) {
   const toks = normDigits(q).toLowerCase().replace(/\u200c/g, '').split(/[^\p{L}\p{N}%]+/u).filter(Boolean); // ignores commas and other punctuation
   if (!toks.length) return [];
   const stems = toks.map(stem);
+  const joined = toks.length > 1 ? toks.join('') : ''; // «سیب زمینی» typed with a space = the one word «سیب‌زمینی»
   const res = [];
   for (const f of list || (everydayOnly ? data.everyday.concat(data.foods.filter(x => x.custom)) : data.foods)) {
     if (!everydayOnly && !settings.showRare && !f.common) continue;
@@ -250,7 +251,8 @@ export function searchFoods(q, limit = 60, everydayOnly = false, list = null) {
         // Danish first or at the end of a compound ("Mælk", "Letmælk")
         const enHead = f.w[0].filter(w => /[a-zæøå]/.test(w)).pop(), daHead = f.w[1][0] || '';
         // Persian names start with the thing itself («سیب سبز»)
-        if (enHead === t || daHead === t || f.faw[0] === t) score += 60;
+        const enFirst = /,/.test(f.niceEn || '') ? f.w[0][0] : ''; // "Rice, cooked" / "Potatoes, boiled": the food comes first
+        if (enHead === t || enFirst === t || daHead === t || f.faw[0] === t) score += 60;
         else if (t.length > 2 && daHead.endsWith(t) && daHead.length - t.length >= 3) score += 45;
         if (f.w[0].includes(t) || f.w[1].includes(t) || f.faw.includes(t)) score += 20;
         // the extra search words say what the food is, so they count a lot
@@ -260,6 +262,7 @@ export function searchFoods(q, limit = 60, everydayOnly = false, list = null) {
       else if (i === 0 && f.w.some(ws => ws[0] && ws[0].startsWith(t))) score += 20;
     });
     if (!ok) continue;
+    if (joined && f.faw[0] === joined) score += 160; // worth as much as both words matching exactly in the name
     if (!nice && /\braw\b|\brå\b|average values/.test(f.s)) score += 8;
     if (f.custom) score += 30;
     if (f.everyday) score += 25;

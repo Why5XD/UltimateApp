@@ -76,6 +76,9 @@ for it in src:
     if mi:
         for k, v in (mi.get('n') or {}).items():
             if k not in MACRO_KEYS and v is not None and v >= 0: n.setdefault(k, round(float(v), 2))
+    # a sub-value borrowed from a "similar food" can't be more than its main value on THIS label (0.20.1: sohan sugar 63.5 > carbs 45.7)
+    for sub_k, main_k in (('sugar', 'carbs'), ('addedSugar', 'carbs'), ('satFat', 'fat')):
+        if n.get(sub_k) is not None and n.get(main_k) is not None and n[sub_k] > n[main_k]: n[sub_k] = n[main_k]
     calc = 4 * n.get('protein', 0) + 4 * n.get('carbs', 0) + 9 * n.get('fat', 0) + 2 * n.get('fibre', 0)
     if abs(calc - n['kcal']) > max(12, 0.15 * n['kcal']): bad.append(f"{it['slug']}: label {n['kcal']} vs {round(calc)} from macros")
     icon = next((v for k, v in ICON.items() if k in it['slug']), 'plate')

@@ -156,12 +156,14 @@ const cupKcal = f => Math.round((f.n.kcal || 0) * f.portion.g / 100);
 const mealAt = date => { if (date !== today()) return 'Snacks'; const m = new Date().getHours() * 60 + new Date().getMinutes(); return m < 630 ? 'Breakfast' : m < 900 ? 'Lunch' : m < 1260 ? 'Dinner' : 'Snacks'; };
 async function syncDrink(date, hb, before, after) {
   const f = drinkOf(hb);
-  if (!f || f.black || after === before) return;
-  if (after > before) for (let i = before; i < after; i++) await db.put('foodLog', { date, meal: mealAt(date), foodKey: f.key, name: foodName(f), grams: f.portion.g, n: f.n, habit: 'coffee' });
-  else {
+  if (hb.id !== 'coffee' || after === before) return;
+  if (after > before) { if (!f || f.black) return; } else {
+    // one cup less: keep at most `after` café-drink rows (also after switching to black coffee, 0.20.1)
     const mine = (await db.by('foodLog', 'date', date)).filter(e => e.habit === 'coffee').sort((a, b) => b.id - a.id);
-    for (const e of mine.slice(0, before - after)) await db.del('foodLog', e.id);
+    for (const e of mine.slice(0, Math.max(0, mine.length - after))) await db.del('foodLog', e.id);
+    return;
   }
+  for (let i = before; i < after; i++) await db.put('foodLog', { date, meal: mealAt(date), foodKey: f.key, name: foodName(f), grams: f.portion.g, n: f.n, habit: 'coffee' });
 }
 
 const litres = ml => fmt(ml / 1000, 2).replace(/(\.\d)0$/, '$1');

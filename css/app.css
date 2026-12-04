@@ -117,8 +117,13 @@ body.has-running .fab-slot { bottom: calc(150px + env(safe-area-inset-bottom, 0p
 .field > span { display: block; font-size: 13.5px; color: var(--dim); margin-bottom: 5px; font-weight: 550; }
 input[type=text], input[type=search], input[type=password], select { width: 100%; min-height: 48px; padding: 0 14px; background: var(--card2); border: 1.5px solid var(--line); border-radius: 14px; font-size: 16px; color: var(--ink); }
 input:focus, select:focus { border-color: var(--acc); outline: none; }
+input.bad, input.bad:focus { border-color: var(--warn); } /* a typed amount the app refuses */
 .check-row { display: flex; gap: 10px; align-items: center; min-height: 44px; font-size: 14px; }
 .check-row[hidden] { display: none; }
+/* Food card: "+ Add food" is the main button, it keeps one line; Scan / Photo give way on narrow phones */
+.add-row .btn.primary { flex: 1 0 auto; white-space: nowrap; }
+.add-row .btn.ghost { flex: 0 1 auto; min-width: 0; }
+@media (max-width: 360px) { .add-row { gap: 6px; } .add-row .btn { padding-inline: 10px; } }
 .check-row input { width: 20px; height: 20px; accent-color: var(--acc); }
 
 /* ----- bars, rings, sparklines ----- */

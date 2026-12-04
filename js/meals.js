@@ -28,17 +28,6 @@ export async function copyEntries(list, date, meal) {
 export function undoToast(text, ids) {
   toast(text, '', { label: t('Undo'), fn: async () => { for (const id of ids) await db.del('foodLog', id); refresh(); } });
 }
-// "Copy yesterday's Lunch (3 foods · 640 kcal)": a one-tap button, or null when that meal was empty yesterday.
-export async function copyYesterdayButton(date, meal, after, cls = 'menu-row') {
-  const y = addDays(date, -1), list = await mealOn(y, meal);
-  if (!list.length) return null;
-  let busy = false;
-  return h('button', { class: cls, onclick: async () => {
-    if (busy) return; busy = true;
-    const ids = await copyEntries(list, date, meal);
-    after && after(); undoToast(tn(list.length, 'Copied {n} food from yesterday to {meal}', 'Copied {n} foods from yesterday to {meal}', { meal: tl(meal) }), ids); refresh();
-  } }, tn(list.length, '⧉  Copy yesterday\'s {meal} ({n} food · {kcal} kcal)', '⧉  Copy yesterday\'s {meal} ({n} foods · {kcal} kcal)', { meal: t(meal).toLowerCase(), kcal: fmt(kcalOf(list)) }));
-}
 
 /* ---------- saved meals ---------- */
 export const savedMeals = async () => (await db.kv('savedMeals', [])) || [];

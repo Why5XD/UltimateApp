@@ -1383,6 +1383,11 @@
 "da": "Kødboller",
 "en": "Meatballs",
 "cat": "meat",
+"portion": {
+"da": "1 frikadelle",
+"en": "1 meatball",
+"g": 55
+},
 "kw": "frikadeller"
 },
 {
@@ -1402,6 +1407,11 @@
 "da": "Tofu",
 "en": "Tofu",
 "cat": "meat",
+"portion": {
+"da": "1 portion",
+"en": "1 portion",
+"g": 125
+},
 "kw": "vegetar vegansk"
 },
 {
@@ -1649,6 +1659,11 @@
 "da": "Søde kartofler",
 "en": "Sweet potato",
 "cat": "carbs",
+"portion": {
+"da": "1 sød kartoffel",
+"en": "1 sweet potato",
+"g": 130
+},
 "kw": "batat"
 },
 {
@@ -2419,6 +2434,11 @@
 "da": "Vandmelon",
 "en": "Watermelon",
 "cat": "fruit",
+"portion": {
+"da": "1 skive",
+"en": "1 slice",
+"g": 280
+},
 "kw": "melon"
 },
 {
@@ -3016,7 +3036,7 @@
 "en": "1 can",
 "g": 330
 },
-"kw": "cola pepsi fanta sprite"
+"kw": "cola coke coca pepsi fanta sprite"
 },
 {
 "id": 1890,
@@ -3028,7 +3048,7 @@
 "en": "1 can",
 "g": 330
 },
-"kw": "cola zero max pepsi"
+"kw": "cola coke coca zero max pepsi"
 },
 {
 "id": 1863,
