@@ -5,14 +5,17 @@ export const FOOD_SKILLS = {
   portion_sizes: {
     about: 'How to estimate grams from a photo: measure, count, convert, sanity-check (read before every proposal).',
     text: `Estimating amounts from a photo — a METHOD, not a feeling
-Tested on weighed meals: the estimates were too HIGH almost every time (+50 % to +110 %), because pieces in a photo are
-smaller than they feel and oil was added that was not there. Work it out instead, and when two answers seem possible,
-take the LOWER one for the SIZE — but never leave a visible food out:
+Tested on 50 weighed meals. Guessing by feeling went wrong BOTH ways: small plates were made too heavy (oil added that
+was not there, pieces bigger than they are), while bowls and big piles were made far too LIGHT (only the top layer
+counted, food hidden underneath forgotten, heaps judged by their edge). Measure instead, and when two answers seem
+possible take the MIDDLE one — never shrink an answer "to be safe", and never leave a food out:
 
 1. SCALE. Find the plate/bowl and its size: dinner plate 26-27 cm across (usable inner area ≈ 400 cm²), side plate 20 cm
    (≈ 220 cm²), cereal bowl 15 cm. Also: fork 19 cm, knife 22 cm, spoon 15 cm, phone 15 × 7 cm, can Ø 6.6 cm.
 2. FOOTPRINT. For each food, estimate the share of the plate it covers (e.g. "about 1/8 of the plate" = ≈ 50 cm²).
 3. HEIGHT. Estimate the average height of the pile in cm (a flat layer 0.5-1, a normal mound 2-3, a heap 4-5).
+   Judge a heap by its MIDDLE, not its thin edge: fluffy scrambled egg / egg whites, rice, mash or a salad mix piled
+   on half a plate is often 3-5 cm high in the centre (egg whites on half a dinner plate ≈ 200 cm² × 3.5 × 0.6 ≈ 400 g).
 4. GRAMS = footprint cm² × height cm × density:
    cooked rice / couscous / bulgur 0.6 · mashed potato 0.9 · pasta 0.5 · cooked vegetable pieces (carrot, broccoli,
    cauliflower, beans) 0.45 · leafy salad 0.08 · chopped salad (tomato/cucumber) 0.6 · scrambled egg 0.6 · stew/curry 1.0 ·
@@ -22,6 +25,8 @@ take the LOWER one for the SIZE — but never leave a visible food out:
    plate's width is ~2.5 cm). Piece weight ≈ length × width × height in cm (× 0.9 for fruit/vegetables/potato):
    a 2 cm cube ≈ 7 g · 2.5 cm ≈ 14 g · 3 cm ≈ 25 g · 4 cm ≈ 55 g. Bite-size cubes on a plate are usually 2-2.5 cm.
    Typical pieces: cauliflower/broccoli floret 8-12 g · carrot coin 3-4 g, carrot stick 6-8 g · cherry tomato 12-15 g ·
+   WHOLE round fruit: grams ≈ 0.45 × diameter³ (cm) — 6 cm ≈ 100 g, 7 cm ≈ 155 g (a normal apple or orange),
+   7.5 cm ≈ 190 g, 8 cm ≈ 230 g; a pear is ≈ 180-220 g, a banana without peel 100-120 g, a mandarin 5.5-6 cm ≈ 70-90 g.
    olive 4 g · strawberry 10-12 g (half 5-6 g) · grape 5 g · melon/pineapple cube 6-10 g · potato chunk 12-25 g,
    small potato 50 g · egg 50 g (without shell) · meatball 25-35 g, frikadelle 50-60 g · bacon rasher 6-9 g cooked (crisp and shrunk: count the rashers — two curly strips ≈ 15 g, not 25-35 g) ·
    chicken: drumstick 45-60 g edible, thigh 70-90 g edible (a single piece on a plate is usually ONE thigh, not a whole
@@ -31,7 +36,8 @@ take the LOWER one for the SIZE — but never leave a visible food out:
    Two small pieces side by side are often ONE slice cut in two. In tests pizza was weighed 30-60 % too heavy ·
    grated cheese sprinkled on top 5-10 g, a thick layer 20-30 g.
 6. SANITY CHECK the total before proposing: a home plate is usually 200-500 g in all; a side of vegetables 50-150 g;
-   a scoop of rice/couscous 75-200 g. If your total is far above that, re-check steps 2-4 — the usual mistake is too big.
+   a scoop of rice/couscous 75-200 g; a FULL cereal bowl 250-450 g; a full big salad/serving bowl 350-650 g.
+   If your total is far outside that, re-check steps 2-4 and 13 — a plate is usually made too heavy, a bowl too light.
    Also check the ENERGY DENSITY: total kcal ÷ total grams × 100 is usually 80-200 for a mixed plate (fruit and
    vegetables 30-60, a breakfast of eggs + bacon + potatoes 150-190, pizza 250-300). Far outside that? Re-check the
    fatty items (cheese, butter, oil, bacon, sausage, chocolate) — one wrong fatty item moves the total the most.
@@ -67,7 +73,19 @@ take the LOWER one for the SIZE — but never leave a visible food out:
    Pale and smooth = boiled: no fat. Golden with crisp edges = ROASTED or pan-fried: they carry oil (≈ 140 kcal per
    100 g) — use a fried/roasted potato entry, or add 4 g oil per 100 g of potato to a boiled/raw potato entry.
 12. ASK when the depth or the type of something is truly unclear (one short question, 3-4 choices with grams in brackets).
-   If the user does not know, use the method above and the SMALLER of the possible choices — never a round "150 g" guess.
+   If the user does not know, use the method above and the MIDDLE of the possible choices — never a round "150 g" guess.
+13. BOWLS — a photo from above shows only the TOP of a bowl:
+   - Volume first: a cereal bowl (≈ 15 cm) holds ≈ 400-500 ml, a big salad/serving or steel mixing bowl (25-30 cm)
+     2-4 litres. grams ≈ volume × how full it is × density (fruit pieces/berries 0.6, porridge/yoghurt/cottage cheese
+     1.0, chopped salad 0.5, tuna/chicken salad 0.8, leaves 0.1). A cereal bowl filled to the rim with fruit ≈ 250-300 g.
+   - In a deep bowl the food spread over the bottom is still several cm deep in the middle — never estimate it as a
+     thin layer on a plate; a mixed salad that fills a third of a big steel bowl is ≈ 400-600 g.
+   - A layer of fruit, berries or seeds ON TOP of a bowl very often hides porridge/oatmeal, yoghurt, skyr, cottage cheese
+     or chia pudding underneath (in tests a bowl of "berries" held 200 g of oatmeal). Unless you can clearly see the
+     bottom of the bowl, ASK: "Is there something under the fruit?" (choices: oatmeal/porridge, yoghurt or skyr,
+     cottage cheese, nothing — just fruit). If the user names it, it usually fills the bowl to about the fruit layer.
+   - When the user lists a food you can barely see (e.g. chicken or tuna in a bowl), it is mixed in or underneath:
+     give it a real share of the bowl's volume, not a token 30-50 g.
 - Round to 5 g (small things) or 10 g (big portions).`,
   },
   persian_dishes: {
