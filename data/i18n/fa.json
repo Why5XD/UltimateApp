@@ -330,7 +330,6 @@
  "Claude could not answer (error {code}). If it keeps happening, check your API credit on platform.claude.com.": "Claude نتوانست پاسخ دهد (خطای {code}). اگر تکرار شد، اعتبار API خود را در platform.claude.com بررسی کنید.",
  "Claude could not help with this request. Try a different photo or question.": "Claude نتوانست در این مورد کمک کند. عکس یا سؤال دیگری امتحان کنید.",
  "Clean": "ساده",
- "Climbing": "صخره‌نوردی",
  "Close": "بستن",
  "Coach": "مربی",
  "Coach saved": "تنظیمات مربی ذخیره شد",
@@ -1412,5 +1411,11 @@
  "{n} kcal under what you burn": "{n} kcal کمتر از آنچه می‌سوزانید",
  "🎯 Set a target weight ›": "🎯 وزن هدف را تعیین کنید ›",
  "🎯 Target weight: how much to eat ›": "🎯 وزن هدف: چقدر بخورید ›",
- "🎯 {kg} kg around {date} (about {weeks} weeks).": "🎯 {kg} kg حدود {date} (حدود {weeks} هفته)."
+ "🎯 {kg} kg around {date} (about {weeks} weeks).": "🎯 {kg} kg حدود {date} (حدود {weeks} هفته).",
+ "Indoor climbing": "سنگ‌نوردی سالن",
+ "Outdoor climbing": "سنگ‌نوردی در طبیعت",
+ "Easy routes": "مسیرهای آسان",
+ "Hard routes": "مسیرهای سخت",
+ "Bouldering": "بولدرینگ",
+ "on the wall, not breaks": "زمان روی دیوار، نه استراحت"
 }

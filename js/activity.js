@@ -24,7 +24,10 @@ export const SPORTS = [
   ['swimming', 'Swimming', [['Easy', 5.8], ['Steady laps', 8.3], ['Hard laps', 9.8]]],
   ['rowing', 'Rowing machine', [['Easy', 4.8], ['Moderate', 7.0], ['Hard', 8.5]]],
   ['boxing', 'Boxing', [['Bag work', 5.5], ['Sparring', 7.8]]],
-  ['climbing', 'Climbing', [['Easy', 5.8], ['Hard', 8.0]]],
+  // owner 0.20.0: indoor climbing gym ("going up the levels"). 2024 Compendium: 15537 low-moderate ascent 5.8, 15535
+  // high-difficulty ascent 7.3, 15534 free bouldering 8.8. Count the minutes ON the wall, not the breaks between routes.
+  ['indoorclimb', 'Indoor climbing', [['Easy routes', 5.8, 'on the wall, not breaks'], ['Hard routes', 7.3, 'on the wall, not breaks'], ['Bouldering', 8.8, 'on the wall, not breaks']]],
+  ['climbing', 'Outdoor climbing', [['Easy', 5.8], ['Hard', 8.0]]],
   ['dancing', 'Dancing', [['Social', 4.5], ['Energetic', 7.8]]],
   ['yoga', 'Yoga', [['Calm', 2.5], ['Power', 4.0]]],
   ['skating', 'Skating', [['Easy', 5.5], ['Fast', 7.0]]],

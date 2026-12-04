@@ -330,7 +330,6 @@
  "Claude could not answer (error {code}). If it keeps happening, check your API credit on platform.claude.com.": "Claude kunne ikke svare (fejl {code}). Sker det igen, så tjek din API-kredit på platform.claude.com.",
  "Claude could not help with this request. Try a different photo or question.": "Claude kunne ikke hjælpe med dette. Prøv et andet billede eller spørgsmål.",
  "Clean": "Enkel",
- "Climbing": "Klatring",
  "Close": "Luk",
  "Coach": "Coach",
  "Coach saved": "Coachindstillinger gemt",
@@ -1412,5 +1411,11 @@
  "{n} kcal under what you burn": "{n} kcal under det, du forbrænder",
  "🎯 Set a target weight ›": "🎯 Sæt en målvægt ›",
  "🎯 Target weight: how much to eat ›": "🎯 Målvægt: hvor meget du skal spise ›",
- "🎯 {kg} kg around {date} (about {weeks} weeks).": "🎯 {kg} kg omkring {date} (ca. {weeks} uger)."
+ "🎯 {kg} kg around {date} (about {weeks} weeks).": "🎯 {kg} kg omkring {date} (ca. {weeks} uger).",
+ "Indoor climbing": "Indendørs klatring",
+ "Outdoor climbing": "Udendørs klatring",
+ "Easy routes": "Lette ruter",
+ "Hard routes": "Svære ruter",
+ "Bouldering": "Bouldering",
+ "on the wall, not breaks": "tid på væggen, ikke pauser"
 }

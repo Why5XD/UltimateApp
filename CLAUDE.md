@@ -335,6 +335,9 @@ phone's data is tied to the web address and database name, so never rename those
     keys `cf:<slug>`, Browse category "Coffee & café drinks", portion = one normal cup. Coffee tracker: setup "What do you usually
     drink?" (`hb.drink`, default filter coffee); every counted cup of a non-black drink (≥ 10 kcal) also logs one cup to Food
     (row `habit: 'coffee'`, meal by time of day); one cup less deletes the newest such row (`syncDrink`, also via `bump`).
+  - Indoor climbing (owner: "rock climbing, not outdoors, the indoor one going up the levels"): activity `indoorclimb` = Easy
+    routes 5.8 / Hard routes 7.3 / Bouldering 8.8 MET (2024 Compendium 15537 / 15535 / 15534; hint "on the wall, not breaks"),
+    pixel icon (climber on a wall with holds, grid in tools/sport-icons/build.py); the old `climbing` is now "Outdoor climbing".
   - Persian batch 6 (`persian-research-6.json`, 98 dishes): baghala ghatogh, eshkeneh, kateh, dampokhtak, nargesi, yatimcheh,
     khoresh-e mast, kabab chenjeh (5 "less sure": one recipe each). Ingredient values USDA SR Legacy (typed by the researcher,
     not looked up per row); no micros yet. Rejected: khagineh, keshmesh polo, shishlik, kabab bakhtiari, ash-e doogh (no recipe

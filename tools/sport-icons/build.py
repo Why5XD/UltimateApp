@@ -121,6 +121,23 @@ ICONS = {n: f() for n, f in [('basketball', basketball), ('volleyball', volleyba
 COL = {'K': K, 'W': (250, 250, 250), 'B': (40, 90, 200), 'Y': (245, 200, 40), 'S': (240, 190, 150), 'T': (40, 170, 160),
        'P': (60, 64, 90), 'M': (60, 170, 120), 'O': (170, 120, 60), 'H': (150, 95, 50), 'A': (70, 150, 230), 'B': (110, 110, 245), 'R': (230, 70, 80), 'G': (205, 205, 215)}
 GRIDS = {
+ 'indoorclimb': """
+................
+.GGGGGGGGGGGGGG.
+.GGRGGGGGGGGYGG.
+.GGGSGGGGGGGGGG.
+.GGGGTGSSGGGGGG.
+.GGGGGTSSGGGGMG.
+.GYGGGTTTTGGGGG.
+.GGGGGTTTTTSGGG.
+.GGGGGTTTTGGOGG.
+.GGGGGBBBBGGGGG.
+.GMGGBBGGBBGGGG.
+.GGGGBGGGGBGGRG.
+.GGGSGGGGGGSGGG.
+.GGGRGGGGGGYGGG.
+.HHHHHHHHHHHHHH.
+................""",
  'gym': """
 ................
 ................
