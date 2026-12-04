@@ -43,11 +43,12 @@ function equipmentClass(s) {
 const normName = s => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
 export async function loadData() {
-  const [foods, everyday, takeaway, persian, drawn, extra, mm, icons, customFoods, customEx, extraDrawings, aliases] = await Promise.all([
+  const [foods, everyday, takeaway, persian, coffee, drawn, extra, mm, icons, customFoods, customEx, extraDrawings, aliases] = await Promise.all([
     getJson('data/foods/foods.json', { foods: [], units: {}, source: '' }),
     getJson('data/foods/everyday.json', { foods: [], categories: [] }),
     getJson('data/foods/takeaway.json', { items: [] }), // weighed Danish takeaway + chain items (tools/foods/takeaway.py)
     getJson('data/foods/persian.json', { items: [] }), // popular Persian dishes with sources (tools/foods/persian.py)
+    getJson('data/foods/coffee.json', { items: [] }), // café drinks: recipe maths + chain averages (tools/foods/coffee.py)
     getJson('data/exercises/exercises-drawn.json', []),
     getJson('data/exercises/exercises-extra.json', []),
     getJson('data/muscle-map/muscle-map.json', null),
@@ -86,6 +87,15 @@ export async function loadData() {
   for (const t of persian.items) {
     const f = { key: 'pe:' + t.id, en: t.en, da: t.da, fa: t.fa || '', niceEn: t.en, niceDa: t.da, group: 'Persian', common: true, everyday: true, persian: true,
       cat: 'persian', kind: t.kind || 'side', meals: t.meals || [], icon: t.icon || '', n: t.n, portion: t.portion, kw: t.kw || '', method: t.method || '', sources: t.sources || [], note: t.note || '', microNote: t.microNote || '', note_da: t.note_da, note_fa: t.note_fa, microNote_da: t.microNote_da, microNote_fa: t.microNote_fa, rank: data.everyday.length,
+      s: (t.en + ' | ' + t.da + ' | ' + (t.kw || '')).toLowerCase() };
+    data.foods.push(f); data.foodByKey.set(f.key, f); data.everyday.push(f);
+  }
+  // Coffee & café drinks (owner 0.20.0): latte, cappuccino... per 100 g with a normal cup as the portion.
+  if (coffee.items.length && !data.categories.some(c => c.key === 'coffee')) data.categories.splice(2, 0, { key: 'coffee', da: 'Kaffe & cafédrikke', en: 'Coffee & café drinks' });
+  for (const t of coffee.items) {
+    const f = { key: 'cf:' + t.id, en: t.en, da: t.da, fa: lang() === 'fa' ? t.fa || '' : '', // Persian name only in the Persian app (like Frida foods)
+      niceEn: t.en, niceDa: t.da, group: 'Coffee', common: true, everyday: true, coffee: true, black: !!t.black,
+      cat: 'coffee', icon: /chocolate/.test(t.id) ? 'cocoa' : /chai/.test(t.id) ? 'tea' : 'coffee', n: t.n, portion: t.portion, kw: t.kw || '', note: t.note || '', recipe: t.recipe || '', sources: t.sources || [], rank: data.everyday.length,
       s: (t.en + ' | ' + t.da + ' | ' + (t.kw || '')).toLowerCase() };
     data.foods.push(f); data.foodByKey.set(f.key, f); data.everyday.push(f);
   }
@@ -202,7 +212,7 @@ export const entryName = e => { if (e.foodKey === 'q:quick' && QUICK_NAMES.inclu
 // Second line under a name: nothing (the whole app is in one language now)
 export const foodAlt = () => '';
 // The exact food in the Danish food database, shown so it is clear where the numbers come from.
-export const fridaName = f => (f.custom ? t('Your own food') : f.persian ? (f.method === 'calculated from recipe' ? t('Persian dish · calculated from a traditional recipe') : t('Persian dish · from published nutrition data')) : f.shop ? t('Open Food Facts (check against the label)') : f.takeaway ? (f.brand ? t('{brand} (official values)', { brand: f.brand }) : t('DTU, weighed Danish takeaway (2024)')) : lang() === 'da' ? f.da : lang() === 'fa' ? f.fa || f.en : f.en);
+export const fridaName = f => (f.custom ? t('Your own food') : f.persian ? (f.method === 'calculated from recipe' ? t('Persian dish · calculated from a traditional recipe') : t('Persian dish · from published nutrition data')) : f.coffee ? t('Café recipe, checked against Starbucks and Coffee#1 nutrition sheets') : f.shop ? t('Open Food Facts (check against the label)') : f.takeaway ? (f.brand ? t('{brand} (official values)', { brand: f.brand }) : t('DTU, weighed Danish takeaway (2024)')) : lang() === 'da' ? f.da : lang() === 'fa' ? f.fa || f.en : f.en);
 // Amount as people say it: "1.5 portions" for per-portion foods (grams = portions × 100), else grams.
 export const amountText = (f, grams) => (f && f.unit === 'quick' ? t('quick add') : f && (f.perPortion || f.unit === 'portion') ? tn(grams === 100 ? 1 : 2, '{n} portion', '{n} portions', { n: fmt(grams / 100, 1) }) : t('{n} g', { n: fmt(grams) }));
 export const portionText = p => (!p ? '' : lang() === 'da' ? p.da || p.en : t(p.en)); // Persian: data/i18n/fa.json has the portion words

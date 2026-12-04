@@ -172,14 +172,14 @@ function analyse({ img, date, meal, note }) {
       }
       if (!rows.length) return res({ error: 'No items.' });
       const per = r => (r.f ? r.f.n : r.est.n), mult = r => (r.pp ? r.amount : r.amount / 100);
-      const tot = h('div', { class: 'preview ai-total' }); // the same 4 boxes as the normal amount sheet
+      const tot = h('div', { class: 'preview five ai-total' }); // the same 5 boxes as the normal amount sheet
       const extra = h('p', { class: 'muted small ai-fibre' });
       const sum = () => {
         const s = { kcal: 0, protein: 0, carbs: 0, fat: 0, fibre: 0 };
         for (const r of rows) if (!r.gone) for (const k in s) s[k] += (per(r)[k] || 0) * mult(r);
-        tot.replaceChildren(...[['kcal', t('kcal')], ['protein', t('Protein')], ['carbs', t('Carbs')], ['fat', t('Fat')]].map(([k, l]) => h('div', {}, h('b', {}, fmt(s[k])), h('small', {}, k === 'kcal' ? l : l + ' (' + t('g') + ')'))));
+        tot.replaceChildren(...[['kcal', t('kcal')], ['protein', t('Protein')], ['carbs', t('Carbs')], ['fat', t('Fat')], ['fibre', t('Fibre')]].map(([k, l]) => h('div', {}, h('b', {}, fmt(s[k] || 0, k === 'fibre' ? 1 : 0)), h('small', {}, k === 'kcal' ? l : l + ' (' + t('g') + ')'))));
         // owner 0.19.1: fibre, vitamins and minerals are logged too — say so where the meal is accepted
-        extra.textContent = t('Fibre {g} g · vitamins and minerals are counted too', { g: fmt(s.fibre, 1) });
+        extra.textContent = t('Vitamins and minerals are counted too.'); // fibre has its own box (0.20.0)
       };
       const list = rows.map(r => {
         const inp = numInput(String(r.amount), { inputMode: 'decimal', 'aria-label': t('Amount') });

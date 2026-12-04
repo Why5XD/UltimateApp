@@ -12,7 +12,7 @@ import { hasAiKey, setAiKey, aiKeySheet, usageThisMonth } from './ai.js';
 
 export async function settingsView(root) {
   const persisted = navigator.storage && navigator.storage.persisted ? await navigator.storage.persisted() : false;
-  const MAX = { kcal: 10000, protein: 1000, carbs: 1500, fat: 1000, rest: 900 }, MIN = { kcal: 800 };
+  const MAX = { kcal: 10000, protein: 1000, carbs: 1500, fat: 1000, fibre: 200, rest: 900 }, MIN = { kcal: 800 };
   // whole numbers; "2,500" / "2.500" mean 2500 (wholeNum), never 2.5
   const mk = key => numInput(settings[key], { onchange: async e => { const v = wholeNum(e.target.value), lo = MIN[key] || 1, hi = MAX[key] || 10000; if (v >= lo && v <= hi) { await saveSettings({ [key]: v }); e.target.value = v; toast(t('Saved')); } else { e.target.value = settings[key]; toast(t('Use a number from {min} to {max}', { min: fmt(lo), max: fmt(hi) }), 'warn'); } } }); // plain numbers in the box
   const rare = h('input', { type: 'checkbox', checked: settings.showRare, onchange: async e => { await saveSettings({ showRare: e.target.checked }); } });
@@ -40,8 +40,10 @@ export async function settingsView(root) {
         h('div', { class: 'seg', role: 'group', 'aria-label': t('Light or dark') }, pick('theme', 'light', t('Light|theme')), pick('theme', 'dark', t('Dark')), pick('theme', 'auto', t('Follow phone')))),
       h('p', { class: 'muted small' }, t('The phone\'s own button bar at the very bottom follows your phone\'s dark mode setting, not this one.'))),
     card(t('Daily goals'), null,
-      h('div', { class: 'grid2' }, field(t('Calories (kcal)'), mk('kcal')), field(t('Protein (g)'), mk('protein')), field(t('Carbs (g)'), mk('carbs')), field(t('Fat (g)'), mk('fat'))),
+      h('div', { class: 'grid2' }, field(t('Calories (kcal)'), mk('kcal')), field(t('Protein (g)'), mk('protein')), field(t('Carbs (g)'), mk('carbs')), field(t('Fat (g)'), mk('fat')), field(t('Fibre (g)'), mk('fibre'))),
+      h('p', { class: 'muted small' }, t('Fibre keeps you full for longer. Aim for 25–35 g a day (about 14 g per 1,000 kcal).')),
       h('button', { class: 'link', onclick: async () => { await onboarding(); refresh(); } }, t('Work out my goals from age, height and weight ›')),
+      h('button', { class: 'link', onclick: () => import('./target.js').then(m => m.targetSheet()) }, t('🎯 Target weight: how much to eat ›')),
       h('button', { class: 'link', onclick: () => coachSheet() }, t('Calorie coach: pace and goal weight ›'))),
     card(t('Water & supplements'), null,
       h('p', { class: 'muted small' }, activeHabits().length ? t('Tracking: {list}.', { list: activeHabits().map(habitName).join(sep()) }) : t('Count glasses of water, tick off creatine and vitamins, or add your own.')),

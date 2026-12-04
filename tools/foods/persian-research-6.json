@@ -1,0 +1,438 @@
+[
+ {
+  "slug": "baghala-ghatogh",
+  "en": "Baghala ghatogh (Gilani fava or lima beans with dill and eggs)",
+  "fa_latin": "Baghala ghatogh",
+  "fa": "باقالا قاتوق",
+  "da": "Baghala ghatogh – gilansk bønner med dild og æg",
+  "per100g": {
+   "kcal": 239,
+   "protein": 8.3,
+   "carbs": 13.1,
+   "fat": 17.5,
+   "fibre": 3.9
+  },
+  "portion": {
+   "g": 250,
+   "label_en": "1 portion",
+   "label_da": "1 portion"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.thedeliciouscrescent.com/baghali-ghatogh-beans-eggs/",
+    "what": "Recipe (The Delicious Crescent), 4 portions: 1 bunch dill (~4 cups), 3 tbsp olive oil, 6 garlic cloves, 3/4 tsp turmeric, 12 oz frozen lima beans, 4 eggs, 1 tsp lemon juice",
+    "values": "179 kcal, P8.5 C13.5 F10.2 fibre 3.3 per 100 g calculated (1075 kcal / ~600 g cooked); the site's own label says 305 kcal, P15 C27 F16 fibre 6 per portion (it also counts the optional butter)"
+   },
+   {
+    "url": "https://hamisharafi.com/free-recipes/baghali-ghatogh",
+    "what": "Recipe (Hami Sharafi), 2 portions: 170 g soaked lima/fava beans (skins off), 2 eggs, 10 garlic cloves, 40 g dill, 90 g butter, 2 tbsp olive oil, 1 tsp turmeric, 1.5 cups boiling water",
+    "values": "299 kcal, P8.1 C12.7 F24.7 fibre 4.5 per 100 g calculated (1345 kcal / ~450 g cooked)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredients (values per 100 g, entered by name from the SR Legacy table, no id numbers quoted): lima beans frozen baby, fava beans mature dry (soaked 170 g = about 75 g dry), eggs whole raw, olive oil, butter, garlic, dill weed fresh, lemon juice",
+    "values": "per-ingredient values used in calc6.py"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (179 and 299 kcal/100 g: Hami Sharafi uses 45 g butter per portion, The Delicious Crescent only oil). Atwater 4×8.3+4×13.1+9×17.5+2×3.9 = 250 vs 239 (5 %) OK. Cooked weight assumed: about 600 g for recipe A (beans thawed, dill wilted, some water in the pan, ~1 cup lost) and 450 g for recipe B (170 g soaked beans, 360 g of water mostly absorbed or boiled off). Soaked fava weight taken as 2.2x dry. Turmeric, salt, pepper counted as 0. Egg counted whole and raw (it cooks in the pan, no loss of fat). Canned or frozen beans change the numbers a little. Portion 250 g (a plate of the stew, about 1 egg).",
+  "note_short": "Gilan stew: beans, lots of dill and garlic, eggs set on top. Butter and oil make it rich.",
+  "search_words": [
+   "baghala ghatogh",
+   "baghali ghatogh",
+   "baghala qatoq",
+   "baghali ghatogh",
+   "bagheli ghatogh",
+   "baghala ghatoq",
+   "bakla ghatogh",
+   "fava bean stew",
+   "broad bean stew",
+   "dill and egg",
+   "dill eggs beans",
+   "lima beans with dill and eggs",
+   "gilan",
+   "bønner med dild",
+   "dild",
+   "æg",
+   "bønner",
+   "باقالا قاتوق",
+   "باقلا قاتوق",
+   "باقالی قاتوق",
+   "باقالا",
+   "قاتوق"
+  ]
+ },
+ {
+  "slug": "eshkeneh",
+  "en": "Eshkeneh (Persian onion and egg soup with fenugreek)",
+  "fa_latin": "Eshkeneh",
+  "fa": "اشکنه",
+  "da": "Eshkeneh – persisk løgsuppe med æg og bukkehornsklø",
+  "per100g": {
+   "kcal": 72,
+   "protein": 2.7,
+   "carbs": 4.1,
+   "fat": 5.0,
+   "fibre": 0.7
+  },
+  "portion": {
+   "g": 300,
+   "label_en": "1 bowl",
+   "label_da": "1 skål"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://thecaspianchef.com/2022/01/eshkeneh-fenugreek-egg-drop-soup/",
+    "what": "Recipe (The Caspian Chef), 4 servings: 4 tbsp olive oil, 1 large onion, 2 large potatoes, 1 tbsp flour, 2 tbsp dried fenugreek, 4 cups chicken broth, 2 tbsp lemon juice, 4 eggs, turmeric, pepper",
+    "values": "73 kcal, P2.7 C5.6 F4.6 fibre 0.8 per 100 g calculated (1209 kcal / ~1650 g soup)"
+   },
+   {
+    "url": "https://www.hamisharafi.com/free-recipes/eshkeneh",
+    "what": "Recipe (Hami Sharafi), 4 servings: 200 g fresh fenugreek, 2 large onions, 6 eggs (2 whisked, 4 hard-boiled), 1 tbsp flour, 3 tbsp oil, 2 tbsp ghee, 1 litre boiling water, lemon juice, turmeric",
+    "values": "70 kcal, P2.7 C2.6 F5.5 fibre 0.6 per 100 g calculated (1221 kcal / ~1750 g soup)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredients (values per 100 g, entered by name from the SR Legacy table, no id numbers quoted): olive oil, ghee, onion, potato raw, flour, eggs whole raw, chicken broth, lemon juice, fenugreek seed (stand-in for 2 tbsp dried leaves), spinach raw (stand-in for fresh fenugreek leaves)",
+    "values": "per-ingredient values used in calc6.py"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (73 and 70 kcal/100 g, very close although one has potato and the other more egg and fenugreek). Atwater 4×2.7+4×4.1+9×5.0+2×0.7 = 74 vs 72 (3 %) OK. Cooked weight assumed: about 150-200 g of water boiled off from the 1 litre of liquid. USDA has no fresh fenugreek leaves: spinach used. Home soups vary a lot in thickness. Soup only; bread not included. Portion 300 g (a bowl, about 1 egg).",
+  "note_short": "A thin soup of onions, turmeric and fenugreek with eggs stirred in. Light: about 215 kcal a bowl.",
+  "search_words": [
+   "eshkeneh",
+   "eshkaneh",
+   "esh-kaneh",
+   "eshkeneh",
+   "eshkene",
+   "onion soup",
+   "egg drop soup",
+   "fenugreek soup",
+   "persian onion soup",
+   "løgsuppe",
+   "suppe",
+   "bukkehornsklø",
+   "اشکنه",
+   "اشکنه پیاز",
+   "اشکنه شنبلیله"
+  ]
+ },
+ {
+  "slug": "kateh-polo",
+  "en": "Kateh (Gilani pot-cooked rice, no draining)",
+  "fa_latin": "Kateh",
+  "fa": "کته",
+  "da": "Kateh – gilansk gryderis (uden afhældning)",
+  "per100g": {
+   "kcal": 153,
+   "protein": 2.6,
+   "carbs": 28.6,
+   "fat": 2.9,
+   "fibre": 0.5
+  },
+  "portion": {
+   "g": 200,
+   "label_en": "1 portion",
+   "label_da": "1 portion"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://cupofyum.com/recipes/kateh",
+    "what": "Recipe (Cup of Yum): 2 cups (about 400 g) basmati rice, 3 cups water, 2 tsp salt, 2 tbsp butter / ghee / oil",
+    "values": "158 kcal, P2.7 C30.5 F2.4 fibre 0.5 per 100 g calculated (1661 kcal / ~1050 g cooked with butter)"
+   },
+   {
+    "url": "https://patient.info/recipes/vegan-recipes/kateh-persian-stove-top-rice",
+    "what": "Recipe (Patient.info): 600 g white basmati rice, 1,300 ml water, 15 ml fine sea salt, 60 ml olive oil",
+    "values": "149 kcal, P2.4 C26.7 F3.3 fibre 0.4 per 100 g calculated (2676 kcal / ~1800 g cooked)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredients (values per 100 g, entered by name from the SR Legacy table, no id numbers quoted): rice white long-grain raw, butter, olive oil",
+    "values": "per-ingredient values used in calc6.py"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (158 and 149 kcal/100 g). Atwater 4×2.6+4×28.6+9×2.9+2×0.5 = 152 vs 153 OK. Cooked weight assumed: rice takes up 2.3-2.6 times its dry weight in water (kateh is wetter and stickier than boiled-and-drained chelo, so it weighs more per dry gram than plain boiled rice would suggest only if more water is used); 100-150 g of the water boils off. Fat is the butter or oil stirred in (2 tbsp per 400 g rice in one, 55 g per 600 g in the other); a tahdig crust is eaten with it. Same kind of rice as plain chelo but it keeps all the starch and fat. Portion 200 g (a bit under 1 cup cooked).",
+  "note_short": "Rice cooked in just enough water with butter or oil, no draining, so no loss. A bit richer per gram than chelo.",
+  "search_words": [
+   "kateh",
+   "kata",
+   "katteh",
+   "kateh rice",
+   "gilani rice",
+   "gilan rice",
+   "stovetop rice",
+   "persian rice",
+   "rice no draining",
+   "ris",
+   "persisk ris",
+   "کته",
+   "کته برنج",
+   "کته گیلانی"
+  ]
+ },
+ {
+  "slug": "dampokhtak-polo",
+  "en": "Dampokhtak (turmeric rice with split fava beans)",
+  "fa_latin": "Dampokhtak",
+  "fa": "دمپختک",
+  "da": "Dampokhtak – gurkemejeris med flækkede favabønner",
+  "per100g": {
+   "kcal": 169,
+   "protein": 4.8,
+   "carbs": 28.7,
+   "fat": 3.8,
+   "fibre": 3.1
+  },
+  "portion": {
+   "g": 250,
+   "label_en": "1 portion",
+   "label_da": "1 portion"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.hamisharafi.com/free-recipes/dam-pokhtak",
+    "what": "Recipe (Hami Sharafi), 4 servings: 400 g basmati rice, 150 g dried split fava beans, 1 onion, 2 tbsp vegetable oil, 2 tbsp butter, 2 heaped tsp turmeric, pepper, salt, about 1 litre water",
+    "values": "169 kcal, P4.8 C28.7 F3.8 fibre 3.1 per 100 g calculated (2451 kcal / ~1450 g cooked)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredients (values per 100 g, entered by name from the SR Legacy table, no id numbers quoted): rice white long-grain raw, fava beans mature dry, onion, olive oil (for vegetable oil), butter",
+    "values": "per-ingredient values used in calc6.py"
+   }
+  ],
+  "notes": "One recipe only (less sure). Atwater 4×4.8+4×28.7+9×3.8+2×3.1 = 174 vs 169 (3 %) OK. Cooked weight assumed: rice and beans take up about 750 g of the water in total, the rest boils off: 677 g dry plus onion and fat gives about 1450 g. Dried split fava used for the beans (USDA 'fava beans, mature seeds, raw'); the recipe says 150 g dry. Turmeric and salt counted as 0. A crust (tahdig) is not counted separately. Portion 250 g.",
+  "note_short": "Rice cooked together with split fava beans, onion and turmeric. Filling, a good amount of plant protein and fibre.",
+  "search_words": [
+   "dampokhtak",
+   "dam pokhtak",
+   "dampukhtak",
+   "dam-pokhtak",
+   "dampokht",
+   "dampokhtak polo",
+   "dam pokht",
+   "fava bean rice",
+   "split fava rice",
+   "turmeric rice",
+   "bønneris",
+   "ris med bønner",
+   "دمپختک",
+   "دم پخت ک",
+   "دمپخت"
+  ]
+ },
+ {
+  "slug": "nargesi",
+  "en": "Nargesi (spinach and onion fried eggs)",
+  "fa_latin": "Nargesi",
+  "fa": "نرگسی",
+  "da": "Nargesi – persiske spinat- og løgæg",
+  "per100g": {
+   "kcal": 226,
+   "protein": 7.4,
+   "carbs": 7.9,
+   "fat": 19.1,
+   "fibre": 2.5
+  },
+  "portion": {
+   "g": 200,
+   "label_en": "1 portion (about 1.5 eggs)",
+   "label_da": "1 portion (ca. 1,5 æg)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://hamisharafi.com/free-recipes/nargesi-e-esfenaj",
+    "what": "Recipe (Hami Sharafi), 2 servings: 300 g baby spinach, 2 medium onions, 3 eggs, 3 tbsp oil, 2 tbsp butter, salt",
+    "values": "226 kcal, P7.4 C7.9 F19.1 fibre 2.5 per 100 g calculated (926 kcal / ~410 g cooked)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredients (values per 100 g, entered by name from the SR Legacy table, no id numbers quoted): spinach raw, onion, eggs whole raw, olive oil (for the neutral oil), butter",
+    "values": "per-ingredient values used in calc6.py"
+   }
+  ],
+  "notes": "One recipe only (less sure, and it is oil-rich: 68 g of fat for 2 servings; other cooks use 1-2 tbsp, which would be around 150 kcal/100 g). Atwater 4×7.4+4×7.9+9×19.1+2×2.5 = 238 vs 226 (5 %) OK. Cooked weight assumed: spinach wilts to about 30 %, onions fried down to ~45 %, eggs and fat stay: about 410 g in all. Portion 200 g (half the pan).",
+  "note_short": "Spinach and onions fried soft, eggs cracked on top. Quick breakfast; most of the kcal come from the oil and butter.",
+  "search_words": [
+   "nargesi",
+   "nargesi esfenaj",
+   "nargesi-e esfenaj",
+   "nargesi spinach",
+   "narges",
+   "narcissus eggs",
+   "spinach eggs",
+   "persian spinach eggs",
+   "persian eggs",
+   "spinat og æg",
+   "æg og spinat",
+   "نرگسی",
+   "نرگسی اسفناج",
+   "نرگسی اسفناج و پیاز"
+  ]
+ },
+ {
+  "slug": "yatimcheh",
+  "en": "Yatimcheh (eggplant, potato and tomato stew)",
+  "fa_latin": "Yatimcheh",
+  "fa": "یتیمچه",
+  "da": "Yatimcheh – auberginegryderet med kartofler og tomat",
+  "per100g": {
+   "kcal": 173,
+   "protein": 1.8,
+   "carbs": 12.0,
+   "fat": 13.9,
+   "fibre": 3.3
+  },
+  "portion": {
+   "g": 200,
+   "label_en": "1 portion",
+   "label_da": "1 portion"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://eatinglove.com/recipe-depth/125167/Yatimcheh-Iranian-Eggplant-Tomato-Potato-Stew",
+    "what": "Recipe (Eating Love, same as Full Belly Farm / Naz Deravian), 4 servings: 1 large eggplant (about 1.25 lb, peeled), 1/2 cup olive oil, 1 onion, 2 garlic cloves, 1/2 tsp turmeric, 1 large potato (8 oz), 2 large tomatoes (10 oz), 3/4 cup water",
+    "values": "173 kcal, P1.8 C12.0 F13.9 fibre 3.3 per 100 g calculated (1383 kcal / ~800 g cooked)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredients (values per 100 g, entered by name from the SR Legacy table, no id numbers quoted): eggplant raw, tomatoes red raw, potato raw, onion, garlic, olive oil",
+    "values": "per-ingredient values used in calc6.py"
+   }
+  ],
+  "notes": "One recipe only (less sure). Atwater 4×1.8+4×12.0+9×13.9+2×3.3 = 187 vs 173 (8 %) OK. Cooked weight assumed: vegetables 1160 g raw (eggplant 500 g after peeling and trimming) lose water; ~800 g cooked. All of the 1/2 cup (109 g) olive oil counted as eaten (eggplant soaks it up; if some is left in the pan the real value is lower). Salt and turmeric counted as 0. Stew only, no bread or rice. Portion 200 g.",
+  "note_short": "A vegetarian eggplant stew with potato and tomato. Eggplant soaks up a lot of oil, so it is richer than it looks.",
+  "search_words": [
+   "yatimcheh",
+   "yatimche",
+   "yetimcheh",
+   "yatim cheh",
+   "yatimcheh bademjan",
+   "eggplant stew",
+   "aubergine stew",
+   "eggplant potato tomato",
+   "persian eggplant stew",
+   "auberginegryderet",
+   "aubergine",
+   "یتیمچه",
+   "یتیمچه بادمجان",
+   "یتیمچه بادمجان و سیب زمینی"
+  ]
+ },
+ {
+  "slug": "khoresh-e-mast",
+  "en": "Khoresh-e mast (Isfahani sweet saffron yogurt dish with lamb)",
+  "fa_latin": "Khoresh-e mast",
+  "fa": "خورش ماست",
+  "da": "Khoresh-e mast – sød safranyoghurt fra Isfahan med lam",
+  "per100g": {
+   "kcal": 143,
+   "protein": 6.2,
+   "carbs": 16.9,
+   "fat": 5.9,
+   "fibre": 0.1
+  },
+  "portion": {
+   "g": 150,
+   "label_en": "1 serving (side or dessert)",
+   "label_da": "1 portion (tilbehør eller dessert)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://hamisharafi.com/free-recipes/khoresh-mast",
+    "what": "Recipe (Hami Sharafi), 6 servings: 1 kg Greek-style yoghurt, 200 g sugar, 300 g lamb neck fillet, 2 egg yolks, 1 onion, 4 tsp rose water, turmeric, pepper, cardamom, saffron",
+    "values": "143 kcal, P6.2 C16.9 F5.9 fibre 0.1 per 100 g calculated (2178 kcal / ~1520 g)"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Khoresht_mast",
+    "what": "Background only: Isfahani dish of lamb neck, egg, saffron, yogurt and sugar, served as a side or dessert",
+    "values": "no nutrition values"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredients (values per 100 g, entered by name from the SR Legacy table, no id numbers quoted): yogurt plain whole milk, sugar, lamb shoulder raw (stand-in for neck), onion, egg yolk",
+    "values": "per-ingredient values used in calc6.py"
+   }
+  ],
+  "notes": "One recipe only (less sure). Atwater 4×6.2+4×16.9+9×5.9+2×0.1 = 146 vs 143 (2 %) OK. Cooked weight assumed: lamb neck simmered, shredded and mixed in, all its fat kept (shredded meat counted as 300 g raw weight of nutrients, adding about 190 g of weight; the cooking water is not added). The recipe uses Greek-style yogurt but USDA whole-milk plain yogurt values were used (Greek is higher in protein, so protein may be a little low). Nuts and barberries garnish not counted. Serving 150 g as a side or dessert (the whole batch of 6 is about 250 g each as a main).",
+  "note_short": "A sweet, set yogurt dish with saffron and a little shredded lamb. Served cold as a side or dessert.",
+  "search_words": [
+   "khoresh mast",
+   "khoresht mast",
+   "khoresh-e mast",
+   "khoresht-e mast",
+   "khoreshte mast",
+   "khorest mast",
+   "yogurt khoresh",
+   "sweet yogurt stew",
+   "saffron yogurt dessert",
+   "esfahan",
+   "isfahan",
+   "yoghurt",
+   "yoghurt med lam",
+   "sød yoghurt",
+   "خورش ماست",
+   "خورشت ماست",
+   "خورشت ماست اصفهانی",
+   "ماست"
+  ]
+ },
+ {
+  "slug": "kabab-chenjeh",
+  "en": "Kabab chenjeh (grilled marinated lamb cubes, meat only)",
+  "fa_latin": "Kabab chenjeh",
+  "fa": "کباب چنجه",
+  "da": "Kabab chenjeh – grillede marinerede lammeterninger (kun kødet)",
+  "per100g": {
+   "kcal": 280,
+   "protein": 23.6,
+   "carbs": 2.3,
+   "fat": 19.5,
+   "fibre": 0.4
+  },
+  "portion": {
+   "g": 150,
+   "label_en": "1 portion (3-4 pieces on a skewer)",
+   "label_da": "1 portion (3-4 stykker på spyd)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://marga.org/food/int/iran/kebab.html",
+    "what": "Recipe (Margarita's International Recipes): 1.5 lb (680 g) cubed lamb or beef, 1/2 white onion (grated), 3 garlic cloves, juice of 1 lime, saffron, salt, pepper; marinated 3-24 h, grilled",
+    "values": "296 kcal, P23.6 C2.3 F21.4 per 100 g with all fat kept; 280 kcal, P23.6 C2.3 F19.5 with about 10 % of the fat dripping into the fire (680 g raw -> ~510 g grilled)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredients (values per 100 g, entered by name from the SR Legacy table, no id numbers quoted): lamb shoulder raw (lean and fat, trimmed), onion, garlic, lime juice",
+    "values": "per-ingredient values used in calc6.py"
+   }
+  ],
+  "notes": "One recipe only (less sure; it gives no oil or yogurt, so none counted; many restaurants add oil or butter, which would raise it). Atwater 4×23.6+4×2.3+9×19.5+2×0.4 = 280 vs 280 OK. Cooked weight assumed: lamb loses about 25 % (water and some fat) on the grill, 10 % of the fat drips away; marinade onion and lime mostly stay on the surface. About the same as USDA roasted lamb shoulder (about 285 kcal/100 g), which is a cross-check. Fatty cuts (shoulder) are the normal choice; a lean leg would be lower. Meat only: bread, rice, tomato and onion are not included. Portion 150 g.",
+  "note_short": "Lamb cubes marinated in onion, saffron and lime, then grilled. Meat only: log the rice or bread separately.",
+  "search_words": [
+   "kabab chenjeh",
+   "kebab chenjeh",
+   "chenjeh kabab",
+   "chenje kabab",
+   "chenjeh",
+   "chanjeh",
+   "chengeh",
+   "lamb kabab",
+   "lamb skewers",
+   "lamb cubes",
+   "lammespyd",
+   "lammekød",
+   "spyd",
+   "کباب چنجه",
+   "چنجه",
+   "کباب گوشت"
+  ]
+ }
+]

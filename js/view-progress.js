@@ -8,6 +8,7 @@ import { sportIcon, activityLabel, loadSportIcons, dayBonus } from './activity.j
 import { exerciseSheet, wName } from './view-train.js';
 import { habitsMini } from './habits.js';
 import { coachCard, weeklyReportCard, trendSeries, forecastLine, coachSettings } from './coach.js';
+import { targetLine } from './target.js';
 import { t, tn, locale } from './i18n.js';
 
 // This week, Monday to Sunday (owner, 0.9.2: Monday always on the left; the week fills up day by day).
@@ -46,7 +47,8 @@ export async function progressView(root) {
       return h('div', { class: 'muted small trend-line' }, t('Trend {kg} kg (smoothed, so one heavy day doesn\'t fool you).', { kg: kg1(tr) }), fl ? h('div', { class: 'forecast' }, fl) : null); })(),
     h('div', { class: 'row gap' },
       h('button', { class: 'btn soft grow', onclick: () => weighSheet() }, weights.some(w => w.date === td) ? t('Update today') : t('+ Weigh in')),
-      weights.length ? h('button', { class: 'btn ghost', onclick: () => weightList() }, t('History')) : null)));
+      weights.length ? h('button', { class: 'btn ghost', onclick: () => weightList() }, t('History')) : null),
+    h('button', { class: 'link small target-link', onclick: () => import('./target.js').then(m => m.targetSheet()) }, targetLine() ? '🎯 ' + targetLine() + ' ›' : t('🎯 Set a target weight ›'))));
 
   // ----- water & supplements (small version; full version on Food)
   const hm = await habitsMini();
@@ -110,7 +112,9 @@ export async function weighSheet(date = today()) {
         const kg = num(inp.value);
         if (kg < 20 || kg > 400) return toast(t('Enter a weight between 20 and 400 kg.'), 'warn');
         await db.put('weights', { date, kg });
-        close(); toast(t('Saved: {kg} kg', { kg: kg1(kg) })); refresh();
+        close(); toast(t('Saved: {kg} kg', { kg: kg1(kg) }));
+        await import('./target.js').then(m => m.adaptAfterWeighIn()); // "lower my calories as my weight goes down"
+        refresh();
       } }, t('Save')));
     setTimeout(() => inp.focus(), 250);
   });
