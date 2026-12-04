@@ -229,7 +229,8 @@ phone's data is tied to the web address and database name, so never rename those
   bademjan, kaleh pacheh, sharbat khakshir (no usable sources); "kabab digi" = search word of kabab tabei); shop products
   19,528 → 22,857 (off_dk.py rules: Danish-only chains/places, Danish-only label words, scanned-in-DK + Danish EAN/word/chain or
   pan-European pack, missing macro counted 0 only when kcal already adds up; filtered export kept in scratchpad offdk/).
-  STILL TO DO Persian: pashmak, lavashak, sweet ajil, halim bademjan (needs a recipe with oil amounts), kaleh pacheh.
+  STILL TO DO Persian: pashmak, lavashak, sweet ajil, halim bademjan (needs a recipe with oil amounts), kaleh pacheh; after batch 6
+  (0.20.0): khagineh, keshmesh polo, shishlik, kabab bakhtiari, ash-e doogh (need recipes with amounts), micros for batch 6.
 - **Bug hunt 0.18.1 (owner: "run through some bugs... make sure everything works"; 3 hunters: Tools / Food+scanner+data /
   Train+Progress+shell; test t45):** Tools: `logBody` really keeps one entry per kind per day; recipes appear in Add food at
   once (customFoodRow pushed into data.foods) + double-tap guard; DOTS prefills only whitelisted barbell lifts (ids in
@@ -309,6 +310,35 @@ phone's data is tied to the web address and database name, so never rename those
     `coffee` (mug with steam) in tools/habit-icons/build.py. The Android widget still shows only water/creatine/vitamins
     (would need a new APK). Test t49 (en/da/fa: estimate maths, accept → fibre/vitamins in the day, dish micro sheet,
     quick-add edit keeps them, tea/coffee on an old list, count past goal, tick, Progress tiles, widget unchanged).
+- **0.20.0 (owner: "different coffee types like latte; new pills that you can select; target weight; make fibre part of the
+  main food numbers because fibre keeps you full"):**
+  - Fibre = 4th main number: `settings.fibre` (default 30 g; Settings → Daily goals, 1-200) next to protein/carbs/fat in the Food
+    summary (bar `.bar.fb`, colour `--fb`), amount sheet / photo proposal / dish sheet / recipe tool previews (`.preview.five`),
+    weekly report (fibre a day vs goal; tip when < 70 % of goal on 4+ days), AI coach data. Widgets unchanged (need an APK).
+  - Supplements from the owner's bottles (photos 4 Dec 2026; numbers copied by hand in `tools/supplements/labels.md`, the photos
+    themselves could not be saved): `PILLS` in js/habits.js: `webber-men50` (Webber Naturals Multi Men 50+, kind 'multi': a
+    choice for the Vitamins item next to Spektro / nothing), `webber-omega3` (900 mg EPA+DHA, 1 a day) and `kirkland-gcm`
+    (Glucosamine 500 / Chondroitin 400 / MSM 400, 3 a day = 300 tablets for 100 days per Costco). Setup sheet → "Ready-made
+    supplements" adds them as items with `contents` (id `p-<key>`); every tick adds the dose to Vitamins & minerals ("Only from
+    your supplements" lines merged by name). `pillOf(hb)` works for any item with contents; old Vitamins = Spektro.
+  - Target weight planner `js/target.js` (Progress → Body weight "🎯 Set a target weight", Settings → Daily goals, Tools → Body):
+    weight now + target + pace (lose 0.25/0.5/0.75, gain 0.25/0.5 kg a week) → kcal a day = burn + pace × 7700 / 7 (burn = coach's
+    measured burn − workout bonus when ready, else Mifflin-St Jeor × activity from settings.profile; asks sex/age/height when
+    missing), ≥ 1200 kcal, loss ≤ 1 %/week. Projection: fixed goal = day-by-day (a lighter body burns 10 × activity kcal less
+    per kg, so it slows or levels off); "Lower my calories as my weight goes down" (`settings.target.adaptive`) = constant gap.
+    "Use" saves macros (protein kept, fat 25 %), `settings.target` {kg, startKg, startKcal, lastSet, pace, adaptive, since} and the
+    coach's goalKg/pace. `adaptGoal()` after every weigh-in: average of the last 7 days' weigh-ins → goal = startKcal − perKg ×
+    kilos lost (only down, stops at the target); a goal changed elsewhere (≠ lastSet) becomes the new start.
+  - Coffee drinks: `tools/foods/coffee-research.json` (21 drinks: recipe in g with Danish 1.5 % milk; checked against Starbucks
+    UK/IRE Spring FY25 and Coffee#1 April 2026 official sheets; Costa / Espresso House / McDonald's DK / Joe & The Juice publish
+    nothing readable) → `tools/foods/coffee.py` (vitamins + minerals rebuilt from Frida ingredients) → `data/foods/coffee.json`,
+    keys `cf:<slug>`, Browse category "Coffee & café drinks", portion = one normal cup. Coffee tracker: setup "What do you usually
+    drink?" (`hb.drink`, default filter coffee); every counted cup of a non-black drink (≥ 10 kcal) also logs one cup to Food
+    (row `habit: 'coffee'`, meal by time of day); one cup less deletes the newest such row (`syncDrink`, also via `bump`).
+  - Persian batch 6 (`persian-research-6.json`, 98 dishes): baghala ghatogh, eshkeneh, kateh, dampokhtak, nargesi, yatimcheh,
+    khoresh-e mast, kabab chenjeh (5 "less sure": one recipe each). Ingredient values USDA SR Legacy (typed by the researcher,
+    not looked up per row); no micros yet. Rejected: khagineh, keshmesh polo, shishlik, kabab bakhtiari, ash-e doogh (no recipe
+    with amounts). Test t50 (en/da/fa).
 - **Bug hunt 0.19.0 (2 hunters):** a tap inside a sheet in its first 350 ms is ignored (capture handler on the sheet wrap:
   the 2nd tap of a double tap logged Recent foods / copied yesterday / switched tool options); own recipes keep `recipe` in
   customFoodRow (½ recipe chips); Vitamins & minerals amounts `.num` (Persian order); food + shop search read Persian digits
@@ -495,7 +525,7 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.19.1)
+## The app (version 0.20.0)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.
@@ -508,6 +538,7 @@ Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `js/scan.js` — barcode scanner, Open Food Facts lookup, own-food form, icon picker.
 - `js/native.js` — bridge to the Android app (`window.LifeStyleNative`); does nothing in a normal browser.
 - `js/habits.js` — water & supplements tracker (pixel art, Progress tiles, Food card, setup sheet, widget taps).
+- `js/target.js` — target weight planner + goal that lowers as the weight goes down (0.20.0).
 - `js/ai.js`, `js/ai-food.js`, `js/ai-coach.js`, `js/ai-skills.js` — AI helpers (Claude API with the owner's key), see "AI helpers, 0.19.0".
 
 ### Android app + home-screen widgets (since 0.7.0)

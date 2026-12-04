@@ -435,6 +435,8 @@
 "https://marga.org/food/int/iran/kebab.html",
 "https://fdc.nal.usda.gov/"
 ],
+"note_da": "Lammeterninger marineret i løg, safran og lime og grillet. Kun kødet: log ris eller brød for sig.",
+"note_fa": "تکه‌های گوشت بره خوابانده در پیاز، زعفران و لیمو، سپس کبابی. فقط گوشت: برنج یا نان را جدا ثبت کنید.",
 "meals": [
 "main"
 ]
@@ -1222,6 +1224,8 @@
 "https://hamisharafi.com/free-recipes/baghali-ghatogh",
 "https://fdc.nal.usda.gov/"
 ],
+"note_da": "Gryderet fra Gilan: bønner, masser af dild og hvidløg, æg sat ovenpå. Smør og olie gør den fyldig.",
+"note_fa": "خورش گیلانی: باقالی، شوید و سیر فراوان، با تخم‌مرغ روی آن. کره و روغن آن را چرب و پرکالری می‌کند.",
 "meals": [
 "main"
 ]
@@ -1254,6 +1258,8 @@
 "https://www.hamisharafi.com/free-recipes/eshkeneh",
 "https://fdc.nal.usda.gov/"
 ],
+"note_da": "En tynd suppe af løg, gurkemeje og bukkehorn med æg rørt i. Let: ca. 215 kcal pr. skål.",
+"note_fa": "سوپی رقیق از پیاز، زردچوبه و شنبلیله با تخم‌مرغ هم‌زده. سبک: حدود ۲۱۵ kcal در هر کاسه.",
 "meals": [
 "breakfast",
 "main"
@@ -1287,6 +1293,8 @@
 "https://en.wikipedia.org/wiki/Khoresht_mast",
 "https://fdc.nal.usda.gov/"
 ],
+"note_da": "En sød, stivnet yoghurtret med safran og lidt revet lammekød. Serveres kold som tilbehør eller dessert.",
+"note_fa": "غذای شیرین ماستی با زعفران و کمی گوشت ریش‌ریش‌شده. سرد، به‌عنوان مخلفات یا دسر سرو می‌شود.",
 "meals": [
 "side",
 "dessert",
@@ -2255,6 +2263,8 @@
 "https://patient.info/recipes/vegan-recipes/kateh-persian-stove-top-rice",
 "https://fdc.nal.usda.gov/"
 ],
+"note_da": "Ris kogt i lige nok vand med smør eller olie, uden at hælde vand fra. Lidt mere energi pr. gram end chelo.",
+"note_fa": "برنجی که با آب اندازه و کره یا روغن پخته می‌شود و آبکش نمی‌شود. کمی پرکالری‌تر از چلو در هر گرم.",
 "meals": [
 "side",
 "main"
@@ -2287,6 +2297,8 @@
 "https://www.hamisharafi.com/free-recipes/dam-pokhtak",
 "https://fdc.nal.usda.gov/"
 ],
+"note_da": "Ris kogt sammen med flækkede hestebønner, løg og gurkemeje. Mættende, med en god portion plantprotein og fibre.",
+"note_fa": "برنج پخته با باقالی خشک لپه، پیاز و زردچوبه. سیرکننده، با پروتئین گیاهی و فیبر خوب.",
 "meals": [
 "main"
 ]
@@ -3014,6 +3026,8 @@
 "https://hamisharafi.com/free-recipes/nargesi-e-esfenaj",
 "https://fdc.nal.usda.gov/"
 ],
+"note_da": "Spinat og løg stegt bløde med æg slået ud ovenpå. Hurtig morgenmad; det meste af energien kommer fra olie og smør.",
+"note_fa": "اسفناج و پیاز سرخ‌شده با تخم‌مرغ روی آن. صبحانه‌ای سریع؛ بیشتر کالری آن از روغن و کره است.",
 "meals": [
 "breakfast",
 "main"
@@ -3046,6 +3060,8 @@
 "https://eatinglove.com/recipe-depth/125167/Yatimcheh-Iranian-Eggplant-Tomato-Potato-Stew",
 "https://fdc.nal.usda.gov/"
 ],
+"note_da": "En vegetarisk auberginegryde med kartoffel og tomat. Aubergine suger meget olie, så den er federe end den ser ud.",
+"note_fa": "خورش گیاهی بادمجان با سیب‌زمینی و گوجه. بادمجان روغن زیادی جذب می‌کند، پس از آنچه به نظر می‌رسد پرکالری‌تر است.",
 "meals": [
 "main",
 "side"
