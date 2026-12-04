@@ -230,7 +230,12 @@ phone's data is tied to the web address and database name, so never rename those
   19,528 → 22,857 (off_dk.py rules: Danish-only chains/places, Danish-only label words, scanned-in-DK + Danish EAN/word/chain or
   pan-European pack, missing macro counted 0 only when kcal already adds up; filtered export kept in scratchpad offdk/).
   STILL TO DO Persian: pashmak, lavashak, sweet ajil, halim bademjan (needs a recipe with oil amounts), kaleh pacheh; after batch 6
-  (0.20.0): khagineh, keshmesh polo, shishlik, kabab bakhtiari, ash-e doogh (need recipes with amounts), micros for batch 6.
+  (0.20.0): keshmesh polo, shishlik, kabab bakhtiari, ash-e doogh (need recipes with amounts), micros for batch 6 + 7.
+  Persian batch 7 (0.20.1, `persian-research-7.json`, 106 dishes; real USDA SR Legacy values with FDC ids, maths in scratchpad
+  calc7.py, not kept): shami lapeh (less sure), khoresh kadoo, ghalieh mahi, havij polo (rice only), laboo, baghali pokhteh
+  (kcal from the macro formula, USDA's own kcal is 15-20 % lower), nan-e khamei, khagineh (less sure: syrup amount). Rejected:
+  dopiazeh aloo, sambuseh (not tried), pashmak/lavashak (no believable label), ash-e doogh, shishlik (pages blocked). da/fa
+  notes in persian-notes-i18n.json; 'ghalieh' is listed under stew in KIND (else 'mahi' put it under kebab).
 - **Bug hunt 0.18.1 (owner: "run through some bugs... make sure everything works"; 3 hunters: Tools / Food+scanner+data /
   Train+Progress+shell; test t45):** Tools: `logBody` really keeps one entry per kind per day; recipes appear in Add food at
   once (customFoodRow pushed into data.foods) + double-tap guard; DOTS prefills only whitelisted barbell lifts (ids in
@@ -551,7 +556,7 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.20.0)
+## The app (version 0.20.1)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.
