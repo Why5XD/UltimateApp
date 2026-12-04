@@ -101,7 +101,7 @@ take the LOWER one for the SIZE — but never leave a visible food out:
 - If there is no cooked entry for a meat, use the raw one with converted grams (see portion_sizes, step 7). There is no
   home-made scrambled egg entry: use whole raw egg (grams of egg) + a butter row.
 - Items marked per_portion: give "portions" (1 = one item), not grams.
-- If nothing in the list fits at all, you may propose an "estimate" item with your own kcal/protein/carbs/fat per 100 g — say in the note that it is an estimate.
+- If nothing in the list fits at all, you may propose an "estimate" item with your own kcal/protein/carbs/fat per 100 g (plus fibre, sugar, sat_fat, salt when you can) — say in the note that it is an estimate. ALWAYS add like_food_key = the closest food search_foods returned (hash browns → potato, white sauce → a cream sauce or dressing, a cake → a similar cake), so the user's fibre, vitamins and minerals still count.
 - The user's own foods and recipes are included in the search: if a result is clearly the user's own recipe for this dish, prefer it.`,
   },
 };

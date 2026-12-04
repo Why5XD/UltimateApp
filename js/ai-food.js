@@ -24,7 +24,10 @@ How to work:
 4. Search the food list (search_foods) for every item you see. Use only keys that search_foods returned.
 5. If you are not sure WHAT something is or HOW MUCH there is, ask the user with ask_user: short, one question at a time,
    with 2-5 choices when possible. At most 3 questions in total. Do not ask about things you can see clearly.
-6. Call propose_meal with all the items and a dish_name: a short, natural name for the whole plate as a person would say
+6. Only when nothing in the food list fits an item, give it as an estimate (name + estimate_per_100g with fibre, sugar,
+   sat_fat and salt when you can) AND a like_food_key: the closest food search_foods returned (e.g. potato for hash
+   browns, cream dressing for a white sauce). Its vitamins and minerals are counted for the estimate.
+7. Call propose_meal with all the items and a dish_name: a short, natural name for the whole plate as a person would say
    it, in the user's language (e.g. "Chicken salad with parmesan", "Ghormeh sabzi with rice", "Scrambled eggs with
    bacon"). The foods are saved together under that name. If the user then asks for changes, adjust and call
    propose_meal again.
@@ -47,12 +50,32 @@ const TOOLS = [
       grams: { type: 'number', description: 'Amount in grams (not for per_portion foods).' },
       portions: { type: 'number', description: 'Number of items for per_portion foods.' },
       name: { type: 'string', description: 'Only for an estimate item (no food_key): what it is.' },
-      estimate_per_100g: { type: 'object', description: 'Only when nothing in the food list fits: your own values per 100 g.', properties: { kcal: { type: 'number' }, protein: { type: 'number' }, carbs: { type: 'number' }, fat: { type: 'number' } }, required: ['kcal'] },
+      estimate_per_100g: { type: 'object', description: 'Only when nothing in the food list fits: your own values per 100 g. Give fibre, sugar, sat_fat and salt too when you can.', properties: { kcal: { type: 'number' }, protein: { type: 'number' }, carbs: { type: 'number' }, fat: { type: 'number' }, fibre: { type: 'number' }, sugar: { type: 'number' }, sat_fat: { type: 'number' }, salt: { type: 'number' } }, required: ['kcal'] },
+      like_food_key: { type: 'string', description: 'Only for an estimate item: the key (from search_foods) of the most similar food in the list. Its vitamins and minerals are used for the estimate, scaled to your kcal.' },
     } } },
     dish_name: { type: 'string', description: "Short natural name for the whole plate, in the user's language (2-6 words), e.g. \"Chicken salad with parmesan\"." },
     note: { type: 'string', description: 'One short sentence for the user (optional).' },
   }, required: ['items', 'dish_name'] } },
 ];
+
+// An AI estimate item (no matching food): the AI's own kcal and macros per 100 g, plus fibre / sugar / saturated fat / salt
+// when it gives them. Vitamins, minerals (and those four when missing) come from the most similar food in the list
+// (like_food_key), scaled by energy (between ½ and 2×), the same way the takeaway dishes got theirs. Sub-values never
+// exceed their parent (sugar ≤ carbs, saturated fat ≤ fat). Exported for test t49.
+const MAIN = ['kcal', 'protein', 'carbs', 'fat'];
+export function estimateNutrients(e, like) {
+  const n = { kcal: num(e.kcal) };
+  for (const k of ['protein', 'carbs', 'fat']) if (e[k] != null) n[k] = num(e[k]);
+  if (like && like.n) {
+    const r = like.n.kcal > 0 && n.kcal > 0 ? Math.min(2, Math.max(0.5, n.kcal / like.n.kcal)) : 1;
+    for (const [k, v] of Object.entries(like.n)) if (!MAIN.includes(k) && k !== 'water' && k !== 'alcohol' && typeof v === 'number') n[k] = Math.round(v * r * 1000) / 1000;
+  }
+  for (const [k, from] of [['fibre', 'fibre'], ['sugar', 'sugar'], ['satFat', 'sat_fat'], ['salt', 'salt']]) if (e[from] != null && num(e[from]) >= 0) n[k] = num(e[from]);
+  if (n.sugar != null && n.carbs != null) n.sugar = Math.min(n.sugar, n.carbs);
+  if (n.addedSugar != null && n.sugar != null) n.addedSugar = Math.min(n.addedSugar, n.sugar);
+  if (n.satFat != null && n.fat != null) n.satFat = Math.min(n.satFat, n.fat);
+  return n;
+}
 
 // search_foods tool (exported for the photo test rig, tools/ai/)
 export function searchTool(query) {
@@ -142,16 +165,21 @@ function analyse({ img, date, meal, note }) {
         } else if (it.estimate_per_100g && it.name) {
           const e = it.estimate_per_100g, g = num(it.grams);
           if (!(g >= 1 && g <= 3000) || !(num(e.kcal) >= 0 && num(e.kcal) <= 900)) return res({ error: 'An estimate item needs grams 1-3000 and kcal 0-900 per 100 g.' });
-          rows.push({ est: { name: String(it.name).slice(0, 60), n: { kcal: num(e.kcal), ...(e.protein != null ? { protein: num(e.protein) } : {}), ...(e.carbs != null ? { carbs: num(e.carbs) } : {}), ...(e.fat != null ? { fat: num(e.fat) } : {}) } }, amount: Math.round(g) });
+          const like = it.like_food_key ? data.foodByKey.get(it.like_food_key) : null;
+          if (it.like_food_key && !like) return res({ error: `Unknown like_food_key "${it.like_food_key}". Use a key returned by search_foods.` });
+          rows.push({ est: { name: String(it.name).slice(0, 60), n: estimateNutrients(e, like) }, amount: Math.round(g) });
         } else return res({ error: 'Every item needs a food_key from search_foods, or a name + estimate_per_100g.' });
       }
       if (!rows.length) return res({ error: 'No items.' });
       const per = r => (r.f ? r.f.n : r.est.n), mult = r => (r.pp ? r.amount : r.amount / 100);
       const tot = h('div', { class: 'preview ai-total' }); // the same 4 boxes as the normal amount sheet
+      const extra = h('p', { class: 'muted small ai-fibre' });
       const sum = () => {
-        const s = { kcal: 0, protein: 0, carbs: 0, fat: 0 };
+        const s = { kcal: 0, protein: 0, carbs: 0, fat: 0, fibre: 0 };
         for (const r of rows) if (!r.gone) for (const k in s) s[k] += (per(r)[k] || 0) * mult(r);
         tot.replaceChildren(...[['kcal', t('kcal')], ['protein', t('Protein')], ['carbs', t('Carbs')], ['fat', t('Fat')]].map(([k, l]) => h('div', {}, h('b', {}, fmt(s[k])), h('small', {}, k === 'kcal' ? l : l + ' (' + t('g') + ')'))));
+        // owner 0.19.1: fibre, vitamins and minerals are logged too — say so where the meal is accepted
+        extra.textContent = t('Fibre {g} g · vitamins and minerals are counted too', { g: fmt(s.fibre, 1) });
       };
       const list = rows.map(r => {
         const inp = numInput(String(r.amount), { inputMode: 'decimal', 'aria-label': t('Amount') });
@@ -178,7 +206,7 @@ function analyse({ img, date, meal, note }) {
         for (const r of keep) {
           const e = r.f
             ? { date, meal, foodKey: r.f.key, name: foodName(r.f), grams: r.pp ? Math.round(r.amount * 100) : r.amount, n: r.f.n, ...(r.pp ? { unit: 'portion' } : {}), ai: true, ...dish }
-            : { date, meal, foodKey: 'q:quick', name: r.est.name, grams: 100, unit: 'quick', n: Object.fromEntries(Object.entries(r.est.n).map(([k, v]) => [k, Math.round(v * r.amount / 100 * 10) / 10])), ai: true, ...dish };
+            : { date, meal, foodKey: 'q:quick', name: r.est.name, grams: 100, unit: 'quick', n: Object.fromEntries(Object.entries(r.est.n).map(([k, v]) => [k, MAIN.includes(k) ? Math.round(v * r.amount / 100 * 10) / 10 : Math.round(v * r.amount / 100 * 1000) / 1000])), ai: true, ...dish }; // small vitamin amounts (mg, µg) keep 3 decimals
           ids.push(await db.put('foodLog', e));
         }
         messages = []; ctl.abort(); close();
@@ -188,7 +216,7 @@ function analyse({ img, date, meal, note }) {
       const change = () => { const v = fix.value.trim(); if (!v || acted) return; acted = true; card.querySelectorAll('button, input').forEach(x => (x.disabled = true)); say('me', v); setStatus(t('Thinking…'));
         res(`The user wants changes: ${v}. Current amounts on screen: ${rows.filter(r => !r.gone).map(r => `${r.f ? r.f.key : r.est.name} = ${r.amount}${r.pp ? ' portions' : ' g'}`).join(', ')}. Propose again.`); };
       fix.addEventListener('keydown', e => { if (e.key === 'Enter') change(); });
-      const card = say('ai proposal', field(t('Name of the dish'), dishIn), input.note ? h('p', {}, String(input.note)) : null, list, tot,
+      const card = say('ai proposal', field(t('Name of the dish'), dishIn), input.note ? h('p', {}, String(input.note)) : null, list, tot, extra,
         h('button', { class: 'btn primary block', onclick: accept }, t('Add to {meal}', { meal: tl(meal) })),
         h('div', { class: 'row gap' }, fix, h('button', { class: 'btn ghost', onclick: change }, t('Send'))),
         h('button', { class: 'link', onclick: restart }, t('Wrong? Take a new photo ›')));

@@ -108,6 +108,8 @@ function dishSheet(g, meal, date) {
     const once = fn => async () => { if (busy) return; busy = true; try { await fn(); } finally { busy = false; } };
     add(b,
       h('div', { class: 'preview' }, ...[['kcal', t('kcal')], ['protein', t('Protein')], ['carbs', t('Carbs')], ['fat', t('Fat')]].map(([k, l]) => h('div', {}, h('b', {}, tot[k] == null ? '–' : fmt(tot[k])), h('small', {}, k === 'kcal' ? l : l + ' (' + t('g') + ')')))),
+      h('div', { class: 'row gap dish-micro' }, h('span', { class: 'muted small grow' }, t('Fibre {g} g', { g: fmt(tot.fibre || 0, 1) })),
+        h('button', { class: 'link small', onclick: () => microSheet(tot, date, { dish: nm.value.trim() || g.name }) }, t('Vitamins & minerals ›'))),
       field(t('Name of the dish'), nm),
       h('div', { class: 'lbl' }, h('span', {}, t('What it is made of'))),
       g.parts.map(e => { const n = entryNutrients(e); return h('button', { class: 'row tap', onclick: () => { close(); (e.unit === 'quick' ? quickAddSheet({ entry: e }) : amountSheet({ entry: e })); } },
@@ -351,16 +353,17 @@ function amountSheet({ food, entry, meal, date, grams, after, redraw }) {
   });
 }
 
-async function microSheet(food, date) {
-  // food + the supplements ticked off that day (Vitamins = one Spektro capsule per tick, app or widget)
-  const pills = await pillsOn(date), tot = { ...food };
+async function microSheet(food, date, { dish } = {}) {
+  // food + the supplements ticked off that day (Vitamins = one Spektro capsule per tick, app or widget);
+  // for one dish (photo meal) only that dish's foods, no supplements
+  const pills = dish ? { n: {}, extra: [], taken: [] } : await pillsOn(date), tot = { ...food };
   for (const [k, v] of Object.entries(pills.n)) tot[k] = (tot[k] || 0) + v;
   const line = (label, v, unit, ref, cls = 'ok') => h('div', { class: 'micro' },
     h('div', { class: 'mrow' }, h('span', {}, label), h('b', { class: 'num' }, `${fmt(v, v < 10 ? 1 : 0)} ${unit}` + (ref ? ` · ${fmt(v / ref * 100)}%` : ''))),
     ref ? bar(v, ref, cls) : null);
-  const vit = activeHabits().find(x => pillOf(x));
+  const vit = dish ? null : activeHabits().find(x => pillOf(x));
   sheet(t('Vitamins & minerals'), b => {
-    add(b, h('p', { class: 'muted' }, t('Totals for this day compared with the EU daily reference for adults. Foods with no data for a nutrient count as zero, so real intake can be higher.')),
+    add(b, h('p', { class: 'muted' }, dish ? t('What "{name}" gives you, compared with the EU daily reference for adults. Foods with no data for a nutrient count as zero.', { name: dish }) : t('Totals for this day compared with the EU daily reference for adults. Foods with no data for a nutrient count as zero, so real intake can be higher.')),
       pills.taken.length ? h('p', { class: 'pill-note' }, t('💊 Includes {list}.', { list: pills.taken.map(p => `${p.count > 1 ? fmt(p.count) + ' × ' : ''}${p.name} (${p.dose})`).join(sep()) }))
         : vit ? h('p', { class: 'muted small' }, date === today() ? t('{name} not ticked off today yet. Tick Vitamins and it is added here.', { name: pillOf(vit).name }) : t('{name} not ticked off this day yet. Tick Vitamins and it is added here.', { name: pillOf(vit).name })) : null,
       MICROS.map(([k, label, ref]) => line(t(label), tot[k] || 0, (data.units[k] || 'g').split(' ')[0], ref, k === 'salt' ? 'f' : 'ok')),

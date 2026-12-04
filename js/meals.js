@@ -119,6 +119,13 @@ export function quickAddSheet({ date, meal, entry }) {
       }
       busy = true;
       const name = nm.value.trim() || t('Quick add');
+      // a photo estimate also carries fibre, vitamins and minerals: keep them, scaled to the new calories
+      if (entry) {
+        const r = entry.n.kcal > 0 ? kcal / entry.n.kcal : 1;
+        for (const [k, v] of Object.entries(entry.n)) if (!['kcal', 'protein', 'carbs', 'fat'].includes(k) && typeof v === 'number') n[k] = Math.round(v * r * 1000) / 1000;
+        if (n.sugar != null && n.carbs != null) n.sugar = Math.min(n.sugar, n.carbs);
+        if (n.satFat != null && n.fat != null) n.satFat = Math.min(n.satFat, n.fat);
+      }
       if (entry) await db.put('foodLog', { ...entry, name, n });
       else await db.put('foodLog', { date, meal, foodKey: 'q:quick', name, grams: 100, unit: 'quick', n });
       close(); toast(entry ? t('Saved') : t('Added {n} kcal to {meal}', { n: fmt(kcal), meal: tl(meal) })); refresh();
