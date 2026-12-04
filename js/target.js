@@ -41,11 +41,13 @@ export function plan({ nowKg, targetKg, pace, burn, pf, adaptive }) {
   const floored = kcal < FLOOR;
   kcal = r10(Math.max(FLOOR, kcal));
   const gap = kcal - (burn.kcal - (burn.bonus || 0)); // − = deficit
+  if (floored) p = gap * 7 / KCAL_PER_KG; // the floor makes the real pace slower (0.20.1: it showed and saved the asked pace)
   const slope = perKg(pf);
   let days, endKcal = kcal, levelOff = null;
   if (adaptive) {
     // the goal follows the weight down, so the gap (and the pace) stays the same
-    days = gap ? Math.ceil(Math.abs(targetKg - nowKg) * KCAL_PER_KG / Math.abs(gap)) : Infinity;
+    days = dir * gap > 0 ? Math.ceil(Math.abs(targetKg - nowKg) * KCAL_PER_KG / Math.abs(gap)) : Infinity; // (a burn under the floor never gets there)
+    if (!Number.isFinite(days)) levelOff = nowKg;
     endKcal = r10(Math.max(FLOOR, kcal - slope * (nowKg - targetKg)));
   } else {
     // fixed goal: every kg lost burns `slope` kcal less, so the gap shrinks and the loss slows down
@@ -58,7 +60,7 @@ export function plan({ nowKg, targetKg, pace, burn, pf, adaptive }) {
     }
     if (dir < 0 ? w > targetKg + 0.05 : w < targetKg - 0.05) { days = Infinity; levelOff = nowKg + gap / slope; } // never gets there
   }
-  return { kcal, gap, days, date: Number.isFinite(days) ? addDays(today(), days) : null, endKcal, levelOff, capped, floored, pace: p };
+  return { kcal, gap, days, date: Number.isFinite(days) ? addDays(today(), days) : null, endKcal, levelOff, capped: capped && !floored, floored, pace: p }; // floored: the 1 % cap no longer matters
 }
 
 const longDay = d => parseIso(d).toLocaleDateString(locale(), { day: 'numeric', month: 'long', year: 'numeric' });
@@ -159,7 +161,7 @@ export async function targetSheet() {
         if (!hasProfile(settings.profile) && hasProfile(p)) await saveSettings({ profile: { ...(settings.profile || {}), ...p } });
         else if (settings.profile && p.act !== settings.profile.act) await saveSettings({ profile: { ...settings.profile, act: p.act } });
         await saveSettings({ ...macrosFor(r.kcal), target: { kg: tgt, startKg: now, startKcal: r.kcal, lastSet: r.kcal, pace: r.keep ? 0 : r.pace, adaptive: !r.keep && adapt, since: today() },
-          coach: { ...coachSettings(), goalKg: tgt, pace: r.keep ? 0 : Math.max(-0.75, Math.min(0.25, Math.round(r.pace * 4) / 4)) } });
+          coach: { ...coachSettings(), goalKg: tgt, pace: r.keep ? 0 : Math.max(-0.75, Math.min(0.5, Math.round(r.pace * 4) / 4)) } });
         close(); toast(t('New daily goal: {kcal} kcal (protein stays {protein} g).', { kcal: fmt(r.kcal), protein: settings.protein })); refresh();
       } }, t('Use this as my daily goal')));
     calc();

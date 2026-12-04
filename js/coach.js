@@ -20,7 +20,7 @@ const MIN_FOOD_DAYS = 10; // fully logged days needed in that window
 const MIN_WEIGHINS = 3;   // weigh-ins needed, at least 10 days apart from first to last
 const FULL_DAY = 800;     // a day with less than this logged is "not fully logged" and left out of the average
 // Labels stay English here (data); they are translated when shown: t(label), and t(label.toLowerCase()) inside sentences.
-export const PACES = [[-0.75, 'Lose 0.75 kg a week'], [-0.5, 'Lose 0.5 kg a week'], [-0.25, 'Lose 0.25 kg a week'], [0, 'Stay the same'], [0.25, 'Gain 0.25 kg a week']];
+export const PACES = [[-0.75, 'Lose 0.75 kg a week'], [-0.5, 'Lose 0.5 kg a week'], [-0.25, 'Lose 0.25 kg a week'], [0, 'Stay the same'], [0.25, 'Gain 0.25 kg a week'], [0.5, 'Gain 0.5 kg a week']]; // 0.5 since 0.20.1 (the target planner offers it)
 export const coachSettings = () => ({ pace: -0.5, goalKg: 0, burn: 0, checked: '', hidden: '', ...(settings.coach || {}) });
 const saveCoach = patch => saveSettings({ coach: { ...coachSettings(), ...patch } });
 export const mondayOf = d => addDays(d, -((parseIso(d).getDay() + 6) % 7));

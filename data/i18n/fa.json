@@ -1424,5 +1424,7 @@
  "Copied {n} food from the day before to {meal}": "{n} غذا از روز قبل به {meal} کپی شد",
  "Copied {n} foods from the day before to {meal}": "{n} غذا از روز قبل به {meal} کپی شد",
  "1 meatball": "۱ کوفته‌ی کوچک (فریکادله)",
- "1 sweet potato": "۱ سیب‌زمینی شیرین"
+ "1 sweet potato": "۱ سیب‌زمینی شیرین",
+ "Gain 0.5 kg a week": "افزایش ۰٫۵ kg در هفته",
+ "gain 0.5 kg a week": "افزایش ۰٫۵ kg در هفته"
 }

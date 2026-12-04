@@ -14,11 +14,13 @@ const entryOf = (e, date, meal) => ({ date, meal, foodKey: e.foodKey, name: e.na
 const kcalOf = list => Math.round(sumNutrients(list).kcal || 0);
 
 /* ---------- copy a meal from another day ---------- */
-export async function mealOn(date, meal) { return (await db.by('foodLog', 'date', date)).filter(e => e.meal === meal).sort((a, b) => a.id - b.id); }
+// rows the coffee tracker logged (`habit`) are never copied or saved: the tracker logs its own cups (a copy counted the latte twice)
+export async function mealOn(date, meal) { return (await db.by('foodLog', 'date', date)).filter(e => e.meal === meal && !e.habit).sort((a, b) => a.id - b.id); }
 // Adds the foods; returns the new ids (for Undo).
 export async function copyEntries(list, date, meal) {
   const ids = [], newId = new Map(); // each copied dish gets its own new id (two copies are two dishes)
   for (const e of list) {
+    if (e.habit) continue;
     const row = entryOf(e, date, meal);
     if (row.dish) { if (!newId.has(row.dish)) newId.set(row.dish, Date.now() + newId.size + Math.random()); row.dish = newId.get(row.dish); }
     ids.push(await db.put('foodLog', row));
@@ -33,6 +35,7 @@ export function undoToast(text, ids) {
 export const savedMeals = async () => (await db.kv('savedMeals', [])) || [];
 const storeMeals = list => db.setKv('savedMeals', list);
 export function saveMealSheet(list, meal) {
+  list = list.filter(e => !e.habit);
   if (!list.length) return;
   sheet(t('Save as my meal'), (b, close) => {
     const dish = list[0].dishName && list.every(e => e.dish === list[0].dish) ? list[0].dishName : ''; // one dish: its own name

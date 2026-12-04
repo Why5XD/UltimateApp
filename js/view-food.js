@@ -75,7 +75,7 @@ export async function foodView(root) {
         }) : h('p', { class: 'muted small empty-meal' }, t('Nothing yet')),
         // one tap: the same as yesterday (empty meal), or keep this meal for later (saved meals in Add food)
         !list.length && yest[meal].length ? copyBtn(yest[meal], date, meal, 'link small') : null,
-        list.length > 1 ? h('button', { class: 'link small', onclick: () => saveMealSheet(list, meal) }, t('★ Save as my meal')) : null);
+        list.filter(e => !e.habit).length > 1 ? h('button', { class: 'link small', onclick: () => saveMealSheet(list, meal) }, t('★ Save as my meal')) : null);
     }));
 }
 
@@ -161,7 +161,7 @@ function sourcesSheet(f) {
 
 // Widget button "Last meal": log the most recently logged meal again, today.
 export async function relogSheet(date = today(), startMeal = mealNow()) {
-  const all = (await db.all('foodLog')).sort((a, b) => b.id - a.id);
+  const all = (await db.all('foodLog')).filter(e => !e.habit).sort((a, b) => b.id - a.id); // not the coffee tracker's cups
   if (!all.length) return toast(t('Nothing logged yet. Add some food first.'), 'warn');
   const lastMeal = all.filter(e => e.date === all[0].date && e.meal === all[0].meal).reverse();
   let meal = startMeal;
