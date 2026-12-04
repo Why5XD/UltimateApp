@@ -292,6 +292,12 @@ phone's data is tied to the web address and database name, so never rename those
     pieces (length × width × thickness), bacon 6-9 g a rasher. Remaining error = size/depth from one photo, errors both ways
     (steak too light, chicken thigh too heavy) and ±20 % run-to-run: further guide tweaks stopped there (plateau). Nutrition5k
     cafeteria pizza ≈ 266 kcal/100 g vs pizzeria 318 (not a bug).
+  - Photo round 3 (0.20.1, 50 photos: Nutrition5k 1-50, truth for 31-50 also in scratchpad `truth/`): guide v2 ("take the
+    MIDDLE, bowls are deep") fixed bowls (31-50: 34 → 26 %) but broke plates (1-30: 21 → 35 %, chicken cubes ×2). v3 = plates
+    take the LOWER size again, deep bowls the middle + "Is there something under the fruit?" question, whole-fruit 0.45·d³ rule,
+    meat cubes 0.6 × l·w·h, meat in one plate/bowl usually 80-200 g cooked. Result v3: 24.9 % average (old 26.6, v2 31.2),
+    mean +0.4 %, 25 PASS / 13 CLOSE / 12 MISS. Still weak: steel-bowl salads with hidden chicken, big egg-white heaps.
+    Also: propose_meal with `portions` for a gram food now uses portions × its typical portion (was an error round trip).
   - Photo dish (0.19.0): propose_meal has `dish_name`; Accept logs the parts with shared `dish` id + `dishName` → ONE diary row
     `.dish-row` (tap = dish sheet: rename, parts, split, delete asks); copy yesterday gives a new dish id. Test t48.
 - **0.19.1 (owner: photo meals "don't count the vitamins and fibers"; owner's dad: tea + coffee):**

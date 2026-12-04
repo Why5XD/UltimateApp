@@ -159,7 +159,9 @@ function analyse({ img, date, meal, note }) {
         const f = it.food_key ? data.foodByKey.get(it.food_key) : null;
         if (it.food_key && !f) return res({ error: `Unknown food_key "${it.food_key}". Use keys returned by search_foods.` });
         if (f) {
-          const pp = !!f.perPortion, amount = pp ? num(it.portions) || 1 : num(it.grams);
+          const pp = !!f.perPortion;
+          // "2 slices" of a food weighed in grams: use its typical portion instead of asking the model again
+          const amount = pp ? num(it.portions) || 1 : num(it.grams) || (num(it.portions) > 0 && f.portion && f.portion.g ? num(it.portions) * f.portion.g : NaN);
           if (!pp && !(amount >= 1 && amount <= 3000)) return res({ error: `grams for ${it.food_key} must be 1-3000.` });
           rows.push({ f, pp, amount: pp ? Math.min(20, Math.max(0.25, amount)) : Math.round(amount) });
         } else if (it.estimate_per_100g && it.name) {
