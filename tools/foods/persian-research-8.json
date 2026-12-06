@@ -1,0 +1,422 @@
+[
+ {
+  "slug": "morgh-e-torsh",
+  "en": "Morgh-e torsh (Gilan sour chicken with herbs and walnuts)",
+  "fa_latin": "Morgh-e torsh",
+  "fa": "مرغ ترش",
+  "da": "Morgh-e torsh – kylling i syrlig sauce med krydderurter og valnødder (Gilan)",
+  "per100g": {
+   "kcal": 230,
+   "protein": 12.8,
+   "carbs": 5.8,
+   "fat": 17.9,
+   "fibre": 1.7
+  },
+  "portion": {
+   "g": 280,
+   "label_en": "1 serving (stew only)",
+   "label_da": "1 portion (kun gryderet)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.hamisharafi.com/free-recipes/morghe-torsh",
+    "what": "Recipe (Hami Sharafi), 4 servings: 1 kg small whole chicken, 100 g walnuts, 70 g parsley, 70 g coriander, 50 g mint, 30 g chives, 1 onion, 5 garlic cloves, 10 tbsp vegetable oil, 3 tbsp tomato paste, 2 tbsp pomegranate molasses, 470 ml water, 75-90 min (4 tbsp butter in the list is never used in the method: left out)",
+    "values": "240 kcal, P13.1 C6.7 F18.5 fibre 1.6 per 100 g calculated (2897 kcal / ~1210 g cooked)"
+   },
+   {
+    "url": "https://thecaspianchef.com/wprm_print/morgh-e-torsh",
+    "what": "Recipe (The Caspian Chef), 6 servings: 3 bunches parsley, 3 bunches cilantro, 1 cup mint, 2 bunches green onions, 8 tbsp olive oil, 1 cup ground walnuts, 1 large onion, 4 chicken pieces (breasts and thighs), 2 cups water, 3/4 cup lemon juice",
+    "values": "220 kcal, P12.5 C4.8 F17.3 fibre 1.8 per 100 g calculated (3421 kcal / ~1560 g cooked)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g, read from the downloaded SR Legacy table (each at https://fdc.nal.usda.gov/food-details/<id>/nutrients): chicken meat only raw 171052, breast meat+skin raw 171474, thigh meat+skin raw 172385, parsley 170416, coriander leaves 169997, spearmint fresh 173475, chives 169994, scallions 170005, walnuts 170187, tomato paste 170459, pomegranate juice 167787 (x5.8 for pomegranate molasses, as in batch 4), lemon juice 167747, soybean oil 172370, olive oil 171413, onion 170000, garlic 169230",
+    "values": "per-ingredient values used in calc8.py"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (240 and 220 kcal/100 g). Atwater 4×12.8+4×5.8+9×17.9+2×1.7 = 239 vs 230 (4 %) OK. Cooked weight assumed: chicken loses ~25 % when braised (Hami: ~620 g meat from a 1 kg bird, skin off; Caspian Chef: 2 breasts + 2 thighs bone-in, skin on, ~850 g eaten), fresh herbs fried until dark lose ~60-65 % of their weight, onion ~40-45 %, about 250 g of sauce water left after 75-90 min. All frying oil stays in the pot. Rice is not included. Portion: 1 serving of stew ≈ 280 g (the two recipes give 300 and 260 g).",
+  "note_short": "Chicken from Gilan in a sour sauce of fried herbs and walnuts. The walnuts and the frying oil make it rich.",
+  "search_words": [
+   "morgh torsh",
+   "morghe torsh",
+   "morgh-e torsh",
+   "khoresh morgh torsh",
+   "sour chicken",
+   "herb chicken",
+   "walnut chicken",
+   "gilan",
+   "rasht",
+   "shomal",
+   "kylling",
+   "krydderurter",
+   "valnødder",
+   "مرغ ترش",
+   "خورش مرغ ترش",
+   "مرغ‌ترش",
+   "مرغ ترش گیلانی",
+   "مرغ ترش شمالی"
+  ]
+ },
+ {
+  "slug": "khoresh-morgh-aloo",
+  "en": "Khoresh-e morgh-o aloo (chicken and plum stew)",
+  "fa_latin": "Khoresh-e morgh-o aloo",
+  "fa": "خورش مرغ و آلو",
+  "da": "Khoresh-e morgh-o aloo – kyllingegryde med blommer/svesker",
+  "per100g": {
+   "kcal": 132,
+   "protein": 13.1,
+   "carbs": 11.0,
+   "fat": 4.1,
+   "fibre": 1.1
+  },
+  "portion": {
+   "g": 250,
+   "label_en": "1 serving (stew only)",
+   "label_da": "1 portion (kun gryderet)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://figandquince.com/chicken-plums-persian-khoresh-aloo/",
+    "what": "Recipe (Fig & Quince), 4 servings: 2 large boneless skinless chicken breasts, 1 large onion, 2 tbsp oil, 1 tbsp turmeric, 1 cup water, juice of 2 limes (1/3 cup), 1 1/2 tbsp sugar, cinnamon, 1/2 kg small fresh yellow plums (with stones)",
+    "values": "113 kcal, P12.2 C8.5 F3.4 fibre 0.9 per 100 g calculated (1247 kcal / ~1110 g cooked)"
+   },
+   {
+    "url": "https://tastecooking.com/recipes/khoresh-morgh-ba-aloo-va-zereshk-chicken-stew-dried-plums-barberries/",
+    "what": "Recipe (Nasim Alikhani, TASTE), 6-8 servings: 1 whole chicken, skin removed, in 8 pieces; 1 large onion, 2 tbsp oil, 1/2 cup tomato paste, 1 cup water, 1/2 cup lemon juice, 1 tbsp brown sugar, 1 cup dried plums (aloo bokhara), 1/3 cup barberries fried with 2 tbsp sugar; served with fries (fries NOT included)",
+    "values": "150 kcal, P13.9 C13.5 F4.9 fibre 1.3 per 100 g calculated (2159 kcal / ~1440 g cooked)"
+   },
+   {
+    "url": "https://iranchamber.com/recipes/chicken/khoresht_aaloo.php",
+    "what": "Recipe (Iran Chamber Society): 1 kg chicken, 400 g prunes, 2 onions, 2 potatoes, saffron, oil (no amount) - same dish family; not used for the numbers (no oil or water amounts)",
+    "values": "not calculated"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g, read from the downloaded SR Legacy table (each at https://fdc.nal.usda.gov/food-details/<id>/nutrients): chicken light meat only raw 171464, chicken meat only raw 171052, plums raw 169949, prunes uncooked 168162, dried zante currants 171724 (stand-in for barberries, not in SR Legacy), tomato paste 170459, lime juice 168156, lemon juice 167747, sugar 169655, olive oil 171413, onion 170000",
+    "values": "per-ingredient values used in calc8.py"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (113 and 150 kcal/100 g: fresh plums vs dried plums + tomato paste + sugared barberries). Atwater 4×13.1+4×11.0+9×4.1+2×1.1 = 135 vs 132 (3 %) OK. Cooked weight assumed: chicken loses ~25 % (Fig & Quince: 2 large breasts ≈ 560 g; Alikhani: ~1.6 kg bird, skin off ≈ 880 g meat), onion ~40 %, fresh plums ~15 % (470 g flesh from 500 g with stones), dried plums swell ×1.8 in the sauce (~140 g flesh from 1 cup with stones), ~150-200 g of sauce left. Rice and fries are not included.",
+  "note_short": "Chicken stewed with sour plums in a sweet-sour sauce. Fairly lean for a khoresh; log the rice separately.",
+  "search_words": [
+   "khoresh aloo",
+   "khoresht aloo",
+   "khoresh-e aloo",
+   "morgh-o aloo",
+   "morgh o aloo",
+   "morgh aloo",
+   "khoresh morgh",
+   "aloo bokhara",
+   "alu",
+   "chicken plum stew",
+   "chicken prune stew",
+   "plums",
+   "prunes",
+   "kylling",
+   "blommer",
+   "svesker",
+   "خورش آلو",
+   "خورش مرغ و آلو",
+   "خورشت آلو",
+   "مرغ و آلو",
+   "آلو بخارا"
+  ]
+ },
+ {
+  "slug": "khoresh-havij",
+  "en": "Khoresh-e havij (Tabriz carrot and lamb stew)",
+  "fa_latin": "Khoresh-e havij",
+  "fa": "خورش هویج",
+  "da": "Khoresh-e havij – lammegryde med gulerødder (Tabriz)",
+  "per100g": {
+   "kcal": 216,
+   "protein": 8.8,
+   "carbs": 6.5,
+   "fat": 17.4,
+   "fibre": 1.3
+  },
+  "portion": {
+   "g": 250,
+   "label_en": "1 serving (stew only)",
+   "label_da": "1 portion (kun gryderet)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.hamisharafi.com/free-recipes/khoresh-e-havij-persian-lamb-and-carrot-stew",
+    "what": "Recipe (Hami Sharafi), 4 servings: 500 g lamb leg or shoulder, 1 onion, 3 garlic cloves, 55 g tomato paste, 4 tbsp vegetable oil (+1 tbsp for the carrots in the method), ~500 ml water, 2-2.5 h, 300 g carrots, 3 tsp sugar, 2 tbsp lemon juice",
+    "values": "216 kcal, P8.8 C6.5 F17.4 fibre 1.3 per 100 g calculated (2209 kcal / ~1020 g cooked)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g, read from the downloaded SR Legacy table (each at https://fdc.nal.usda.gov/food-details/<id>/nutrients): lamb shoulder lean+fat raw 172496, carrots 170393, onion 170000, garlic 169230, tomato paste 170459, soybean oil 172370, sugar 169655, lemon juice 167747",
+    "values": "per-ingredient values used in calc8.py"
+   }
+  ],
+  "notes": "One recipe only (less sure: a Food52 Tabrizi recipe and Iranian recipe sites could not be opened; many Tabriz versions add 8-10 dried plums, which would add roughly 10 kcal/100 g, and leaner meat would lower the fat). Atwater 4×8.8+4×6.5+9×17.4+2×1.3 = 220 vs 216 (2 %) OK. Cooked weight assumed: lamb shoulder loses ~35 % in 2+ hours, onion ~40 %, carrots ~15 %, ~200 g sauce left. All oil stays in the pot. Rice is not included. Portion 250 g (the recipe gives ~255 g a serving).",
+  "note_short": "Less sure: calculated from one recipe. Lamb stew with carrot strips, sweet and sour; lamb shoulder and oil make it fairly fatty.",
+  "search_words": [
+   "khoresh havij",
+   "khoresht havij",
+   "khoresh-e havij",
+   "havij",
+   "carrot stew",
+   "tabrizi",
+   "tabriz",
+   "yerkoki",
+   "lamb carrot stew",
+   "gulerødder",
+   "lammegryde",
+   "خورش هویج",
+   "خورشت هویج",
+   "خورش هویج تبریزی",
+   "هویج"
+  ]
+ },
+ {
+  "slug": "dopiazeh-aloo",
+  "en": "Dopiazeh aloo (Shiraz potatoes with fried onions)",
+  "fa_latin": "Dopiazeh aloo",
+  "fa": "دوپیازه آلو",
+  "da": "Dopiazeh aloo – kartofler med stegte løg og gurkemeje (Shiraz)",
+  "per100g": {
+   "kcal": 102,
+   "protein": 1.7,
+   "carbs": 15.4,
+   "fat": 4.2,
+   "fibre": 2.0
+  },
+  "portion": {
+   "g": 250,
+   "label_en": "1 serving (side)",
+   "label_da": "1 portion (tilbehør)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://turmericsaffron.blogspot.com/2018/07/dopiazeh-aloo.html",
+    "what": "Recipe (Turmeric & Saffron), 2 servings: 1 lb small potatoes boiled and peeled, 2 large onions, 3 tbsp oil, 1/2 tsp turmeric, 1 tbsp tomato paste, fenugreek, 1 tbsp lime juice",
+    "values": "132 kcal, P1.7 C17.7 F6.5 fibre 2.0 per 100 g calculated (852 kcal / ~650 g)"
+   },
+   {
+    "url": "https://cupofyum.com/recipes/dopiazeh-aloo-persian-potato-curry/print",
+    "what": "Recipe 'Dopiazeh aloo (Persian potato curry)' (Cup of Yum print page; the same recipe title on The Mediterranean Dish refused to load), 6 side servings: 2 lb Yukon Gold potatoes, 2 tbsp olive oil, 2 onions, 1 large green pepper, 4 garlic cloves, 2-inch ginger, 1 red chili, 2 tomatoes, 1 tbsp tomato paste, lime juice, cilantro, 1 cup water",
+    "values": "73 kcal, P1.7 C13.1 F1.8 fibre 1.9 per 100 g calculated (1156 kcal / ~1590 g); the page's own figure 197.5 kcal × 6 = 1185 kcal agrees"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g, read from the downloaded SR Legacy table (each at https://fdc.nal.usda.gov/food-details/<id>/nutrients): potatoes boiled without skin 170440, potatoes raw 170026, onion 170000, green pepper 170427, tomatoes 170457, tomato paste 170459, garlic 169230, ginger 169231, coriander leaves 169997, lime juice 168156, soybean oil 172370, olive oil 171413",
+    "values": "per-ingredient values used in calc8.py"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (132 and 73 kcal/100 g). They differ mostly in oil (3 tbsp for 1 lb of potatoes vs 2 tbsp for 2 lb) and in the tomato/pepper sauce of the second; the classic Shiraz version is the oilier first one. Atwater 4×1.7+4×15.4+9×4.2+2×2.0 = 110 vs 102 (8 %) OK. Cooked weight assumed: boiled potatoes keep their weight, onions fried soft lose ~45 %, tomatoes ~20 %, ~120 g of the water left in the second recipe. Portion: 1 side serving ≈ 250 g (the recipes give 324 g and 264 g).",
+  "note_short": "Shiraz-style potatoes with lots of fried onion and turmeric. The oil differs a lot between cooks.",
+  "search_words": [
+   "dopiazeh",
+   "dopiaze",
+   "do piazeh",
+   "dopiazeh aloo",
+   "dopiazeh alu",
+   "aloo",
+   "potato curry",
+   "potatoes and onions",
+   "shirazi potatoes",
+   "shiraz",
+   "kartofler",
+   "løg",
+   "دوپیازه",
+   "دوپیازه آلو",
+   "دو پیازه آلو",
+   "دوپیازه سیب زمینی",
+   "دوپیازه شیرازی"
+  ]
+ },
+ {
+  "slug": "kaleh-joosh",
+  "en": "Kaleh joosh / kaal joosh (kashk soup with walnuts, fried onion and mint)",
+  "fa_latin": "Kaleh joosh",
+  "fa": "کله‌جوش",
+  "da": "Kaleh joosh – kashk-suppe med valnødder, stegte løg og mynte",
+  "per100g": {
+   "kcal": 91,
+   "protein": 2.6,
+   "carbs": 3.1,
+   "fat": 8.1,
+   "fibre": 0.8
+  },
+  "portion": {
+   "g": 350,
+   "label_en": "1 bowl",
+   "label_da": "1 skål"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.hamisharafi.com/free-recipes/kaal-joosh",
+    "what": "Recipe (Hami Sharafi), 4 servings: 200 g kashk, 2 large onions, 150 g walnuts, 50 g ghee, 2 tbsp dried mint, turmeric, saffron, 1.5 L water, simmered 15 min; dried bread on the side",
+    "values": "91 kcal, P2.6 C3.1 F8.1 fibre 0.8 per 100 g calculated (1724 kcal / ~1900 g)"
+   },
+   {
+    "url": "https://www.beytoote.com/cookery/ghazaha/most-ancient.html",
+    "what": "Recipe (Beytoote, in Persian): 500 g grated kashk, 2 large onions, 100 g walnuts, dried mint, oil and water 'as needed' - same ingredients, but no oil or water amounts, so not calculated",
+    "values": "not calculated"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/6260142540305",
+    "what": "Kashk: the app's own kashk entry (mean of 2 Open Food Facts labels, Kambiz + Somayeh) used for the 200 g kashk",
+    "values": "88 kcal, P10.9 C4.3 F3.0 per 100 g"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g, read from the downloaded SR Legacy table (each at https://fdc.nal.usda.gov/food-details/<id>/nutrients): walnuts 170187, butter oil (ghee) 173412, onion 170000, spearmint dried 172239",
+    "values": "per-ingredient values used in calc8.py"
+   }
+  ],
+  "notes": "One recipe only (less sure: thickness differs a lot; Isfahan home cooks often use more kashk and less water, Tabriz versions add meatballs). Atwater 4×2.6+4×3.1+9×8.1+2×0.8 = 97 vs 91 (7 %) OK. Cooked weight assumed: 1.5 L water simmered 15 min covered leaves ~1.35 kg, onions caramelised lose ~50 %; walnuts, ghee and kashk counted as weighed. The dried bread crumbled into it is NOT included: log it separately. Portion 1 bowl ≈ 350 g (the recipe gives ~475 g each).",
+  "note_short": "Less sure: calculated from one recipe. Soup of kashk, fried onions, walnuts and dried mint; log the bread you dip in separately.",
+  "search_words": [
+   "kaleh joosh",
+   "kale joosh",
+   "kalle joosh",
+   "kalejoosh",
+   "kaal joosh",
+   "kal joosh",
+   "kaljoosh",
+   "kashk soup",
+   "walnut soup",
+   "whey soup",
+   "isfahan",
+   "esfahan",
+   "suppe",
+   "valnødder",
+   "کله جوش",
+   "کله‌جوش",
+   "کال جوش",
+   "کالجوش",
+   "کله جوش کشک"
+  ]
+ },
+ {
+  "slug": "kachi",
+  "en": "Kachi (warm saffron and rose-water flour pudding)",
+  "fa_latin": "Kachi",
+  "fa": "کاچی",
+  "da": "Kachi – varm melbudding med safran og rosenvand",
+  "per100g": {
+   "kcal": 195,
+   "protein": 0.9,
+   "carbs": 31.8,
+   "fat": 7.6,
+   "fibre": 0.2
+  },
+  "portion": {
+   "g": 140,
+   "label_en": "1 dessert cup",
+   "label_da": "1 dessertskål"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.unicornsinthekitchen.com/wprm_print/kachi-persian-halva-pudding",
+    "what": "Recipe (Unicorns in the Kitchen; the same amounts are on the Cup of Yum copy https://cupofyum.com/recipes/kachi-persian-halva-pudding), 4 servings: 1 cup sugar, 1 1/2 cups water, 2 tbsp bloomed saffron, 1/4 cup rose water, 3 tbsp flour, 3 tbsp butter",
+    "values": "194 kcal, P0.5 C36.4 F5.7 per 100 g calculated (1162 kcal / ~600 g); the page's own 290 kcal × 4 = 1160 kcal agrees"
+   },
+   {
+    "url": "https://www.beytoote.com/cookery/pastry/directions-cauchy.html",
+    "what": "Recipe (Beytoote, in Persian): 1 cup flour, 100-150 g butter or oil, 1 cup sugar, 1/4 cup rose water, 3 cups water, saffron and spices",
+    "values": "196 kcal, P1.3 C27.2 F9.5 per 100 g calculated with 125 g butter (2125 kcal / ~1085 g)"
+   },
+   {
+    "url": "https://www.iranonline.com/iran-hall/recipes/kachee/",
+    "what": "Recipe 'Kachee' (N. Shaida, Iran Online): 500 g sugar, 500 g butter, 500 ml water, 250 g flour, rose water - a far richer 'halvah cream', NOT averaged in",
+    "values": "about 373 kcal, P1.7 C40 F24 per 100 g calculated"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g, read from the downloaded SR Legacy table (each at https://fdc.nal.usda.gov/food-details/<id>/nutrients): wheat flour all-purpose 169761, butter unsalted 173430, sugar 169655; rose water and saffron water counted as water",
+    "values": "per-ingredient values used in calc8.py"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (194 and 196 kcal/100 g). Less sure: the cooked weight is assumed (~15-20 % of the water boils off while it thickens), and a third, much richer recipe (equal weights of butter and sugar) gives ~373 kcal/100 g, so a buttery homemade kachi can be nearly twice as much. Atwater 4×0.9+4×31.8+9×7.6+2×0.2 = 200 vs 195 (3 %) OK. Portion: 1 dessert cup ≈ 140 g (the recipes give 136-150 g).",
+  "note_short": "Less sure: thickness and butter vary; very buttery kachi can be nearly twice as much. Warm flour pudding with saffron and rose water, classic for new mothers.",
+  "search_words": [
+   "kachi",
+   "kaachi",
+   "kachee",
+   "kachy",
+   "halva pudding",
+   "saffron pudding",
+   "flour pudding",
+   "rose water",
+   "budding",
+   "safran",
+   "rosenvand",
+   "کاچی",
+   "کاچی زعفرانی",
+   "کاچی سنتی"
+  ]
+ },
+ {
+  "slug": "ash-e-sholeh-ghalamkar",
+  "en": "Ash-e sholeh ghalamkar (thick Mashhad soup of beans, grains, lamb and herbs)",
+  "fa_latin": "Ash-e sholeh ghalamkar",
+  "fa": "آش شله قلمکار",
+  "da": "Ash-e sholeh ghalamkar – tyk suppe med bønner, linser, ris, byg, lam og krydderurter",
+  "per100g": {
+   "kcal": 115,
+   "protein": 4.3,
+   "carbs": 12.4,
+   "fat": 5.6,
+   "fibre": 2.2
+  },
+  "portion": {
+   "g": 350,
+   "label_en": "1 bowl",
+   "label_da": "1 skål"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://foodandtravel.com/food/recipes/hearty-bean-lamb-and-rice-soup-ash-shole-ghalamkar",
+    "what": "Recipe from 'Salamati' by Hamed Allahyari with Dani Valent (Murdoch Books), printed by Food & Travel, 4-6 servings: 100 g dried kidney beans, 95 g dried chickpeas, 215 g brown lentils, 170 ml olive oil, 5 onions, 2 garlic cloves, 250 g lamb shoulder, 100 g rice, 100 g barley, 100 g spinach, 60 g coriander, 40 g parsley, 100 g garlic chives, 10 g dried mint, 3 L water ('porridge-like'); kashk or yogurt on top",
+    "values": "115 kcal, P4.3 C12.4 F5.6 fibre 2.2 per 100 g calculated (4588 kcal / ~4000 g)"
+   },
+   {
+    "url": "https://www.familycookbookproject.com/recipe/3206364/aash-e-sholeh-ghalamkar.html",
+    "what": "Recipe (Family Cookbook Project), 4 servings: 500 g herbs and greens, 100 g each rice, peas, beans, lentils, 500 g beef or lamb, 3 onions - same dish, but no oil or water amounts, so not calculated",
+    "values": "not calculated"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g, read from the downloaded SR Legacy table (each at https://fdc.nal.usda.gov/food-details/<id>/nutrients): kidney beans raw 173744, chickpeas raw 173756, lentils raw 172420, white rice raw 169756, pearled barley raw 170284, lamb shoulder raw 172496, spinach 168462, coriander leaves 169997, parsley 170416, chives 169994 (for garlic chives), spearmint dried 172239, onion 170000, garlic 169230, olive oil 171413",
+    "values": "per-ingredient values used in calc8.py"
+   }
+  ],
+  "notes": "One full recipe (less sure: the finished weight is assumed). Atwater 4×4.3+4×12.4+9×5.6+2×2.2 = 122 vs 115 (6 %) OK. Cooked weight assumed ~4.0 kg: 610 g dry pulses and grains, ~390 g fried onion, 175 g cooked lamb, ~180 g wilted greens, 156 g oil and about two thirds of the 3 L water left after 1 h covered + 80 min ('porridge-like'). A thicker ash (3.5 kg) would be ~130 kcal/100 g, a thinner one (4.5 kg) ~100. The fried onion and mint on top are counted (their oil is in the 170 ml); the kashk on top is not: log it separately. Portion 1 bowl ≈ 350 g (the recipe's own servings are much bigger, ~650-1000 g).",
+  "note_short": "Less sure: calculated from one recipe. Thick Mashhad-style ash of beans, lentils, rice, barley, lamb and herbs; log the kashk on top separately.",
+  "search_words": [
+   "sholeh ghalamkar",
+   "shole ghalamkar",
+   "sholeh qalamkar",
+   "ash sholeh",
+   "ash-e sholeh",
+   "aash sholeh",
+   "shole",
+   "sholeh mashhadi",
+   "mashhad",
+   "nazri",
+   "bean soup",
+   "lamb soup",
+   "suppe",
+   "bønner",
+   "linser",
+   "شله قلمکار",
+   "آش شله قلمکار",
+   "شله مشهدی",
+   "آش شله"
+  ]
+ }
+]

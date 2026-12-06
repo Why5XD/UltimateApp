@@ -1405,6 +1405,178 @@
 ]
 },
 {
+"id": "morgh-e-torsh",
+"kind": "stew",
+"en": "Morgh-e torsh (Gilan sour chicken with herbs and walnuts)",
+"da": "Morgh-e torsh – kylling i syrlig sauce med krydderurter og valnødder (Gilan)",
+"fa": "مرغ ترش",
+"n": {
+"kcal": 230,
+"protein": 12.8,
+"carbs": 5.8,
+"fat": 17.9,
+"fibre": 1.7
+},
+"icon": "herbs",
+"kw": "Morgh-e torsh مرغ ترش morgh torsh morghe torsh morgh-e torsh khoresh morgh torsh sour chicken herb chicken walnut chicken gilan rasht shomal kylling krydderurter valnødder مرغ ترش خورش مرغ ترش مرغ‌ترش مرغ ترش گیلانی مرغ ترش شمالی persian iransk persisk",
+"portion": {
+"g": 280,
+"en": "1 serving (stew only)",
+"da": "1 portion (kun gryderet)"
+},
+"method": "calculated from recipe",
+"note": "Chicken from Gilan in a sour sauce of fried herbs and walnuts. The walnuts and the frying oil make it rich.",
+"microNote": "",
+"sources": [
+"https://www.hamisharafi.com/free-recipes/morghe-torsh",
+"https://thecaspianchef.com/wprm_print/morgh-e-torsh",
+"https://fdc.nal.usda.gov/"
+],
+"note_da": "Kylling fra Gilan i en syrlig sauce af stegte krydderurter og valnødder. Valnødderne og stegeolien gør den fed.",
+"note_fa": "مرغ گیلانی در سس ترشی از سبزی سرخ‌شده و گردو. گردو و روغن سرخ‌کردن آن را چرب می‌کند.",
+"meals": [
+"main"
+]
+},
+{
+"id": "khoresh-morgh-aloo",
+"kind": "stew",
+"en": "Khoresh-e morgh-o aloo (chicken and plum stew)",
+"da": "Khoresh-e morgh-o aloo – kyllingegryde med blommer/svesker",
+"fa": "خورش مرغ و آلو",
+"n": {
+"kcal": 132,
+"protein": 13.1,
+"carbs": 11.0,
+"fat": 4.1,
+"fibre": 1.1
+},
+"icon": "plum",
+"kw": "Khoresh-e morgh-o aloo خورش مرغ و آلو khoresh aloo khoresht aloo khoresh-e aloo morgh-o aloo morgh o aloo morgh aloo khoresh morgh aloo bokhara alu chicken plum stew chicken prune stew plums prunes kylling blommer svesker خورش آلو خورش مرغ و آلو خورشت آلو مرغ و آلو آلو بخارا persian iransk persisk",
+"portion": {
+"g": 250,
+"en": "1 serving (stew only)",
+"da": "1 portion (kun gryderet)"
+},
+"method": "calculated from recipe",
+"note": "Chicken stewed with sour plums in a sweet-sour sauce. Fairly lean for a khoresh; log the rice separately.",
+"microNote": "",
+"sources": [
+"https://figandquince.com/chicken-plums-persian-khoresh-aloo/",
+"https://tastecooking.com/recipes/khoresh-morgh-ba-aloo-va-zereshk-chicken-stew-dried-plums-barberries/",
+"https://iranchamber.com/recipes/chicken/khoresht_aaloo.php",
+"https://fdc.nal.usda.gov/"
+],
+"note_da": "Kylling kogt med syrlige blommer i en sødsur sauce. Ret mager til at være en khoresh; registrér risen for sig.",
+"note_fa": "مرغ پخته با آلوی ترش در سسی ملس. برای یک خورش نسبتاً کم‌چرب است؛ برنج را جدا ثبت کنید.",
+"meals": [
+"main"
+]
+},
+{
+"id": "khoresh-havij",
+"kind": "stew",
+"en": "Khoresh-e havij (Tabriz carrot and lamb stew)",
+"da": "Khoresh-e havij – lammegryde med gulerødder (Tabriz)",
+"fa": "خورش هویج",
+"n": {
+"kcal": 216,
+"protein": 8.8,
+"carbs": 6.5,
+"fat": 17.4,
+"fibre": 1.3
+},
+"icon": "carrot",
+"kw": "Khoresh-e havij خورش هویج khoresh havij khoresht havij khoresh-e havij havij carrot stew tabrizi tabriz yerkoki lamb carrot stew gulerødder lammegryde خورش هویج خورشت هویج خورش هویج تبریزی هویج persian iransk persisk",
+"portion": {
+"g": 250,
+"en": "1 serving (stew only)",
+"da": "1 portion (kun gryderet)"
+},
+"method": "calculated from recipe",
+"note": "Less sure: calculated from one recipe. Lamb stew with carrot strips, sweet and sour; lamb shoulder and oil make it fairly fatty.",
+"microNote": "",
+"sources": [
+"https://www.hamisharafi.com/free-recipes/khoresh-e-havij-persian-lamb-and-carrot-stew",
+"https://fdc.nal.usda.gov/"
+],
+"note_da": "Mindre sikkert: regnet ud fra én opskrift. Lammegryde med gulerodsstrimler, sødsur; lammebov og olie gør den ret fed.",
+"note_fa": "کمتر مطمئنیم: از یک دستور پخت حساب شده. خورش گوشت با هویج خلالی، ملس؛ گوشت سردست و روغن آن را نسبتاً چرب می‌کنند.",
+"meals": [
+"main"
+]
+},
+{
+"id": "kaleh-joosh",
+"kind": "stew",
+"en": "Kaleh joosh / kaal joosh (kashk soup with walnuts, fried onion and mint)",
+"da": "Kaleh joosh – kashk-suppe med valnødder, stegte løg og mynte",
+"fa": "کله‌جوش",
+"n": {
+"kcal": 91,
+"protein": 2.6,
+"carbs": 3.1,
+"fat": 8.1,
+"fibre": 0.8
+},
+"icon": "walnut",
+"kw": "Kaleh joosh کله‌جوش kaleh joosh kale joosh kalle joosh kalejoosh kaal joosh kal joosh kaljoosh kashk soup walnut soup whey soup isfahan esfahan suppe valnødder کله جوش کله‌جوش کال جوش کالجوش کله جوش کشک persian iransk persisk",
+"portion": {
+"g": 350,
+"en": "1 bowl",
+"da": "1 skål"
+},
+"method": "calculated from recipe",
+"note": "Less sure: calculated from one recipe. Soup of kashk, fried onions, walnuts and dried mint; log the bread you dip in separately.",
+"microNote": "",
+"sources": [
+"https://www.hamisharafi.com/free-recipes/kaal-joosh",
+"https://www.beytoote.com/cookery/ghazaha/most-ancient.html",
+"https://world.openfoodfacts.org/product/6260142540305",
+"https://fdc.nal.usda.gov/"
+],
+"note_da": "Mindre sikkert: regnet ud fra én opskrift. Suppe af kashk, stegte løg, valnødder og tørret mynte; registrér brødet, du dypper, for sig.",
+"note_fa": "کمتر مطمئنیم: از یک دستور پخت حساب شده. کشک با پیاز داغ، گردو و نعناع خشک؛ نانی را که توی آن تلیت می‌کنید جدا ثبت کنید.",
+"meals": [
+"main"
+]
+},
+{
+"id": "ash-e-sholeh-ghalamkar",
+"kind": "stew",
+"en": "Ash-e sholeh ghalamkar (thick Mashhad soup of beans, grains, lamb and herbs)",
+"da": "Ash-e sholeh ghalamkar – tyk suppe med bønner, linser, ris, byg, lam og krydderurter",
+"fa": "آش شله قلمکار",
+"n": {
+"kcal": 115,
+"protein": 4.3,
+"carbs": 12.4,
+"fat": 5.6,
+"fibre": 2.2
+},
+"icon": "soup",
+"kw": "Ash-e sholeh ghalamkar آش شله قلمکار sholeh ghalamkar shole ghalamkar sholeh qalamkar ash sholeh ash-e sholeh aash sholeh shole sholeh mashhadi mashhad nazri bean soup lamb soup suppe bønner linser شله قلمکار آش شله قلمکار شله مشهدی آش شله persian iransk persisk",
+"portion": {
+"g": 350,
+"en": "1 bowl",
+"da": "1 skål"
+},
+"method": "calculated from recipe",
+"note": "Less sure: calculated from one recipe. Thick Mashhad-style ash of beans, lentils, rice, barley, lamb and herbs; log the kashk on top separately.",
+"microNote": "",
+"sources": [
+"https://foodandtravel.com/food/recipes/hearty-bean-lamb-and-rice-soup-ash-shole-ghalamkar",
+"https://www.familycookbookproject.com/recipe/3206364/aash-e-sholeh-ghalamkar.html",
+"https://fdc.nal.usda.gov/"
+],
+"note_da": "Mindre sikkert: regnet ud fra én opskrift. Tyk ash fra Mashhad med bønner, linser, ris, byg, lam og krydderurter; registrér kashk på toppen for sig.",
+"note_fa": "کمتر مطمئنیم: از یک دستور پخت حساب شده. آش غلیظ مشهدی با حبوبات، عدس، برنج، جو، گوشت و سبزی؛ کشکِ رویش را جدا ثبت کنید.",
+"meals": [
+"festive",
+"main"
+]
+},
+{
 "id": "gheymeh-bademjan",
 "kind": "stew",
 "en": "Gheymeh bademjan (split-pea and lamb stew with fried eggplant, stew only)",
@@ -3277,6 +3449,41 @@
 ]
 },
 {
+"id": "dopiazeh-aloo",
+"kind": "side",
+"en": "Dopiazeh aloo (Shiraz potatoes with fried onions)",
+"da": "Dopiazeh aloo – kartofler med stegte løg og gurkemeje (Shiraz)",
+"fa": "دوپیازه آلو",
+"n": {
+"kcal": 102,
+"protein": 1.7,
+"carbs": 15.4,
+"fat": 4.2,
+"fibre": 2.0
+},
+"icon": "potato",
+"kw": "Dopiazeh aloo دوپیازه آلو dopiazeh dopiaze do piazeh dopiazeh aloo dopiazeh alu aloo potato curry potatoes and onions shirazi potatoes shiraz kartofler løg دوپیازه دوپیازه آلو دو پیازه آلو دوپیازه سیب زمینی دوپیازه شیرازی persian iransk persisk",
+"portion": {
+"g": 250,
+"en": "1 serving (side)",
+"da": "1 portion (tilbehør)"
+},
+"method": "calculated from recipe",
+"note": "Shiraz-style potatoes with lots of fried onion and turmeric. The oil differs a lot between cooks.",
+"microNote": "",
+"sources": [
+"https://turmericsaffron.blogspot.com/2018/07/dopiazeh-aloo.html",
+"https://cupofyum.com/recipes/dopiazeh-aloo-persian-potato-curry/print",
+"https://fdc.nal.usda.gov/"
+],
+"note_da": "Kartofler fra Shiraz med masser af stegte løg og gurkemeje. Mængden af olie varierer meget fra kok til kok.",
+"note_fa": "سیب‌زمینی شیرازی با پیاز داغ فراوان و زردچوبه. مقدار روغن از آشپزی به آشپز دیگر خیلی فرق می‌کند.",
+"meals": [
+"main",
+"side"
+]
+},
+{
 "id": "dolmeh-barg",
 "kind": "side",
 "en": "Dolmeh barg (grape leaves stuffed with minced meat, rice and herbs)",
@@ -4843,6 +5050,42 @@
 "note_fa": "تخم‌مرغ و کمی آرد که در کره سرخ و بعد در شیرهٔ زعفرانی خوابانده می‌شود. آن را دسر حساب کنید.",
 "meals": [
 "breakfast",
+"dessert",
+"snack"
+]
+},
+{
+"id": "kachi",
+"kind": "sweet",
+"en": "Kachi (warm saffron and rose-water flour pudding)",
+"da": "Kachi – varm melbudding med safran og rosenvand",
+"fa": "کاچی",
+"n": {
+"kcal": 195,
+"protein": 0.9,
+"carbs": 31.8,
+"fat": 7.6,
+"fibre": 0.2
+},
+"icon": "pudding",
+"kw": "Kachi کاچی kachi kaachi kachee kachy halva pudding saffron pudding flour pudding rose water budding safran rosenvand کاچی کاچی زعفرانی کاچی سنتی persian iransk persisk",
+"portion": {
+"g": 140,
+"en": "1 dessert cup",
+"da": "1 dessertskål"
+},
+"method": "calculated from recipe",
+"note": "Less sure: thickness and butter vary; very buttery kachi can be nearly twice as much. Warm flour pudding with saffron and rose water, classic for new mothers.",
+"microNote": "",
+"sources": [
+"https://www.unicornsinthekitchen.com/wprm_print/kachi-persian-halva-pudding",
+"https://www.beytoote.com/cookery/pastry/directions-cauchy.html",
+"https://www.iranonline.com/iran-hall/recipes/kachee/",
+"https://fdc.nal.usda.gov/"
+],
+"note_da": "Mindre sikkert: tykkelse og smør varierer; meget smørrig kachi kan have næsten dobbelt så mange kalorier. Varm melbudding med safran og rosenvand, klassisk til nybagte mødre.",
+"note_fa": "کمتر مطمئنیم: غلظت و مقدار کره فرق می‌کند؛ کاچیِ خیلی پرکره می‌تواند تقریباً دو برابر کالری داشته باشد. حلوایی رقیق و گرم از آرد با زعفران و گلاب، غذای سنتی زائوها.",
+"meals": [
 "dessert",
 "snack"
 ]

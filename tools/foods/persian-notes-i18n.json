@@ -1022,5 +1022,61 @@
   "fa": {
    "note": "تخم‌مرغ و کمی آرد که در کره سرخ و بعد در شیرهٔ زعفرانی خوابانده می‌شود. آن را دسر حساب کنید."
   }
+ },
+ "morgh-e-torsh": {
+  "da": {
+   "note": "Kylling fra Gilan i en syrlig sauce af stegte krydderurter og valnødder. Valnødderne og stegeolien gør den fed."
+  },
+  "fa": {
+   "note": "مرغ گیلانی در سس ترشی از سبزی سرخ‌شده و گردو. گردو و روغن سرخ‌کردن آن را چرب می‌کند."
+  }
+ },
+ "khoresh-morgh-aloo": {
+  "da": {
+   "note": "Kylling kogt med syrlige blommer i en sødsur sauce. Ret mager til at være en khoresh; registrér risen for sig."
+  },
+  "fa": {
+   "note": "مرغ پخته با آلوی ترش در سسی ملس. برای یک خورش نسبتاً کم‌چرب است؛ برنج را جدا ثبت کنید."
+  }
+ },
+ "khoresh-havij": {
+  "da": {
+   "note": "Mindre sikkert: regnet ud fra én opskrift. Lammegryde med gulerodsstrimler, sødsur; lammebov og olie gør den ret fed."
+  },
+  "fa": {
+   "note": "کمتر مطمئنیم: از یک دستور پخت حساب شده. خورش گوشت با هویج خلالی، ملس؛ گوشت سردست و روغن آن را نسبتاً چرب می‌کنند."
+  }
+ },
+ "dopiazeh-aloo": {
+  "da": {
+   "note": "Kartofler fra Shiraz med masser af stegte løg og gurkemeje. Mængden af olie varierer meget fra kok til kok."
+  },
+  "fa": {
+   "note": "سیب‌زمینی شیرازی با پیاز داغ فراوان و زردچوبه. مقدار روغن از آشپزی به آشپز دیگر خیلی فرق می‌کند."
+  }
+ },
+ "kaleh-joosh": {
+  "da": {
+   "note": "Mindre sikkert: regnet ud fra én opskrift. Suppe af kashk, stegte løg, valnødder og tørret mynte; registrér brødet, du dypper, for sig."
+  },
+  "fa": {
+   "note": "کمتر مطمئنیم: از یک دستور پخت حساب شده. کشک با پیاز داغ، گردو و نعناع خشک؛ نانی را که توی آن تلیت می‌کنید جدا ثبت کنید."
+  }
+ },
+ "kachi": {
+  "da": {
+   "note": "Mindre sikkert: tykkelse og smør varierer; meget smørrig kachi kan have næsten dobbelt så mange kalorier. Varm melbudding med safran og rosenvand, klassisk til nybagte mødre."
+  },
+  "fa": {
+   "note": "کمتر مطمئنیم: غلظت و مقدار کره فرق می‌کند؛ کاچیِ خیلی پرکره می‌تواند تقریباً دو برابر کالری داشته باشد. حلوایی رقیق و گرم از آرد با زعفران و گلاب، غذای سنتی زائوها."
+  }
+ },
+ "ash-e-sholeh-ghalamkar": {
+  "da": {
+   "note": "Mindre sikkert: regnet ud fra én opskrift. Tyk ash fra Mashhad med bønner, linser, ris, byg, lam og krydderurter; registrér kashk på toppen for sig."
+  },
+  "fa": {
+   "note": "کمتر مطمئنیم: از یک دستور پخت حساب شده. آش غلیظ مشهدی با حبوبات، عدس، برنج، جو، گوشت و سبزی؛ کشکِ رویش را جدا ثبت کنید."
+  }
  }
 }
