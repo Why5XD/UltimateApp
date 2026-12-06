@@ -236,6 +236,11 @@ phone's data is tied to the web address and database name, so never rename those
   (kcal from the macro formula, USDA's own kcal is 15-20 % lower), nan-e khamei, khagineh (less sure: syrup amount). Rejected:
   dopiazeh aloo, sambuseh (not tried), pashmak/lavashak (no believable label), ash-e doogh, shishlik (pages blocked). da/fa
   notes in persian-notes-i18n.json; 'ghalieh' is listed under stew in KIND (else 'mahi' put it under kebab).
+  Persian batch 8 (0.20.2, `persian-research-8.json`, 113 dishes): morgh-e torsh, khoresh-e morgh-o aloo, khoresh havij (less
+  sure), dopiazeh aloo, kaleh joosh (less sure), kachi (less sure), ash-e sholeh ghalamkar (less sure). Rejected again: ash-e
+  doogh, kabab bakhtiari, sambuseh, Ahvazi falafel (no recipe with amounts); shishlik / sirabi skipped. STILL TO DO: pashmak,
+  lavashak, sweet ajil, halim bademjan, kaleh pacheh, keshmesh polo, shishlik, kabab bakhtiari, ash-e doogh; micros for
+  batches 6-8.
 - **Bug hunt 0.18.1 (owner: "run through some bugs... make sure everything works"; 3 hunters: Tools / Food+scanner+data /
   Train+Progress+shell; test t45):** Tools: `logBody` really keeps one entry per kind per day; recipes appear in Add food at
   once (customFoodRow pushed into data.foods) + double-tap guard; DOTS prefills only whitelisted barbell lifts (ids in
@@ -370,6 +375,26 @@ phone's data is tied to the web address and database name, so never rename those
   (Danish "Kulhydra|t" was cut); `.seg.wrap2` choice buttons wrap instead of overlapping; `.seg button small` 13.5 px;
   password box styled; Add food button row fits at 320 px. Data: Persian sugar ≤ carbs / satFat ≤ fat (sohan, nabat), new
   everyday portions, English "Hot chocolate / cocoa".
+- **Bug hunt 0.20.2 (owner: "run some bug finders and fix the bugs"; 3 finders: shell+Progress+Settings / Train / Food+data;
+  every bug reproduced, fixed, re-run with their scripts; test t52 en/da/fa):** Backup import counts food / weigh-ins /
+  workouts in the file AND on the phone and shows both in the "Replace everything?" question; a file with none of them is
+  REFUSED while the phone has data (an empty export from a fresh install wiped everything). Language switch reopens Settings
+  after the reload (`sessionStorage.reopen`). Persian `t()`: FSI…PDI (`iso()`) segments are left alone (backup paths were
+  cut up) and a signed() number + unit is wrapped as one ("kg +۱۱٫۴" fixed); arrows in fa.json / target link point left.
+  Text ≥ 13.5 px: Logbook `.lbl small`, `.delta`, check-row / field small, tab names, macro lines, "kcal" after numbers,
+  own-food form; `.btn-pair` backup buttons wrap. Target: burn text names the workout bonus; gap rounded to 10.
+  Train: "Do now" taps locked; "Save as routine" never duplicates (rid checked against existing routines); exercise picker
+  "Show all {n}" (was cut at 80); 1-rep max (`est1rm` in core.js, also Tools) caps reps at 12 (a 30-rep set guessed +100 %);
+  1RM % table steps of 0.5 kg under 40 kg; rest countdown kept in localStorage `lifestyle.rest` {end,total} and resumed after
+  a reload when a workout is running; celebration pop-up ignores background taps for 400 ms; activity minutes ≤ 600; sport
+  grid 3 columns (4 from 480 px), rest row + Next rows wrap. Food: saved-meal + lock per meal id (`mealLock`, the list is
+  redrawn after an add, so the 2nd tap hit a NEW row); search: whole-name bonus (+100), English head word first, Persian
+  dish TYPE words («نان», «کباب») still show Persian breads / kebabs; past-day supplements: habitLog rows keep `p`
+  {id: product key} (set at the first tick of the day) so a later product switch / switching an item off never changes
+  an earlier day (old rows use today's choice); chain names typed in Persian (`FA_CHAIN` in data.js: «بیگ مک», «برگر کینگ»,
+  «مک‌دونالد», «مکس»...); search words: no "bagel" on Spandauer, "ground beef" on minced beef, no "frikadeller" on mince,
+  yatimcheh «سیب‌زمینی» with ZWNJ; amount sheet: only the chip matching the box is "on" (`data-v`), "12abc" / "1e3" refused;
+  dish sheet title follows a rename; recipe builder says when the finished weight can't be used (10-50,000 g).
 - **Bug hunt 0.19.0 (2 hunters):** a tap inside a sheet in its first 350 ms is ignored (capture handler on the sheet wrap:
   the 2nd tap of a double tap logged Recent foods / copied yesterday / switched tool options); own recipes keep `recipe` in
   customFoodRow (½ recipe chips); Vitamins & minerals amounts `.num` (Persian order); food + shop search read Persian digits
@@ -556,7 +581,7 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.20.1)
+## The app (version 0.20.2)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.
