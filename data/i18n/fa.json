@@ -1435,5 +1435,7 @@
  "{food} food entries · {weights} weigh-ins · {workouts} workouts": "{food} مورد غذا · {weights} وزن‌کشی · {workouts} تمرین",
  "This backup is empty (no food, weigh-ins or workouts), so it was not restored. Your data on this phone is untouched.": "این نسخهٔ پشتیبان خالی است (بدون غذا، وزن‌کشی یا تمرین)، پس بازگردانده نشد. اطلاعات شما روی این گوشی دست‌نخورده است.",
  "In the file:": "در فایل:",
- "On this phone now:": "اکنون روی این گوشی:"
+ "On this phone now:": "اکنون روی این گوشی:",
+ "Show all {n}": "نمایش همهٔ {n}",
+ "The finished weight must be a number from 10 to 50,000 g. Until then the raw weight is used.": "وزن غذای آماده باید عددی بین ۱۰ تا ۵۰٬۰۰۰ گرم باشد. تا آن موقع وزن خام حساب می‌شود."
 }

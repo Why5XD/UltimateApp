@@ -3,7 +3,7 @@
 // + the coach's measured burn). Gym: 1-rep max + % table, DOTS strength score, heart-rate zones + VO2max (Cooper test).
 // Food: recipe builder (saved as an own food), protein + water needs, waist-to-height check (+ BMI).
 // Profile (sex, birth year, height) lives in settings.profile; measurements in kv 'bodyLog' [{date, kind, ...}] (in backups).
-import { h, add, db, fmt, num, numK, today, niceDate, dayInText, settings, saveSettings } from './core.js';
+import { h, add, db, fmt, num, numK, today, niceDate, dayInText, settings, saveSettings, oneRm } from './core.js';
 import { header, card, sheet, field, numInput, toast, spark } from './ui.js';
 import { data, searchFoods, foodName, customFoodRow } from './data.js';
 import { suggestIcon } from './scan.js';
@@ -186,8 +186,10 @@ async function metabolismSheet() {
 /* ---------- 1-rep max ---------- */
 const PCT = [[100, 1], [95, 2], [92.5, 3], [90, 4], [87.5, 5], [85, 6], [82.5, 7], [80, 8], [77.5, 9], [75, 10], [70, 12], [65, 15]];
 const r25 = v => Math.round(v / 2.5) * 2.5;
+// plate steps of 2.5 kg for barbell weights; light lifts (dumbbells, < 40 kg) in 0.5 kg steps (12 kg × 10 showed 15 at 100 %)
+const step = (v, one) => (one < 40 ? Math.round(v * 2) / 2 : r25(v));
 // estimated 1-rep max: average of Epley (w·(1 + r/30)) and Brzycki (w·36/(37 − r)); 1 rep = the weight itself
-export const oneRm = (kg, r) => (r === 1 ? kg : (kg * (1 + r / 30) + kg * 36 / (37 - r)) / 2);
+// oneRm moved to core.js in 0.20.2 (Progress uses it too)
 async function bestLifts() {
   const ws = (await db.all('workouts')).filter(w => w.finished), best = new Map();
   for (const w of ws) for (const it of w.items) for (const s of it.sets) if (s.done) {
@@ -209,7 +211,7 @@ async function oneRmSheet() {
       const one = oneRm(kg, r);
       show(out, big(f1(one), 'kg', t('Estimated 1-rep max (average of Epley and Brzycki)')),
         h('table', { class: 'pct' }, h('tr', {}, h('th', {}, '%'), h('th', {}, t('kg')), h('th', {}, t('about this many reps'))),
-          PCT.map(([p, reps]) => h('tr', {}, h('td', { class: 'num' }, fmt(p, 1) + ' %'), h('td', { class: 'num' }, fmt(r25(one * p / 100), 1)), h('td', { class: 'num' }, fmt(reps))))),
+          PCT.map(([p, reps]) => h('tr', {}, h('td', { class: 'num' }, fmt(p, 1) + ' %'), h('td', { class: 'num' }, fmt(step(one * p / 100, one), 1)), h('td', { class: 'num' }, fmt(reps))))),
         h('p', { class: 'muted small' }, t('Weights rounded to 2.5 kg. Strength training: 80–90 % for 3–6 reps. Muscle growth: 65–80 % for 8–12 reps.')));
     };
     kgIn.addEventListener('input', calc); rIn.addEventListener('input', calc);
@@ -352,8 +354,11 @@ async function recipeSheet() {
       list.replaceChildren(...items.map((x, i) => h('div', { class: 'row' }, h('div', { class: 'grow' }, h('div', { class: 'nm' }, foodName(x.f)), h('div', { class: 'muted small' }, t('{g} g · {kcal} kcal', { g: fmt(x.g), kcal: fmt(Math.round((x.f.n.kcal || 0) * x.g / 100)) }))),
         h('button', { class: 'round small', 'aria-label': t('Remove {name}', { name: foodName(x.f) }), onclick: () => { if (Date.now() < rmLock) return; rmLock = Date.now() + 400; items.splice(i, 1); draw(); } }, '✕')))); // a double tap must not remove the next row too
       const { raw, tot } = totals(), ck = n(cooked, 10, 50000) || raw;
+      // 0.20.2: a typed finished weight that can't be used is said out loud (it was silently ignored)
+      const badCk = String(cooked.value).trim() !== '' && !n(cooked, 10, 50000);
       if (!items.length) return out.replaceChildren(h('p', { class: 'muted small' }, t('Add every ingredient with its RAW weight (before cooking). Then weigh the finished pot without the pot: water that cooks away or soaks in changes the weight, and that is what makes the per-100-g numbers right.')));
       out.replaceChildren(h('div', { class: 'preview five' }, ...[['kcal', t('kcal')], ['protein', t('Protein')], ['carbs', t('Carbs')], ['fat', t('Fat')], ['fibre', t('Fibre')]].map(([k, l]) => h('div', {}, h('b', {}, tot[k] == null ? '–' : fmt(tot[k] / ck * 100, k === 'kcal' ? 0 : 1)), h('small', {}, l)))),
+        ...(badCk ? [h('p', { class: 'warnline' }, t('The finished weight must be a number from 10 to 50,000 g. Until then the raw weight is used.'))] : []), // replaceChildren would print "null"
         h('p', { class: 'muted small' }, t('Per 100 g of the finished food. Whole recipe: {kcal} kcal, {g} g ({raw} g raw).', { kcal: fmt(Math.round(tot.kcal || 0)), g: fmt(ck), raw: fmt(raw) })),
         h('button', { class: 'btn primary block', onclick: async () => {
           if (saving) return;

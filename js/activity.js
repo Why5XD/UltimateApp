@@ -101,7 +101,7 @@ export async function activitySheet(done) {
       if (!sport) return;
       const m = Math.round(num(mins.value)), kcal = burned(sport.levels[level].met, kg, m);
       go.replaceChildren(t('🔥 Add {kcal} kcal burned', { kcal }));
-      go.disabled = m <= 0;
+      go.disabled = m <= 0 || m > 600; // the same limit as saving (0.20.2: 6,311 kcal showed as a live button)
       est.textContent = t('You can eat {kcal} kcal more that day (half of what you burn, because estimates often run high).', { kcal: bonusOf(kcal) }) + ' ' +
         (known ? t('Based on your weight, {kg} kg.', { kg: fmt(kg, 1) }) : t('Add a weigh-in on Progress for a better estimate.'));
     };
@@ -157,7 +157,8 @@ export function celebrate(a) { // a: { kcal, bonus, date, sport (icon id), label
       h('div', { class: 'bonus' }, a.date === today() ? t('+{kcal} kcal added to today\'s food budget', { kcal: a.bonus })
         : t('+{kcal} kcal added to {day}\'s food budget', { kcal: a.bonus, day: dayInText(a.date) })),
       h('button', { class: 'btn block', onclick: close }, t('Nice!'))));
-  wrap.addEventListener('click', e => { if (e.target === wrap) close(); });
+  const opened = Date.now(); // the 2nd tap of a double tap on "Add" must not close it straight away (0.20.2)
+  wrap.addEventListener('click', e => { if (e.target === wrap && Date.now() - opened > 400) close(); });
   document.getElementById('sheets').append(wrap);
   // count up
   const t0 = performance.now(), dur = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 900;

@@ -82,18 +82,17 @@ const MULTIS = Object.keys(PILLS).filter(k => PILLS[k].kind === 'multi');
 const READY = Object.keys(PILLS).filter(k => PILLS[k].kind === 'other');
 // The Vitamins item counts as Spektro unless another multivitamin (or "nothing") was picked in the setup sheet;
 // items added from "Ready-made supplements" carry their product in `contents`.
-export const pillOf = hb => {
-  if (!hb) return null;
-  if (hb.id === 'vitamins') return PILLS[hb.contents === undefined ? 'spektro' : hb.contents] || null;
-  return hb.contents ? PILLS[hb.contents] || null : null;
-};
+const pillKey = hb => (!hb ? undefined : hb.id === 'vitamins' ? (hb.contents === undefined ? 'spektro' : hb.contents) : hb.contents || undefined);
+export const pillOf = hb => (pillKey(hb) ? PILLS[pillKey(hb)] || null : null);
 // Supplements taken on a day, as nutrient totals: { n: {vitC: 90...}, extra: [[label, amount, unit, ref]], taken: [{name, count, dose}] }
 // (the same extra from two products, e.g. biotin, is one line)
 export async function pillsOn(date) {
-  const c = await habitDay(date), out = { n: {}, extra: [], taken: [] }, ex = new Map();
+  // 0.20.2: the product ticked that day is kept in the day's row (`p`), so picking another multivitamin today doesn't
+  // change what an earlier day got (older rows without it use today's choice)
+  const row = await db.get('habitLog', date), c = (row && row.c) || {}, was = (row && row.p) || {}, out = { n: {}, extra: [], taken: [] }, ex = new Map();
   for (const hb of allHabits()) {
-    const pill = pillOf(hb), k = c[hb.id] || 0;
-    if (!pill || !hb.on || k <= 0) continue;
+    const pill = hb.id in was ? PILLS[was[hb.id]] || null : pillOf(hb), k = c[hb.id] || 0;
+    if (!pill || k <= 0) continue; // 0.20.2: a past day keeps what was ticked then, even when the item is switched off now
     out.taken.push({ name: iso(pill.name), short: iso(t(pill.short || pill.name)), count: k, dose: t(pill.dose) }); // translated for showing (the data stays English)
     for (const [key, v] of Object.entries(pill.n)) out.n[key] = (out.n[key] || 0) + v * k;
     for (const [label, v, unit, ref] of pill.extra) {
@@ -136,7 +135,12 @@ function change(date, id, decide) {
     const r = (await db.get('habitLog', date)) || { date, c: {} };
     const before = r.c[id] || 0;
     const after = Math.max(0, Math.min(99, Math.round(decide(before))));
-    if (after !== before) { r.c[id] = after; await db.put('habitLog', r); pushWidgets(); }
+    if (after !== before) {
+      r.c[id] = after;
+      const pk = pillKey(allHabits().find(x => x.id === id)); // which product was taken (see pillsOn)
+      if (pk && (before === 0 || !(r.p && id in r.p))) r.p = { ...(r.p || {}), [id]: pk };
+      await db.put('habitLog', r); pushWidgets();
+    }
     return { before, after };
   });
   queue = run.catch(() => {});

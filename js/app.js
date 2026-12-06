@@ -93,12 +93,18 @@ darkQuery && darkQuery.addEventListener && darkQuery.addEventListener('change', 
 
 /* ---------- Rest timer ---------- */
 let restEnd = 0, restTotal = 0, restTick;
-export function startRest(seconds) {
-  restTotal = seconds; restEnd = Date.now() + seconds * 1000;
+// 0.20.2: the countdown survives a reload (Android often reloads the app in the background mid-rest)
+const keepRest = () => { try { if (restEnd) localStorage.setItem('lifestyle.rest', JSON.stringify({ end: restEnd, total: restTotal })); else localStorage.removeItem('lifestyle.rest'); } catch {} };
+export function startRest(seconds, end) {
+  restTotal = seconds; restEnd = end || Date.now() + seconds * 1000; keepRest();
   clearInterval(restTick); restTick = setInterval(drawRest, 250); drawRest();
 }
+function resumeRest() {
+  let r = null; try { r = JSON.parse(localStorage.getItem('lifestyle.rest') || 'null'); } catch {}
+  if (r && r.end > Date.now() && r.total > 0) startRest(r.total, r.end); else { restEnd = 0; keepRest(); }
+}
 function stopRest() {
-  clearInterval(restTick); restEnd = 0;
+  clearInterval(restTick); restEnd = 0; keepRest();
   $('#rest').replaceChildren(); $('#rest').classList.remove('on');
   const slot = $('#rest-slot'); if (slot) slot.replaceChildren();
   const r = $('#running .rest-left'); if (r) r.textContent = '';
@@ -117,7 +123,7 @@ function drawRest() {
       box = h('div', { class: 'restbox' },
         h('div', { class: 'rest-bar' }, h('i')),
         h('div', { class: 'rest-row' }, h('span', {}, t('Rest')), h('b', { class: 'rest-time' }),
-          h('button', { class: 'chip', onclick: () => { restEnd += 15000; restTotal += 15; drawRest(); } }, t('+15 s')),
+          h('button', { class: 'chip', onclick: () => { restEnd += 15000; restTotal += 15; keepRest(); drawRest(); } }, t('+15 s')),
           h('button', { class: 'chip', onclick: stopRest }, t('Skip'))));
       slot.replaceChildren(box);
     }
@@ -188,6 +194,7 @@ async function boot() {
   $('#boot').remove();
   await syncWidgetTaps().catch(() => {}); // glasses / supplements ticked off on the home-screen widget
   await refresh();
+  if ((await db.all('workouts')).some(w => !w.finished)) resumeRest(); else keepRest(); // restEnd is 0 here: clears a stale one
   registerSW();
   const updated = settings.onboarded && settings.seenVersion !== APP_VERSION;
   if (!settings.onboarded) { await onboarding(); await refresh(); }

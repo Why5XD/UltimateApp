@@ -200,6 +200,12 @@ async function loadLangData() {
   if (code === 'fa') {
     const names = await getJson('data/i18n/foods-fa.json', {});
     for (const f of data.foods) { const n = names[f.key]; if (n && !f.fa) { f.fa = n; f.s += ' | ' + normDigits(n).toLowerCase(); } /* «۱٫۵٪» is found by 1.5 and ۱٫۵ */ }
+    // 0.20.2: chain names typed the Persian way («بیگ مک», «برگر کینگ») find the chain items (their Persian names keep "Big Mac")
+    for (const f of data.foods) {
+      if (!f.takeaway) continue;
+      const en = f.en.toLowerCase(), add = FA_CHAIN.filter(([k]) => (k === 'max' ? f.key.startsWith('tk:max-') : en.includes(k))).map(x => x[1]).join(' ');
+      if (add) { f.s += ' | ' + add; f.kw = (f.kw || '') + ' ' + add; f.w = null; }
+    }
   }
 }
 // One language for everything (0.17.0, owner: no separate food-names setting): Danish → Danish names, Persian → Persian names
@@ -222,6 +228,8 @@ export const portionLabel = f => (!f.portion ? '' : f.perPortion ? portionText(f
 // and foods whose name starts with the search word come first.
 const stem = w => (w.length > 5 && w.endsWith('oes') ? w.slice(0, -2) : w.length > 3 && w.endsWith('s') ? w.slice(0, -1) : w); // potatoes → potato
 // ZWNJ (Persian half-space) joins one word: «سیب‌زمینی» (potato) is one word, not «سیب» (apple) + «زمینی»
+const FA_CHAIN = [['mcdonald', 'مک‌دونالد مک‌دونالدز مکدونالد'], ['big mac', 'بیگ‌مک بیگ مک'], ['mcchicken', 'مک‌چیکن مک چیکن'], ['mcnugget', 'ناگت'],
+  ['filet-o-fish', 'فیله فیش'], ['mcwrap', 'مک‌رپ رپ'], ['burger king', 'برگرکینگ برگر کینگ'], ['whopper', 'واپر ووپر'], ['max', 'مکس']];
 const wordsOf = s => s.toLowerCase().replace(/\u200c/g, '').split(/[^\p{L}\p{N}%]+/u).filter(Boolean).map(stem);
 // everydayOnly: search only the short everyday list (and the user's own foods).
 export function searchFoods(q, limit = 60, everydayOnly = false, list = null) {
@@ -249,10 +257,15 @@ export function searchFoods(q, limit = 60, everydayOnly = false, list = null) {
       if (nice) {
         // the thing itself, not an ingredient: English puts it last ("Semi-skimmed milk"),
         // Danish first or at the end of a compound ("Mælk", "Letmælk")
-        const enHead = f.w[0].filter(w => /[a-zæøå]/.test(w)).pop(), daHead = f.w[1][0] || '';
+        // (the head word comes from the name before any "(…)": "Dopiazeh aloo (… with fried onions)" is not an onion; 0.20.2)
+        if (!f.head) f.head = wordsOf((f.niceEn || '').split('(')[0]).filter(w => /[a-zæøå]/.test(w)).pop() || '';
+        const enHead = f.head, daHead = f.w[1][0] || '';
         // Persian names start with the thing itself («سیب سبز»)
         const enFirst = /,/.test(f.niceEn || '') ? f.w[0][0] : ''; // "Rice, cooked" / "Potatoes, boiled": the food comes first
-        if (enHead === t || enFirst === t || daHead === t || f.faw[0] === t) score += 60;
+        // a Persian DISH named after its first ingredient («شیر برنج», «ماست و موسیر», «مرغ ترش») is not that food (0.20.2)
+        const faFirst = f.faw[0] === t && !(f.persian && f.faw.length > 1 && !['bread', 'kebab'].includes(f.kind)); // «نان بربری», «کباب کوبیده»: the dish type
+        if (enFirst === t) score += 70; // "Rice, cooked" before "Pudding rice"
+        else if (enHead === t || daHead === t || faFirst) score += 60;
         else if (t.length > 2 && daHead.endsWith(t) && daHead.length - t.length >= 3) score += 45;
         if (f.w[0].includes(t) || f.w[1].includes(t) || f.faw.includes(t)) score += 20;
         // the extra search words say what the food is, so they count a lot
@@ -263,6 +276,9 @@ export function searchFoods(q, limit = 60, everydayOnly = false, list = null) {
     });
     if (!ok) continue;
     if (joined && f.faw[0] === joined) score += 160; // worth as much as both words matching exactly in the name
+    // 0.20.2: the search is the food's whole name ("tomato" → Tomato, «بادمجان» → eggplant, "butter" → Butter, not Peanut butter)
+    const qn = stems.join(' '), nameW = (f.nameW ||= [wordsOf((f.niceEn || f.en || '').split('(')[0]), wordsOf((f.niceDa || f.da || '').split('(')[0]), wordsOf((f.fa || '').split(/[(،,]/)[0])].map(ws => ws.join(' ')));
+    if (nameW.includes(qn)) score += 100;
     if (!nice && /\braw\b|\brå\b|average values/.test(f.s)) score += 8;
     if (f.custom) score += 30;
     if (f.everyday) score += 25;

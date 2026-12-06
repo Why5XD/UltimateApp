@@ -1435,5 +1435,7 @@
  "{food} food entries · {weights} weigh-ins · {workouts} workouts": "{food} madvarer · {weights} vejninger · {workouts} træningspas",
  "This backup is empty (no food, weigh-ins or workouts), so it was not restored. Your data on this phone is untouched.": "Denne sikkerhedskopi er tom (ingen mad, vejninger eller træning), så den blev ikke gendannet. Dine data på telefonen er uberørte.",
  "In the file:": "I filen:",
- "On this phone now:": "På telefonen nu:"
+ "On this phone now:": "På telefonen nu:",
+ "Show all {n}": "Vis alle {n}",
+ "The finished weight must be a number from 10 to 50,000 g. Until then the raw weight is used.": "Den færdige vægt skal være et tal fra 10 til 50.000 g. Indtil da bruges den rå vægt."
 }

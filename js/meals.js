@@ -57,10 +57,12 @@ export function saveMealSheet(list, meal) {
   });
 }
 // One row per saved meal: tap the name to see it (add / delete), the round + adds it to the meal right away.
+// 0.20.2: the list is redrawn after an add, so the 2nd tap of a double tap hit a NEW row's + and logged the meal twice:
+// the lock lives outside the row, per saved meal
+const mealLock = new Map();
 export function savedMealRow(m, getDate, getMeal, after) {
-  let added = false;
   const plus = h('button', { class: 'addq', 'aria-label': t('Add {name}', { name: m.name }), onclick: async e => {
-    e.stopPropagation(); if (added) return; added = true; plus.classList.add('added'); plus.textContent = '✓';
+    e.stopPropagation(); if (Date.now() - (mealLock.get(m.id) || 0) < 1200) return; mealLock.set(m.id, Date.now()); plus.classList.add('added'); plus.textContent = '✓';
     const ids = await copyEntries(m.items, getDate(), getMeal());
     after && after(); undoToast(t('Added "{name}" to {meal}', { name: m.name, meal: tl(getMeal()) }), ids); refresh();
   } }, '+');
