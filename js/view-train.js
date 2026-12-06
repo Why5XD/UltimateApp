@@ -230,10 +230,10 @@ function activeView(root, w) {
   const nextIdx = openIdx(w).filter(i => i !== w.cur);
   if (nextIdx.length) add(root, card(t('Next'), null, nextIdx.map(i => {
     const it = w.items[i], ex = exOf(it);
-    return h('div', { class: 'row' },
+    return h('div', { class: 'row next-row' },
       h('button', { class: 'thumb-btn', 'aria-label': t('How to do {name}', { name: ex.name }), onclick: () => exerciseSheet(ex) }, thumb(ex)),
       h('button', { class: 'grow left', onclick: () => exMenu(w, i) }, h('div', { class: 'nm' }, ex.name), h('div', { class: 'muted small' }, planLine(it))),
-      h('button', { class: 'btn ghost small-btn', onclick: async () => { w.cur = i; await save(w); refresh(); window.scrollTo(0, 0); } }, t('Do now')));
+      h('button', { class: 'btn ghost small-btn', onclick: async () => { if (Date.now() < tapLock) return; tapLock = Date.now() + 450; w.cur = i; await save(w); refresh(); window.scrollTo(0, 0); } }, t('Do now')));
   })));
   const doneIdx = w.items.map((it, i) => i).filter(i => !w.items[i].sets.some(s => !s.done) && w.items[i].sets.length);
   if (doneIdx.length) add(root, card(t('Done'), null, doneIdx.map(i => {
@@ -261,7 +261,7 @@ function exMenu(w, i) {
     add(b, h('p', { class: 'muted' }, planLine(it)),
       h('div', { class: 'setpills' }, it.sets.map((x, k) => h('button', { class: 'setpill' + (x.done ? ' d' : ''), onclick: () => { close(); setSheet(w, it, k); } }, h('b', {}, setText(x)), h('span', {}, x.done ? t('set {n} ✓', { n: k + 1 }) : t('set {n}', { n: k + 1 }))))),
       act(t('How to do it · muscles · animation'), () => exerciseSheet(ex)),
-      i !== w.cur && it.sets.some(s => !s.done) ? act(t('Do this exercise now'), async () => { w.cur = i; await save(w); refresh(); }) : null,
+      i !== w.cur && it.sets.some(s => !s.done) ? act(t('Do this exercise now'), async () => { tapLock = Date.now() + 450; w.cur = i; await save(w); refresh(); }) : null,
       act(t('+ Add a set'), async () => { const l = it.sets[it.sets.length - 1] || { w: '', r: '' }; const p = planOf(l); it.sets.push({ w: l.w, r: l.r, pw: p.w, pr: p.r, done: false }); await save(w); refresh(); }),
       it.sets.length > 1 ? act(t('− Remove the last set'), async () => { const l = it.sets[it.sets.length - 1]; if (l.done && !(await confirmBox(t('Set {n} is already done ({set}). Remove it?', { n: it.sets.length, set: setText(l) }), t('Remove')))) return; it.sets.pop(); await save(w); refresh(); }) : null,
       act(t('Remove from this workout'), async () => { if (await confirmBox(t('Remove {name} from this workout?', { name: ex.name }), t('Remove'))) { w.items.splice(i, 1); w.cur = undefined; await save(w); refresh(); } }, 'danger-text'));
@@ -332,7 +332,7 @@ function workoutSheet(w, closeList) {
           const name = wName(w), exIds = w.items.map(i => i.exId), all = await db.all('routines');
           if (all.some(r => r.name === name && r.exIds.join() === exIds.join())) { close(); toast(t('"{name}" is already one of your routines.', { name })); return; }
           const rid = await db.put('routines', { name, exIds });
-          if (w.rid == null) await save({ ...w, rid }); // keep a workout that already belongs to a routine with that routine
+          if (w.rid == null || !all.some(r => r.id === w.rid)) await save({ ...w, rid }); // keep a workout that belongs to an EXISTING routine with it (a deleted one's workout moves to the new routine, 0.20.2)
           close(); toast(t('Saved as a routine.')); refresh(); } }, t('Save as routine')),
         h('button', { class: 'btn danger', onclick: async () => {
           if (!(await confirmBox(t('Delete this workout? This cannot be undone.')))) return;
@@ -369,16 +369,18 @@ export function pickExercise(onPick, { browse = false } = {}) {
     const q = h('input', { type: 'search', placeholder: t('Search {n} exercises', { n: data.exercises.filter(e => !e.hidden).length }), autocomplete: 'off' });
     const chipRow = (items, get, set) => { const row = h('div', { class: 'chips scroll' }); const d = () => row.replaceChildren(...items.map(v => h('button', { class: 'chip' + (get() === v ? ' on' : ''), onclick: () => { set(v); d(); draw(); } }, t(v)))); d(); return row; }; // v (English) filters; only the shown text is translated
     const list = h('div', { class: 'results' });
+    let all = false; // 0.20.2: the list stopped at 80 without saying so ("All": 80 of 823) → "Show all N" button
     const draw = () => {
-      const res = searchExercises(q.value.trim(), part, equip);
+      const found = searchExercises(q.value.trim(), part, equip, Infinity), res = all ? found : found.slice(0, 80);
       list.replaceChildren(...(res.length ? res.map(ex => h('div', { class: 'row' },
         h('button', { class: 'ex-open', onclick: () => { if (browse) exerciseSheet(ex, draw); else { close(); onPick(ex); } } }, thumb(ex), h('div', { class: 'grow' }, h('div', { class: 'nm' }, ex.name), h('div', { class: 'muted small' }, `${muscles(ex)} · ${t(ex.equipment)}`))),
         browse ? null : h('button', { class: 'round small', 'aria-label': t('How to do {name}', { name: ex.name }), onclick: () => exerciseSheet(ex, draw) }, 'i')))
         : [h('p', { class: 'muted' }, t('No exercise matches.'))]),
+        ...(found.length > res.length ? [h('button', { class: 'btn ghost block', onclick: () => { all = true; draw(); } }, t('Show all {n}', { n: fmt(found.length) }))] : []),
         h('button', { class: 'btn ghost block', onclick: () => customExSheet(q.value.trim(), ex => { if (browse) draw(); else { close(); onPick(ex); } }) }, t('+ Create my own exercise')));
     };
-    q.addEventListener('input', draw);
-    add(b, q, chipRow(['All', ...Object.keys(BODY_PARTS)], () => part, v => part = v), chipRow(['All', 'Barbell', 'Dumbbell', 'Cable', 'Machine', 'Bodyweight', 'Kettlebell', 'Bands'], () => equip, v => equip = v), list);
+    q.addEventListener('input', () => { all = false; draw(); });
+    add(b, q, chipRow(['All', ...Object.keys(BODY_PARTS)], () => part, v => { part = v; all = false; }), chipRow(['All', 'Barbell', 'Dumbbell', 'Cable', 'Machine', 'Bodyweight', 'Kettlebell', 'Bands'], () => equip, v => { equip = v; all = false; }), list);
     draw();
   }, { full: true });
 }

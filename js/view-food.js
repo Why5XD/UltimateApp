@@ -8,7 +8,7 @@ import { dayBonus, loadSportIcons, sportIcon, activityLabel } from './activity.j
 import { habitsCard, pillsOn, pillOf, activeHabits } from './habits.js';
 import { wName } from './view-train.js';
 import { quickAddSheet, mealOn, copyEntries, undoToast, savedMeals, saveMealSheet, savedMealRow } from './meals.js';
-import { t, tn, tl, lang, sep } from './i18n.js';
+import { t, tn, tl, lang, sep, normDigits } from './i18n.js';
 
 const MEALS = ['Breakfast', 'Lunch', 'Dinner', 'Snacks'];
 // EU reference daily intakes for adults
@@ -104,7 +104,7 @@ function dishSheet(g, meal, date) {
   sheet(g.name, (b, close) => {
     let busy = false;
     const nm = h('input', { type: 'text', value: g.name, maxLength: 60, 'aria-label': t('Name of the dish') });
-    nm.addEventListener('change', async () => { const v = nm.value.trim(); if (!v) return; for (const e of g.parts) { e.dishName = v; await db.put('foodLog', e); } g.name = v; toast(t('Name saved')); refresh(); });
+    nm.addEventListener('change', async () => { const v = nm.value.trim(); if (!v) return; for (const e of g.parts) { e.dishName = v; await db.put('foodLog', e); } g.name = v; const tag = b.closest('.sheet')?.querySelector('.sheet-head .tag'); if (tag) tag.textContent = v; toast(t('Name saved')); refresh(); }); // 0.20.2: the title follows
     const once = fn => async () => { if (busy) return; busy = true; try { await fn(); } finally { busy = false; } };
     add(b,
       h('div', { class: 'preview five' }, ...[['kcal', t('kcal')], ['protein', t('Protein')], ['carbs', t('Carbs')], ['fat', t('Fat')], ['fibre', t('Fibre')]].map(([k, l]) => h('div', {}, h('b', {}, tot[k] == null ? '–' : fmt(tot[k], k === 'fibre' ? 1 : 0)), h('small', {}, k === 'kcal' ? l : l + ' (' + t('g') + ')')))),
@@ -326,8 +326,12 @@ function amountSheet({ food, entry, meal, date, grams, after, redraw }) {
     const start = entry ? entry.grams : grams || (f.portion ? f.portion.g : 100);
     const g = numInput(pp ? String(Math.round(start / 100 * 100) / 100) : start); // plain number: fmt() is for showing only
     const out = h('div', { class: 'preview five' });
+    // 0.20.2: only the chip that matches the amount in the box is highlighted (all of them were "on")
+    const chip = (v, label) => h('button', { class: 'chip', 'data-v': v, onclick: () => { g.value = v; upd(); } }, label);
     const upd = () => {
-      const k = Math.max(0, pp ? num(g.value) : numK(g.value)) / (pp ? 1 : 100);
+      const cur = pp ? num(g.value) : numK(g.value);
+      for (const c of b.querySelectorAll('.chip[data-v]')) c.classList.toggle('on', Number(c.dataset.v) === cur);
+      const k = Math.max(0, cur) / (pp ? 1 : 100);
       out.replaceChildren(...[['kcal', t('kcal'), ''], ['protein', t('Protein'), t('g')], ['carbs', t('Carbs'), t('g')], ['fat', t('Fat'), t('g')], ['fibre', t('Fibre'), t('g')]].map(([key, label, u]) => h('div', {}, h('b', {}, per[key] == null ? '–' : fmt(per[key] * k, key === 'kcal' ? 0 : 1) + u), h('span', {}, label))));
     };
     g.addEventListener('input', upd);
@@ -335,7 +339,8 @@ function amountSheet({ food, entry, meal, date, grams, after, redraw }) {
     const save = async () => {
       if (busy) return;
       const v = pp ? num(g.value) : numK(g.value); // grams: "1,200" / "1.200" = 1200 g, not 1.2
-      if (pp ? !(v >= 0.25 && v <= 20) : !(v >= 1 && v <= 5000)) return toast(pp ? t('Enter between ¼ and 20 portions.') : t('Enter an amount between 1 and 5000 g.'), 'warn');
+      const typo = !/^\s*\d+([.,' ]\d+)*\s*$/.test(normDigits(g.value)); // 0.20.2: "12abc" / "1e3" were taken as 12 / 1000 g
+      if (typo || (pp ? !(v >= 0.25 && v <= 20) : !(v >= 1 && v <= 5000))) return toast(pp ? t('Enter between ¼ and 20 portions.') : t('Enter an amount between 1 and 5000 g.'), 'warn');
       const grams = pp ? Math.round(v * 100) : v;
       busy = true;
       if (entry) await db.put('foodLog', { ...entry, grams });
@@ -347,10 +352,10 @@ function amountSheet({ food, entry, meal, date, grams, after, redraw }) {
         // shop products come from volunteers: if the label says something else, save a corrected copy (found first next time)
         f.shop && !entry ? h('button', { class: 'link small', onclick: () => { close(); const back = row => { redraw && redraw(); if (row) amountSheet({ food: row, meal, date, after, redraw }); }; const mine = findByBarcode(f.barcode); if (mine) return editOwnFood(mine, back); /* already corrected once: change that copy */ foodForm({ start: { name: f.en, brand: f.brand, per100g: { ...f.n }, pack: f.pack, portion: f.portion }, barcode: f.barcode, note: t('Fix any number that differs from the label (per 100 g), then save. Next time this barcode is scanned, your version is used.') }, back); } }, t('Numbers wrong? Save my own copy ›')) : null)),
       field(pp ? t('Amount (portions)') : t('Amount (grams)'), g),
-      pp ? h('div', { class: 'chips' }, [[0.5, t('½ portion')], [1, portionText(f.portion) || t('1 portion')], [1.5, t('1½ portions')], [2, t('2 portions')], [3, t('3 portions')]].map(([v, l]) => h('button', { class: 'chip' + (v === start / 100 ? ' on' : ''), onclick: () => { g.value = v; upd(); } }, l))) :
-      h('div', { class: 'chips' }, f.portion && f.portion.g ? h('button', { class: 'chip on', onclick: () => { g.value = f.portion.g; upd(); } }, portionLabel(f)) : null,
-        f.pack ? (f.recipe ? [[0.5, t('½ recipe')], [1, t('Whole recipe')]] : [[0.5, t('½ package')], [1, t('1 package')]]).map(([k, label]) => h('button', { class: 'chip on', onclick: () => { g.value = Math.round(f.pack * k); upd(); } }, t('{label} ({n} g)', { label, n: fmt(f.pack * k) }))) : null,
-        [50, 100, 150, 200, 250, 500].map(v => h('button', { class: 'chip', onclick: () => { g.value = v; upd(); } }, t('{n} g', { n: v })))),
+      pp ? h('div', { class: 'chips' }, [[0.5, t('½ portion')], [1, portionText(f.portion) || t('1 portion')], [1.5, t('1½ portions')], [2, t('2 portions')], [3, t('3 portions')]].map(([v, l]) => chip(v, l))) :
+      h('div', { class: 'chips' }, f.portion && f.portion.g ? chip(f.portion.g, portionLabel(f)) : null,
+        f.pack ? (f.recipe ? [[0.5, t('½ recipe')], [1, t('Whole recipe')]] : [[0.5, t('½ package')], [1, t('1 package')]]).map(([k, label]) => chip(Math.round(f.pack * k), t('{label} ({n} g)', { label, n: fmt(f.pack * k) }))) : null,
+        [50, 100, 150, 200, 250, 500].map(v => chip(v, t('{n} g', { n: v })))),
       out,
       f.custom && !entry ? h('button', { class: 'link', onclick: () => { close(); editOwnFood(f, row => { redraw && redraw(); if (row) amountSheet({ food: row, meal, date, grams: numK(g.value), after, redraw }); }); } }, t('Edit this food (name, icon, numbers, barcode) ›')) : null,
       h('div', { class: 'row gap' },

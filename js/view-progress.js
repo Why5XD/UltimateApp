@@ -9,7 +9,7 @@ import { exerciseSheet, wName } from './view-train.js';
 import { habitsMini } from './habits.js';
 import { coachCard, weeklyReportCard, trendSeries, forecastLine, coachSettings } from './coach.js';
 import { targetLine } from './target.js';
-import { t, tn, locale } from './i18n.js';
+import { t, tn, locale, rtl } from './i18n.js';
 
 // This week, Monday to Sunday (owner, 0.9.2: Monday always on the left; the week fills up day by day).
 const thisWeek = () => { const td = today(), mon = addDays(td, -((parseIso(td).getDay() + 6) % 7)); return [0, 1, 2, 3, 4, 5, 6].map(i => addDays(mon, i)); };
@@ -48,7 +48,7 @@ export async function progressView(root) {
     h('div', { class: 'row gap' },
       h('button', { class: 'btn soft grow', onclick: () => weighSheet() }, weights.some(w => w.date === td) ? t('Update today') : t('+ Weigh in')),
       weights.length ? h('button', { class: 'btn ghost', onclick: () => weightList() }, t('History')) : null),
-    h('button', { class: 'link small target-link', onclick: () => import('./target.js').then(m => m.targetSheet()) }, targetLine() ? '🎯 ' + targetLine() + ' ›' : t('🎯 Set a target weight ›'))));
+    h('button', { class: 'link small target-link', onclick: () => import('./target.js').then(m => m.targetSheet()) }, targetLine() ? '🎯 ' + targetLine() + (rtl() ? ' ‹' : ' ›') : t('🎯 Set a target weight ›'))));
 
   // ----- water & supplements (small version; full version on Food)
   const hm = await habitsMini();

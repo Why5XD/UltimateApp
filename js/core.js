@@ -1,6 +1,6 @@
 // Shared helpers: DOM, dates, local database, settings, nutrition and training maths.
 import { locale, normDigits, t as tr } from './i18n.js';
-export const APP_VERSION = '0.20.1';
+export const APP_VERSION = '0.20.2';
 // Must match DRAW_VERSION in sw.js: bump both when exercise drawing files change (new cache = phones re-download them).
 export const DRAW_VERSION = '3';
 
@@ -187,9 +187,14 @@ export function sumNutrients(entries) {
 }
 
 /* ---------- Training maths ---------- */
-export const est1rm = (w, r) => (r > 0 && w > 0 ? w * (1 + r / 30) : 0);
+// 1-rep max: average of Epley and Brzycki (the same as Tools → 1RM); 1 rep = the weight itself. Above 12 reps the formulas
+// overshoot (60 kg × 20 counted as a 100 kg max), so such sets count as 12 reps (0.20.2: Progress used Epley only)
+export const oneRm = (kg, r) => (r === 1 ? kg : (kg * (1 + r / 30) + kg * 36 / (37 - r)) / 2);
+export const est1rm = (w, r) => (r > 0 && w > 0 ? oneRm(w, Math.min(Math.round(r), 12)) : 0);
 // Ranks sets: weighted sets by estimated 1-rep max; bodyweight sets (0 kg) by reps, always below weighted ones.
-export const setScore = s => { const w = num(s.w), r = num(s.r); return w > 0 ? est1rm(w, r) : r / 1000; };
+// ranking a set ("new best"): the 1-rep max guess (reps capped at 12), and past 12 reps more reps at the same weight still
+// count as better (60 kg × 18 beats 60 kg × 15; 0.20.2 cap made them equal) without changing any shown number
+export const setScore = s => { const w = num(s.w), r = num(s.r); return w > 0 ? est1rm(w, r) + Math.max(0, Math.round(r) - 12) * 1e-3 : r / 1000; };
 export function workoutVolume(w) {
   let v = 0, sets = 0;
   for (const it of w.items) for (const s of it.sets) if (s.done) { v += num(s.w) * num(s.r); sets++; }

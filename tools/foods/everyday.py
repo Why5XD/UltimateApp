@@ -136,12 +136,12 @@ FOODS = [
     (1176, 'Honning', 'Honey', 'spread', P('1 tsk', '1 tsp', 10), ''),
 
     # ---- meat & chicken
-    (1611, 'Hakket oksekød 5-10 %', 'Minced beef 5-10%', 'meat', PORTION(125), 'hakkekød oksekød fars mince'),
-    (1739, 'Hakket oksekød 8-12 %', 'Minced beef 8-12%', 'meat', PORTION(125), 'hakkekød oksekød fars mince'),
-    (1067, 'Hakket oksekød 15-20 %', 'Minced beef 15-20%', 'meat', PORTION(125), 'hakkekød oksekød fars mince'),
+    (1611, 'Hakket oksekød 5-10 %', 'Minced beef 5-10%', 'meat', PORTION(125), 'hakkekød oksekød fars mince ground beef'),
+    (1739, 'Hakket oksekød 8-12 %', 'Minced beef 8-12%', 'meat', PORTION(125), 'hakkekød oksekød fars mince ground beef'),
+    (1067, 'Hakket oksekød 15-20 %', 'Minced beef 15-20%', 'meat', PORTION(125), 'hakkekød oksekød fars mince ground beef'),
     (1612, 'Hakket svinekød 10-15 %', 'Minced pork 10-15%', 'meat', PORTION(125), 'hakkekød grisekød fars mince'),
     (1076, 'Hakket svinekød 15-20 %', 'Minced pork 15-20%', 'meat', PORTION(125), 'hakkekød grisekød fars mince'),
-    (1070, 'Hakket kalv & flæsk', 'Minced veal & pork', 'meat', PORTION(125), 'hakkekød frikadeller fars'),
+    (1070, 'Hakket kalv & flæsk', 'Minced veal & pork', 'meat', PORTION(125), 'hakkekød fars'),
     (795, 'Kyllingekød uden skind', 'Chicken meat, no skin', 'meat', P('1 bryst', '1 breast', 150), 'kyllingebryst kyllingefilet kylling chicken breast fillet'),
     (907, 'Kyllingebryst med skind', 'Chicken breast with skin', 'meat', P('1 bryst', '1 breast', 170), 'kylling chicken'),
     (886, 'Kyllingelår med skind', 'Chicken thigh with skin', 'meat', None, 'kylling chicken'),
