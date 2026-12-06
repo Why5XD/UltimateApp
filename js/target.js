@@ -126,7 +126,9 @@ export async function targetSheet() {
       const r = plan({ nowKg: now, targetKg: tgt, pace, burn, pf: p, adaptive: adapt });
       cur = { r, now, tgt, p, burn, adapt };
       const burnText = burn.measured ? t('You burn about {kcal} kcal a day (measured by your coach from your food log and weight).', { kcal: fmt(r10(burn.kcal)) })
-        : t('You burn about {kcal} kcal a day (worked out from your age, height, weight and activity).', { kcal: fmt(r10(burn.kcal)) });
+        : t('You burn about {kcal} kcal a day (worked out from your age, height, weight and activity).', { kcal: fmt(r10(burn.kcal)) })
+        // 0.20.2: say why the gap is not burn − goal (the coach's workout bonus is already added on workout days)
+        + (burn.bonus ? ' ' + t('Workouts add about {bonus} a day to your budget already, so that is taken off.', { bonus: fmt(Math.round(burn.bonus)) }) : '');
       if (r.keep) {
         out.replaceChildren(h('div', { class: 'tool-big' }, h('b', { class: 'num' }, fmt(r.kcal)), h('span', {}, ' ' + t('kcal a day')), h('small', {}, t('to stay at {kg} kg', { kg: fmt(tgt, 1) }))), h('p', { class: 'muted small' }, burnText));
         return;
@@ -134,7 +136,7 @@ export async function targetSheet() {
       const weeks = Number.isFinite(r.days) ? Math.max(1, Math.round(r.days / 7)) : 0;
       out.replaceChildren(...[
         h('div', { class: 'tool-big' }, h('b', { class: 'num' }, fmt(r.kcal)), h('span', {}, ' ' + t('kcal a day')),
-          h('small', {}, r.gap < 0 ? t('{n} kcal under what you burn', { n: fmt(-r.gap) }) : t('{n} kcal over what you burn', { n: fmt(r.gap) }))),
+          h('small', {}, r.gap < 0 ? t('{n} kcal under what you burn', { n: fmt(r10(-r.gap)) }) : t('{n} kcal over what you burn', { n: fmt(r10(r.gap)) }))),
         r.date ? h('p', { class: 'lead' }, t('🎯 {kg} kg around {date} (about {weeks} weeks).', { kg: fmt(tgt, 1), date: longDay(r.date), weeks: fmt(weeks) }))
           : h('p', { class: 'lead warn-text' }, r.gap < 0 ? t('With the same calories every day you would level off around {kg} kg. Switch on "Lower my calories as my weight goes down" to get all the way.', { kg: fmt(r.levelOff, 1) })
             : t('With the same calories every day you would level off around {kg} kg. Pick a faster pace, or raise your goal when you get close.', { kg: fmt(r.levelOff, 1) })),

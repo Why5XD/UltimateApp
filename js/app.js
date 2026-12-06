@@ -195,6 +195,9 @@ async function boot() {
   if (updated) toast(t('LifeStyle updated to version {v} ✓', { v: APP_VERSION }));
   const act = actionFromHash();
   if (act) await runAction(act);
+  // 0.20.2: a language change reloads the page; come back to Settings instead of Progress
+  let back = null; try { back = sessionStorage.getItem('reopen'); sessionStorage.removeItem('reopen'); } catch {}
+  if (back === 'settings' && !act) openSettings();
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   setTimeout(warmDrawings, 4000);
   setTimeout(() => autoBackup().catch(() => {}), 6000); // Android app 1.6+: weekly backup file, quietly

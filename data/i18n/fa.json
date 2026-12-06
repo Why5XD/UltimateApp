@@ -1407,8 +1407,8 @@
  "{name}, {dose} each time. Every one you tick off is added to the day's Vitamins & minerals on Food.": "{name}، هر بار {dose}. هر بار که تیک بزنید، به «ویتامین‌ها و مواد معدنی» آن روز در صفحه‌ی غذا اضافه می‌شود.",
  "{n} kcal over what you burn": "{n} kcal بیشتر از آنچه می‌سوزانید",
  "{n} kcal under what you burn": "{n} kcal کمتر از آنچه می‌سوزانید",
- "🎯 Set a target weight ›": "🎯 وزن هدف را تعیین کنید ›",
- "🎯 Target weight: how much to eat ›": "🎯 وزن هدف: چقدر بخورید ›",
+ "🎯 Set a target weight ›": "🎯 وزن هدف را تعیین کنید ‹",
+ "🎯 Target weight: how much to eat ›": "🎯 وزن هدف: چقدر بخورید ‹",
  "🎯 {kg} kg around {date} (about {weeks} weeks).": "🎯 {kg} kg حدود {date} (حدود {weeks} هفته).",
  "Indoor climbing": "سنگ‌نوردی سالن",
  "Outdoor climbing": "سنگ‌نوردی در طبیعت",
@@ -1431,5 +1431,9 @@
  "1 bowl (about 1 large beet)": "۱ کاسه (حدود ۱ لبوی بزرگ)",
  "1 bowl (beans out of the pods)": "۱ کاسه (باقالی بدون پوست غلاف)",
  "1 cream puff": "۱ عدد نان خامه‌ای",
- "1 serving (half a pan)": "۱ وعده (نصف تابه)"
+ "1 serving (half a pan)": "۱ وعده (نصف تابه)",
+ "{food} food entries · {weights} weigh-ins · {workouts} workouts": "{food} مورد غذا · {weights} وزن‌کشی · {workouts} تمرین",
+ "This backup is empty (no food, weigh-ins or workouts), so it was not restored. Your data on this phone is untouched.": "این نسخهٔ پشتیبان خالی است (بدون غذا، وزن‌کشی یا تمرین)، پس بازگردانده نشد. اطلاعات شما روی این گوشی دست‌نخورده است.",
+ "In the file:": "در فایل:",
+ "On this phone now:": "اکنون روی این گوشی:"
 }

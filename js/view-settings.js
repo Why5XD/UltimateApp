@@ -7,7 +7,7 @@ import { refresh, closeSettings, applyTheme } from './app.js';
 import { onboarding } from './view-progress.js';
 import { native, saveFile, nativeVersion, NATIVE_LATEST, APK_URL, canAutoBackup, lastAutoBackup, autoBackup } from './native.js';
 import { habitsSheet, activeHabits, habitName } from './habits.js';
-import { t, setLang, LANGS, sep } from './i18n.js';
+import { t, setLang, LANGS, sep, iso } from './i18n.js';
 import { hasAiKey, setAiKey, aiKeySheet, usageThisMonth } from './ai.js';
 
 export async function settingsView(root) {
@@ -22,13 +22,22 @@ export async function settingsView(root) {
     try {
       let obj; try { obj = JSON.parse(await f.text()); } catch { obj = null; }
       if (!obj || !BACKUP_APPS.includes(obj.app) || !obj.stores) throw new Error(t('This is not a LifeStyle backup file.'));
-      if (!(await confirmBox(t('Replace everything in the app with this backup? Current data on this phone is overwritten.'), t('Restore')))) return;
+      // 0.20.2: say what is in the file and on the phone; a file with nothing in it is never restored over real data
+      // (an export from a fresh install, e.g. the Android app's own empty database, wiped everything)
+      const MAIN = ['foodLog', 'weights', 'workouts', 'activities', 'habitLog'];
+      const inFile = s => (Array.isArray(obj.stores && obj.stores[s]) ? obj.stores[s].length : 0);
+      const onPhone = {}; for (const s of MAIN) onPhone[s] = (await db.all(s)).length;
+      const line = c => t('{food} food entries · {weights} weigh-ins · {workouts} workouts', { food: fmt(c.foodLog), weights: fmt(c.weights), workouts: fmt(c.workouts) });
+      const fileC = Object.fromEntries(MAIN.map(s => [s, inFile(s)]));
+      if (MAIN.every(s => !fileC[s]) && MAIN.some(s => onPhone[s])) return toast(t('This backup is empty (no food, weigh-ins or workouts), so it was not restored. Your data on this phone is untouched.'), 'warn');
+      if (!(await confirmBox([t('Replace everything in the app with this backup? Current data on this phone is overwritten.'), h('br'), h('br'),
+        h('b', {}, t('In the file:')), ' ', line(fileC), h('br'), h('b', {}, t('On this phone now:')), ' ', line(onPhone)], t('Restore')))) return;
       await db.importAll(obj); location.reload();
     } catch (err) { toast(err.message || t('Could not read that file.'), 'warn'); }
   } });
   // App language (0.16.0): the three names are written in their own language, never translated
   const uiSeg = h('div', { class: 'seg', role: 'group', 'aria-label': t('Language') }, LANGS.map(([code, label]) => h('button', { class: settings.ui === code ? 'on' : '', 'aria-pressed': settings.ui === code ? 'true' : 'false', lang: code,
-    onclick: async () => { if (settings.ui === code) return; await saveSettings({ ui: code, lang: code === 'da' ? 'da' : 'en' }); location.reload(); } }, label))); // reload: every list (foods, exercises) in the new language
+    onclick: async () => { if (settings.ui === code) return; await saveSettings({ ui: code, lang: code === 'da' ? 'da' : 'en' }); try { sessionStorage.setItem('reopen', 'settings'); } catch {} location.reload(); } }, label))); // reload: every list (foods, exercises) in the new language
   const pick = (key, v, label) => h('button', { class: settings[key] === v ? 'on' : '', 'aria-pressed': settings[key] === v ? 'true' : 'false', onclick: async () => { await saveSettings({ [key]: v }); applyTheme(); refresh(); } }, label);
 
   add(root,
@@ -54,7 +63,7 @@ export async function settingsView(root) {
       h('label', { class: 'check-row' }, rare, h('span', {}, t('Also show unusual foods (offal, game, baby food…)')))),
     card(t('Your data'), null,
       h('p', { class: 'muted' }, t('Everything you log is stored only on this phone. App updates never touch it. Save a backup file now and then in case the phone is lost or the browser data is cleared.')),
-      h('div', { class: 'row gap' },
+      h('div', { class: 'row gap btn-pair' },
         h('button', { class: 'btn primary grow', onclick: exportBackup }, t('Export backup')),
         h('button', { class: 'btn ghost grow', onclick: () => file.click() }, t('Import backup'))), file,
       autoBackupBlock(),
@@ -86,10 +95,10 @@ function autoBackupBlock() {
     const sw = h('input', { type: 'checkbox', checked: on, 'aria-label': t('Automatic weekly backup'), onchange: async e => { await saveSettings({ autoBackup: e.target.checked }); draw(); } });
     box.replaceChildren(
       h('label', { class: 'check-row' }, sw, h('span', {}, h('b', {}, t('Automatic weekly backup')), h('br'), h('small', { class: 'muted' }, t('Saved to Downloads/LifeStyle when you open the app. The last 4 are kept.')))),
-      h('p', { class: 'muted small' }, last ? t('Last automatic backup: {date} · {where}', { date: niceDate(last.date), where: last.where }) : on ? t('No automatic backup yet: the first one is saved within a minute of opening the app.') : t('Automatic backup is off.')),
+      h('p', { class: 'muted small' }, last ? t('Last automatic backup: {date} · {where}', { date: niceDate(last.date), where: iso(last.where) }) : on ? t('No automatic backup yet: the first one is saved within a minute of opening the app.') : t('Automatic backup is off.')),
       h('button', { class: 'link', onclick: async () => {
         const r = await autoBackup(true);
-        toast(r && r.ok ? t('Backup saved to {where}', { where: r.where }) : t('Could not save the backup.'), r && r.ok ? '' : 'warn'); draw();
+        toast(r && r.ok ? t('Backup saved to {where}', { where: iso(r.where) }) : t('Could not save the backup.'), r && r.ok ? '' : 'warn'); draw();
       } }, t('Back up now ›')));
   };
   draw();
@@ -101,7 +110,7 @@ async function exportBackup() {
   const name = `lifestyle-backup-${today()}.json`;
   const saved = saveFile(name, json); // Android app: straight into Downloads
   if (saved !== null) {
-    if (saved) { await db.setKv('lastBackup', today()); toast(t('Backup saved to {where}', { where: saved })); } else toast(t('Could not save the backup.'), 'warn');
+    if (saved) { await db.setKv('lastBackup', today()); toast(t('Backup saved to {where}', { where: iso(saved) })); } else toast(t('Could not save the backup.'), 'warn');
     return;
   }
   const blob = new Blob([json], { type: 'application/json' });
@@ -109,7 +118,7 @@ async function exportBackup() {
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   await db.setKv('lastBackup', today());
-  toast(t('Backup saved to Downloads as {name}', { name }));
+  toast(t('Backup saved to Downloads as {name}', { name: iso(name) }));
 }
 
 async function checkUpdate() {

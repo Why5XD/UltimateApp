@@ -1431,5 +1431,9 @@
  "1 bowl (about 1 large beet)": "1 skål (ca. 1 stor rødbede)",
  "1 bowl (beans out of the pods)": "1 skål (bønner uden bælg)",
  "1 cream puff": "1 vandbakkelse",
- "1 serving (half a pan)": "1 portion (en halv pande)"
+ "1 serving (half a pan)": "1 portion (en halv pande)",
+ "{food} food entries · {weights} weigh-ins · {workouts} workouts": "{food} madvarer · {weights} vejninger · {workouts} træningspas",
+ "This backup is empty (no food, weigh-ins or workouts), so it was not restored. Your data on this phone is untouched.": "Denne sikkerhedskopi er tom (ingen mad, vejninger eller træning), så den blev ikke gendannet. Dine data på telefonen er uberørte.",
+ "In the file:": "I filen:",
+ "On this phone now:": "På telefonen nu:"
 }
