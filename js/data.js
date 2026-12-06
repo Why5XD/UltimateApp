@@ -261,7 +261,8 @@ export function searchFoods(q, limit = 60, everydayOnly = false, list = null) {
         if (!f.head) f.head = wordsOf((f.niceEn || '').split('(')[0]).filter(w => /[a-zæøå]/.test(w)).pop() || '';
         const enHead = f.head, daHead = f.w[1][0] || '';
         // Persian names start with the thing itself («سیب سبز»)
-        const enFirst = /,/.test(f.niceEn || '') ? f.w[0][0] : ''; // "Rice, cooked" / "Potatoes, boiled": the food comes first
+        // "Rice, cooked" / "Potatoes, boiled": the food comes first (only when the comma follows 1-2 words: not "Shawarma plate with fries, salad…")
+        const enFirst = /^[^,(]+,/.test(f.niceEn || '') && wordsOf(f.niceEn.split(',')[0]).length <= 2 ? f.w[0][0] : '';
         // a Persian DISH named after its first ingredient («شیر برنج», «ماست و موسیر», «مرغ ترش») is not that food (0.20.2)
         const faFirst = f.faw[0] === t && !(f.persian && f.faw.length > 1 && !['bread', 'kebab'].includes(f.kind)); // «نان بربری», «کباب کوبیده»: the dish type
         if (enFirst === t) score += 70; // "Rice, cooked" before "Pudding rice"
