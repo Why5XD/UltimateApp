@@ -2,7 +2,7 @@
 import { autoBackup } from './native.js';
 import { setLang, t, tn, locale } from './i18n.js';
 import { h, $, db, today, loadSettings, saveSettings, settings, APP_VERSION } from './core.js';
-import { loadData, warmDrawings } from './data.js';
+import { loadData, warmDrawings, upgradeChainRows } from './data.js';
 import { toast, closeAllSheets, backable } from './ui.js';
 import { progressView, onboarding, weighSheet } from './view-progress.js';
 import { foodView, openAddFood, openScan, relogSheet } from './view-food.js';
@@ -192,6 +192,7 @@ async function boot() {
     return;
   }
   $('#boot').remove();
+  await upgradeChainRows().catch(e => console.warn('chain fix', e)); // 0.21.0: old McDonald's / Burger King rows get their full numbers once
   await syncWidgetTaps().catch(() => {}); // glasses / supplements ticked off on the home-screen widget
   await refresh();
   if ((await db.all('workouts')).some(w => !w.finished)) resumeRest(); else keepRest(); // restEnd is 0 here: clears a stale one

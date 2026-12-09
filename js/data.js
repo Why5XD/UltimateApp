@@ -75,12 +75,16 @@ export async function loadData() {
   // per "portion": values are for ONE portion (chains that publish no weight); the amount is counted in portions.
   if (takeaway.items.length && !data.categories.some(c => c.key === 'takeaway')) data.categories.splice(0, 0, { key: 'takeaway', da: 'Takeaway & fastfood', en: 'Takeaway & fast food' });
   for (const t of takeaway.items) {
-    const kw = [t.place, 'takeaway fastfood fast food'].filter(Boolean).join(' ');
-    const f = { key: 'tk:' + t.id, en: t.en, da: t.da, niceEn: t.en, niceDa: t.da, group: 'Takeaway', common: true, everyday: true, takeaway: true,
+    const kw = [t.place, t.kw, 'takeaway fastfood fast food'].filter(Boolean).join(' ');
+    // 0.21.0 chain items (tools/foods/chains-dk.json): full numbers per portion, `how` = where they come from (sources sheet),
+    // `section` = heading in Browse, `oldG` = the weight an item had while it was counted in grams (old diary rows),
+    // `old` = no longer sold (kept so old diary rows still find it; only found by searching)
+    const f = { key: 'tk:' + t.id, en: t.en, da: t.da, niceEn: t.en, niceDa: t.da, group: 'Takeaway', common: true, everyday: !t.old, takeaway: true,
       cat: 'takeaway', brand: t.brand || '', place: t.place, n: t.n, perPortion: t.per === 'portion', measured: t.confidence === 'measured',
       portion: t.per === 'portion' ? { da: t.portion.da, en: t.portion.en, g: 100 } : t.portion, kw, rank: data.everyday.length,
+      chain: !!t.how, how: t.how || '', icon: t.icon || '', country: t.country || '', sources: t.sources || [], section: t.section || '', weight: t.weight || 0, microFrom: t.microFrom || [], oldG: t.oldG || 0,
       s: (t.en + ' | ' + t.da + ' | ' + kw).toLowerCase() };
-    data.foods.push(f); data.foodByKey.set(f.key, f); data.everyday.push(f);
+    data.foods.push(f); data.foodByKey.set(f.key, f); if (!t.old) data.everyday.push(f);
   }
   // Persian dishes (owner, 0.12.0): own tab in Add food + a Browse category. Per 100 g as eaten, typical portion.
   if (persian.items.length && !data.categories.some(c => c.key === 'persian')) data.categories.splice(1, 0, { key: 'persian', da: 'Persisk mad', en: 'Persian food' });
@@ -218,7 +222,45 @@ export const entryName = e => { if (e.foodKey === 'q:quick' && QUICK_NAMES.inclu
 // Second line under a name: nothing (the whole app is in one language now)
 export const foodAlt = () => '';
 // The exact food in the Danish food database, shown so it is clear where the numbers come from.
-export const fridaName = f => (f.custom ? t('Your own food') : f.persian ? (f.method === 'calculated from recipe' ? t('Persian dish · calculated from a traditional recipe') : t('Persian dish · from published nutrition data')) : f.coffee ? t('Café recipe, checked against Starbucks and Coffee#1 nutrition sheets') : f.shop ? t('Open Food Facts (check against the label)') : f.takeaway ? (f.brand ? t('{brand} (official values)', { brand: f.brand }) : t('DTU, weighed Danish takeaway (2024)')) : lang() === 'da' ? f.da : lang() === 'fa' ? f.fa || f.en : f.en);
+export const fridaName = f => (f.custom ? t('Your own food') : f.persian ? (f.method === 'calculated from recipe' ? t('Persian dish · calculated from a traditional recipe') : t('Persian dish · from published nutrition data')) : f.coffee ? t('Café recipe, checked against Starbucks and Coffee#1 nutrition sheets') : f.shop ? t('Open Food Facts (check against the label)') : f.takeaway ? (f.chain ? chainSource(f) : f.brand ? t('{brand} (official values)', { brand: f.brand }) : t('DTU, weighed Danish takeaway (2024)')) : lang() === 'da' ? f.da : lang() === 'fa' ? f.fa || f.en : f.en);
+// Chain items (0.21.0): where the numbers come from, short ("Data:" line) and long (sources sheet). Country names are
+// English keys translated at display (tools/i18n/dynamic.json).
+const chainSource = f => (/^dk/.test(f.how) ? t('{brand} Denmark (official values)', { brand: f.brand }) : f.how === 'official' ? t('{brand} {country} (official values)', { brand: f.brand, country: t(f.country) }) : t('{brand} (estimate)', { brand: f.brand }));
+export const chainNote = f => {
+  const v = { brand: f.brand, country: t(f.country || '') };
+  return f.how === 'dk-menu' ? t('Numbers from {brand} Denmark. Its website shows them for whole menus, so this is the menu minus medium fries and a sugar-free drink.', v)
+    : f.how === 'dk-meal' ? t('Numbers from {brand} Denmark for the whole menu: the burger, medium fries and a sugar-free drink. With a normal soft drink, add the drink separately.', v)
+    : f.how === 'dk-size' ? t('Worked out from the numbers {brand} Denmark gives for the other sizes of this item.', v)
+    : f.how === 'dk' ? t('Numbers from {brand} Denmark.', v)
+    : f.how === 'official' ? t('Official {brand} numbers from {country} for the same product; no Danish numbers could be read for it.', v)
+    : t('An estimate: no official numbers could be read for this item, so they come from nutrition sites and similar products.');
+};
+// 0.21.0 (owner: "it only added the kcals, no vitamins, no proteins"): McDonald's and Burger King items had only kcal, and a
+// diary row / saved meal keeps its OWN copy of the numbers. Once (kv 'chainFix'), every kcal-only copy of a chain item gets
+// the item's full numbers; items that were counted in grams before (McFeast, small/large fries, McFlurry) are now counted in
+// portions, so their grams become portions (254 g of McFeast = 1 portion). Runs again after an older backup is restored
+// (its kv has no 'chainFix'). Only when the chain items were loaded (offline first start: try again next time).
+const CHAIN_FIX = 1;
+export async function upgradeChainRows() {
+  if (!data.foods.some(f => f.chain) || (await db.kv('chainFix', 0)) >= CHAIN_FIX) return 0;
+  const fix = e => {
+    const f = e && e.foodKey && data.foodByKey.get(e.foodKey);
+    if (!f || !f.chain || !e.n || e.n.protein != null || f.n.protein == null) return null; // full copies stay as they are
+    const out = { ...e, n: { ...f.n } };
+    if (f.perPortion && e.unit !== 'portion') { out.grams = Math.max(1, Math.round(e.grams / (f.oldG || 100) * 100)); out.unit = 'portion'; }
+    return out;
+  };
+  let n = 0;
+  for (const e of await db.all('foodLog')) { const x = fix(e); if (x) { await db.put('foodLog', x); n++; } }
+  const meals = await db.kv('savedMeals', []);
+  if (Array.isArray(meals)) {
+    let changed = false;
+    const next = meals.map(m => (m && Array.isArray(m.items) ? { ...m, items: m.items.map(it => { const x = fix(it); if (x) changed = true; return x || it; }) } : m));
+    if (changed) await db.setKv('savedMeals', next);
+  }
+  await db.setKv('chainFix', CHAIN_FIX);
+  return n;
+}
 // Amount as people say it: "1.5 portions" for per-portion foods (grams = portions × 100), else grams.
 export const amountText = (f, grams) => (f && f.unit === 'quick' ? t('quick add') : f && (f.perPortion || f.unit === 'portion') ? tn(grams === 100 ? 1 : 2, '{n} portion', '{n} portions', { n: fmt(grams / 100, 1) }) : t('{n} g', { n: fmt(grams) }));
 export const portionText = p => (!p ? '' : lang() === 'da' ? p.da || p.en : t(p.en)); // Persian: data/i18n/fa.json has the portion words

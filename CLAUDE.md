@@ -390,8 +390,9 @@ phone's data is tied to the web address and database name, so never rename those
   grid 3 columns (4 from 480 px), rest row + Next rows wrap. Food: saved-meal + lock per meal id (`mealLock`, the list is
   redrawn after an add, so the 2nd tap hit a NEW row); search: whole-name bonus (+100), English head word first, Persian
   dish TYPE words («نان», «کباب») still show Persian breads / kebabs; past-day supplements: habitLog rows keep `p`
-  {id: product key} (set at the first tick of the day) so a later product switch / switching an item off never changes
-  an earlier day (old rows use today's choice); chain names typed in Persian (`FA_CHAIN` in data.js: «بیگ مک», «برگر کینگ»,
+  {id: product key} (stamped at every tick TODAY and when the product is changed in the setup sheet, `stampToday`), so a
+  later product switch / switching an item off never changes an earlier day, while today always follows the current
+  setting (rows without `p` use today's choice); chain names typed in Persian (`FA_CHAIN` in data.js: «بیگ مک», «برگر کینگ»,
   «مک‌دونالد», «مکس»...); search words: no "bagel" on Spandauer, "ground beef" on minced beef, no "frikadeller" on mince,
   yatimcheh «سیب‌زمینی» with ZWNJ; amount sheet: only the chip matching the box is "on" (`data-v`), "12abc" / "1e3" refused;
   dish sheet title follows a rename; recipe builder says when the finished weight can't be used (10-50,000 g).
