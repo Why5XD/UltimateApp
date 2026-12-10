@@ -1456,5 +1456,16 @@
  "Numbers from {brand} Denmark for the whole menu: the burger, medium fries and a sugar-free drink. With a normal soft drink, add the drink separately.": "Tal fra {brand} Danmark for hele menuen: burgeren, mellem pommes frites og en sukkerfri drik. Med en almindelig sodavand skal du tilføje drikken for sig.",
  "Worked out from the numbers {brand} Denmark gives for the other sizes of this item.": "Regnet ud fra de tal, {brand} Danmark giver for de andre størrelser af denne vare.",
  "Numbers from {brand} Denmark.": "Tal fra {brand} Danmark.",
- "Official {brand} numbers from {country} for the same product; no Danish numbers could be read for it.": "Officielle {brand}-tal fra {country} for samme produkt; der kunne ikke findes danske tal for det."
+ "Official {brand} numbers from {country} for the same product; no Danish numbers could be read for it.": "Officielle {brand}-tal fra {country} for samme produkt; der kunne ikke findes danske tal for det.",
+ "1 medium portion": "1 mellem portion",
+ "4 pieces": "4 stk.",
+ "9 pieces": "9 stk.",
+ "20 pieces": "20 stk.",
+ "1 dip": "1 dip",
+ "1 small cup": "1 lille",
+ "1 medium cup": "1 mellem",
+ "1 large cup": "1 stor",
+ "Sweden": "Sverige",
+ "Norway": "Norge",
+ "Denmark": "Danmark"
 }

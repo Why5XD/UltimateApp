@@ -271,7 +271,7 @@ export const portionLabel = f => (!f.portion ? '' : f.perPortion ? portionText(f
 const stem = w => (w.length > 5 && w.endsWith('oes') ? w.slice(0, -2) : w.length > 3 && w.endsWith('s') ? w.slice(0, -1) : w); // potatoes → potato
 // ZWNJ (Persian half-space) joins one word: «سیب‌زمینی» (potato) is one word, not «سیب» (apple) + «زمینی»
 const FA_CHAIN = [['mcdonald', 'مک‌دونالد مک‌دونالدز مکدونالد'], ['big mac', 'بیگ‌مک بیگ مک'], ['mcchicken', 'مک‌چیکن مک چیکن'], ['mcnugget', 'ناگت'],
-  ['filet-o-fish', 'فیله فیش'], ['mcwrap', 'مک‌رپ رپ'], ['burger king', 'برگرکینگ برگر کینگ'], ['whopper', 'واپر ووپر'], ['max', 'مکس']];
+  ['filet-o-fish', 'فیله فیش'], ['mcwrap', 'مک‌رپ رپ'], ['burger king', 'برگرکینگ برگر کینگ'], ['whopper', 'واپر ووپر'], ['max', 'مکس'], ['mcflurry', 'مک‌فلوری'], ['quarter pounder', 'کوارتر پوندر']];
 const wordsOf = s => s.toLowerCase().replace(/\u200c/g, '').split(/[^\p{L}\p{N}%]+/u).filter(Boolean).map(stem);
 // everydayOnly: search only the short everyday list (and the user's own foods).
 export function searchFoods(q, limit = 60, everydayOnly = false, list = null) {

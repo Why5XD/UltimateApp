@@ -1456,5 +1456,16 @@
  "Numbers from {brand} Denmark for the whole menu: the burger, medium fries and a sugar-free drink. With a normal soft drink, add the drink separately.": "عددها از {brand} دانمارک برای کل منو است: برگر، سیب‌زمینی سرخ‌کردهٔ متوسط و یک نوشیدنی بدون قند. اگر نوشابهٔ معمولی گرفتید، نوشیدنی را جداگانه اضافه کنید.",
  "Worked out from the numbers {brand} Denmark gives for the other sizes of this item.": "از عددهایی که {brand} دانمارک برای اندازه‌های دیگر همین مورد می‌دهد حساب شده است.",
  "Numbers from {brand} Denmark.": "عددها از {brand} دانمارک است.",
- "Official {brand} numbers from {country} for the same product; no Danish numbers could be read for it.": "عددهای رسمی {brand} در {country} برای همین محصول؛ عدد دانمارکی برایش پیدا نشد."
+ "Official {brand} numbers from {country} for the same product; no Danish numbers could be read for it.": "عددهای رسمی {brand} در {country} برای همین محصول؛ عدد دانمارکی برایش پیدا نشد.",
+ "1 medium portion": "۱ پرس متوسط",
+ "4 pieces": "۴ تکه",
+ "9 pieces": "۹ تکه",
+ "20 pieces": "۲۰ تکه",
+ "1 dip": "۱ سس",
+ "1 small cup": "۱ لیوان کوچک",
+ "1 medium cup": "۱ لیوان متوسط",
+ "1 large cup": "۱ لیوان بزرگ",
+ "Sweden": "سوئد",
+ "Norway": "نروژ",
+ "Denmark": "دانمارک"
 }

@@ -1,0 +1,2605 @@
+{
+ "items": [
+  {
+   "id": "mcdonald-s-big-mac",
+   "brand": "McDonald's",
+   "section": "burger",
+   "en": "McDonald's Big Mac",
+   "da": "McDonald's Big Mac",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "n": {
+    "kcal": 548,
+    "protein": 27.3,
+    "carbs": 43.4,
+    "sugar": 8.8,
+    "fat": 29.7,
+    "satFat": 10.8,
+    "fibre": 4.1,
+    "salt": 2.35
+   },
+   "weight": 0,
+   "how": "dk-menu",
+   "country": "",
+   "sources": [
+    "https://www.mcdonalds.com/dk/da-dk/meal/big-mac-menu.html",
+    "https://menupedia.se/mcdonalds-meny/"
+   ],
+   "like": [
+    [
+     1616,
+     1
+    ]
+   ],
+   "kw": "bigmac big mac",
+   "icon": "burger"
+  },
+  {
+   "id": "mcdonald-s-quarter-pounder",
+   "brand": "McDonald's",
+   "section": "burger",
+   "en": "McDonald's Quarter Pounder",
+   "da": "McDonald's Quarter Pounder",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "n": {
+    "kcal": 548,
+    "protein": 31.5,
+    "carbs": 37.9,
+    "sugar": 9.5,
+    "fat": 30.4,
+    "satFat": 14.8,
+    "fibre": 3.1,
+    "salt": 2.41
+   },
+   "weight": 0,
+   "how": "dk-menu",
+   "country": "",
+   "sources": [
+    "https://www.mcdonalds.com/dk/da-dk/meal/quarter-pounder-menu.html",
+    "https://menupedia.se/mcdonalds-meny/"
+   ],
+   "like": [
+    [
+     1619,
+     1
+    ]
+   ],
+   "kw": "qp quarterpounder quarter pounder cheese",
+   "icon": "burger"
+  },
+  {
+   "id": "mcdonald-s-mcfeast",
+   "brand": "McDonald's",
+   "section": "burger",
+   "en": "McDonald's McFeast",
+   "da": "McDonald's McFeast",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "n": {
+    "kcal": 545,
+    "protein": 29.3,
+    "carbs": 38.7,
+    "sugar": 10.2,
+    "fat": 30.6,
+    "satFat": 12.7,
+    "fibre": 3.6,
+    "salt": 2.27
+   },
+   "weight": 0,
+   "how": "dk-menu",
+   "country": "",
+   "sources": [
+    "https://www.mcdonalds.com/dk/da-dk/meal/mcfeast-menu.html",
+    "https://menupedia.se/mcdonalds-meny/"
+   ],
+   "like": [
+    [
+     1616,
+     1
+    ]
+   ],
+   "kw": "mcfeast mc feast",
+   "icon": "burger",
+   "oldG": 254
+  },
+  {
+   "id": "mcdonald-s-mcbacon",
+   "brand": "McDonald's",
+   "section": "burger",
+   "en": "McDonald's McBacon",
+   "da": "McDonald's McBacon",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "n": {
+    "kcal": 475,
+    "protein": 27.7,
+    "carbs": 36.2,
+    "sugar": 8.0,
+    "fat": 24.8,
+    "satFat": 10.9,
+    "fibre": 3.1,
+    "salt": 2.15
+   },
+   "weight": 0,
+   "how": "dk-menu",
+   "country": "",
+   "sources": [
+    "https://www.mcdonalds.com/dk/da-dk/meal/mcbacon-menu.html",
+    "https://menupedia.se/mcdonalds-meny/"
+   ],
+   "like": [
+    [
+     1620,
+     1
+    ]
+   ],
+   "kw": "mcbacon mc bacon",
+   "icon": "burger"
+  },
+  {
+   "id": "mcdonald-s-big-tasty-bacon",
+   "brand": "McDonald's",
+   "section": "burger",
+   "en": "McDonald's Big Tasty Bacon",
+   "da": "McDonald's Big Tasty Bacon",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "n": {
+    "kcal": 724,
+    "protein": 37.1,
+    "carbs": 37.9,
+    "sugar": 9.1,
+    "fat": 47.3,
+    "satFat": 17.8,
+    "fibre": 3.5,
+    "salt": 2.94
+   },
+   "weight": 0,
+   "how": "dk-menu",
+   "country": "",
+   "sources": [
+    "https://www.mcdonalds.com/dk/da-dk/meal/big-tasty-bacon-menu.html",
+    "https://menupedia.se/mcdonalds-meny/"
+   ],
+   "like": [
+    [
+     1620,
+     1
+    ]
+   ],
+   "kw": "big tasty bacon bigtasty",
+   "icon": "burger"
+  },
+  {
+   "id": "mcdonald-s-cheeseburger",
+   "brand": "McDonald's",
+   "section": "burger",
+   "en": "McDonald's Cheeseburger",
+   "da": "McDonald's Cheeseburger",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "n": {
+    "kcal": 304,
+    "protein": 16.0,
+    "carbs": 30.0,
+    "sugar": 6.8,
+    "fat": 14,
+    "satFat": 6.4,
+    "fibre": 2.4,
+    "salt": 1.55
+   },
+   "weight": 0,
+   "how": "dk-menu",
+   "country": "",
+   "sources": [
+    "https://www.mcdonalds.com/dk/da-dk/meal/1-cheeseburger-menu.html",
+    "https://menupedia.se/mcdonalds-meny/"
+   ],
+   "like": [
+    [
+     1619,
+     1
+    ]
+   ],
+   "kw": "cheese burger ostburger",
+   "icon": "burger"
+  },
+  {
+   "id": "mcdonald-s-homestyle-hot-chipotle",
+   "brand": "McDonald's",
+   "section": "burger",
+   "en": "McDonald's Homestyle Hot Chipotle",
+   "da": "McDonald's Homestyle Hot Chipotle",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "n": {
+    "kcal": 625,
+    "protein": 31.3,
+    "carbs": 40.9,
+    "sugar": 10.2,
+    "fat": 37.9,
+    "satFat": 14.0,
+    "fibre": 2.0,
+    "salt": 1.87
+   },
+   "weight": 0,
+   "how": "dk-menu",
+   "country": "",
+   "sources": [
+    "https://www.mcdonalds.com/dk/da-dk/meal/homestyle-hot-chipotle-menu.html",
+    "https://menupedia.se/mcdonalds-meny/"
+   ],
+   "like": [
+    [
+     1620,
+     1
+    ]
+   ],
+   "kw": "homestyle chipotle",
+   "icon": "burger",
+   "old": true
+  },
+  {
+   "id": "mcdonald-s-mcchicken",
+   "brand": "McDonald's",
+   "section": "chicken",
+   "en": "McDonald's McChicken",
+   "da": "McDonald's McChicken",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "n": {
+    "kcal": 463,
+    "protein": 21.0,
+    "carbs": 47.8,
+    "sugar": 7.0,
+    "fat": 21.1,
+    "satFat": 2.4,
+    "fibre": 3.4,
+    "salt": 1.99
+   },
+   "weight": 0,
+   "how": "dk-menu",
+   "country": "",
+   "sources": [
+    "https://www.mcdonalds.com/dk/da-dk/meal/mcchicken-menu.html",
+    "https://menupedia.se/mcdonalds-meny/"
+   ],
+   "like": [
+    [
+     1621,
+     1
+    ]
+   ],
+   "kw": "mc chicken kylling",
+   "icon": "chicken"
+  },
+  {
+   "id": "mcdonald-s-mccrispy",
+   "brand": "McDonald's",
+   "section": "chicken",
+   "en": "McDonald's McCrispy",
+   "da": "McDonald's McCrispy",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "n": {
+    "kcal": 588,
+    "protein": 20.2,
+    "carbs": 62.9,
+    "sugar": 8.5,
+    "fat": 28.6,
+    "satFat": 4.0,
+    "fibre": 3.0,
+    "salt": 2.56
+   },
+   "weight": 0,
+   "how": "dk-menu",
+   "country": "",
+   "sources": [
+    "https://www.mcdonalds.com/dk/da-dk/meal/mccrispy-menu.html",
+    "https://menupedia.se/mcdonalds-meny/"
+   ],
+   "like": [
+    [
+     1621,
+     1
+    ]
+   ],
+   "kw": "mc crispy kylling chicken",
+   "icon": "chicken"
+  },
+  {
+   "id": "mcdonald-s-big-mac-meal-medium-fries-coke-zero",
+   "brand": "McDonald's",
+   "section": "menu",
+   "en": "McDonald's Big Mac Menu (medium fries, Coca-Cola Zero)",
+   "da": "McDonald's Big Mac Menu (mellem pommes frites, Coca-Cola Zero)",
+   "portion_en": "1 meal",
+   "portion_da": "1 menu",
+   "n": {
+    "kcal": 876,
+    "protein": 31.4,
+    "carbs": 84.2,
+    "sugar": 9.1,
+    "fat": 44.7,
+    "satFat": 12.3,
+    "fibre": 8.1,
+    "salt": 3.23
+   },
+   "weight": 0,
+   "how": "dk-meal",
+   "country": "",
+   "sources": [
+    "https://www.mcdonalds.com/dk/da-dk/meal/big-mac-menu.html"
+   ],
+   "like": [
+    [
+     1616,
+     0.63
+    ],
+    [
+     1209,
+     0.37
+    ]
+   ],
+   "kw": "bigmac meal menu",
+   "icon": "burger"
+  },
+  {
+   "id": "mcdonald-s-quarter-pounder-menu",
+   "brand": "McDonald's",
+   "section": "menu",
+   "en": "McDonald's Quarter Pounder Menu (medium fries, Coca-Cola Zero)",
+   "da": "McDonald's Quarter Pounder Menu (mellem pommes frites, Coca-Cola Zero)",
+   "portion_en": "1 meal",
+   "portion_da": "1 menu",
+   "n": {
+    "kcal": 876,
+    "protein": 35.6,
+    "carbs": 78.7,
+    "sugar": 9.8,
+    "fat": 45.4,
+    "satFat": 16.3,
+    "fibre": 7.1,
+    "salt": 3.29
+   },
+   "weight": 0,
+   "how": "dk-meal",
+   "country": "",
+   "sources": [
+    "https://www.mcdonalds.com/dk/da-dk/meal/quarter-pounder-menu.html"
+   ],
+   "like": [
+    [
+     1619,
+     0.63
+    ],
+    [
+     1209,
+     0.37
+    ]
+   ],
+   "kw": "qp quarterpounder meal menu",
+   "icon": "burger"
+  },
+  {
+   "id": "mcdonald-s-mcfeast-menu",
+   "brand": "McDonald's",
+   "section": "menu",
+   "en": "McDonald's McFeast Menu (medium fries, Coca-Cola Zero)",
+   "da": "McDonald's McFeast Menu (mellem pommes frites, Coca-Cola Zero)",
+   "portion_en": "1 meal",
+   "portion_da": "1 menu",
+   "n": {
+    "kcal": 873,
+    "protein": 33.4,
+    "carbs": 79.5,
+    "sugar": 10.5,
+    "fat": 45.6,
+    "satFat": 14.2,
+    "fibre": 7.6,
+    "salt": 3.15
+   },
+   "weight": 0,
+   "how": "dk-meal",
+   "country": "",
+   "sources": [
+    "https://www.mcdonalds.com/dk/da-dk/meal/mcfeast-menu.html"
+   ],
+   "like": [
+    [
+     1616,
+     0.63
+    ],
+    [
+     1209,
+     0.37
+    ]
+   ],
+   "kw": "mcfeast meal menu",
+   "icon": "burger"
+  },
+  {
+   "id": "mcdonald-s-mcbacon-menu",
+   "brand": "McDonald's",
+   "section": "menu",
+   "en": "McDonald's McBacon Menu (medium fries, Coca-Cola Zero)",
+   "da": "McDonald's McBacon Menu (mellem pommes frites, Coca-Cola Zero)",
+   "portion_en": "1 meal",
+   "portion_da": "1 menu",
+   "n": {
+    "kcal": 803,
+    "protein": 31.8,
+    "carbs": 77,
+    "sugar": 8.3,
+    "fat": 39.8,
+    "satFat": 12.4,
+    "fibre": 7.1,
+    "salt": 3.03
+   },
+   "weight": 0,
+   "how": "dk-meal",
+   "country": "",
+   "sources": [
+    "https://www.mcdonalds.com/dk/da-dk/meal/mcbacon-menu.html"
+   ],
+   "like": [
+    [
+     1620,
+     0.59
+    ],
+    [
+     1209,
+     0.41
+    ]
+   ],
+   "kw": "mcbacon meal menu",
+   "icon": "burger"
+  },
+  {
+   "id": "mcdonald-s-big-tasty-bacon-menu",
+   "brand": "McDonald's",
+   "section": "menu",
+   "en": "McDonald's Big Tasty Bacon Menu (medium fries, Coca-Cola Zero)",
+   "da": "McDonald's Big Tasty Bacon Menu (mellem pommes frites, Coca-Cola Zero)",
+   "portion_en": "1 meal",
+   "portion_da": "1 menu",
+   "n": {
+    "kcal": 1052,
+    "protein": 41.2,
+    "carbs": 78.7,
+    "sugar": 9.4,
+    "fat": 62.3,
+    "satFat": 19.3,
+    "fibre": 7.5,
+    "salt": 3.82
+   },
+   "weight": 0,
+   "how": "dk-meal",
+   "country": "",
+   "sources": [
+    "https://www.mcdonalds.com/dk/da-dk/meal/big-tasty-bacon-menu.html"
+   ],
+   "like": [
+    [
+     1620,
+     0.69
+    ],
+    [
+     1209,
+     0.31
+    ]
+   ],
+   "kw": "big tasty bacon meal menu",
+   "icon": "burger"
+  },
+  {
+   "id": "mcdonald-s-cheeseburger-meal-medium-fries-coke-z",
+   "brand": "McDonald's",
+   "section": "menu",
+   "en": "McDonald's Cheeseburger Menu (medium fries, Coca-Cola Zero)",
+   "da": "McDonald's Cheeseburger Menu (mellem pommes frites, Coca-Cola Zero)",
+   "portion_en": "1 meal",
+   "portion_da": "1 menu",
+   "n": {
+    "kcal": 632,
+    "protein": 20.1,
+    "carbs": 70.8,
+    "sugar": 7.1,
+    "fat": 29,
+    "satFat": 7.9,
+    "fibre": 6.4,
+    "salt": 2.43
+   },
+   "weight": 0,
+   "how": "dk-meal",
+   "country": "",
+   "sources": [
+    "https://www.mcdonalds.com/dk/da-dk/meal/1-cheeseburger-menu.html"
+   ],
+   "like": [
+    [
+     1619,
+     0.48
+    ],
+    [
+     1209,
+     0.52
+    ]
+   ],
+   "kw": "cheeseburger meal menu",
+   "icon": "burger"
+  },
+  {
+   "id": "mcdonald-s-mcchicken-meal-medium-fries-coke-zero",
+   "brand": "McDonald's",
+   "section": "menu",
+   "en": "McDonald's McChicken Menu (medium fries, Sprite Zero)",
+   "da": "McDonald's McChicken Menu (mellem pommes frites, Sprite Zero)",
+   "portion_en": "1 meal",
+   "portion_da": "1 menu",
+   "n": {
+    "kcal": 794,
+    "protein": 25.1,
+    "carbs": 88.6,
+    "sugar": 7.3,
+    "fat": 36.1,
+    "satFat": 3.9,
+    "fibre": 7.4,
+    "salt": 2.75
+   },
+   "weight": 0,
+   "how": "dk-meal",
+   "country": "",
+   "sources": [
+    "https://www.mcdonalds.com/dk/da-dk/meal/mcchicken-menu.html"
+   ],
+   "like": [
+    [
+     1621,
+     0.58
+    ],
+    [
+     1209,
+     0.42
+    ]
+   ],
+   "kw": "mcchicken meal menu",
+   "icon": "chicken"
+  },
+  {
+   "id": "mcdonald-s-mccrispy-menu",
+   "brand": "McDonald's",
+   "section": "menu",
+   "en": "McDonald's McCrispy Menu (medium fries, Sprite Zero)",
+   "da": "McDonald's McCrispy Menu (mellem pommes frites, Sprite Zero)",
+   "portion_en": "1 meal",
+   "portion_da": "1 menu",
+   "n": {
+    "kcal": 919,
+    "protein": 24.3,
+    "carbs": 103.7,
+    "sugar": 8.8,
+    "fat": 43.6,
+    "satFat": 5.5,
+    "fibre": 7.0,
+    "salt": 3.32
+   },
+   "weight": 0,
+   "how": "dk-meal",
+   "country": "",
+   "sources": [
+    "https://www.mcdonalds.com/dk/da-dk/meal/mccrispy-menu.html"
+   ],
+   "like": [
+    [
+     1621,
+     0.64
+    ],
+    [
+     1209,
+     0.36
+    ]
+   ],
+   "kw": "mccrispy meal menu",
+   "icon": "chicken"
+  },
+  {
+   "id": "mcdonald-s-hamburger",
+   "brand": "McDonald's",
+   "section": "burger",
+   "en": "McDonald's Hamburger",
+   "da": "McDonald's Hamburger",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "n": {
+    "kcal": 260,
+    "protein": 13.3,
+    "carbs": 28.8,
+    "sugar": 6.8,
+    "fat": 10,
+    "satFat": 4.1,
+    "salt": 1.2
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Sweden",
+   "sources": [
+    "https://menupedia.se/mcdonalds-meny/",
+    "https://coachguiden.no/ressurser/artikler/sunneste-fastfood"
+   ],
+   "like": [
+    [
+     1616,
+     1
+    ]
+   ],
+   "kw": "burger",
+   "icon": "burger"
+  },
+  {
+   "id": "mcdonald-s-filet-o-fish",
+   "brand": "McDonald's",
+   "section": "chicken",
+   "en": "McDonald's Filet-O-Fish",
+   "da": "McDonald's Filet-O-Fish",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "n": {
+    "kcal": 327,
+    "protein": 14.8,
+    "carbs": 35.2,
+    "sugar": 5.4,
+    "fat": 14,
+    "satFat": 2.5,
+    "salt": 1.4
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Sweden",
+   "sources": [
+    "https://menupedia.se/mcdonalds-meny/",
+    "https://coachguiden.no/ressurser/artikler/sunneste-fastfood"
+   ],
+   "like": [
+    [
+     1465,
+     0.55
+    ],
+    [
+     838,
+     0.3
+    ],
+    [
+     1964,
+     0.15
+    ]
+   ],
+   "kw": "fish fisk fiskeburger filet o fish",
+   "icon": "fish"
+  },
+  {
+   "id": "mcdonald-s-mcwrap-classic-chicken",
+   "brand": "McDonald's",
+   "section": "chicken",
+   "en": "McDonald's McWrap Classic Chicken",
+   "da": "McDonald's McWrap Classic Chicken",
+   "portion_en": "1 item",
+   "portion_da": "1 stk.",
+   "n": {
+    "kcal": 485,
+    "protein": 20.9,
+    "carbs": 50.4,
+    "sugar": 3,
+    "fat": 21,
+    "satFat": 3,
+    "salt": 2.21
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Sweden",
+   "sources": [
+    "https://menupedia.se/mcdonalds-meny/",
+    "https://coachguiden.no/ressurser/artikler/sunneste-fastfood"
+   ],
+   "like": [
+    [
+     1621,
+     1
+    ]
+   ],
+   "kw": "wrap mcwrap kylling chicken",
+   "icon": "chicken"
+  },
+  {
+   "id": "mcdonald-s-french-fries-small",
+   "brand": "McDonald's",
+   "section": "sides",
+   "en": "McDonald's French fries, small",
+   "da": "McDonald's Pommes Frites, lille",
+   "portion_en": "1 small portion",
+   "portion_da": "1 lille portion",
+   "n": {
+    "kcal": 229,
+    "protein": 2.9,
+    "carbs": 28.6,
+    "sugar": 0.2,
+    "fat": 11,
+    "satFat": 1.1,
+    "fibre": 2.8,
+    "salt": 0.53
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Sweden",
+   "sources": [
+    "https://menupedia.se/mcdonalds-meny/"
+   ],
+   "like": [
+    [
+     1209,
+     1
+    ]
+   ],
+   "kw": "pomfritter fritter chips",
+   "icon": "fries",
+   "oldG": 80
+  },
+  {
+   "id": "mcdonald-s-french-fries-medium",
+   "brand": "McDonald's",
+   "section": "sides",
+   "en": "McDonald's French fries, medium",
+   "da": "McDonald's Pommes Frites, mellem",
+   "portion_en": "1 medium portion",
+   "portion_da": "1 mellem portion",
+   "n": {
+    "kcal": 327,
+    "protein": 4.1,
+    "carbs": 40.8,
+    "sugar": 0.3,
+    "fat": 15,
+    "satFat": 1.5,
+    "fibre": 4.0,
+    "salt": 0.76
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Sweden",
+   "sources": [
+    "https://menupedia.se/mcdonalds-meny/"
+   ],
+   "like": [
+    [
+     1209,
+     1
+    ]
+   ],
+   "kw": "pomfritter fritter chips",
+   "icon": "fries"
+  },
+  {
+   "id": "mcdonald-s-french-fries-large",
+   "brand": "McDonald's",
+   "section": "sides",
+   "en": "McDonald's French fries, large",
+   "da": "McDonald's Pommes Frites, stor",
+   "portion_en": "1 large portion",
+   "portion_da": "1 stor portion",
+   "n": {
+    "kcal": 430,
+    "protein": 5.4,
+    "carbs": 53.7,
+    "sugar": 0.4,
+    "fat": 20,
+    "satFat": 2,
+    "fibre": 5.2,
+    "salt": 1.0
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Sweden",
+   "sources": [
+    "https://menupedia.se/mcdonalds-meny/"
+   ],
+   "like": [
+    [
+     1209,
+     1
+    ]
+   ],
+   "kw": "pomfritter fritter chips",
+   "icon": "fries",
+   "oldG": 150
+  },
+  {
+   "id": "mcdonald-s-chicken-mcnuggets-4-pieces",
+   "brand": "McDonald's",
+   "section": "sides",
+   "en": "McDonald's Chicken McNuggets, 4 pieces",
+   "da": "McDonald's Chicken McNuggets, 4 stk",
+   "portion_en": "4 pieces",
+   "portion_da": "4 stk.",
+   "n": {
+    "kcal": 183,
+    "protein": 12,
+    "carbs": 14,
+    "sugar": 1,
+    "fat": 9,
+    "satFat": 1.06,
+    "salt": 0.86
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Sweden",
+   "sources": [
+    "https://menupedia.se/mcdonalds-meny/"
+   ],
+   "like": [
+    [
+     1645,
+     1
+    ]
+   ],
+   "kw": "nuggets mcnuggets kylling",
+   "icon": "nuggets"
+  },
+  {
+   "id": "mcdonald-s-chicken-mcnuggets-6-pieces",
+   "brand": "McDonald's",
+   "section": "sides",
+   "en": "McDonald's Chicken McNuggets, 6 pieces",
+   "da": "McDonald's Chicken McNuggets, 6 stk",
+   "portion_en": "6 pieces",
+   "portion_da": "6 stk.",
+   "n": {
+    "kcal": 275,
+    "protein": 17,
+    "carbs": 22,
+    "sugar": 1,
+    "fat": 13,
+    "satFat": 1.6,
+    "salt": 1.28
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Sweden",
+   "sources": [
+    "https://menupedia.se/mcdonalds-meny/"
+   ],
+   "like": [
+    [
+     1645,
+     1
+    ]
+   ],
+   "kw": "nuggets mcnuggets kylling",
+   "icon": "nuggets"
+  },
+  {
+   "id": "mcdonald-s-chicken-mcnuggets-9-pieces",
+   "brand": "McDonald's",
+   "section": "sides",
+   "en": "McDonald's Chicken McNuggets, 9 pieces",
+   "da": "McDonald's Chicken McNuggets, 9 stk",
+   "portion_en": "9 pieces",
+   "portion_da": "9 stk.",
+   "n": {
+    "kcal": 413,
+    "protein": 26,
+    "carbs": 32,
+    "sugar": 1,
+    "fat": 20,
+    "satFat": 2.39,
+    "salt": 1.92
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Sweden",
+   "sources": [
+    "https://menupedia.se/mcdonalds-meny/"
+   ],
+   "like": [
+    [
+     1645,
+     1
+    ]
+   ],
+   "kw": "nuggets mcnuggets kylling",
+   "icon": "nuggets"
+  },
+  {
+   "id": "mcdonald-s-chicken-mcnuggets-20-pieces",
+   "brand": "McDonald's",
+   "section": "sides",
+   "en": "McDonald's Chicken McNuggets, 20 pieces",
+   "da": "McDonald's Chicken McNuggets, 20 stk",
+   "portion_en": "20 pieces",
+   "portion_da": "20 stk.",
+   "n": {
+    "kcal": 917,
+    "protein": 58,
+    "carbs": 72,
+    "sugar": 3,
+    "fat": 44,
+    "satFat": 5.32,
+    "salt": 4.28
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Sweden",
+   "sources": [
+    "https://menupedia.se/mcdonalds-meny/"
+   ],
+   "like": [
+    [
+     1645,
+     1
+    ]
+   ],
+   "kw": "nuggets mcnuggets kylling sharebox",
+   "icon": "nuggets"
+  },
+  {
+   "id": "mcdonald-s-dip-bbq",
+   "brand": "McDonald's",
+   "section": "sides",
+   "en": "McDonald's BBQ dip",
+   "da": "McDonald's BBQ dip",
+   "portion_en": "1 dip",
+   "portion_da": "1 dip",
+   "n": {
+    "kcal": 47,
+    "protein": 0.2,
+    "carbs": 10.3,
+    "sugar": 10.2,
+    "fat": 0,
+    "satFat": 0.2,
+    "fibre": 0,
+    "salt": 0.51
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Sweden",
+   "sources": [
+    "https://menupedia.se/mcdonalds-meny/"
+   ],
+   "like": [
+    [
+     1262,
+     1
+    ]
+   ],
+   "kw": "dip sauce barbecue barbeque",
+   "icon": "ketchup"
+  },
+  {
+   "id": "mcdonald-s-dip-curry",
+   "brand": "McDonald's",
+   "section": "sides",
+   "en": "McDonald's curry dip",
+   "da": "McDonald's karry dip",
+   "portion_en": "1 dip",
+   "portion_da": "1 dip",
+   "n": {
+    "kcal": 48,
+    "protein": 0.3,
+    "carbs": 10.2,
+    "sugar": 7.7,
+    "fat": 1,
+    "satFat": 0.1,
+    "fibre": 0,
+    "salt": 0.33
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Sweden",
+   "sources": [
+    "https://menupedia.se/mcdonalds-meny/"
+   ],
+   "like": [
+    [
+     1262,
+     1
+    ]
+   ],
+   "kw": "dip sauce karry curry",
+   "icon": "curry"
+  },
+  {
+   "id": "mcdonald-s-dip-sweet-sour",
+   "brand": "McDonald's",
+   "section": "sides",
+   "en": "McDonald's sweet & sour dip",
+   "da": "McDonald's sur/sød dip",
+   "portion_en": "1 dip",
+   "portion_da": "1 dip",
+   "n": {
+    "kcal": 49,
+    "protein": 0.1,
+    "carbs": 11.2,
+    "sugar": 9.7,
+    "fat": 0,
+    "satFat": 0,
+    "fibre": 0,
+    "salt": 0.31
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Sweden",
+   "sources": [
+    "https://menupedia.se/mcdonalds-meny/"
+   ],
+   "like": [
+    [
+     1262,
+     1
+    ]
+   ],
+   "kw": "dip sauce sursød sweet sour",
+   "icon": "ketchup"
+  },
+  {
+   "id": "mcdonald-s-dip-garlic",
+   "brand": "McDonald's",
+   "section": "sides",
+   "en": "McDonald's garlic dip",
+   "da": "McDonald's hvidløgsdip",
+   "portion_en": "1 dip",
+   "portion_da": "1 dip",
+   "n": {
+    "kcal": 141,
+    "protein": 0.3,
+    "carbs": 0.6,
+    "sugar": 0.3,
+    "fat": 15,
+    "satFat": 1.3,
+    "fibre": 0,
+    "salt": 0.31
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Sweden",
+   "sources": [
+    "https://menupedia.se/mcdonalds-meny/"
+   ],
+   "like": [
+    [
+     1964,
+     1
+    ]
+   ],
+   "kw": "dip sauce hvidløg garlic",
+   "icon": "mayo"
+  },
+  {
+   "id": "mcdonald-s-ketchup",
+   "brand": "McDonald's",
+   "section": "sides",
+   "en": "McDonald's ketchup (1 sachet)",
+   "da": "McDonald's ketchup (1 brev)",
+   "portion_en": "1 item",
+   "portion_da": "1 stk.",
+   "n": {
+    "kcal": 11,
+    "protein": 0.2,
+    "carbs": 2.8,
+    "sugar": 2.1,
+    "fat": 0,
+    "satFat": 0,
+    "fibre": 0,
+    "salt": 0.25
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Sweden",
+   "sources": [
+    "https://menupedia.se/mcdonalds-meny/"
+   ],
+   "like": [
+    [
+     1262,
+     1
+    ]
+   ],
+   "kw": "ketchup",
+   "icon": "ketchup"
+  },
+  {
+   "id": "mcdonald-s-mcflurry-e-g-daim",
+   "brand": "McDonald's",
+   "section": "sweet",
+   "en": "McDonald's McFlurry Daim",
+   "da": "McDonald's McFlurry Daim",
+   "portion_en": "1 item",
+   "portion_da": "1 stk.",
+   "n": {
+    "kcal": 351,
+    "protein": 6,
+    "carbs": 51,
+    "sugar": 46,
+    "fat": 14,
+    "satFat": 8,
+    "salt": 0.42
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Sweden",
+   "sources": [
+    "https://menupedia.se/mcdonalds-meny/",
+    "https://madmester.dk/mcdonalds-mcflurry/"
+   ],
+   "like": [
+    [
+     1929,
+     0.75
+    ],
+    [
+     1008,
+     0.25
+    ]
+   ],
+   "kw": "mcflurry is ice cream daim",
+   "icon": "icecream",
+   "oldG": 185
+  },
+  {
+   "id": "mcdonald-s-mcflurry-biscoff",
+   "brand": "McDonald's",
+   "section": "sweet",
+   "en": "McDonald's McFlurry Biscoff",
+   "da": "McDonald's McFlurry Biscoff",
+   "portion_en": "1 item",
+   "portion_da": "1 stk.",
+   "n": {
+    "kcal": 439,
+    "protein": 7.3,
+    "carbs": 77,
+    "sugar": 55.6,
+    "fat": 11,
+    "satFat": 6.7,
+    "salt": 0.53
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Sweden",
+   "sources": [
+    "https://menupedia.se/mcdonalds-meny/",
+    "https://www.mcdonalds.com/dk/da-dk/product/mcflurry-biscoff.html"
+   ],
+   "like": [
+    [
+     1929,
+     0.7
+    ],
+    [
+     1587,
+     0.3
+    ]
+   ],
+   "kw": "mcflurry is ice cream biscoff lotus",
+   "icon": "icecream"
+  },
+  {
+   "id": "mcdonald-s-sundae",
+   "brand": "McDonald's",
+   "section": "sweet",
+   "en": "McDonald's Sundae (plain soft ice)",
+   "da": "McDonald's Sundae (softice)",
+   "portion_en": "1 item",
+   "portion_da": "1 stk.",
+   "n": {
+    "kcal": 155,
+    "protein": 4,
+    "carbs": 25.5,
+    "sugar": 22.7,
+    "fat": 4,
+    "satFat": 2.8,
+    "salt": 0.16
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Sweden",
+   "sources": [
+    "https://menupedia.se/mcdonalds-meny/",
+    "https://www.mcdonalds.com/dk/da-dk/product/Sundae.html"
+   ],
+   "like": [
+    [
+     1929,
+     1
+    ]
+   ],
+   "kw": "sundae softice is ice cream",
+   "icon": "icecream"
+  },
+  {
+   "id": "mcdonald-s-sundae-chocolate",
+   "brand": "McDonald's",
+   "section": "sweet",
+   "en": "McDonald's Sundae with chocolate sauce",
+   "da": "McDonald's Sundae med chokoladesauce",
+   "portion_en": "1 item",
+   "portion_da": "1 stk.",
+   "n": {
+    "kcal": 253,
+    "protein": 5.5,
+    "carbs": 41.1,
+    "sugar": 37.1,
+    "fat": 7,
+    "satFat": 5.5,
+    "salt": 0.29
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Sweden",
+   "sources": [
+    "https://menupedia.se/mcdonalds-meny/",
+    "https://www.mcdonalds.com/dk/da-dk/product/sundae-m-chokolade.html"
+   ],
+   "like": [
+    [
+     1921,
+     1
+    ]
+   ],
+   "kw": "sundae softice is ice cream chokolade",
+   "icon": "icecream"
+  },
+  {
+   "id": "mcdonald-s-sundae-caramel",
+   "brand": "McDonald's",
+   "section": "sweet",
+   "en": "McDonald's Sundae with caramel sauce",
+   "da": "McDonald's Sundae med karamelsauce",
+   "portion_en": "1 item",
+   "portion_da": "1 stk.",
+   "n": {
+    "kcal": 289,
+    "protein": 4.9,
+    "carbs": 53.7,
+    "sugar": 40,
+    "fat": 6,
+    "satFat": 4.1,
+    "salt": 0.29
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Sweden",
+   "sources": [
+    "https://menupedia.se/mcdonalds-meny/",
+    "https://www.mcdonalds.com/dk/da-dk/product/sundae-m-karamel.html"
+   ],
+   "like": [
+    [
+     1925,
+     1
+    ]
+   ],
+   "kw": "sundae softice is ice cream karamel",
+   "icon": "icecream"
+  },
+  {
+   "id": "mcdonald-s-milkshake-strawberry-small",
+   "brand": "McDonald's",
+   "section": "sweet",
+   "en": "McDonald's strawberry milkshake, small",
+   "da": "McDonald's milkshake jordbær, lille",
+   "portion_en": "1 small cup",
+   "portion_da": "1 lille",
+   "n": {
+    "kcal": 203,
+    "protein": 5.2,
+    "carbs": 37,
+    "sugar": 33.6,
+    "fat": 4,
+    "satFat": 2.5,
+    "salt": 0.19
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Sweden",
+   "sources": [
+    "https://menupedia.se/mcdonalds-meny/",
+    "https://www.mcdonalds.com/dk/da-dk/product/milkshake-m-jordbrsmag-lille.html"
+   ],
+   "like": [
+    [
+     1683,
+     1
+    ]
+   ],
+   "kw": "milkshake shake",
+   "icon": "milk"
+  },
+  {
+   "id": "mcdonald-s-milkshake-strawberry-medium",
+   "brand": "McDonald's",
+   "section": "sweet",
+   "en": "McDonald's strawberry milkshake, medium",
+   "da": "McDonald's milkshake jordbær, mellem",
+   "portion_en": "1 medium cup",
+   "portion_da": "1 mellem",
+   "n": {
+    "kcal": 313,
+    "protein": 8.5,
+    "carbs": 56.9,
+    "sugar": 52.6,
+    "fat": 5.9,
+    "satFat": 4,
+    "fibre": 0,
+    "salt": 0.25
+   },
+   "weight": 0,
+   "how": "dk",
+   "country": "",
+   "sources": [
+    "https://www.mcdonalds.com/dk/da-dk/product/milkshake-m-jordbrsmag-mellem.html",
+    "https://menupedia.se/mcdonalds-meny/"
+   ],
+   "like": [
+    [
+     1683,
+     1
+    ]
+   ],
+   "kw": "milkshake shake",
+   "icon": "milk"
+  },
+  {
+   "id": "mcdonald-s-milkshake-strawberry-large",
+   "brand": "McDonald's",
+   "section": "sweet",
+   "en": "McDonald's strawberry milkshake, large",
+   "da": "McDonald's milkshake jordbær, stor",
+   "portion_en": "1 large cup",
+   "portion_da": "1 stor",
+   "n": {
+    "kcal": 405,
+    "protein": 10.5,
+    "carbs": 74.1,
+    "sugar": 67.2,
+    "fat": 7,
+    "satFat": 5.1,
+    "salt": 0.37
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Sweden",
+   "sources": [
+    "https://menupedia.se/mcdonalds-meny/",
+    "https://www.mcdonalds.com/dk/da-dk/product/milkshake-m-jordbrsmag-stor.html"
+   ],
+   "like": [
+    [
+     1683,
+     1
+    ]
+   ],
+   "kw": "milkshake shake",
+   "icon": "milk"
+  },
+  {
+   "id": "mcdonald-s-milkshake-vanilla-small",
+   "brand": "McDonald's",
+   "section": "sweet",
+   "en": "McDonald's vanilla milkshake, small",
+   "da": "McDonald's milkshake vanilje, lille",
+   "portion_en": "1 small cup",
+   "portion_da": "1 lille",
+   "n": {
+    "kcal": 199,
+    "protein": 5.2,
+    "carbs": 36.2,
+    "sugar": 32.1,
+    "fat": 4,
+    "satFat": 2.5,
+    "salt": 0.18
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Sweden",
+   "sources": [
+    "https://menupedia.se/mcdonalds-meny/"
+   ],
+   "like": [
+    [
+     1683,
+     1
+    ]
+   ],
+   "kw": "milkshake shake",
+   "icon": "milk"
+  },
+  {
+   "id": "mcdonald-s-milkshake-vanilla-medium",
+   "brand": "McDonald's",
+   "section": "sweet",
+   "en": "McDonald's vanilla milkshake, medium",
+   "da": "McDonald's milkshake vanilje, mellem",
+   "portion_en": "1 medium cup",
+   "portion_da": "1 mellem",
+   "n": {
+    "kcal": 319,
+    "protein": 8.4,
+    "carbs": 57.9,
+    "sugar": 51.4,
+    "fat": 6,
+    "satFat": 4.1,
+    "salt": 0.3
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Sweden",
+   "sources": [
+    "https://menupedia.se/mcdonalds-meny/",
+    "https://www.mcdonalds.com/dk/da-dk/product/milkshake-m-jordbrsmag-mellem.html",
+    "https://madfeber.dk/mcdonalds-milkshake-kalorier/"
+   ],
+   "like": [
+    [
+     1683,
+     1
+    ]
+   ],
+   "kw": "milkshake shake",
+   "icon": "milk"
+  },
+  {
+   "id": "mcdonald-s-milkshake-vanilla-large",
+   "brand": "McDonald's",
+   "section": "sweet",
+   "en": "McDonald's vanilla milkshake, large",
+   "da": "McDonald's milkshake vanilje, stor",
+   "portion_en": "1 large cup",
+   "portion_da": "1 stor",
+   "n": {
+    "kcal": 399,
+    "protein": 10.5,
+    "carbs": 72.4,
+    "sugar": 64.3,
+    "fat": 7,
+    "satFat": 5.1,
+    "salt": 0.37
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Sweden",
+   "sources": [
+    "https://menupedia.se/mcdonalds-meny/"
+   ],
+   "like": [
+    [
+     1683,
+     1
+    ]
+   ],
+   "kw": "milkshake shake",
+   "icon": "milk"
+  },
+  {
+   "id": "mcdonald-s-milkshake-chocolate-small",
+   "brand": "McDonald's",
+   "section": "sweet",
+   "en": "McDonald's chocolate milkshake, small",
+   "da": "McDonald's milkshake chokolade, lille",
+   "portion_en": "1 small cup",
+   "portion_da": "1 lille",
+   "n": {
+    "kcal": 203,
+    "protein": 5.8,
+    "carbs": 35.6,
+    "sugar": 29.7,
+    "fat": 4,
+    "satFat": 2.7,
+    "salt": 0.3
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Sweden",
+   "sources": [
+    "https://menupedia.se/mcdonalds-meny/",
+    "https://www.mcdonalds.com/dk/da-dk/product/milkshake-m-chokoladesmag-lille.html"
+   ],
+   "like": [
+    [
+     1683,
+     1
+    ]
+   ],
+   "kw": "milkshake shake",
+   "icon": "milk"
+  },
+  {
+   "id": "mcdonald-s-milkshake-chocolate-medium",
+   "brand": "McDonald's",
+   "section": "sweet",
+   "en": "McDonald's chocolate milkshake, medium",
+   "da": "McDonald's milkshake chokolade, mellem",
+   "portion_en": "1 medium cup",
+   "portion_da": "1 mellem",
+   "n": {
+    "kcal": 325,
+    "protein": 9.2,
+    "carbs": 56.9,
+    "sugar": 47.5,
+    "fat": 6,
+    "satFat": 4.4,
+    "salt": 0.48
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Sweden",
+   "sources": [
+    "https://menupedia.se/mcdonalds-meny/",
+    "https://www.mcdonalds.com/dk/da-dk/product/milkshake-m-jordbrsmag-mellem.html"
+   ],
+   "like": [
+    [
+     1683,
+     1
+    ]
+   ],
+   "kw": "milkshake shake",
+   "icon": "milk"
+  },
+  {
+   "id": "mcdonald-s-milkshake-chocolate-large",
+   "brand": "McDonald's",
+   "section": "sweet",
+   "en": "McDonald's chocolate milkshake, large",
+   "da": "McDonald's milkshake chokolade, stor",
+   "portion_en": "1 large cup",
+   "portion_da": "1 stor",
+   "n": {
+    "kcal": 406,
+    "protein": 11.5,
+    "carbs": 71.2,
+    "sugar": 59.4,
+    "fat": 8,
+    "satFat": 5.5,
+    "salt": 0.59
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Sweden",
+   "sources": [
+    "https://menupedia.se/mcdonalds-meny/"
+   ],
+   "like": [
+    [
+     1683,
+     1
+    ]
+   ],
+   "kw": "milkshake shake",
+   "icon": "milk"
+  },
+  {
+   "id": "mcdonald-s-chocolate-muffin",
+   "brand": "McDonald's",
+   "section": "sweet",
+   "en": "McDonald's chocolate muffin (McCafé)",
+   "da": "McDonald's chokolademuffin (McCafé)",
+   "portion_en": "1 item",
+   "portion_da": "1 stk.",
+   "n": {
+    "kcal": 426,
+    "protein": 5.6,
+    "carbs": 46,
+    "sugar": 27,
+    "fat": 24,
+    "satFat": 4.2,
+    "salt": 1.2
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Sweden",
+   "sources": [
+    "https://menupedia.se/mcdonalds-meny/",
+    "https://www.mcdonalds.com/dk/da-dk/product/chokolade-muffin.html"
+   ],
+   "like": [
+    [
+     276,
+     1
+    ]
+   ],
+   "kw": "muffin mccafe kage",
+   "icon": "cake"
+  },
+  {
+   "id": "mcdonald-s-chocolate-cookie",
+   "brand": "McDonald's",
+   "section": "sweet",
+   "en": "McDonald's chocolate cookie (McCafé)",
+   "da": "McDonald's chokoladecookie (McCafé)",
+   "portion_en": "1 item",
+   "portion_da": "1 stk.",
+   "n": {
+    "kcal": 372,
+    "protein": 3.9,
+    "carbs": 45.6,
+    "sugar": 28.1,
+    "fat": 19,
+    "satFat": 10.6,
+    "salt": 0.43
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Sweden",
+   "sources": [
+    "https://menupedia.se/mcdonalds-meny/",
+    "https://www.mcdonalds.com/dk/da-dk/product/chokolade-cookie.html"
+   ],
+   "like": [
+    [
+     1574,
+     1
+    ]
+   ],
+   "kw": "cookie småkage mccafe",
+   "icon": "cookie"
+  },
+  {
+   "id": "mcdonald-s-chocolate-donut",
+   "brand": "McDonald's",
+   "section": "sweet",
+   "en": "McDonald's chocolate donut (McCafé)",
+   "da": "McDonald's chokoladedonut (McCafé)",
+   "portion_en": "1 item",
+   "portion_da": "1 stk.",
+   "n": {
+    "kcal": 197,
+    "protein": 3.3,
+    "carbs": 20.5,
+    "sugar": 5.2,
+    "fat": 11,
+    "satFat": 5.1,
+    "salt": 0.51
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Sweden",
+   "sources": [
+    "https://menupedia.se/mcdonalds-meny/",
+    "https://www.mcdonalds.com/dk/da-dk/product/chokolade-donut.html"
+   ],
+   "like": [
+    [
+     280,
+     1
+    ]
+   ],
+   "kw": "donut doughnut mccafe",
+   "icon": "cake"
+  },
+  {
+   "id": "mcdonald-s-sugar-donut",
+   "brand": "McDonald's",
+   "section": "sweet",
+   "en": "McDonald's sugar donut (McCafé)",
+   "da": "McDonald's sukkerdonut (McCafé)",
+   "portion_en": "1 item",
+   "portion_da": "1 stk.",
+   "n": {
+    "kcal": 196,
+    "protein": 3.5,
+    "carbs": 21.2,
+    "sugar": 5.9,
+    "fat": 11,
+    "satFat": 4.5,
+    "salt": 0.35
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Sweden",
+   "sources": [
+    "https://menupedia.se/mcdonalds-meny/",
+    "https://www.mcdonalds.com/dk/da-dk/product/sukker-donut.html"
+   ],
+   "like": [
+    [
+     280,
+     1
+    ]
+   ],
+   "kw": "donut doughnut mccafe",
+   "icon": "cake"
+  },
+  {
+   "id": "mcdonald-s-coca-cola-medium",
+   "brand": "McDonald's",
+   "section": "drink",
+   "en": "McDonald's Coca-Cola, medium",
+   "da": "McDonald's Coca-Cola, mellem",
+   "portion_en": "1 medium cup",
+   "portion_da": "1 mellem",
+   "n": {
+    "kcal": 170,
+    "protein": 0,
+    "carbs": 42.4,
+    "sugar": 42.4,
+    "fat": 0,
+    "satFat": 0,
+    "fibre": 0,
+    "salt": 0
+   },
+   "weight": 0,
+   "how": "dk",
+   "country": "",
+   "sources": [
+    "https://www.mcdonalds.com/dk/da-dk/product/coca-cola-mellem.html"
+   ],
+   "like": [
+    [
+     1889,
+     1
+    ]
+   ],
+   "kw": "cola sodavand coke",
+   "icon": "soda"
+  },
+  {
+   "id": "mcdonald-s-coca-cola-zero-medium",
+   "brand": "McDonald's",
+   "section": "drink",
+   "en": "McDonald's Coca-Cola Zero, medium",
+   "da": "McDonald's Coca-Cola Zero, mellem",
+   "portion_en": "1 medium cup",
+   "portion_da": "1 mellem",
+   "n": {
+    "kcal": 1,
+    "protein": 0,
+    "carbs": 0,
+    "sugar": 0,
+    "fat": 0,
+    "satFat": 0,
+    "fibre": 0,
+    "salt": 0.12
+   },
+   "weight": 0,
+   "how": "dk",
+   "country": "",
+   "sources": [
+    "https://www.mcdonalds.com/dk/da-dk/product/coca-cola-zero-mellem.html",
+    "https://menupedia.se/mcdonalds-meny/"
+   ],
+   "like": [],
+   "kw": "cola zero sodavand coke light",
+   "icon": "soda"
+  },
+  {
+   "id": "burger-king-whopper",
+   "brand": "Burger King",
+   "section": "burger",
+   "en": "Burger King Whopper",
+   "da": "Burger King Whopper",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "n": {
+    "kcal": 621,
+    "protein": 29,
+    "carbs": 50,
+    "sugar": 12,
+    "fat": 34,
+    "satFat": 9.1,
+    "fibre": 3.8,
+    "salt": 2.7
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://bknoorderingstorage.blob.core.windows.net/assets/NutritionalInfo.pdf",
+    "https://coachguiden.no/ressurser/artikler/sunneste-fastfood"
+   ],
+   "like": [
+    [
+     1616,
+     1
+    ]
+   ],
+   "kw": "whopper bk",
+   "icon": "burger"
+  },
+  {
+   "id": "burger-king-whopper-with-cheese",
+   "brand": "Burger King",
+   "section": "burger",
+   "en": "Burger King Whopper Cheese",
+   "da": "Burger King Whopper Cheese",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "n": {
+    "kcal": 740,
+    "protein": 34,
+    "carbs": 53,
+    "sugar": 13,
+    "fat": 43,
+    "satFat": 13,
+    "fibre": 3.9,
+    "salt": 3.1
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://bknoorderingstorage.blob.core.windows.net/assets/NutritionalInfo.pdf",
+    "https://coachguiden.no/ressurser/artikler/sunneste-fastfood"
+   ],
+   "like": [
+    [
+     1619,
+     1
+    ]
+   ],
+   "kw": "whopper bk ost",
+   "icon": "burger"
+  },
+  {
+   "id": "burger-king-double-whopper",
+   "brand": "Burger King",
+   "section": "burger",
+   "en": "Burger King Double Whopper",
+   "da": "Burger King Double Whopper",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "n": {
+    "kcal": 851,
+    "protein": 49,
+    "carbs": 50,
+    "sugar": 12,
+    "fat": 50,
+    "satFat": 17,
+    "fibre": 3.8,
+    "salt": 2.9
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://bknoorderingstorage.blob.core.windows.net/assets/NutritionalInfo.pdf",
+    "https://coachguiden.no/ressurser/artikler/sunneste-fastfood"
+   ],
+   "like": [
+    [
+     1616,
+     1
+    ]
+   ],
+   "kw": "whopper bk dobbelt",
+   "icon": "burger"
+  },
+  {
+   "id": "burger-king-double-whopper-cheese",
+   "brand": "Burger King",
+   "section": "burger",
+   "en": "Burger King Double Whopper Cheese",
+   "da": "Burger King Double Whopper Cheese",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "n": {
+    "kcal": 929,
+    "protein": 54,
+    "carbs": 51,
+    "sugar": 13,
+    "fat": 57,
+    "satFat": 21,
+    "fibre": 3.8,
+    "salt": 3.7
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://bknoorderingstorage.blob.core.windows.net/assets/NutritionalInfo.pdf",
+    "https://coachguiden.no/ressurser/artikler/sunneste-fastfood"
+   ],
+   "like": [
+    [
+     1619,
+     1
+    ]
+   ],
+   "kw": "whopper bk dobbelt ost",
+   "icon": "burger"
+  },
+  {
+   "id": "burger-king-bacon-whopper-cheese",
+   "brand": "Burger King",
+   "section": "burger",
+   "en": "Burger King Bacon Whopper Cheese",
+   "da": "Burger King Bacon Whopper Cheese",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "n": {
+    "kcal": 771,
+    "protein": 36,
+    "carbs": 53,
+    "sugar": 13,
+    "fat": 45,
+    "satFat": 14,
+    "fibre": 4.0,
+    "salt": 3.5
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://bknoorderingstorage.blob.core.windows.net/assets/NutritionalInfo.pdf",
+    "https://coachguiden.no/ressurser/artikler/sunneste-fastfood"
+   ],
+   "like": [
+    [
+     1620,
+     1
+    ]
+   ],
+   "kw": "whopper bk bacon",
+   "icon": "burger"
+  },
+  {
+   "id": "burger-king-whopper-jr",
+   "brand": "Burger King",
+   "section": "burger",
+   "en": "Burger King Whopper Jr",
+   "da": "Burger King Whopper Jr",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "n": {
+    "kcal": 346,
+    "protein": 15,
+    "carbs": 31,
+    "sugar": 6.9,
+    "fat": 17,
+    "satFat": 4.0,
+    "fibre": 2.3,
+    "salt": 1.3
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://bknoorderingstorage.blob.core.windows.net/assets/NutritionalInfo.pdf",
+    "https://coachguiden.no/ressurser/artikler/sunneste-fastfood"
+   ],
+   "like": [
+    [
+     1616,
+     1
+    ]
+   ],
+   "kw": "whopper junior bk",
+   "icon": "burger"
+  },
+  {
+   "id": "burger-king-whopper-jr-cheese",
+   "brand": "Burger King",
+   "section": "burger",
+   "en": "Burger King Whopper Jr Cheese",
+   "da": "Burger King Whopper Jr Cheese",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "n": {
+    "kcal": 385,
+    "protein": 17,
+    "carbs": 32,
+    "sugar": 7.3,
+    "fat": 20,
+    "satFat": 6.1,
+    "fibre": 2.3,
+    "salt": 1.7
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://bknoorderingstorage.blob.core.windows.net/assets/NutritionalInfo.pdf",
+    "https://coachguiden.no/ressurser/artikler/sunneste-fastfood"
+   ],
+   "like": [
+    [
+     1619,
+     1
+    ]
+   ],
+   "kw": "whopper junior bk ost",
+   "icon": "burger"
+  },
+  {
+   "id": "burger-king-plantbased-whopper",
+   "brand": "Burger King",
+   "section": "burger",
+   "en": "Burger King Plant-based Whopper",
+   "da": "Burger King Plantbased Whopper",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "n": {
+    "kcal": 560,
+    "protein": 25,
+    "carbs": 51,
+    "sugar": 10,
+    "fat": 27,
+    "satFat": 4.7,
+    "fibre": 9.3,
+    "salt": 2.8
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://bknoorderingstorage.blob.core.windows.net/assets/NutritionalInfo.pdf",
+    "https://coachguiden.no/ressurser/artikler/sunneste-fastfood"
+   ],
+   "like": [
+    [
+     272,
+     0.35
+    ],
+    [
+     838,
+     0.45
+    ],
+    [
+     1964,
+     0.2
+    ]
+   ],
+   "kw": "whopper bk vegansk vegetar plant",
+   "icon": "burger"
+  },
+  {
+   "id": "burger-king-bacon-king",
+   "brand": "Burger King",
+   "section": "burger",
+   "en": "Burger King Bacon King",
+   "da": "Burger King Bacon King",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "n": {
+    "kcal": 1109,
+    "protein": 60,
+    "carbs": 51,
+    "sugar": 12,
+    "fat": 75,
+    "satFat": 29,
+    "fibre": 2.0,
+    "salt": 1.5
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://bknoorderingstorage.blob.core.windows.net/assets/NutritionalInfo.pdf",
+    "https://coachguiden.no/ressurser/artikler/sunneste-fastfood"
+   ],
+   "like": [
+    [
+     1620,
+     1
+    ]
+   ],
+   "kw": "bacon king bk",
+   "icon": "burger"
+  },
+  {
+   "id": "burger-king-hamburger",
+   "brand": "Burger King",
+   "section": "burger",
+   "en": "Burger King Hamburger",
+   "da": "Burger King Hamburger",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "n": {
+    "kcal": 279,
+    "protein": 15,
+    "carbs": 31,
+    "sugar": 7.1,
+    "fat": 10,
+    "satFat": 3.5,
+    "fibre": 1.8,
+    "salt": 1.2
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://bknoorderingstorage.blob.core.windows.net/assets/NutritionalInfo.pdf",
+    "https://coachguiden.no/ressurser/artikler/sunneste-fastfood"
+   ],
+   "like": [
+    [
+     1616,
+     1
+    ]
+   ],
+   "kw": "bk",
+   "icon": "burger"
+  },
+  {
+   "id": "burger-king-cheeseburger",
+   "brand": "Burger King",
+   "section": "burger",
+   "en": "Burger King Cheeseburger",
+   "da": "Burger King Cheeseburger",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "n": {
+    "kcal": 318,
+    "protein": 17,
+    "carbs": 31,
+    "sugar": 7.4,
+    "fat": 13,
+    "satFat": 5.5,
+    "fibre": 1.8,
+    "salt": 1.6
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://bknoorderingstorage.blob.core.windows.net/assets/NutritionalInfo.pdf",
+    "https://coachguiden.no/ressurser/artikler/sunneste-fastfood"
+   ],
+   "like": [
+    [
+     1619,
+     1
+    ]
+   ],
+   "kw": "bk ost",
+   "icon": "burger"
+  },
+  {
+   "id": "burger-king-double-cheeseburger",
+   "brand": "Burger King",
+   "section": "burger",
+   "en": "Burger King Double Cheeseburger",
+   "da": "Burger King Dobbelt Cheeseburger",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "n": {
+    "kcal": 461,
+    "protein": 29,
+    "carbs": 32,
+    "sugar": 7.8,
+    "fat": 23,
+    "satFat": 10,
+    "fibre": 1.8,
+    "salt": 2.1
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://bknoorderingstorage.blob.core.windows.net/assets/NutritionalInfo.pdf",
+    "https://coachguiden.no/ressurser/artikler/sunneste-fastfood"
+   ],
+   "like": [
+    [
+     1619,
+     1
+    ]
+   ],
+   "kw": "bk dobbelt ost",
+   "icon": "burger"
+  },
+  {
+   "id": "burger-king-long-chicken",
+   "brand": "Burger King",
+   "section": "chicken",
+   "en": "Burger King Long Chicken",
+   "da": "Burger King Long Chicken",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "n": {
+    "kcal": 618,
+    "protein": 26,
+    "carbs": 49,
+    "sugar": 5.8,
+    "fat": 35,
+    "satFat": 3.5,
+    "fibre": 3.0,
+    "salt": 2.9
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://bknoorderingstorage.blob.core.windows.net/assets/NutritionalInfo.pdf",
+    "https://coachguiden.no/ressurser/artikler/sunneste-fastfood"
+   ],
+   "like": [
+    [
+     1621,
+     1
+    ]
+   ],
+   "kw": "long chicken kylling bk",
+   "icon": "chicken"
+  },
+  {
+   "id": "burger-king-crispy-chicken",
+   "brand": "Burger King",
+   "section": "chicken",
+   "en": "Burger King Crispy Chicken",
+   "da": "Burger King Crispy Chicken",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "n": {
+    "kcal": 434,
+    "protein": 16,
+    "carbs": 45,
+    "sugar": 5.8,
+    "fat": 21,
+    "satFat": 2.9,
+    "fibre": 2.9,
+    "salt": 2.7
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://bknoorderingstorage.blob.core.windows.net/assets/NutritionalInfo.pdf",
+    "https://coachguiden.no/ressurser/artikler/sunneste-fastfood"
+   ],
+   "like": [
+    [
+     1621,
+     1
+    ]
+   ],
+   "kw": "crispy kylling bk",
+   "icon": "chicken"
+  },
+  {
+   "id": "burger-king-king-fish",
+   "brand": "Burger King",
+   "section": "chicken",
+   "en": "Burger King King Fish",
+   "da": "Burger King King Fisk",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "n": {
+    "kcal": 443,
+    "protein": 17,
+    "carbs": 42,
+    "sugar": 6.1,
+    "fat": 21,
+    "satFat": 3.7,
+    "fibre": 3.8,
+    "salt": 2.2
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://bknoorderingstorage.blob.core.windows.net/assets/NutritionalInfo.pdf",
+    "https://coachguiden.no/ressurser/artikler/sunneste-fastfood"
+   ],
+   "like": [
+    [
+     1465,
+     0.55
+    ],
+    [
+     838,
+     0.3
+    ],
+    [
+     1964,
+     0.15
+    ]
+   ],
+   "kw": "fisk fish fiskeburger bk",
+   "icon": "fish"
+  },
+  {
+   "id": "burger-king-chicken-nuggets-4-pieces",
+   "brand": "Burger King",
+   "section": "sides",
+   "en": "Burger King Chicken Nuggets, 4 pieces",
+   "da": "Burger King Chicken Nuggets, 4 stk",
+   "portion_en": "4 pieces",
+   "portion_da": "4 stk.",
+   "n": {
+    "kcal": 197,
+    "protein": 10,
+    "carbs": 13,
+    "sugar": 0.0,
+    "fat": 10,
+    "satFat": 1.0,
+    "fibre": 0.7,
+    "salt": 1.0
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://bknoorderingstorage.blob.core.windows.net/assets/NutritionalInfo.pdf",
+    "https://coachguiden.no/ressurser/artikler/sunneste-fastfood"
+   ],
+   "like": [
+    [
+     1645,
+     1
+    ]
+   ],
+   "kw": "nuggets kylling bk",
+   "icon": "nuggets"
+  },
+  {
+   "id": "burger-king-chicken-nuggets-6-pieces",
+   "brand": "Burger King",
+   "section": "sides",
+   "en": "Burger King Chicken Nuggets, 6 pieces",
+   "da": "Burger King Chicken Nuggets, 6 stk",
+   "portion_en": "6 pieces",
+   "portion_da": "6 stk.",
+   "n": {
+    "kcal": 295,
+    "protein": 15,
+    "carbs": 20,
+    "sugar": 0.0,
+    "fat": 15,
+    "satFat": 2.0,
+    "fibre": 1.1,
+    "salt": 1.5
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://bknoorderingstorage.blob.core.windows.net/assets/NutritionalInfo.pdf",
+    "https://coachguiden.no/ressurser/artikler/sunneste-fastfood"
+   ],
+   "like": [
+    [
+     1645,
+     1
+    ]
+   ],
+   "kw": "nuggets kylling bk",
+   "icon": "nuggets"
+  },
+  {
+   "id": "burger-king-chicken-nuggets-9-pieces",
+   "brand": "Burger King",
+   "section": "sides",
+   "en": "Burger King Chicken Nuggets, 9 pieces",
+   "da": "Burger King Chicken Nuggets, 9 stk",
+   "portion_en": "9 pieces",
+   "portion_da": "9 stk.",
+   "n": {
+    "kcal": 442,
+    "protein": 23,
+    "carbs": 30,
+    "sugar": 1.0,
+    "fat": 23,
+    "satFat": 3.0,
+    "fibre": 1.6,
+    "salt": 2.2
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://bknoorderingstorage.blob.core.windows.net/assets/NutritionalInfo.pdf",
+    "https://coachguiden.no/ressurser/artikler/sunneste-fastfood"
+   ],
+   "like": [
+    [
+     1645,
+     1
+    ]
+   ],
+   "kw": "nuggets kylling bk",
+   "icon": "nuggets"
+  },
+  {
+   "id": "burger-king-king-fries-small",
+   "brand": "Burger King",
+   "section": "sides",
+   "en": "Burger King King Fries, small",
+   "da": "Burger King King Fries, lille",
+   "portion_en": "1 small portion",
+   "portion_da": "1 lille portion",
+   "n": {
+    "kcal": 330,
+    "protein": 3.9,
+    "carbs": 45,
+    "sugar": 0.0,
+    "fat": 14,
+    "satFat": 4.2,
+    "fibre": 4.3,
+    "salt": 0.1
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://bknoorderingstorage.blob.core.windows.net/assets/NutritionalInfo.pdf",
+    "https://coachguiden.no/ressurser/artikler/sunneste-fastfood"
+   ],
+   "like": [
+    [
+     1209,
+     1
+    ]
+   ],
+   "kw": "pomfritter fritter bk",
+   "icon": "fries"
+  },
+  {
+   "id": "burger-king-king-fries-medium",
+   "brand": "Burger King",
+   "section": "sides",
+   "en": "Burger King King Fries, medium",
+   "da": "Burger King King Fries, mellem",
+   "portion_en": "1 medium portion",
+   "portion_da": "1 mellem portion",
+   "n": {
+    "kcal": 426,
+    "protein": 5.0,
+    "carbs": 58,
+    "sugar": 0.6,
+    "fat": 18,
+    "satFat": 5.4,
+    "fibre": 5.6,
+    "salt": 0.2
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://bknoorderingstorage.blob.core.windows.net/assets/NutritionalInfo.pdf",
+    "https://coachguiden.no/ressurser/artikler/sunneste-fastfood"
+   ],
+   "like": [
+    [
+     1209,
+     1
+    ]
+   ],
+   "kw": "pomfritter fritter bk",
+   "icon": "fries"
+  },
+  {
+   "id": "burger-king-king-fries-large",
+   "brand": "Burger King",
+   "section": "sides",
+   "en": "Burger King King Fries, large",
+   "da": "Burger King King Fries, stor",
+   "portion_en": "1 large portion",
+   "portion_da": "1 stor portion",
+   "n": {
+    "kcal": 584,
+    "protein": 6.9,
+    "carbs": 80,
+    "sugar": 0.8,
+    "fat": 25,
+    "satFat": 7.4,
+    "fibre": 7.6,
+    "salt": 0.2
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://bknoorderingstorage.blob.core.windows.net/assets/NutritionalInfo.pdf",
+    "https://coachguiden.no/ressurser/artikler/sunneste-fastfood"
+   ],
+   "like": [
+    [
+     1209,
+     1
+    ]
+   ],
+   "kw": "pomfritter fritter bk",
+   "icon": "fries"
+  },
+  {
+   "id": "burger-king-onion-rings-medium",
+   "brand": "Burger King",
+   "section": "sides",
+   "en": "Burger King Onion Rings, medium (12)",
+   "da": "Burger King Onion Rings, mellem (12)",
+   "portion_en": "1 medium portion",
+   "portion_da": "1 mellem portion",
+   "n": {
+    "kcal": 341,
+    "protein": 5.5,
+    "carbs": 43,
+    "sugar": 5.7,
+    "fat": 16,
+    "satFat": 7.4,
+    "fibre": 0.7,
+    "salt": 0.7
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://bknoorderingstorage.blob.core.windows.net/assets/NutritionalInfo.pdf",
+    "https://coachguiden.no/ressurser/artikler/sunneste-fastfood"
+   ],
+   "like": [
+    [
+     114,
+     1
+    ]
+   ],
+   "kw": "løgringe onion rings bk",
+   "icon": "onion"
+  },
+  {
+   "id": "burger-king-chili-cheese-4",
+   "brand": "Burger King",
+   "section": "sides",
+   "en": "Burger King Chili Cheese bites, 4 pieces",
+   "da": "Burger King Chili Cheese, 4 stk",
+   "portion_en": "4 pieces",
+   "portion_da": "4 stk.",
+   "n": {
+    "kcal": 235,
+    "protein": 6.2,
+    "carbs": 19,
+    "sugar": 0.7,
+    "fat": 15,
+    "satFat": 5.7,
+    "fibre": 1.9,
+    "salt": 1.5
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://bknoorderingstorage.blob.core.windows.net/assets/NutritionalInfo.pdf",
+    "https://coachguiden.no/ressurser/artikler/sunneste-fastfood"
+   ],
+   "like": [
+    [
+     1645,
+     1
+    ]
+   ],
+   "kw": "chili cheese bites bk",
+   "icon": "nuggets"
+  },
+  {
+   "id": "burger-king-soft-ice",
+   "brand": "Burger King",
+   "section": "sweet",
+   "en": "Burger King soft ice",
+   "da": "Burger King softice",
+   "portion_en": "1 item",
+   "portion_da": "1 stk.",
+   "n": {
+    "kcal": 157,
+    "protein": 4,
+    "carbs": 26,
+    "sugar": 26,
+    "fat": 4,
+    "satFat": 3,
+    "fibre": 0,
+    "salt": 0.2
+   },
+   "weight": 0,
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://bknoorderingstorage.blob.core.windows.net/assets/NutritionalInfo.pdf",
+    "https://coachguiden.no/ressurser/artikler/sunneste-fastfood"
+   ],
+   "like": [
+    [
+     1929,
+     1
+    ]
+   ],
+   "kw": "softice is ice cream bk",
+   "icon": "icecream"
+  }
+ ]
+}
