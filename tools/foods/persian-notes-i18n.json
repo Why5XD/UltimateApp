@@ -1184,5 +1184,65 @@
    "note": "برگ کلم که دور گوشت چرخ‌کرده، برنج، لپه و سبزی پیچیده و در سس ملس گوجه پخته می‌شود. کلمِ زیاد آن را نسبتاً سبک می‌کند.",
    "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ کلم و سبزی ویتامین C و K و فولات می‌دهند؛ لپه فیبر و پتاسیم اضافه می‌کند."
   }
+ },
+ "kuku-loobia-sabz": {
+  "da": {
+   "note": "En tyk æggekage med grønne bønner, løg, hvidløg og gurkemeje, stegt og bagt i én pande. Mængden af olie varierer fra kok til kok.",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; æggene giver B12-vitamin, D-vitamin og selen; de grønne bønner og krydderurterne giver K- og C-vitamin; melet er regnet uberiget, som i Iran og Danmark."
+  },
+  "fa": {
+   "note": "کوکوی ضخیم تخم‌مرغ با لوبیا سبز، پیاز، سیر و زردچوبه که در یک تابه سرخ و بعد در فر پخته می‌شود. مقدار روغن از آشپزی به آشپز دیگر فرق می‌کند.",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ تخم‌مرغ ویتامین B12، ویتامین D و سلنیوم می‌دهد؛ لوبیا سبز و سبزی ویتامین K و C اضافه می‌کنند؛ آرد بدون ویتامین افزوده حساب شده، مثل ایران و دانمارک."
+  }
+ },
+ "sosis-bandari": {
+  "da": {
+   "note": "Skivede pølser stegt med masser af løg, hvidløg, chili og tomatpuré – gademad fra Bandar Abbas. Registrér brød og mayonnaise for sig.",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; det meste natrium kommer fra selve pølserne (saltet i pølsen er talt med); tomatpuréen og løgene giver kalium og lidt C-vitamin; USDA-værdier for frankfurterpølser af oksekød står i stedet for pølsen."
+  },
+  "fa": {
+   "note": "سوسیس حلقه‌شده که با پیاز زیاد، سیر، فلفل تند و رب گوجه سرخ می‌شود؛ غذای خیابانی بندرعباس. نان و سس مایونز را جدا ثبت کنید.",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ بیشتر سدیم از خود سوسیس می‌آید (نمکِ داخل سوسیس حساب شده است)؛ رب گوجه و پیاز پتاسیم و کمی ویتامین C می‌دهند؛ به جای سوسیس، مقادیر USDA برای سوسیس فرانکفورتی گوشت گاو به کار رفته است."
+  }
+ },
+ "cake-yazdi": {
+  "da": {
+   "note": "Små, bløde yoghurtkager med kardemomme og rosenvand fra byen Yazd; serveres til te.",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; bagning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; æggene, yoghurten og smørret giver A-vitamin, B12 og calcium; bagepulveret giver lidt natrium; melet er regnet uberiget, som i Iran og Danmark."
+  },
+  "fa": {
+   "note": "کیک‌های کوچک و نرم ماستی با هل و گلاب، از شهر یزد؛ کنار چای خورده می‌شود.",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن در فر ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ تخم‌مرغ، ماست و کره ویتامین A، B12 و کلسیم می‌دهند؛ بکینگ پودر کمی سدیم اضافه می‌کند؛ آرد بدون ویتامین افزوده حساب شده، مثل ایران و دانمارک."
+  }
+ },
+ "nan-e-keshmeshi": {
+  "da": {
+   "note": "Tynde, bløde smørsmåkager med rosiner, en klassiker til det persiske nytår (Nowruz). Mest smør og sukker.",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; bagning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; rosinerne giver kalium og lidt jern, smørret og æggene A-vitamin; melet er regnet uberiget, som i Iran og Danmark."
+  },
+  "fa": {
+   "note": "شیرینی نازک و نرم کره‌ای با کشمش، از شیرینی‌های همیشگی عید نوروز. بیشترش کره و شکر است.",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن در فر ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ کشمش پتاسیم و کمی آهن می‌دهد و کره و تخم‌مرغ ویتامین A؛ آرد بدون ویتامین افزوده حساب شده، مثل ایران و دانمارک."
+  }
+ },
+ "nan-e-gerdooee": {
+  "da": {
+   "note": "Seje småkager af malede valnødder, æggeblomme og sukker, uden mel. Små, men fede: mest fedt fra valnødderne.",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; bagning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; valnødderne giver magnesium, fosfor, B6-vitamin og folat; æggeblommerne giver A-, D- og B12-vitamin."
+  },
+  "fa": {
+   "note": "شیرینی نرم و کمی کشدار از گردوی آسیاب‌شده، زرده تخم‌مرغ و شکر، بدون آرد. کوچک است ولی پرکالری: بیشترش چربی گردو است.",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن در فر ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ گردو منیزیم، فسفر، ویتامین B6 و فولات می‌دهد؛ زرده تخم‌مرغ ویتامین A، D و B12 می‌دهد."
+  }
+ },
+ "ash-e-mast": {
+  "da": {
+   "note": "Mindre sikkert: tykkelsen varierer meget fra kok til kok. En varm, syrlig yoghurtsuppe med ris, kikærter, krydderurter og små kødboller, toppet med stegt løg, hvidløg og mynte.",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; yoghurten giver calcium og B12; oksekødet giver zink og jern; krydderurterne giver K-vitamin; risene er regnet uberigede."
+  },
+  "fa": {
+   "note": "کمتر مطمئنیم: غلظتش از آشپزی به آشپز دیگر خیلی فرق می‌کند. آشی گرم و ملس از ماست با برنج، نخود، سبزی و کوفته‌ریزه، با پیازداغ، سیرداغ و نعناداغ روی آن.",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ ماست کلسیم و B12 می‌دهد؛ گوشت گاو روی و آهن می‌دهد؛ سبزی ویتامین K اضافه می‌کند؛ برنج بدون ویتامین افزوده حساب شده است."
+  }
  }
 }

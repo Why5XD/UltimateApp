@@ -1,0 +1,346 @@
+[
+ {
+  "slug": "kuku-loobia-sabz",
+  "en": "Kuku loobia sabz (Persian green bean frittata)",
+  "fa_latin": "Kuku-ye loobia sabz",
+  "fa": "کوکو لوبیا سبز",
+  "da": "Kuku loobia sabz – persisk æggekage med grønne bønner",
+  "per100g": {
+   "kcal": 159,
+   "protein": 6.6,
+   "carbs": 7.6,
+   "fat": 11.7,
+   "fibre": 1.6
+  },
+  "portion": {
+   "g": 130,
+   "label_en": "1 wedge (1/6 of the pan)",
+   "label_da": "1 stykke (1/6 af panden)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://cupofyum.com/recipes/kuku-loobia-sabz/print",
+    "what": "Recipe (Cup of Yum), 4-8 servings: 250 g green beans, 8 large eggs, 50 g plain flour, 1 tsp baking powder, 3 tbsp vegetable oil, 1 red onion, 4 garlic cloves, 20 g coriander, turmeric, advieh, saffron water, juice of 1/2 lime; started on the stove, baked 20-25 min",
+    "values": "149 kcal, P7.3 C9.1 F9.4 fibre 1.4 per 100 g calculated (1278 kcal / ~860 g cooked)"
+   },
+   {
+    "url": "https://eatinglove.com/recipe-depth/125685/Kuku-Loobia-Sabz-Green-Bean-Frittata",
+    "what": "Recipe (Epicurious, republished by EatingLove; epicurious.com itself could not be opened): 1 lb green beans, 5 large eggs, 1 tbsp flour, 1/3 cup vegetable oil, turmeric, salt, pepper",
+    "values": "169 kcal, P5.9 C6.0 F14.0 fibre 1.9 per 100 g calculated (1175 kcal / ~695 g cooked)"
+   },
+   {
+    "url": "https://joanne-eatswellwithothers.com/easyrecipe-print/17703-0/",
+    "what": "Comparison only (not averaged): version from Naz Deravian's \"Bottom of the Pot\": 1 lb green beans, 6 eggs, about 1/2 cup + 2 tbsp olive oil, onion, carrot, red pepper, sumac; 8 servings",
+    "values": "about 195 kcal per 100 g calculated: an oilier, crispier version is richer"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): green beans raw 169961, whole egg raw 171287, wheat flour unenriched 169761, soybean oil 171411, onion 170000, garlic 169230, coriander 169997, lime juice 168156, turmeric 172231, baking powder 172804, black pepper 170931",
+    "values": "per-ingredient values used in calc10.py"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (149 and 169 kcal/100 g: more flour and eggs vs more oil). Atwater 4×6.6+4×7.6+9×11.7+2×1.6 = 165 vs 159 (4 %) OK. Cooked weight assumed: ~12 % lost as steam (sautéed onion and beans, saffron water, baking). All frying oil stays in the kuku. Bread and yogurt on the side are not included. Portion 1 wedge ≈ 130 g (1/6 of a 25-30 cm pan).",
+  "note_short": "A thick egg cake with green beans, onion, garlic and turmeric, fried and baked in one pan. The oil differs between cooks.",
+  "search_words": [
+   "kuku loobia sabz",
+   "kookoo loobia sabz",
+   "kuku lubia sabz",
+   "kookoo lubia",
+   "kuku loobia",
+   "green bean kuku",
+   "green bean frittata",
+   "green bean omelette",
+   "persian frittata",
+   "grønne bønner",
+   "æggekage",
+   "کوکو لوبیا سبز",
+   "کوکو لوبیا",
+   "کوکوی لوبیا سبز",
+   "کوکو لوبیاسبز"
+  ]
+ },
+ {
+  "slug": "sosis-bandari",
+  "en": "Sosis bandari (spicy Persian sausage with onion and tomato)",
+  "fa_latin": "Sosis bandari",
+  "fa": "سوسیس بندری",
+  "da": "Sosis bandari – stærk persisk pølseret med løg og tomat",
+  "per100g": {
+   "kcal": 241,
+   "protein": 7.0,
+   "carbs": 8.1,
+   "fat": 20.3,
+   "fibre": 1.3
+  },
+  "portion": {
+   "g": 200,
+   "label_en": "1 serving (filling, no bread)",
+   "label_da": "1 portion (fyld, uden brød)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.hamisharafi.com/free-recipes/sosis-bandari",
+    "what": "Recipe (Hami Sharafi), 4 servings: 400 g beef frankfurter-style sausage, 4 medium onions, 8 garlic cloves, 1 chilli, 4 tbsp tomato paste, 6 tbsp vegetable oil, turmeric, black pepper, 1/2 cup water simmered 5 min; the optional 200 g fried potatoes left out",
+    "values": "267 kcal, P6.7 C9.1 F23.0 fibre 1.4 per 100 g calculated (2267 kcal / ~850 g cooked)"
+   },
+   {
+    "url": "https://labsalliebe.com/en/wprm_print/sosis-bandari-persian-style-currywurst",
+    "what": "Recipe (Labsalliebe), 4 servings: 8 chilli beef frankfurters (counted 45 g each), 2 onions, 1 tbsp oil, 4 tbsp tomato paste, turmeric, paprika, 1-2 glasses of water cooked down",
+    "values": "215 kcal, P7.3 C7.1 F17.7 fibre 1.2 per 100 g calculated (1411 kcal / ~655 g cooked)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g: beef frankfurter unheated 173862, onion 170000, garlic 169230, green chilli 170497, tomato paste 170459, soybean oil 171411, turmeric 172231, paprika 171329, black pepper 170931",
+    "values": "per-ingredient values used in calc10.py"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (267 and 215 kcal/100 g: 6 tbsp vs 1 tbsp oil). Atwater 4×7.0+4×8.1+9×20.3+2×1.3 = 246 vs 241 (2 %) OK. Cooked weight assumed: onions fried golden lose ~50 % (Hami) / ~40 % (Labsalliebe), sausage slices ~8 %, about half the 120 ml water boils off (Hami), ~100 g of the 1-2 glasses of water is left as sauce (Labsalliebe). All frying oil stays in the pan. Sausages in Iran are often chicken or beef with starch and less fat than a beef frankfurter, so Iranian street versions can be a little lighter. Bread, pickles and mayonnaise are NOT included. Portion ≈ 200 g of filling (the recipes give ~165-210 g a serving).",
+  "note_short": "Sliced sausages fried with lots of onion, garlic, chilli and tomato paste, a street food from Bandar Abbas. Log the bread and mayonnaise separately.",
+  "search_words": [
+   "sosis bandari",
+   "sausage bandari",
+   "sosis",
+   "bandari",
+   "persian sausage",
+   "persian hot dog",
+   "sausage sandwich",
+   "currywurst",
+   "pølse",
+   "pølseret",
+   "سوسیس بندری",
+   "سوسیس",
+   "بندری",
+   "ساندویچ بندری",
+   "ساندویچ سوسیس بندری"
+  ]
+ },
+ {
+  "slug": "cake-yazdi",
+  "en": "Cake yazdi (Persian cardamom and rosewater muffin)",
+  "fa_latin": "Cake yazdi",
+  "fa": "کیک یزدی",
+  "da": "Cake yazdi – persisk muffin med kardemomme og rosenvand",
+  "per100g": {
+   "kcal": 344,
+   "protein": 6.2,
+   "carbs": 47.1,
+   "fat": 14.9,
+   "fibre": 1.0
+  },
+  "portion": {
+   "g": 75,
+   "label_en": "1 cake (muffin size)",
+   "label_da": "1 kage (muffinstørrelse)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://thecaspianchef.com/wprm_print/cake-yazdi",
+    "what": "Recipe (The Caspian Chef), 12 cupcakes: 300 g flour, 200 g sugar, 2 eggs, 245 g whole-milk yogurt, 113 g butter, 4 tbsp rose water, saffron water, cardamom, baking powder and soda, pistachios on top (counted with white flour, as in Iran)",
+    "values": "316 kcal, P5.7 C46.7 F12.1 fibre 1.1 per 100 g calculated (3031 kcal / ~960 g cooked)"
+   },
+   {
+    "url": "https://iroon.com/irtn/vlog/51880",
+    "what": "Recipe (iroon.com, Iranian site), 10-11 big cakes: 240 g flour, 3 eggs, 110 g oil, 150 g full-fat yogurt, 150 g sugar, 20 g honey, 20 g rose water, cardamom, 6 g baking powder, sesame on top",
+    "values": "372 kcal, P6.6 C47.5 F17.6 fibre 1.0 per 100 g calculated (2828 kcal / ~760 g cooked)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g: wheat flour unenriched 169761, sugar 169655, whole egg 171287, whole-milk yogurt 171284, unsalted butter 173430, soybean oil 171411, honey 169640, cardamom 170919, baking powder 172804, baking soda 175040, pistachios 170184, sesame 170150",
+    "values": "per-ingredient values used in calc10.py"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (316 and 372 kcal/100 g: butter vs more oil). Atwater 4×6.2+4×47.1+9×14.9+2×1.0 = 349 vs 344 (2 %) OK. Cooked weight assumed: ~11 % lost in baking (usual for muffins). Rose water and saffron water counted as water. Portion 1 cake ≈ 75 g (the recipes give ~70-80 g a cake).",
+  "note_short": "Small, soft yogurt cakes with cardamom and rose water from the city of Yazd, served with tea.",
+  "search_words": [
+   "cake yazdi",
+   "kayk yazdi",
+   "keyk yazdi",
+   "yazdi cake",
+   "cake e yazdi",
+   "persian cupcake",
+   "persian muffin",
+   "cardamom muffin",
+   "rosewater cupcake",
+   "muffin",
+   "kage",
+   "کیک یزدی",
+   "کیک",
+   "یزدی",
+   "کیک‌یزدی"
+  ]
+ },
+ {
+  "slug": "nan-e-keshmeshi",
+  "en": "Nan-e keshmeshi (Persian raisin cookies)",
+  "fa_latin": "Nan-e keshmeshi",
+  "fa": "نان کشمشی",
+  "da": "Nan-e keshmeshi – persiske rosinsmåkager",
+  "per100g": {
+   "kcal": 438,
+   "protein": 5.3,
+   "carbs": 63.1,
+   "fat": 19.4,
+   "fibre": 1.7
+  },
+  "portion": {
+   "g": 25,
+   "label_en": "1 cookie",
+   "label_da": "1 småkage"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://thecaspianchef.com/wprm_print/naan-e-keshmeshi",
+    "what": "Recipe (The Caspian Chef), 35 cookies: 2 sticks (227 g) butter, 1 cup sugar, 3 eggs, 1 cup raisins, 2 cups flour, 2 tbsp rose water, vanilla (counted with white flour)",
+    "values": "447 kcal, P5.7 C56.8 F22.9 fibre 1.5 per 100 g calculated (3935 kcal / ~880 g cooked)"
+   },
+   {
+    "url": "https://www.kingarthurbaking.com/recipes/nan-e-keshmeshi-persian-raisin-cookies-recipe",
+    "what": "Recipe (Ramin Ganeshram for King Arthur), 42 cookies: 298 g raisins soaked in 1/2 cup black tea (~40 g taken up), 227 g butter, 347 g sugar, 2 eggs, 360 g flour, vanilla, baking soda",
+    "values": "430 kcal, P5.0 C69.3 F16.0 fibre 1.9 per 100 g calculated (5327 kcal / ~1240 g cooked)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g: unsalted butter 173430, sugar 169655, whole egg 171287, raisins 168165, wheat flour unenriched 169761, vanilla extract 173471, black tea 173227, baking soda 175040",
+    "values": "per-ingredient values used in calc10.py"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (447 and 430 kcal/100 g). Atwater 4×5.3+4×63.1+9×19.4+2×1.7 = 452 vs 438 (3 %) OK. Cooked weight assumed: ~10-12 % lost in baking (thin cookies). Portion 1 cookie ≈ 25 g (the recipes give ~25-30 g a cookie; bakery cookies in Iran are often smaller, ~10-15 g).",
+  "note_short": "Thin, soft butter cookies with raisins, a Nowruz classic. Mostly butter and sugar.",
+  "search_words": [
+   "nan-e keshmeshi",
+   "nan e keshmeshi",
+   "naan-e keshmeshi",
+   "noon keshmeshi",
+   "shirini keshmeshi",
+   "keshmeshi",
+   "raisin cookies",
+   "persian raisin cookies",
+   "nowruz cookies",
+   "rosin",
+   "småkager",
+   "نان کشمشی",
+   "شیرینی کشمشی",
+   "کشمشی",
+   "نون کشمشی"
+  ]
+ },
+ {
+  "slug": "nan-e-gerdooee",
+  "en": "Nan-e gerdooee (Persian walnut cookies)",
+  "fa_latin": "Nan-e gerdooee",
+  "fa": "نان گردویی",
+  "da": "Nan-e gerdooee – persiske valnøddesmåkager",
+  "per100g": {
+   "kcal": 564,
+   "protein": 12.4,
+   "carbs": 33.6,
+   "fat": 45.4,
+   "fibre": 4.2
+  },
+  "portion": {
+   "g": 15,
+   "label_en": "1 cookie",
+   "label_da": "1 småkage"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.linsfood.com/persian-walnut-cookies-naan-e-gerdooi/",
+    "what": "Recipe (Lin's Food), 24 cookies: 200 g walnuts, 4 egg yolks, 100 g icing sugar, vanilla, cardamom; the page's own nutrition box says 81 kcal a cookie",
+    "values": "552 kcal, P11.8 C37.4 F42.4 fibre 3.9 per 100 g calculated (1933 kcal / ~350 g cooked)"
+   },
+   {
+    "url": "https://www.carolinescooking.com/wprm_print/persian-walnut-cookies-nan-e-gerdui",
+    "what": "Recipe (Caroline's Cooking), about 12 cookies: 1 cup walnut pieces + a few on top, 2 egg yolks, 3 tbsp sugar, vanilla; the page's own nutrition box says 87 kcal a cookie",
+    "values": "576 kcal, P13.0 C29.7 F48.3 fibre 4.5 per 100 g calculated (1094 kcal / ~190 g cooked)"
+   },
+   {
+    "url": "https://www.kingarthurbaking.com/recipes/nan-e-gerdui-persian-walnut-cookies-recipe",
+    "what": "Comparison only (not used): a different style with butter, flour and rice flour instead of egg yolks",
+    "values": "not calculated"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g: walnuts 170187, egg yolk raw 172184, powdered sugar 169656, sugar 169655, vanilla extract 173471, cardamom 170919",
+    "values": "per-ingredient values used in calc10.py"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (552 and 576 kcal/100 g); both pages' own nutrition boxes agree (81 kcal / ~14.6 g and 87 kcal / ~15.8 g ≈ 555 and 551 kcal/100 g). Atwater 4×12.4+4×33.6+9×45.4+2×4.2 = 601 vs 564 (7 %) OK. (the calculation sits a little above the kcal because USDA's own kcal for walnuts is lower than 4/4/9). Cooked weight assumed: ~6 % lost in baking (only the yolks hold water). Portion 1 cookie ≈ 15 g.",
+  "note_short": "Chewy cookies made of ground walnuts, egg yolk and sugar, no flour. Small, but rich: mostly walnut fat.",
+  "search_words": [
+   "nan-e gerdooee",
+   "nan e gerdooee",
+   "nan-e gerdui",
+   "naan-e gerdooi",
+   "nan gerdui",
+   "shirini gerdooee",
+   "gerdooee",
+   "walnut cookies",
+   "persian walnut cookies",
+   "gluten free cookies",
+   "valnød",
+   "småkager",
+   "نان گردویی",
+   "شیرینی گردویی",
+   "گردویی",
+   "نون گردویی"
+  ]
+ },
+ {
+  "slug": "ash-e-mast",
+  "en": "Ash-e mast (Persian yogurt soup with meatballs)",
+  "fa_latin": "Ash-e mast",
+  "fa": "آش ماست",
+  "da": "Ash-e mast – persisk yoghurtsuppe med kødboller",
+  "per100g": {
+   "kcal": 96,
+   "protein": 4.6,
+   "carbs": 9.9,
+   "fat": 4.2,
+   "fibre": 1.1
+  },
+  "portion": {
+   "g": 350,
+   "label_en": "1 bowl",
+   "label_da": "1 skål"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://turmericsaffron.blogspot.com/2011/02/ash-e-mast-hearty-persian-yogurt-soup.html",
+    "what": "Recipe (Turmeric & Saffron, Azita Mehran), 6 servings: 1 cup rice, 1/2 cup chickpeas, 2 cups full-fat yogurt, dill, scallion, cilantro, 1 egg yolk, 1-2 tbsp flour; meatballs of 1/2 lb lean beef + 1 onion fried in 2-3 tbsp butter; topping of a large onion, 5 garlic cloves and 3 tbsp dried mint fried in \"a little oil\" (counted 3 tbsp); water not given",
+    "values": "114 kcal, P4.6 C12.2 F5.3 fibre 1.0 per 100 g calculated (2629 kcal / ~2300 g cooked)"
+   },
+   {
+    "url": "https://www.food.com/recipe/iranian-yogurt-soup-ashe-mast-266721",
+    "what": "Recipe (Food.com): 1/2 lb ground beef, 1 small onion, 4 cups yogurt, 1/4 cup rice, 1 egg, 1 tbsp flour, 4 1/2 cups water, parsley, green onion, cilantro, 1 can chickpeas + 1 can white beans (16 oz, drained), garlic and dried mint in butter; no serving count given",
+    "values": "77 kcal, P4.5 C7.7 F3.2 fibre 1.2 per 100 g calculated (2166 kcal / ~2815 g cooked)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g: rice long-grain unenriched raw 169756, chickpeas raw 173756, canned chickpeas drained 173801, canned white beans 175204, whole-milk yogurt 171284, ground beef 90/10 174030 and 85/15 171796, egg yolk 172184, whole egg 171287, wheat flour unenriched 169761, butter 173430, soybean oil 171411, onion 170000, garlic 169230, dill 172233, scallion 170005, coriander 169997, parsley 170416, dried spearmint 172239, turmeric 172231",
+    "values": "per-ingredient values used in calc10.py"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (114 and 77 kcal/100 g: lots of rice + a fried topping vs more yogurt, beans and water). Less sure: Turmeric & Saffron gives no water amount and no oil amount for the topping, so its finished weight (~2.3 kg, ~380 g a bowl for 6) and 3 tbsp oil are assumed. Atwater 4×4.6+4×9.9+9×4.2+2×1.1 = 98 vs 96 (2 %) OK. Cooked weight assumed: rice and chickpeas take up water, ~250 g (Food.com, 45 min) and more in the longer Turmeric & Saffron cook boil off; meatball fat stays in the soup. Portion 1 bowl ≈ 350 g.",
+  "note_short": "Less sure: thickness differs a lot between cooks. A warm, sour yogurt soup with rice, chickpeas, herbs and small meatballs, topped with fried onion, garlic and mint.",
+  "search_words": [
+   "ash-e mast",
+   "ash e mast",
+   "ashe mast",
+   "aash-e maast",
+   "ash mast",
+   "yogurt soup",
+   "persian yogurt soup",
+   "yoghurt soup",
+   "yoghurtsuppe",
+   "آش ماست",
+   "آش‌ماست",
+   "آش ماست با کوفته"
+  ]
+ }
+]

@@ -426,6 +426,30 @@ phone's data is tied to the web address and database name, so never rename those
   maths in scratchpad p9/mains/calc9.py, not kept). STILL TO DO Persian: pashmak, lavashak, sweet ajil, halim bademjan, kaleh
   pacheh, keshmesh polo, shishlik, kabab bakhtiari, ash-e doogh, sosis bandari, naz khatoon, ash-e mast, kuku loobia sabz,
   cake yazdi, nan-e keshmeshi, nan-e gerdooee.
+- **STANDING RULE (owner, 0.22.0): EVERY food has fibre + vitamins & minerals, not only kcal/protein/carbs/fat** ("always
+  remember that every food in our database should have fibers and the vitamins besides the 3 big ones"). Any new food source
+  must bring them or get them borrowed. How (0.22.0): `tools/foods/like_match.py` picks a similar Frida food (name words incl.
+  Danish compounds + SYN word map, then protein/carbs/fat energy split + kcal; no alcoholic like foods; macro-closest fallback);
+  `tools/foods/like_fill.py` (run after off_dk.py / takeaway.py / persian.py / coffee.py) writes `l` (Frida id) into every
+  off-dk.json product and `data/foods/like-map.json` {key: Frida key} for the ~200 Frida/takeaway/Persian foods with gaps
+  (OVERRIDE / OVERRIDE_DA = hand-checked picks; NOFILL agar, sorbitol; spirits and ~0 kcal drinks skipped: real values ≈ 0).
+  The app (`borrowNutrients` / `fillFrom` / `likeFor` in data.js) fills ONLY missing values, scaled by kcal (½-2×; sodium from
+  the label's salt; fibre ≤ carbs), marks them `f.est` + `f.likeKey` (amount sheet: "Fibre, vitamins & minerals estimated from
+  a similar food: X") and keeps the own numbers in `f.label` ("Numbers wrong? Save my own copy" saves label values only). Own
+  foods store `like` (scanner form + photo labels; older own foods get one picked at start). Test t54 (en/da/fa).
+- **Photo AI reads packages + nutrition labels, 0.22.0 (owner: "scans the name of the food and finds it in the database ...
+  take pictures of [the] calories ... it puts it in and finds the picture"):** new tools in js/ai-food.js: `search_products`
+  (shop products + own foods, brand + name), `lookup_barcode` (own → shop list offline → Open Food Facts online, only the number
+  sent), `ask_photo` (ONE extra photo in the chat, e.g. the label: take / gallery / skip; sent back as an image tool_result —
+  ai.js runLoop passes `{blocks}` through), propose_meal `label` item {name, brand, per_100g (kcal not kJ; checked: ≤ 900 kcal,
+  p+c+f ≤ 100.5 g), pack_g, serving_g, barcode} → on Add it is saved as an own food (`saveLabelFood`: same barcode or
+  name + brand updates instead of copying; pixel icon from `suggestIcon`; `fromLabel: true`; `like` for vitamins) and logged.
+  Proposal rows say "Shop product" / "Your own food" / "Read from the label · saved to My foods". food_list skill has the
+  Danish/Persian label words. Camera hint mentions packages and labels.
+  Persian batch 10 (`persian-research-10.json`, `persian-micros-F.json`, 125 dishes): kuku loobia sabz, sosis bandari, cake
+  yazdi, nan-e keshmeshi, nan-e gerdooee, ash-e mast (less sure). Rejected: naz khatoon (sources disagree on what it is),
+  halim bademjan (no oil amount), ash-e doogh (pages gone/blocked). STILL TO DO Persian: pashmak, lavashak, sweet ajil, halim
+  bademjan, kaleh pacheh, keshmesh polo, shishlik, kabab bakhtiari, ash-e doogh, naz khatoon (pick one recipe type).
 - **Bug hunt 0.19.0 (2 hunters):** a tap inside a sheet in its first 350 ms is ignored (capture handler on the sheet wrap:
   the 2nd tap of a double tap logged Recent foods / copied yesterday / switched tool options); own recipes keep `recipe` in
   customFoodRow (½ recipe chips); Vitamins & minerals amounts `.num` (Persian order); food + shop search read Persian digits
@@ -612,7 +636,7 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.21.0)
+## The app (version 0.22.0)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.
