@@ -421,11 +421,14 @@ export function searchExercises(q, part, equip, limit = 80) {
 
 /* ---------- Pixel-art food icons ---------- */
 const iconCache = new Map();
-export function iconNameFor(f) {
+export function iconNameFor(f, depth = 0) {
   const ic = data.icons; if (!ic) return null;
   if (f.icon && ic.icons[f.icon]) return f.icon; // chosen by the user for their own food
   const n = f.en.toLowerCase();
   for (const [word, name] of ic.keywords || []) if (n.includes(word)) return name;
+  // 0.22.0: shop products / own foods have no food group: the similar food's picture fits (rye chips → crisps)
+  const like = !depth && f.likeKey && data.foodByKey && data.foodByKey.get(f.likeKey);
+  if (like && like !== f) return iconNameFor(like, 1);
   return (ic.groupMap || {})[f.group] || ic.default;
 }
 export function foodIconUrl(f) { return iconUrl(iconNameFor(f)); }

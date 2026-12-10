@@ -4,7 +4,7 @@
 // starts again. The conversation lives only in this sheet: closing it, accepting or a new photo forgets everything.
 import { h, add, db, fmt, num, numK, today } from './core.js';
 import { sheet, field, numInput, toast } from './ui.js';
-import { data, searchFoods, foodName, portionText, foodIconUrl, iconUrl, loadShop, searchShop, findShopBarcode, findByBarcode, customFoodRow, likeFor, borrowNutrients, sameCode } from './data.js';
+import { data, searchFoods, foodName, portionText, foodIconUrl, iconUrl, loadShop, searchShop, findShopBarcode, findByBarcode, customFoodRow, likeFor, iconNameFor, borrowNutrients, sameCode } from './data.js';
 import { lookupBarcode, suggestIcon } from './scan.js';
 import { refresh } from './app.js';
 import { undoToast } from './meals.js';
@@ -141,6 +141,8 @@ export function labelNutrients(p) {
   if (n.sugar != null) n.sugar = Math.min(n.sugar, n.carbs); if (n.satFat != null) n.satFat = Math.min(n.satFat, n.fat);
   return n;
 }
+// the pixel picture for a label product: from its name (like the scanner), else the similar food's picture
+const iconFor = (name, like) => { const ic = suggestIcon(name); return ic && ic !== (data.icons || {}).default ? ic : like ? iconNameFor(like) : ic; };
 // saves a label product as an own food (or updates the one with the same barcode / name + brand) and returns its row.
 // Picture: the pixel icon that fits the name (suggestIcon, like the scanner). Fibre/vitamins it lacks: from a similar food.
 export async function saveLabelFood(L) {
@@ -148,7 +150,7 @@ export async function saveLabelFood(L) {
   const same = data.foods.filter(f => f.custom).sort((a, b) => b.id - a.id).find(f => (code && sameCode(f.barcode, code)) || (f.en.toLowerCase() === name.toLowerCase() && (f.brand || '').toLowerCase() === brand.toLowerCase()));
   const old = same ? await db.get('customFoods', same.id) : null;
   const like = likeFor(name + ' ' + brand, L.n);
-  const rec = { ...(old || {}), name, brand, per100g: { ...L.n }, pack: Math.round(L.pack || (old && old.pack) || 0), barcode: code || (old && old.barcode) || '', icon: (old && old.icon) || L.icon || suggestIcon(name),
+  const rec = { ...(old || {}), name, brand, per100g: { ...L.n }, pack: Math.round(L.pack || (old && old.pack) || 0), barcode: code || (old && old.barcode) || '', icon: (old && old.icon) || L.icon || iconFor(name, like),
     ...(L.serving >= 1 && L.serving < 400 ? { portion: { da: '1 portion', en: '1 serving', g: Math.round(L.serving) } } : {}), fromLabel: true };
   if (like) rec.like = like.key; else delete rec.like;
   rec.id = await db.put('customFoods', rec);
@@ -278,7 +280,7 @@ function analyse({ img, date, meal, note }) {
           const name = String(L.name || '').trim().slice(0, 60);
           if (!name) return res({ error: 'A label item needs the product name.' });
           const like = likeFor(name + ' ' + (L.brand || ''), n);
-          rows.push({ lab: { name, brand: String(L.brand || '').trim().slice(0, 40), n, pack: num(L.pack_g) > 0 && num(L.pack_g) <= 5000 ? num(L.pack_g) : 0, serving: num(L.serving_g) || 0, barcode: String(L.barcode || ''), icon: suggestIcon(name), full: borrowNutrients(n, like).n }, amount: Math.round(g) });
+          rows.push({ lab: { name, brand: String(L.brand || '').trim().slice(0, 40), n, pack: num(L.pack_g) > 0 && num(L.pack_g) <= 5000 ? num(L.pack_g) : 0, serving: num(L.serving_g) || 0, barcode: String(L.barcode || ''), icon: iconFor(name, like), full: borrowNutrients(n, like).n }, amount: Math.round(g) });
         } else if (it.estimate_per_100g && it.name) {
           const e = it.estimate_per_100g, g = num(it.grams);
           if (!(g >= 1 && g <= 3000) || !(num(e.kcal) >= 0 && num(e.kcal) <= 900)) return res({ error: 'An estimate item needs grams 1-3000 and kcal 0-900 per 100 g.' });
