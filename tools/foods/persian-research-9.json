@@ -1,0 +1,112 @@
+[
+ {
+  "slug": "makaroni",
+  "en": "Makaroni (Persian spaghetti with meat sauce and tahdig)",
+  "fa_latin": "Makaroni",
+  "fa": "ماکارونی",
+  "da": "Makaroni – persisk spaghetti med kødsovs og sprød bund (tahdig)",
+  "per100g": {"kcal": 210, "protein": 7.6, "carbs": 21.8, "fat": 10.2, "fibre": 1.2},
+  "portion": {"g": 350, "label_en": "1 plate", "label_da": "1 tallerken"},
+  "method": "calculated from recipe",
+  "sources": [
+   {"url": "https://www.hamisharafi.com/free-recipes/makarani-recipe", "what": "Recipe (Hami Sharafi), 4 servings: 400 g spaghetti, 300 g minced beef, 1 onion, 1 potato for the tahdig, 4 garlic cloves, 8 tbsp vegetable oil, 4 tbsp tomato paste, saffron water; steamed 40-50 min", "values": "219 kcal, P7.1 C22.8 F11.0 fibre 1.4 per 100 g calculated (3488 kcal / ~1590 g cooked)"},
+   {"url": "https://thecaspianchef.com/wprm_print/makaroni", "what": "Recipe (The Caspian Chef), 4 servings: 1 lb bucatini/spaghetti, 1 lb ground beef, 1 onion, 5 tbsp oil, 4 garlic cloves, 4 tbsp tomato paste, juice of 1 lemon, 1 cup water; steamed 40 min", "values": "201 kcal, P8.0 C20.8 F9.4 fibre 1.1 per 100 g calculated (3564 kcal / ~1770 g cooked)"},
+   {"url": "https://www.sbs.com.au/food/recipe/persian-makaroni-with-tahdig/h8gicbs8f", "what": "Comparison only (not averaged): restaurant-style recipe (SBS) with 1 1/2 cups olive oil, mushrooms and peppers", "values": "233 kcal per 100 g calculated: oilier versions are richer"},
+   {"url": "https://fdc.nal.usda.gov/", "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): dry pasta unenriched 168927, ground beef 80/20 raw 174036, onion 170000, potato 170026, garlic 169230, soybean oil 172370, tomato paste 170459, lemon juice 167747", "values": "per-ingredient values used in calc9.py"}
+  ],
+  "notes": "Average of 2 recipe calculations (219 and 201 kcal/100 g). Atwater 4×7.6+4×21.8+9×10.2+2×1.2 = 212 vs 210 (1 %) OK. Cooked weight assumed: pasta ×2.35 (USDA dry → cooked), browned mince ×0.75, sautéed onion ×0.6, fried potato slices ×0.75, ~5 % lost as steam during the 'dam'. All frying oil stays in the pot. Portion 1 plate ≈ 350 g (the recipes give ~400-440 g a serving).",
+  "note_short": "Spaghetti mixed with a tomato and minced-meat sauce, steamed like rice so a crispy potato or pasta crust forms at the bottom.",
+  "search_words": ["makaroni", "makarani", "macaroni", "persian spaghetti", "persian pasta", "spaghetti", "pasta", "makaroni tahdig", "kødsovs", "ماکارونی", "ماکارانی", "ماکارونی با ته‌دیگ", "ماکارونی ته دیگ"]
+ },
+ {
+  "slug": "tas-kabab",
+  "en": "Tas kabab (layered lamb, potato, quince and plum braise)",
+  "fa_latin": "Tas kabab",
+  "fa": "تاس کباب",
+  "da": "Tas kabab – lagdelt lammegryde med kartofler, kvæde og blommer",
+  "per100g": {"kcal": 139, "protein": 6.1, "carbs": 11.7, "fat": 7.7, "fibre": 1.6},
+  "portion": {"g": 350, "label_en": "1 plate", "label_da": "1 tallerken"},
+  "method": "calculated from recipe",
+  "sources": [
+   {"url": "https://www.hamisharafi.com/free-recipes/tas-kabab", "what": "Recipe (Hami Sharafi), 4 servings: 500 g lamb leg or shoulder, 3 carrots, 3 potatoes, 2 onions, 1-2 quinces, 10 golden plums (aloo bokhara), 2 tbsp tomato paste, 2 tbsp butter, 2 cups water; lid on 1.5-2 h", "values": "131 kcal, P5.6 C11.8 F7.1 fibre 1.7 per 100 g calculated (2441 kcal / ~1860 g cooked)"},
+   {"url": "https://labnoon.substack.com/p/a-hearty-braise-and-some-accidental", "what": "Recipe (Saghar Setareh, Labnoon), 4-6 servings: 1 tbsp oil, 500 g lamb, onions 350 g, 6 prunes, 500 g potatoes, 1 quince or apple, 1 1/2 tsp tomato paste, 375 ml water; lid on 3-3.5 h", "values": "147 kcal, P6.7 C11.7 F8.3 fibre 1.5 per 100 g calculated (2165 kcal / ~1480 g cooked)"},
+   {"url": "https://thecaspianchef.com/wprm_print/tas-kabob", "what": "Comparison only (not averaged): The Caspian Chef's version with 6 large tomatoes and no added fat", "values": "104 kcal per 100 g calculated: a watery, tomato-heavy pot is lighter"},
+   {"url": "https://fdc.nal.usda.gov/", "what": "USDA FoodData Central SR Legacy ingredient values per 100 g: lamb shoulder raw 172496, carrots 170393, potato 170026, onion 170000, quince 168163, dried plums 168162, tomato paste 170459, butter 173430, soybean oil 172370", "values": "per-ingredient values used in calc9.py"}
+  ],
+  "notes": "Average of 2 recipe calculations (131 and 147 kcal/100 g). Atwater 4×6.1+4×11.7+9×7.7+2×1.6 = 144 vs 139 (3 %) OK. Cooked weight assumed: lamb loses ~35 % in 1.5-3 h, carrots ~10 %, potatoes keep their weight, onions ~30 %, dried plums swell ×1.8, 200-250 g liquid left. Bread is not included. Portion 1 plate ≈ 350 g (the recipes give ~300-465 g a serving).",
+  "note_short": "Lamb, potato, carrot, onion, quince and plums layered in a pot and braised slowly. Mostly vegetables, so lighter than most stews.",
+  "search_words": ["tas kabab", "tas kabob", "tas kebab", "taas kabab", "lamb quince", "kvæde", "lammegryde", "تاس کباب", "تاس‌کباب", "تاس کباب به"]
+ },
+ {
+  "slug": "khoresh-bamieh",
+  "en": "Khoresh bamieh (okra and meat stew with tamarind)",
+  "fa_latin": "Khoresh-e bamieh",
+  "fa": "خورش بامیه",
+  "da": "Khoresh bamieh – gryderet med okra og kød i tamarind-tomatsauce",
+  "per100g": {"kcal": 176, "protein": 9.5, "carbs": 7.0, "fat": 12.7, "fibre": 1.5},
+  "portion": {"g": 250, "label_en": "1 serving (stew only)", "label_da": "1 portion (kun gryderet)"},
+  "method": "calculated from recipe",
+  "sources": [
+   {"url": "https://hamisharafi.com/free-recipes/khoresh-e-bamieh", "what": "Recipe (Hami Sharafi), 4 servings: 500 g lamb leg with bone (~400 g meat), 150 g okra, 100 g tamarind block (~65 g pulp), 1 onion, 7 garlic cloves, 4 tbsp vegetable oil, 3 tbsp tomato paste, 2 1/2 cups water; 1.5 h + 20 min", "values": "186 kcal, P8.8 C8.5 F13.4 fibre 1.3 per 100 g calculated (1717 kcal / ~920 g cooked)"},
+   {"url": "https://thecaspianchef.com/wprm_print/khoresh-bamieh", "what": "Recipe (The Caspian Chef), 4 servings: 1 lb okra, 8 tbsp oil, 1 onion, 4 garlic cloves, 1 lb beef, 3 tbsp tomato paste, 3 tbsp ghooreh (sour grape juice), 1 cup water; 75 + 20 min", "values": "166 kcal, P10.3 C5.6 F12.0 fibre 1.7 per 100 g calculated (1806 kcal / ~1090 g cooked)"},
+   {"url": "https://fdc.nal.usda.gov/", "what": "USDA FoodData Central SR Legacy ingredient values per 100 g: lamb leg raw 174311, beef chuck for stew raw 171206, okra 169260, tamarind 167763, onion 170000, garlic 169230, tomato paste 170459, lemon juice 167747 (stand-in for ghooreh), soybean oil 172370", "values": "per-ingredient values used in calc9.py"}
+  ],
+  "notes": "Average of 2 recipe calculations (186 and 166 kcal/100 g). Atwater 4×9.5+4×7.0+9×12.7+2×1.5 = 183 vs 176 (4 %) OK. Cooked weight assumed: lamb ~35 % and beef ~30 % lost, okra ~20-25 %, fried onion ~40-50 %, 150-300 g sauce left. All frying oil stays in the pot (the optional ghee is not counted). Rice is not included. Portion 1 serving of stew ≈ 250 g (the recipes give ~230-270 g).",
+  "note_short": "Lamb or beef stewed with okra in a sour tamarind and tomato sauce, a favourite in the south of Iran. The frying oil makes most of the calories.",
+  "search_words": ["khoresh bamieh", "khoresh bamiyeh", "khoreshte bamieh", "bamieh", "bamia", "bamiyeh", "okra stew", "okra", "gryderet okra", "خورش بامیه", "خورشت بامیه", "بامیه"]
+ },
+ {
+  "slug": "ghalieh-meygoo",
+  "en": "Ghalieh meygoo (southern shrimp stew with cilantro and tamarind)",
+  "fa_latin": "Ghalieh meygoo",
+  "fa": "قلیه میگو",
+  "da": "Ghalieh meygoo – sydiransk rejegryde med koriander og tamarind",
+  "per100g": {"kcal": 110, "protein": 10.3, "carbs": 6.3, "fat": 5.3, "fibre": 1.3},
+  "portion": {"g": 250, "label_en": "1 serving (stew only)", "label_da": "1 portion (kun gryderet)"},
+  "method": "calculated from recipe",
+  "sources": [
+   {"url": "https://hamisharafi.com/free-recipes/ghalieh-meygoo-southern-iranian-spicy-prawns-stew", "what": "Recipe (Hami Sharafi), no servings given (4 assumed): 500 g king prawns, 250 g coriander, 2 tbsp dried fenugreek, 4 tbsp tamarind paste, 2 onions, 1 garlic bulb, 3 tbsp vegetable oil, 2 tbsp butter, 1 tbsp tomato paste, 2 cups water; lid on 45 min", "values": "128 kcal, P10.7 C8.1 F6.4 fibre 1.5 per 100 g calculated (1365 kcal / ~1070 g cooked)"},
+   {"url": "https://labsalliebe.com/en/ghalieh-meygoo-persian-shrimp-in-a-tamarind-and-cilantro-sauce", "what": "Recipe (Labsalliebe), 4 servings: 500 g shrimp, 200 g cilantro, 30 g tamarind block, 3 tbsp olive oil, 1 onion, 4 garlic cloves, 2 tbsp dried fenugreek, 1 tsp cornstarch, 2 tbsp tomato paste, 1 tsp sugar, ~1/2 L water; 25 min", "values": "92 kcal, P9.9 C4.5 F4.1 fibre 1.0 per 100 g calculated (1009 kcal / ~1100 g cooked)"},
+   {"url": "https://fdc.nal.usda.gov/", "what": "USDA FoodData Central SR Legacy ingredient values per 100 g: shrimp raw 175179 (vitamins from cooked shrimp 174210, which has them), coriander leaves 169997, fenugreek seed 171324 (stand-in for dried leaves), tamarind 167763, onion 170000, garlic 169230, soybean oil 172370, olive oil 171413, butter 173430, tomato paste 170459, cornstarch 169698, sugar 169655", "values": "per-ingredient values used in calc9.py"}
+  ],
+  "notes": "Average of 2 recipe calculations (128 and 92 kcal/100 g): the two differ a lot, mostly in fat and how much sauce is left, so a home pot can be anywhere between them. Atwater 4×10.3+4×6.3+9×5.3+2×1.3 = 117 vs 110 (6 %) OK. Cooked weight assumed: shrimp ×0.84 (USDA raw → cooked protein), cilantro fried till dark ×0.4-0.5, onion ×0.5-0.6, 250-400 g sauce left. Rice is not included. Portion 1 serving of stew ≈ 250 g (the recipes give ~270 g).",
+  "note_short": "A spicy shrimp stew from the Persian Gulf coast: lots of fried cilantro, fenugreek, garlic and sour tamarind. High in protein and fairly light.",
+  "search_words": ["ghalieh meygoo", "ghalieh maygu", "ghalieh meigoo", "ghalie meygoo", "ghalieh mahi meygoo", "shrimp stew", "prawn stew", "shrimp", "prawns", "rejer", "rejegryde", "قلیه میگو", "قلیه‌میگو", "میگو"]
+ },
+ {
+  "slug": "khoresh-rivas",
+  "en": "Khoresh rivas (rhubarb, herb and meat stew)",
+  "fa_latin": "Khoresh-e rivas",
+  "fa": "خورش ریواس",
+  "da": "Khoresh rivas – gryderet med rabarber, krydderurter og kød",
+  "per100g": {"kcal": 186, "protein": 9.4, "carbs": 4.1, "fat": 15.1, "fibre": 1.6},
+  "portion": {"g": 275, "label_en": "1 serving (stew only)", "label_da": "1 portion (kun gryderet)"},
+  "method": "calculated from recipe",
+  "sources": [
+   {"url": "https://www.hamisharafi.com/free-recipes/khoresh-e-rivas", "what": "Recipe (Hami Sharafi), 4 servings: 500 g lamb leg or shoulder, 300 g rhubarb, 200 g parsley, 60 g mint, juice of 1 lemon, 1 onion, 4 garlic cloves, 7 tbsp vegetable oil, 2 cups water; lid on 1.5 h", "values": "208 kcal, P8.3 C4.3 F17.8 fibre 1.6 per 100 g calculated (2394 kcal / ~1150 g cooked)"},
+   {"url": "https://thecaspianchef.com/wprm_print/khoresh-rivas", "what": "Recipe (The Caspian Chef), 4 servings: 8 tbsp olive oil, 1 large onion, 1 lb beef, 2 1/2 cups water, 3 rhubarb stems, 3 cups chopped parsley, 1 cup chopped mint, 1 tbsp dried mint; 60 + 30 + 15 min", "values": "165 kcal, P10.5 C3.9 F12.4 fibre 1.7 per 100 g calculated (1737 kcal / ~1060 g cooked)"},
+   {"url": "https://fdc.nal.usda.gov/", "what": "USDA FoodData Central SR Legacy ingredient values per 100 g: lamb shoulder raw 172496, beef chuck for stew raw 171206, rhubarb 167758, parsley 170416, spearmint fresh 173475, dried spearmint 172239, lemon juice 167747, onion 170000, garlic 169230, soybean oil 172370, olive oil 171413", "values": "per-ingredient values used in calc9.py"}
+  ],
+  "notes": "Average of 2 recipe calculations (208 and 165 kcal/100 g). Atwater 4×9.4+4×4.1+9×15.1+2×1.6 = 193 vs 186 (4 %) OK. Cooked weight assumed: lamb ~35 % and beef ~30 % lost, herbs fried till dark ~60 %, onion ~40-50 %, rhubarb ~15 %, 250-300 g sauce left. All frying oil stays in the pot. Rice is not included. Portion 1 serving of stew ≈ 275 g (the recipes give ~265-290 g).",
+  "note_short": "A spring stew: meat with lots of fried parsley and mint, and sour rhubarb added at the end. The frying oil makes most of the calories.",
+  "search_words": ["khoresh rivas", "khoreshe rivas", "khoresh-e rivas", "rivas", "rhubarb stew", "rhubarb", "rabarber", "rabarbergryde", "خورش ریواس", "خورشت ریواس", "ریواس"]
+ },
+ {
+  "slug": "dolmeh-kalam",
+  "en": "Dolmeh kalam (stuffed cabbage rolls with meat, rice and split peas)",
+  "fa_latin": "Dolmeh-ye kalam",
+  "fa": "دلمه کلم",
+  "da": "Dolmeh kalam – kålruller fyldt med kød, ris og flækærter",
+  "per100g": {"kcal": 121, "protein": 5.5, "carbs": 11.8, "fat": 6.2, "fibre": 2.7},
+  "portion": {"g": 300, "label_en": "1 serving", "label_da": "1 portion"},
+  "method": "calculated from recipe",
+  "sources": [
+   {"url": "https://turmericsaffron.blogspot.com/2013/08/dolmeh-barg-e-kalam-persian-stuffed.html", "what": "Recipe (Turmeric & Saffron, Azita Mehran), 6 servings: 1 large cabbage, 2/3 lb lean ground beef, 1/2 cup rice, 1/2 cup yellow split peas, 1 1/2 cups chopped herbs, 2 onions, 2 garlic cloves, 6 tbsp oil, 2 tbsp tomato paste, juice of 1 lemon, 3 cups water; 1 h", "values": "110 kcal, P5.1 C10.4 F5.6 fibre 2.4 per 100 g calculated (2318 kcal / ~2100 g cooked)"},
+   {"url": "https://www.jewishfoodsociety.org/recipes/cabbage-dolmeh-stuffed-cabbage-with-split-peas-and-rice", "what": "Recipe (Jewish Food Society, Orly Elyashar), 6 servings: 1 large savoy cabbage, 1 lb ground beef, 1/2 cup rice, 1/2 cup yellow split peas, 4 tbsp olive oil, 1 onion, 5 tbsp tomato paste, herbs, 3/4 cup prunes, 1 cup chicken broth; 90 min", "values": "133 kcal, P5.9 C13.2 F6.7 fibre 2.9 per 100 g calculated (3020 kcal / ~2280 g cooked)"},
+   {"url": "https://fdc.nal.usda.gov/", "what": "USDA FoodData Central SR Legacy ingredient values per 100 g: cabbage 169975, savoy cabbage 170388, ground beef 90/10 raw 174030 and 80/20 raw 174036, white rice 169756, split peas 172428, parsley 170416, coriander 169997, chives 169994, dill 172233, basil 172232, spearmint 173475, onion 170000, garlic 169230, olive oil 171413, soybean oil 172370, tomato paste 170459, lemon juice 167747, dried plums 168162, chicken broth 174536, brown sugar 168833", "values": "per-ingredient values used in calc9.py"}
+  ],
+  "notes": "Average of 2 recipe calculations (110 and 133 kcal/100 g). Atwater 4×5.5+4×11.8+9×6.2+2×2.7 = 130 vs 121 (8 %) OK. Cooked weight assumed: of a large cabbage (~1.25 kg) about 750 g ends up as leaves in the rolls; rice ×2.84 and split peas ×2.4 when cooked, browned mince ×0.75, 150-250 g sauce left. Optional raisins, barberries and powdered sugar are not counted. Portion 1 serving ≈ 300 g (about 4 rolls; the recipes give ~350-380 g).",
+  "note_short": "Cabbage leaves rolled around minced meat, rice, split peas and herbs, cooked in a sweet-sour tomato sauce. Lots of cabbage keeps it fairly light.",
+  "search_words": ["dolmeh kalam", "dolme kalam", "dolmeh barg-e kalam", "dolmeh-ye kalam", "cabbage rolls", "stuffed cabbage", "kåldolmer", "kålruller", "دلمه کلم", "دلمه‌ی کلم", "دلمه برگ کلم"]
+ }
+]

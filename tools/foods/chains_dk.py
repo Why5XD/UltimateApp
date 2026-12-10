@@ -13,8 +13,9 @@ Output: tools/foods/chains-dk.json {items: [...]} in the format takeaway.py read
 
 How an item gets its numbers (`how`, shown in the item's "Where these numbers come from" sheet):
   dk-meal : a whole Danish menu as one item (the page's own numbers).
-  dk-menu : a burger = its Danish menu minus medium fries and the sugar-free drink. The medium fries come from the
-            Danish fries page when it could be read, else from the menus themselves (see FRIES below).
+  dk-menu : a burger = its Danish menu minus medium fries and the sugar-free drink. The medium fries are McDonald's Sweden's
+            (no Danish fries table could be read; same Nordic product: every Danish Coca-Cola Zero menu is exactly 327 kcal more
+            than its burger's Danish product card, and Sweden's medium fries are 327 kcal).
   dk      : the Danish page of the item itself.
   dk-size : worked out from the Danish numbers of the other sizes of the same item.
   official: the chain's own numbers from another country for the same product.

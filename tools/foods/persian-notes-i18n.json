@@ -897,186 +897,292 @@
  },
  "baghala-ghatogh": {
   "da": {
-   "note": "Gryderet fra Gilan: bønner, masser af dild og hvidløg, æg sat ovenpå. Smør og olie gør den fyldig."
+   "note": "Gryderet fra Gilan: bønner, masser af dild og hvidløg, æg sat ovenpå. Smør og olie gør den fyldig.",
+   "microNote": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med (gennemsnit af de samme to opskrifter); som for kalorierne er bønnerne regnet som rå limabønner (USDA) i den ene opskrift og tørrede favabønner i den anden; E- og K-vitamin, selen og sukker er udeladt, fordi USDA ikke har værdier for frisk dild, som er en stor del af retten; dild og bønner giver folat og kalium."
   },
   "fa": {
-   "note": "خورش گیلانی: باقالی، شوید و سیر فراوان، با تخم‌مرغ روی آن. کره و روغن آن را چرب و پرکالری می‌کند."
+   "note": "خورش گیلانی: باقالی، شوید و سیر فراوان، با تخم‌مرغ روی آن. کره و روغن آن را چرب و پرکالری می‌کند.",
+   "microNote": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است (میانگین همان دو دستور پخت)؛ مثل کالری‌ها، باقالی در یک دستور با مقادیر لوبیا لیمای خام USDA و در دستور دیگر با باقالی خشک حساب شده؛ ویتامین‌های E و K، سلنیوم و قند کنار گذاشته شده‌اند، چون USDA برای شوید تازه که بخش بزرگی از این غذاست مقداری ندارد؛ شوید و باقالی فولات و پتاسیم دارند."
   }
  },
  "eshkeneh": {
   "da": {
-   "note": "En tynd suppe af løg, gurkemeje og bukkehorn med æg rørt i. Let: ca. 215 kcal pr. skål."
+   "note": "En tynd suppe af løg, gurkemeje og bukkehorn med æg rørt i. Let: ca. 215 kcal pr. skål.",
+   "microNote": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med (gennemsnit af de samme to opskrifter); USDA har ikke bukkehornskløblade, så som for kalorierne er friske blade regnet som spinat og tørrede som bukkehornskløfrø: tag A- og K-vitamin, folat og calcium som cirka-tal; hønsebouillonen giver det meste af saltet."
   },
   "fa": {
-   "note": "سوپی رقیق از پیاز، زردچوبه و شنبلیله با تخم‌مرغ هم‌زده. سبک: حدود ۲۱۵ kcal در هر کاسه."
+   "note": "سوپی رقیق از پیاز، زردچوبه و شنبلیله با تخم‌مرغ هم‌زده. سبک: حدود ۲۱۵ kcal در هر کاسه.",
+   "microNote": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است (میانگین همان دو دستور پخت)؛ USDA برگ شنبلیله ندارد، پس مثل کالری‌ها، شنبلیله‌ی تازه با مقادیر اسفناج و شنبلیله‌ی خشک با مقادیر تخم شنبلیله حساب شده: ویتامین A و K، فولات و کلسیم را تقریبی بدانید؛ بیشترِ نمک از آب مرغ می‌آید."
   }
  },
  "kateh-polo": {
   "da": {
-   "note": "Ris kogt i lige nok vand med smør eller olie, uden at hælde vand fra. Lidt mere energi pr. gram end chelo."
+   "note": "Ris kogt i lige nok vand med smør eller olie, uden at hælde vand fra. Lidt mere energi pr. gram end chelo.",
+   "microNote": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med (gennemsnit af de samme to opskrifter); almindelig ris med smør eller olie, så få vitaminer; risene er regnet uden tilsatte vitaminer og jern, som i Iran og Danmark."
   },
   "fa": {
-   "note": "برنجی که با آب اندازه و کره یا روغن پخته می‌شود و آبکش نمی‌شود. کمی پرکالری‌تر از چلو در هر گرم."
+   "note": "برنجی که با آب اندازه و کره یا روغن پخته می‌شود و آبکش نمی‌شود. کمی پرکالری‌تر از چلو در هر گرم.",
+   "microNote": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است (میانگین همان دو دستور پخت)؛ برنج ساده با کره یا روغن است، پس ویتامین کمی دارد؛ برنج بدون غنی‌سازی حساب شده، مثل ایران و دانمارک."
   }
  },
  "dampokhtak-polo": {
   "da": {
-   "note": "Ris kogt sammen med flækkede hestebønner, løg og gurkemeje. Mættende, med en god portion plantprotein og fibre."
+   "note": "Ris kogt sammen med flækkede hestebønner, løg og gurkemeje. Mættende, med en god portion plantprotein og fibre.",
+   "microNote": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; de tørrede favabønner gør den til en god kilde til folat og giver kalium og magnesium; den vegetabilske olie er regnet som olivenolie, som for kalorierne."
   },
   "fa": {
-   "note": "برنج پخته با باقالی خشک لپه، پیاز و زردچوبه. سیرکننده، با پروتئین گیاهی و فیبر خوب."
+   "note": "برنج پخته با باقالی خشک لپه، پیاز و زردچوبه. سیرکننده، با پروتئین گیاهی و فیبر خوب.",
+   "microNote": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است؛ باقالی خشک آن را منبع خوبی از فولات می‌کند و پتاسیم و منیزیم هم دارد؛ روغن مایع با مقادیر روغن زیتون حساب شده، مثل کالری‌ها."
   }
  },
  "nargesi": {
   "da": {
-   "note": "Spinat og løg stegt bløde med æg slået ud ovenpå. Hurtig morgenmad; det meste af energien kommer fra olie og smør."
+   "note": "Spinat og løg stegt bløde med æg slået ud ovenpå. Hurtig morgenmad; det meste af energien kommer fra olie og smør.",
+   "microNote": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; spinat gør den meget rig på K-vitamin, A-vitamin og folat, og æggene giver D-vitamin og B12-vitamin; olien er regnet som olivenolie, som for kalorierne."
   },
   "fa": {
-   "note": "اسفناج و پیاز سرخ‌شده با تخم‌مرغ روی آن. صبحانه‌ای سریع؛ بیشتر کالری آن از روغن و کره است."
+   "note": "اسفناج و پیاز سرخ‌شده با تخم‌مرغ روی آن. صبحانه‌ای سریع؛ بیشتر کالری آن از روغن و کره است.",
+   "microNote": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است؛ اسفناج آن را خیلی پر از ویتامین K، ویتامین A و فولات می‌کند و تخم‌مرغ ویتامین D و B12 اضافه می‌کند؛ روغن با مقادیر روغن زیتون حساب شده، مثل کالری‌ها."
   }
  },
  "yatimcheh": {
   "da": {
-   "note": "En vegetarisk auberginegryde med kartoffel og tomat. Aubergine suger meget olie, så den er federe end den ser ud."
+   "note": "En vegetarisk auberginegryde med kartoffel og tomat. Aubergine suger meget olie, så den er federe end den ser ud.",
+   "microNote": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; aubergine, kartoffel og tomat giver kalium, og olivenolien giver E-vitamin."
   },
   "fa": {
-   "note": "خورش گیاهی بادمجان با سیب‌زمینی و گوجه. بادمجان روغن زیادی جذب می‌کند، پس از آنچه به نظر می‌رسد پرکالری‌تر است."
+   "note": "خورش گیاهی بادمجان با سیب‌زمینی و گوجه. بادمجان روغن زیادی جذب می‌کند، پس از آنچه به نظر می‌رسد پرکالری‌تر است.",
+   "microNote": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است؛ بادمجان، سیب‌زمینی و گوجه‌فرنگی پتاسیم دارند و روغن زیتون ویتامین E."
   }
  },
  "khoresh-e-mast": {
   "da": {
-   "note": "En sød, stivnet yoghurtret med safran og lidt revet lammekød. Serveres kold som tilbehør eller dessert."
+   "note": "En sød, stivnet yoghurtret med safran og lidt revet lammekød. Serveres kold som tilbehør eller dessert.",
+   "microNote": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; yoghurten giver calcium og lammekødet B12-vitamin og zink; som for kalorierne er den græske yoghurt regnet som almindelig sødmælksyoghurt og lammehalsen som delvist trimmet USDA-lammebov (en blanding af FDC 172496 og 174326)."
   },
   "fa": {
-   "note": "غذای شیرین ماستی با زعفران و کمی گوشت ریش‌ریش‌شده. سرد، به‌عنوان مخلفات یا دسر سرو می‌شود."
+   "note": "غذای شیرین ماستی با زعفران و کمی گوشت ریش‌ریش‌شده. سرد، به‌عنوان مخلفات یا دسر سرو می‌شود.",
+   "microNote": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است؛ ماست کلسیم دارد و گوشت گوسفند ویتامین B12 و روی؛ مثل کالری‌ها، ماست یونانی با مقادیر ماست ساده‌ی پرچرب و گردن گوسفند با سردست گوسفند USDA که کمی از چربی‌اش گرفته شده حساب شده (ترکیبی از FDC ۱۷۲۴۹۶ و ۱۷۴۳۲۶)."
   }
  },
  "kabab-chenjeh": {
   "da": {
-   "note": "Lammeterninger marineret i løg, safran og lime og grillet. Kun kødet: log ris eller brød for sig."
+   "note": "Lammeterninger marineret i løg, safran og lime og grillet. Kun kødet: log ris eller brød for sig.",
+   "microNote": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; lammekødet er regnet som USDA-lammebov, delvist trimmet til samme fedtindhold som i kalorierne (en blanding af FDC 172496 og 174326), og de samme 10 % af fedtet drypper af; lam giver zink, jern, selen og B12-vitamin."
   },
   "fa": {
-   "note": "تکه‌های گوشت بره خوابانده در پیاز، زعفران و لیمو، سپس کبابی. فقط گوشت: برنج یا نان را جدا ثبت کنید."
+   "note": "تکه‌های گوشت بره خوابانده در پیاز، زعفران و لیمو، سپس کبابی. فقط گوشت: برنج یا نان را جدا ثبت کنید.",
+   "microNote": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است؛ گوشت گوسفند با سردست گوسفند USDA حساب شده که کمی از چربی‌اش گرفته شده تا چربی‌اش مثل محاسبه‌ی کالری باشد (ترکیبی از FDC ۱۷۲۴۹۶ و ۱۷۴۳۲۶)، و همان ۱۰ % چربی که روی آتش می‌چکد کم شده؛ گوشت گوسفند روی، آهن، سلنیوم و ویتامین B12 دارد."
   }
  },
  "shami-lapeh": {
   "da": {
-   "note": "Frikadeller fra Rasht af kød og gule flækærter, stegt på panden. Flækærterne giver kostfibre."
+   "note": "Frikadeller fra Rasht af kød og gule flækærter, stegt på panden. Flækærterne giver kostfibre.",
+   "microNote": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med (gennemsnit af de samme to opskrifter); oksekødet giver zink, jern og B12-vitamin og flækærterne kalium; USDA's rå flækærter har meget lidt folat (langt mindre end USDA's kogte flækærter), så det reelle folatindhold er sandsynligvis højere."
   },
   "fa": {
-   "note": "کتلت‌های رشتی از گوشت و لپه که در تابه سرخ می‌شوند. لپه به آن فیبر می‌دهد."
+   "note": "کتلت‌های رشتی از گوشت و لپه که در تابه سرخ می‌شوند. لپه به آن فیبر می‌دهد.",
+   "microNote": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است (میانگین همان دو دستور پخت)؛ گوشت گوساله روی، آهن و ویتامین B12 دارد و لپه پتاسیم؛ در USDA لپه‌ی خام فولات خیلی کمی دارد (خیلی کمتر از لپه‌ی پخته‌ی خود USDA)، پس فولات واقعی احتمالاً بیشتر است."
   }
  },
  "khoresh-kadoo": {
   "da": {
-   "note": "Gryderet med squash og tomat, med kylling eller lam. Stegt squash suger olie, så den er federe, end den ser ud."
+   "note": "Gryderet med squash og tomat, med kylling eller lam. Stegt squash suger olie, så den er federe, end den ser ud.",
+   "microNote": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med (gennemsnit af de samme to opskrifter); squash og tomater giver kalium og C-vitamin, og kyllingen eller lammet giver niacin og B12-vitamin."
   },
   "fa": {
-   "note": "خورش کدو و گوجه با مرغ یا گوشت. کدوی سرخ‌شده روغن زیادی جذب می‌کند، پس از آنچه به نظر می‌رسد چرب‌تر است."
+   "note": "خورش کدو و گوجه با مرغ یا گوشت. کدوی سرخ‌شده روغن زیادی جذب می‌کند، پس از آنچه به نظر می‌رسد چرب‌تر است.",
+   "microNote": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است (میانگین همان دو دستور پخت)؛ کدو سبز و گوجه‌فرنگی پتاسیم و ویتامین C دارند، و مرغ یا گوشت گوسفند نیاسین و ویتامین B12."
   }
  },
  "ghalieh-mahi": {
   "da": {
-   "note": "Fiskegryde fra Bushehr: fisk i en syrlig tamarindsauce med masser af stegt koriander og bukkehorn."
+   "note": "Fiskegryde fra Bushehr: fisk i en syrlig tamarindsauce med masser af stegt koriander og bukkehorn.",
+   "microNote": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med (gennemsnit af de samme to opskrifter); fisken giver selen, fosfor og B12-vitamin, og krydderurterne K-vitamin; som for kalorierne er frisk bukkehornsklø regnet som koriander og tørret bukkehornsklø som bukkehornskløfrø."
   },
   "fa": {
-   "note": "خورش ماهی بوشهری: ماهی در سس ترش تمر هندی با مقدار زیادی گشنیز و شنبلیله سرخ‌شده."
+   "note": "خورش ماهی بوشهری: ماهی در سس ترش تمر هندی با مقدار زیادی گشنیز و شنبلیله سرخ‌شده.",
+   "microNote": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است (میانگین همان دو دستور پخت)؛ ماهی سلنیوم، فسفر و ویتامین B12 دارد و سبزی‌ها ویتامین K؛ مثل کالری‌ها، شنبلیله‌ی تازه با مقادیر گشنیز و شنبلیله‌ی خشک با مقادیر تخم شنبلیله حساب شده."
   }
  },
  "havij-polo": {
   "da": {
-   "note": "Sødlig gulerodsris fra Shiraz. Kylling eller kød ved siden af registreres for sig."
+   "note": "Sødlig gulerodsris fra Shiraz. Kylling eller kød ved siden af registreres for sig.",
+   "microNote": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med (gennemsnit af de samme to opskrifter); gulerødderne giver meget A-vitamin; K-vitamin er udeladt, fordi USDA ikke har værdier for appelsinskal og pistacienødder; det meste af C-vitaminet kommer fra appelsinskallen, som er regnet som frisk skal, selv om den først tørres eller koges i sukker, så det reelle indhold er lavere."
   },
   "fa": {
-   "note": "پلوی هویج شیرین و نمکی شیرازی. مرغ یا گوشت کنار آن را جداگانه ثبت کنید."
+   "note": "پلوی هویج شیرین و نمکی شیرازی. مرغ یا گوشت کنار آن را جداگانه ثبت کنید.",
+   "microNote": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است (میانگین همان دو دستور پخت)؛ هویج ویتامین A زیادی دارد؛ ویتامین K کنار گذاشته شده، چون USDA برای پوست پرتقال و پسته مقداری ندارد؛ بیشترِ ویتامین C از پوست پرتقال است که با مقادیر پوست تازه حساب شده، در حالی که اول خشک یا با شکر پخته می‌شود، پس مقدار واقعی کمتر است."
   }
  },
  "laboo": {
   "da": {
-   "note": "Bare kogte rødbeder, nogle gange med lidt sukkerlage: meget få kalorier."
+   "note": "Bare kogte rødbeder, nogle gange med lidt sukkerlage: meget få kalorier.",
+   "microNote": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med (gennemsnit af den sødede opskrift og almindelige kogte rødbeder); rødbeder giver folat og kalium."
   },
   "fa": {
-   "note": "فقط لبوی پخته، گاهی با کمی شیره: کالری بسیار کم."
+   "note": "فقط لبوی پخته، گاهی با کمی شیره: کالری بسیار کم.",
+   "microNote": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است (میانگین دستور شیرین‌شده و لبوی ساده‌ی آب‌پز)؛ لبو فولات و پتاسیم دارد."
   }
  },
  "baghali-pokhteh": {
   "da": {
-   "note": "Dampede friske hestebønner med golpar og eddike: mætter godt og har få kalorier."
+   "note": "Dampede friske hestebønner med golpar og eddike: mætter godt og har få kalorier.",
+   "microNote": "Taget fra den samme USDA-post som kalorierne (kogte friske hestebønner uden salt); bønnerne giver folat og C-vitamin; E- og K-vitamin og sukker er udeladt, fordi USDA ikke har værdier for dem; saltet, der drysses på, er ikke talt med."
   },
   "fa": {
-   "note": "باقالی تازهٔ بخارپز با گلپر و سرکه: سیرکننده و کم‌کالری."
+   "note": "باقالی تازهٔ بخارپز با گلپر و سرکه: سیرکننده و کم‌کالری.",
+   "microNote": "از همان ردیف USDA برداشته شده که کالری‌ها از آن آمده (باقالی تازه‌ی آب‌پز، بدون نمک)؛ باقالی فولات و ویتامین C دارد؛ ویتامین‌های E و K و قند کنار گذاشته شده‌اند، چون USDA مقداری برای آن‌ها ندارد؛ نمکی که رویش می‌پاشند حساب نشده است."
   }
  },
  "nan-e-khamei": {
   "da": {
-   "note": "Vandbakkelser fyldt med sød flødeskum med rosenvand og pistacienødder. Mest fløde, så de er fede."
+   "note": "Vandbakkelser fyldt med sød flødeskum med rosenvand og pistacienødder. Mest fløde, så de er fede.",
+   "microNote": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med (gennemsnit af de samme to opskrifter); mest fløde, smør og æg, så rig på A-vitamin og mættet fedt; mælken er regnet uden tilsat D-vitamin, som i Danmark."
   },
   "fa": {
-   "note": "نان‌های خامه‌ای با خامهٔ شیرین گلاب‌دار و پسته. بیشترش خامه است، پس پرکالری است."
+   "note": "نان‌های خامه‌ای با خامهٔ شیرین گلاب‌دار و پسته. بیشترش خامه است، پس پرکالری است.",
+   "microNote": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است (میانگین همان دو دستور پخت)؛ بیشترش خامه، کره و تخم‌مرغ است، پس ویتامین A و چربی اشباع زیادی دارد؛ شیر بدون ویتامین D افزوده حساب شده، مثل دانمارک."
   }
  },
  "khagineh": {
   "da": {
-   "note": "Æg og lidt mel stegt i smør og derefter dyppet i safransirup. Regn den som en dessert."
+   "note": "Æg og lidt mel stegt i smør og derefter dyppet i safransirup. Regn den som en dessert.",
+   "microNote": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med (gennemsnit af de samme to opskrifter); æggene giver D-vitamin, B12-vitamin og selen; siruppen er kun sukker."
   },
   "fa": {
-   "note": "تخم‌مرغ و کمی آرد که در کره سرخ و بعد در شیرهٔ زعفرانی خوابانده می‌شود. آن را دسر حساب کنید."
+   "note": "تخم‌مرغ و کمی آرد که در کره سرخ و بعد در شیرهٔ زعفرانی خوابانده می‌شود. آن را دسر حساب کنید.",
+   "microNote": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است (میانگین همان دو دستور پخت)؛ تخم‌مرغ ویتامین D، B12 و سلنیوم دارد؛ شربتش فقط شکر است."
   }
  },
  "morgh-e-torsh": {
   "da": {
-   "note": "Kylling fra Gilan i en syrlig sauce af stegte krydderurter og valnødder. Valnødderne og stegeolien gør den fed."
+   "note": "Kylling fra Gilan i en syrlig sauce af stegte krydderurter og valnødder. Valnødderne og stegeolien gør den fed.",
+   "microNote": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med (gennemsnit af de samme to opskrifter); de stegte krydderurter gør den meget rig på K-vitamin, og kyllingen giver niacin; frisk myntes manglende E- og K-vitamin, selen og sukker kommer fra frisk basilikum; granatæblesiruppen er et skøn (USDA-granatæblejuice koncentreret 5,8 gange, som for kalorierne)."
   },
   "fa": {
-   "note": "مرغ گیلانی در سس ترشی از سبزی سرخ‌شده و گردو. گردو و روغن سرخ‌کردن آن را چرب می‌کند."
+   "note": "مرغ گیلانی در سس ترشی از سبزی سرخ‌شده و گردو. گردو و روغن سرخ‌کردن آن را چرب می‌کند.",
+   "microNote": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است (میانگین همان دو دستور پخت)؛ سبزی‌های سرخ‌شده آن را خیلی پر از ویتامین K می‌کنند و مرغ نیاسین دارد؛ ویتامین‌های E و K، سلنیوم و قندِ نعناع تازه که نبود از ریحان تازه آمده؛ رب انار تخمینی است (آب انار USDA که ۵٫۸ برابر غلیظ شده، مثل کالری‌ها)."
   }
  },
  "khoresh-morgh-aloo": {
   "da": {
-   "note": "Kylling kogt med syrlige blommer i en sødsur sauce. Ret mager til at være en khoresh; registrér risen for sig."
+   "note": "Kylling kogt med syrlige blommer i en sødsur sauce. Ret mager til at være en khoresh; registrér risen for sig.",
+   "microNote": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med (gennemsnit af de samme to opskrifter); kyllingen giver niacin, B6-vitamin og selen; som for kalorierne er de tørrede blommer regnet som USDA-svesker og berberisbærrene som tørrede korender; kyllingebrystets manglende D-vitamin kommer fra en lignende USDA-post for kyllingebryst (FDC 171077)."
   },
   "fa": {
-   "note": "مرغ پخته با آلوی ترش در سسی ملس. برای یک خورش نسبتاً کم‌چرب است؛ برنج را جدا ثبت کنید."
+   "note": "مرغ پخته با آلوی ترش در سسی ملس. برای یک خورش نسبتاً کم‌چرب است؛ برنج را جدا ثبت کنید.",
+   "microNote": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است (میانگین همان دو دستور پخت)؛ مرغ نیاسین، ویتامین B6 و سلنیوم دارد؛ مثل کالری‌ها، آلو بخارا با مقادیر آلوی خشک USDA و زرشک با مقادیر کشمش ریز سیاه حساب شده؛ ویتامین D سینه‌ی مرغ که نبود از یک ردیف مشابه سینه‌ی مرغ در USDA (FDC ۱۷۱۰۷۷) آمده است."
   }
  },
  "khoresh-havij": {
   "da": {
-   "note": "Mindre sikkert: regnet ud fra én opskrift. Lammegryde med gulerodsstrimler, sødsur; lammebov og olie gør den ret fed."
+   "note": "Mindre sikkert: regnet ud fra én opskrift. Lammegryde med gulerodsstrimler, sødsur; lammebov og olie gør den ret fed.",
+   "microNote": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; gulerødderne giver meget A-vitamin og lammekødet zink og B12-vitamin."
   },
   "fa": {
-   "note": "کمتر مطمئنیم: از یک دستور پخت حساب شده. خورش گوشت با هویج خلالی، ملس؛ گوشت سردست و روغن آن را نسبتاً چرب می‌کنند."
+   "note": "کمتر مطمئنیم: از یک دستور پخت حساب شده. خورش گوشت با هویج خلالی، ملس؛ گوشت سردست و روغن آن را نسبتاً چرب می‌کنند.",
+   "microNote": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است؛ هویج ویتامین A زیادی دارد و گوشت گوسفند روی و ویتامین B12."
   }
  },
  "dopiazeh-aloo": {
   "da": {
-   "note": "Kartofler fra Shiraz med masser af stegte løg og gurkemeje. Mængden af olie varierer meget fra kok til kok."
+   "note": "Kartofler fra Shiraz med masser af stegte løg og gurkemeje. Mængden af olie varierer meget fra kok til kok.",
+   "microNote": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med (gennemsnit af de samme to opskrifter); kartofler giver kalium og C-vitamin."
   },
   "fa": {
-   "note": "سیب‌زمینی شیرازی با پیاز داغ فراوان و زردچوبه. مقدار روغن از آشپزی به آشپز دیگر خیلی فرق می‌کند."
+   "note": "سیب‌زمینی شیرازی با پیاز داغ فراوان و زردچوبه. مقدار روغن از آشپزی به آشپز دیگر خیلی فرق می‌کند.",
+   "microNote": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است (میانگین همان دو دستور پخت)؛ سیب‌زمینی پتاسیم و ویتامین C دارد."
   }
  },
  "kaleh-joosh": {
   "da": {
-   "note": "Mindre sikkert: regnet ud fra én opskrift. Suppe af kashk, stegte løg, valnødder og tørret mynte; registrér brødet, du dypper, for sig."
+   "note": "Mindre sikkert: regnet ud fra én opskrift. Suppe af kashk, stegte løg, valnødder og tørret mynte; registrér brødet, du dypper, for sig.",
+   "microNote": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; kashk er regnet som appens egen kashk (vitaminer og mineraler fra fedtfattig græsk yoghurt, salt fra en kashk-etiket), så det meste af saltet kommer fra kashk; valnødderne giver lidt magnesium; brødet er ikke med."
   },
   "fa": {
-   "note": "کمتر مطمئنیم: از یک دستور پخت حساب شده. کشک با پیاز داغ، گردو و نعناع خشک؛ نانی را که توی آن تلیت می‌کنید جدا ثبت کنید."
+   "note": "کمتر مطمئنیم: از یک دستور پخت حساب شده. کشک با پیاز داغ، گردو و نعناع خشک؛ نانی را که توی آن تلیت می‌کنید جدا ثبت کنید.",
+   "microNote": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است؛ کشک با همان ردیف کشکِ خود اپ حساب شده (ویتامین‌ها و مواد معدنی از ماست یونانی کم‌چرب، نمک از برچسب یک کشک)، پس بیشترِ نمک از کشک است؛ گردو کمی منیزیم دارد؛ نان حساب نشده است."
   }
  },
  "kachi": {
   "da": {
-   "note": "Mindre sikkert: tykkelse og smør varierer; meget smørrig kachi kan have næsten dobbelt så mange kalorier. Varm melbudding med safran og rosenvand, klassisk til nybagte mødre."
+   "note": "Mindre sikkert: tykkelse og smør varierer; meget smørrig kachi kan have næsten dobbelt så mange kalorier. Varm melbudding med safran og rosenvand, klassisk til nybagte mødre.",
+   "microNote": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med (gennemsnit af de samme to opskrifter); mest sukker, mel og smør, så få vitaminer; smørret giver lidt A-vitamin."
   },
   "fa": {
-   "note": "کمتر مطمئنیم: غلظت و مقدار کره فرق می‌کند؛ کاچیِ خیلی پرکره می‌تواند تقریباً دو برابر کالری داشته باشد. حلوایی رقیق و گرم از آرد با زعفران و گلاب، غذای سنتی زائوها."
+   "note": "کمتر مطمئنیم: غلظت و مقدار کره فرق می‌کند؛ کاچیِ خیلی پرکره می‌تواند تقریباً دو برابر کالری داشته باشد. حلوایی رقیق و گرم از آرد با زعفران و گلاب، غذای سنتی زائوها.",
+   "microNote": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است (میانگین همان دو دستور پخت)؛ بیشتر شکر، آرد و کره است، پس ویتامین کمی دارد؛ کره کمی ویتامین A دارد."
   }
  },
  "ash-e-sholeh-ghalamkar": {
   "da": {
-   "note": "Mindre sikkert: regnet ud fra én opskrift. Tyk ash fra Mashhad med bønner, linser, ris, byg, lam og krydderurter; registrér kashk på toppen for sig."
+   "note": "Mindre sikkert: regnet ud fra én opskrift. Tyk ash fra Mashhad med bønner, linser, ris, byg, lam og krydderurter; registrér kashk på toppen for sig.",
+   "microNote": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; bønner, linser og kikærter gør den rig på folat, og krydderurterne giver K-vitamin; hvidløgspurløg er regnet som purløg, som for kalorierne; kashk på toppen er ikke med."
   },
   "fa": {
-   "note": "کمتر مطمئنیم: از یک دستور پخت حساب شده. آش غلیظ مشهدی با حبوبات، عدس، برنج، جو، گوشت و سبزی؛ کشکِ رویش را جدا ثبت کنید."
+   "note": "کمتر مطمئنیم: از یک دستور پخت حساب شده. آش غلیظ مشهدی با حبوبات، عدس، برنج، جو، گوشت و سبزی؛ کشکِ رویش را جدا ثبت کنید.",
+   "microNote": "از همان دستور پختی که کالری‌ها با آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و بعضی از ویتامین‌های گروه B را کم می‌کند، پس این‌ها ممکن است کمی کمتر باشند، و نمکی که موقع پخت اضافه می‌شود حساب نشده است؛ لوبیا، عدس و نخود آن را پر از فولات می‌کنند و سبزی‌ها ویتامین K دارند؛ تره با مقادیر تره‌ی نازک (chives) در USDA حساب شده، مثل کالری‌ها؛ کشک رویش حساب نشده است."
+  }
+ },
+ "makaroni": {
+  "da": {
+   "note": "Spaghetti vendt med tomat- og kødsovs og dampet som ris, så der dannes en sprød bund af kartoffel eller pasta.",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; mest pasta og oksekød: kødet giver B12, zink og jern; pastaen er regnet uden tilsatte vitaminer, som i Iran og Danmark."
+  },
+  "fa": {
+   "note": "اسپاگتی که با سس گوجه و گوشت چرخ‌کرده مخلوط و مثل برنج دم می‌شود تا ته‌دیگی ترد از سیب‌زمینی یا ماکارونی بگیرد.",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ بیشترش ماکارونی و گوشت گاو است: گوشت ویتامین B12، روی و آهن می‌دهد؛ ماکارونی بدون ویتامین افزوده حساب شده، مثل ایران و دانمارک."
+  }
+ },
+ "tas-kabab": {
+  "da": {
+   "note": "Lam, kartofler, gulerødder, løg, kvæde og blommer lagt i lag i en gryde og braiseret langsomt. Mest grøntsager, så lettere end de fleste gryderetter.",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; gulerødderne giver A-vitamin og kartoflerne kalium; lammekølle låner D- og K-vitamin fra lammebov."
+  },
+  "fa": {
+   "note": "گوشت گوسفند، سیب‌زمینی، هویج، پیاز، به و آلو که لایه‌لایه در قابلمه چیده و آرام پخته می‌شوند. بیشترش سبزیجات است، پس از بیشتر خورش‌ها سبک‌تر است.",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ هویج ویتامین A و سیب‌زمینی پتاسیم می‌دهد؛ برای ران گوسفند، ویتامین D و K از سردست گوسفند گرفته شده است."
+  }
+ },
+ "khoresh-bamieh": {
+  "da": {
+   "note": "Lam eller oksekød kogt med okra i en syrlig sauce af tamarind og tomat, en favorit i det sydlige Iran. Stegeolien giver de fleste kalorier.",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; okra giver K-vitamin, folat og magnesium; kødet giver B12 og zink."
+  },
+  "fa": {
+   "note": "گوشت گوسفند یا گاو که با بامیه در سسی ترش از تمر هندی و گوجه پخته می‌شود؛ غذای محبوب جنوب ایران. بیشتر کالری از روغن سرخ‌کردن است.",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ بامیه ویتامین K، فولات و منیزیم می‌دهد؛ گوشت ویتامین B12 و روی می‌دهد."
+  }
+ },
+ "ghalieh-meygoo": {
+  "da": {
+   "note": "En stærk rejegryde fra kysten ved Den Persiske Golf: masser af stegt koriander, bukkehorn, hvidløg og syrlig tamarind. Meget protein og ret let.",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; USDA's rå rejer har næsten ingen vitaminer opgivet, så de kommer fra USDA's kogte rejer; korianderen giver A- og K-vitamin."
+  },
+  "fa": {
+   "note": "خورش تند میگو از سواحل خلیج فارس: گشنیز سرخ‌شده‌ی فراوان، شنبلیله، سیر و تمر هندی ترش. پرپروتئین و نسبتاً سبک.",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ در USDA برای میگوی خام تقریباً ویتامینی ثبت نشده، پس ویتامین‌ها از میگوی پخته‌ی USDA گرفته شده‌اند؛ گشنیز ویتامین A و K می‌دهد."
+  }
+ },
+ "khoresh-rivas": {
+  "da": {
+   "note": "En forårsgryde: kød med masser af stegt persille og mynte og syrlig rabarber tilsat til sidst. Stegeolien giver de fleste kalorier.",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; den store mængde persille giver meget K-vitamin samt C-vitamin og jern; mynte låner nogle værdier fra basilikum."
+  },
+  "fa": {
+   "note": "خورشی بهاری: گوشت با جعفری و نعنای سرخ‌شده‌ی فراوان و ریواس ترش که آخر کار اضافه می‌شود. بیشتر کالری از روغن سرخ‌کردن است.",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ جعفری زیاد، ویتامین K فراوان و ویتامین C و آهن می‌دهد؛ چند مقدار برای نعنا از ریحان گرفته شده است."
+  }
+ },
+ "dolmeh-kalam": {
+  "da": {
+   "note": "Kålblade rullet om hakket kød, ris, flækærter og krydderurter og kogt i en sødsur tomatsauce. Meget kål gør den ret let.",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; kål og krydderurter giver C- og K-vitamin og folat; flækærterne giver fibre og kalium."
+  },
+  "fa": {
+   "note": "برگ کلم که دور گوشت چرخ‌کرده، برنج، لپه و سبزی پیچیده و در سس ملس گوجه پخته می‌شود. کلمِ زیاد آن را نسبتاً سبک می‌کند.",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ کلم و سبزی ویتامین C و K و فولات می‌دهند؛ لپه فیبر و پتاسیم اضافه می‌کند."
   }
  }
 }
