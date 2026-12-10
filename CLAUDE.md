@@ -390,11 +390,42 @@ phone's data is tied to the web address and database name, so never rename those
   grid 3 columns (4 from 480 px), rest row + Next rows wrap. Food: saved-meal + lock per meal id (`mealLock`, the list is
   redrawn after an add, so the 2nd tap hit a NEW row); search: whole-name bonus (+100), English head word first, Persian
   dish TYPE words («نان», «کباب») still show Persian breads / kebabs; past-day supplements: habitLog rows keep `p`
-  {id: product key} (set at the first tick of the day) so a later product switch / switching an item off never changes
-  an earlier day (old rows use today's choice); chain names typed in Persian (`FA_CHAIN` in data.js: «بیگ مک», «برگر کینگ»,
+  {id: product key} (stamped at every tick TODAY and when the product is changed in the setup sheet, `stampToday`), so a
+  later product switch / switching an item off never changes an earlier day, while today always follows the current
+  setting (rows without `p` use today's choice); chain names typed in Persian (`FA_CHAIN` in data.js: «بیگ مک», «برگر کینگ»,
   «مک‌دونالد», «مکس»...); search words: no "bagel" on Spandauer, "ground beef" on minced beef, no "frikadeller" on mince,
   yatimcheh «سیب‌زمینی» with ZWNJ; amount sheet: only the chip matching the box is "on" (`data-v`), "12abc" / "1e3" refused;
   dish sheet title follows a rename; recipe builder says when the finished weight can't be used (10-50,000 g).
+- **McDonald's + Burger King with full numbers, 0.21.0 (owner: "find the McDonald's menu and add ... many of the Danish things ...
+  it only added the kcals, no vitamins, no proteins"):** chain items used to have kcal only (per-portion rows had no macros; a
+  few per-100 g ones had kcal + borrowed micros but no protein/carbs/fat). Now `tools/foods/chains-dk-research.json` (every number
+  with its evidence) → `tools/foods/chains_dk.py` (+ the item list `chains_dk_items.py`: names, section, portion label, icon,
+  `like` Frida foods [[id, share]] for vitamins & minerals) → `tools/foods/chains-dk.json` → takeaway.py (fills micros + missing
+  sugar/satFat/fibre/salt from `like`, sodium = salt × 400; chain items replace research items with the same id) → takeaway.json.
+  Run: `python3 tools/foods/chains_dk.py && python3 tools/foods/takeaway.py && python3 tools/foods/everyday.py`.
+  76 items, all per portion (`unit: 'portion'`), `how` shown in the Sources sheet (`chainNote` in data.js): **dk-meal** = whole
+  McDonald's Denmark menu (8 official menu pages: Big Mac, QP, McFeast, McBacon, Big Tasty Bacon, Cheeseburger with Coca-Cola Zero;
+  McChicken, McCrispy with Sprite Zero; medium fries); **dk-menu** = burger = menu − medium fries − zero drink (checked against the
+  Danish product-card kcal, ±max(6, 2 %)); **dk** = Danish product page (Coca-Cola 170 kcal, Coke Zero, strawberry shake medium);
+  **official** + `country` = McDonald's SWEDEN (menupedia.se copy of McDonald's Sweden's table, reviewed 29 Oct 2026: hamburger,
+  Filet-O-Fish, McWrap, fries S/M/L, McNuggets 4/6/9/20, dips, McFlurry, sundaes, shakes S/M/L, McCafé muffin/cookie/donuts; same
+  Nordic menu: SE medium fries 327 kcal = the DK menu − card gap) or Burger King NORWAY (official "Næring & Allergiguide" PDF
+  02.12.2026, bknoorderingstorage.blob.core.windows.net/assets/NutritionalInfo.pdf; its Double Whopper row repeats the Whopper's
+  protein: fixed to 29 + 20 g extra patty). Sweden gives no fibre: fries fibre 3.5 g/100 g (fddb) × weight; others from `like`.
+  mcdonalds.com refuses automated reading (403): Danish values were taken from search-result text only — never bypass it.
+  Old ids kept; `oldG` = grams of one portion for items that were per 100 g (McFeast 254, fries S 80 / L 150, McFlurry 185).
+  `upgradeChainRows()` (data.js, kv `chainFix` = 1, run at start in app.js): diary rows + saved-meal items of chain foods whose
+  `n` has no protein get the food's full `n`; grams → portions (grams / oldG × 100). Browse → Takeaway shows headings per brand +
+  section (`TK_TITLE`: burgers / chicken, fish & veggie / menus / fries, nuggets & dips / desserts & shakes / drinks). Food icons
+  per item (`icon`). The photo AI's search gets per-portion fields for per-portion foods. Persian names in foods-fa.json
+  ("Big Mac (مک‌دونالدز)"); FA_CHAIN adds «مک‌فلوری», «کوارتر پوندر». New portion labels in portion-keys.json; Sweden/Norway/
+  Denmark in dynamic.json. Test t53 (en/da/fa).
+  Persian (same release): micros for batches 6-8 (23 dishes, `persian-micros-D.json`, rebuilt recipes match the stored macros
+  within a few %) + batch 9 (`persian-research-9.json`, `persian-micros-E.json`, 119 dishes): makaroni, tas kabab, khoresh bamieh,
+  ghalieh meygoo (the two recipes differ: 128 vs 92 kcal/100 g, said in the note), khoresh rivas, dolmeh kalam (2 recipes each,
+  maths in scratchpad p9/mains/calc9.py, not kept). STILL TO DO Persian: pashmak, lavashak, sweet ajil, halim bademjan, kaleh
+  pacheh, keshmesh polo, shishlik, kabab bakhtiari, ash-e doogh, sosis bandari, naz khatoon, ash-e mast, kuku loobia sabz,
+  cake yazdi, nan-e keshmeshi, nan-e gerdooee.
 - **Bug hunt 0.19.0 (2 hunters):** a tap inside a sheet in its first 350 ms is ignored (capture handler on the sheet wrap:
   the 2nd tap of a double tap logged Recent foods / copied yesterday / switched tool options); own recipes keep `recipe` in
   customFoodRow (½ recipe chips); Vitamins & minerals amounts `.num` (Persian order); food + shop search read Persian digits
@@ -581,7 +612,7 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.20.2)
+## The app (version 0.21.0)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.

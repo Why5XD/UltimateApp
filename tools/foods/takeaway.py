@@ -49,10 +49,59 @@ for x in items:
     for k, v in (mi.get('n') or {}).items():
         if k not in ('kcal', 'protein', 'carbs', 'fat') and v is not None and v >= 0: x['n'].setdefault(k, round(float(v), 2))
     x['microNote'] = mi.get('note', '')
+# Chain items with FULL numbers per portion (0.21.0, owner: "it only added the kcals, no vitamins, no proteins"):
+# tools/foods/chains-dk.json {items: [{id, brand, section, en, da, portion_en, portion_da, n: {kcal, protein, carbs, sugar,
+# fat, satFat, fibre, salt}, weight, how, country, sources, like: [[frida id, energy share], ...], kw, old, oldG}]}.
+# They REPLACE research items with the same id (old diary rows keep working). Vitamins and minerals: the `like` Frida
+# dishes, scaled to the item's kcal (energy shares); sodium = salt x 400; a missing official sugar/satFat/fibre/salt is
+# filled the same way (said in `estimated`). A nutrient is left out when a part with >= 10 % of the energy lacks it.
+cfile = os.path.join(ROOT, 'tools', 'foods', 'chains-dk.json')
+CH = json.load(open(cfile, encoding='utf-8'))['items'] if os.path.exists(cfile) else []
+FRIDA = {f['id']: f['per100g'] for f in json.load(open(os.path.join(ROOT, 'data', 'foods', 'foods.json')))['foods']}
+MICRO = ['vitA', 'vitD', 'vitE', 'vitK', 'vitB1', 'vitB2', 'niacin', 'vitB6', 'folate', 'vitB12', 'vitC', 'potassium', 'calcium',
+         'magnesium', 'iron', 'zinc', 'selenium', 'iodine', 'phosphorus']
+MAIN = ['protein', 'carbs', 'sugar', 'fat', 'satFat', 'fibre', 'salt']
+def r3(v): return round(v, 3) if v < 1 else round(v, 2) if v < 100 else round(v, 1)
+def like_value(like, key, kcal):
+    tot = sum(sh for _, sh in like)
+    if any(sh / tot >= 0.1 and FRIDA[fid].get(key) is None for fid, sh in like): return None
+    return kcal * sum(sh / tot * FRIDA[fid][key] / FRIDA[fid]['kcal'] for fid, sh in like if FRIDA[fid].get(key) is not None)
+chain_ids = set()
+for c in CH:
+    n = {'kcal': round(c['n']['kcal'])}
+    est = []
+    for k in MAIN:
+        v = c['n'].get(k)
+        if v is None and c.get('like'):
+            v = like_value(c['like'], k, n['kcal'])
+            if v is not None: est.append(k)
+        if v is not None: n[k] = round(v, 2 if k == 'salt' else 1)
+    if c.get('like'):
+        for k in MICRO:
+            v = like_value(c['like'], k, n['kcal'])
+            if v is not None: n[k] = r3(v)
+    if n.get('salt') is not None: n['sodium'] = round(n['salt'] * 400)
+    if n.get('sugar') is not None and n.get('carbs') is not None: n['sugar'] = min(n['sugar'], n['carbs'])
+    if n.get('satFat') is not None and n.get('fat') is not None: n['satFat'] = min(n['satFat'], n['fat'])
+    x = {'id': c['id'], 'da': c['da'], 'en': c['en'], 'place': c['brand'], 'brand': c['brand'], 'per': 'portion',
+         'portion': {'da': c.get('portion_da') or '1 portion', 'en': c.get('portion_en') or '1 portion', 'g': None},
+         'n': n, 'confidence': 'official' if c['how'] != 'estimate' else 'estimate', 'how': c['how'], 'country': c.get('country') or '',
+         'sources': c.get('sources') or [], 'section': c.get('section') or '', 'weight': c.get('weight') or 0,
+         'microFrom': ['f:%d' % fid for fid, _ in c.get('like') or []], 'kw': c.get('kw') or '', 'estimated': est}
+    if c.get('old'): x['old'] = True
+    if c.get('oldG'): x['oldG'] = c['oldG']
+    if c.get('icon'): x['icon'] = c['icon']  # pixel icon (burger, fries, icecream...); the name alone finds none for "Big Mac"
+    chain_ids.add(c['id'])
+    items.append(x)
+items = [x for x in items if not (x['id'] in chain_ids and 'how' not in x)]  # the research copy of a replaced item goes
+items.sort(key=lambda x: 0 if not x['brand'] else 1 if x.get('how') else 2)  # Browse: DTU-weighed, then McDonald's / Burger King, then MAX
+BRAND_WORDS = {"McDonald's": 'mcdonalds mcdonald mcd macdonalds mc donalds', 'Burger King': 'burgerking bk'}
+for x in items:
+    if x.get('how') and BRAND_WORDS.get(x['brand']): x['kw'] = (x.get('kw', '') + ' ' + BRAND_WORDS[x['brand']]).strip()
 ids = [x['id'] for x in items]
 assert len(ids) == len(set(ids)), 'duplicate ids'
 json.dump({'source': 'DTU Fødevareinstituttet, "Sammensætningen af takeaway-måltider i Danmark" (2024/2025): weighed and lab-tested takeaway; '
                      'official values from MAX, McDonald\'s and Burger King. Sources per item.',
            'replaces': sorted(replaces), 'items': items},
           open(os.path.join(ROOT, 'data', 'foods', 'takeaway.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
-print(len(items), 'takeaway items;', sum(x['per'] == 'portion' for x in items), 'per portion; replaces', sorted(replaces))
+print(len(items), 'takeaway items;', sum(x['per'] == 'portion' for x in items), 'per portion;', len(chain_ids), 'chain items with full numbers; replaces', sorted(replaces))

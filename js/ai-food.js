@@ -80,8 +80,10 @@ export function estimateNutrients(e, like) {
 // search_foods tool (exported for the photo test rig, tools/ai/)
 export function searchTool(query) {
   const r = searchFoods(String(query || ''), 8).filter(f => f.n && f.n.kcal != null);
-  return r.map(f => ({ key: f.key, name: foodName(f), english: f.niceEn || f.en, kcal_100g: Math.round(f.n.kcal), protein: f.n.protein, carbs: f.n.carbs, fat: f.n.fat,
-    ...(f.perPortion ? { per_portion: true, kcal_per_portion: Math.round(f.n.kcal) } : {}), ...(f.portion && f.portion.g ? { typical_portion: `${portionText(f.portion)} = ${f.portion.g} g` } : {}), ...(f.custom ? { own_food: true } : {}) }));
+  // per-portion foods (chain items like a Big Mac): the numbers are for ONE item, not 100 g (0.21.0: they were labelled kcal_100g)
+  return r.map(f => (f.perPortion ? { key: f.key, name: foodName(f), english: f.niceEn || f.en, per_portion: true, portion: portionText(f.portion), kcal_per_portion: Math.round(f.n.kcal), protein_per_portion: f.n.protein, carbs_per_portion: f.n.carbs, fat_per_portion: f.n.fat, ...(f.weight ? { weight_g: f.weight } : {}) }
+    : { key: f.key, name: foodName(f), english: f.niceEn || f.en, kcal_100g: Math.round(f.n.kcal), protein: f.n.protein, carbs: f.n.carbs, fat: f.n.fat,
+      ...(f.portion && f.portion.g ? { typical_portion: `${portionText(f.portion)} = ${f.portion.g} g` } : {}), ...(f.custom ? { own_food: true } : {}) }));
 }
 export const foodSystem = () => SYSTEM();
 

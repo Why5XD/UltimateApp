@@ -1,6 +1,6 @@
 // Food screen: daily calorie + macro tracking, food search, vitamins and minerals.
 import { h, add, db, fmt, signed, num, numK, today, addDays, niceDate, dayInText, settings, DEFAULTS, sumNutrients, entryNutrients } from './core.js';
-import { data, searchFoods, searchShop, loadShop, entryName, foodName, foodAlt, fridaName, portionLabel, portionText, foodIconUrl, amountText, findByBarcode } from './data.js';
+import { data, searchFoods, searchShop, loadShop, entryName, foodName, foodAlt, fridaName, portionLabel, portionText, foodIconUrl, amountText, findByBarcode, chainNote } from './data.js';
 import { sheet, bar, field, numInput, toast, header, ring, confirmBox } from './ui.js';
 import { refresh, state, openSettings } from './app.js';
 import { scanFood, foodForm, editOwnFood } from './scan.js';
@@ -150,12 +150,28 @@ export async function openScan() {
   if (f) amountSheet({ food: f, meal, date });
 }
 
-// Persian dishes: the sources behind the numbers (owner wanted good sources, not guesses).
+// Browse → Takeaway (0.21.0: 90+ McDonald's items): headings per chain and section, in the data's order
+const TK_TITLE = {
+  burger: b => t('{brand} · burgers', { brand: b }), chicken: b => t('{brand} · chicken, fish & veggie', { brand: b }), menu: b => t('{brand} · menus', { brand: b }),
+  sides: b => t('{brand} · fries, nuggets & dips', { brand: b }), sweet: b => t('{brand} · desserts & shakes', { brand: b }), drink: b => t('{brand} · coffee & drinks', { brand: b }),
+  breakfast: b => t('{brand} · breakfast', { brand: b }),
+};
+function takeawayGroups(fs) {
+  const groups = new Map();
+  for (const f of fs) { const k = f.brand ? f.brand + '|' + (f.section || '') : '|'; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(f); }
+  return [...groups].map(([k, list]) => { const [brand, sec] = k.split('|'); return [!brand ? t('Kebab, pizza, burgers & more (weighed by DTU)') : TK_TITLE[sec] ? TK_TITLE[sec](brand) : brand, list]; });
+}
+
+// Persian dishes and chain items (McDonald's, Burger King): the sources behind the numbers (owner wanted good sources, not guesses).
 function sourcesSheet(f) {
+  const v = { kcal: fmt(f.n.kcal), protein: fmt(f.n.protein || 0, 1), carbs: fmt(f.n.carbs || 0, 1), fat: fmt(f.n.fat || 0, 1), portion: portionText(f.portion), g: fmt(f.portion.g) };
+  const like = (f.microFrom || []).map(k => data.foodByKey.get(k)).filter(Boolean).map(foodName);
   sheet(t('Sources'), b => add(b, h('h2', {}, foodName(f)),
-    h('p', { class: 'muted' }, t('{kcal} kcal · protein {protein} g · carbs {carbs} g · fat {fat} g per 100 g. A normal portion ({portion}) is about {g} g.', { kcal: fmt(f.n.kcal), protein: fmt(f.n.protein || 0, 1), carbs: fmt(f.n.carbs || 0, 1), fat: fmt(f.n.fat || 0, 1), portion: portionText(f.portion), g: fmt(f.portion.g) })),
-    f.note ? h('p', {}, f['note_' + lang()] || f.note) : null, // Danish / Persian versions since 0.17.1
-    f.microNote ? h('p', { class: 'muted small' }, t('Vitamins & minerals: {note}', { note: f['microNote_' + lang()] || f.microNote })) : null,
+    h('p', { class: 'muted' }, f.perPortion ? t('{kcal} kcal · protein {protein} g · carbs {carbs} g · fat {fat} g per portion ({portion}).', v)
+      : t('{kcal} kcal · protein {protein} g · carbs {carbs} g · fat {fat} g per 100 g. A normal portion ({portion}) is about {g} g.', v)),
+    f.chain ? h('p', {}, chainNote(f)) : f.note ? h('p', {}, f['note_' + lang()] || f.note) : null, // Danish / Persian versions since 0.17.1
+    f.chain && like.length ? h('p', { class: 'muted small' }, t('Vitamins & minerals: estimated from similar food in the Danish food database ({foods}), scaled to these calories.', { foods: like.join(sep()) }))
+      : f.microNote ? h('p', { class: 'muted small' }, t('Vitamins & minerals: {note}', { note: f['microNote_' + lang()] || f.microNote })) : null,
     h('ul', { class: 'steps' }, f.sources.map(u => h('li', {}, h('a', { href: u, target: '_blank', rel: 'noopener' }, u.replace(/^https?:\/\/(www\.)?/, '').slice(0, 70)))))));
 }
 
@@ -278,7 +294,7 @@ function searchSheet(meal, date) {
         requestAnimationFrame(() => { chips.scrollLeft = pmLeft; });
       } else {
         add(list, h('div', { class: 'chips scroll' }, data.categories.map(c => h('button', { class: 'chip' + (c.key === cat ? ' on' : ''), onclick: () => { cat = c.key; draw(); } }, lang() === 'fa' ? t(c.en) : da ? c.da : c.en))),
-          data.everyday.filter(f => f.cat === cat).map(f => row(f)),
+          cat === 'takeaway' ? takeawayGroups(data.everyday.filter(f => f.cat === cat)).map(([title, fs]) => [h('h3', {}, title), fs.map(f => row(f))]) : data.everyday.filter(f => f.cat === cat).map(f => row(f)),
           h('p', { class: 'muted small center' }, t('These are everyday foods. Search to find any of the {n} foods in the Danish food database.', { n: fmt(data.foods.length) })));
       }
     };
@@ -348,7 +364,7 @@ function amountSheet({ food, entry, meal, date, grams, after, redraw }) {
       close(); after && after(); if (!entry) toast(t('Added to {meal}', { meal: tl(meal) })); refresh();
     };
     add(b, 
-      h('div', { class: 'row' }, icon(f), h('div', { class: 'grow' }, h('div', { class: 'nm' }, entry ? entryName(entry) : foodName(f)), h('div', { class: 'muted small' }, pp ? t('{n} kcal per portion', { n: fmt(per.kcal || 0) }) : t('{n} kcal per 100 g', { n: fmt(per.kcal || 0) })), f.n ? h('div', { class: 'muted small' }, t('Data: {source}', { source: fridaName(f) })) : null, f.persian && f.sources.length ? h('button', { class: 'link', onclick: () => sourcesSheet(f) }, t('Where these numbers come from ›')) : null,
+      h('div', { class: 'row' }, icon(f), h('div', { class: 'grow' }, h('div', { class: 'nm' }, entry ? entryName(entry) : foodName(f)), h('div', { class: 'muted small' }, pp ? t('{n} kcal per portion', { n: fmt(per.kcal || 0) }) : t('{n} kcal per 100 g', { n: fmt(per.kcal || 0) })), f.n ? h('div', { class: 'muted small' }, t('Data: {source}', { source: fridaName(f) })) : null, (f.persian || f.chain) && f.sources.length ? h('button', { class: 'link', onclick: () => sourcesSheet(f) }, t('Where these numbers come from ›')) : null,
         // shop products come from volunteers: if the label says something else, save a corrected copy (found first next time)
         f.shop && !entry ? h('button', { class: 'link small', onclick: () => { close(); const back = row => { redraw && redraw(); if (row) amountSheet({ food: row, meal, date, after, redraw }); }; const mine = findByBarcode(f.barcode); if (mine) return editOwnFood(mine, back); /* already corrected once: change that copy */ foodForm({ start: { name: f.en, brand: f.brand, per100g: { ...f.n }, pack: f.pack, portion: f.portion }, barcode: f.barcode, note: t('Fix any number that differs from the label (per 100 g), then save. Next time this barcode is scanned, your version is used.') }, back); } }, t('Numbers wrong? Save my own copy ›')) : null)),
       field(pp ? t('Amount (portions)') : t('Amount (grams)'), g),
