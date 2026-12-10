@@ -97,7 +97,8 @@ export async function runLoop({ model, system, tools, messages, run, onText, onS
       let out;
       try { out = await run(u.name, u.input || {}); } catch (e) { if (e instanceof Stop) throw e; out = { error: String(e && e.message || e) }; }
       const isErr = out && typeof out === 'object' && 'error' in out;
-      results.push({ type: 'tool_result', tool_use_id: u.id, content: typeof out === 'string' ? out : JSON.stringify(out), ...(isErr ? { is_error: true } : {}) });
+      // { blocks: [...] }: content blocks as they are (0.22.0: a second photo, e.g. the nutrition label, goes back as an image)
+      results.push({ type: 'tool_result', tool_use_id: u.id, content: typeof out === 'string' ? out : out && Array.isArray(out.blocks) ? out.blocks : JSON.stringify(out), ...(isErr ? { is_error: true } : {}) });
     }
     messages.push({ role: 'user', content: results }); // every tool result of the turn in ONE message
   }

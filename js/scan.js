@@ -4,7 +4,7 @@
 // first (works offline), then in Open Food Facts (free product database, needs internet). If it is not there,
 // the user types the numbers from the label once and the barcode is remembered with the food.
 import { h, add, db, fmt, num, numK } from './core.js';
-import { data, customFoodRow, findByBarcode, findShopBarcode, loadShop, iconUrl, iconNameFor, searchFoods } from './data.js';
+import { data, customFoodRow, findByBarcode, findShopBarcode, loadShop, iconUrl, iconNameFor, searchFoods, likeFor } from './data.js';
 import { sheet, numInput, toast, confirmBox } from './ui.js';
 import { nativeVersion, NATIVE_LATEST } from './native.js';
 import { t, normDigits, lang } from './i18n.js';
@@ -272,6 +272,8 @@ export function foodForm({ rec = null, start = {}, barcode = '', note = '', onCa
       if (numK(pack.value) < 0) return toast(t('The package size can\'t be negative.'), 'warn');
       busy = true;
       const out = { ...(rec || {}), name, brand: br.value.trim(), per100g, pack: Math.round(numK(pack.value)) || 0, barcode: v.barcode || '', icon, ...(v.portion ? { portion: v.portion } : {}) };
+      const like = likeFor(name + ' ' + br.value.trim(), per100g); // 0.22.0: lends the fibre / vitamins & minerals a label doesn't list
+      if (like) out.like = like.key; else delete out.like;
       out.id = await db.put('customFoods', out);
       const row = customFoodRow(out);
       const i = data.foods.findIndex(f => f.key === row.key);

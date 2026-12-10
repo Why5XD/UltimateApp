@@ -520,7 +520,6 @@
  "Hiking": "کوه‌پیمایی",
  "Hills": "تپه‌ای",
  "History": "تاریخچه",
- "Hold the phone above the plate so the whole meal is in the picture.": "گوشی را بالای بشقاب نگه دارید تا کل غذا در عکس باشد.",
  "How can I get stronger?": "چطور قوی‌تر شوم؟",
  "How did my week go?": "هفته‌ام چطور گذشت؟",
  "How hard": "شدت",
@@ -1467,5 +1466,16 @@
  "1 large cup": "۱ لیوان بزرگ",
  "Sweden": "سوئد",
  "Norway": "نروژ",
- "Denmark": "دانمارک"
+ "Denmark": "دانمارک",
+ "Fibre, vitamins & minerals estimated from a similar food: {food}.": "فیبر، ویتامین‌ها و مواد معدنی از روی یک خوراکی مشابه تخمین زده شده: {food}.",
+ "Vitamins & minerals estimated from a similar food: {food}.": "ویتامین‌ها و مواد معدنی از روی یک خوراکی مشابه تخمین زده شده: {food}.",
+ "From the gallery": "از گالری",
+ "Hold the phone above the plate so the whole meal is in the picture. Packages and nutrition labels work too.": "گوشی را بالای بشقاب بگیرید تا همه‌ی غذا در عکس باشد. از بسته‌بندی و جدول ارزش غذایی هم می‌شود عکس گرفت.",
+ "Product": "محصول",
+ "Read from the label · saved to My foods": "از روی برچسب خوانده شد · در «غذاهای من» ذخیره می‌شود",
+ "Searching the shop products…": "در حال جستجو در محصولات فروشگاه…",
+ "Shop product": "محصول فروشگاه",
+ "1 cake (muffin size)": "۱ کیک (اندازه‌ی مافین)",
+ "1 serving (filling, no bread)": "۱ پرس (فقط مایه، بدون نان)",
+ "1 wedge (1/6 of the pan)": "۱ تکه (یک‌ششم تابه)"
 }

@@ -56,7 +56,8 @@ export async function loadData() {
     db.all('customFoods'), db.all('customExercises'),
     getJson('data/exercises/extra-drawings.json', {}), // Everkinetic drawings matched by hand to exercises-extra (tools/exercises)
     getJson('data/exercises/aliases.json', {}), // extra exercises that are the same as a drawn one under another name
-  ]);
+    getJson('data/foods/like-map.json', {}), // 0.22.0: food → similar Frida food that lends missing fibre/vitamins (tools/foods/like_fill.py)
+  ]).then(r => (likeMap = r.pop(), r));
   data.foodSource = foods.source; data.units = foods.units;
   data.foods = foods.foods.map(f => ({ key: 'f:' + f.id, en: f.en, da: f.da, group: f.group, common: f.common, n: f.per100g, s: (f.en + ' | ' + f.da).toLowerCase() }));
   for (const c of customFoods) data.foods.push(customFoodRow(c));
@@ -140,14 +141,72 @@ export async function loadData() {
   // drawn exercises first, then alphabetical
   list.sort((a, b) => (b.drawings.length > 0) - (a.drawings.length > 0) || a.name.localeCompare(b.name));
   data.exercises = list; data.exById = new Map(list.map(e => [e.id, e]));
+  // 0.22.0: every food has fibre + vitamins & minerals (owner's rule). Database foods that miss some borrow them from the
+  // similar food picked in like-map.json; own foods from the one saved with them (or picked now for older own foods).
+  for (const [key, like] of Object.entries(likeMap)) { const f = data.foodByKey.get(key); if (f) fillFrom(f, data.foodByKey.get(like)); }
+  for (const f of data.foods) if (f.custom) fillFrom(f, data.foodByKey.get(f.like) || likeFor(f.en, f.n));
   await loadLangData();
 }
+
+/* ---------- Every food has fibre + vitamins & minerals (0.22.0) ---------- */
+// Owner: "every food in our database should have fibers and the vitamins besides the 3 big ones". Labels (shop products,
+// own foods) and some database foods lack them; those are borrowed from a similar food in Frida (the Danish food database),
+// scaled by calories (½-2×, as the takeaway dishes and the photo AI's estimates). Only MISSING values are filled; f.est lists
+// them and f.likeKey says from which food (shown as "estimated" on the amount sheet). f.label keeps the food's own numbers
+// ("Numbers wrong? Save my own copy" must not save the estimates as label values).
+let likeMap = {};
+export const MICRO_KEYS = ['vitA', 'vitD', 'vitE', 'vitK', 'vitB1', 'vitB2', 'niacin', 'vitB6', 'folate', 'vitB12', 'vitC', 'sodium', 'potassium', 'calcium', 'magnesium', 'iron', 'zinc', 'selenium', 'iodine', 'phosphorus'];
+const NO_BORROW = new Set(['kcal', 'protein', 'carbs', 'fat', 'water', 'alcohol']);
+export function borrowNutrients(n, like) {
+  const out = { ...n }, est = [];
+  if (!like || !like.n || !(n.kcal >= 0)) return { n: out, est };
+  const r = like.n.kcal > 0 && n.kcal > 0 ? Math.min(2, Math.max(0.5, n.kcal / like.n.kcal)) : 1;
+  for (const [k, v] of Object.entries(like.n)) {
+    if (NO_BORROW.has(k) || typeof v !== 'number' || out[k] != null) continue;
+    if (k === 'sodium' && out.salt != null) { out.sodium = Math.round(out.salt * 400); continue; } // the label's salt says it (mg)
+    if (k === 'salt' && out.sodium != null) { out.salt = Math.round(out.sodium / 4) / 100; continue; }
+    out[k] = Math.round(v * r * 1000) / 1000; est.push(k);
+  }
+  // never more fibre/sugar than carbs, saturated than all fat
+  if (out.fibre != null && out.carbs != null && est.includes('fibre')) out.fibre = Math.min(out.fibre, Math.max(out.carbs, 0));
+  if (out.sugar != null && out.carbs != null && est.includes('sugar')) out.sugar = Math.min(out.sugar, out.carbs);
+  if (out.addedSugar != null && out.sugar != null) out.addedSugar = Math.min(out.addedSugar, out.sugar);
+  if (out.satFat != null && out.fat != null && est.includes('satFat')) out.satFat = Math.min(out.satFat, out.fat);
+  return { n: out, est };
+}
+// fills a food row in place (per-portion foods: scaled per 100 g of the like food by calories too, which is what counts)
+export function fillFrom(f, like) {
+  if (!f || !like || like === f || !f.n) return f;
+  const { n, est } = borrowNutrients(f.n, like);
+  if (est.length) { f.label = f.label || f.n; f.n = n; f.est = est; f.likeKey = like.key; }
+  return f;
+}
+// picks the similar Frida food for an own food / AI label (the same idea as tools/foods/like_match.py, smaller):
+// name search first, then the closest split of protein / carbs / fat and calories
+let likePool = null;
+const shares = n => { const p = n.protein || 0, c = n.carbs || 0, ft = n.fat || 0, e = 4 * p + 4 * c + 9 * ft; return e > 0 ? [4 * p / e, 4 * c / e, 9 * ft / e] : [0, 0, 0]; };
+const likeDist = (a, b) => { const x = shares(a), y = shares(b); return Math.abs(x[0] - y[0]) + Math.abs(x[1] - y[1]) + Math.abs(x[2] - y[2]) + 0.5 * Math.abs(Math.log(((a.kcal || 0) + 15) / ((b.kcal || 0) + 15))); };
+export function likeFor(name, n) {
+  if (!n || !(n.kcal >= 0)) return null;
+  likePool ||= data.foods.filter(f => /^f:/.test(f.key) && !f.est && f.n && f.n.kcal != null && f.n.fibre != null && !(f.n.alcohol > 0.5) && MICRO_KEYS.filter(k => f.n[k] != null).length >= 15);
+  if (!likePool.length) return null;
+  const fits = f => { const r = ((n.kcal || 0) + 15) / (f.n.kcal + 15); return r >= 0.5 && r <= 2 && likeDist(n, f.n) <= 0.6; };
+  const words = String(name || '').split(/[^\p{L}]+/u).filter(w => w.length >= 4).sort((a, b) => b.length - a.length);
+  for (const q of [name, ...words]) {
+    if (!q) continue;
+    const hit = searchFoods(q, 20, false, likePool).find(fits);
+    if (hit) return hit;
+  }
+  let best = null, bd = 1e9;
+  for (const f of likePool) { const d = likeDist(n, f.n); if (d < bd) { bd = d; best = f; } }
+  return best;
+}
 // The user's own foods (typed in or scanned). Optional fields: brand, barcode, icon (pixel icon name), pack (grams).
-export const customFoodRow = c => ({
+export const customFoodRow = c => fillFrom({
   key: 'c:' + c.id, id: c.id, en: c.name, da: c.name, group: 'My foods', common: true, custom: true, everyday: true, cat: 'mine',
-  n: c.per100g, brand: c.brand || '', barcode: c.barcode || '', icon: c.icon || '', pack: c.pack || 0, ...(c.portion && c.portion.g ? { portion: c.portion } : {}), ...(c.recipe ? { recipe: c.recipe } : {}),
+  n: c.per100g, like: c.like || '', brand: c.brand || '', barcode: c.barcode || '', icon: c.icon || '', pack: c.pack || 0, ...(c.portion && c.portion.g ? { portion: c.portion } : {}), ...(c.recipe ? { recipe: c.recipe } : {}),
   s: [c.name, c.brand || '', c.barcode || ''].join(' | ').toLowerCase(),
-});
+}, c.like && data.foodByKey && data.foodByKey.get(c.like)); // 0.22.0: fibre/vitamins the label lacks, from the similar food
 // Same barcode written as 12 (UPC-A) or 13 (EAN-13) digits counts as the same product.
 export const sameCode = (a, b) => !!a && !!b && a.replace(/^0+/, '') === b.replace(/^0+/, '');
 // newest own copy first (a second "Numbers wrong?" copy must win over the first)
@@ -165,8 +224,10 @@ export function loadShop() {
       if (p.su != null) n.sugar = p.su; if (p.sf != null) n.satFat = p.sf; if (p.fi != null) n.fibre = p.fi; if (p.sa != null) n.salt = p.sa;
       const extra = [p.b, ...(p.st || [])].filter(Boolean).join(' ');
       return { key: 'o:' + p.c, en: p.n, da: p.n, brand: p.b || '', stores: p.st || [], group: 'Shop product', common: true, shop: true, barcode: p.c,
-        pack: p.pq || 0, portion: p.sq && p.sq < 400 ? { da: '1 portion', en: '1 serving', g: p.sq } : null /* 500 g crème fraîche is a pack, not a serving */, n, kw: extra, s: (p.n + ' | ' + extra).toLowerCase() };
+        pack: p.pq || 0, portion: p.sq && p.sq < 400 ? { da: '1 portion', en: '1 serving', g: p.sq } : null /* 500 g crème fraîche is a pack, not a serving */, n, kw: extra, s: (p.n + ' | ' + extra).toLowerCase(), like: p.l };
     });
+    // 0.22.0: fibre (when the label has none) + vitamins & minerals from the similar Frida food picked by like_fill.py
+    for (const f of data.shop) if (f.like) fillFrom(f, data.foodByKey.get('f:' + f.like));
     for (const f of data.shop) if (!data.foodByKey.has(f.key)) data.foodByKey.set(f.key, f);
     data.shopByCode = new Map(data.shop.map(f => [f.barcode.replace(/^0+/, ''), f]));
     return data.shop;
@@ -360,11 +421,14 @@ export function searchExercises(q, part, equip, limit = 80) {
 
 /* ---------- Pixel-art food icons ---------- */
 const iconCache = new Map();
-export function iconNameFor(f) {
+export function iconNameFor(f, depth = 0) {
   const ic = data.icons; if (!ic) return null;
   if (f.icon && ic.icons[f.icon]) return f.icon; // chosen by the user for their own food
   const n = f.en.toLowerCase();
   for (const [word, name] of ic.keywords || []) if (n.includes(word)) return name;
+  // 0.22.0: shop products / own foods have no food group: the similar food's picture fits (rye chips → crisps)
+  const like = !depth && f.likeKey && data.foodByKey && data.foodByKey.get(f.likeKey);
+  if (like && like !== f) return iconNameFor(like, 1);
   return (ic.groupMap || {})[f.group] || ic.default;
 }
 export function foodIconUrl(f) { return iconUrl(iconNameFor(f)); }

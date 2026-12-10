@@ -520,7 +520,6 @@
  "Hiking": "Vandring",
  "Hills": "Bakker",
  "History": "Historik",
- "Hold the phone above the plate so the whole meal is in the picture.": "Hold telefonen over tallerkenen, så hele måltidet er med på billedet.",
  "How can I get stronger?": "Hvordan bliver jeg stærkere?",
  "How did my week go?": "Hvordan gik min uge?",
  "How hard": "Hvor hårdt",
@@ -1467,5 +1466,16 @@
  "1 large cup": "1 stor",
  "Sweden": "Sverige",
  "Norway": "Norge",
- "Denmark": "Danmark"
+ "Denmark": "Danmark",
+ "Fibre, vitamins & minerals estimated from a similar food: {food}.": "Kostfibre, vitaminer og mineraler anslået ud fra en lignende madvare: {food}.",
+ "Vitamins & minerals estimated from a similar food: {food}.": "Vitaminer og mineraler anslået ud fra en lignende madvare: {food}.",
+ "From the gallery": "Fra galleriet",
+ "Hold the phone above the plate so the whole meal is in the picture. Packages and nutrition labels work too.": "Hold telefonen over tallerkenen, så hele måltidet er med på billedet. Pakker og næringsdeklarationer virker også.",
+ "Product": "Produkt",
+ "Read from the label · saved to My foods": "Læst fra deklarationen · gemt i Mine madvarer",
+ "Searching the shop products…": "Søger i butiksvarerne…",
+ "Shop product": "Butiksvare",
+ "1 cake (muffin size)": "1 kage (muffinstørrelse)",
+ "1 serving (filling, no bread)": "1 portion (fyld, uden brød)",
+ "1 wedge (1/6 of the pan)": "1 stykke (1/6 af panden)"
 }

@@ -125,7 +125,14 @@ forgotten (see 13). Work it out with the method, and never leave a visible food 
   home-made scrambled egg entry: use whole raw egg (grams of egg) + a butter row.
 - Items marked per_portion: give "portions" (1 = one item), not grams.
 - If nothing in the list fits at all, you may propose an "estimate" item with your own kcal/protein/carbs/fat per 100 g (plus fibre, sugar, sat_fat, salt when you can) — say in the note that it is an estimate. ALWAYS add like_food_key = the closest food search_foods returned (hash browns → potato, white sauce → a cream sauce or dressing, a cake → a similar cake), so the user's fibre, vitamins and minerals still count.
-- The user's own foods and recipes are included in the search: if a result is clearly the user's own recipe for this dish, prefer it.`,
+- The user's own foods and recipes are included in the search: if a result is clearly the user's own recipe for this dish, prefer it.
+- Packaged products (a pack, bottle, can or wrapper is visible): search_products (brand + product name) or lookup_barcode
+  (digits under the bars) instead of search_foods; the exact product beats a general food. Grams: the pack size printed
+  (e.g. "500 g", "33 cl" = 330 g for drinks) × how much was eaten; a whole small pack (yoghurt cup, chocolate bar, can) is
+  usually eaten at once.
+- A nutrition label is the best source of all: copy it exactly (per 100 g, kcal not kJ) as a "label" item. Danish label words:
+  Energi = energy, Fedt = fat, heraf mættede fedtsyrer = saturates, Kulhydrat = carbohydrate, heraf sukkerarter = sugars,
+  Kostfibre = fibre, Protein, Salt. Persian: انرژی، چربی، چربی اشباع، کربوهیدرات، قند، فیبر، پروتئین، نمک.`,
   },
 };
 
