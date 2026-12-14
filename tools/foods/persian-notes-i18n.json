@@ -1244,5 +1244,115 @@
    "note": "کمتر مطمئنیم: غلظتش از آشپزی به آشپز دیگر خیلی فرق می‌کند. آشی گرم و ملس از ماست با برنج، نخود، سبزی و کوفته‌ریزه، با پیازداغ، سیرداغ و نعناداغ روی آن.",
    "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ ماست کلسیم و B12 می‌دهد؛ گوشت گاو روی و آهن می‌دهد؛ سبزی ویتامین K اضافه می‌کند؛ برنج بدون ویتامین افزوده حساب شده است."
   }
+ },
+ "torsh-e-tareh": {
+  "da": {
+   "note": "En grøn, syrlig gryde fra Gilan: masser af krydderurter, spinat og hvidløg kogt ned med limesaft eller saft af umodne druer, med æg kogt i. Spises med ris.",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; krydderurterne og spinaten giver masser af K-vitamin, folat og A-vitamin, limesaften C-vitamin; æggene giver B12, D-vitamin og selen."
+  },
+  "fa": {
+   "note": "خورشی سبز و ترش از گیلان: سبزی فراوان، اسفناج و سیر که با آب‌لیمو یا آب‌غوره جا می‌افتد و تخم‌مرغ در آن پخته می‌شود. با برنج خورده می‌شود.",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ سبزی و اسفناج مقدار زیادی ویتامین K، فولات و ویتامین A می‌دهند و آب‌لیمو ویتامین C؛ تخم‌مرغ ویتامین B12، ویتامین D و سلنیوم می‌دهد."
+  }
+ },
+ "kabab-koobideh-morgh": {
+  "da": {
+   "note": "Koobideh lavet af hakket kylling i stedet for lam eller okse: kylling, revet løg, safran og gurkemeje presset på et spyd og grillet. Lettere end udgaven med rødt kød.",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; grillning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; kyllingen giver niacin, B6-vitamin, B12, selen, zink og fosfor; USDA har ingen D-vitaminværdi for hakket kylling, så den er udeladt."
+  },
+  "fa": {
+   "note": "کوبیده‌ای که به جای گوشت گوسفند یا گاو با مرغ چرخ‌کرده درست می‌شود: مرغ، پیاز رنده‌شده، زعفران و زردچوبه که به سیخ کشیده و کباب می‌شود. سبک‌تر از کوبیده گوشت قرمز است.",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ کباب کردن ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ مرغ نیاسین، ویتامین B6، B12، سلنیوم، روی و فسفر می‌دهد؛ USDA برای مرغ چرخ‌کرده مقدار ویتامین D ندارد، پس حساب نشده است."
+  }
+ },
+ "kalleh-gonjeshki": {
+  "da": {
+   "note": "Kødboller så små som et spurvehoved (\"kalleh gonjeshki\") i en syrlig tomatsauce med kartofler. Hjemmemad fra Teheran, spises med ris eller brød.",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; oksekødet giver B12, zink og jern; kartoflerne og tomaterne giver kalium og C-vitamin."
+  },
+  "fa": {
+   "note": "کوفته‌های ریز به اندازه سر گنجشک در سس گوجه ملس، با سیب‌زمینی. غذایی خانگی و تهرانی که با برنج یا نان خورده می‌شود.",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ گوشت گاو B12، روی و آهن می‌دهد؛ سیب‌زمینی و گوجه پتاسیم و ویتامین C می‌دهند."
+  }
+ },
+ "gheymeh-nesar": {
+  "da": {
+   "note": "En festret med ris fra Qazvin: safranris lagt i lag med en lammegryde og en sød topping af mandler, pistacienødder, berberis og appelsinskal.",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; lammekødet giver B12 og zink, mandlerne E-vitamin og magnesium, pistacienødderne B6-vitamin; risene er regnet uberigede; berberis er regnet med vitaminerne fra tørrede korender (USDA har ingen berberis)."
+  },
+  "fa": {
+   "note": "پلوی مجلسی قزوین: برنج زعفرانی که لایه‌لایه با خورش گوشت گوسفند و رویه‌ای شیرین از خلال بادام، خلال پسته، زرشک و خلال پوست پرتقال کشیده می‌شود.",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ گوشت گوسفند B12 و روی می‌دهد، بادام ویتامین E و منیزیم و پسته ویتامین B6؛ برنج بدون ویتامین افزوده حساب شده است؛ برای زرشک، ویتامین‌های کشمش ریز خشک (کورنت) به کار رفته، چون USDA زرشک ندارد."
+  }
+ },
+ "khoresh-gojeh-sabz": {
+  "da": {
+   "note": "Mindre sikkert: én opskrift. En forårsgryde med lam, masser af persille og mynte og små, sure, grønne blommer (gojeh sabz / aloocheh). Spises med ris.",
+   "microNote": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; persillen og mynten giver meget K-vitamin, C-vitamin og A-vitamin; lammekødet giver B12, zink og jern; modne blommer fra USDA står i stedet for de grønne blommer."
+  },
+  "fa": {
+   "note": "کمتر مطمئنیم: فقط یک دستور پخت. خورشی بهاری با گوشت گوسفند، جعفری و نعنای فراوان و گوجه‌سبز (آلوچه) ترش. با برنج خورده می‌شود.",
+   "microNote": "از همان دستور پختی که کالری از آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ جعفری و نعنا مقدار زیادی ویتامین K، ویتامین C و ویتامین A می‌دهند؛ گوشت گوسفند B12، روی و آهن می‌دهد؛ به جای گوجه‌سبز، مقادیر USDA برای آلوی رسیده به کار رفته است."
+  }
+ },
+ "kal-kabab": {
+  "da": {
+   "note": "Trods navnet er der intet kød: aubergine grillet over åben ild og moset med masser af valnødder, hvidløg, krydderurter og surt granatæble, fra Gilan. Ingen olie, men valnødderne giver mange kalorier.",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; ristning over ild sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; valnødderne giver magnesium, fosfor, folat og B6-vitamin; auberginen og granatæblet giver kalium, kostfibre og lidt K-vitamin; granatæblesiruppen er et skøn (USDA-granatæblesaft koncentreret 5,38 gange)."
+  },
+  "fa": {
+   "note": "با وجود اسمش گوشت ندارد: بادمجان کباب‌شده روی آتش که با گردوی فراوان، سیر، سبزی و انار ترش له می‌شود؛ از گیلان. روغن ندارد، ولی گردو آن را پرکالری می‌کند.",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ کباب کردن روی آتش ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ گردو منیزیم، فسفر، فولات و ویتامین B6 می‌دهد؛ بادمجان و انار پتاسیم، فیبر و کمی ویتامین K می‌دهند؛ رب انار تخمینی است (آب انار USDA که ۵٫۳۸ برابر غلیظ شده است)."
+  }
+ },
+ "naz-khatoon": {
+  "da": {
+   "note": "Et let, syrligt tilbehør fra det nordlige Iran ved Det Kaspiske Hav: bagt aubergine kogt med tomat, granatæble og saft af umodne druer. Ingen olie, så meget få kalorier.",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; tomaterne, auberginen og granatæblet giver kalium, C-vitamin og K-vitamin; granatæblesiruppen er et skøn (USDA-granatæblesaft koncentreret 5,38 gange), og citronsaft står i stedet for saften af umodne druer."
+  },
+  "fa": {
+   "note": "غذای کناری سبک و ترش از شمال ایران: بادمجان کبابی که با گوجه، انار و آب‌غوره پخته می‌شود. روغن ندارد، پس کالری‌اش خیلی کم است.",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ گوجه، بادمجان و انار پتاسیم، ویتامین C و ویتامین K می‌دهند؛ رب انار تخمینی است (آب انار USDA که ۵٫۳۸ برابر غلیظ شده) و به جای آب‌غوره، آب‌لیمو حساب شده است."
+  }
+ },
+ "ab-havij-bastani": {
+  "da": {
+   "note": "Frisk gulerodssaft hældt over kugler af is og drysset med pistacienødder – en klassiker fra iranske juicebarer. Cirka 60 % saft og 40 % is.",
+   "microNote": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; saftpresning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; gulerodssaften giver meget A-vitamin (fra betakaroten), kalium og K-vitamin; isen giver calcium, B2 og B12; USDA-værdier for gulerodssaft på dåse står i stedet for frisk saft."
+  },
+  "fa": {
+   "note": "آب هویج تازه که روی چند اسکوپ بستنی ریخته و با پسته تزئین می‌شود؛ از خوراکی‌های همیشگی آبمیوه‌فروشی‌های ایران. حدود ۶۰٪ آب هویج و ۴۰٪ بستنی.",
+   "microNote": "از همان دستور پختی که کالری از آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ آب‌گیری ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ آب هویج مقدار زیادی ویتامین A (از بتاکاروتن)، پتاسیم و ویتامین K می‌دهد؛ بستنی کلسیم، B2 و B12 می‌دهد؛ به جای آب هویج تازه، مقادیر USDA برای آب هویج کنسروی به کار رفته است."
+  }
+ },
+ "sharbat-albaloo": {
+  "da": {
+   "note": "En sødsyrlig sirup af surkirsebær blandet med koldt vand og is. Næsten alle kalorierne er sukker, så det afhænger af, hvor meget sirup du hælder i.",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; kogning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; næsten det hele er sukker: surkirsebærrene giver lidt A-vitamin, C-vitamin og kalium."
+  },
+  "fa": {
+   "note": "شربت ملس آلبالو که با آب سرد و یخ مخلوط می‌شود. تقریباً همه کالری‌اش از شکر است، پس بستگی دارد چقدر شربت بریزید.",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ جوشاندن ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ تقریباً همه‌اش شکر است: آلبالو کمی ویتامین A، ویتامین C و پتاسیم اضافه می‌کند."
+  }
+ },
+ "nan-e-komaj": {
+  "da": {
+   "note": "Mindre sikkert: én opskrift. En blød, let sød bolle med spidskommen og gurkemeje i dejen og dadelfyld; spises til te.",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; bagning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; dadlerne giver kalium og kostfibre, mælken og smørret calcium og A-vitamin, spidskommenen jern; melet er regnet uberiget, som i Iran og Danmark."
+  },
+  "fa": {
+   "note": "کمتر مطمئنیم: فقط یک دستور پخت. نانی نرم و کمی شیرین با زیره و زردچوبه در خمیر و مغز خرما؛ کنار چای خورده می‌شود.",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن در فر ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ خرما پتاسیم و فیبر می‌دهد، شیر و کره کلسیم و ویتامین A، و زیره آهن؛ آرد بدون ویتامین افزوده حساب شده، مثل ایران و دانمارک."
+  }
+ },
+ "nan-e-shirmal": {
+  "da": {
+   "note": "Mindre sikkert: én opskrift. Et blødt, sødt brød bagt med mælk og smør og penslet med safran og æggeblomme; spises til morgenmad eller til te.",
+   "microNote": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; bagning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; fuldkornsmelet giver kostfibre, magnesium, jern, zink og B-vitaminer; mælken, smørret og æggeblommerne giver calcium, A-vitamin og B12."
+  },
+  "fa": {
+   "note": "کمتر مطمئنیم: فقط یک دستور پخت. نانی نرم و شیرین با شیر و کره که رویش زعفران و زرده تخم‌مرغ می‌مالند؛ برای صبحانه یا کنار چای خورده می‌شود.",
+   "microNote": "از همان دستور پختی که کالری از آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن در فر ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ آرد سبوس‌دار فیبر، منیزیم، آهن، روی و ویتامین‌های B می‌دهد؛ شیر، کره و زرده تخم‌مرغ کلسیم، ویتامین A و B12 می‌دهند."
+  }
  }
 }

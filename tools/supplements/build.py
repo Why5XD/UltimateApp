@@ -22,7 +22,7 @@ SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'tools/supplement
 OUT = os.path.join(ROOT, 'data/supplements.json')
 
 BUILT_IN = {  # js/habits.js PILLS: research rows for these bottles only bring barcodes
-    'spektro': r'solaray.*spektro', 'webber-men50': r'webber.*(men|mænd).*50', 'webber-omega3': r'webber.*omega',
+    'spektro': r'solaray.*spektro(?!.*50)', 'webber-men50': r'webber.*(men|mænd).*50', 'webber-omega3': r'webber.*omega',
     'kirkland-gcm': r'kirkland.*glucosamin',
 }
 ICONS = {'pill', 'drop', 'vitamins', 'creatine', 'shaker', 'leaf', 'heart', 'star', 'tooth'}

@@ -233,7 +233,7 @@
    ],
    "icon": "burger",
    "kw": "grand chili cheese chiliburger chili cheese",
-   "notes": "NOT on MAX Denmark's menu or nutrition table in Dec 2026 (still sold in Sweden). Kept because old diary rows use this id; numbers = MAX Sweden's official table (372 g; the app used 362 g before).",
+   "notes": "NOT on MAX Denmark's menu or nutrition table in Dec 2026 (still sold in Sweden). Kept because old diary rows use this id; numbers = MAX Sweden's official table (372 g; the app used 362 g before). MERGE NOTE: \"old\": true must reach data/foods/takeaway.json (data.js hides old items from the everyday list); the chains-more loop in tools/foods/takeaway.py does not copy \"old\" yet.",
    "old": true
   },
   {
@@ -648,7 +648,7 @@
    ],
    "icon": "burger",
    "kw": "dobbelt maxburger double maxburger dobbeltburger mayonnaise",
-   "notes": "Estimated: MAX publishes the single Maxburger's numbers for the double (copy error). Calculated as Maxburger + the difference between Dobbelt Original and Original (one more patty + cheese)."
+   "notes": "Estimated: MAX publishes the single Maxburger's numbers for the double (copy error). Calculated as Maxburger + the difference between Dobbelt Original and Original (one more patty + cheese). Cross-checks (Danish table/product pages, 14 Dec 2026): Original -> Dobbelt Original adds 2.5 kg CO2e (2.8 -> 5.3), Maxburger -> Dobbelt Maxburger adds 2.2 (2.8 -> 5.0), i.e. one more patty; Frisco -> Dobbelt Frisco adds +232 kcal, +16.9 g protein, +17.5 g fat, close to the +245 / +17.2 / +17.5 used here."
   },
   {
    "id": "max-grilled-chicken-sandwich",
@@ -1275,17 +1275,21 @@
    "evidence": "max.dk \"Næringsværdier\" table, section \"Green Family\", row \"Crispy Green Nuggets - 6 st\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Listed on the Danish menu page https://www.max.dk/mad/menu/green-family/.",
    "like": [
     [
-     1645,
-     0.5
+     1788,
+     0.2
     ],
     [
-     1788,
-     0.5
+     192,
+     0.25
+    ],
+    [
+     1483,
+     0.55
     ]
    ],
    "icon": "nuggets",
    "kw": "crispy green nuggets plantebaseret vegansk vegan veggie nuggets",
-   "notes": "MAX Sweden lists 120 g for the same 357 kcal; the Danish 92.4 g matches its own 386 kcal/100 g. 9 pieces: 138.6 g, 535 kcal."
+   "notes": "MAX Sweden lists 120 g for the same 357 kcal; the Danish 92.4 g matches its own 386 kcal/100 g. 9 pieces: 138.6 g, 535 kcal. Like foods = soy-protein pieces + breadcrumbs + frying oil (vegan; ~60 g soy pieces, ~25 g crumbs, ~22 g oil reproduce the published P 15.9 / C 18.6 / F 24.5 g roughly: 13.9 / 18.6 / 24.5 g)."
   },
   {
    "id": "max-crispy-fries-small",
@@ -1492,7 +1496,7 @@
     "sugar": 5.0,
     "fat": 22.4,
     "satFat": 2.2,
-    "fibre": 0.0,
+    "fibre": null,
     "salt": 1.3
    },
    "how": "dk",
@@ -1505,20 +1509,20 @@
    "like": [
     [
      838,
-     0.4
-    ],
-    [
-     1483,
      0.45
     ],
     [
+     1483,
+     0.49
+    ],
+    [
      716,
-     0.15
+     0.06
     ]
    ],
    "icon": "onion",
    "kw": "løgringe onion rings løg ringe lille small",
-   "notes": "MAX lists 0 g fibre (unlikely for battered onion; probably not measured). Large: 172 g, 600 kcal. Like foods = wheat batter + frying oil + onion."
+   "notes": "MAX lists 0 g fibre, impossible for battered onion (onion alone has ~1.9 g/100 g): fibre left empty so it is borrowed from the like foods (about 2.8 g). Like foods = wheat batter (white roll) + frying oil + onion; shares chosen so they also reproduce MAX's macros (~64 g batter-bread, ~21 g oil, ~54 g raw onion: P 6.2 / C 37 / F 22.9 g vs published 4.8 / 38.3 / 22.4). Large: 172 g, 600 kcal."
   },
   {
    "id": "max-mozzarella-sticks-small",
@@ -1572,7 +1576,7 @@
    "da": "MAX Burgers Chilicheese, lille",
    "portion_en": "1 small portion",
    "portion_da": "1 lille portion",
-   "weight": 83,
+   "weight": 80,
    "n": {
     "kcal": 218,
     "protein": 7.2,
@@ -1588,9 +1592,10 @@
    "sources": [
     "https://www.max.dk/mad/naringsvardien/",
     "https://www.max.dk/mad/menu/tilbehor-dip/tillbehor/chilicheese/",
-    "https://www.max.dk/mad/menu/tilbehor-dip/"
+    "https://www.max.dk/mad/menu/tilbehor-dip/",
+    "https://www.max.se/maten/naringsvarden/"
    ],
-   "evidence": "max.dk \"Næringsværdier\" table, section \"Tilbehør & Dip\", row \"Chilicheese - Lille\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Description on the Danish product page. Listed on the Danish menu page https://www.max.dk/mad/menu/tilbehor-dip/.",
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Tilbehør & Dip\", row \"Chilicheese - Lille\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Description on the Danish product page. Listed on the Danish menu page https://www.max.dk/mad/menu/tilbehor-dip/. Weight: the Danish portion column says 83 g, but every value of the /100 column x 0.80 gives the published portion values (217.6 / 2.72 = 80.0 g; carbs 22 x 0.8 = 17.6; protein 9 x 0.8 = 7.2; salt 1.7 x 0.8 = 1.36; fibre 1.9 x 0.8 = 1.52), and MAX Sweden's table (https://www.max.se/maten/naringsvarden/, \"Chili cheese - Liten, 4 st\") lists 80 g with the same nutrients: 80 g used.",
    "like": [
     [
      98,
@@ -1607,7 +1612,7 @@
    ],
    "icon": "cheese",
    "kw": "chilicheese chili cheese jalapeño ostebites cheese bites friteret ost",
-   "notes": "Fried cheddar-style cheese with jalapeños. Table weight 83 g (its per-100 g row implies 80 g). Large: 124 g, 326 kcal."
+   "notes": "Fried cheddar-style cheese with jalapeños, 4 pieces. Weight 80 g (MAX Sweden + the Danish /100 column; the Danish portion column says 83 g). Large: 124 g, 326 kcal."
   },
   {
    "id": "max-potato-bites-medium",
@@ -1998,7 +2003,7 @@
    ],
    "icon": "salad",
    "kw": "sesame ginger bowl salat salad sesam ingefær kylling chicken linser",
-   "notes": "On the Danish menu (product page has no numbers; not in the Danish table): MAX Sweden's official values for the same bowl (411 g). The Danish Caesar bowl is listed ~25 % higher than the Swedish one, so the Danish version of this bowl may be higher too."
+   "notes": "On the Danish menu (product page has no numbers; not in the Danish table): MAX Sweden's official values for the same bowl (411 g). The Danish Caesar bowl is listed ~25 % higher than the Swedish one, so the Danish version of this bowl may be higher too. Recipe note: the Danish page lists \"linssalat\" (lentil salad) where the Swedish page lists \"Lins- & quinoasallad\"; otherwise the same ingredients and the same 0.7 kg CO2e."
   },
   {
    "id": "max-coca-cola-small",
@@ -2084,8 +2089,8 @@
    "n": {
     "kcal": 210,
     "protein": 0.0,
-    "carbs": 55.0,
-    "sugar": 55.0,
+    "carbs": 53.0,
+    "sugar": 53.0,
     "fat": 0.0,
     "satFat": 0,
     "fibre": 0,
@@ -2097,7 +2102,7 @@
     "https://www.max.dk/mad/naringsvardien/",
     "https://www.max.dk/mad/menu/drik/"
    ],
-   "evidence": "max.dk \"Næringsværdier\" table, section \"Drik\", row \"Sodavand, Coca-Cola - Stor\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Listed on the Danish menu page https://www.max.dk/mad/menu/drik/.",
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Drik\", row \"Sodavand, Coca-Cola - Stor\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Listed on the Danish menu page https://www.max.dk/mad/menu/drik/. Carbs: the portion column says 55 g, but the same row's /100 column says 10.6 g per 100 ml and 42 kcal per 100 ml; 500 ml x 10.6 / 100 = 53 g, which also matches the 210 kcal (small 300 ml = 31.8 -> 32 g and medium 400 ml = 42.4 -> 42 g follow the same 10.6 g/100 ml), so 53 g is used.",
    "like": [
     [
      1889,
@@ -2106,7 +2111,7 @@
    ],
    "icon": "soda",
    "kw": "coca cola coke cola sodavand stor large",
-   "notes": "Sugar, fibre and salt are missing in the Danish table; MAX Sweden's table gives the same 400 ml cup (Läsk, Coca-Cola - Mellan) as 42.4 g carbs of which 42.4 g sugars, 0 g fibre, 0 g salt: sugar = carbs, fibre 0, salt 0, sat fat 0 (fat 0). 500 ml."
+   "notes": "Sugar, fibre and salt are missing in the Danish table; MAX Sweden's table gives the same 400 ml cup (Läsk, Coca-Cola - Mellan) as 42.4 g carbs of which 42.4 g sugars, 0 g fibre, 0 g salt: sugar = carbs, fibre 0, salt 0, sat fat 0 (fat 0). 500 ml. Carbs/sugar 53 g = 500 ml x 10.6 g/100 ml (MAX's /100 column); the portion column's 55 g does not fit its own 210 kcal."
   },
   {
    "id": "max-fanta-medium",
@@ -2149,7 +2154,7 @@
    "brand": "MAX Burgers",
    "section": "drink",
    "en": "MAX Burgers Very Berry smoothie",
-   "da": "MAX Burgers Very Berry",
+   "da": "MAX Burgers Very Berry smoothie",
    "portion_en": "1 cup",
    "portion_da": "1 bæger",
    "weight": 500,
@@ -2167,7 +2172,8 @@
    "country": "Denmark",
    "sources": [
     "https://www.max.dk/mad/naringsvardien/",
-    "https://www.max.dk/mad/menu/drik/"
+    "https://www.max.dk/mad/menu/drik/",
+    "https://www.max.dk/mad/menu/drik/smoothie-strawberry-blueberry-banana/"
    ],
    "evidence": "max.dk \"Næringsværdier\" table, section \"Drik\", row \"Very Berry\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Listed on the Danish menu page https://www.max.dk/mad/menu/drik/.",
    "like": [
@@ -2178,7 +2184,7 @@
    ],
    "icon": "smoothie",
    "kw": "very berry smoothie bær berries",
-   "notes": "500 g."
+   "notes": "500 g. The Danish product page (https://www.max.dk/mad/menu/drik/smoothie-strawberry-blueberry-banana/: \"En frisklavet smoothie med jordbær, blåbær og banan, æblejuice og is. Fås i to størrelser.\") says it comes in two sizes, but MAX (DK and SE) publishes only this 500 g size; the app shows \"1 cup (500 g)\", so a smaller cup can be logged in grams."
   },
   {
    "id": "max-strawberry-breeze",
@@ -2362,16 +2368,20 @@
    "like": [
     [
      1921,
-     0.75
+     0.55
+    ],
+    [
+     1174,
+     0.3
     ],
     [
      6,
-     0.25
+     0.15
     ]
    ],
    "icon": "milk",
    "kw": "premium shake milkshake shake luksusshake chokolade chocolate",
-   "notes": "One size. MAX lists 0 g fibre."
+   "notes": "One size. MAX lists 0 g fibre. Premium shakes are soft ice, milk, flavour and whipped cream (Danish product page of the vanilla shake): like foods = chocolate ice cream + whipping cream 38 % + whole milk (their saturated fat, 30.6 g, matches the published 30 g)."
   },
   {
    "id": "max-premium-shake-strawberry",
@@ -2538,7 +2548,7 @@
     "kcal": 312,
     "protein": 5.1,
     "carbs": 51.9,
-    "sugar": null,
+    "sugar": 48.2,
     "fat": 9.3,
     "satFat": 8.7,
     "fibre": 0.0,
@@ -2548,9 +2558,10 @@
    "country": "Denmark",
    "sources": [
     "https://www.max.dk/mad/naringsvardien/",
-    "https://www.max.dk/mad/menu/kaffe-desserter/"
+    "https://www.max.dk/mad/menu/kaffe-desserter/",
+    "https://www.max.se/maten/naringsvarden/"
    ],
-   "evidence": "max.dk \"Næringsværdier\" table, section \"Kaffe & Desserter\", row \"Sundae Chokolade\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Listed on the Danish menu page https://www.max.dk/mad/menu/kaffe-desserter/.",
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Kaffe & Desserter\", row \"Sundae Chokolade\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Listed on the Danish menu page https://www.max.dk/mad/menu/kaffe-desserter/. Sugar calculated (the Danish 22.5 g is the same figure as Sundae naturlig, a copy): soft ice = Danish Sundae naturlig row (125 g, 25 g carbs of which 22.5 g sugars); chocolate sauce = 164 - 125 = 39 g with 51.9 - 25 = 26.9 g carbs; sugar share of MAX's chocolate sauce from MAX Sweden's table (Sundae Choklad 57.7 g carbs / 51.5 g sugars minus plain Sundae 30 / 25 = 27.7 g carbs / 26.5 g sugars = 0.957): 22.5 + 26.9 x 0.957 = 48.2 g.",
    "like": [
     [
      1921,
@@ -2559,7 +2570,7 @@
    ],
    "icon": "icecream",
    "kw": "sundae chokolade chocolate softice is ice cream",
-   "notes": "The Danish table says 22.5 g sugars of 51.9 g carbs (13.7 g/100 g), which cannot be right for soft ice with chocolate sauce (MAX Sweden: 51.5 g sugars of 57.7 g carbs): sugar left out (null) so it is filled from the like food."
+   "notes": "The Danish table says 22.5 g sugars of 51.9 g carbs, the same sugar figure as the plain sundae (a copy): sugar calculated as plain soft ice 22.5 g + chocolate sauce 26.9 g carbs x 0.957 (sauce sugar share from MAX Sweden) = 48.2 g, see evidence."
   },
   {
    "id": "max-choco-churros-5-pieces",

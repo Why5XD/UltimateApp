@@ -16,6 +16,9 @@ for fn in sorted(files, key=lambda f: (len(f), f)):  # batch 1 first, then -2, -
         if it['slug'] in seen: sys.exit(f"{it['slug']} is in two research files")
         seen.add(it['slug']); src.append(it)
 ICON = {  # pixel icon from data/food-icons.json per dish (the keyword list does not know Persian names); first match wins
+    'torsh-e-tareh': 'herbs', 'koobideh-morgh': 'skewer', 'kalleh-gonjeshki': 'meatballs', 'gheymeh-nesar': 'rice', 'gojeh-sabz': 'plum',
+    'kal-kabab': 'aubergine', 'naz-khatoon': 'aubergine', 'ab-havij-bastani': 'carrot', 'sharbat-albaloo': 'berryjuice', 'komaj': 'roll',
+    'shirmal': 'bread',
     'kuku-loobia': 'greenbeans', 'sosis': 'sausage', 'yazdi': 'cake', 'keshmeshi': 'cookie', 'gerdooee': 'cookie', 'ash-e-mast': 'soup',
     'makaroni': 'pasta', 'tas-kabab': 'plum', 'khoresh-bamieh': 'okra', 'meygoo': 'shrimp', 'rivas': 'rhubarb', 'dolmeh-kalam': 'cabbage',
     'morgh-e-torsh': 'herbs', 'morgh-aloo': 'plum', 'dopiazeh': 'potato', 'kaleh-joosh': 'walnut', 'kachi': 'pudding', 'ash-e-sholeh': 'soup',
@@ -36,8 +39,10 @@ ICON = {  # pixel icon from data/food-icons.json per dish (the keyword list does
     'sholeh': 'pudding', 'faloodeh': 'icecream', 'bastani': 'icecream', 'zoolbia': 'candy', 'bamieh': 'candy',
 }
 KIND = [  # sections of the Persian tab, in this order; first matching word in the slug wins
-    ('stew', ['ash-e-sholeh', 'morgh-e-torsh', 'tas-kabab']),  # before 'sholeh' (sholeh zard = sweet); morgh-e torsh has no 'khoresh' in its slug
-    ('bread', ['nan-barbari', 'nan-sangak', 'nan-lavash', 'nan-taftoon']),
+    ('rice', ['gheymeh-nesar']),  # a rice dish, before 'gheymeh' (stew)
+    ('side', ['kal-kabab']),  # eggplant dip, no meat: before 'kabab'
+    ('stew', ['ash-e-sholeh', 'morgh-e-torsh', 'tas-kabab', 'torsh-e-tareh', 'kalleh-gonjeshki']),  # before 'sholeh' (sholeh zard = sweet); morgh-e torsh has no 'khoresh' in its slug
+    ('bread', ['nan-barbari', 'nan-sangak', 'nan-lavash', 'nan-taftoon', 'nan-e-komaj', 'nan-e-shirmal']),
     ('sweet', ['sholeh', 'bastani', 'faloodeh', 'zoolbia', 'gaz', 'sohan', 'nan-e-', 'koloocheh', 'baghlava', 'halva', 'fereni',
                'shir-berenj', 'yakh-dar', 'ranginak', 'poolaki', 'pashmak', 'noghl', 'masghati', 'lavashak', 'ajil', 'tokhmeh',
                'sharbat', 'chai', 'nabat', 'doogh', 'khagineh', 'kachi', 'yazdi']),
@@ -51,23 +56,24 @@ ORDER = ['kebab', 'stew', 'rice', 'side', 'bread', 'sweet']
 # A dish can be in several. Kebabs, stews and rice dishes are always "lunch & dinner"; breads always "breakfast".
 MEALS = {
     'breakfast': ['adasi', 'halim', 'nimroo', 'omlet-gojeh-farangi', 'panir', 'panir-sabzi', 'sabzi-khordan', 'chai-nabat', 'fereni',
-                  'kuku-sabzi', 'adasi', 'nargesi', 'eshkeneh', 'khagineh'],
+                  'kuku-sabzi', 'adasi', 'nargesi', 'eshkeneh', 'khagineh', 'nan-e-shirmal', 'nan-e-komaj'],
     'main': ['adasi', 'kotlet', 'kufteh-tabrizi', 'dolmeh-barg', 'dolmeh-felfel', 'kuku-sabzi', 'kuku-sibzamini', 'kuku-bademjan',
              'mirza-ghasemi', 'salad-olivieh', 'abgoosht', 'halim', 'ash-reshteh', 'ash-e-jo', 'ash-anar', 'baghala-ghatogh', 'eshkeneh',
-             'nargesi', 'yatimcheh', 'dopiazeh-aloo', 'dolmeh-kalam', 'kuku-loobia-sabz', 'sosis-bandari'],
+             'nargesi', 'yatimcheh', 'dopiazeh-aloo', 'dolmeh-kalam', 'kuku-loobia-sabz', 'sosis-bandari', 'kal-kabab'],
     'side': ['mast-o-musir', 'mast-o-khiar', 'salad-shirazi', 'kashk-e-bademjan', 'mirza-ghasemi', 'borani-esfenaj', 'borani-bademjan',
              'zeytoon-parvardeh', 'sabzi-khordan', 'torshi', 'kashk', 'tahdig', 'soup-e-jo', 'ash-reshteh', 'dolmeh-barg',
              'kuku-sabzi', 'kuku-sibzamini', 'kuku-bademjan', 'doogh', 'chelo', 'yatimcheh', 'khoresh-e-mast', 'kateh-polo',
-             'laboo', 'baghali-pokhteh', 'dopiazeh-aloo', 'kuku-loobia-sabz'],
+             'laboo', 'baghali-pokhteh', 'dopiazeh-aloo', 'kuku-loobia-sabz', 'kal-kabab', 'naz-khatoon'],
     'dessert': ['yakh-dar-behesht', 'sholeh-zard', 'bastani-sonnati', 'faloodeh', 'fereni', 'shir-berenj', 'halva', 'baghlava', 'zoolbia-bamieh',
-                'ranginak', 'masghati', 'khoresh-e-mast', 'nan-e-khamei', 'khagineh', 'kachi', 'cake-yazdi'],
+                'ranginak', 'masghati', 'khoresh-e-mast', 'nan-e-khamei', 'khagineh', 'kachi', 'cake-yazdi', 'ab-havij-bastani'],
     'snack': ['ajil', 'tokhmeh', 'noghl', 'nabat', 'chai-nabat', 'sohan', 'nan-e-berenji', 'nan-e-nokhodchi', 'koloocheh',
               'baghlava', 'zoolbia-bamieh', 'kotlet', 'gaz', 'poolaki', 'shami-lapeh', 'laboo', 'baghali-pokhteh',
-              'nan-e-khamei', 'khagineh', 'kachi', 'sosis-bandari', 'cake-yazdi', 'nan-e-keshmeshi', 'nan-e-gerdooee'],
-    'drink': ['doogh', 'sharbat-sekanjabin', 'chai-nabat'],
+              'nan-e-khamei', 'khagineh', 'kachi', 'sosis-bandari', 'cake-yazdi', 'nan-e-keshmeshi', 'nan-e-gerdooee', 'ab-havij-bastani',
+              'nan-e-komaj', 'nan-e-shirmal'],
+    'drink': ['doogh', 'sharbat-sekanjabin', 'chai-nabat', 'sharbat-albaloo', 'ab-havij-bastani'],
     'festive': ['albaloo-polo', 'reshteh-polo', 'sabzi-polo', 'mahi-sorkh-kardeh', 'kuku-sabzi', 'ash-reshteh', 'morasa-polo', 'shirin-polo', 'baghlava',
                 'nan-e-berenji', 'nan-e-nokhodchi', 'noghl', 'ajil', 'sholeh-zard', 'halva', 'fesenjan', 'tahchin',
-                'zereshk-polo-ba-morgh', 'sohan', 'baghali-polo', 'kalam-polo', 'gaz', 'masghati', 'havij-polo', 'nan-e-khamei', 'ash-e-sholeh-ghalamkar', 'nan-e-keshmeshi', 'nan-e-gerdooee'],
+                'zereshk-polo-ba-morgh', 'sohan', 'baghali-polo', 'kalam-polo', 'gaz', 'masghati', 'havij-polo', 'nan-e-khamei', 'ash-e-sholeh-ghalamkar', 'nan-e-keshmeshi', 'nan-e-gerdooee', 'gheymeh-nesar'],
 }
 # Vitamins & minerals (owner 0.13.1: "calculate the vitamins of the Persian dishes from what they are made of"):
 # tools/foods/persian-micros*.json {slug: {n: {vitC: .., iron: ..}, method, note}} — computed from the SAME recipes
