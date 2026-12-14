@@ -6,7 +6,7 @@ import { h, db, fmt, num, today, settings, saveSettings } from './core.js';
 import { sheet, toast, numInput, confirmBox } from './ui.js';
 import { refresh } from './app.js';
 import { native, pushWidgets } from './native.js';
-import { t, iso } from './i18n.js';
+import { t, iso, normDigits } from './i18n.js';
 import { data, foodName } from './data.js';
 
 /* ---------- pixel art ---------- */
@@ -14,8 +14,9 @@ let icons = null;
 const urls = new Map();
 export const OWN_ICONS = [['pill', 'Pill'], ['drop', 'Oil drop'], ['shaker', 'Shaker'], ['heart', 'Heart'], ['star', 'Star'], ['leaf', 'Leaf'], ['tooth', 'Tooth'], ['vitamins', 'Pill bottle'], ['creatine', 'Tub']];
 export async function loadHabitIcons() {
-  if (icons) return;
-  try { icons = (await (await fetch('data/habit-icons.json')).json()).icons; } catch { /* try again next time */ }
+  const sp = loadSupplements(); // the product catalogue, needed wherever items are drawn (names, what is in them)
+  if (!icons) { try { icons = (await (await fetch('data/habit-icons.json')).json()).icons; } catch { /* try again next time */ } }
+  await sp;
 }
 // frac (0-1) = how full the water glass is; other icons ignore it.
 export function habitIconUrl(name, frac = 1) {
@@ -78,8 +79,60 @@ export const PILLS = {
     n: {}, extra: [['Glucosamine sulfate', 500, 'mg', 0], ['Chondroitin sulfate', 400, 'mg', 0], ['MSM', 400, 'mg', 0]],
   },
 };
-const MULTIS = Object.keys(PILLS).filter(k => PILLS[k].kind === 'multi');
-const READY = Object.keys(PILLS).filter(k => PILLS[k].kind === 'other');
+/* ---------- supplements sold in Denmark (0.23.0, owner: "supplements you can buy in Denmark that have a barcode I can
+   scan") ---------- */
+// data/supplements.json (tools/supplements/build.py): products with what ONE tick contains + their barcodes. They join
+// PILLS (the 4 bottles above stay as they are; research barcodes for those bottles point at their built-in keys).
+const PILL_CODES = new Map(); // barcode without leading zeros -> PILLS key
+let suppP = null;
+export function loadSupplements() {
+  if (!suppP) suppP = fetch('data/supplements.json').then(r => (r.ok ? r.json() : Promise.reject(r.status))).then(j => {
+    for (const [k, p] of Object.entries(j.products || {})) if (!PILLS[k]) PILLS[k] = { ...p, catalogue: true };
+    for (const [c, k] of Object.entries(j.codes || {})) if (PILLS[k]) PILL_CODES.set(c, k);
+  }).catch(() => { suppP = null; });
+  return suppP;
+}
+export const pillForCode = code => PILL_CODES.get(normDigits(String(code)).replace(/\D/g, '').replace(/^0+/, '')) || null;
+const OWN_PILLS = ['spektro', 'webber-men50', 'webber-omega3', 'kirkland-gcm']; // the owner's bottles: always offered first
+const multis = () => Object.keys(PILLS).filter(k => PILLS[k].kind === 'multi');
+const fold = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ø/g, 'o').replace(/æ/g, 'ae').replace(/å/g, 'a');
+const wordsOf = s => fold(normDigits(s)).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+// every typed word must start a word of the product (brand, name, short name, item in English and in the app language)
+export function searchPills(q, limit = 30) {
+  const qw = wordsOf(q);
+  if (!qw.length) return [];
+  const hits = [];
+  for (const [k, p] of Object.entries(PILLS)) {
+    const ws = wordsOf([p.brand, p.name, p.short, p.item, t(p.item || ''), p.kind === 'multi' ? 'multivitamin multi ' + t('Multivitamin') : ''].join(' '));
+    if (qw.every(w => ws.some(x => x.startsWith(w)))) hits.push(k);
+  }
+  return hits.sort((a, b) => (OWN_PILLS.includes(b) - OWN_PILLS.includes(a)) || PILLS[a].name.localeCompare(PILLS[b].name)).slice(0, limit);
+}
+// Puts a product on the list (the list given, edited in place). A multivitamin becomes what the Vitamins item contains;
+// a creatine product fills the built-in Creatine item; anything else is its own item (once). Returns the item.
+function addPill(k, list) {
+  const p = PILLS[k];
+  const built = p.kind === 'multi' ? list.find(x => x.id === 'vitamins') : /^creatine$/i.test(p.item || '') ? list.find(x => x.id === 'creatine') : null;
+  if (built) { built.on = true; built.contents = k; if (p.kind === 'multi' && p.goal) built.goal = p.goal; return built; }
+  let it = list.find(x => x.contents === k);
+  if (!it) { it = { id: 'p-' + k, name: p.item || p.short || p.name, on: true, goal: p.goal || 1, icon: p.icon || 'pill', contents: k }; list.push(it); }
+  it.on = true;
+  return it;
+}
+// Scanned in Add food (js/scan.js): offer to put it in Water & supplements.
+export async function offerSupplement(k) {
+  const p = PILLS[k];
+  if (!p) return false;
+  const yes = await confirmBox(t('{name} is a supplement. Add it to Water & supplements? Every one you tick off counts in the day\'s Vitamins & minerals.', { name: iso(p.name) }), t('Add'), 'primary');
+  if (!yes) return false;
+  const list = allHabits().map(x => ({ ...x }));
+  const it = addPill(k, list);
+  await saveSettings({ habits: list, habitsSetUp: true });
+  stampToday(it.id); pushWidgets();
+  toast(p.kind === 'multi' ? t('Your Vitamins are now {name} ✓', { name: iso(p.name) }) : t('{name} added to Water & supplements ✓', { name: iso(p.name) }));
+  refresh();
+  return true;
+}
 // The Vitamins item counts as Spektro unless another multivitamin (or "nothing") was picked in the setup sheet;
 // items added from "Ready-made supplements" carry their product in `contents`.
 const pillKey = hb => (!hb ? undefined : hb.id === 'vitamins' ? (hb.contents === undefined ? 'spektro' : hb.contents) : hb.contents || undefined);
@@ -87,6 +140,7 @@ export const pillOf = hb => (pillKey(hb) ? PILLS[pillKey(hb)] || null : null);
 // Supplements taken on a day, as nutrient totals: { n: {vitC: 90...}, extra: [[label, amount, unit, ref]], taken: [{name, count, dose}] }
 // (the same extra from two products, e.g. biotin, is one line)
 export async function pillsOn(date) {
+  await loadSupplements();
   // 0.20.2: the product ticked that day is kept in the day's row (`p`), so picking another multivitamin today doesn't
   // change what an EARLIER day got (older rows without it use the current choice); today always follows the setting
   const row = await db.get('habitLog', date), c = (row && row.c) || {}, was = (row && date < today() && row.p) || {}, // today follows the setting (a wrong pick is corrected)
@@ -305,29 +359,76 @@ export async function habitsSheet() {
           goalIn(hb, isCup(hb) ? t('Cups a day') : t('Times a day')),
           h('p', { class: 'muted small' }, isCup(hb) ? t('Tap + for every cup, like water. You can go past the goal.') : t('Tap to tick it off when you have had it.'))) : null,
         hb.on && hb.id !== 'water' && !drink ? h('div', { class: 'hopts' }, goalIn(hb, t('Times a day')),
-          hb.id === 'vitamins' ? h('div', { class: 'hfield col' }, h('span', {}, t('What\'s in it')),
-            h('div', { class: 'seg wrap2', role: 'group', 'aria-label': t('What is in your vitamins') },
-              [...MULTIS.map(k => [k, PILLS[k].name]), ['none', 'Nothing, just tick it']].map(([k, label]) => { const cur = hb.contents === undefined ? 'spektro' : hb.contents;
-                return h('button', { class: cur === k ? 'on' : '', 'aria-pressed': cur === k ? 'true' : 'false', onclick: async () => { hb.contents = k; await save(); stampToday(hb.id); draw(); } }, k === 'none' ? t(label) : iso(label)); })),
-            h('p', { class: 'muted small' }, pillOf(hb) ? t('Each capsule you tick off is added to the day\'s Vitamins & minerals on Food.') : t('Ticking it off only counts it.'))) : null,
+          hb.id === 'vitamins' ? (() => {
+            // the owner's two multivitamins as buttons (+ the chosen one from the list), every other one in a list (0.23.0)
+            const cur = hb.contents === undefined ? 'spektro' : hb.contents;
+            const btns = [...OWN_PILLS.filter(k => PILLS[k].kind === 'multi'), ...(PILLS[cur] && !OWN_PILLS.includes(cur) ? [cur] : []), 'none'];
+            const others = multis().filter(k => !OWN_PILLS.includes(k)).sort((a, c) => PILLS[a].name.localeCompare(PILLS[c].name));
+            const pick = async k => { hb.contents = k; if (PILLS[k] && PILLS[k].goal) hb.goal = PILLS[k].goal; await save(); stampToday(hb.id); draw(); };
+            return h('div', { class: 'hfield col' }, h('span', {}, t('What\'s in it')),
+              h('div', { class: 'seg wrap2', role: 'group', 'aria-label': t('What is in your vitamins') },
+                btns.map(k => h('button', { class: cur === k ? 'on' : '', 'aria-pressed': cur === k ? 'true' : 'false', onclick: () => { if (cur !== k) pick(k); } }, k === 'none' ? t('Nothing, just tick it') : iso(PILLS[k].name)))),
+              others.length ? h('label', { class: 'hfield col' }, h('span', {}, t('Another multivitamin')),
+                h('select', { 'aria-label': t('Another multivitamin'), onchange: e => { if (e.target.value) pick(e.target.value); } },
+                  h('option', { value: '' }, t('Choose from {n} sold in Denmark…', { n: others.length })),
+                  others.map(k => h('option', { value: k, selected: k === cur }, `${PILLS[k].name} · ${t(PILLS[k].dose)}`)))) : null,
+              h('p', { class: 'muted small' }, pillOf(hb) ? t('{name}, {dose} each time. Every one you tick off is added to the day\'s Vitamins & minerals on Food.', { name: iso(pillOf(hb).name), dose: t(pillOf(hb).dose) }) : t('Ticking it off only counts it.')));
+          })() : null,
           hb.id !== 'vitamins' && pillOf(hb) ? h('p', { class: 'muted small' }, t('{name}, {dose} each time. Every one you tick off is added to the day\'s Vitamins & minerals on Food.', { name: iso(pillOf(hb).name), dose: t(pillOf(hb).dose) })) : null) : null);
     }));
 
-    // Ready-made supplements (0.20.0, the owner's bottles): one tap adds an item that knows what is in it
+    // Ready-made supplements (0.20.0 the owner's bottles; 0.23.0 + products sold in Denmark): one tap adds an item that
+    // knows what is in it. Search by name or brand, or scan the barcode on the bottle.
     const ready = h('div', { class: 'hadd' });
+    const results = h('div', { class: 'ready-list' });
+    let showAll = false;
+    const pillBtn = k => { const p = PILLS[k], multi = p.kind === 'multi';
+      return h('button', { class: 'ready-pill', onclick: async () => {
+        const it = addPill(k, list);
+        await save(); stampToday(it.id); draw(); drawReady();
+        toast(multi ? t('Your Vitamins are now {name} ✓', { name: iso(p.name) }) : t('{name} added to Water & supplements ✓', { name: iso(p.name) }));
+      } }, h('span', { class: 'hpic small' }, h('img', { src: habitIconUrl(p.icon || 'pill'), alt: '' })),
+        h('span', { class: 'grow' }, h('b', {}, '+ ' + (multi ? t('Multivitamin') : t(p.item))), h('span', { class: 'muted small block' }, `${iso(p.name)} · ${t(p.dose)}`)));
+    };
+    const onList = k => PILLS[k].kind === 'multi' ? (list.find(x => x.id === 'vitamins') || {}).contents === k : list.some(x => x.contents === k && x.on);
+    const find = h('input', { type: 'search', placeholder: t('Search: name or brand, e.g. D-vitamin, Magnesium'), 'aria-label': t('Search supplements'), autocomplete: 'off', oninput: () => drawResults() });
+    const drawResults = () => {
+      const q = find.value.trim();
+      let keys;
+      if (q) keys = searchPills(q, 40).filter(k => !onList(k));
+      else if (showAll) keys = Object.keys(PILLS).filter(k => PILLS[k].kind !== 'multi' && !onList(k)).sort((a, c) => (t(PILLS[a].item || '').localeCompare(t(PILLS[c].item || ''))) || PILLS[a].name.localeCompare(PILLS[c].name));
+      else keys = OWN_PILLS.filter(k => PILLS[k].kind !== 'multi' && !onList(k));
+      const total = Object.keys(PILLS).filter(k => PILLS[k].kind !== 'multi' && !onList(k)).length;
+      results.replaceChildren(...[...keys.map(pillBtn), // (replaceChildren would print null as text: leave empty slots out)
+        q && !keys.length ? h('p', { class: 'muted small' }, t('Nothing found. Scan the barcode, or add it below under "Add your own".')) : null,
+        !q && !showAll && total > keys.length ? h('button', { class: 'btn ghost block', onclick: () => { showAll = true; drawResults(); } }, t('Show all {n} supplements', { n: total })) : null].filter(Boolean));
+    };
+    const scanBtn = h('button', { class: 'btn soft block', onclick: async () => {
+      const { scanSheet, lookupBarcode } = await import('./scan.js');
+      const code = await scanSheet();
+      if (!code) return;
+      await loadSupplements();
+      const k = pillForCode(code);
+      if (k) {
+        const it = addPill(k, list);
+        await save(); stampToday(it.id); draw(); drawReady();
+        return toast(PILLS[k].kind === 'multi' ? t('Your Vitamins are now {name} ✓', { name: iso(PILLS[k].name) }) : t('{name} added to Water & supplements ✓', { name: iso(PILLS[k].name) }));
+      }
+      const { loadShop, findShopBarcode } = await import('./data.js');
+      await loadShop();
+      const f = findShopBarcode(code);
+      if (f) return toast(t('That barcode is a food ({name}), not a supplement. Scan it from Add food on the Food screen.', { name: foodName(f) }), 'warn');
+      // unknown: the product name from Open Food Facts (online) goes into "Add your own", ready to add
+      const r = await lookupBarcode(code).catch(() => ({}));
+      if (r && r.off && r.off.name) name.value = [r.off.brand, r.off.name].filter(Boolean).join(' ').slice(0, 24);
+      toast(t('This supplement is not in the list yet. Add it below under "Add your own".'), 'warn');
+      name.scrollIntoView({ block: 'center', behavior: 'smooth' }); name.focus();
+    } }, t('📷 Scan the barcode'));
     const drawReady = () => {
-      const left = READY.filter(k => !list.some(x => x.contents === k));
-      ready.hidden = !left.length;
       ready.replaceChildren(h('b', {}, t('Ready-made supplements')),
         h('p', { class: 'muted small' }, t('Tap one to add it. What is in it counts in Vitamins & minerals on Food.')),
-        ...left.map(k => { const p = PILLS[k];
-          return h('button', { class: 'ready-pill', onclick: async () => {
-            if (list.some(x => x.contents === k)) return;
-            list.push({ id: 'p-' + k, name: p.item, on: true, goal: p.goal, icon: p.icon, contents: k });
-            await save(); draw(); drawReady();
-          } }, h('span', { class: 'hpic small' }, h('img', { src: habitIconUrl(p.icon), alt: '' })),
-            h('span', { class: 'grow' }, h('b', {}, '+ ' + t(p.item)), h('span', { class: 'muted small block' }, `${p.name} · ${t(p.dose)}`)));
-        }));
+        scanBtn, find, results);
+      drawResults();
     };
     drawReady();
 

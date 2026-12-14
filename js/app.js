@@ -9,7 +9,7 @@ import { foodView, openAddFood, openScan, relogSheet } from './view-food.js';
 import { trainView, startNext, wName } from './view-train.js';
 import { toolsView } from './view-tools.js';
 import { native, pushWidgets, setBars } from './native.js';
-import { syncWidgetTaps, activeHabits, habitsSheet } from './habits.js';
+import { syncWidgetTaps, activeHabits, habitsSheet, loadSupplements } from './habits.js';
 import { loadShop } from './data.js';
 import { settingsView } from './view-settings.js';
 
@@ -193,6 +193,7 @@ async function boot() {
   }
   $('#boot').remove();
   await upgradeChainRows().catch(e => console.warn('chain fix', e)); // 0.21.0: old McDonald's / Burger King rows get their full numbers once
+  await loadSupplements(); // 0.23.0: supplements sold in Denmark (names + what is in them) before anything is drawn
   await syncWidgetTaps().catch(() => {}); // glasses / supplements ticked off on the home-screen widget
   await refresh();
   if ((await db.all('workouts')).some(w => !w.finished)) resumeRest(); else keepRest(); // restEnd is 0 here: clears a stale one

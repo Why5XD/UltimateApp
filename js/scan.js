@@ -432,6 +432,11 @@ export async function scanFood() {
   if (!code) return null;
   const mine = findByBarcode(code);
   if (mine) return mine;
+  // 0.23.0: a supplement sold in Denmark (vitamins, fish oil, creatine...): it belongs in Water & supplements, not the diary
+  const hab = await import('./habits.js');
+  await hab.loadSupplements();
+  const pill = hab.pillForCode(code);
+  if (pill) { await hab.offerSupplement(pill); return null; }
   // Danish shop products are in the app itself: found straight away, also without internet
   await loadShop();
   const shop = findShopBarcode(code);

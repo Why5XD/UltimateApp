@@ -387,7 +387,6 @@
  "Doubles": "Double",
  "Drinks": "Drikkevarer",
  "Dumbbell": "Håndvægt",
- "Each capsule you tick off is added to the day's Vitamins & minerals on Food.": "Hver kapsel, du sætter flueben ved, lægges til dagens Vitaminer & mineraler under Mad.",
  "Earned": "Optjent",
  "Easy": "Let",
  "Easy jog": "Let jogging",
@@ -1499,5 +1498,18 @@
  "{brand} · wraps": "{brand} · wraps",
  "Peruvian food": "Peruviansk mad",
  "Looking for the camera with the flashlight…": "Leder efter kameraet med lommelygten…",
- "What the phone said (take a screenshot of this if the flashlight still does not work):": "Det svarede telefonen (tag et skærmbillede af dette, hvis lommelygten stadig ikke virker):"
+ "What the phone said (take a screenshot of this if the flashlight still does not work):": "Det svarede telefonen (tag et skærmbillede af dette, hvis lommelygten stadig ikke virker):",
+ "Another multivitamin": "En anden multivitamin",
+ "Choose from {n} sold in Denmark…": "Vælg blandt {n}, der sælges i Danmark…",
+ "Multivitamin": "Multivitamin",
+ "Nothing found. Scan the barcode, or add it below under \"Add your own\".": "Intet fundet. Scan stregkoden, eller tilføj den nedenfor under \"Tilføj din egen\".",
+ "Search supplements": "Søg i kosttilskud",
+ "Search: name or brand, e.g. D-vitamin, Magnesium": "Søg: navn eller mærke, fx D-vitamin, Magnesium",
+ "Show all {n} supplements": "Vis alle {n} kosttilskud",
+ "That barcode is a food ({name}), not a supplement. Scan it from Add food on the Food screen.": "Den stregkode er en madvare ({name}), ikke et kosttilskud. Scan den fra Tilføj mad på Mad-skærmen.",
+ "This supplement is not in the list yet. Add it below under \"Add your own\".": "Dette kosttilskud er ikke på listen endnu. Tilføj det nedenfor under \"Tilføj din egen\".",
+ "Your Vitamins are now {name} ✓": "Dine vitaminer er nu {name} ✓",
+ "{name} added to Water & supplements ✓": "{name} er tilføjet til Vand & kosttilskud ✓",
+ "{name} is a supplement. Add it to Water & supplements? Every one you tick off counts in the day's Vitamins & minerals.": "{name} er et kosttilskud. Vil du tilføje det til Vand & kosttilskud? Hver gang du krydser det af, tælles det med i dagens Vitaminer & mineraler.",
+ "📷 Scan the barcode": "📷 Scan stregkoden"
 }

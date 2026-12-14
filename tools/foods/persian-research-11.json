@@ -1,0 +1,639 @@
+[
+ {
+  "slug": "torsh-e-tareh",
+  "en": "Torsh-e tareh (Gilan sour herb stew with eggs, stew only)",
+  "fa_latin": "Torsh-e tareh",
+  "fa": "ترش تره",
+  "da": "Torsh-e tareh – syrlig gilansk urtegryde med æg (kun gryden)",
+  "per100g": {
+   "kcal": 102,
+   "protein": 3.9,
+   "carbs": 6.7,
+   "fat": 7.2,
+   "fibre": 2.0
+  },
+  "portion": {
+   "g": 250,
+   "label_en": "1 serving (stew only, no rice)",
+   "label_da": "1 portion (kun gryden, uden ris)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://thecaspianchef.com/wprm_print/torsh-tareh",
+    "what": "Recipe (The Caspian Chef, from Gilan), 4 servings: 2 tbsp basmati rice cooked in 3 cups water and puréed, 1 medium onion, 6 tbsp olive oil, 10 garlic cloves, 2 bunches cilantro, 2 bunches parsley, 1 bunch mint (about 1 cup packed), 1 cup spinach, 8 green onions, 1/2 cup lime juice or ab ghooreh, 4 eggs, turmeric, pepper; simmered 30 min",
+    "values": "117 kcal, P3.7 C7.1 F8.8 fibre 1.8 per 100 g calculated (1373 kcal / ~1169 g cooked)"
+   },
+   {
+    "url": "https://labsalliebe.com/en/wprm_print/torsh-e-tareh-vegetarian-herb-stew-with-egg",
+    "what": "Recipe (Labsalliebe), 4 people: 300 g spinach, 65 g coriander, 65 g parsley, 40 g dill, 5 spring onions, 4 garlic cloves, 1 tsp turmeric, 1 1/2 tbsp cornstarch in 2 tbsp water, juice of 1/2 lemon, 2 tbsp olive oil, 2 eggs, about 400 ml water; cooked 30 min",
+    "values": "87 kcal, P4.1 C6.4 F5.6 fibre 2.1 per 100 g calculated (608 kcal / ~700 g cooked)"
+   },
+   {
+    "url": "https://patient.info/recipes/vegetarian-recipes/torshi-tareh-persian-sour-herb-stew-with-marbled-eggs",
+    "what": "Comparison only (not calculated): a UK version with 120 ml olive oil, 6 eggs, frozen spinach and \"large bunches\" of herbs, no serving count",
+    "values": "not calculated (herbs only as bunches, no servings); with 120 ml oil it is richer than the two recipes used"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): rice long-grain unenriched raw 169756, onion 170000, olive oil 171413, turmeric 172231, garlic 169230, coriander 169997, parsley 170416, spearmint 173475, dill 172233, spinach 168462, scallion 170005, lime juice 168156, lemon juice 167747, cornstarch 169698, whole egg 171287, black pepper 170931",
+    "values": "per-ingredient values used in calc11.py"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (117 and 87 kcal/100 g: 6 tbsp vs 2 tbsp olive oil). Atwater 4×3.9+4×6.7+9×7.2+2×2.0 = 111 vs 102 (9 %) OK. Herb weights: 1 bunch cilantro or parsley ≈ 60 g (USDA: 1 cup chopped parsley = 60 g), 1 cup packed mint = 91 g (USDA 2 tbsp = 11.4 g), 1 cup spinach = 30 g, green onion 15 g (USDA). Cooked weight assumed: herbs and spinach sautéed down to half, onion fried ×0.5, rice ×2, about 45 % of the water boils off. Rice and smoked fish served with it are not included. Portion 250 g as other khoresh in the app (the recipes give ~175-290 g a serving).",
+  "note_short": "A green, sour stew from Gilan: lots of herbs, spinach and garlic cooked down with lime or sour grape juice, with eggs cooked in it. Eaten with rice.",
+  "search_words": [
+   "torsh-e tareh",
+   "torsh tareh",
+   "torshe tareh",
+   "torshi tareh",
+   "torsh e tareh",
+   "gilani herb stew",
+   "sour herb stew",
+   "herb stew with eggs",
+   "urtegryde",
+   "krydderurter",
+   "ترش تره",
+   "ترشه تره",
+   "خورش ترش تره",
+   "ترش‌تره"
+  ]
+ },
+ {
+  "slug": "kabab-koobideh-morgh",
+  "en": "Kabab koobideh morgh (grilled minced chicken kebab)",
+  "fa_latin": "Kabab koobideh-ye morgh",
+  "fa": "کباب کوبیده مرغ",
+  "da": "Kabab koobideh morgh – grillet kebab af hakket kylling",
+  "per100g": {
+   "kcal": 199,
+   "protein": 20.4,
+   "carbs": 2.0,
+   "fat": 12.3,
+   "fibre": 0.3
+  },
+  "portion": {
+   "g": 110,
+   "label_en": "1 skewer",
+   "label_da": "1 spyd"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://turmericsaffron.blogspot.com/2015/06/chicken-koobideh-grilled-ground-chicken.html",
+    "what": "Recipe (Turmeric & Saffron, Azita Mehran), 6 skewers: 2 lb ground chicken (preferably thigh), 1 large onion grated and drained, turmeric, 1-2 tbsp saffron water, juice of 1-2 limes + 2 tbsp olive oil brushed on while grilling, salt, pepper",
+    "values": "204 kcal, P20.4 C2.1 F12.8 fibre 0.3 per 100 g calculated (1598 kcal / ~784 g cooked)"
+   },
+   {
+    "url": "https://www.proportionalplate.com/wprm_print/chicken-koobideh-persian-ground-chicken-kabob",
+    "what": "Recipe (Proportional Plate), 4 skewers: 1 lb ground chicken, 1 onion (no more than 1/3 cup grated and squeezed), 1 tbsp lemon juice, turmeric, saffron water, 2 tsp oil brushed on; the page's own nutrition box (362 kcal, 30 g fat a serving) does not fit 1 lb of ground chicken for 4 and was not used",
+    "values": "194 kcal, P20.5 C1.8 F11.7 fibre 0.3 per 100 g calculated (758 kcal / ~391 g cooked)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): ground chicken raw 171116 (and cooked 171117 for the yield), onion 170000, olive oil 171413, soybean oil 171411, lime juice 168156, lemon juice 167747, turmeric 172231, black pepper 170931",
+    "values": "per-ingredient values used in calc11.py"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (204 and 194 kcal/100 g). Atwater 4×20.4+4×2.0+9×12.3+2×0.3 = 201 vs 199 (1 %) OK. Cooked weight: ground chicken keeps 75 % of its weight on the grill (USDA protein raw 17.4 g vs cooked 23.3 g per 100 g); the grated onion is counted the same; lime juice and saffron water are counted for nutrients but dry off. All the fat is counted as staying in the kebab (a little drips off). USDA ground chicken is a mix of light and dark meat; pure thigh mince is a little fattier, breast mince leaner. Rice, bread and grilled tomato not included. Skewer ≈ 110 g cooked (the recipes give ~100-130 g).",
+  "note_short": "Koobideh made with minced chicken instead of lamb or beef: chicken, grated onion, saffron and turmeric pressed on a skewer and grilled. Lighter than the red-meat version.",
+  "search_words": [
+   "chicken koobideh",
+   "koobideh morgh",
+   "kabab koobideh morgh",
+   "kubideh morgh",
+   "koobideh-ye morgh",
+   "chicken kabob koobideh",
+   "ground chicken kebab",
+   "minced chicken kebab",
+   "kyllingekebab",
+   "kylling",
+   "کباب کوبیده مرغ",
+   "کوبیده مرغ",
+   "کوبیده مرغی",
+   "کباب مرغ کوبیده"
+  ]
+ },
+ {
+  "slug": "kalleh-gonjeshki",
+  "en": "Kalleh gonjeshki (tiny meatballs in tomato sauce with potatoes)",
+  "fa_latin": "Kalleh gonjeshki",
+  "fa": "کله گنجشکی",
+  "da": "Kalleh gonjeshki – små kødboller i tomatsauce med kartofler",
+  "per100g": {
+   "kcal": 151,
+   "protein": 5.7,
+   "carbs": 10.6,
+   "fat": 9.8,
+   "fibre": 1.4
+  },
+  "portion": {
+   "g": 300,
+   "label_en": "1 serving (no rice)",
+   "label_da": "1 portion (uden ris)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://thecaspianchef.com/wprm_print/kal-leh-gonjishki",
+    "what": "Recipe (The Caspian Chef), 4 servings: 1 lb ground beef or lamb, 1 small onion grated, turmeric, cinnamon, 2 tbsp olive oil for the meatballs; sauce of 2 tbsp olive oil, 1 large onion, 4 garlic cloves, 2 tbsp tomato paste, 2 large tomatoes, 2-4 tbsp lemon juice, 1 1/2 cups water (1 h); 2 large Yukon Gold potatoes roasted with 4 tbsp olive oil (counted 80/20 ground beef; 3 tbsp lemon juice)",
+    "values": "179 kcal, P6.3 C11.2 F12.3 fibre 1.7 per 100 g calculated (2909 kcal / ~1629 g cooked)"
+   },
+   {
+    "url": "https://www.foodnetwork.com/recipes/food-network-kitchen/kalle-gonjeshki-persian-mini-meatball-and-potato-stew-17930368",
+    "what": "Recipe (Food Network Kitchen), 4 servings: 1 lb 80/20 ground beef, 4 tbsp neutral oil, 1 large onion (1 1/2 cups), 2 tbsp tomato paste, turmeric, 3 large tomatoes grated (about 2 cups), 2 russet potatoes (1 3/4-2 lb) peeled and simmered in the sauce with 1 1/2 cups water",
+    "values": "124 kcal, P5.2 C10.0 F7.2 fibre 1.1 per 100 g calculated (2523 kcal / ~2032 g cooked)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): ground beef 80/20 raw 174036 (pan-broiled 171798 for the yield), onion 170000, olive oil 171413, soybean oil 171411, garlic 169230, tomato paste 170459, tomatoes 170457, lemon juice 167747, potatoes 170026, russet potatoes 170027 (baked 170030 for the yield), turmeric 172231, cinnamon 171320, black pepper 170931",
+    "values": "per-ingredient values used in calc11.py"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (179 and 124 kcal/100 g: roasted potatoes with 4 extra tbsp oil vs potatoes simmered in the sauce). Atwater 4×5.7+4×10.6+9×9.8+2×1.4 = 156 vs 151 (3 %) OK. Cooked weight assumed: meatballs keep 71 % (USDA ground beef 80/20 raw vs pan-broiled protein), their fat stays in the pan; onion fried ×0.5 / softened ×0.7; tomatoes ×0.7 after 1 h, ×0.85 after 30 min covered; roasted potatoes ×0.81 (USDA russet raw vs baked); a third (1 h) or half (30 min) of the water is left as sauce. With ground lamb it is a little richer. Rice not included. Portion 300 g with potatoes (the recipes give ~400-500 g a serving).",
+  "note_short": "Meatballs as small as a sparrow's head (\"kalleh gonjeshki\") in a sour tomato sauce, with potatoes. A homely Tehran dish eaten with rice or bread.",
+  "search_words": [
+   "kalleh gonjeshki",
+   "kaleh gonjeshki",
+   "kalle gonjeshki",
+   "kal-leh gonjishki",
+   "kalleh gonjishki",
+   "khoresh kalleh gonjeshki",
+   "sparrow head meatballs",
+   "persian meatballs",
+   "mini meatballs",
+   "meatball stew",
+   "kødboller",
+   "کله گنجشکی",
+   "خورش کله گنجشکی",
+   "کله‌گنجشکی",
+   "کوفته ریزه"
+  ]
+ },
+ {
+  "slug": "gheymeh-nesar",
+  "en": "Gheymeh nesar (Qazvin rice with lamb, almonds, pistachios, barberries and orange peel)",
+  "fa_latin": "Gheymeh nesar",
+  "fa": "قیمه نثار",
+  "da": "Gheymeh nesar – ris fra Qazvin med lam, mandler, pistacienødder, berberis og appelsinskal",
+  "per100g": {
+   "kcal": 254,
+   "protein": 7.1,
+   "carbs": 27.5,
+   "fat": 12.9,
+   "fibre": 1.6
+  },
+  "portion": {
+   "g": 440,
+   "label_en": "1 plate (rice with the meat and nut topping)",
+   "label_da": "1 tallerken (ris med kød og nøddetopping)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.hamisharafi.com/free-recipes/gheymeh-nesar-recipe",
+    "what": "Recipe (Hami Sharafi), 4 servings: 500 g lamb leg or shoulder, 1 onion, 5 garlic cloves, 5 tbsp oil, 4 tbsp tomato paste, 6 tbsp dried barberries, 5 tbsp slivered pistachios, 4 tbsp slivered almonds, 4 tbsp julienned orange peel (soaked), 6 tbsp rose water, 3 tbsp butter, 2 tbsp sugar, spices, 2 cups water; rice: 400 g basmati, 4 tbsp oil (tahdig), saffron. The page says the dish is \"often prepared on special occasions\"",
+    "values": "271 kcal, P7.3 C23.6 F16.4 fibre 1.4 per 100 g calculated (4923 kcal / ~1816 g cooked)"
+   },
+   {
+    "url": "https://www.tilda.com/recipes/geymeh-nesar/",
+    "what": "Recipe (Tilda), 6 servings: 4 cups basmati, 500 g lamb cubes, 2 tbsp oil, 3-4 tsp butter, 2 tbsp sugar, 100 g slivered almonds, 50 g slivered pistachios, 1 1/2 cups barberries, 1/2 cup sliced orange peel (boiled and rinsed 3 times), 1 large onion, 2 tbsp tomato paste, 1/2 cup fried onions, turmeric, cinnamon, saffron, rose water",
+    "values": "237 kcal, P6.9 C31.4 F9.3 fibre 1.8 per 100 g calculated (6103 kcal / ~2576 g cooked)"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/0746646537035",
+    "what": "Dried barberries label (Golchin), as used in batch 1: kcal and macros; fibre, sugar, vitamins and minerals from USDA dried zante currants 171724 (stand-in, as in batch 8)",
+    "values": "300 kcal, P3.3, C73.3, F0 per 100 g"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): rice long-grain unenriched raw 169756, lamb shoulder lean+fat raw 172496, onion 170000, garlic 169230, soybean oil 171411, tomato paste 170459, pistachios 170184, almonds 170567, orange peel 169103, butter 173430, sugar 169655, turmeric 172231, cinnamon 171320, cardamom 170919, cumin 170923, nutmeg 171326, black pepper 170931",
+    "values": "per-ingredient values used in calc11.py"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (271 and 237 kcal/100 g: more oil and butter vs more rice, nuts and barberries). Atwater 4×7.1+4×27.5+9×12.9+2×1.6 = 258 vs 254 (1 %) OK. Amounts: 1 cup basmati = 185 g, 1 tbsp slivered pistachios ≈ 7.7 g and almonds ≈ 6.8 g (USDA cup weights / 16), 1 tbsp barberries ≈ 6 g and 1 cup ≈ 100 g (as in earlier batches: 1/2 cup ≈ 50 g), Hami's soaked dried peel counted as 30 g fresh orange peel (as in havij polo), Tilda's 1/2 cup boiled fresh peel = 48 g (USDA 6 g a tbsp), 1/2 cup fried onions = 115 g raw onion fried in 1 tbsp oil. Cooked weight assumed: rice ×2, lamb ×0.7, onion fried ×0.5, a third of Hami's 2 cups water left as sauce, about 100 g broth left in Tilda's. Portion 440 g (the recipes give ~430-450 g a serving).",
+  "note_short": "A festive rice from Qazvin: saffron rice layered with a lamb stew and a sweet topping of almonds, pistachios, barberries and orange peel.",
+  "search_words": [
+   "gheymeh nesar",
+   "gheimeh nesar",
+   "geymeh nesar",
+   "qeymeh nesar",
+   "gheymeh nessar",
+   "gheime nesar",
+   "qazvin rice",
+   "jewelled rice with lamb",
+   "persian jewelled rice",
+   "ris med lam",
+   "قیمه نثار",
+   "قیمه‌نثار",
+   "قیمه نثار قزوین"
+  ]
+ },
+ {
+  "slug": "khoresh-gojeh-sabz",
+  "en": "Khoresh gojeh sabz (lamb, herb and green sour plum stew, stew only)",
+  "fa_latin": "Khoresh-e gojeh sabz",
+  "fa": "خورش گوجه سبز",
+  "da": "Khoresh gojeh sabz – gryde med lam, krydderurter og grønne, sure blommer (kun gryden)",
+  "per100g": {
+   "kcal": 227,
+   "protein": 8.4,
+   "carbs": 6.3,
+   "fat": 19.1,
+   "fibre": 1.6
+  },
+  "portion": {
+   "g": 250,
+   "label_en": "1 serving (stew only, no rice)",
+   "label_da": "1 portion (kun gryden, uden ris)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://hamisharafi.com/free-recipes/khoresh-e-goje-sabz",
+    "what": "Recipe (Hami Sharafi), 4 servings: 500 g lamb leg or shoulder, 500 ml water, 350 g gojeh sabz (about 25 green plums), 200 g parsley, 60 g mint, 1 onion, 4 garlic cloves, 8 tbsp vegetable oil, 1 tbsp tomato paste, turmeric, black pepper; optional lemon juice not counted; cooked 1 h 50 min",
+    "values": "227 kcal, P8.4 C6.3 F19.1 fibre 1.6 per 100 g calculated (2610 kcal / ~1147 g cooked)"
+   },
+   {
+    "url": "https://pickyfrench.blogspot.com/2020/05/khoresht-gojeh-sabz-unripe-plums-stew.html",
+    "what": "Comparison only (not calculated): version after My Persian Kitchen with 3 lb lamb, 3 onions, about 2 cups each of parsley and mint, 8 cups plums and chicken broth; it gives no oil amount and no serving count",
+    "values": "not calculated (no oil amount)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): lamb shoulder lean+fat raw 172496, plums raw 169949 (stand-in for unripe green plums), parsley 170416, spearmint 173475, onion 170000, garlic 169230, soybean oil 171411, tomato paste 170459, turmeric 172231, black pepper 170931",
+    "values": "per-ingredient values used in calc11.py"
+   }
+  ],
+  "notes": "One recipe only (less sure: the second recipe found gives no oil amount). Atwater 4×8.4+4×6.3+9×19.1+2×1.6 = 234 vs 227 (3 %) OK. USDA has no unripe plums: ripe plums are used, so sugar and carbs may be a little high (green plums are sour, not sweet). Plums weighed with their stones: 85 % counted as flesh (300 g; the stones are not eaten), ×0.9 when cooked. Cooked weight assumed: lamb ×0.7, onion fried ×0.5, herbs sautéed down to half, 40 % of the water left as sauce. 8 tbsp oil and fatty shoulder make it rich; with lean leg meat it is lower. Rice not included. Portion 250 g as other khoresh in the app (the recipe gives ~285 g a serving).",
+  "note_short": "Less sure: one recipe. A spring stew of lamb with lots of parsley and mint and small, sour green plums (gojeh sabz / aloocheh). Eaten with rice.",
+  "search_words": [
+   "khoresh gojeh sabz",
+   "khoresht gojeh sabz",
+   "khoresh-e goje sabz",
+   "khoresh goje sabz",
+   "khoresh aloocheh",
+   "gojeh sabz",
+   "green plum stew",
+   "unripe plum stew",
+   "sour plum stew",
+   "blommer",
+   "gryde med lam",
+   "خورش گوجه سبز",
+   "خورش آلوچه",
+   "خورش گوجه‌سبز",
+   "خورشت گوجه سبز"
+  ]
+ },
+ {
+  "slug": "kal-kabab",
+  "en": "Kal kabab (Gilan smoky eggplant with walnuts and pomegranate, no meat)",
+  "fa_latin": "Kal kabab",
+  "fa": "کال کباب",
+  "da": "Kal kabab – gilansk røget aubergine med valnødder og granatæble (uden kød)",
+  "per100g": {
+   "kcal": 128,
+   "protein": 3.1,
+   "carbs": 11.4,
+   "fat": 8.7,
+   "fibre": 4.2
+  },
+  "portion": {
+   "g": 150,
+   "label_en": "1 small bowl (starter)",
+   "label_da": "1 lille skål (forret)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://farhang.org/farhang-flavor/kal-kabab",
+    "what": "Recipe (Farhang Foundation, chef Jessica / SW3Kitchen): 3 large eggplants charred over a flame and peeled, 2-3 garlic cloves, 1 1/2 cups walnut pieces, 4-6 tbsp pomegranate molasses (author: 4-5), a tablespoon each of chopped parsley and mint, 1/4 cup pomegranate seeds on top; no oil (counted 4 1/2 tbsp molasses = 90 g)",
+    "values": "135 kcal, P3.2 C13.3 F8.9 fibre 4.1 per 100 g calculated (1835 kcal / ~1361 g cooked)"
+   },
+   {
+    "url": "https://en.tourinpersia.com/kal-kebab/",
+    "what": "Recipe (Tour in Persia): 10 grilled and peeled eggplants, 300 g walnuts, 1 cup sour pomegranate seeds, 4 garlic cloves, 2 tbsp chuchagh (a local herb; counted as parsley), salt and pepper; no oil",
+    "values": "116 kcal, P3.1 C9.5 F8.5 fibre 4.3 per 100 g calculated (2755 kcal / ~2370 g cooked)"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/8376542708103",
+    "what": "Pomegranate molasses labels (Open Food Facts) used in batch 3b: Green Leaf, Sandhurst (9313839014355), Levamare (8684523222006); vitamins and minerals = USDA pomegranate juice 167787 concentrated 5.38 times (to 70.7 g carbs)",
+    "values": "300 / 275 / 300 kcal, C70 / 67 / 75 per 100 g; mean 292 kcal, C70.7 used"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): eggplant raw 169228 (1 eggplant peeled = 458 g), walnuts 170187 (1 cup pieces = 120 g), pomegranate arils 169134 (1/2 cup = 87 g), pomegranate juice 167787, garlic 169230, parsley 170416, spearmint 173475, black pepper 170931",
+    "values": "per-ingredient values used in calc11.py"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (135 and 116 kcal/100 g as the sum of USDA kcal; molasses vs fresh sour pomegranate seeds). The kcal shown (128) uses the general factors 4 kcal/g protein, 4 kcal/g carbs without fibre, 9 kcal/g fat and 2 kcal/g fibre, 2 % above the USDA sum (USDA's own walnut factors are lower); the app's check counts fibre twice (USDA carbs include fibre): Atwater 4×3.1+4×11.4+9×8.7+2×4.2 = 145 vs 128 (13 %) OK. Eggplant weights assumed: large = 458 g peeled (USDA), the long Iranian eggplants in Tour in Persia = 250 g peeled (as in kashk-e bademjan); charring and peeling keeps 75 % of the peeled weight (assumed). No oil in either recipe. Bread not included. Portion 150 g as a starter (eaten with bread); as a main with rice it is ~300 g.",
+  "note_short": "Despite the name there is no meat: fire-charred eggplant mashed with lots of walnuts, garlic, herbs and sour pomegranate, from Gilan. No oil, but the walnuts make it rich.",
+  "search_words": [
+   "kal kabab",
+   "kaal kabab",
+   "kal kebab",
+   "kale kabab",
+   "kaleh kabob",
+   "kal kabob",
+   "gilani eggplant",
+   "eggplant walnut pomegranate",
+   "smoky eggplant dip",
+   "aubergine",
+   "valnødder",
+   "کال کباب",
+   "کال‌کباب",
+   "کال کباب گیلانی"
+  ]
+ },
+ {
+  "slug": "naz-khatoon",
+  "en": "Naz khatoon (eggplant, tomato and sour pomegranate side; the cooked, oil-free kind)",
+  "fa_latin": "Naz khatoon",
+  "fa": "نازخاتون",
+  "da": "Naz khatoon – aubergine med tomat og surt granatæble (den kogte slags uden olie)",
+  "per100g": {
+   "kcal": 39,
+   "protein": 1.0,
+   "carbs": 9.3,
+   "fat": 0.2,
+   "fibre": 2.4
+  },
+  "portion": {
+   "g": 150,
+   "label_en": "1 small bowl (side)",
+   "label_da": "1 lille skål (tilbehør)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://persi.com/links/cooking/CookingFiles/SideDishes/NaazKhatoon.html",
+    "what": "Recipe (Roxana & Farzin Mokhtarian, Persiphila, 2004), 4 servings: 6 small eggplants baked and peeled, 4 medium tomatoes, 2 cups pomegranate juice, 1/2 cup sour grape juice (verjuice), 2 medium onions grated, marjoram, dried mint; simmered 10 min; no oil",
+    "values": "39 kcal, P1.0 C9.2 F0.3 fibre 2.3 per 100 g calculated (776 kcal / ~2010 g cooked)"
+   },
+   {
+    "url": "https://gormandizewithus.blogspot.com/2012/04/naaz-khatoon-iranian-eggplant-with.html",
+    "what": "Recipe (Gormandize, adapted from the Iran Chamber Society), 4 servings: 4 medium eggplants baked and peeled, 4 large tomatoes, 1/4 cup pomegranate molasses, 1/2 cup verjuice, dried marjoram, dried mint; simmered 10 min; no oil",
+    "values": "40 kcal, P1.1 C9.5 F0.2 fibre 2.5 per 100 g calculated (645 kcal / ~1608 g cooked)"
+   },
+   {
+    "url": "https://turmericsaffron.blogspot.com/2012/04/naz-khatoon-persian-eggplant-herb-salad.html",
+    "what": "Not used: the OTHER kind of naz khatoon (raw herb salad with roasted eggplant, basil, mint, 1 cup ground walnuts and optional olive oil); only one recipe of that kind was found",
+    "values": "not calculated (a different dish with walnuts: much richer)"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/8376542708103",
+    "what": "Pomegranate molasses labels (Open Food Facts), as for kal kabab: mean 292 kcal, C70.7 per 100 g; vitamins and minerals = USDA pomegranate juice × 5.38",
+    "values": "300 / 275 / 300 kcal per 100 g"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): eggplant raw 169228, tomatoes 170457 (medium 123 g, large 182 g), pomegranate juice bottled 167787, lemon juice 167747 (stand-in for verjuice, as in earlier batches), onion 170000, dried marjoram 170928, dried spearmint 172239, black pepper 170931",
+    "values": "per-ingredient values used in calc11.py"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (39 and 40 kcal/100 g). This is the cooked kind (eggplant, tomato, pomegranate and sour grape juice, no oil); the herb-salad kind with walnuts is a different, richer dish. Atwater 4×1.0+4×9.3+9×0.2+2×2.4 = 48 vs 39 (23 %) OK (within the 12 kcal margin for low-kcal foods). (the low kcal makes the fibre double count look big: USDA carbs already include fibre). Eggplant weights assumed: small = 200 g peeled, medium = 250 g peeled (as in kashk-e bademjan); baking and peeling keeps 75 %; 10 % of everything simmers off in 10 min. Persiphila's pomegranate-juice option used (the other option, 2 tsp paste in water, is lighter). Portion 150 g as a side.",
+  "note_short": "A light, sour side from the Caspian north: baked eggplant cooked with tomato, pomegranate and sour grape juice. No oil, so very few calories.",
+  "search_words": [
+   "naz khatoon",
+   "naaz khatoon",
+   "naz khatun",
+   "nazkhatoon",
+   "nazkhatun",
+   "naz khatoun",
+   "eggplant tomato pomegranate",
+   "verjuice",
+   "aubergine",
+   "granatæble",
+   "ناز خاتون",
+   "نازخاتون",
+   "ناز خاتون مازندرانی"
+  ]
+ },
+ {
+  "slug": "ab-havij-bastani",
+  "en": "Ab havij bastani (carrot juice with vanilla or saffron ice cream)",
+  "fa_latin": "Ab havij bastani",
+  "fa": "آب هویج بستنی",
+  "da": "Ab havij bastani – gulerodssaft med vanilje- eller safranis",
+  "per100g": {
+   "kcal": 103,
+   "protein": 2.0,
+   "carbs": 13.9,
+   "fat": 4.6,
+   "fibre": 0.8
+  },
+  "portion": {
+   "g": 364,
+   "label_en": "1 glass (juice + 2 scoops ice cream)",
+   "label_da": "1 glas (saft + 2 kugler is)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://turmericsaffron.blogspot.com/2014/06/ab-haveej-bastani-persian-carrot-juice.html",
+    "what": "Recipe (Turmeric & Saffron, Azita Mehran), 2 glasses: juice of 10 large carrots, vanilla ice cream (16 ounces) with saffron and rose water mixed in, 1 tbsp crushed pistachios; two scoops per glass",
+    "values": "103 kcal, P2.0 C13.9 F4.6 fibre 0.8 per 100 g calculated (748 kcal / ~728 g cooked)"
+   },
+   {
+    "url": "https://www.thestaffcanteen.com/chefs-recipes/Saffron-Ice-Cream-and-Carrot-Juice",
+    "what": "Cross-check only (chef Atoosa Sepehr, 2018): \"two or three scoops of ice cream in a glass\", then carrot juice to fill the glass; home-made saffron ice cream, amounts per glass not given",
+    "values": "same build: 2-3 scoops per glass"
+   },
+   {
+    "url": "https://healthykitchen101.com/juicers/tests/masticating/performance/",
+    "what": "Juice yield (read from the search-result text): a juicer test scores carrot yield (juice weight / produce weight) on a scale up to 55 % at best; an FAO AGRIS record of a carrot-juice study (https://agris.fao.org/search/ru/records/65de408c7c7033e84bea50f4) gives about 60 % for plain pressing",
+    "values": "home juicer yield assumed 55 % by weight"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): carrot juice canned 170491 (as the juice), carrots raw 170393 (1 large = 72 g), vanilla ice cream 167575 (1/2 cup = 66 g), pistachios 170184",
+    "values": "per-ingredient values used in calc11.py"
+   }
+  ],
+  "notes": "One recipe (less sure: the juice amount is not given). 10 large carrots = 720 g (USDA 72 g each) → 396 g juice at 55 % yield; 16 oz of ice cream read as a US pint = 2 cups = 264 g (USDA 1/2 cup = 66 g), which matches the recipe's 2 scoops a glass; saffron water and rose water counted as water. Atwater 4×2.0+4×13.9+9×4.6+2×0.8 = 107 vs 103 (3 %) OK. A glass ≈ 364 g ≈ 375 kcal. Iranian juice bars often use bastani sonnati (saffron ice cream, richer: 246 vs 207 kcal/100 g) and fill the glass more: then a glass can be 400-500 kcal.",
+  "note_short": "Fresh carrot juice poured over scoops of ice cream, topped with pistachios: a classic Iranian juice-bar treat. About 60 % juice, 40 % ice cream.",
+  "search_words": [
+   "ab havij bastani",
+   "ab haveej bastani",
+   "abhavij bastani",
+   "ab havij",
+   "havij bastani",
+   "carrot juice ice cream",
+   "carrot juice float",
+   "persian carrot float",
+   "gulerodssaft",
+   "gulerodsjuice",
+   "is",
+   "آب هویج بستنی",
+   "آب‌هویج بستنی",
+   "آبهویج بستنی",
+   "هویج بستنی"
+  ]
+ },
+ {
+  "slug": "sharbat-albaloo",
+  "en": "Sharbat albaloo (sour cherry syrup drink, diluted as served)",
+  "fa_latin": "Sharbat-e albaloo",
+  "fa": "شربت آلبالو",
+  "da": "Sharbat albaloo – drik af surkirsebærsirup, fortyndet",
+  "per100g": {
+   "kcal": 48,
+   "protein": 0.0,
+   "carbs": 12.3,
+   "fat": 0.0,
+   "fibre": 0.1
+  },
+  "portion": {
+   "g": 268,
+   "label_en": "1 glass",
+   "label_da": "1 glas"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://figandquince.com/?p=22907",
+    "what": "Recipe (Fig & Quince): 2 cups sour cherries, 4 cups sugar, 2 cups water, simmered up to 20 min; served \"1 part syrup for 3 parts water\" (counted as a 250 ml glass: 62.5 ml syrup + 187.5 ml water)",
+    "values": "79 kcal, P0.1 C20.3 F0.0 fibre 0.1 per 100 g calculated (≈ 212 kcal a glass)"
+   },
+   {
+    "url": "https://www.proportionalplate.com/?p=2234",
+    "what": "Recipe (Proportional Plate): 1 lb pitted sour cherries, 1 lb sugar, 2 cups water, about 30 min; \"1-2 tablespoons of the syrup\" topped with sparkling water (counted 1 1/2 tbsp + 240 ml). The page's own box, 20 servings of 104 kcal, matches our syrup batch (1984 kcal / 20 = 99 kcal)",
+    "values": "17 kcal, P0.0 C4.4 F0.0 fibre 0.1 per 100 g calculated (≈ 46 kcal a glass)"
+   },
+   {
+    "url": "https://engineeringtoolbox.com/density-aqueous-solution-organic-sugar-alcohol-concentration-d_1954.html",
+    "what": "Sucrose solution density at 20 °C (Engineering ToolBox table, seen 14 Dec 2026): 40 % 1.1765, 50 % 1.2295, 60 % 1.2855, 70 % 1.3472 g/cm3; read linearly in between",
+    "values": "syrup 65.6 % sugar ≈ 1.32 g/ml; 42.9 % ≈ 1.19 g/ml"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): sour cherries raw 173954 (1 cup with pits yields 103 g), sugar 169655",
+    "values": "per-ingredient values used in calc11.py"
+   }
+  ],
+  "notes": "Average of the 2 serving ways (79 and 17 kcal/100 g of drink). The glass is what matters: the same syrup gives ~45 kcal with 1 1/2 tbsp or ~210 kcal at 1 part syrup to 3 parts water; a glass at our average ≈ 129 kcal. Syrup: finished weight not given, so half the water is assumed to boil off (as for sekanjabin) → Fig & Quince 1243 g at 65.6 % sugar, Proportional Plate 1145 g at 42.9 % sugar. Atwater 4×0.0+4×12.3+9×0.0+2×0.1 = 49 vs 48 (3 %) OK. Cherry pits not counted (with-pits cup = 103 g fruit, USDA).",
+  "note_short": "A sweet-sour sour cherry syrup mixed with cold water and ice. Almost all the calories are sugar, so it depends on how much syrup you pour.",
+  "search_words": [
+   "sharbat albaloo",
+   "sharbat-e albaloo",
+   "sharbate albaloo",
+   "sharbat albalu",
+   "albaloo",
+   "sour cherry drink",
+   "sour cherry syrup",
+   "sour cherry sharbat",
+   "cherry cordial",
+   "kirsebærsaft",
+   "saft",
+   "شربت آلبالو",
+   "شربت‌آلبالو",
+   "شربت البالو",
+   "شربت آلبالو خانگی"
+  ]
+ },
+ {
+  "slug": "nan-e-komaj",
+  "en": "Nan-e komaj (Persian date-filled bun with cumin and turmeric)",
+  "fa_latin": "Nan-e komaj",
+  "fa": "نان کماج",
+  "da": "Nan-e komaj – persisk bolle med dadelfyld, spidskommen og gurkemeje",
+  "per100g": {
+   "kcal": 322,
+   "protein": 7.4,
+   "carbs": 58.5,
+   "fat": 6.6,
+   "fibre": 2.6
+  },
+  "portion": {
+   "g": 75,
+   "label_en": "1 bun",
+   "label_da": "1 bolle"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.mydiversekitchen.com/wprm_print/we-knead-to-bake-18-komaj-persian-date-bread-with-turmeric-cumin",
+    "what": "Recipe (My Diverse Kitchen), 10 buns: 3 3/4 cups bread flour, 1 tsp yeast, 1/8 cup water, 2/3 cup milk, 1 1/2 tbsp olive oil, 1/4 cup sugar, egg optional (not counted), cumin, turmeric; filling of 12-15 dates, 25 g butter, cardamom; milk brushed on",
+    "values": "337 kcal, P7.4 C62.3 F6.6 fibre 2.8 per 100 g calculated (2670 kcal / ~793 g cooked)"
+   },
+   {
+    "url": "https://cindystarblog.blogspot.com/2014/06/komaj-persian-turmeric-and-cumin-bread.html",
+    "what": "Recipe (Cindystar, \"adapted from Saraban – A Chef's Journey Through Persia by Greg & Lucy Malouf\"), about 12 buns: same dough with 1 cup milk and 1 egg, same filling",
+    "values": "307 kcal, P7.4 C54.8 F6.6 fibre 2.5 per 100 g calculated (2790 kcal / ~908 g cooked)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): wheat flour all-purpose unenriched 169761 (1 cup = 125 g), active dry yeast 175043, whole milk 171265, olive oil 171413, sugar 169655, whole egg 171287, cumin seed 170923, turmeric 172231, dates deglet noor 171726 (7.1 g each), butter 173430, cardamom 170919",
+    "values": "per-ingredient values used in calc11.py"
+   }
+  ],
+  "notes": "Two bakers' versions of ONE recipe (Saraban, Greg & Lucy Malouf), so less sure: no Iranian-written komaj recipe with amounts could be found. Average 337 and 307 kcal/100 g (more milk and an egg in the second). Atwater 4×7.4+4×58.5+9×6.6+2×2.6 = 328 vs 322 (2 %) OK. Bread flour counted with all-purpose unenriched values (bread flour has ~2 g more protein per 100 g; flour unenriched as in Iran and Denmark); 13 dates ≈ 96 g. Cooked weight: ~12 % lost in the oven (assumed; the oil, sugar, dates and butter are not dried). Icing sugar on top not counted. Bun ≈ 75 g.",
+  "note_short": "Less sure: one recipe. A soft, slightly sweet bun with cumin and turmeric in the dough and a date filling; a bakery bread in southern Iran.",
+  "search_words": [
+   "komaj",
+   "nan-e komaj",
+   "nan e komaj",
+   "naan komaj",
+   "koomaj",
+   "kumaj",
+   "persian date bread",
+   "date bun",
+   "date filled bread",
+   "dadler",
+   "bolle",
+   "کماج",
+   "نان کماج",
+   "کماج خرمایی",
+   "نون کماج"
+  ]
+ },
+ {
+  "slug": "nan-e-shirmal",
+  "en": "Nan-e shirmal (sweet milk flatbread with cardamom and saffron glaze)",
+  "fa_latin": "Nan-e shirmal",
+  "fa": "نان شیرمال",
+  "da": "Nan-e shirmal – sødt fladbrød med mælk, kardemomme og safranglasur",
+  "per100g": {
+   "kcal": 327,
+   "protein": 8.9,
+   "carbs": 49.9,
+   "fat": 11.9,
+   "fibre": 5.7
+  },
+  "portion": {
+   "g": 75,
+   "label_en": "1 piece (¼ of a bread)",
+   "label_da": "1 stykke (¼ brød)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://thecaspianchef.com/wprm_print/shirmal",
+    "what": "Recipe (The Caspian Chef), 2 flat breads: 3/4 cup whole milk, 1/3 cup cane sugar, 1 tsp yeast, 4 tbsp butter, 1 egg yolk, 2 1/2 cups whole wheat pastry flour, cardamom; glaze of 1 egg yolk with saffron water, 1 tsp sesame; baked about 20 min",
+    "values": "327 kcal, P8.9 C49.9 F11.9 fibre 5.7 per 100 g calculated (1942 kcal / ~594 g cooked)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): whole milk 171265, sugar 169655, active dry yeast 175043, butter 173430, egg yolk 172184, whole-grain wheat flour 168893 (1 cup = 120 g), cardamom 170919, sesame 170150",
+    "values": "per-ingredient values used in calc11.py"
+   }
+  ],
+  "notes": "One recipe only (less sure: the other shirmal recipes found are Indian sheermal, a different bread). Atwater 4×8.9+4×49.9+9×11.9+2×5.7 = 354 vs 327 (8 %) OK. This recipe uses whole wheat flour (more fibre); Iranian bakery shirmal is usually made with white flour and is a little lower in fibre, similar in kcal. Cooked weight: ~12 % lost in the oven (assumed). Cane sugar counted as white sugar. A bread ≈ 300 g; piece = ¼ bread ≈ 75 g.",
+  "note_short": "Less sure: one recipe. A soft, sweet bread made with milk and butter, brushed with saffron and egg yolk; eaten for breakfast or with tea.",
+  "search_words": [
+   "shirmal",
+   "nan-e shirmal",
+   "nan e shirmal",
+   "naan shirmal",
+   "sheermal",
+   "shirmal bread",
+   "sweet milk bread",
+   "saffron bread",
+   "mælkebrød",
+   "sødt brød",
+   "شیرمال",
+   "نان شیرمال",
+   "نون شیرمال"
+  ]
+ }
+]

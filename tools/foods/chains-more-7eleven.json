@@ -6,7 +6,7 @@
    "count": 24
   },
   "Circle K": {
-   "in_denmark": "Circle K Danmark runs 432 locations in Denmark incl. 205 full-service stations and \"mere end 200 danske butikker\" (press release \"Circle K lander rekordresultat\", Sept 2026): https://via.ritzau.dk/pressemeddelelse/15148372/circle-k-lander-rekordresultat ; Danish food range https://www.circlek.dk/mad (read 14 Dec 2026).",
+   "in_denmark": "Circle K Danmark runs 432 locations in Denmark incl. 205 full-service stations and \"mere end 200 danske butikker\" (press release \"Circle K lander rekordresultat\", Via Ritzau 9 Sep 2026): https://via.ritzau.dk/pressemeddelelse/15148372/circle-k-lander-rekordresultat ; Danish food range https://www.circlek.dk/mad (read 14 Dec 2026).",
    "nutrition_source": "Circle K's own Danish product information site https://foodinfo.circlekeurope.com/dk/products (linked as \"Ingredienser og allergener i vores produkter\"; 113 products): every product page has a \"Næringsindhold\" table per 100 g and per portion with the portion weight (energy kJ/kcal, fat, sat fat, carbs, sugars, fibre (often missing or 0.0), protein, salt). The page is rendered in the browser and recomputes the table from the chosen components (dressing, milk, bread, topping); the ticked choice is named in each item. Read 14 Dec 2026 with a normal browser render (no hidden API). Complete for food apart from fibre; drinks need the milk ticked (without it the page shows only the syrup).",
    "count": 45
   }
@@ -30,11 +30,11 @@
   },
   {
    "chain": "Circle K",
-   "why": "Iced matcha (mango/banan/hindbær): with whole milk the page gives 550 g / 291 kcal for mango; left out to keep the list short (numbers in the scratch notes). Plain coffee, tea and cocoa have no product pages in the Danish list."
+   "why": "Iced matcha (mango/banan/hindbær): with whole milk the page gives 550 g / 291 kcal for mango; left out only to keep the list short (banan/hindbær were not opened with milk ticked). Plain coffee, tea and cocoa have no product pages in the Danish list."
   },
   {
    "chain": "Circle K",
-   "why": "Left out to keep ~45 items (same source, can be added the same way): Surdejtoast Med Skinke/Ost, Tikka Masala Kyllingespyd, Iskaffe Chocolate Cookie Stor #2461, Shake Stor - Hindbær/Jordbær #2495, Pølsehorn M Ketchup, Grillet Panini Oksekebab, Chokotwist, Berliner Med Hindbær, Kebab Bowl, Crispy Chicken Burger m/ost (312 g, 879 kcal), Classic Beef Burger m/bacon (309 g, 729 kcal), Falafel bowl (495 g, 911 kcal), Falafel sandwich (394 g, 704 kcal), Crispy Chicken Sandwich (402 g, 867 kcal), Brioche baguette skinke / tomat-mozzarella, Mozzarella & avocado, Mørk grillet mozzarella was kept; Focaccia pepperoni, Pølsehorn m/chili & cheddar, HW falafler, Krydderpølse / Chili Carolina / Jalapeño cheddar sausages alone, Chili cheese breakfast, Avocado & skinke bagel, Smørtrekant m. skinke/ost, Croissant m. skinke/ost, Smurt tebolle m. smør, Kærnemælkshorn, Skagenshorn, Nougat croissant, Frøsnapper, Kanelgiffel, Hindbærsnitte, Træstamme, Scone m. chokolade, Cookie lys vegansk, plain breads (håndværker, tebolle...)."
+   "why": "Left out only to keep the list near 45 items (same source and the same quality; can be added the same way): Kebab bowl (485 g, 896 kcal); Brioche baguette skinke (281 g, 865 kcal); Tikka masala kyllingespyd (80 g, 89 kcal); Krydderpølse (90 g, 229 kcal); Chili carolina pølse (90 g, 251 kcal); Jalapeno cheddar pølse (90 g, 229 kcal); Crispy chicken sandwich (402 g, 867 kcal); Falafel sandwich (394 g, 704 kcal); Surdejtoast med skinke/ost (233 g, 653 kcal); Grillet panini oksekebab (220 g, 578 kcal); Mozzarella & avocado (174 g, 562 kcal); Briochebaguette tomat/moz. (260 g, 677 kcal); Falafel bowl (495 g, 911 kcal); Focaccia pepperoni (130 g, 269 kcal); Pølsehorn m ketchup (100 g, 248 kcal); Pølsehorn m/chili & cheddar (100 g, 254 kcal); Hw falafler (145 g, 326 kcal); Croissant med skinke/ost (102 g, 351 kcal); Chokotwist (120 g, 390 kcal); Hindbærsnitte (90 g, 383 kcal); Træstamme (100 g, 413 kcal); Scone m/chokolade (100 g, 342 kcal); Cookie lys vegansk (105 g, 488 kcal); Berliner med hindbær (63 g, 212 kcal); Nougat croissant (90 g, 336 kcal); Frøsnapper (130 g, 556 kcal); Kanelgiffel (130 g, 439 kcal); Smurt tebolle m/smør (75 g, 255 kcal); Chili cheese breakfast (158 g, 438 kcal); Avocado & skinke bagel (183 g, 457 kcal); Smørtrekant med skinke/ost (132 g, 479 kcal); Crispy chicken burger m/ost (312 g, 879 kcal); Classic beef burger m/bacon (309 g, 729 kcal); Kærnemælkshorn (108 g, 431 kcal); Skagenshorn (110 g, 470 kcal); Håndværker (100 g, 265 kcal); Tebolle (65 g, 187 kcal); Iskaffe chocolate cookie stor (520 g, 248 kcal, with milk/mix ticked); Shake stor - hindbær/jordbær (520 g, 532 kcal, with milk/mix ticked)."
   },
   {
    "chain": "7-Eleven",
@@ -96,7 +96,7 @@
     ]
    ],
    "icon": "hotdog",
-   "kw": "circle k circlek fransk hotdog french hot dog ristet pølse pølse i brød hotdog tankstation",
+   "kw": "fransk hotdog french hot dog ristet pølse pølse i brød hotdog tankstation",
    "notes": "Fransk hotdog bun + fried pork sausage (75 g) + Bähncke fransk hotdog dressing (15 g): the page computes the total for the dressing ticked. Without dressing: 135 g, 382 kcal, protein 14.0 g, carbs 34.8 g, fat 20.3 g. Circle K extra member price item (circlek.dk/mad/medlemspris)."
   },
   {
@@ -133,7 +133,7 @@
     ]
    ],
    "icon": "hotdog",
-   "kw": "circle k circlek fransk hotdog ostepølse cheese sausage pølse med ost hot dog",
+   "kw": "fransk hotdog ostepølse cheese sausage pølse med ost hot dog",
    "notes": "Bun + cheese sausage + Bähncke fransk hotdog dressing (ticked)."
   },
   {
@@ -174,7 +174,7 @@
     ]
    ],
    "icon": "hotdog",
-   "kw": "circle k circlek fransk hotdog baconsvøbt pølse bacon pølse i svøb bacon wrapped hot dog",
+   "kw": "fransk hotdog baconsvøbt pølse bacon pølse i svøb bacon wrapped hot dog",
    "notes": "Bun + bacon-wrapped sausage + Bähncke fransk hotdog dressing (ticked)."
   },
   {
@@ -211,7 +211,7 @@
     ]
    ],
    "icon": "hotdog",
-   "kw": "circle k circlek fransk hotdog krydderpølse spicy sausage hot dog",
+   "kw": "fransk hotdog krydderpølse spicy sausage hot dog",
    "notes": "Bun + krydderpølse (90 g) + Bähncke fransk hotdog dressing (ticked)."
   },
   {
@@ -248,7 +248,7 @@
     ]
    ],
    "icon": "hotdog",
-   "kw": "circle k circlek fransk hotdog chili pølse chili carolina chilipølse hot dog",
+   "kw": "fransk hotdog chili pølse chili carolina chilipølse hot dog",
    "notes": "Bun + Chili Carolina sausage (90 g) + Bähncke fransk hotdog dressing (ticked)."
   },
   {
@@ -285,7 +285,7 @@
     ]
    ],
    "icon": "hotdog",
-   "kw": "circle k circlek fransk hotdog jalapeno jalapeño cheddar ostepølse chili hot dog",
+   "kw": "fransk hotdog jalapeno jalapeño cheddar ostepølse chili hot dog",
    "notes": "Bun + jalapeño cheddar sausage (90 g) + Bähncke fransk hotdog dressing (ticked)."
   },
   {
@@ -322,7 +322,7 @@
     ]
    ],
    "icon": "sausage",
-   "kw": "circle k circlek ristet pølse grillpølse pølse uden brød sausage hotdog pølse med brød",
+   "kw": "ristet pølse grillpølse pølse uden brød sausage hotdog pølse med brød",
    "notes": "The sausage alone (75 g), no bun or dressing; add bread/ketchup/mustard separately."
   },
   {
@@ -363,7 +363,7 @@
     ]
    ],
    "icon": "hotdog",
-   "kw": "circle k circlek chickendog chicken dog yakitori yakatori kylling hotdog kyllingespyd",
+   "kw": "chickendog chicken dog yakitori yakatori kylling hotdog kyllingespyd",
    "notes": "Yakitori chicken skewer in a fransk hotdog bun (Circle K spells it \"Yakatori\"). No sauce in the listed components."
   },
   {
@@ -400,7 +400,7 @@
     ]
    ],
    "icon": "burger",
-   "kw": "circle k circlek classic beef burger okseburger burger oksekød brioche",
+   "kw": "classic beef burger okseburger burger oksekød brioche",
    "notes": "100 % beef patty (sous vide), brioche bun, pickles, tomato, crisp lettuce, red onion, ketchup, mayonnaise and burger dressing (circlek.dk/mad/burger). Fibre not given by Circle K."
   },
   {
@@ -437,7 +437,7 @@
     ]
    ],
    "icon": "burger",
-   "kw": "circle k circlek classic beef burger ost cheese cheeseburger okseburger",
+   "kw": "classic beef burger ost cheese cheeseburger okseburger",
    "notes": "Classic Beef Burger + cheese. Fibre not given by Circle K."
   },
   {
@@ -474,7 +474,7 @@
     ]
    ],
    "icon": "burger",
-   "kw": "circle k circlek classic beef burger ost bacon cheese bacon burger",
+   "kw": "classic beef burger ost bacon cheese bacon burger",
    "notes": "Classic Beef Burger + cheese + bacon. Fibre not given by Circle K."
   },
   {
@@ -511,7 +511,7 @@
     ]
    ],
    "icon": "burger",
-   "kw": "circle k circlek cheeseburger burger ost færdiglavet montre",
+   "kw": "cheeseburger burger ost færdiglavet montre",
    "notes": "The ready-wrapped cheeseburger that is heated on order (patty, bun, cheddar slice, red onion). Fibre not given by Circle K."
   },
   {
@@ -548,7 +548,7 @@
     ]
    ],
    "icon": "burger",
-   "kw": "circle k circlek crispy chicken burger kyllingeburger kylling sprød paneret",
+   "kw": "crispy chicken burger kyllingeburger kylling sprød paneret",
    "notes": "Two breaded Sødam welfare-chicken inner fillets, brioche bun, tomato, lettuce, Hellmann's mayo and lime dressing (circlek.dk/mad/burger)."
   },
   {
@@ -585,7 +585,7 @@
     ]
    ],
    "icon": "sandwich",
-   "kw": "circle k circlek panini kylling pesto chicken grillet sandwich",
+   "kw": "panini kylling pesto chicken grillet sandwich",
    "notes": "Fibre not given by Circle K."
   },
   {
@@ -622,7 +622,7 @@
     ]
    ],
    "icon": "sandwich",
-   "kw": "circle k circlek panini skinke ost ham cheese grillet sandwich toast",
+   "kw": "panini skinke ost ham cheese grillet sandwich toast",
    "notes": "Fibre not given by Circle K."
   },
   {
@@ -659,7 +659,7 @@
     ]
    ],
    "icon": "sandwich",
-   "kw": "circle k circlek mørk panini kylling bbq chicken barbecue grillet sandwich",
+   "kw": "mørk panini kylling bbq chicken barbecue grillet sandwich",
    "notes": "Dark panini bread, welfare chicken fillet, tomato, mayo, BBQ dressing, spinach. Circle K lists fibre 0.0 g (unlikely for dark bread); kept as published."
   },
   {
@@ -696,7 +696,7 @@
     ]
    ],
    "icon": "sandwich",
-   "kw": "circle k circlek mørk panini mozzarella pesto tomat vegetar grillet sandwich",
+   "kw": "mørk panini mozzarella pesto tomat vegetar grillet sandwich",
    "notes": "Dark panini bread, mozzarella, tomato, semi-dried tomatoes, mayo, basil pesto, spinach."
   },
   {
@@ -737,7 +737,7 @@
     ]
    ],
    "icon": "sandwich",
-   "kw": "circle k circlek sandwich kylling avocado chicken surdej pesto",
+   "kw": "sandwich kylling avocado chicken surdej pesto",
    "notes": "Flat sourdough bread, welfare chicken fillet, tomato, avocado, basil pesto, Hellmann's mayo; grilled in the shop."
   },
   {
@@ -782,7 +782,7 @@
     ]
    ],
    "icon": "sandwich",
-   "kw": "circle k circlek sandwich tun tunfisk spicy tuna avocado surdej pesto",
+   "kw": "sandwich tun tunfisk spicy tuna avocado surdej pesto",
    "notes": "Flat sourdough bread, spicy tuna spread, tomato, avocado, basil pesto."
   },
   {
@@ -819,7 +819,7 @@
     ]
    ],
    "icon": "toast",
-   "kw": "circle k circlek toast skinke ost ham cheese parisertoast",
+   "kw": "toast skinke ost ham cheese parisertoast",
    "notes": "Ready-made ham & cheese toast (Delilite) heated in the shop."
   },
   {
@@ -856,7 +856,7 @@
     ]
    ],
    "icon": "baguette",
-   "kw": "circle k circlek brioche baguette kylling chicken bacon karry sandwich",
+   "kw": "brioche baguette kylling chicken bacon karry sandwich",
    "notes": "Brioche baguette, welfare chicken fillet, tomato, mayo, Bähncke curry dressing, lettuce, bacon. Circle K lists fibre 0.0 g; kept as published."
   },
   {
@@ -893,7 +893,7 @@
     ]
    ],
    "icon": "kebab",
-   "kw": "circle k circlek kebab wrap dürüm durum rulle oksekebab",
+   "kw": "kebab wrap dürüm durum rulle oksekebab",
    "notes": "Fresh-made: only in selected Circle K shops (9 motorway stations listed on circlek.dk/mad/mad, Dec 2026). Fibre not given by Circle K."
   },
   {
@@ -930,7 +930,7 @@
     ]
    ],
    "icon": "kebab",
-   "kw": "circle k circlek falafel wrap vegetar vegetarian rulle",
+   "kw": "falafel wrap vegetar vegetarian rulle",
    "notes": "Fresh-made: only in selected Circle K shops (9 motorway stations, circlek.dk/mad/mad). Fibre not given by Circle K."
   },
   {
@@ -971,7 +971,7 @@
     ]
    ],
    "icon": "chicken",
-   "kw": "circle k circlek crispy chicken bowl nudler noodles kylling paneret edamame mango avocado",
+   "kw": "crispy chicken bowl nudler noodles kylling paneret edamame mango avocado",
    "notes": "Noodles in sweet chili sauce, breaded chicken fillet, red pointed cabbage, carrot, edamame, mango, avocado, crème fraîche dressing, sesame-soy mayo, peanuts, sesame. Two components are marked \"udgået\" (replaced) on Circle K's page, so the numbers may lag a recipe change. Only in 9 Circle K shops. Fibre not given."
   },
   {
@@ -1008,7 +1008,7 @@
     ]
    ],
    "icon": "pizza",
-   "kw": "circle k circlek pizza slice pizzaslice pepperoni oksekød beef",
+   "kw": "pizza slice pizzaslice pepperoni oksekød beef",
    "notes": "One big slice (237.5 g as published). Circle K lists fibre 0.0 g; kept as published."
   },
   {
@@ -1045,7 +1045,7 @@
     ]
    ],
    "icon": "pizza",
-   "kw": "circle k circlek pizza slice pizzaslice skinke ham",
+   "kw": "pizza slice pizzaslice skinke ham",
    "notes": "One big slice (237.5 g). Fibre not given by Circle K."
   },
   {
@@ -1082,7 +1082,7 @@
     ]
    ],
    "icon": "pizza",
-   "kw": "circle k circlek focaccia skinke ost ham cheese pizza",
+   "kw": "focaccia skinke ost ham cheese pizza",
    "notes": "Circle K lists fibre 0.0 g; kept as published."
   },
   {
@@ -1119,7 +1119,7 @@
     ]
    ],
    "icon": "meatballs",
-   "kw": "circle k circlek frikadelle frikadeller meatball kødbolle",
+   "kw": "frikadelle frikadeller meatball kødbolle",
    "notes": "From the warming cabinet. Circle K extra member price item. Fibre not given."
   },
   {
@@ -1156,7 +1156,7 @@
     ]
    ],
    "icon": "skewer",
-   "kw": "circle k circlek kyllingespyd yakitori yakatori chicken skewer kylling spyd",
+   "kw": "kyllingespyd yakitori yakatori chicken skewer kylling spyd",
    "notes": "Circle K spells it \"Yakatori\". Circle K lists fibre 0.0 g."
   },
   {
@@ -1193,7 +1193,7 @@
     ]
    ],
    "icon": "nuggets",
-   "kw": "circle k circlek crispy chicken bites kyllingebites nuggets sweet chili kylling",
+   "kw": "crispy chicken bites kyllingebites nuggets sweet chili kylling",
    "notes": "Chicken bites + sweet chili sauce as listed (portion 177 g)."
   },
   {
@@ -1234,7 +1234,7 @@
     ]
    ],
    "icon": "hotdog",
-   "kw": "circle k circlek pølsehorn sausage roll pølse horn",
+   "kw": "pølsehorn sausage roll pølse horn",
    "notes": ""
   },
   {
@@ -1275,7 +1275,7 @@
     ]
    ],
    "icon": "croissant",
-   "kw": "circle k circlek croissant pølsehorn ketchup sausage roll",
+   "kw": "croissant pølsehorn ketchup sausage roll",
    "notes": "Circle K lists fibre 0.0 g."
   },
   {
@@ -1312,7 +1312,7 @@
     ]
    ],
    "icon": "danish",
-   "kw": "circle k circlek kanelsnegl cinnamon roll snegl wienerbrød glasur",
+   "kw": "kanelsnegl cinnamon roll snegl wienerbrød glasur",
    "notes": "Circle K lists fibre 0.0 g."
   },
   {
@@ -1349,7 +1349,7 @@
     ]
    ],
    "icon": "danish",
-   "kw": "circle k circlek tebirkes birkes poppy seed pastry wienerbrød",
+   "kw": "tebirkes birkes poppy seed pastry wienerbrød",
    "notes": "Circle K lists fibre 0.0 g."
   },
   {
@@ -1386,7 +1386,7 @@
     ]
    ],
    "icon": "croissant",
-   "kw": "circle k circlek croissant smørcroissant butter croissant",
+   "kw": "croissant smørcroissant butter croissant",
    "notes": ""
   },
   {
@@ -1423,7 +1423,7 @@
     ]
    ],
    "icon": "danish",
-   "kw": "circle k circlek kanelsnurre snurre cinnamon twist kanel",
+   "kw": "kanelsnurre snurre cinnamon twist kanel",
    "notes": "Baked at Danish bakeries (circlek.dk/mad/brodogkager)."
   },
   {
@@ -1460,7 +1460,7 @@
     ]
    ],
    "icon": "danish",
-   "kw": "circle k circlek brunsvigersnurre brunsviger snurre twist",
+   "kw": "brunsvigersnurre brunsviger snurre twist",
    "notes": "Baked at Danish bakeries (circlek.dk/mad/brodogkager)."
   },
   {
@@ -1497,7 +1497,7 @@
     ]
    ],
    "icon": "cookie",
-   "kw": "circle k circlek cookie chokolade mørk vegansk vegan chocolate",
+   "kw": "cookie chokolade mørk vegansk vegan chocolate",
    "notes": ""
   },
   {
@@ -1538,7 +1538,7 @@
     ]
    ],
    "icon": "roll",
-   "kw": "circle k circlek smurt rundstykke håndværker birkes smør bolle roll butter morgenbrød",
+   "kw": "smurt rundstykke håndværker birkes smør bolle roll butter morgenbrød",
    "notes": "Circle K page computes the total for the bread chosen; ticked \"Håndværker\" (other choices: græskarstykke, mørkt stykke, bondestykke, kernestykker). Butter = Bakkedal (10 g). Fibre not given."
   },
   {
@@ -1583,7 +1583,7 @@
     ]
    ],
    "icon": "roll",
-   "kw": "circle k circlek rundstykke med ost bolle med ost håndværker smør ost cheese roll morgenbrød",
+   "kw": "rundstykke med ost bolle med ost håndværker smør ost cheese roll morgenbrød",
    "notes": "Ticked \"Håndværker\" + \"Mellemlagret ost i skiver\" (medium-aged cheese) on Circle K's page. Fibre not given."
   },
   {
@@ -1628,7 +1628,7 @@
     ]
    ],
    "icon": "roll",
-   "kw": "circle k circlek tebolle med ost tebolle ost smør bolle cheese bun morgenbrød",
+   "kw": "tebolle med ost tebolle ost smør bolle cheese bun morgenbrød",
    "notes": "Tea bun, Bakkedal butter, medium-aged cheese slices, crisp lettuce. Circle K extra member price item (\"Tebolle m. ost\"). Fibre not given."
   },
   {
@@ -1669,7 +1669,7 @@
     ]
    ],
    "icon": "coffee",
-   "kw": "circle k circlek iskaffe iced coffee vanilje vanilla kold kaffe",
+   "kw": "iskaffe iced coffee vanilje vanilla kold kaffe",
    "notes": "Cold-brew coffee, vanilla syrup, ice and whole milk: ticked \"ARLA FRISK SØDMÆLK\" on the page (other choice: oat drink). Without milk the same page gives 262 g / 87 kcal, so whole milk adds ~163 kcal. Fibre not given."
   },
   {
@@ -1710,7 +1710,7 @@
     ]
    ],
    "icon": "coffee",
-   "kw": "circle k circlek iskaffe iced coffee karamel caramel saltkaramel kold kaffe",
+   "kw": "iskaffe iced coffee karamel caramel saltkaramel kold kaffe",
    "notes": "Ticked whole milk (ARLA sødmælk). Fibre not given."
   },
   {
@@ -1747,7 +1747,7 @@
     ]
    ],
    "icon": "smoothie",
-   "kw": "circle k circlek shake milkshake banan jordbær banana strawberry",
+   "kw": "shake milkshake banan jordbær banana strawberry",
    "notes": "Made on Matilde milkshake mix (vanilla milk): ticked on the page (other choice: oat drink)."
   },
   {
@@ -1784,7 +1784,7 @@
     ]
    ],
    "icon": "smoothie",
-   "kw": "circle k circlek shake milkshake mango jordbær strawberry",
+   "kw": "shake milkshake mango jordbær strawberry",
    "notes": "Made on Matilde milkshake mix (ticked)."
   },
   {
@@ -1821,7 +1821,7 @@
     ]
    ],
    "icon": "kebab",
-   "kw": "7-eleven 7eleven seven eleven wrap caesar cæsar kylling chicken",
+   "kw": "wrap caesar cæsar kylling chicken",
    "notes": "Marinated chicken, Caesar dressing, cabbage mix, sun-dried tomatoes, pickled red onion, hard cheese. Label gives only kcal, protein, carbs, fat. Same product as the scannable shop item with barcode 7391605006560 (in data/foods/off-dk.json)."
   },
   {
@@ -1858,7 +1858,7 @@
     ]
    ],
    "icon": "kebab",
-   "kw": "7-eleven 7eleven seven eleven wrap curry karry kylling chicken",
+   "kw": "wrap curry karry kylling chicken",
    "notes": "Curry-marinated chicken, cabbage mix, pickled carrots, cream cheese, mayonnaise. Same product as the scannable shop item with barcode 5710925015724 (in data/foods/off-dk.json)."
   },
   {
@@ -1895,7 +1895,7 @@
     ]
    ],
    "icon": "kebab",
-   "kw": "7-eleven 7eleven seven eleven wrap shawarma kylling chicken jalapeno coleslaw",
+   "kw": "wrap shawarma kylling chicken jalapeno coleslaw",
    "notes": "Creamy shawarma chicken, jalapeño, parsley, coleslaw, kale tabbouleh. Same product as the scannable shop item with barcode 5710925015731 (in data/foods/off-dk.json)."
   },
   {
@@ -1932,7 +1932,7 @@
     ]
    ],
    "icon": "kebab",
-   "kw": "7-eleven 7eleven seven eleven wrap vegansk vegan sorte bønner black beans chipotle mexicansk",
+   "kw": "wrap vegansk vegan sorte bønner black beans chipotle mexicansk",
    "notes": "Vegan filling of black beans and oats with chipotle and garlic. Same product as the scannable shop item with barcode 5710925015755 (in data/foods/off-dk.json)."
   },
   {
@@ -1969,7 +1969,7 @@
     ]
    ],
    "icon": "sandwich",
-   "kw": "7-eleven 7eleven seven eleven club sandwich curry karry kylling bacon",
+   "kw": "club sandwich curry karry kylling bacon",
    "notes": "Fried marinated chicken, crispy bacon, cabbage mix, spicy mayonnaise. Same product as the scannable shop item with barcode 7391605006508 (in data/foods/off-dk.json)."
   },
   {
@@ -2006,7 +2006,7 @@
     ]
    ],
    "icon": "sandwich",
-   "kw": "7-eleven 7eleven seven eleven sandwich skinke ost ham cheese dijonnaise",
+   "kw": "sandwich skinke ost ham cheese dijonnaise",
    "notes": "Smoked ham, mild cheese, cabbage mix, dijonnaise. The OFF entry is tagged \"United States\" by mistake (store 7-Eleven, Swedish-made GS1 739 prefix like the other 7-Eleven DK sandwiches). Same product as the scannable shop item with barcode 7391605006522 (not in off-dk.json: OFF tags it with the wrong country)."
   },
   {
@@ -2043,7 +2043,7 @@
     ]
    ],
    "icon": "sandwich",
-   "kw": "7-eleven 7eleven seven eleven sandwich mozzarella pesto tomat vegetar",
+   "kw": "sandwich mozzarella pesto tomat vegetar",
    "notes": "Mozzarella, tomato, green pesto. OFF name \"Tomato, Pesto & Mozzarella\". Same product as the scannable shop item with barcode 7391605006577 (not in off-dk.json: OFF tags it with the wrong country)."
   },
   {
@@ -2084,7 +2084,7 @@
     ]
    ],
    "icon": "salad",
-   "kw": "7-eleven 7eleven seven eleven salat protein kylling chicken fuldkornspasta quinoa the protein kitchen tpk",
+   "kw": "salat protein kylling chicken fuldkornspasta quinoa the protein kitchen tpk",
    "notes": "Chicken breast in yoghurt-herb dressing, wholegrain pasta, quinoa, cabbage, spinach, pimento cream. OFF name \"Spiseklar pasta chicken\". Same product as the scannable shop item with barcode 5713307002381 (in data/foods/off-dk.json)."
   },
   {
@@ -2121,7 +2121,7 @@
     ]
    ],
    "icon": "salmon",
-   "kw": "7-eleven 7eleven seven eleven salat laks salmon kartofler potato edamame the protein kitchen tpk",
+   "kw": "salat laks salmon kartofler potato edamame the protein kitchen tpk",
    "notes": "Baked salmon, new potatoes, edamame, peas, sun-dried tomatoes, cottage-cheese dressing. like = chicken salad (no Frida salmon salad with full vitamins); vitamin D will be too low. Same product as the scannable shop item with barcode 5713307002374 (in data/foods/off-dk.json)."
   },
   {
@@ -2158,7 +2158,7 @@
     ]
    ],
    "icon": "salad",
-   "kw": "7-eleven 7eleven seven eleven salat asian kylling chicken teriyaki coleslaw sesam",
+   "kw": "salat asian kylling chicken teriyaki coleslaw sesam",
    "notes": "Sesame coleslaw, pickled carrots with ginger, chicken in teriyaki sauce. Same product as the scannable shop item with barcode 7391605006539 (in data/foods/off-dk.json)."
   },
   {
@@ -2199,7 +2199,7 @@
     ]
    ],
    "icon": "pasta",
-   "kw": "7-eleven 7eleven seven eleven pastasalat curry karry kylling majs ærter pasta salad",
+   "kw": "pastasalat curry karry kylling majs ærter pasta salad",
    "notes": "Pasta, chicken, carrots, corn, peas, curry dressing. Same product as the scannable shop item with barcode 5704177013546 (in data/foods/off-dk.json)."
   },
   {
@@ -2236,7 +2236,7 @@
     ]
    ],
    "icon": "pasta",
-   "kw": "7-eleven 7eleven seven eleven pastasalat pesto pasta salad vegetar",
+   "kw": "pastasalat pesto pasta salad vegetar",
    "notes": "Pasta, green pesto, red pepper, sunflower seeds. Fibre not on the label. Same product as the scannable shop item with barcode 5704177013539 (in data/foods/off-dk.json)."
   },
   {
@@ -2277,7 +2277,7 @@
     ]
    ],
    "icon": "pasta",
-   "kw": "7-eleven 7eleven seven eleven pastasalat protein chili kylling kikærter hummus",
+   "kw": "pastasalat protein chili kylling kikærter hummus",
    "notes": "Pasta, marinated chicken, chickpeas, pickled red onion, chili hummus. Fibre not on the label. Same product as the scannable shop item with barcode 5715775001378 (in data/foods/off-dk.json)."
   },
   {
@@ -2318,7 +2318,7 @@
     ]
    ],
    "icon": "pasta",
-   "kw": "7-eleven 7eleven seven eleven pastasalat penne karry curry kylling soltørrede tomater",
+   "kw": "pastasalat penne karry curry kylling soltørrede tomater",
    "notes": "Penne, curry, chicken, sun-dried tomatoes. OFF name \"Kylling &pasta\". The OFF entry says salt 14.8 g per 100 g (a typo, probably 1.48): salt left empty, filled from the like food. Same product as the scannable shop item with barcode 5704177005497 (in data/foods/off-dk.json)."
   },
   {
@@ -2355,7 +2355,7 @@
     ]
    ],
    "icon": "pasta",
-   "kw": "7-eleven 7eleven seven eleven pastasalat spicy hot shot kylling ærter gulerødder",
+   "kw": "pastasalat spicy hot shot kylling ærter gulerødder",
    "notes": "Spicy pasta salad with chicken, peas, carrots. OFF name \"Spicy Pastasalat\". The OFF entry says fibre 14 g per 100 g, which breaks the energy check (185 vs 160 kcal); probably 1.4 g: fibre left empty, filled from the like food. Same product as the scannable shop item with barcode 5704177013553 (in data/foods/off-dk.json)."
   },
   {
@@ -2400,7 +2400,7 @@
     ]
    ],
    "icon": "pudding",
-   "kw": "7-eleven 7eleven seven eleven chiagrød chia pudding mango kokos coconut vegansk morgenmad",
+   "kw": "chiagrød chia pudding mango kokos coconut vegansk morgenmad",
    "notes": "Coconut/oat base with chia seeds and fruit purée. Same product as the scannable shop item with barcode 5713307000820 (in data/foods/off-dk.json)."
   },
   {
@@ -2445,7 +2445,7 @@
     ]
    ],
    "icon": "cereal",
-   "kw": "7-eleven 7eleven seven eleven overnight oats koldgrød rødgrød peanutbutter skyr granola havregryn morgenmad",
+   "kw": "overnight oats koldgrød rødgrød peanutbutter skyr granola havregryn morgenmad",
    "notes": "Organic cold oats with rødgrød, peanut butter, skyr and granola. OFF name \"Rødgrød & Peanutbutter\". Same product as the scannable shop item with barcode 5704177014710 (in data/foods/off-dk.json)."
   },
   {
@@ -2485,8 +2485,8 @@
     ]
    ],
    "icon": "hotdog",
-   "kw": "7-eleven 7eleven seven eleven fransk hotdog french hot dog grillpølse friland pølse i brød hotdog",
-   "notes": "ESTIMATE built from parts. 7-Eleven sells it as \"Fransk Hotdog\" with a choice of dressing (fransk dressing, hotdog ketchup, chili ketchup, mustard or garlic; Wolt). Friland grillpølse (76 % pork). Check: DTU measured French hotdogs at 494 kcal for 170 g; Circle K's official fransk hotdog m. ristet pølse is 424 kcal for 150 g (15 g dressing). With ketchup instead of dressing subtract ~60 kcal. \"Fransk Hotdog - Stor\" (big sausage) is bigger."
+   "kw": "fransk hotdog french hot dog grillpølse friland pølse i brød hotdog",
+   "notes": "ESTIMATE built from parts (7-Eleven's Wolt shop gives \"102 g\" for both the normal and the big Fransk Hotdog, which cannot be a whole hot dog with sausage and dressing, so it was not used). 7-Eleven sells it as \"Fransk Hotdog\" with a choice of dressing (fransk dressing, hotdog ketchup, chili ketchup, mustard or garlic; Wolt). Friland grillpølse (76 % pork). Check: DTU measured French hotdogs at 494 kcal for 170 g; Circle K's official fransk hotdog m. ristet pølse is 424 kcal for 150 g (15 g dressing). With ketchup instead of dressing subtract ~60 kcal. \"Fransk Hotdog - Stor\" (big sausage) is bigger."
   },
   {
    "id": "7eleven-fransk-hotdog-baconpolse",
@@ -2529,8 +2529,8 @@
     ]
    ],
    "icon": "hotdog",
-   "kw": "7-eleven 7eleven seven eleven fransk hotdog baconsvøbt pølse bacon friland hot dog",
-   "notes": "ESTIMATE built from parts. 7-Eleven sells it as \"Fransk Hotdog\" with a choice of dressing (fransk dressing, hotdog ketchup, chili ketchup, mustard or garlic; Wolt). Friland grillpølse med baconsvøb. Check: DTU measured French hotdogs at 494 kcal for 170 g; Circle K's official fransk hotdog m. ristet pølse is 424 kcal for 150 g (15 g dressing). With ketchup instead of dressing subtract ~60 kcal. \"Fransk Hotdog - Stor\" (big sausage) is bigger."
+   "kw": "fransk hotdog baconsvøbt pølse bacon friland hot dog",
+   "notes": "ESTIMATE built from parts (7-Eleven's Wolt shop gives \"102 g\" for both the normal and the big Fransk Hotdog, which cannot be a whole hot dog with sausage and dressing, so it was not used). 7-Eleven sells it as \"Fransk Hotdog\" with a choice of dressing (fransk dressing, hotdog ketchup, chili ketchup, mustard or garlic; Wolt). Friland grillpølse med baconsvøb. Check: DTU measured French hotdogs at 494 kcal for 170 g; Circle K's official fransk hotdog m. ristet pølse is 424 kcal for 150 g (15 g dressing). With ketchup instead of dressing subtract ~60 kcal. \"Fransk Hotdog - Stor\" (big sausage) is bigger."
   },
   {
    "id": "7eleven-fransk-hotdog-ostepolse",
@@ -2570,8 +2570,8 @@
     ]
    ],
    "icon": "hotdog",
-   "kw": "7-eleven 7eleven seven eleven fransk hotdog ostepølse cheese sausage cheddar chili cheddar friland hot dog",
-   "notes": "ESTIMATE built from parts. 7-Eleven sells it as \"Fransk Hotdog\" with a choice of dressing (fransk dressing, hotdog ketchup, chili ketchup, mustard or garlic; Wolt). Friland ostepølse med cheddar. Check: DTU measured French hotdogs at 494 kcal for 170 g; Circle K's official fransk hotdog m. ristet pølse is 424 kcal for 150 g (15 g dressing). With ketchup instead of dressing subtract ~60 kcal. \"Fransk Hotdog - Stor\" (big sausage) is bigger."
+   "kw": "fransk hotdog ostepølse cheese sausage cheddar chili cheddar friland hot dog",
+   "notes": "ESTIMATE built from parts (7-Eleven's Wolt shop gives \"102 g\" for both the normal and the big Fransk Hotdog, which cannot be a whole hot dog with sausage and dressing, so it was not used). 7-Eleven sells it as \"Fransk Hotdog\" with a choice of dressing (fransk dressing, hotdog ketchup, chili ketchup, mustard or garlic; Wolt). Friland ostepølse med cheddar. Check: DTU measured French hotdogs at 494 kcal for 170 g; Circle K's official fransk hotdog m. ristet pølse is 424 kcal for 150 g (15 g dressing). With ketchup instead of dressing subtract ~60 kcal. \"Fransk Hotdog - Stor\" (big sausage) is bigger."
   },
   {
    "id": "7eleven-kanelsnegl",
@@ -2607,7 +2607,7 @@
     ]
    ],
    "icon": "danish",
-   "kw": "7-eleven 7eleven seven eleven kanelsnegl cinnamon roll snegl wienerbrød glasur",
+   "kw": "kanelsnegl cinnamon roll snegl wienerbrød glasur",
    "notes": "ESTIMATE: Danish food database average per 100 g with 7-Eleven's own portion weight. Circle K's official kanelsnegl m. glasur: 127 g = 525 kcal (413 kcal/100 g), close to Frida's 412."
   },
   {
@@ -2644,7 +2644,7 @@
     ]
    ],
    "icon": "danish",
-   "kw": "7-eleven 7eleven seven eleven tebirkes birkes poppy seed pastry wienerbrød",
+   "kw": "tebirkes birkes poppy seed pastry wienerbrød",
    "notes": "ESTIMATE: Danish food database average per 100 g with 7-Eleven's own portion weight. Circle K's official tebirkes: 90 g = 359 kcal (399 kcal/100 g; Frida 434)."
   },
   {
@@ -2681,7 +2681,7 @@
     ]
    ],
    "icon": "danish",
-   "kw": "7-eleven 7eleven seven eleven spandauer wienerbrød creme custard danish pastry",
+   "kw": "spandauer wienerbrød creme custard danish pastry",
    "notes": "ESTIMATE: Danish food database average per 100 g with 7-Eleven's own portion weight. "
   },
   {
@@ -2718,7 +2718,7 @@
     ]
    ],
    "icon": "cookie",
-   "kw": "7-eleven 7eleven seven eleven cookie chocolate chip mælkechokolade småkage",
+   "kw": "cookie chocolate chip mælkechokolade småkage",
    "notes": "ESTIMATE: Danish food database average per 100 g with 7-Eleven's own portion weight. "
   }
  ]

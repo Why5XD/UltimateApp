@@ -387,7 +387,6 @@
  "Doubles": "دونفره",
  "Drinks": "نوشیدنی‌ها",
  "Dumbbell": "دمبل",
- "Each capsule you tick off is added to the day's Vitamins & minerals on Food.": "هر کپسولی که تیک بزنید، به «ویتامین‌ها و مواد معدنی» همان روز در بخش «غذا» اضافه می‌شود.",
  "Earned": "به‌دست‌آمده",
  "Easy": "آرام",
  "Easy jog": "دویدن آرام",
@@ -1499,5 +1498,18 @@
  "{brand} · wraps": "{brand} · رپ",
  "Peruvian food": "غذای پرویی",
  "Looking for the camera with the flashlight…": "در حال پیدا کردن دوربینی که چراغ‌قوه دارد…",
- "What the phone said (take a screenshot of this if the flashlight still does not work):": "پاسخ گوشی (اگر چراغ‌قوه باز هم روشن نشد، از این قسمت اسکرین‌شات بگیرید):"
+ "What the phone said (take a screenshot of this if the flashlight still does not work):": "پاسخ گوشی (اگر چراغ‌قوه باز هم روشن نشد، از این قسمت اسکرین‌شات بگیرید):",
+ "Another multivitamin": "مولتی‌ویتامین دیگر",
+ "Choose from {n} sold in Denmark…": "انتخاب از بین {n} محصول موجود در دانمارک…",
+ "Multivitamin": "مولتی‌ویتامین",
+ "Nothing found. Scan the barcode, or add it below under \"Add your own\".": "چیزی پیدا نشد. بارکد را اسکن کنید، یا آن را پایین‌تر در «افزودن مورد دلخواه» اضافه کنید.",
+ "Search supplements": "جستجوی مکمل‌ها",
+ "Search: name or brand, e.g. D-vitamin, Magnesium": "جستجو: نام یا برند، مثلاً ویتامین D، منیزیم",
+ "Show all {n} supplements": "نمایش همه‌ی {n} مکمل",
+ "That barcode is a food ({name}), not a supplement. Scan it from Add food on the Food screen.": "این بارکد مال یک خوراکی است ({name})، نه مکمل. آن را از «افزودن غذا» در صفحه‌ی غذا اسکن کنید.",
+ "This supplement is not in the list yet. Add it below under \"Add your own\".": "این مکمل هنوز در فهرست نیست. آن را پایین‌تر در «افزودن مورد دلخواه» اضافه کنید.",
+ "Your Vitamins are now {name} ✓": "ویتامین شما حالا {name} است ✓",
+ "{name} added to Water & supplements ✓": "{name} به «آب و مکمل‌ها» اضافه شد ✓",
+ "{name} is a supplement. Add it to Water & supplements? Every one you tick off counts in the day's Vitamins & minerals.": "{name} یک مکمل است. به «آب و مکمل‌ها» اضافه شود؟ هر بار که تیکش بزنید، در «ویتامین‌ها و مواد معدنی» آن روز حساب می‌شود.",
+ "📷 Scan the barcode": "📷 اسکن بارکد"
 }

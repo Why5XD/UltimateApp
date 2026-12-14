@@ -96,13 +96,13 @@ export function popup(title, lines, btn = t('Done'), icon = '') {
   });
 }
 
-export function confirmBox(text, yes = t('Delete')) {
+export function confirmBox(text, yes = t('Delete'), cls = 'danger') {
   return new Promise(res => {
     const close = sheet(t('Confirm'), (b, c) => { // closing with ✕ or Back counts as Cancel
       b.append(h('p', { class: 'lead' }, text),
         h('div', { class: 'row gap' },
           h('button', { class: 'btn', onclick: () => { res(false); c(); } }, t('Cancel')),
-          h('button', { class: 'btn danger', onclick: () => { res(true); c(); } }, yes)));
+          h('button', { class: 'btn ' + cls, onclick: () => { res(true); c(); } }, yes)));
     }, { onClose: () => res(false) });
   });
 }

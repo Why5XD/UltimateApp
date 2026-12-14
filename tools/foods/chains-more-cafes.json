@@ -6,19 +6,24 @@
    "count": 47
   },
   "Starbucks": {
-   "in_denmark": "Starbucks coffee houses in Denmark (licensed operator Berjaya Food since 2024, before Salling Group: https://www.worldcoffeeportal.com/news/malaysias-berjaya-food-to-open-licensed-starbucks-stores-in-three-nordic-markets/); Danish menu with these items on Wolt, Starbucks Salling Aalborg: https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling (seen 14 Dec 2026).",
-   "nutrition_source": "No Danish table: starbucks.dk did not answer (connection reset). Used Starbucks Norway's official PDFs from starbucks.no/nutrition: the core beverage book 2026 (every drink by size and milk: kcal, fat, saturates, carbs, sugar, fibre, protein, salt) and the food/pastry table (2026-11). Bakery items only where the Danish menu has the same product AND the Swedish and Norwegian tables agree exactly (shared Nordic product). Danish sandwiches and Danish pastries (kardemommesnurre, honninghjerte, norske klejner) are local and have no published numbers, so they were left out.",
-   "count": 26
+   "in_denmark": "Starbucks coffee houses in Denmark, e.g. in Salling department stores and Fisketorvet. Salling Group publishes the Danish Starbucks allergen guides that list every item used here: food https://viewer.ipaper.io/salling-group/salling/starbucks/ and drinks https://viewer.ipaper.io/salling-group/salling/starbucks-drikke/ (\"Holiday FY27\"), seen 14 Dec 2026; Danish menu also on Wolt: https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling. (A 2024 trade article, https://www.worldcoffeeportal.com/news/malaysias-berjaya-food-to-open-licensed-starbucks-stores-in-three-nordic-markets/, names Berjaya Food as a new licensed operator in Denmark.)",
+   "nutrition_source": "No Danish table: starbucks.dk did not answer (connection reset). Used Starbucks Norway's official PDFs from starbucks.no/nutrition: the core beverage book 2026 (every drink by size and milk: kcal, fat, saturates, carbs, sugar, fibre, protein, salt) and the food/pastry table (2026-11). Bakery items only where the Danish menu has the same product AND the Swedish and Norwegian tables agree exactly (shared Nordic product). Danish sandwiches and Danish pastries (kardemommesnurre, skovbærsnurre, honninghjerte, norske klejner) are local and have no published numbers, so they were left out. Drinks: Grande with semi-skimmed milk, only drinks listed in the Danish allergen guide.",
+   "count": 34
+  },
+  "Emmerys": {
+   "in_denmark": "Danish organic bakery and coffee chain; shop finder https://emmerys.dk/find-din-emmerys/ (seen 14 Dec 2026).",
+   "nutrition_source": "Emmerys' own Danish 'Produktoversigt - for oplysninger om allergener' PDF (dated 08-04-2026, linked from the FAQ on emmerys.dk): per 100 g energy (kJ), protein, carbohydrate, fat, fibre and salt. No sugar, no saturated fat and no piece weights, so items are per 100 g (sugar and saturated fat are left empty for the app to borrow from the like food). Left out: Easter/seasonal items (påskebolle, påskekage, påskemuffin, påskeæg, svensk cremebolle, rabarbersnitte), the sandwich bun (it repeats the rugsigtebrød row), duplicate sliced loaves, 6 items whose printed energy is 14-20 % below what their own protein/carbs/fat give, so it is unclear which number is wrong (tebolle 232 vs 291 kcal, tebolle med rosiner 239 vs 295, pølsehorn 233 vs 271, kanelbrud 290 vs 338, kanelstang 314 vs 354, kardemomme-snurre 293 vs 342), and 3 cakes whose printed numbers fail the energy check (Gateau Marcel: 1710 kJ but 5.1 g protein, 11.4 g carbs, 28.7 g fat = 328 kcal vs 409 kcal; Tropisk kage: 6.6 g carbs, 241 vs 281 kcal; Emmerys kage: 3.0 g carbs, 218 vs 321 kcal; the carbohydrate column looks wrong).",
+   "count": 37
   }
  },
  "rejected": [
   {
    "chain": "Espresso House",
-   "why": "Has many Danish shops and says all nutrition is on its menu pages, but the numbers are only loaded by the app/website's internal data service after the page opens (the public product pages, e.g. https://dk.espressohouse.com/menu/mad/focaccia-kylling-and-mozzarella, contain no numbers, and the English pages say nutrition is 'only available in Danish'). Reading that service would mean calling a hidden API, so nothing was taken. Product list (sitemap, 14 Dec 2026): focaccias, bagels, toasties, sourdough rolls, Caesar salad, croissants, skyr, buns, cookies, muffins, frapinos, smoothies; a person can copy the numbers from the app."
+   "why": "Has many Danish shops (dk.espressohouse.com). Its product pages have a section for ingredients, allergens and nutrition, but the numbers are only loaded by the app/website's internal data service after the page opens (the public product pages, e.g. https://dk.espressohouse.com/menu/bagvark/kanelsnurre, show an empty 'Hvad det indeholder' section without numbers). Reading that service would mean calling a hidden API, so nothing was taken. Product list (sitemap, 14 Dec 2026): focaccias, bagels, toasties, sourdough rolls, Caesar salad, croissants, skyr, buns, cookies, muffins, frapinos, smoothies. Worth a manual look later (by a person, in the app or shop)."
   },
   {
    "chain": "Joe & The Juice",
-   "why": "joejuice.com's robots.txt forbids automated access without written permission, so the site was not read. No full nutrition table found anywhere: UK menus show kcal only (e.g. HS1 St Pancras menu PDF https://prod.highspeed1.co.uk/media/4aepn3sv/joe-the-juice-st-pancras-menu.pdf: Tunacado 340 kcal without bread?, Joe's Club 430 kcal; Deliveroo UK listings: Tunacado sandwich 506 kcal, Joe's Club 529, Avocado 542, Serrano 535, Steak 524, Trust Your Gut shake 310, Muscle Up 327, The Nutty 527, Acai bowl 543, Power bowl 376 - seen only in search-result text). Macros only exist in user-made databases (FatSecret, fddb), so items would be kcal-only; rejected under the owner's 'not only kcal' rule."
+   "why": "joejuice.com's robots.txt forbids automated access without written permission, so the site was not read. No full nutrition table found anywhere: UK menus show kcal only (a station menu PDF on prod.highspeed1.co.uk for St Pancras: Tunacado 340 kcal, Joe's Club 430 kcal; Deliveroo UK listings seen only in search-result text: Tunacado 506, Joe's Club 529, Avocado 542, Serrano 535, Steak 524, Trust Your Gut 310, Muscle Up 327, The Nutty 527, Acai bowl 543 kcal; the two sources disagree). Macros only exist in user-made databases (FatSecret, fddb), so items would be kcal-only; rejected under the owner's 'not only kcal' rule."
   },
   {
    "chain": "IKEA restaurant & bistro",
@@ -27,10 +32,6 @@
   {
    "chain": "Ole & Steen (UK)",
    "why": "Same company as Lagkagehuset. The UK allergen PDF (https://cdn.sanity.io/files/of2lz0sx/production/3935a011aaabad52a4ff7128304a65f4067a0ca4.pdf, v22 17.11.2026) gives kcal per serving only; the Danish Lagkagehuset labels used here are complete, so the UK file was not needed."
-  },
-  {
-   "chain": "Emmerys",
-   "why": "No nutrition published on its site or anywhere readable (searched 14 Dec 2026)."
   },
   {
    "chain": "Baresso",
@@ -54,7 +55,7 @@
   },
   {
    "chain": "Starbucks (Danish sandwiches, croissants, local pastries)",
-   "why": "Danish Starbucks sandwiches ('hjemmelavet' focaccia/ciabatta/rugbrød sandwiches, croissant med skinke og ost, croissant roll med æg og bacon), croissants and Danish pastries are local products; the Swedish and Norwegian tables differ for these (e.g. croissant 70 g/251 kcal in Sweden vs 80 g/338 kcal in Norway), so no country's numbers can be assumed for Denmark. Frappuccino 'White Mocha' is not in the Norwegian book (only a coffee-free White Chocolate Cream), so it was left out."
+   "why": "Danish Starbucks sandwiches ('hjemmelavet' focaccia/ciabatta/rugbrød sandwiches, croissant med skinke og ost, croissant roll med æg og bacon), croissants and Danish pastries are local products; the Swedish and Norwegian tables differ for these (e.g. croissant 70 g / 250.6 kcal in Sweden vs 80 g / 338 kcal in Norway), so no country's numbers can be assumed for Denmark. White Mocha Frappuccino (Wolt) and the new Refreshas in the Danish guide (Very Berry Hibiscus, Orange & Mango, Mango Dragonfruit, Dragon Coconut) and the Caramel/Vanilla Protein drinks are not in the Norwegian book, so they were left out; holiday drinks (gingerbread, toffee nut, peppermint, eggnog, butterscotch) are seasonal. Of the other cakes in the Danish guide, carrot cake is only in the Norwegian table (Gulrotkake), and chocolate fudge cake, apple pie, chocolate chunk cookie and the gluten-free raspberry brownie are in neither (the Nordic 'Brownie' is a different product), so they were left out."
   }
  ],
  "items": [
@@ -400,7 +401,7 @@
    ],
    "icon": "danish",
    "kw": "lagkagehuset ole steen bageri bakery kanelsnurre kanel snurre cinnamon swirl twist bun bløddej",
-   "notes": "Description on lagkagehuset.dk: En blød snurre flettet med kanelremonce og pyntet med perlesukker.  t t"
+   "notes": "Description on lagkagehuset.dk: En blød snurre flettet med kanelremonce og pyntet med perlesukker."
   },
   {
    "id": "lagkagehuset-kardemommesnurre",
@@ -555,8 +556,8 @@
     ]
    ],
    "icon": "cake",
-   "kw": "lagkagehuset ole steen bageri bakery berliner bismarck doughnut donut hindbær raspberry jam",
-   "notes": "Description on lagkagehuset.dk: Julebolle med kardemomme, hindbærmarmelade og stødt melis."
+   "kw": "lagkagehuset ole steen bageri bakery berliner bismarck doughnut donut hindbær raspberry jam julebolle",
+   "notes": "The product page calls it a Christmas bun (julebolle) with cardamom right now, so it may be seasonal. Description on lagkagehuset.dk: Julebolle med kardemomme, hindbærmarmelade og stødt melis."
   },
   {
    "id": "lagkagehuset-grov-surdejsbolle",
@@ -1044,7 +1045,7 @@
    ],
    "icon": "sandwich",
    "kw": "lagkagehuset ole steen bageri bakery kylling chilimayo sandwich chicken chili mayo",
-   "notes": "Description on lagkagehuset.dk: Kyllingefilet, chilimayo, pesto, tørrede tranebær og salat i lyst sandwichbrød.  Kyllingen er velfærdsmærket"
+   "notes": "Description on lagkagehuset.dk: Kyllingefilet, chilimayo, pesto, tørrede tranebær og salat i lyst sandwichbrød. Kyllingen er velfærdsmærket"
   },
   {
    "id": "lagkagehuset-kylling-karry-sandwich",
@@ -1084,7 +1085,7 @@
    ],
    "icon": "sandwich",
    "kw": "lagkagehuset ole steen bageri bakery kylling karry sandwich chicken curry focaccia",
-   "notes": "Description on lagkagehuset.dk: Kylling, salat, soltørrede tomater og karrymayo i luftigt, groft focaccia.  Vi bruger 2-hjertet dansk velfærdskylling."
+   "notes": "Description on lagkagehuset.dk: Kylling, salat, soltørrede tomater og karrymayo i luftigt, groft focaccia. Vi bruger 2-hjertet dansk velfærdskylling."
   },
   {
    "id": "lagkagehuset-club-sandwich",
@@ -1120,7 +1121,7 @@
    ],
    "icon": "sandwich",
    "kw": "lagkagehuset ole steen bageri bakery club sandwich kylling bacon chicken",
-   "notes": "Description on lagkagehuset.dk: Kylling, bacon, tomater, salat og karrydressing i luftigt focaccia.  Vi bruger 2-hjertet dansk velfærdskylling."
+   "notes": "Description on lagkagehuset.dk: Kylling, bacon, tomater, salat og karrydressing i luftigt focaccia. Vi bruger 2-hjertet dansk velfærdskylling."
   },
   {
    "id": "lagkagehuset-tunsandwich",
@@ -1840,7 +1841,7 @@
    ],
    "icon": "smoothie",
    "kw": "lagkagehuset ole steen bageri bakery smoothie jordbær banan æble strawberry banana",
-   "notes": "Made for Lagkagehuset by Frankly juice; label per 100 ml, 1 ml counted as 1 g. Description on lagkagehuset.dk: Økologisk smoothie med saftige æbler, søde jordbær og banan. 330 ml.  Pantgebyr tillægges ved betaling."
+   "notes": "Made for Lagkagehuset by Frankly juice; label per 100 ml, 1 ml counted as 1 g. Description on lagkagehuset.dk: Økologisk smoothie med saftige æbler, søde jordbær og banan. 330 ml. Pantgebyr tillægges ved betaling."
   },
   {
    "id": "starbucks-blueberry-muffin",
@@ -1867,9 +1868,10 @@
     "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-11/N%C3%A6ringsinnhold%20mat%20og%20pastries_SBUX_NO%20til%20hjemmeside_v3_0.pdf",
     "https://www.starbucks.no/sites/starbucks-no-pwa/files/2025-09/N%C3%A6ringsinnhold%20mat%20og%20pastries_SBUX_SE%20til%20hjemmeside.pdf",
     "https://www.starbucks.no/nutrition",
+    "https://viewer.ipaper.io/salling-group/salling/starbucks/",
     "https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling"
    ],
-   "evidence": "Starbucks Norway \"NÆRINGSINNHOLD PER SERVERINGSSTØRRELSE STARBUCKS NORGE\" (PDF linked on starbucks.no/nutrition, file dated 2026-11), row \"Blueberry Muffin\": 115 g, 435 kcal, fat 21.6, sat. 3.2, carbs 52.7, sugar 22.2, fibre 1.5, protein 6.7, salt 0.77; the Starbucks Sweden table (same site, 2025-09) has the identical row. Item on the Danish Starbucks menu (Wolt, Starbucks Salling Aalborg), seen 14 Dec 2026.",
+   "evidence": "Starbucks Norway \"NÆRINGSINNHOLD PER SERVERINGSSTØRRELSE STARBUCKS NORGE\" (PDF linked on starbucks.no/nutrition, file dated 2026-11), row \"Blueberry Muffin\": 115 g, 435 kcal, fat 21.6, sat. 3.2, carbs 52.7, sugar 22.2, fibre 1.5, protein 6.7, salt 0.77; the Starbucks Sweden table (same site, 2025-09) has the identical row. Item listed in the Danish Starbucks allergen guide for food (Salling Group ipaper, section Kager/Cookies/Muffins) and on Wolt (Starbucks Salling Aalborg), seen 14 Dec 2026.",
    "like": [
     [
      281,
@@ -1905,9 +1907,10 @@
     "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-11/N%C3%A6ringsinnhold%20mat%20og%20pastries_SBUX_NO%20til%20hjemmeside_v3_0.pdf",
     "https://www.starbucks.no/sites/starbucks-no-pwa/files/2025-09/N%C3%A6ringsinnhold%20mat%20og%20pastries_SBUX_SE%20til%20hjemmeside.pdf",
     "https://www.starbucks.no/nutrition",
+    "https://viewer.ipaper.io/salling-group/salling/starbucks/",
     "https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling"
    ],
-   "evidence": "Starbucks Norway \"NÆRINGSINNHOLD PER SERVERINGSSTØRRELSE STARBUCKS NORGE\" (PDF linked on starbucks.no/nutrition, file dated 2026-11), row \"Triple Chocolate Muffin\": 115 g, 509 kcal, fat 29.4, sat. 5.1, carbs 53.0, sugar 29.6, fibre 0.0, protein 6.6, salt 0.94; the Starbucks Sweden table (same site, 2025-09) has the identical row. Item on the Danish Starbucks menu (Wolt, Starbucks Salling Aalborg), seen 14 Dec 2026.",
+   "evidence": "Starbucks Norway \"NÆRINGSINNHOLD PER SERVERINGSSTØRRELSE STARBUCKS NORGE\" (PDF linked on starbucks.no/nutrition, file dated 2026-11), row \"Triple Chocolate Muffin\": 115 g, 509 kcal, fat 29.4, sat. 5.1, carbs 53.0, sugar 29.6, fibre 0.0, protein 6.6, salt 0.94; the Starbucks Sweden table (same site, 2025-09) has the identical row. Item listed in the Danish Starbucks allergen guide for food (Salling Group ipaper, section Kager/Cookies/Muffins) and on Wolt (Starbucks Salling Aalborg), seen 14 Dec 2026.",
    "like": [
     [
      276,
@@ -1943,9 +1946,10 @@
     "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-11/N%C3%A6ringsinnhold%20mat%20og%20pastries_SBUX_NO%20til%20hjemmeside_v3_0.pdf",
     "https://www.starbucks.no/sites/starbucks-no-pwa/files/2025-09/N%C3%A6ringsinnhold%20mat%20og%20pastries_SBUX_SE%20til%20hjemmeside.pdf",
     "https://www.starbucks.no/nutrition",
+    "https://viewer.ipaper.io/salling-group/salling/starbucks/",
     "https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling"
    ],
-   "evidence": "Starbucks Norway \"NÆRINGSINNHOLD PER SERVERINGSSTØRRELSE STARBUCKS NORGE\" (PDF linked on starbucks.no/nutrition, file dated 2026-11), row \"Triple Chocolate Cookie\": 72 g, 347 kcal, fat 17.4, sat. 9.1, carbs 42.9, sugar 30.5, fibre 1.7, protein 3.6, salt 0.47; the Starbucks Sweden table (same site, 2025-09) has the identical row. Item on the Danish Starbucks menu (Wolt, Starbucks Salling Aalborg), seen 14 Dec 2026.",
+   "evidence": "Starbucks Norway \"NÆRINGSINNHOLD PER SERVERINGSSTØRRELSE STARBUCKS NORGE\" (PDF linked on starbucks.no/nutrition, file dated 2026-11), row \"Triple Chocolate Cookie\": 72 g, 347 kcal, fat 17.4, sat. 9.1, carbs 42.9, sugar 30.5, fibre 1.7, protein 3.6, salt 0.47; the Starbucks Sweden table (same site, 2025-09) has the identical row. Item listed in the Danish Starbucks allergen guide for food (Salling Group ipaper, section Kager/Cookies/Muffins) and on Wolt (Starbucks Salling Aalborg), seen 14 Dec 2026.",
    "like": [
     [
      1574,
@@ -1981,9 +1985,10 @@
     "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-11/N%C3%A6ringsinnhold%20mat%20og%20pastries_SBUX_NO%20til%20hjemmeside_v3_0.pdf",
     "https://www.starbucks.no/sites/starbucks-no-pwa/files/2025-09/N%C3%A6ringsinnhold%20mat%20og%20pastries_SBUX_SE%20til%20hjemmeside.pdf",
     "https://www.starbucks.no/nutrition",
+    "https://viewer.ipaper.io/salling-group/salling/starbucks/",
     "https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling"
    ],
-   "evidence": "Starbucks Norway \"NÆRINGSINNHOLD PER SERVERINGSSTØRRELSE STARBUCKS NORGE\" (PDF linked on starbucks.no/nutrition, file dated 2026-11), row \"Strawberry Cheesecake\": 157 g, 397 kcal, fat 23.6, sat. 12.6, carbs 39.3, sugar 29.7, fibre 0.8, protein 6.8, salt 0.55; the Starbucks Sweden table (same site, 2025-09) has the identical row. Item on the Danish Starbucks menu (Wolt, Starbucks Salling Aalborg), seen 14 Dec 2026.",
+   "evidence": "Starbucks Norway \"NÆRINGSINNHOLD PER SERVERINGSSTØRRELSE STARBUCKS NORGE\" (PDF linked on starbucks.no/nutrition, file dated 2026-11), row \"Strawberry Cheesecake\": 157 g, 397 kcal, fat 23.6, sat. 12.6, carbs 39.3, sugar 29.7, fibre 0.8, protein 6.8, salt 0.55; the Starbucks Sweden table (same site, 2025-09) has the identical row. Item listed in the Danish Starbucks allergen guide for food (Salling Group ipaper, section Kager/Cookies/Muffins) and on Wolt (Starbucks Salling Aalborg), seen 14 Dec 2026.",
    "like": [
     [
      830,
@@ -2023,9 +2028,10 @@
     "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-11/N%C3%A6ringsinnhold%20mat%20og%20pastries_SBUX_NO%20til%20hjemmeside_v3_0.pdf",
     "https://www.starbucks.no/sites/starbucks-no-pwa/files/2025-09/N%C3%A6ringsinnhold%20mat%20og%20pastries_SBUX_SE%20til%20hjemmeside.pdf",
     "https://www.starbucks.no/nutrition",
+    "https://viewer.ipaper.io/salling-group/salling/starbucks/",
     "https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling"
    ],
-   "evidence": "Starbucks Norway \"NÆRINGSINNHOLD PER SERVERINGSSTØRRELSE STARBUCKS NORGE\" (PDF linked on starbucks.no/nutrition, file dated 2026-11), row \"Lemon Loaf Cake\": 90 g, 354 kcal, fat 17.9, sat. 4.2, carbs 42.5, sugar 21.9, fibre 0.6, protein 5.2, salt 0.94; the Starbucks Sweden table (same site, 2025-09) has the identical row. Item on the Danish Starbucks menu (Wolt, Starbucks Salling Aalborg), seen 14 Dec 2026.",
+   "evidence": "Starbucks Norway \"NÆRINGSINNHOLD PER SERVERINGSSTØRRELSE STARBUCKS NORGE\" (PDF linked on starbucks.no/nutrition, file dated 2026-11), row \"Lemon Loaf Cake\": 90 g, 354 kcal, fat 17.9, sat. 4.2, carbs 42.5, sugar 21.9, fibre 0.6, protein 5.2, salt 0.94; the Starbucks Sweden table (same site, 2025-09) has the identical row. Item listed in the Danish Starbucks allergen guide for food (Salling Group ipaper, section Kager/Cookies/Muffins) and on Wolt (Starbucks Salling Aalborg), seen 14 Dec 2026.",
    "like": [
     [
      259,
@@ -2061,9 +2067,10 @@
     "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-11/N%C3%A6ringsinnhold%20mat%20og%20pastries_SBUX_NO%20til%20hjemmeside_v3_0.pdf",
     "https://www.starbucks.no/sites/starbucks-no-pwa/files/2025-09/N%C3%A6ringsinnhold%20mat%20og%20pastries_SBUX_SE%20til%20hjemmeside.pdf",
     "https://www.starbucks.no/nutrition",
+    "https://viewer.ipaper.io/salling-group/salling/starbucks/",
     "https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling"
    ],
-   "evidence": "Starbucks Norway \"NÆRINGSINNHOLD PER SERVERINGSSTØRRELSE STARBUCKS NORGE\" (PDF linked on starbucks.no/nutrition, file dated 2026-11), row \"Cinnamon Roll\": 100 g, 386 kcal, fat 15.8, sat. 9.5, carbs 53.6, sugar 22.3, fibre 2.1, protein 6.2, salt 0.5; the Starbucks Sweden table (same site, 2025-09) has the identical row. Item on the Danish Starbucks menu (Wolt, Starbucks Salling Aalborg), seen 14 Dec 2026.",
+   "evidence": "Starbucks Norway \"NÆRINGSINNHOLD PER SERVERINGSSTØRRELSE STARBUCKS NORGE\" (PDF linked on starbucks.no/nutrition, file dated 2026-11), row \"Cinnamon Roll\": 100 g, 386 kcal, fat 15.8, sat. 9.5, carbs 53.6, sugar 22.3, fibre 2.1, protein 6.2, salt 0.5; the Starbucks Sweden table (same site, 2025-09) has the identical row. Item listed in the Danish Starbucks allergen guide for food (Salling Group ipaper, section Kager/Cookies/Muffins) and on Wolt (Starbucks Salling Aalborg), seen 14 Dec 2026.",
    "like": [
     [
      279,
@@ -2098,9 +2105,9 @@
    "sources": [
     "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-08/Beverage%20Nutritional%20and%20Allergens%20core%202026.pdf",
     "https://www.starbucks.no/nutrition",
-    "https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling"
+    "https://viewer.ipaper.io/salling-group/salling/starbucks-drikke/"
    ],
-   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Caramel Frappuccino® - semi skimmed milk\", size Grande: 346 kcal, fat 15.8, sat. 11, carbs 45.6, sugar 43.9, fibre 0.2, protein 5.0, salt 0.6. Drink listed on the Danish Starbucks menu (Wolt, Starbucks Salling Aalborg), seen 14 Dec 2026.",
+   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Caramel Frappuccino® - semi skimmed milk (p. 40)\", size Grande: 346 kcal, fat 15.8, sat. 11, carbs 45.6, sugar 43.9, fibre 0.2, protein 5.0, salt 0.6. Drink listed in the Danish Starbucks allergen guide for drinks (\"Holiday FY27 Allergeninformation for drikkevarer\", Salling Group ipaper), seen 14 Dec 2026.",
    "like": [
     [
      1683,
@@ -2135,9 +2142,9 @@
    "sources": [
     "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-08/Beverage%20Nutritional%20and%20Allergens%20core%202026.pdf",
     "https://www.starbucks.no/nutrition",
-    "https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling"
+    "https://viewer.ipaper.io/salling-group/salling/starbucks-drikke/"
    ],
-   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Mocha Frappuccino® - semi skimmed milk\", size Grande: 314 kcal, fat 14.6, sat. 10.2, carbs 39.1, sugar 37.7, fibre 1.3, protein 5.5, salt 0.53. Drink listed on the Danish Starbucks menu (Wolt, Starbucks Salling Aalborg), seen 14 Dec 2026.",
+   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Mocha Frappuccino® - semi skimmed milk (p. 44)\", size Grande: 314 kcal, fat 14.6, sat. 10.2, carbs 39.1, sugar 37.7, fibre 1.3, protein 5.5, salt 0.53. Drink listed in the Danish Starbucks allergen guide for drinks (\"Holiday FY27 Allergeninformation for drikkevarer\", Salling Group ipaper), seen 14 Dec 2026.",
    "like": [
     [
      1683,
@@ -2172,9 +2179,9 @@
    "sources": [
     "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-08/Beverage%20Nutritional%20and%20Allergens%20core%202026.pdf",
     "https://www.starbucks.no/nutrition",
-    "https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling"
+    "https://viewer.ipaper.io/salling-group/salling/starbucks-drikke/"
    ],
-   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Coffee Frappuccino® - semi skimmed milk\", size Grande: 283 kcal, fat 14, sat. 9.9, carbs 34.1, sugar 33, fibre 0.2, protein 4.9, salt 0.55. Drink listed on the Danish Starbucks menu (Wolt, Starbucks Salling Aalborg), seen 14 Dec 2026.",
+   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Coffee Frappuccino® - semi skimmed milk (p. 37)\", size Grande: 283 kcal, fat 14, sat. 9.9, carbs 34.1, sugar 33, fibre 0.2, protein 4.9, salt 0.55. Drink listed in the Danish Starbucks allergen guide for drinks (\"Holiday FY27 Allergeninformation for drikkevarer\", Salling Group ipaper), seen 14 Dec 2026.",
    "like": [
     [
      1683,
@@ -2209,9 +2216,9 @@
    "sources": [
     "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-08/Beverage%20Nutritional%20and%20Allergens%20core%202026.pdf",
     "https://www.starbucks.no/nutrition",
-    "https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling"
+    "https://viewer.ipaper.io/salling-group/salling/starbucks-drikke/"
    ],
-   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Caramel Cream Frappuccino® - semi skimmed milk\", size Grande: 336 kcal, fat 16.3, sat. 11.4, carbs 41.5, sugar 40.3, fibre 0.0, protein 5.8, salt 0.61. Drink listed on the Danish Starbucks menu (Wolt, Starbucks Salling Aalborg), seen 14 Dec 2026.",
+   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Caramel Cream Frappuccino® - semi skimmed milk (p. 56)\", size Grande: 336 kcal, fat 16.3, sat. 11.4, carbs 41.5, sugar 40.3, fibre 0.0, protein 5.8, salt 0.61. Drink listed in the Danish Starbucks allergen guide for drinks (\"Holiday FY27 Allergeninformation for drikkevarer\", Salling Group ipaper), seen 14 Dec 2026.",
    "like": [
     [
      1683,
@@ -2246,9 +2253,9 @@
    "sources": [
     "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-08/Beverage%20Nutritional%20and%20Allergens%20core%202026.pdf",
     "https://www.starbucks.no/nutrition",
-    "https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling"
+    "https://viewer.ipaper.io/salling-group/salling/starbucks-drikke/"
    ],
-   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Chocolate Cream Frappuccino® - semi skimmed milk\", size Grande: 322 kcal, fat 15.4, sat. 10.8, carbs 38.3, sugar 37.1, fibre 1.5, protein 6.8, salt 0.57. Drink listed on the Danish Starbucks menu (Wolt, Starbucks Salling Aalborg), seen 14 Dec 2026.",
+   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Chocolate Cream Frappuccino® - semi skimmed milk (p. 51)\", size Grande: 322 kcal, fat 15.4, sat. 10.8, carbs 38.3, sugar 37.1, fibre 1.5, protein 6.8, salt 0.57. Drink listed in the Danish Starbucks allergen guide for drinks (\"Holiday FY27 Allergeninformation for drikkevarer\", Salling Group ipaper), seen 14 Dec 2026.",
    "like": [
     [
      1683,
@@ -2283,9 +2290,9 @@
    "sources": [
     "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-08/Beverage%20Nutritional%20and%20Allergens%20core%202026.pdf",
     "https://www.starbucks.no/nutrition",
-    "https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling"
+    "https://viewer.ipaper.io/salling-group/salling/starbucks-drikke/"
    ],
-   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Strawberries & Cream Frappuccino® - semi skimmed milk\", size Grande: 310 kcal, fat 14.4, sat. 10.2, carbs 39.2, sugar 37.8, fibre 0.3, protein 5.6, salt 0.54. Drink listed on the Danish Starbucks menu (Wolt, Starbucks Salling Aalborg), seen 14 Dec 2026.",
+   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Strawberries & Cream Frappuccino® - semi skimmed milk (p. 60)\", size Grande: 310 kcal, fat 14.4, sat. 10.2, carbs 39.2, sugar 37.8, fibre 0.3, protein 5.6, salt 0.54. Drink listed in the Danish Starbucks allergen guide for drinks (\"Holiday FY27 Allergeninformation for drikkevarer\", Salling Group ipaper), seen 14 Dec 2026.",
    "like": [
     [
      1683,
@@ -2320,9 +2327,9 @@
    "sources": [
     "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-08/Beverage%20Nutritional%20and%20Allergens%20core%202026.pdf",
     "https://www.starbucks.no/nutrition",
-    "https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling"
+    "https://viewer.ipaper.io/salling-group/salling/starbucks-drikke/"
    ],
-   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Caramel Macchiato - semi skimmed milk\", size Grande: 214 kcal, fat 6.0, sat. 3.8, carbs 28.9, sugar 27.6, fibre 0.3, protein 10.9, salt 0.35. Drink listed on the Danish Starbucks menu (Wolt, Starbucks Salling Aalborg), seen 14 Dec 2026.",
+   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Caramel Macchiato - semi skimmed milk (p. 7)\", size Grande: 214 kcal, fat 6.0, sat. 3.8, carbs 28.9, sugar 27.6, fibre 0.3, protein 10.9, salt 0.35. Drink listed in the Danish Starbucks allergen guide for drinks (\"Holiday FY27 Allergeninformation for drikkevarer\", Salling Group ipaper), seen 14 Dec 2026.",
    "like": [
     [
      33,
@@ -2361,9 +2368,9 @@
    "sources": [
     "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-08/Beverage%20Nutritional%20and%20Allergens%20core%202026.pdf",
     "https://www.starbucks.no/nutrition",
-    "https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling"
+    "https://viewer.ipaper.io/salling-group/salling/starbucks-drikke/"
    ],
-   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Iced Caramel Macchiato - semi skimmed milk\", size Grande: 201 kcal, fat 5.6, sat. 3.6, carbs 27.9, sugar 26.6, fibre 0.3, protein 9.6, salt 0.31. Drink listed on the Danish Starbucks menu (Wolt, Starbucks Salling Aalborg), seen 14 Dec 2026.",
+   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Iced Caramel Macchiato - semi skimmed milk (p. 21)\", size Grande: 201 kcal, fat 5.6, sat. 3.6, carbs 27.9, sugar 26.6, fibre 0.3, protein 9.6, salt 0.31. Drink listed in the Danish Starbucks allergen guide for drinks (\"Holiday FY27 Allergeninformation for drikkevarer\", Salling Group ipaper), seen 14 Dec 2026.",
    "like": [
     [
      33,
@@ -2402,9 +2409,9 @@
    "sources": [
     "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-08/Beverage%20Nutritional%20and%20Allergens%20core%202026.pdf",
     "https://www.starbucks.no/nutrition",
-    "https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling"
+    "https://viewer.ipaper.io/salling-group/salling/starbucks-drikke/"
    ],
-   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Mocha - semi skimmed milk\", size Grande: 281 kcal, fat 11.2, sat. 7.5, carbs 32.2, sugar 30.1, fibre 3.9, protein 10.9, salt 0.26. Drink listed on the Danish Starbucks menu (Wolt, Starbucks Salling Aalborg), seen 14 Dec 2026.",
+   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Mocha - semi skimmed milk (p. 10)\", size Grande: 281 kcal, fat 11.2, sat. 7.5, carbs 32.2, sugar 30.1, fibre 3.9, protein 10.9, salt 0.26. Drink listed in the Danish Starbucks allergen guide for drinks (\"Holiday FY27 Allergeninformation for drikkevarer\", Salling Group ipaper), seen 14 Dec 2026.",
    "like": [
     [
      33,
@@ -2447,9 +2454,9 @@
    "sources": [
     "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-08/Beverage%20Nutritional%20and%20Allergens%20core%202026.pdf",
     "https://www.starbucks.no/nutrition",
-    "https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling"
+    "https://viewer.ipaper.io/salling-group/salling/starbucks-drikke/"
    ],
-   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Iced Mocha - semi skimmed milk\", size Grande: 340 kcal, fat 17.7, sat. 12.2, carbs 32.9, sugar 30.7, fibre 3.9, protein 10.5, salt 0.24. Drink listed on the Danish Starbucks menu (Wolt, Starbucks Salling Aalborg), seen 14 Dec 2026.",
+   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Iced Mocha - semi skimmed milk (p. 23)\", size Grande: 340 kcal, fat 17.7, sat. 12.2, carbs 32.9, sugar 30.7, fibre 3.9, protein 10.5, salt 0.24. Drink listed in the Danish Starbucks allergen guide for drinks (\"Holiday FY27 Allergeninformation for drikkevarer\", Salling Group ipaper), seen 14 Dec 2026.",
    "like": [
     [
      33,
@@ -2492,9 +2499,9 @@
    "sources": [
     "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-08/Beverage%20Nutritional%20and%20Allergens%20core%202026.pdf",
     "https://www.starbucks.no/nutrition",
-    "https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling"
+    "https://viewer.ipaper.io/salling-group/salling/starbucks-drikke/"
    ],
-   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"White Mocha - semi skimmed milk\", size Grande: 345 kcal, fat 12.7, sat. 9.1, carbs 46.2, sugar 45.4, fibre 0.3, protein 11.3, salt 0.5. Drink listed on the Danish Starbucks menu (Wolt, Starbucks Salling Aalborg), seen 14 Dec 2026.",
+   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"White Mocha - semi skimmed milk (p. 13)\", size Grande: 345 kcal, fat 12.7, sat. 9.1, carbs 46.2, sugar 45.4, fibre 0.3, protein 11.3, salt 0.5. Drink listed in the Danish Starbucks allergen guide for drinks (\"Holiday FY27 Allergeninformation for drikkevarer\", Salling Group ipaper), seen 14 Dec 2026.",
    "like": [
     [
      33,
@@ -2537,9 +2544,9 @@
    "sources": [
     "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-08/Beverage%20Nutritional%20and%20Allergens%20core%202026.pdf",
     "https://www.starbucks.no/nutrition",
-    "https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling"
+    "https://viewer.ipaper.io/salling-group/salling/starbucks-drikke/"
    ],
-   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Iced White Mocha - semi skimmed milk\", size Grande: 401 kcal, fat 19.1, sat. 13.7, carbs 46.5, sugar 45.7, fibre 0.3, protein 10.6, salt 0.48. Drink listed on the Danish Starbucks menu (Wolt, Starbucks Salling Aalborg), seen 14 Dec 2026.",
+   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Iced White Mocha - semi skimmed milk (p. 25)\", size Grande: 401 kcal, fat 19.1, sat. 13.7, carbs 46.5, sugar 45.7, fibre 0.3, protein 10.6, salt 0.48. Drink listed in the Danish Starbucks allergen guide for drinks (\"Holiday FY27 Allergeninformation for drikkevarer\", Salling Group ipaper), seen 14 Dec 2026.",
    "like": [
     [
      33,
@@ -2582,9 +2589,9 @@
    "sources": [
     "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-08/Beverage%20Nutritional%20and%20Allergens%20core%202026.pdf",
     "https://www.starbucks.no/nutrition",
-    "https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling"
+    "https://viewer.ipaper.io/salling-group/salling/starbucks-drikke/"
    ],
-   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Chai Tea Latte - semi skimmed milk\", size Grande: 263 kcal, fat 4.5, sat. 4.4, carbs 45.2, sugar 45.1, fibre 2.4, protein 9.3, salt 0.3. Drink listed on the Danish Starbucks menu (Wolt, Starbucks Salling Aalborg), seen 14 Dec 2026.",
+   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Chai Tea Latte - semi skimmed milk (p. 92)\", size Grande: 263 kcal, fat 4.5, sat. 4.4, carbs 45.2, sugar 45.1, fibre 2.4, protein 9.3, salt 0.3. Drink listed in the Danish Starbucks allergen guide for drinks (\"Holiday FY27 Allergeninformation for drikkevarer\", Salling Group ipaper), seen 14 Dec 2026.",
    "like": [
     [
      33,
@@ -2623,9 +2630,9 @@
    "sources": [
     "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-08/Beverage%20Nutritional%20and%20Allergens%20core%202026.pdf",
     "https://www.starbucks.no/nutrition",
-    "https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling"
+    "https://viewer.ipaper.io/salling-group/salling/starbucks-drikke/"
    ],
-   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Iced Chai Tea Latte - semi skimmed milk\", size Grande: 220 kcal, fat 3.0, sat. 2.9, carbs 40.9, sugar 40.8, fibre 2.4, protein 6.2, salt 0.2. Drink listed on the Danish Starbucks menu (Wolt, Starbucks Salling Aalborg), seen 14 Dec 2026.",
+   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Iced Chai Tea Latte - semi skimmed milk (p. 94)\", size Grande: 220 kcal, fat 3.0, sat. 2.9, carbs 40.9, sugar 40.8, fibre 2.4, protein 6.2, salt 0.2. Drink listed in the Danish Starbucks allergen guide for drinks (\"Holiday FY27 Allergeninformation for drikkevarer\", Salling Group ipaper), seen 14 Dec 2026.",
    "like": [
     [
      33,
@@ -2664,9 +2671,9 @@
    "sources": [
     "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-08/Beverage%20Nutritional%20and%20Allergens%20core%202026.pdf",
     "https://www.starbucks.no/nutrition",
-    "https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling"
+    "https://viewer.ipaper.io/salling-group/salling/starbucks-drikke/"
    ],
-   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Matcha Green Tea Latte - semi skimmed milk\", size Grande: 151 kcal, fat 5.0, sat. 4.9, carbs 15.0, sugar 13.6, fibre 1.4, protein 10.9, salt 0.31. Drink listed on the Danish Starbucks menu (Wolt, Starbucks Salling Aalborg), seen 14 Dec 2026.",
+   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Matcha Green Tea Latte - semi skimmed milk (p. 90)\", size Grande: 151 kcal, fat 5.0, sat. 4.9, carbs 15.0, sugar 13.6, fibre 1.4, protein 10.9, salt 0.31. Drink listed in the Danish Starbucks allergen guide for drinks (\"Holiday FY27 Allergeninformation for drikkevarer\", Salling Group ipaper), seen 14 Dec 2026.",
    "like": [
     [
      33,
@@ -2705,9 +2712,9 @@
    "sources": [
     "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-08/Beverage%20Nutritional%20and%20Allergens%20core%202026.pdf",
     "https://www.starbucks.no/nutrition",
-    "https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling"
+    "https://viewer.ipaper.io/salling-group/salling/starbucks-drikke/"
    ],
-   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Iced Matcha Green Tea Latte - semi skimmed milk\", size Grande: 127 kcal, fat 4.1, sat. 3.9, carbs 12.7, sugar 11.0, fibre 1.7, protein 9.2, salt 0.25. Drink listed on the Danish Starbucks menu (Wolt, Starbucks Salling Aalborg), seen 14 Dec 2026.",
+   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Iced Matcha Green Tea Latte - semi skimmed milk (p. 91)\", size Grande: 127 kcal, fat 4.1, sat. 3.9, carbs 12.7, sugar 11.0, fibre 1.7, protein 9.2, salt 0.25. Drink listed in the Danish Starbucks allergen guide for drinks (\"Holiday FY27 Allergeninformation for drikkevarer\", Salling Group ipaper), seen 14 Dec 2026.",
    "like": [
     [
      33,
@@ -2746,9 +2753,9 @@
    "sources": [
     "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-08/Beverage%20Nutritional%20and%20Allergens%20core%202026.pdf",
     "https://www.starbucks.no/nutrition",
-    "https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling"
+    "https://viewer.ipaper.io/salling-group/salling/starbucks-drikke/"
    ],
-   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Classic Hot Chocolate - semi skimmed milk\", size Grande: 309 kcal, fat 12.1, sat. 8.1, carbs 35.4, sugar 34, fibre 3.9, protein 12.7, salt 0.32. Drink listed on the Danish Starbucks menu (Wolt, Starbucks Salling Aalborg), seen 14 Dec 2026.",
+   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Classic Hot Chocolate - semi skimmed milk (p. 29)\", size Grande: 309 kcal, fat 12.1, sat. 8.1, carbs 35.4, sugar 34, fibre 3.9, protein 12.7, salt 0.32. Drink listed in the Danish Starbucks allergen guide for drinks (\"Holiday FY27 Allergeninformation for drikkevarer\", Salling Group ipaper), seen 14 Dec 2026.",
    "like": [
     [
      33,
@@ -2772,7 +2779,7 @@
    "brand": "Starbucks",
    "section": "drink",
    "en": "Starbucks Strawberry Açaí Refresha",
-   "da": "Starbucks Refresha Strawberry Acai",
+   "da": "Starbucks Strawberry Acai Refresha",
    "portion_en": "1 grande (473 ml)",
    "portion_da": "1 grande (473 ml)",
    "weight": 0,
@@ -2791,16 +2798,16 @@
    "sources": [
     "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-08/Beverage%20Nutritional%20and%20Allergens%20core%202026.pdf",
     "https://www.starbucks.no/nutrition",
-    "https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling"
+    "https://viewer.ipaper.io/salling-group/salling/starbucks-drikke/"
    ],
-   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Starbucks Refresha® Strawberry Acai\", size Grande: 89 kcal, fat 0.2, sat. 0.0, carbs 21.1, sugar 20.9, fibre 0.6, protein 0.4, salt 0.0. Drink listed on the Danish Starbucks menu (Wolt, Starbucks Salling Aalborg), seen 14 Dec 2026.",
+   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Starbucks Refresha® Strawberry Acai (p. 88)\", size Grande: 89 kcal, fat 0.2, sat. 0.0, carbs 21.1, sugar 20.9, fibre 0.6, protein 0.4, salt 0.0. Drink listed in the Danish Starbucks allergen guide for drinks (\"Holiday FY27 Allergeninformation for drikkevarer\", Salling Group ipaper), seen 14 Dec 2026.",
    "like": [
     [
      407,
      1
     ]
    ],
-   "icon": "juice",
+   "icon": "berryjuice",
    "kw": "starbucks refresha refresher jordbær acai strawberry iced drink",
    "notes": "Grande (16 oz) made the standard way: with semi-skimmed milk (close to Danish letmælk) and the standard toppings in the recipe (whipped cream where the drink has it). Starbucks drink recipes are the same across Europe; Denmark publishes no numbers of its own. Tall is about 3/4 of this, Venti about 1.3x."
   },
@@ -2828,9 +2835,9 @@
    "sources": [
     "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-08/Beverage%20Nutritional%20and%20Allergens%20core%202026.pdf",
     "https://www.starbucks.no/nutrition",
-    "https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling"
+    "https://viewer.ipaper.io/salling-group/salling/starbucks-drikke/"
    ],
-   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Cool Lime Starbucks Refresha™\", size Grande: 75 kcal, fat 0.1, sat. 0.0, carbs 18.2, sugar 17.5, fibre 0.4, protein 0.3, salt 0.05. Drink listed on the Danish Starbucks menu (Wolt, Starbucks Salling Aalborg), seen 14 Dec 2026.",
+   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Cool Lime Starbucks Refresha™ (p. 88)\", size Grande: 75 kcal, fat 0.1, sat. 0.0, carbs 18.2, sugar 17.5, fibre 0.4, protein 0.3, salt 0.05. Drink listed in the Danish Starbucks allergen guide for drinks (\"Holiday FY27 Allergeninformation for drikkevarer\", Salling Group ipaper), seen 14 Dec 2026.",
    "like": [
     [
      407,
@@ -2843,6 +2850,330 @@
    ],
    "icon": "juice",
    "kw": "starbucks refresha refresher lime cool lime iced drink",
+   "notes": "Grande (16 oz) made the standard way: with semi-skimmed milk (close to Danish letmælk) and the standard toppings in the recipe (whipped cream where the drink has it). Starbucks drink recipes are the same across Europe; Denmark publishes no numbers of its own. Tall is about 3/4 of this, Venti about 1.3x."
+  },
+  {
+   "id": "starbucks-java-chip-frappuccino",
+   "brand": "Starbucks",
+   "section": "drink",
+   "en": "Starbucks Java Chip Frappuccino",
+   "da": "Starbucks Java Chip Frappuccino",
+   "portion_en": "1 grande (473 ml)",
+   "portion_da": "1 grande (473 ml)",
+   "weight": 0,
+   "n": {
+    "kcal": 378,
+    "protein": 6.3,
+    "carbs": 46.4,
+    "sugar": 43.2,
+    "fat": 17.9,
+    "satFat": 13.0,
+    "fibre": 2.3,
+    "salt": 0.6
+   },
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-08/Beverage%20Nutritional%20and%20Allergens%20core%202026.pdf",
+    "https://www.starbucks.no/nutrition",
+    "https://viewer.ipaper.io/salling-group/salling/starbucks-drikke/"
+   ],
+   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Java Chip Frappuccino® - semi skimmed milk (p. 46)\", size Grande: 378 kcal, fat 17.9, sat. 13.0, carbs 46.4, sugar 43.2, fibre 2.3, protein 6.3, salt 0.6. Drink listed in the Danish Starbucks allergen guide for drinks (\"Holiday FY27 Allergeninformation for drikkevarer\", Salling Group ipaper), seen 14 Dec 2026.",
+   "like": [
+    [
+     1683,
+     0.8
+    ],
+    [
+     1022,
+     0.2
+    ]
+   ],
+   "icon": "coffee",
+   "kw": "starbucks frappuccino frappe frappé iskaffe java chip chokoladestykker chocolate chips",
+   "notes": "Grande (16 oz) made the standard way: with semi-skimmed milk (close to Danish letmælk) and the standard toppings in the recipe (whipped cream where the drink has it). Starbucks drink recipes are the same across Europe; Denmark publishes no numbers of its own. Tall is about 3/4 of this, Venti about 1.3x."
+  },
+  {
+   "id": "starbucks-vanilla-cream-frappuccino",
+   "brand": "Starbucks",
+   "section": "drink",
+   "en": "Starbucks Vanilla Cream Frappuccino (no coffee)",
+   "da": "Starbucks Vanilla Cream Frappuccino",
+   "portion_en": "1 grande (473 ml)",
+   "portion_da": "1 grande (473 ml)",
+   "weight": 0,
+   "n": {
+    "kcal": 290,
+    "protein": 5.6,
+    "carbs": 34.4,
+    "sugar": 33.7,
+    "fat": 14.5,
+    "satFat": 10.2,
+    "fibre": 0.0,
+    "salt": 0.56
+   },
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-08/Beverage%20Nutritional%20and%20Allergens%20core%202026.pdf",
+    "https://www.starbucks.no/nutrition",
+    "https://viewer.ipaper.io/salling-group/salling/starbucks-drikke/"
+   ],
+   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Vanilla Cream Frappuccino® - semi skimmed milk (p. 54)\", size Grande: 290 kcal, fat 14.5, sat. 10.2, carbs 34.4, sugar 33.7, fibre 0.0, protein 5.6, salt 0.56. Drink listed in the Danish Starbucks allergen guide for drinks (\"Holiday FY27 Allergeninformation for drikkevarer\", Salling Group ipaper), seen 14 Dec 2026.",
+   "like": [
+    [
+     1683,
+     1
+    ]
+   ],
+   "icon": "smoothie",
+   "kw": "starbucks frappuccino creme cream vanilje vanilla uden kaffe milkshake",
+   "notes": "Grande (16 oz) made the standard way: with semi-skimmed milk (close to Danish letmælk) and the standard toppings in the recipe (whipped cream where the drink has it). Starbucks drink recipes are the same across Europe; Denmark publishes no numbers of its own. Tall is about 3/4 of this, Venti about 1.3x."
+  },
+  {
+   "id": "starbucks-cookies-cream-frappuccino",
+   "brand": "Starbucks",
+   "section": "drink",
+   "en": "Starbucks Cookies & Cream Frappuccino (no coffee)",
+   "da": "Starbucks Cookies & Cream Frappuccino",
+   "portion_en": "1 grande (473 ml)",
+   "portion_da": "1 grande (473 ml)",
+   "weight": 0,
+   "n": {
+    "kcal": 365,
+    "protein": 7.1,
+    "carbs": 42.7,
+    "sugar": 36.6,
+    "fat": 18.4,
+    "satFat": 12.7,
+    "fibre": 0.3,
+    "salt": 0.77
+   },
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-08/Beverage%20Nutritional%20and%20Allergens%20core%202026.pdf",
+    "https://www.starbucks.no/nutrition",
+    "https://viewer.ipaper.io/salling-group/salling/starbucks-drikke/"
+   ],
+   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Cookies & Cream Frappuccino® - semi skimmed milk (p. 63)\", size Grande: 365 kcal, fat 18.4, sat. 12.7, carbs 42.7, sugar 36.6, fibre 0.3, protein 7.1, salt 0.77. Drink listed in the Danish Starbucks allergen guide for drinks (\"Holiday FY27 Allergeninformation for drikkevarer\", Salling Group ipaper), seen 14 Dec 2026.",
+   "like": [
+    [
+     1683,
+     0.85
+    ],
+    [
+     1574,
+     0.15
+    ]
+   ],
+   "icon": "smoothie",
+   "kw": "starbucks frappuccino cookies cream kiks oreo uden kaffe milkshake",
+   "notes": "Grande (16 oz) made the standard way: with semi-skimmed milk (close to Danish letmælk) and the standard toppings in the recipe (whipped cream where the drink has it). Starbucks drink recipes are the same across Europe; Denmark publishes no numbers of its own. Tall is about 3/4 of this, Venti about 1.3x."
+  },
+  {
+   "id": "starbucks-double-chocolatey-chip-frappuccino",
+   "brand": "Starbucks",
+   "section": "drink",
+   "en": "Starbucks Double Chocolatey Chip Cream Frappuccino (no coffee)",
+   "da": "Starbucks Double Chocolatey Chip Cream Frappuccino",
+   "portion_en": "1 grande (473 ml)",
+   "portion_da": "1 grande (473 ml)",
+   "weight": 0,
+   "n": {
+    "kcal": 395,
+    "protein": 7.7,
+    "carbs": 45.4,
+    "sugar": 43.1,
+    "fat": 19.9,
+    "satFat": 15.2,
+    "fibre": 2.0,
+    "salt": 0.66
+   },
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-08/Beverage%20Nutritional%20and%20Allergens%20core%202026.pdf",
+    "https://www.starbucks.no/nutrition",
+    "https://viewer.ipaper.io/salling-group/salling/starbucks-drikke/"
+   ],
+   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Chocolate Chip Cream Frappuccino® - semi skimmed milk (p. 78)\", size Grande: 395 kcal, fat 19.9, sat. 15.2, carbs 45.4, sugar 43.1, fibre 2.0, protein 7.7, salt 0.66. Drink listed in the Danish Starbucks allergen guide for drinks (\"Holiday FY27 Allergeninformation for drikkevarer\", Salling Group ipaper), seen 14 Dec 2026.",
+   "like": [
+    [
+     1683,
+     0.75
+    ],
+    [
+     1022,
+     0.25
+    ]
+   ],
+   "icon": "smoothie",
+   "kw": "starbucks frappuccino double chocolatey chip chokolade chocolate cream uden kaffe milkshake",
+   "notes": "Grande (16 oz) made the standard way: with semi-skimmed milk (close to Danish letmælk) and the standard toppings in the recipe (whipped cream where the drink has it). Starbucks drink recipes are the same across Europe; Denmark publishes no numbers of its own. Tall is about 3/4 of this, Venti about 1.3x."
+  },
+  {
+   "id": "starbucks-matcha-cream-frappuccino",
+   "brand": "Starbucks",
+   "section": "drink",
+   "en": "Starbucks Matcha Cream Frappuccino",
+   "da": "Starbucks Matcha Cream Frappuccino",
+   "portion_en": "1 grande (473 ml)",
+   "portion_da": "1 grande (473 ml)",
+   "weight": 0,
+   "n": {
+    "kcal": 308,
+    "protein": 6.3,
+    "carbs": 36.3,
+    "sugar": 34.4,
+    "fat": 15.1,
+    "satFat": 11.5,
+    "fibre": 1.1,
+    "salt": 0.56
+   },
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-08/Beverage%20Nutritional%20and%20Allergens%20core%202026.pdf",
+    "https://www.starbucks.no/nutrition",
+    "https://viewer.ipaper.io/salling-group/salling/starbucks-drikke/"
+   ],
+   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Matcha Cream Frappuccino® - semi skimmed milk (p. 82)\", size Grande: 308 kcal, fat 15.1, sat. 11.5, carbs 36.3, sugar 34.4, fibre 1.1, protein 6.3, salt 0.56. Drink listed in the Danish Starbucks allergen guide for drinks (\"Holiday FY27 Allergeninformation for drikkevarer\", Salling Group ipaper), seen 14 Dec 2026.",
+   "like": [
+    [
+     1683,
+     1
+    ]
+   ],
+   "icon": "smoothie",
+   "kw": "starbucks frappuccino matcha grøn te green tea cream milkshake",
+   "notes": "Grande (16 oz) made the standard way: with semi-skimmed milk (close to Danish letmælk) and the standard toppings in the recipe (whipped cream where the drink has it). Starbucks drink recipes are the same across Europe; Denmark publishes no numbers of its own. Tall is about 3/4 of this, Venti about 1.3x."
+  },
+  {
+   "id": "starbucks-signature-hot-chocolate",
+   "brand": "Starbucks",
+   "section": "drink",
+   "en": "Starbucks Signature Hot Chocolate",
+   "da": "Starbucks Signature Hot Chocolate",
+   "portion_en": "1 grande (473 ml)",
+   "portion_da": "1 grande (473 ml)",
+   "weight": 0,
+   "n": {
+    "kcal": 350,
+    "protein": 15.2,
+    "carbs": 37.6,
+    "sugar": 35.9,
+    "fat": 14.2,
+    "satFat": 9.5,
+    "fibre": 4.8,
+    "salt": 0.38
+   },
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-08/Beverage%20Nutritional%20and%20Allergens%20core%202026.pdf",
+    "https://www.starbucks.no/nutrition",
+    "https://viewer.ipaper.io/salling-group/salling/starbucks-drikke/"
+   ],
+   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Signature Hot Chocolate semi skimmed milk (p. 32)\", size Grande: 350 kcal, fat 14.2, sat. 9.5, carbs 37.6, sugar 35.9, fibre 4.8, protein 15.2, salt 0.38. Drink listed in the Danish Starbucks allergen guide for drinks (\"Holiday FY27 Allergeninformation for drikkevarer\", Salling Group ipaper), seen 14 Dec 2026.",
+   "like": [
+    [
+     33,
+     0.5
+    ],
+    [
+     1079,
+     0.35
+    ],
+    [
+     1174,
+     0.15
+    ]
+   ],
+   "icon": "cocoa",
+   "kw": "starbucks signature hot chocolate varm chokolade kakao flødeskum",
+   "notes": "Grande (16 oz) made the standard way: with semi-skimmed milk (close to Danish letmælk) and the standard toppings in the recipe (whipped cream where the drink has it). Starbucks drink recipes are the same across Europe; Denmark publishes no numbers of its own. Tall is about 3/4 of this, Venti about 1.3x."
+  },
+  {
+   "id": "starbucks-iced-chocolate",
+   "brand": "Starbucks",
+   "section": "drink",
+   "en": "Starbucks Iced Chocolate",
+   "da": "Starbucks Iced Chocolate",
+   "portion_en": "1 grande (473 ml)",
+   "portion_da": "1 grande (473 ml)",
+   "weight": 0,
+   "n": {
+    "kcal": 364,
+    "protein": 11.9,
+    "carbs": 35.6,
+    "sugar": 34.1,
+    "fat": 18.5,
+    "satFat": 12.8,
+    "fibre": 3.8,
+    "salt": 0.3
+   },
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-08/Beverage%20Nutritional%20and%20Allergens%20core%202026.pdf",
+    "https://www.starbucks.no/nutrition",
+    "https://viewer.ipaper.io/salling-group/salling/starbucks-drikke/"
+   ],
+   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Iced Chocolate - semi skimmed milk (p. 35)\", size Grande: 364 kcal, fat 18.5, sat. 12.8, carbs 35.6, sugar 34.1, fibre 3.8, protein 11.9, salt 0.3. Drink listed in the Danish Starbucks allergen guide for drinks (\"Holiday FY27 Allergeninformation for drikkevarer\", Salling Group ipaper), seen 14 Dec 2026.",
+   "like": [
+    [
+     33,
+     0.45
+    ],
+    [
+     1079,
+     0.3
+    ],
+    [
+     1174,
+     0.25
+    ]
+   ],
+   "icon": "cocoa",
+   "kw": "starbucks iced chocolate kold chokolade iskakao chocolate milk",
+   "notes": "Grande (16 oz) made the standard way: with semi-skimmed milk (close to Danish letmælk) and the standard toppings in the recipe (whipped cream where the drink has it). Starbucks drink recipes are the same across Europe; Denmark publishes no numbers of its own. Tall is about 3/4 of this, Venti about 1.3x."
+  },
+  {
+   "id": "starbucks-peach-iced-tea",
+   "brand": "Starbucks",
+   "section": "drink",
+   "en": "Starbucks Peach Iced Tea",
+   "da": "Starbucks Peach Iced Tea",
+   "portion_en": "1 grande (473 ml)",
+   "portion_da": "1 grande (473 ml)",
+   "weight": 0,
+   "n": {
+    "kcal": 74,
+    "protein": 0.1,
+    "carbs": 17.9,
+    "sugar": 17.5,
+    "fat": 0.1,
+    "satFat": 0.0,
+    "fibre": 0.1,
+    "salt": 0.0
+   },
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-08/Beverage%20Nutritional%20and%20Allergens%20core%202026.pdf",
+    "https://www.starbucks.no/nutrition",
+    "https://viewer.ipaper.io/salling-group/salling/starbucks-drikke/"
+   ],
+   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Peach Iced Tea (p. 87)\", size Grande: 74 kcal, fat 0.1, sat. 0.0, carbs 17.9, sugar 17.5, fibre 0.1, protein 0.1, salt 0.0. Drink listed in the Danish Starbucks allergen guide for drinks (\"Holiday FY27 Allergeninformation for drikkevarer\", Salling Group ipaper), seen 14 Dec 2026.",
+   "like": [
+    [
+     1889,
+     1
+    ]
+   ],
+   "icon": "icetea",
+   "kw": "starbucks peach iced tea iste fersken ferskenis te",
    "notes": "Grande (16 oz) made the standard way: with semi-skimmed milk (close to Danish letmælk) and the standard toppings in the recipe (whipped cream where the drink has it). Starbucks drink recipes are the same across Europe; Denmark publishes no numbers of its own. Tall is about 3/4 of this, Venti about 1.3x."
   },
   {
@@ -2869,9 +3200,9 @@
    "sources": [
     "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-08/Beverage%20Nutritional%20and%20Allergens%20core%202026.pdf",
     "https://www.starbucks.no/nutrition",
-    "https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling"
+    "https://viewer.ipaper.io/salling-group/salling/starbucks-drikke/"
    ],
-   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Iced Brown Sugar Oat Shaken Espresso - oat drink\", size Grande: 128 kcal, fat 4.4, sat. 0.5, carbs 19.9, sugar 14.1, fibre 1.8, protein 1.6, salt 0.18. Drink listed on the Danish Starbucks menu (Wolt, Starbucks Salling Aalborg), seen 14 Dec 2026.",
+   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Iced Brown Sugar Oat Shaken Espresso - oat drink (p. 29)\", size Grande: 128 kcal, fat 4.4, sat. 0.5, carbs 19.9, sugar 14.1, fibre 1.8, protein 1.6, salt 0.18. Drink listed in the Danish Starbucks allergen guide for drinks (\"Holiday FY27 Allergeninformation for drikkevarer\", Salling Group ipaper), seen 14 Dec 2026.",
    "like": [
     [
      1690,
@@ -2885,6 +3216,1386 @@
    "icon": "coffee",
    "kw": "starbucks iced brown sugar oat shaken espresso havre havredrik brun farin iskaffe",
    "notes": "Grande (16 oz) made the standard way: with oat drink, as the Danish menu describes it. Starbucks drink recipes are the same across Europe; Denmark publishes no numbers of its own. Tall is about 3/4 of this, Venti about 1.3x."
+  },
+  {
+   "id": "emmerys-rustik-baguette",
+   "brand": "Emmerys",
+   "section": "bakery",
+   "en": "Emmerys Rustic sourdough baguette",
+   "da": "Emmerys Rustik baguette",
+   "portion_en": "100 g",
+   "portion_da": "100 g",
+   "weight": 100,
+   "n": {
+    "kcal": 199,
+    "protein": 7.1,
+    "carbs": 39.4,
+    "sugar": null,
+    "fat": 0.7,
+    "satFat": null,
+    "fibre": 1.8,
+    "salt": 0.87
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://emmerys.dk/wp-content/uploads/2026/04/Allergener-bilag-April-2026-2.pdf",
+    "https://emmerys.dk/find-din-emmerys/"
+   ],
+   "evidence": "Emmerys \"Produktoversigt - for oplysninger om allergener\" PDF dated 08-04-2026 (linked from the FAQ on emmerys.dk under \"Kost og allergener\"), row \"Rustik baguette\": per 100 g 834 kJ, protein 7.1 g, kulhydrat 39.4 g, fedt 0.7 g, kostfibre 1.8 g, salt 0.87 g; seen 14 Dec 2026. kcal = kJ / 4.184.",
+   "like": [
+    [
+     861,
+     1
+    ]
+   ],
+   "icon": "baguette",
+   "kw": "emmerys økologisk bageri bakery organic baguette flute rustik surdej sourdough",
+   "notes": "Emmerys publishes numbers per 100 g only (no piece weight, no sugar or saturated fat): one portion here = 100 g, so weigh it or log grams. Organic."
+  },
+  {
+   "id": "emmerys-hvedebroed",
+   "brand": "Emmerys",
+   "section": "bakery",
+   "en": "Emmerys Wheat sourdough bread",
+   "da": "Emmerys Hvedebrød",
+   "portion_en": "100 g",
+   "portion_da": "100 g",
+   "weight": 100,
+   "n": {
+    "kcal": 206,
+    "protein": 7.1,
+    "carbs": 41.4,
+    "sugar": null,
+    "fat": 0.8,
+    "satFat": null,
+    "fibre": 2.8,
+    "salt": 1.22
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://emmerys.dk/wp-content/uploads/2026/04/Allergener-bilag-April-2026-2.pdf",
+    "https://emmerys.dk/find-din-emmerys/"
+   ],
+   "evidence": "Emmerys \"Produktoversigt - for oplysninger om allergener\" PDF dated 08-04-2026 (linked from the FAQ on emmerys.dk under \"Kost og allergener\"), row \"Hvedebrød\": per 100 g 860 kJ, protein 7.1 g, kulhydrat 41.4 g, fedt 0.8 g, kostfibre 2.8 g, salt 1.22 g; seen 14 Dec 2026. kcal = kJ / 4.184.",
+   "like": [
+    [
+     861,
+     1
+    ]
+   ],
+   "icon": "bread",
+   "kw": "emmerys økologisk bageri bakery organic hvedebrød franskbrød surdejsbrød wheat bread white",
+   "notes": "Emmerys publishes numbers per 100 g only (no piece weight, no sugar or saturated fat): one portion here = 100 g, so weigh it or log grams. Organic."
+  },
+  {
+   "id": "emmerys-kernebroed",
+   "brand": "Emmerys",
+   "section": "bakery",
+   "en": "Emmerys Seeded wheat bread",
+   "da": "Emmerys Kernebrød",
+   "portion_en": "100 g",
+   "portion_da": "100 g",
+   "weight": 100,
+   "n": {
+    "kcal": 230,
+    "protein": 8.1,
+    "carbs": 41.1,
+    "sugar": null,
+    "fat": 3.6,
+    "satFat": null,
+    "fibre": 3.7,
+    "salt": 1.27
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://emmerys.dk/wp-content/uploads/2026/04/Allergener-bilag-April-2026-2.pdf",
+    "https://emmerys.dk/find-din-emmerys/"
+   ],
+   "evidence": "Emmerys \"Produktoversigt - for oplysninger om allergener\" PDF dated 08-04-2026 (linked from the FAQ on emmerys.dk under \"Kost og allergener\"), row \"Kernebrød\": per 100 g 964 kJ, protein 8.1 g, kulhydrat 41.1 g, fedt 3.6 g, kostfibre 3.7 g, salt 1.27 g; seen 14 Dec 2026. kcal = kJ / 4.184.",
+   "like": [
+    [
+     786,
+     1
+    ]
+   ],
+   "icon": "bread",
+   "kw": "emmerys økologisk bageri bakery organic kernebrød kerner frø grovbrød seeded bread",
+   "notes": "Emmerys publishes numbers per 100 g only (no piece weight, no sugar or saturated fat): one portion here = 100 g, so weigh it or log grams. Organic."
+  },
+  {
+   "id": "emmerys-oelandsbroed",
+   "brand": "Emmerys",
+   "section": "bakery",
+   "en": "Emmerys Øland wheat bread",
+   "da": "Emmerys Ølandsbrød",
+   "portion_en": "100 g",
+   "portion_da": "100 g",
+   "weight": 100,
+   "n": {
+    "kcal": 187,
+    "protein": 6.6,
+    "carbs": 36.1,
+    "sugar": null,
+    "fat": 0.8,
+    "satFat": null,
+    "fibre": 3.3,
+    "salt": 1.45
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://emmerys.dk/wp-content/uploads/2026/04/Allergener-bilag-April-2026-2.pdf",
+    "https://emmerys.dk/find-din-emmerys/"
+   ],
+   "evidence": "Emmerys \"Produktoversigt - for oplysninger om allergener\" PDF dated 08-04-2026 (linked from the FAQ on emmerys.dk under \"Kost og allergener\"), row \"Ølandsbrød\": per 100 g 782 kJ, protein 6.6 g, kulhydrat 36.1 g, fedt 0.8 g, kostfibre 3.3 g, salt 1.45 g; seen 14 Dec 2026. kcal = kJ / 4.184.",
+   "like": [
+    [
+     786,
+     1
+    ]
+   ],
+   "icon": "bread",
+   "kw": "emmerys økologisk bageri bakery organic ølandsbrød ølandshvede wheat bread",
+   "notes": "Emmerys publishes numbers per 100 g only (no piece weight, no sugar or saturated fat): one portion here = 100 g, so weigh it or log grams. Organic."
+  },
+  {
+   "id": "emmerys-rugsigtebroed",
+   "brand": "Emmerys",
+   "section": "bakery",
+   "en": "Emmerys Rye-sifted bread (rugsigtebrød)",
+   "da": "Emmerys Rugsigtebrød",
+   "portion_en": "100 g",
+   "portion_da": "100 g",
+   "weight": 100,
+   "n": {
+    "kcal": 210,
+    "protein": 6.7,
+    "carbs": 40.8,
+    "sugar": null,
+    "fat": 3.4,
+    "satFat": null,
+    "fibre": 2.6,
+    "salt": 1.71
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://emmerys.dk/wp-content/uploads/2026/04/Allergener-bilag-April-2026-2.pdf",
+    "https://emmerys.dk/find-din-emmerys/"
+   ],
+   "evidence": "Emmerys \"Produktoversigt - for oplysninger om allergener\" PDF dated 08-04-2026 (linked from the FAQ on emmerys.dk under \"Kost og allergener\"), row \"Rugsigtebrød\": per 100 g 877 kJ, protein 6.7 g, kulhydrat 40.8 g, fedt 3.4 g, kostfibre 2.6 g, salt 1.71 g; seen 14 Dec 2026. kcal = kJ / 4.184.",
+   "like": [
+    [
+     676,
+     1
+    ]
+   ],
+   "icon": "bread",
+   "kw": "emmerys økologisk bageri bakery organic rugsigtebrød sigtebrød rye wheat bread",
+   "notes": "Emmerys publishes numbers per 100 g only (no piece weight, no sugar or saturated fat): one portion here = 100 g, so weigh it or log grams. Organic."
+  },
+  {
+   "id": "emmerys-skagensbroed",
+   "brand": "Emmerys",
+   "section": "bakery",
+   "en": "Emmerys Skagen bread (rye-sifted with seeds)",
+   "da": "Emmerys Skagensbrød",
+   "portion_en": "100 g",
+   "portion_da": "100 g",
+   "weight": 100,
+   "n": {
+    "kcal": 243,
+    "protein": 8.6,
+    "carbs": 44.4,
+    "sugar": null,
+    "fat": 2.7,
+    "satFat": null,
+    "fibre": 2.7,
+    "salt": 1.31
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://emmerys.dk/wp-content/uploads/2026/04/Allergener-bilag-April-2026-2.pdf",
+    "https://emmerys.dk/find-din-emmerys/"
+   ],
+   "evidence": "Emmerys \"Produktoversigt - for oplysninger om allergener\" PDF dated 08-04-2026 (linked from the FAQ on emmerys.dk under \"Kost og allergener\"), row \"Skagensbrød\": per 100 g 1016 kJ, protein 8.6 g, kulhydrat 44.4 g, fedt 2.7 g, kostfibre 2.7 g, salt 1.31 g; seen 14 Dec 2026. kcal = kJ / 4.184.",
+   "like": [
+    [
+     676,
+     0.7
+    ],
+    [
+     786,
+     0.3
+    ]
+   ],
+   "icon": "bread",
+   "kw": "emmerys økologisk bageri bakery organic skagensbrød skagenbrød kerner seeds bread",
+   "notes": "Emmerys publishes numbers per 100 g only (no piece weight, no sugar or saturated fat): one portion here = 100 g, so weigh it or log grams. Organic."
+  },
+  {
+   "id": "emmerys-mueslibroed",
+   "brand": "Emmerys",
+   "section": "bakery",
+   "en": "Emmerys Muesli bread (nuts, raisins, cranberries)",
+   "da": "Emmerys Müslibrød",
+   "portion_en": "100 g",
+   "portion_da": "100 g",
+   "weight": 100,
+   "n": {
+    "kcal": 212,
+    "protein": 5.7,
+    "carbs": 41.0,
+    "sugar": null,
+    "fat": 2.2,
+    "satFat": null,
+    "fibre": 2.8,
+    "salt": 1.14
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://emmerys.dk/wp-content/uploads/2026/04/Allergener-bilag-April-2026-2.pdf",
+    "https://emmerys.dk/find-din-emmerys/"
+   ],
+   "evidence": "Emmerys \"Produktoversigt - for oplysninger om allergener\" PDF dated 08-04-2026 (linked from the FAQ on emmerys.dk under \"Kost og allergener\"), row \"Müslibrød\": per 100 g 885 kJ, protein 5.7 g, kulhydrat 41.0 g, fedt 2.2 g, kostfibre 2.8 g, salt 1.14 g; seen 14 Dec 2026. kcal = kJ / 4.184.",
+   "like": [
+    [
+     672,
+     0.8
+    ],
+    [
+     396,
+     0.2
+    ]
+   ],
+   "icon": "bread",
+   "kw": "emmerys økologisk bageri bakery organic müslibrød muslibrød musli nødder rosiner tranebær muesli bread",
+   "notes": "Emmerys publishes numbers per 100 g only (no piece weight, no sugar or saturated fat): one portion here = 100 g, so weigh it or log grams. Organic."
+  },
+  {
+   "id": "emmerys-maltrugbroed",
+   "brand": "Emmerys",
+   "section": "bakery",
+   "en": "Emmerys Malted rye bread",
+   "da": "Emmerys Maltrugbrød",
+   "portion_en": "100 g",
+   "portion_da": "100 g",
+   "weight": 100,
+   "n": {
+    "kcal": 212,
+    "protein": 6.0,
+    "carbs": 34.9,
+    "sugar": null,
+    "fat": 6.1,
+    "satFat": null,
+    "fibre": 6.1,
+    "salt": 1.28
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://emmerys.dk/wp-content/uploads/2026/04/Allergener-bilag-April-2026-2.pdf",
+    "https://emmerys.dk/find-din-emmerys/"
+   ],
+   "evidence": "Emmerys \"Produktoversigt - for oplysninger om allergener\" PDF dated 08-04-2026 (linked from the FAQ on emmerys.dk under \"Kost og allergener\"), row \"Maltrugbrød\": per 100 g 887 kJ, protein 6.0 g, kulhydrat 34.9 g, fedt 6.1 g, kostfibre 6.1 g, salt 1.28 g; seen 14 Dec 2026. kcal = kJ / 4.184.",
+   "like": [
+    [
+     1674,
+     1
+    ]
+   ],
+   "icon": "ryebread",
+   "kw": "emmerys økologisk bageri bakery organic maltrugbrød rugbrød rye bread malt",
+   "notes": "Emmerys publishes numbers per 100 g only (no piece weight, no sugar or saturated fat): one portion here = 100 g, so weigh it or log grams. Organic. Same numbers for the sliced loaf."
+  },
+  {
+   "id": "emmerys-rugbroed-korn-kerner",
+   "brand": "Emmerys",
+   "section": "bakery",
+   "en": "Emmerys Rye bread with grains & seeds",
+   "da": "Emmerys Korn & kerner rugbrød",
+   "portion_en": "100 g",
+   "portion_da": "100 g",
+   "weight": 100,
+   "n": {
+    "kcal": 205,
+    "protein": 5.2,
+    "carbs": 34.3,
+    "sugar": null,
+    "fat": 5.7,
+    "satFat": null,
+    "fibre": 4.3,
+    "salt": 1.08
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://emmerys.dk/wp-content/uploads/2026/04/Allergener-bilag-April-2026-2.pdf",
+    "https://emmerys.dk/find-din-emmerys/"
+   ],
+   "evidence": "Emmerys \"Produktoversigt - for oplysninger om allergener\" PDF dated 08-04-2026 (linked from the FAQ on emmerys.dk under \"Kost og allergener\"), row \"Korn & kerner rugbrød\": per 100 g 857 kJ, protein 5.2 g, kulhydrat 34.3 g, fedt 5.7 g, kostfibre 4.3 g, salt 1.08 g; seen 14 Dec 2026. kcal = kJ / 4.184.",
+   "like": [
+    [
+     1675,
+     1
+    ]
+   ],
+   "icon": "ryebread",
+   "kw": "emmerys økologisk bageri bakery organic rugbrød korn kerner quinoa græskarkerner rye bread seeds",
+   "notes": "Emmerys publishes numbers per 100 g only (no piece weight, no sugar or saturated fat): one portion here = 100 g, so weigh it or log grams. Organic. Same numbers for the sliced loaf and the \"Korn & kerner rugbrødsbolle\"."
+  },
+  {
+   "id": "emmerys-kernefrit-rugbroed",
+   "brand": "Emmerys",
+   "section": "bakery",
+   "en": "Emmerys Rye bread without seeds",
+   "da": "Emmerys Kernefri rugbrød",
+   "portion_en": "100 g",
+   "portion_da": "100 g",
+   "weight": 100,
+   "n": {
+    "kcal": 181,
+    "protein": 3.8,
+    "carbs": 34.3,
+    "sugar": null,
+    "fat": 0.7,
+    "satFat": null,
+    "fibre": 4.0,
+    "salt": 1.47
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://emmerys.dk/wp-content/uploads/2026/04/Allergener-bilag-April-2026-2.pdf",
+    "https://emmerys.dk/find-din-emmerys/"
+   ],
+   "evidence": "Emmerys \"Produktoversigt - for oplysninger om allergener\" PDF dated 08-04-2026 (linked from the FAQ on emmerys.dk under \"Kost og allergener\"), row \"Kernefri rugbrød\": per 100 g 758 kJ, protein 3.8 g, kulhydrat 34.3 g, fedt 0.7 g, kostfibre 4.0 g, salt 1.47 g; seen 14 Dec 2026. kcal = kJ / 4.184.",
+   "like": [
+    [
+     1420,
+     1
+    ]
+   ],
+   "icon": "ryebread",
+   "kw": "emmerys økologisk bageri bakery organic kernefri rugbrød kernefrit rye bread no seeds",
+   "notes": "Emmerys publishes numbers per 100 g only (no piece weight, no sugar or saturated fat): one portion here = 100 g, so weigh it or log grams. Organic. Same numbers for the sliced loaf."
+  },
+  {
+   "id": "emmerys-softkerne-rugbroed",
+   "brand": "Emmerys",
+   "section": "bakery",
+   "en": "Emmerys Soft rye bread with seeds",
+   "da": "Emmerys Softkerne rugbrød",
+   "portion_en": "100 g",
+   "portion_da": "100 g",
+   "weight": 100,
+   "n": {
+    "kcal": 207,
+    "protein": 6.2,
+    "carbs": 30.2,
+    "sugar": null,
+    "fat": 7.8,
+    "satFat": null,
+    "fibre": 6.0,
+    "salt": 0.99
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://emmerys.dk/wp-content/uploads/2026/04/Allergener-bilag-April-2026-2.pdf",
+    "https://emmerys.dk/find-din-emmerys/"
+   ],
+   "evidence": "Emmerys \"Produktoversigt - for oplysninger om allergener\" PDF dated 08-04-2026 (linked from the FAQ on emmerys.dk under \"Kost og allergener\"), row \"Softkerne rugbrød\": per 100 g 866 kJ, protein 6.2 g, kulhydrat 30.2 g, fedt 7.8 g, kostfibre 6.0 g, salt 0.99 g; seen 14 Dec 2026. kcal = kJ / 4.184.",
+   "like": [
+    [
+     1676,
+     1
+    ]
+   ],
+   "icon": "ryebread",
+   "kw": "emmerys økologisk bageri bakery organic softkerne rugbrød soft rye bread seeds",
+   "notes": "Emmerys publishes numbers per 100 g only (no piece weight, no sugar or saturated fat): one portion here = 100 g, so weigh it or log grams. Organic. Same numbers for the sliced loaf."
+  },
+  {
+   "id": "emmerys-vesterhavsrugbroed",
+   "brand": "Emmerys",
+   "section": "bakery",
+   "en": "Emmerys Vesterhav rye bread",
+   "da": "Emmerys Vesterhavsrugbrød",
+   "portion_en": "100 g",
+   "portion_da": "100 g",
+   "weight": 100,
+   "n": {
+    "kcal": 172,
+    "protein": 5.3,
+    "carbs": 22.1,
+    "sugar": null,
+    "fat": 5.2,
+    "satFat": null,
+    "fibre": 5.1,
+    "salt": 0.93
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://emmerys.dk/wp-content/uploads/2026/04/Allergener-bilag-April-2026-2.pdf",
+    "https://emmerys.dk/find-din-emmerys/"
+   ],
+   "evidence": "Emmerys \"Produktoversigt - for oplysninger om allergener\" PDF dated 08-04-2026 (linked from the FAQ on emmerys.dk under \"Kost og allergener\"), row \"Vesterhavsrugbrød\": per 100 g 720 kJ, protein 5.3 g, kulhydrat 22.1 g, fedt 5.2 g, kostfibre 5.1 g, salt 0.93 g; seen 14 Dec 2026. kcal = kJ / 4.184.",
+   "like": [
+    [
+     1674,
+     1
+    ]
+   ],
+   "icon": "ryebread",
+   "kw": "emmerys økologisk bageri bakery organic vesterhavsrugbrød vesterhavs rugbrød rye bread",
+   "notes": "Emmerys publishes numbers per 100 g only (no piece weight, no sugar or saturated fat): one portion here = 100 g, so weigh it or log grams. Organic. Same numbers for the sliced loaf."
+  },
+  {
+   "id": "emmerys-chiarugbroed",
+   "brand": "Emmerys",
+   "section": "bakery",
+   "en": "Emmerys Rye bread with chia",
+   "da": "Emmerys Chiarugbrød",
+   "portion_en": "100 g",
+   "portion_da": "100 g",
+   "weight": 100,
+   "n": {
+    "kcal": 216,
+    "protein": 5.6,
+    "carbs": 30.1,
+    "sugar": null,
+    "fat": 4.9,
+    "satFat": null,
+    "fibre": 4.3,
+    "salt": 2.17
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://emmerys.dk/wp-content/uploads/2026/04/Allergener-bilag-April-2026-2.pdf",
+    "https://emmerys.dk/find-din-emmerys/"
+   ],
+   "evidence": "Emmerys \"Produktoversigt - for oplysninger om allergener\" PDF dated 08-04-2026 (linked from the FAQ on emmerys.dk under \"Kost og allergener\"), row \"Chiarugbrød\": per 100 g 902 kJ, protein 5.6 g, kulhydrat 30.1 g, fedt 4.9 g, kostfibre 4.3 g, salt 2.17 g; seen 14 Dec 2026. kcal = kJ / 4.184.",
+   "like": [
+    [
+     1676,
+     1
+    ]
+   ],
+   "icon": "ryebread",
+   "kw": "emmerys økologisk bageri bakery organic chiarugbrød chia rugbrød rye bread",
+   "notes": "Emmerys publishes numbers per 100 g only (no piece weight, no sugar or saturated fat): one portion here = 100 g, so weigh it or log grams. Organic. Same numbers for the sliced loaf."
+  },
+  {
+   "id": "emmerys-kernestykke",
+   "brand": "Emmerys",
+   "section": "breakfast",
+   "en": "Emmerys Seeded roll (kernestykke)",
+   "da": "Emmerys Kernestykke",
+   "portion_en": "100 g",
+   "portion_da": "100 g",
+   "weight": 100,
+   "n": {
+    "kcal": 237,
+    "protein": 8.3,
+    "carbs": 42.4,
+    "sugar": null,
+    "fat": 3.8,
+    "satFat": null,
+    "fibre": 4.0,
+    "salt": 1.21
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://emmerys.dk/wp-content/uploads/2026/04/Allergener-bilag-April-2026-2.pdf",
+    "https://emmerys.dk/find-din-emmerys/"
+   ],
+   "evidence": "Emmerys \"Produktoversigt - for oplysninger om allergener\" PDF dated 08-04-2026 (linked from the FAQ on emmerys.dk under \"Kost og allergener\"), row \"Kernestykke\": per 100 g 991 kJ, protein 8.3 g, kulhydrat 42.4 g, fedt 3.8 g, kostfibre 4.0 g, salt 1.21 g; seen 14 Dec 2026. kcal = kJ / 4.184.",
+   "like": [
+    [
+     1047,
+     1
+    ]
+   ],
+   "icon": "roll",
+   "kw": "emmerys økologisk bageri bakery organic kernestykke kernebolle grovbolle seeded roll morgenbrød",
+   "notes": "Emmerys publishes numbers per 100 g only (no piece weight, no sugar or saturated fat): one portion here = 100 g, so weigh it or log grams. Organic."
+  },
+  {
+   "id": "emmerys-hvedestykke",
+   "brand": "Emmerys",
+   "section": "breakfast",
+   "en": "Emmerys Wheat roll (hvedestykke)",
+   "da": "Emmerys Hvedestykke",
+   "portion_en": "100 g",
+   "portion_da": "100 g",
+   "weight": 100,
+   "n": {
+    "kcal": 203,
+    "protein": 7.2,
+    "carbs": 40.2,
+    "sugar": null,
+    "fat": 0.8,
+    "satFat": null,
+    "fibre": 2.8,
+    "salt": 1.21
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://emmerys.dk/wp-content/uploads/2026/04/Allergener-bilag-April-2026-2.pdf",
+    "https://emmerys.dk/find-din-emmerys/"
+   ],
+   "evidence": "Emmerys \"Produktoversigt - for oplysninger om allergener\" PDF dated 08-04-2026 (linked from the FAQ on emmerys.dk under \"Kost og allergener\"), row \"Hvedestykke\": per 100 g 851 kJ, protein 7.2 g, kulhydrat 40.2 g, fedt 0.8 g, kostfibre 2.8 g, salt 1.21 g; seen 14 Dec 2026. kcal = kJ / 4.184.",
+   "like": [
+    [
+     1063,
+     1
+    ]
+   ],
+   "icon": "roll",
+   "kw": "emmerys økologisk bageri bakery organic hvedestykke hvedebolle rundstykke wheat roll morgenbrød",
+   "notes": "Emmerys publishes numbers per 100 g only (no piece weight, no sugar or saturated fat): one portion here = 100 g, so weigh it or log grams. Organic."
+  },
+  {
+   "id": "emmerys-batardstykke-birkes",
+   "brand": "Emmerys",
+   "section": "breakfast",
+   "en": "Emmerys Bâtard roll with poppy seeds",
+   "da": "Emmerys Batardstykke med birkes",
+   "portion_en": "100 g",
+   "portion_da": "100 g",
+   "weight": 100,
+   "n": {
+    "kcal": 222,
+    "protein": 7.9,
+    "carbs": 43.3,
+    "sugar": null,
+    "fat": 1.2,
+    "satFat": null,
+    "fibre": 2.2,
+    "salt": 1.36
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://emmerys.dk/wp-content/uploads/2026/04/Allergener-bilag-April-2026-2.pdf",
+    "https://emmerys.dk/find-din-emmerys/"
+   ],
+   "evidence": "Emmerys \"Produktoversigt - for oplysninger om allergener\" PDF dated 08-04-2026 (linked from the FAQ on emmerys.dk under \"Kost og allergener\"), row \"Batardstykke med birkes\": per 100 g 930 kJ, protein 7.9 g, kulhydrat 43.3 g, fedt 1.2 g, kostfibre 2.2 g, salt 1.36 g; seen 14 Dec 2026. kcal = kJ / 4.184.",
+   "like": [
+    [
+     1063,
+     1
+    ]
+   ],
+   "icon": "roll",
+   "kw": "emmerys økologisk bageri bakery organic batardstykke birkes rundstykke poppy seed roll morgenbrød",
+   "notes": "Emmerys publishes numbers per 100 g only (no piece weight, no sugar or saturated fat): one portion here = 100 g, so weigh it or log grams. Organic."
+  },
+  {
+   "id": "emmerys-havrestykke",
+   "brand": "Emmerys",
+   "section": "breakfast",
+   "en": "Emmerys Oat roll (havrestykke)",
+   "da": "Emmerys Havrestykke",
+   "portion_en": "100 g",
+   "portion_da": "100 g",
+   "weight": 100,
+   "n": {
+    "kcal": 234,
+    "protein": 8.2,
+    "carbs": 44.2,
+    "sugar": null,
+    "fat": 2.3,
+    "satFat": null,
+    "fibre": 3.2,
+    "salt": 1.21
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://emmerys.dk/wp-content/uploads/2026/04/Allergener-bilag-April-2026-2.pdf",
+    "https://emmerys.dk/find-din-emmerys/"
+   ],
+   "evidence": "Emmerys \"Produktoversigt - for oplysninger om allergener\" PDF dated 08-04-2026 (linked from the FAQ on emmerys.dk under \"Kost og allergener\"), row \"Havrestykke\": per 100 g 978 kJ, protein 8.2 g, kulhydrat 44.2 g, fedt 2.3 g, kostfibre 3.2 g, salt 1.21 g; seen 14 Dec 2026. kcal = kJ / 4.184.",
+   "like": [
+    [
+     1014,
+     1
+    ]
+   ],
+   "icon": "roll",
+   "kw": "emmerys økologisk bageri bakery organic havrestykke havrebolle havregryn oat roll",
+   "notes": "Emmerys publishes numbers per 100 g only (no piece weight, no sugar or saturated fat): one portion here = 100 g, so weigh it or log grams. Organic."
+  },
+  {
+   "id": "emmerys-mueslibolle",
+   "brand": "Emmerys",
+   "section": "breakfast",
+   "en": "Emmerys Muesli roll (nuts, raisins, cranberries)",
+   "da": "Emmerys Müslibolle",
+   "portion_en": "100 g",
+   "portion_da": "100 g",
+   "weight": 100,
+   "n": {
+    "kcal": 212,
+    "protein": 5.8,
+    "carbs": 40.4,
+    "sugar": null,
+    "fat": 2.5,
+    "satFat": null,
+    "fibre": 2.8,
+    "salt": 1.15
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://emmerys.dk/wp-content/uploads/2026/04/Allergener-bilag-April-2026-2.pdf",
+    "https://emmerys.dk/find-din-emmerys/"
+   ],
+   "evidence": "Emmerys \"Produktoversigt - for oplysninger om allergener\" PDF dated 08-04-2026 (linked from the FAQ on emmerys.dk under \"Kost og allergener\"), row \"Müslibolle\": per 100 g 886 kJ, protein 5.8 g, kulhydrat 40.4 g, fedt 2.5 g, kostfibre 2.8 g, salt 1.15 g; seen 14 Dec 2026. kcal = kJ / 4.184.",
+   "like": [
+    [
+     1014,
+     0.8
+    ],
+    [
+     396,
+     0.2
+    ]
+   ],
+   "icon": "roll",
+   "kw": "emmerys økologisk bageri bakery organic müslibolle muslibolle musli nødder rosiner muesli roll",
+   "notes": "Emmerys publishes numbers per 100 g only (no piece weight, no sugar or saturated fat): one portion here = 100 g, so weigh it or log grams. Organic."
+  },
+  {
+   "id": "emmerys-chokorug",
+   "brand": "Emmerys",
+   "section": "breakfast",
+   "en": "Emmerys Rye roll with dark chocolate (chokorug)",
+   "da": "Emmerys Chokorug",
+   "portion_en": "100 g",
+   "portion_da": "100 g",
+   "weight": 100,
+   "n": {
+    "kcal": 307,
+    "protein": 6.3,
+    "carbs": 40.6,
+    "sugar": null,
+    "fat": 13.7,
+    "satFat": null,
+    "fibre": 6.8,
+    "salt": 0.6
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://emmerys.dk/wp-content/uploads/2026/04/Allergener-bilag-April-2026-2.pdf",
+    "https://emmerys.dk/find-din-emmerys/"
+   ],
+   "evidence": "Emmerys \"Produktoversigt - for oplysninger om allergener\" PDF dated 08-04-2026 (linked from the FAQ on emmerys.dk under \"Kost og allergener\"), row \"Chokorug\": per 100 g 1285 kJ, protein 6.3 g, kulhydrat 40.6 g, fedt 13.7 g, kostfibre 6.8 g, salt 0.6 g; seen 14 Dec 2026. kcal = kJ / 4.184.",
+   "like": [
+    [
+     1676,
+     0.6
+    ],
+    [
+     1022,
+     0.4
+    ]
+   ],
+   "icon": "ryebread",
+   "kw": "emmerys økologisk bageri bakery organic chokorug rugbolle chokolade rye chocolate roll",
+   "notes": "Emmerys publishes numbers per 100 g only (no piece weight, no sugar or saturated fat): one portion here = 100 g, so weigh it or log grams. Organic."
+  },
+  {
+   "id": "emmerys-foccacia",
+   "brand": "Emmerys",
+   "section": "bakery",
+   "en": "Emmerys Focaccia with olive oil and thyme",
+   "da": "Emmerys Foccacia",
+   "portion_en": "100 g",
+   "portion_da": "100 g",
+   "weight": 100,
+   "n": {
+    "kcal": 242,
+    "protein": 6.3,
+    "carbs": 35.2,
+    "sugar": null,
+    "fat": 7.8,
+    "satFat": null,
+    "fibre": 1.6,
+    "salt": 3.06
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://emmerys.dk/wp-content/uploads/2026/04/Allergener-bilag-April-2026-2.pdf",
+    "https://emmerys.dk/find-din-emmerys/"
+   ],
+   "evidence": "Emmerys \"Produktoversigt - for oplysninger om allergener\" PDF dated 08-04-2026 (linked from the FAQ on emmerys.dk under \"Kost og allergener\"), row \"Foccacia\": per 100 g 1011 kJ, protein 6.3 g, kulhydrat 35.2 g, fedt 7.8 g, kostfibre 1.6 g, salt 3.06 g; seen 14 Dec 2026. kcal = kJ / 4.184.",
+   "like": [
+    [
+     1703,
+     1
+    ]
+   ],
+   "icon": "bread",
+   "kw": "emmerys økologisk bageri bakery organic focaccia foccacia olivenolie timian italiensk brød",
+   "notes": "Emmerys publishes numbers per 100 g only (no piece weight, no sugar or saturated fat): one portion here = 100 g, so weigh it or log grams. Organic. Salt 3.06 g per 100 g as printed in the table (high, likely salt on top)."
+  },
+  {
+   "id": "emmerys-scone",
+   "brand": "Emmerys",
+   "section": "bakery",
+   "en": "Emmerys Butter scone with dark chocolate",
+   "da": "Emmerys Scone",
+   "portion_en": "100 g",
+   "portion_da": "100 g",
+   "weight": 100,
+   "n": {
+    "kcal": 401,
+    "protein": 7.2,
+    "carbs": 61.2,
+    "sugar": null,
+    "fat": 13.2,
+    "satFat": null,
+    "fibre": 2.8,
+    "salt": 0.22
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://emmerys.dk/wp-content/uploads/2026/04/Allergener-bilag-April-2026-2.pdf",
+    "https://emmerys.dk/find-din-emmerys/"
+   ],
+   "evidence": "Emmerys \"Produktoversigt - for oplysninger om allergener\" PDF dated 08-04-2026 (linked from the FAQ on emmerys.dk under \"Kost og allergener\"), row \"Scone\": per 100 g 1677 kJ, protein 7.2 g, kulhydrat 61.2 g, fedt 13.2 g, kostfibre 2.8 g, salt 0.22 g; seen 14 Dec 2026. kcal = kJ / 4.184.",
+   "like": [
+    [
+     838,
+     0.8
+    ],
+    [
+     1022,
+     0.2
+    ]
+   ],
+   "icon": "roll",
+   "kw": "emmerys økologisk bageri bakery organic scone scones smørbagt chokolade chocolate",
+   "notes": "Emmerys publishes numbers per 100 g only (no piece weight, no sugar or saturated fat): one portion here = 100 g, so weigh it or log grams. Organic."
+  },
+  {
+   "id": "emmerys-toasty",
+   "brand": "Emmerys",
+   "section": "sandwich",
+   "en": "Emmerys Ham & cheese toasty",
+   "da": "Emmerys Toasty",
+   "portion_en": "100 g",
+   "portion_da": "100 g",
+   "weight": 100,
+   "n": {
+    "kcal": 367,
+    "protein": 8.7,
+    "carbs": 28.9,
+    "sugar": null,
+    "fat": 24.0,
+    "satFat": null,
+    "fibre": 1.4,
+    "salt": 1.64
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://emmerys.dk/wp-content/uploads/2026/04/Allergener-bilag-April-2026-2.pdf",
+    "https://emmerys.dk/find-din-emmerys/"
+   ],
+   "evidence": "Emmerys \"Produktoversigt - for oplysninger om allergener\" PDF dated 08-04-2026 (linked from the FAQ on emmerys.dk under \"Kost og allergener\"), row \"Toasty\": per 100 g 1537 kJ, protein 8.7 g, kulhydrat 28.9 g, fedt 24.0 g, kostfibre 1.4 g, salt 1.64 g; seen 14 Dec 2026. kcal = kJ / 4.184.",
+   "like": [
+    [
+     1138,
+     1
+    ]
+   ],
+   "icon": "toast",
+   "kw": "emmerys økologisk bageri bakery organic toasty toast skinke ost ham cheese",
+   "notes": "Emmerys publishes numbers per 100 g only (no piece weight, no sugar or saturated fat): one portion here = 100 g, so weigh it or log grams. Organic."
+  },
+  {
+   "id": "emmerys-spinatsnegl",
+   "brand": "Emmerys",
+   "section": "snack",
+   "en": "Emmerys Spinach & feta swirl",
+   "da": "Emmerys Spinatsnegl",
+   "portion_en": "100 g",
+   "portion_da": "100 g",
+   "weight": 100,
+   "n": {
+    "kcal": 256,
+    "protein": 5.6,
+    "carbs": 21.8,
+    "sugar": null,
+    "fat": 15.9,
+    "satFat": null,
+    "fibre": 1.9,
+    "salt": 1.31
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://emmerys.dk/wp-content/uploads/2026/04/Allergener-bilag-April-2026-2.pdf",
+    "https://emmerys.dk/find-din-emmerys/"
+   ],
+   "evidence": "Emmerys \"Produktoversigt - for oplysninger om allergener\" PDF dated 08-04-2026 (linked from the FAQ on emmerys.dk under \"Kost og allergener\"), row \"Spinatsnegl\": per 100 g 1072 kJ, protein 5.6 g, kulhydrat 21.8 g, fedt 15.9 g, kostfibre 1.9 g, salt 1.31 g; seen 14 Dec 2026. kcal = kJ / 4.184.",
+   "like": [
+    [
+     280,
+     0.6
+    ],
+    [
+     1741,
+     0.4
+    ]
+   ],
+   "icon": "spinach",
+   "kw": "emmerys økologisk bageri bakery organic spinatsnegl spinat salatost feta mynte spinach swirl",
+   "notes": "Emmerys publishes numbers per 100 g only (no piece weight, no sugar or saturated fat): one portion here = 100 g, so weigh it or log grams. Organic."
+  },
+  {
+   "id": "emmerys-tebirkes",
+   "brand": "Emmerys",
+   "section": "bakery",
+   "en": "Emmerys Tebirkes (poppy seed pastry)",
+   "da": "Emmerys Tebirkes",
+   "portion_en": "100 g",
+   "portion_da": "100 g",
+   "weight": 100,
+   "n": {
+    "kcal": 412,
+    "protein": 4.9,
+    "carbs": 39.3,
+    "sugar": null,
+    "fat": 26.2,
+    "satFat": null,
+    "fibre": 1.6,
+    "salt": 0.59
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://emmerys.dk/wp-content/uploads/2026/04/Allergener-bilag-April-2026-2.pdf",
+    "https://emmerys.dk/find-din-emmerys/"
+   ],
+   "evidence": "Emmerys \"Produktoversigt - for oplysninger om allergener\" PDF dated 08-04-2026 (linked from the FAQ on emmerys.dk under \"Kost og allergener\"), row \"Tebirkes\": per 100 g 1723 kJ, protein 4.9 g, kulhydrat 39.3 g, fedt 26.2 g, kostfibre 1.6 g, salt 0.59 g; seen 14 Dec 2026. kcal = kJ / 4.184.",
+   "like": [
+    [
+     230,
+     1
+    ]
+   ],
+   "icon": "danish",
+   "kw": "emmerys økologisk bageri bakery organic tebirkes birkes wienerbrød remonce marcipan poppy seed danish pastry",
+   "notes": "Emmerys publishes numbers per 100 g only (no piece weight, no sugar or saturated fat): one portion here = 100 g, so weigh it or log grams. Organic."
+  },
+  {
+   "id": "emmerys-croissant",
+   "brand": "Emmerys",
+   "section": "bakery",
+   "en": "Emmerys Butter croissant",
+   "da": "Emmerys Croissant",
+   "portion_en": "100 g",
+   "portion_da": "100 g",
+   "weight": 100,
+   "n": {
+    "kcal": 356,
+    "protein": 6.6,
+    "carbs": 33.4,
+    "sugar": null,
+    "fat": 21.6,
+    "satFat": null,
+    "fibre": 1.4,
+    "salt": 0.84
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://emmerys.dk/wp-content/uploads/2026/04/Allergener-bilag-April-2026-2.pdf",
+    "https://emmerys.dk/find-din-emmerys/"
+   ],
+   "evidence": "Emmerys \"Produktoversigt - for oplysninger om allergener\" PDF dated 08-04-2026 (linked from the FAQ on emmerys.dk under \"Kost og allergener\"), row \"Croissant\": per 100 g 1488 kJ, protein 6.6 g, kulhydrat 33.4 g, fedt 21.6 g, kostfibre 1.4 g, salt 0.84 g; seen 14 Dec 2026. kcal = kJ / 4.184.",
+   "like": [
+    [
+     223,
+     1
+    ]
+   ],
+   "icon": "croissant",
+   "kw": "emmerys økologisk bageri bakery organic croissant smørcroissant butter croissant",
+   "notes": "Emmerys publishes numbers per 100 g only (no piece weight, no sugar or saturated fat): one portion here = 100 g, so weigh it or log grams. Organic."
+  },
+  {
+   "id": "emmerys-chokolade-croissant",
+   "brand": "Emmerys",
+   "section": "bakery",
+   "en": "Emmerys Chocolate croissant (marzipan, hazelnut)",
+   "da": "Emmerys Croissant chokolade",
+   "portion_en": "100 g",
+   "portion_da": "100 g",
+   "weight": 100,
+   "n": {
+    "kcal": 400,
+    "protein": 5.6,
+    "carbs": 37.0,
+    "sugar": null,
+    "fat": 25.6,
+    "satFat": null,
+    "fibre": 2.3,
+    "salt": 0.66
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://emmerys.dk/wp-content/uploads/2026/04/Allergener-bilag-April-2026-2.pdf",
+    "https://emmerys.dk/find-din-emmerys/"
+   ],
+   "evidence": "Emmerys \"Produktoversigt - for oplysninger om allergener\" PDF dated 08-04-2026 (linked from the FAQ on emmerys.dk under \"Kost og allergener\"), row \"Croissant chokolade\": per 100 g 1675 kJ, protein 5.6 g, kulhydrat 37.0 g, fedt 25.6 g, kostfibre 2.3 g, salt 0.66 g; seen 14 Dec 2026. kcal = kJ / 4.184.",
+   "like": [
+    [
+     223,
+     0.75
+    ],
+    [
+     1022,
+     0.25
+    ]
+   ],
+   "icon": "croissant",
+   "kw": "emmerys økologisk bageri bakery organic chokoladecroissant croissant chokolade marcipan hasselnød chocolate croissant",
+   "notes": "Emmerys publishes numbers per 100 g only (no piece weight, no sugar or saturated fat): one portion here = 100 g, so weigh it or log grams. Organic."
+  },
+  {
+   "id": "emmerys-kanelsnegl",
+   "brand": "Emmerys",
+   "section": "bakery",
+   "en": "Emmerys Cinnamon snail (kanelsnegl)",
+   "da": "Emmerys Kanelsnegl",
+   "portion_en": "100 g",
+   "portion_da": "100 g",
+   "weight": 100,
+   "n": {
+    "kcal": 389,
+    "protein": 5.5,
+    "carbs": 37.2,
+    "sugar": null,
+    "fat": 24.3,
+    "satFat": null,
+    "fibre": 2.0,
+    "salt": 0.7
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://emmerys.dk/wp-content/uploads/2026/04/Allergener-bilag-April-2026-2.pdf",
+    "https://emmerys.dk/find-din-emmerys/"
+   ],
+   "evidence": "Emmerys \"Produktoversigt - for oplysninger om allergener\" PDF dated 08-04-2026 (linked from the FAQ on emmerys.dk under \"Kost og allergener\"), row \"Kanelsnegl\": per 100 g 1628 kJ, protein 5.5 g, kulhydrat 37.2 g, fedt 24.3 g, kostfibre 2.0 g, salt 0.7 g; seen 14 Dec 2026. kcal = kJ / 4.184.",
+   "like": [
+    [
+     279,
+     1
+    ]
+   ],
+   "icon": "danish",
+   "kw": "emmerys økologisk bageri bakery organic kanelsnegl kanel snegl cinnamon roll wienerbrød chokolade hasselnød",
+   "notes": "Emmerys publishes numbers per 100 g only (no piece weight, no sugar or saturated fat): one portion here = 100 g, so weigh it or log grams. Organic."
+  },
+  {
+   "id": "emmerys-froesnapper",
+   "brand": "Emmerys",
+   "section": "bakery",
+   "en": "Emmerys Frøsnapper (seeded pastry twist)",
+   "da": "Emmerys Frøsnapper",
+   "portion_en": "100 g",
+   "portion_da": "100 g",
+   "weight": 100,
+   "n": {
+    "kcal": 433,
+    "protein": 7.0,
+    "carbs": 33.1,
+    "sugar": null,
+    "fat": 29.7,
+    "satFat": null,
+    "fibre": 3.4,
+    "salt": 0.5
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://emmerys.dk/wp-content/uploads/2026/04/Allergener-bilag-April-2026-2.pdf",
+    "https://emmerys.dk/find-din-emmerys/"
+   ],
+   "evidence": "Emmerys \"Produktoversigt - for oplysninger om allergener\" PDF dated 08-04-2026 (linked from the FAQ on emmerys.dk under \"Kost og allergener\"), row \"Frøsnapper\": per 100 g 1813 kJ, protein 7.0 g, kulhydrat 33.1 g, fedt 29.7 g, kostfibre 3.4 g, salt 0.5 g; seen 14 Dec 2026. kcal = kJ / 4.184.",
+   "like": [
+    [
+     230,
+     1
+    ]
+   ],
+   "icon": "danish",
+   "kw": "emmerys økologisk bageri bakery organic frøsnapper frosnapper wienerbrød birkes sesam seeds danish pastry",
+   "notes": "Emmerys publishes numbers per 100 g only (no piece weight, no sugar or saturated fat): one portion here = 100 g, so weigh it or log grams. Organic."
+  },
+  {
+   "id": "emmerys-spandauer-rabarber-blomme",
+   "brand": "Emmerys",
+   "section": "bakery",
+   "en": "Emmerys Danish with custard and rhubarb-plum compote (spandauer)",
+   "da": "Emmerys Spandauer m. rabarber/blomme kompot",
+   "portion_en": "100 g",
+   "portion_da": "100 g",
+   "weight": 100,
+   "n": {
+    "kcal": 342,
+    "protein": 4.3,
+    "carbs": 35.8,
+    "sugar": null,
+    "fat": 20.4,
+    "satFat": null,
+    "fibre": 1.5,
+    "salt": 0.0
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://emmerys.dk/wp-content/uploads/2026/04/Allergener-bilag-April-2026-2.pdf",
+    "https://emmerys.dk/find-din-emmerys/"
+   ],
+   "evidence": "Emmerys \"Produktoversigt - for oplysninger om allergener\" PDF dated 08-04-2026 (linked from the FAQ on emmerys.dk under \"Kost og allergener\"), row \"Spandauer m. rabarber/blomme kompot\": per 100 g 1433 kJ, protein 4.3 g, kulhydrat 35.8 g, fedt 20.4 g, kostfibre 1.5 g, salt 0.0 g; seen 14 Dec 2026. kcal = kJ / 4.184.",
+   "like": [
+    [
+     181,
+     1
+    ]
+   ],
+   "icon": "danish",
+   "kw": "emmerys økologisk bageri bakery organic spandauer rabarber blomme kompot creme wienerbrød custard danish",
+   "notes": "Emmerys publishes numbers per 100 g only (no piece weight, no sugar or saturated fat): one portion here = 100 g, so weigh it or log grams. Organic."
+  },
+  {
+   "id": "emmerys-chokoladecreme-kage",
+   "brand": "Emmerys",
+   "section": "sweet",
+   "en": "Emmerys Chocolate cream cake (no wheat flour)",
+   "da": "Emmerys Chokoladecreme kage",
+   "portion_en": "100 g",
+   "portion_da": "100 g",
+   "weight": 100,
+   "n": {
+    "kcal": 468,
+    "protein": 5.1,
+    "carbs": 38.1,
+    "sugar": null,
+    "fat": 31.7,
+    "satFat": null,
+    "fibre": 2.3,
+    "salt": 0.02
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://emmerys.dk/wp-content/uploads/2026/04/Allergener-bilag-April-2026-2.pdf",
+    "https://emmerys.dk/find-din-emmerys/"
+   ],
+   "evidence": "Emmerys \"Produktoversigt - for oplysninger om allergener\" PDF dated 08-04-2026 (linked from the FAQ on emmerys.dk under \"Kost og allergener\"), row \"Chokoladecreme kage\": per 100 g 1960 kJ, protein 5.1 g, kulhydrat 38.1 g, fedt 31.7 g, kostfibre 2.3 g, salt 0.02 g; seen 14 Dec 2026. kcal = kJ / 4.184.",
+   "like": [
+    [
+     276,
+     0.6
+    ],
+    [
+     1022,
+     0.4
+    ]
+   ],
+   "icon": "cake",
+   "kw": "emmerys økologisk bageri bakery organic chokoladecremekage chokoladekage chocolate cake glutenfri uden hvedemel",
+   "notes": "Emmerys publishes numbers per 100 g only (no piece weight, no sugar or saturated fat): one portion here = 100 g, so weigh it or log grams. Organic."
+  },
+  {
+   "id": "emmerys-citronmaane",
+   "brand": "Emmerys",
+   "section": "sweet",
+   "en": "Emmerys Lemon cake (citronmåne)",
+   "da": "Emmerys Citronmåne",
+   "portion_en": "100 g",
+   "portion_da": "100 g",
+   "weight": 100,
+   "n": {
+    "kcal": 318,
+    "protein": 3.6,
+    "carbs": 47.3,
+    "sugar": null,
+    "fat": 12.5,
+    "satFat": null,
+    "fibre": 0.5,
+    "salt": 0.43
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://emmerys.dk/wp-content/uploads/2026/04/Allergener-bilag-April-2026-2.pdf",
+    "https://emmerys.dk/find-din-emmerys/"
+   ],
+   "evidence": "Emmerys \"Produktoversigt - for oplysninger om allergener\" PDF dated 08-04-2026 (linked from the FAQ on emmerys.dk under \"Kost og allergener\"), row \"Citronmåne\": per 100 g 1330 kJ, protein 3.6 g, kulhydrat 47.3 g, fedt 12.5 g, kostfibre 0.5 g, salt 0.43 g; seen 14 Dec 2026. kcal = kJ / 4.184.",
+   "like": [
+    [
+     259,
+     1
+    ]
+   ],
+   "icon": "cake",
+   "kw": "emmerys økologisk bageri bakery organic citronmåne citronkage lemon cake marcipan",
+   "notes": "Emmerys publishes numbers per 100 g only (no piece weight, no sugar or saturated fat): one portion here = 100 g, so weigh it or log grams. Organic."
+  },
+  {
+   "id": "emmerys-choko-sandkage",
+   "brand": "Emmerys",
+   "section": "sweet",
+   "en": "Emmerys Chocolate pound cake",
+   "da": "Emmerys Choko sandkage",
+   "portion_en": "100 g",
+   "portion_da": "100 g",
+   "weight": 100,
+   "n": {
+    "kcal": 380,
+    "protein": 4.0,
+    "carbs": 42.8,
+    "sugar": null,
+    "fat": 22.4,
+    "satFat": null,
+    "fibre": 1.4,
+    "salt": 0.2
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://emmerys.dk/wp-content/uploads/2026/04/Allergener-bilag-April-2026-2.pdf",
+    "https://emmerys.dk/find-din-emmerys/"
+   ],
+   "evidence": "Emmerys \"Produktoversigt - for oplysninger om allergener\" PDF dated 08-04-2026 (linked from the FAQ on emmerys.dk under \"Kost og allergener\"), row \"Choko sandkage\": per 100 g 1592 kJ, protein 4.0 g, kulhydrat 42.8 g, fedt 22.4 g, kostfibre 1.4 g, salt 0.2 g; seen 14 Dec 2026. kcal = kJ / 4.184.",
+   "like": [
+    [
+     359,
+     0.7
+    ],
+    [
+     276,
+     0.3
+    ]
+   ],
+   "icon": "cake",
+   "kw": "emmerys økologisk bageri bakery organic chokosandkage sandkage chokolade pound cake chocolate",
+   "notes": "Emmerys publishes numbers per 100 g only (no piece weight, no sugar or saturated fat): one portion here = 100 g, so weigh it or log grams. Organic."
+  },
+  {
+   "id": "emmerys-hindbaersnitte",
+   "brand": "Emmerys",
+   "section": "sweet",
+   "en": "Emmerys Raspberry slice (hindbærsnitte)",
+   "da": "Emmerys Hindbærsnitte",
+   "portion_en": "100 g",
+   "portion_da": "100 g",
+   "weight": 100,
+   "n": {
+    "kcal": 413,
+    "protein": 4.3,
+    "carbs": 52.3,
+    "sugar": null,
+    "fat": 20.6,
+    "satFat": null,
+    "fibre": 1.7,
+    "salt": 0.3
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://emmerys.dk/wp-content/uploads/2026/04/Allergener-bilag-April-2026-2.pdf",
+    "https://emmerys.dk/find-din-emmerys/"
+   ],
+   "evidence": "Emmerys \"Produktoversigt - for oplysninger om allergener\" PDF dated 08-04-2026 (linked from the FAQ on emmerys.dk under \"Kost og allergener\"), row \"Hindbærsnitte\": per 100 g 1727 kJ, protein 4.3 g, kulhydrat 52.3 g, fedt 20.6 g, kostfibre 1.7 g, salt 0.3 g; seen 14 Dec 2026. kcal = kJ / 4.184.",
+   "like": [
+    [
+     551,
+     0.8
+    ],
+    [
+     972,
+     0.2
+    ]
+   ],
+   "icon": "cake",
+   "kw": "emmerys økologisk bageri bakery organic hindbærsnitte hindbaersnitte raspberry slice marcipan",
+   "notes": "Emmerys publishes numbers per 100 g only (no piece weight, no sugar or saturated fat): one portion here = 100 g, so weigh it or log grams. Organic."
+  },
+  {
+   "id": "emmerys-brownie-valnoedder",
+   "brand": "Emmerys",
+   "section": "sweet",
+   "en": "Emmerys Brownie with walnuts",
+   "da": "Emmerys Brownie med valnødder",
+   "portion_en": "100 g",
+   "portion_da": "100 g",
+   "weight": 100,
+   "n": {
+    "kcal": 433,
+    "protein": 6.1,
+    "carbs": 50.5,
+    "sugar": null,
+    "fat": 23.4,
+    "satFat": null,
+    "fibre": 1.3,
+    "salt": 0.26
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://emmerys.dk/wp-content/uploads/2026/04/Allergener-bilag-April-2026-2.pdf",
+    "https://emmerys.dk/find-din-emmerys/"
+   ],
+   "evidence": "Emmerys \"Produktoversigt - for oplysninger om allergener\" PDF dated 08-04-2026 (linked from the FAQ on emmerys.dk under \"Kost og allergener\"), row \"Brownie med valnødder\": per 100 g 1813 kJ, protein 6.1 g, kulhydrat 50.5 g, fedt 23.4 g, kostfibre 1.3 g, salt 0.26 g; seen 14 Dec 2026. kcal = kJ / 4.184.",
+   "like": [
+    [
+     276,
+     1
+    ]
+   ],
+   "icon": "cake",
+   "kw": "emmerys økologisk bageri bakery organic brownie valnødder walnut chokolade chocolate",
+   "notes": "Emmerys publishes numbers per 100 g only (no piece weight, no sugar or saturated fat): one portion here = 100 g, so weigh it or log grams. Organic."
+  },
+  {
+   "id": "emmerys-tosca-snitte",
+   "brand": "Emmerys",
+   "section": "sweet",
+   "en": "Emmerys Tosca slice (almond caramel)",
+   "da": "Emmerys Tosca snitte",
+   "portion_en": "100 g",
+   "portion_da": "100 g",
+   "weight": 100,
+   "n": {
+    "kcal": 445,
+    "protein": 5.0,
+    "carbs": 41.5,
+    "sugar": null,
+    "fat": 28.2,
+    "satFat": null,
+    "fibre": 0.9,
+    "salt": 0.2
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://emmerys.dk/wp-content/uploads/2026/04/Allergener-bilag-April-2026-2.pdf",
+    "https://emmerys.dk/find-din-emmerys/"
+   ],
+   "evidence": "Emmerys \"Produktoversigt - for oplysninger om allergener\" PDF dated 08-04-2026 (linked from the FAQ on emmerys.dk under \"Kost og allergener\"), row \"Tosca snitte\": per 100 g 1860 kJ, protein 5.0 g, kulhydrat 41.5 g, fedt 28.2 g, kostfibre 0.9 g, salt 0.2 g; seen 14 Dec 2026. kcal = kJ / 4.184.",
+   "like": [
+    [
+     359,
+     0.6
+    ],
+    [
+     787,
+     0.4
+    ]
+   ],
+   "icon": "cake",
+   "kw": "emmerys økologisk bageri bakery organic toscasnitte tosca snitte mandler karamel almond cake",
+   "notes": "Emmerys publishes numbers per 100 g only (no piece weight, no sugar or saturated fat): one portion here = 100 g, so weigh it or log grams. Organic."
+  },
+  {
+   "id": "emmerys-romkugle",
+   "brand": "Emmerys",
+   "section": "sweet",
+   "en": "Emmerys Rum ball (romkugle)",
+   "da": "Emmerys Romkugle",
+   "portion_en": "100 g",
+   "portion_da": "100 g",
+   "weight": 100,
+   "n": {
+    "kcal": 373,
+    "protein": 5.8,
+    "carbs": 39.7,
+    "sugar": null,
+    "fat": 19.6,
+    "satFat": null,
+    "fibre": 4.8,
+    "salt": 0.34
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://emmerys.dk/wp-content/uploads/2026/04/Allergener-bilag-April-2026-2.pdf",
+    "https://emmerys.dk/find-din-emmerys/"
+   ],
+   "evidence": "Emmerys \"Produktoversigt - for oplysninger om allergener\" PDF dated 08-04-2026 (linked from the FAQ on emmerys.dk under \"Kost og allergener\"), row \"Romkugle\": per 100 g 1562 kJ, protein 5.8 g, kulhydrat 39.7 g, fedt 19.6 g, kostfibre 4.8 g, salt 0.34 g; seen 14 Dec 2026. kcal = kJ / 4.184.",
+   "like": [
+    [
+     1581,
+     1
+    ]
+   ],
+   "icon": "chocolate",
+   "kw": "emmerys økologisk bageri bakery organic romkugle romkugler rum ball kokos chokolade",
+   "notes": "Emmerys publishes numbers per 100 g only (no piece weight, no sugar or saturated fat): one portion here = 100 g, so weigh it or log grams. Organic."
+  },
+  {
+   "id": "emmerys-choko-kokossnitte",
+   "brand": "Emmerys",
+   "section": "sweet",
+   "en": "Emmerys Chocolate coconut slice",
+   "da": "Emmerys Choko-kokossnitte",
+   "portion_en": "100 g",
+   "portion_da": "100 g",
+   "weight": 100,
+   "n": {
+    "kcal": 485,
+    "protein": 5.5,
+    "carbs": 35.5,
+    "sugar": null,
+    "fat": 34.6,
+    "satFat": null,
+    "fibre": 7.1,
+    "salt": 0.2
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://emmerys.dk/wp-content/uploads/2026/04/Allergener-bilag-April-2026-2.pdf",
+    "https://emmerys.dk/find-din-emmerys/"
+   ],
+   "evidence": "Emmerys \"Produktoversigt - for oplysninger om allergener\" PDF dated 08-04-2026 (linked from the FAQ on emmerys.dk under \"Kost og allergener\"), row \"Choko-kokossnitte\": per 100 g 2028 kJ, protein 5.5 g, kulhydrat 35.5 g, fedt 34.6 g, kostfibre 7.1 g, salt 0.2 g; seen 14 Dec 2026. kcal = kJ / 4.184.",
+   "like": [
+    [
+     1580,
+     0.6
+    ],
+    [
+     1022,
+     0.4
+    ]
+   ],
+   "icon": "cake",
+   "kw": "emmerys økologisk bageri bakery organic chokokokossnitte kokossnitte kokos chokolade coconut slice",
+   "notes": "Emmerys publishes numbers per 100 g only (no piece weight, no sugar or saturated fat): one portion here = 100 g, so weigh it or log grams. Organic."
   }
  ]
 }
