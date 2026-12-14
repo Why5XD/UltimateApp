@@ -597,21 +597,21 @@
    "evidence": "max.dk \"Næringsværdier\" table, section \"Burgere\", row \"Salat Wrap burger\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Description and the same numbers on the Danish product page. Listed on the Danish menu page https://www.max.dk/mad/menu/hamburgere/.",
    "like": [
     [
-     1067,
-     0.6
+     1739,
+     0.4
     ],
     [
      98,
-     0.2
+     0.25
     ],
     [
-     1955,
-     0.2
+     1964,
+     0.35
     ]
    ],
    "icon": "burger",
    "kw": "salat wrap salad wrap lowcarb low carb uden brød no bun glutenfri salatblade",
-   "notes": "Beef burger served in iceberg leaves instead of a bun (cheese, tomato, onion, original dressing): only 5.8 g carbs."
+   "notes": "Beef burger served in iceberg leaves instead of a bun (cheese, tomato, onion, original dressing): only 5.8 g carbs. Like foods = beef mince 8-12 % (Frida 1739) + processed cheese + mayonnaise: these shares reproduce the published protein and fat (~124 g mince, ~44 g cheese, ~26 g mayo: P 34.9 / F 44.2 g vs 30.3 / 43.1 g) and, unlike the raw 15-20 % mince (1067) and the burger dressing (1955), all three have every vitamin and mineral in Frida (with them the burger had no vitamin B12, C or K)."
   },
   {
    "id": "max-double-maxburger",
@@ -1239,13 +1239,21 @@
    "evidence": "max.dk \"Næringsværdier\" table, section \"Tilbehør & Dip\", row \"Chicken wings - 5 stk\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Listed on the Danish menu page https://www.max.dk/mad/menu/tilbehor-dip/.",
    "like": [
     [
-     1229,
-     1
+     990,
+     0.69
+    ],
+    [
+     192,
+     0.15
+    ],
+    [
+     1483,
+     0.16
     ]
    ],
    "icon": "chickenwing",
    "kw": "chicken wings kyllingevinger vinger wings",
-   "notes": "Side order from \"Tilbehør & Dip\" (3 pieces: 123 g, 332 kcal; 10 pieces: 417 g, 1126 kcal)."
+   "notes": "Side order from \"Tilbehør & Dip\" (3 pieces: 123 g, 332 kcal; 10 pieces: 417 g, 1126 kcal). Like foods = raw chicken wing with skin (Frida 990) + breadcrumbs + frying oil: ~204 g wing, ~24 g crumbs, ~10 g oil reproduce the published P 41.8 / C 16.6 / F 35.6 g (41.7 / 16.8 / 35.1 g); the fried battered chicken (1229) used before has no vitamin E in Frida."
   },
   {
    "id": "max-crispy-green-nuggets-6-pieces",
