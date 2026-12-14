@@ -1,0 +1,2074 @@
+{
+ "chains": {
+  "Subway": {
+   "in_denmark": "15 restaurants listed on subway.dk/da/butikker on 14 Dec 2026 (Aalborg City, Aalborg Storcenter, Amager Centret, City2, Fields, Frederiksberg Centret, Glostrup, Herning, Ishøj, Kolding, Lyngby, Nørrebro Bycenter, Randers, Vejle Banegård, VestsjællandsCentret): https://www.subway.dk/da/butikker",
+   "nutrition_source": "Denmark publishes allergens only (https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf). Used Subway Finland's official 'Ravintoainetaulukko October 2026' (https://cdn.sanity.io/files/1w9rgnk1/production/e2b67d11b639ecafa69f928badcd4b32ec3e85fe.pdf): full per-serving kcal, fat, sat. fat, carbs, sugars, fibre, protein, salt and serving weight for every sub, wrap, cookie, bread, cheese, filling, sauce and vegetable. Same Nordic Subway web system as subway.dk and the same breads/fillings/sauces in the Danish allergen list. Items picked from the Danish menu pages (subs + wraps) and Danish allergen list (cookies, sauces, cheese). Salads left out (see rejected).",
+   "count": 41
+  },
+  "Domino's": {
+   "in_denmark": "6 stores listed on dominos.dk/butikker on 14 Dec 2026 (Roskilde, Amagerbrogade København S, Hvidovre, Greve, Slagelse, Rødovre): https://www.dominos.dk/butikker ; menu https://www.dominos.dk/menu/pizza",
+   "nutrition_source": "Denmark publishes allergens only (dominos.dk/om-dominos/allergiguide). Used Domino's Iceland's official whole-pizza table (Sept 2026, https://www.dominos.is/media/z2nirsi3/naeringargildi_matsedilspizzur_allt_isl-ens-28092026.pdf): kcal, fat, sat. fat, carbs, sugars, fibre, protein, salt per whole pizza for small / medium / large classic, Italian and pan. Same owner group as Domino's Denmark (dominos.dk/om-dominos: Pizza Pizza Denmark A/S also owns the Icelandic market). Hawaiian, Domino's Classic and Pepperoni Feast (Iceland: Pepperoni Veisla) have the same toppings in both countries ('official'); the Chicken King Kebab and Mixed King Kebab are 'estimate' (closest Icelandic kebab pizza, different meat/dressing). Classic crust, small + medium whole pizzas (sizes assumed equal). No slice items: neither country states slice counts, and no pizza weights are published.",
+   "count": 10
+  }
+ },
+ "rejected": [
+  {
+   "chain": "Pizza Hut",
+   "why": "No longer in Denmark: pizzahut.dk now redirects to pizzahut.se (checked 14 Dec 2026); reported bankrupt in Denmark in Nov 2025 with all 13 restaurants closed (skagenonline.dk/faq/er-pizza-hut-dansk, via search results; the UK/Swedish franchise owner DC London Pie / NRG Pizza also went bankrupt)."
+  },
+  {
+   "chain": "Papa John's",
+   "why": "No restaurants in Denmark found (only a 2018 note that it was looking for Danish franchisees)."
+  },
+  {
+   "chain": "Letz Sushi",
+   "why": "Closed in 2024 (owner Lars Larsen Group press release 'Letz Sushi closes down', 06.02.2024: https://www.larslarsengroup.com/en/my-news-desk/letz-sushi-closes-down-3301860); letzsushi.dk is now an empty web-hotel page."
+  },
+  {
+   "chain": "Sticks'n'Sushi",
+   "why": "12 restaurants in Denmark (sticksnsushi.com/dk/en/restaurants), but only allergens are published for Denmark; the only numbers are kcal per dish on the UK menu (UK calorie labelling; PDF 'sns-menu-uk-kcal-2025-08' on a.storyblok.com, now 'Access Denied'), with no protein/carbs/fat anywhere. Left out rather than add kcal-only items."
+  },
+  {
+   "chain": "SushiMania",
+   "why": "8 shops + a food truck in North Jutland (sushimania.dk/butikker), but its 'kalorietabel' PDF (https://sushimania.dk/wp-content/uploads/2026/02/kalorietabel_sushimania.pdf, made Jan 2024) gives only kcal per piece (e.g. laks nigiri 103, california 82) and kcal per poke bowl (laks 472) — no protein/carbs/fat. Left out (kcal-only). Could be added later as estimates if wanted."
+  },
+  {
+   "chain": "Sushi Shop",
+   "why": "Not in Denmark: sushishop.eu lists France, Belgium, Switzerland, Luxembourg, UK, Spain, Saudi Arabia, UAE."
+  },
+  {
+   "chain": "Wokshop (and other wok / Asian box places)",
+   "why": "Wokshop (Thai restaurants, wokshop.dk) publishes no nutrition; no Danish wok/'Asia box' chain with 5+ shops and published nutrition was found. 'Wok Box' and 'Asia Box' as chains were not found in Denmark."
+  },
+  {
+   "chain": "Wagamama",
+   "why": "Only 2 restaurants in Denmark (Tietgensgade and Tivoli, Copenhagen) — under the 5-restaurant bar (UK publishes full nutrition)."
+  },
+  {
+   "chain": "Pret A Manger",
+   "why": "Only at Copenhagen Airport in Denmark (HMSHost, since 2018) — under the 5-restaurant bar."
+  },
+  {
+   "chain": "Dalle Valle",
+   "why": "Buffet restaurant: no per-item nutrition (skipped as instructed)."
+  },
+  {
+   "chain": "Il Fornaio",
+   "why": "No Il Fornaio shops found in Denmark (it is a US restaurant chain)."
+  },
+  {
+   "chain": "Sunset Boulevard",
+   "why": "About 30 Danish restaurants with sandwiches (Sunset Club, Tasty Tuna, Grilled Chicken & Bacon, Ham & Cheese), but sunset-boulevard.dk publishes no nutrition; allergens are only inside the online-ordering app (not read: would mean using its internal API). Probably belongs to the burger-chain research anyway."
+  },
+  {
+   "chain": "Subway salads",
+   "why": "Finland's table has salads, but most salad rows carry ~31-44 g carbs (Veggie Delite salad 270 g = 172 kcal, 31 g carbs = 11 g carbs per 100 g of lettuce/tomato/cucumber/onion/pepper, which is impossible without bread), while the newer rows (Korean pork 8.2 g, Korean chicken 18 g) don't; the Meatball Marinara salad fails the Atwater check (238 vs 209 kcal). The salad rows look like they include the bread by mistake, so they were left out."
+  },
+  {
+   "chain": "Domino's sides, other pizzas and large size",
+   "why": "Danish sides (wings, bread bites, wedges, Cinnasticks...) differ in name/count from Iceland's sales units; Danish pizzas without a matching Icelandic recipe (King Pepperoni, Margarita Deluxe, New Yorker, Mighty Meat, BBQ Chicken, BBQ Dream, Capricciosa, Hot & Spicy, Spicy Chicken, Veggie pizzas, Cheeseburger, Hot Honey Pepperoni, beef kebab pizzas...) were left out; the large size was left out because neither country publishes diameters or weights for 'Stor' / 'Large' and Iceland's large (about 1.6x the medium) could not be matched to Denmark's."
+  },
+  {
+   "chain": "Domino's Margarita (small + medium)",
+   "why": "Checker removed it: the Danish Margarita is 'Sauce og Extra Mozzarella' (dominos.dk/menu/pizza, 14 Dec 2026), Iceland's Margarita is plain 'Sósa og ostur' (dominos.is/panta/pizzur and the Icelandic ingredient PDF: one cheese, no extra), and Iceland publishes no per-topping values, so Iceland's numbers would be too low by an unknown amount for the Danish pizza."
+  }
+ ],
+ "items": [
+  {
+   "id": "subway-chicken-teriyaki-sub",
+   "brand": "Subway",
+   "section": "sandwich",
+   "en": "Subway Chicken Teriyaki sub (15 cm)",
+   "da": "Subway Chicken Teriyaki sub (15 cm)",
+   "portion_en": "1 sub (15 cm)",
+   "portion_da": "1 sub (15 cm)",
+   "weight": 226,
+   "n": {
+    "kcal": 270,
+    "protein": 22,
+    "carbs": 38,
+    "sugar": 10,
+    "fat": 3.3,
+    "satFat": 1.4,
+    "fibre": 3,
+    "salt": 1.3
+   },
+   "how": "official",
+   "country": "Finland",
+   "sources": [
+    "https://cdn.sanity.io/files/1w9rgnk1/production/e2b67d11b639ecafa69f928badcd4b32ec3e85fe.pdf",
+    "https://www.subway.fi/fi/allergeenit",
+    "https://www.subway.dk/da/category/subs",
+    "https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf"
+   ],
+   "evidence": "Subway Finland nutrition table 'Subway Ravintoainetaulukko October 2026' (PDF linked as 'Ravintoainetaulukko pdf' on subway.fi/fi/allergeenit), row 'Chicken Teriyaki Sub', columns 'Arvo per annoskoko' (per serving: g, kJ, kcal, fat, sat. fat, carbs, sugars, fibre, protein, salt), seen 14 Dec 2026. Danish menu item checked on subway.dk (https://www.subway.dk/da/category/subs, seen 14 Dec 2026).",
+   "like": [
+    [
+     1622,
+     1
+    ]
+   ],
+   "icon": "sandwich",
+   "kw": "subway sub teriyaki kylling chicken sandwich",
+   "notes": "15 cm sub as Subway's table defines it: white bread + the filling + lettuce, tomato, cucumber, red onion and green pepper; NO cheese and NO sauce unless the name says so (Melts and Steak & Cheese include cheese). Add a Subway sauce / cheese item separately; a footlong (30 cm) = 2 portions. Check: Veggie Delite = white bread 71 g/174 kcal + those 5 vegetables (81 g, 16 kcal) = 152 g / 190 kcal vs the table's 152 g / 189 kcal. Finland's numbers: subway.dk, subway.se, subway.no and subway.fi run on the same Nordic Subway web system, and the Danish allergen list (5/10/2026) has the same breads, fillings and sauces as the Finnish one; Denmark itself publishes allergens only."
+  },
+  {
+   "id": "subway-gochujang-chicken-sub",
+   "brand": "Subway",
+   "section": "sandwich",
+   "en": "Subway Gochujang Chicken sub (15 cm)",
+   "da": "Subway Gochujang Chicken sub (15 cm)",
+   "portion_en": "1 sub (15 cm)",
+   "portion_da": "1 sub (15 cm)",
+   "weight": 223,
+   "n": {
+    "kcal": 397,
+    "protein": 22,
+    "carbs": 41,
+    "sugar": 10,
+    "fat": 16,
+    "satFat": 4.5,
+    "fibre": 3.6,
+    "salt": 1.8
+   },
+   "how": "official",
+   "country": "Finland",
+   "sources": [
+    "https://cdn.sanity.io/files/1w9rgnk1/production/e2b67d11b639ecafa69f928badcd4b32ec3e85fe.pdf",
+    "https://www.subway.fi/fi/allergeenit",
+    "https://www.subway.dk/da/category/subs",
+    "https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf",
+    "https://cdn.sanity.io/files/1w9rgnk1/production/19e15f511c00e5e22d1b1448532973e9b2f8c727.pdf",
+    "https://cdn.sanity.io/files/1w9rgnk1/production/c44632fed0459192301a2db971eec12f19cbf033.pdf"
+   ],
+   "evidence": "Subway Finland nutrition table 'Subway Ravintoainetaulukko October 2026' (PDF linked as 'Ravintoainetaulukko pdf' on subway.fi/fi/allergeenit), row 'Korean Chicken Sub', columns 'Arvo per annoskoko' (per serving: g, kJ, kcal, fat, sat. fat, carbs, sugars, fibre, protein, salt), seen 14 Dec 2026. Danish menu item checked on subway.dk (https://www.subway.dk/da/category/subs, seen 14 Dec 2026).",
+   "like": [
+    [
+     1622,
+     1
+    ]
+   ],
+   "icon": "sandwich",
+   "kw": "subway sub gochujang korean chicken koreansk kylling",
+   "notes": "15 cm sub as Subway's table defines it: white bread + the filling + lettuce, tomato, cucumber, red onion and green pepper; NO cheese and NO sauce unless the name says so (Melts and Steak & Cheese include cheese). Add a Subway sauce / cheese item separately; a footlong (30 cm) = 2 portions. Check: Veggie Delite = white bread 71 g/174 kcal + those 5 vegetables (81 g, 16 kcal) = 152 g / 190 kcal vs the table's 152 g / 189 kcal. Finland's numbers: subway.dk, subway.se, subway.no and subway.fi run on the same Nordic Subway web system, and the Danish allergen list (5/10/2026) has the same breads, fillings and sauces as the Finnish one; Denmark itself publishes allergens only. Denmark calls it 'Gochujang Chicken'; Finland's table calls the same autumn-2026 item 'Korean Chicken' (Korean Kana). Assumed to be the same product (both new in the Q4 2026 Nordic campaign); it may be a campaign item. Checker: Subway Sweden's allergen list (16/9/2026, subway.se/allergener) also says 'Gochujang Chicken' and Norway's (September 2026, subway.no/allergener) 'Korean Style Chicken': one Nordic item with local names."
+  },
+  {
+   "id": "subway-nacho-chicken-sub",
+   "brand": "Subway",
+   "section": "sandwich",
+   "en": "Subway Nacho Chicken sub (15 cm)",
+   "da": "Subway Nacho Chicken sub (15 cm)",
+   "portion_en": "1 sub (15 cm)",
+   "portion_da": "1 sub (15 cm)",
+   "weight": 207,
+   "n": {
+    "kcal": 324,
+    "protein": 16,
+    "carbs": 45,
+    "sugar": 7.5,
+    "fat": 8.4,
+    "satFat": 1.8,
+    "fibre": 3.6,
+    "salt": 1.4
+   },
+   "how": "official",
+   "country": "Finland",
+   "sources": [
+    "https://cdn.sanity.io/files/1w9rgnk1/production/e2b67d11b639ecafa69f928badcd4b32ec3e85fe.pdf",
+    "https://www.subway.fi/fi/allergeenit",
+    "https://www.subway.dk/da/category/subs",
+    "https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf"
+   ],
+   "evidence": "Subway Finland nutrition table 'Subway Ravintoainetaulukko October 2026' (PDF linked as 'Ravintoainetaulukko pdf' on subway.fi/fi/allergeenit), row 'Nacho Chicken Sub', columns 'Arvo per annoskoko' (per serving: g, kJ, kcal, fat, sat. fat, carbs, sugars, fibre, protein, salt), seen 14 Dec 2026. Danish menu item checked on subway.dk (https://www.subway.dk/da/category/subs, seen 14 Dec 2026).",
+   "like": [
+    [
+     1622,
+     1
+    ]
+   ],
+   "icon": "sandwich",
+   "kw": "subway sub nacho kylling chicken nuggets sandwich",
+   "notes": "15 cm sub as Subway's table defines it: white bread + the filling + lettuce, tomato, cucumber, red onion and green pepper; NO cheese and NO sauce unless the name says so (Melts and Steak & Cheese include cheese). Add a Subway sauce / cheese item separately; a footlong (30 cm) = 2 portions. Check: Veggie Delite = white bread 71 g/174 kcal + those 5 vegetables (81 g, 16 kcal) = 152 g / 190 kcal vs the table's 152 g / 189 kcal. Finland's numbers: subway.dk, subway.se, subway.no and subway.fi run on the same Nordic Subway web system, and the Danish allergen list (5/10/2026) has the same breads, fillings and sauces as the Finnish one; Denmark itself publishes allergens only."
+  },
+  {
+   "id": "subway-turkey-sub",
+   "brand": "Subway",
+   "section": "sandwich",
+   "en": "Subway Turkey sub (15 cm)",
+   "da": "Subway Kalkun sub (15 cm)",
+   "portion_en": "1 sub (15 cm)",
+   "portion_da": "1 sub (15 cm)",
+   "weight": 209,
+   "n": {
+    "kcal": 246,
+    "protein": 20,
+    "carbs": 35,
+    "sugar": 7.6,
+    "fat": 3,
+    "satFat": 1.2,
+    "fibre": 3.2,
+    "salt": 1.6
+   },
+   "how": "official",
+   "country": "Finland",
+   "sources": [
+    "https://cdn.sanity.io/files/1w9rgnk1/production/e2b67d11b639ecafa69f928badcd4b32ec3e85fe.pdf",
+    "https://www.subway.fi/fi/allergeenit",
+    "https://www.subway.dk/da/category/subs",
+    "https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf"
+   ],
+   "evidence": "Subway Finland nutrition table 'Subway Ravintoainetaulukko October 2026' (PDF linked as 'Ravintoainetaulukko pdf' on subway.fi/fi/allergeenit), row 'Turkey Breast Sub', columns 'Arvo per annoskoko' (per serving: g, kJ, kcal, fat, sat. fat, carbs, sugars, fibre, protein, salt), seen 14 Dec 2026. Danish menu item checked on subway.dk (https://www.subway.dk/da/category/subs, seen 14 Dec 2026).",
+   "like": [
+    [
+     1622,
+     0.6
+    ],
+    [
+     1624,
+     0.4
+    ]
+   ],
+   "icon": "sandwich",
+   "kw": "subway sub kalkun turkey breast kalkunbryst sandwich",
+   "notes": "15 cm sub as Subway's table defines it: white bread + the filling + lettuce, tomato, cucumber, red onion and green pepper; NO cheese and NO sauce unless the name says so (Melts and Steak & Cheese include cheese). Add a Subway sauce / cheese item separately; a footlong (30 cm) = 2 portions. Check: Veggie Delite = white bread 71 g/174 kcal + those 5 vegetables (81 g, 16 kcal) = 152 g / 190 kcal vs the table's 152 g / 189 kcal. Finland's numbers: subway.dk, subway.se, subway.no and subway.fi run on the same Nordic Subway web system, and the Danish allergen list (5/10/2026) has the same breads, fillings and sauces as the Finnish one; Denmark itself publishes allergens only."
+  },
+  {
+   "id": "subway-chicken-fajita-sub",
+   "brand": "Subway",
+   "section": "sandwich",
+   "en": "Subway Chicken Fajita sub (15 cm)",
+   "da": "Subway Chicken Fajita sub (15 cm)",
+   "portion_en": "1 sub (15 cm)",
+   "portion_da": "1 sub (15 cm)",
+   "weight": 211,
+   "n": {
+    "kcal": 321,
+    "protein": 21,
+    "carbs": 38,
+    "sugar": 9.8,
+    "fat": 9.3,
+    "satFat": 1.8,
+    "fibre": 3.1,
+    "salt": 2.3
+   },
+   "how": "official",
+   "country": "Finland",
+   "sources": [
+    "https://cdn.sanity.io/files/1w9rgnk1/production/e2b67d11b639ecafa69f928badcd4b32ec3e85fe.pdf",
+    "https://www.subway.fi/fi/allergeenit",
+    "https://www.subway.dk/da/category/subs",
+    "https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf"
+   ],
+   "evidence": "Subway Finland nutrition table 'Subway Ravintoainetaulukko October 2026' (PDF linked as 'Ravintoainetaulukko pdf' on subway.fi/fi/allergeenit), row 'Chicken Fajita Sub', columns 'Arvo per annoskoko' (per serving: g, kJ, kcal, fat, sat. fat, carbs, sugars, fibre, protein, salt), seen 14 Dec 2026. Danish menu item checked on subway.dk (https://www.subway.dk/da/category/subs, seen 14 Dec 2026).",
+   "like": [
+    [
+     1622,
+     1
+    ]
+   ],
+   "icon": "sandwich",
+   "kw": "subway sub fajita kylling chicken mexican sandwich",
+   "notes": "15 cm sub as Subway's table defines it: white bread + the filling + lettuce, tomato, cucumber, red onion and green pepper; NO cheese and NO sauce unless the name says so (Melts and Steak & Cheese include cheese). Add a Subway sauce / cheese item separately; a footlong (30 cm) = 2 portions. Check: Veggie Delite = white bread 71 g/174 kcal + those 5 vegetables (81 g, 16 kcal) = 152 g / 190 kcal vs the table's 152 g / 189 kcal. Finland's numbers: subway.dk, subway.se, subway.no and subway.fi run on the same Nordic Subway web system, and the Danish allergen list (5/10/2026) has the same breads, fillings and sauces as the Finnish one; Denmark itself publishes allergens only."
+  },
+  {
+   "id": "subway-chicken-strips-sub",
+   "brand": "Subway",
+   "section": "sandwich",
+   "en": "Subway Chicken Strips sub (15 cm)",
+   "da": "Subway Chicken Strips sub (15 cm)",
+   "portion_en": "1 sub (15 cm)",
+   "portion_da": "1 sub (15 cm)",
+   "weight": 209,
+   "n": {
+    "kcal": 256,
+    "protein": 21,
+    "carbs": 36,
+    "sugar": 8.1,
+    "fat": 2.9,
+    "satFat": 1.3,
+    "fibre": 2.9,
+    "salt": 1.3
+   },
+   "how": "official",
+   "country": "Finland",
+   "sources": [
+    "https://cdn.sanity.io/files/1w9rgnk1/production/e2b67d11b639ecafa69f928badcd4b32ec3e85fe.pdf",
+    "https://www.subway.fi/fi/allergeenit",
+    "https://www.subway.dk/da/category/subs",
+    "https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf"
+   ],
+   "evidence": "Subway Finland nutrition table 'Subway Ravintoainetaulukko October 2026' (PDF linked as 'Ravintoainetaulukko pdf' on subway.fi/fi/allergeenit), row 'Chicken Breast Sub', columns 'Arvo per annoskoko' (per serving: g, kJ, kcal, fat, sat. fat, carbs, sugars, fibre, protein, salt), seen 14 Dec 2026. Danish menu item checked on subway.dk (https://www.subway.dk/da/category/subs, seen 14 Dec 2026).",
+   "like": [
+    [
+     1622,
+     1
+    ]
+   ],
+   "icon": "sandwich",
+   "kw": "subway sub chicken strips kyllingebryst chicken breast sandwich",
+   "notes": "15 cm sub as Subway's table defines it: white bread + the filling + lettuce, tomato, cucumber, red onion and green pepper; NO cheese and NO sauce unless the name says so (Melts and Steak & Cheese include cheese). Add a Subway sauce / cheese item separately; a footlong (30 cm) = 2 portions. Check: Veggie Delite = white bread 71 g/174 kcal + those 5 vegetables (81 g, 16 kcal) = 152 g / 190 kcal vs the table's 152 g / 189 kcal. Finland's numbers: subway.dk, subway.se, subway.no and subway.fi run on the same Nordic Subway web system, and the Danish allergen list (5/10/2026) has the same breads, fillings and sauces as the Finnish one; Denmark itself publishes allergens only. Finland's row is 'Chicken Breast Sub' (Kananrinta) = Denmark's 'Chicken Strips' (kyllingebryst)."
+  },
+  {
+   "id": "subway-meatball-marinara-sub",
+   "brand": "Subway",
+   "section": "sandwich",
+   "en": "Subway Meatball Marinara sub (15 cm)",
+   "da": "Subway Meatball Marinara sub (15 cm)",
+   "portion_en": "1 sub (15 cm)",
+   "portion_da": "1 sub (15 cm)",
+   "weight": 204,
+   "n": {
+    "kcal": 378,
+    "protein": 21,
+    "carbs": 45,
+    "sugar": 11.5,
+    "fat": 15,
+    "satFat": 5.6,
+    "fibre": 5.59,
+    "salt": 1.9
+   },
+   "how": "official",
+   "country": "Finland",
+   "sources": [
+    "https://cdn.sanity.io/files/1w9rgnk1/production/e2b67d11b639ecafa69f928badcd4b32ec3e85fe.pdf",
+    "https://www.subway.fi/fi/allergeenit",
+    "https://www.subway.dk/da/category/subs",
+    "https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf"
+   ],
+   "evidence": "Subway Finland nutrition table 'Subway Ravintoainetaulukko October 2026' (PDF linked as 'Ravintoainetaulukko pdf' on subway.fi/fi/allergeenit), row 'Meatball Marinara Sub', columns 'Arvo per annoskoko' (per serving: g, kJ, kcal, fat, sat. fat, carbs, sugars, fibre, protein, salt), seen 14 Dec 2026. Danish menu item checked on subway.dk (https://www.subway.dk/da/category/subs, seen 14 Dec 2026).",
+   "like": [
+    [
+     1632,
+     1
+    ]
+   ],
+   "icon": "sandwich",
+   "kw": "subway sub meatball marinara kødboller kodboller tomatsauce sandwich",
+   "notes": "15 cm sub as Subway's table defines it: white bread + the filling + lettuce, tomato, cucumber, red onion and green pepper; NO cheese and NO sauce unless the name says so (Melts and Steak & Cheese include cheese). Add a Subway sauce / cheese item separately; a footlong (30 cm) = 2 portions. Check: Veggie Delite = white bread 71 g/174 kcal + those 5 vegetables (81 g, 16 kcal) = 152 g / 190 kcal vs the table's 152 g / 189 kcal. Finland's numbers: subway.dk, subway.se, subway.no and subway.fi run on the same Nordic Subway web system, and the Danish allergen list (5/10/2026) has the same breads, fillings and sauces as the Finnish one; Denmark itself publishes allergens only. On the Danish menu 'only for a limited period' (Dec 2026). Finland's meatball filling row itself does not add up (95 g: 141 kcal but 10 g protein, 10.9 g carbs, 8.6 g fat = 166 kcal); the whole sub is within 9 %. Checker: in the same table the meatball filling row (95 g: 141 kcal but 8.6 g fat, 10.9 g carbs, 10 g protein = about 166 kcal by Atwater) under-states its own kcal, so the real kcal is probably 5-8 % above the printed one. The sub's printed numbers add up only with 2 slices of American cheese included (sat. fat 5.6 g = bread 0.9 + meatballs 2.2 + cheese 2.3), so cheese seems to be in it already. Danish menu: 'Kun her i en begrænset periode!' (limited time)."
+  },
+  {
+   "id": "subway-korean-pork-sub",
+   "brand": "Subway",
+   "section": "sandwich",
+   "en": "Subway Korean Pork sub (15 cm)",
+   "da": "Subway Korean Pork sub (15 cm)",
+   "portion_en": "1 sub (15 cm)",
+   "portion_da": "1 sub (15 cm)",
+   "weight": 221,
+   "n": {
+    "kcal": 316,
+    "protein": 23,
+    "carbs": 36,
+    "sugar": 8.2,
+    "fat": 7.8,
+    "satFat": 3.9,
+    "fibre": 2.9,
+    "salt": 1.6
+   },
+   "how": "official",
+   "country": "Finland",
+   "sources": [
+    "https://cdn.sanity.io/files/1w9rgnk1/production/e2b67d11b639ecafa69f928badcd4b32ec3e85fe.pdf",
+    "https://www.subway.fi/fi/allergeenit",
+    "https://www.subway.dk/da/category/subs",
+    "https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf"
+   ],
+   "evidence": "Subway Finland nutrition table 'Subway Ravintoainetaulukko October 2026' (PDF linked as 'Ravintoainetaulukko pdf' on subway.fi/fi/allergeenit), row 'Korean Pork Sub', columns 'Arvo per annoskoko' (per serving: g, kJ, kcal, fat, sat. fat, carbs, sugars, fibre, protein, salt), seen 14 Dec 2026. Danish menu item checked on subway.dk (https://www.subway.dk/da/category/subs, seen 14 Dec 2026).",
+   "like": [
+    [
+     1628,
+     1
+    ]
+   ],
+   "icon": "sandwich",
+   "kw": "subway sub korean pork svinekod svinekød gris sandwich",
+   "notes": "15 cm sub as Subway's table defines it: white bread + the filling + lettuce, tomato, cucumber, red onion and green pepper; NO cheese and NO sauce unless the name says so (Melts and Steak & Cheese include cheese). Add a Subway sauce / cheese item separately; a footlong (30 cm) = 2 portions. Check: Veggie Delite = white bread 71 g/174 kcal + those 5 vegetables (81 g, 16 kcal) = 152 g / 190 kcal vs the table's 152 g / 189 kcal. Finland's numbers: subway.dk, subway.se, subway.no and subway.fi run on the same Nordic Subway web system, and the Danish allergen list (5/10/2026) has the same breads, fillings and sauces as the Finnish one; Denmark itself publishes allergens only."
+  },
+  {
+   "id": "subway-ham-sub",
+   "brand": "Subway",
+   "section": "sandwich",
+   "en": "Subway Ham sub (15 cm)",
+   "da": "Subway Skinke sub (15 cm)",
+   "portion_en": "1 sub (15 cm)",
+   "portion_da": "1 sub (15 cm)",
+   "weight": 194,
+   "n": {
+    "kcal": 240,
+    "protein": 17,
+    "carbs": 35,
+    "sugar": 7.6,
+    "fat": 3.6,
+    "satFat": 1.4,
+    "fibre": 3.3,
+    "salt": 1.3
+   },
+   "how": "official",
+   "country": "Finland",
+   "sources": [
+    "https://cdn.sanity.io/files/1w9rgnk1/production/e2b67d11b639ecafa69f928badcd4b32ec3e85fe.pdf",
+    "https://www.subway.fi/fi/allergeenit",
+    "https://www.subway.dk/da/category/subs",
+    "https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf"
+   ],
+   "evidence": "Subway Finland nutrition table 'Subway Ravintoainetaulukko October 2026' (PDF linked as 'Ravintoainetaulukko pdf' on subway.fi/fi/allergeenit), row 'Ham Sub', columns 'Arvo per annoskoko' (per serving: g, kJ, kcal, fat, sat. fat, carbs, sugars, fibre, protein, salt), seen 14 Dec 2026. Danish menu item checked on subway.dk (https://www.subway.dk/da/category/subs, seen 14 Dec 2026).",
+   "like": [
+    [
+     1624,
+     1
+    ]
+   ],
+   "icon": "sandwich",
+   "kw": "subway sub skinke ham sandwich",
+   "notes": "15 cm sub as Subway's table defines it: white bread + the filling + lettuce, tomato, cucumber, red onion and green pepper; NO cheese and NO sauce unless the name says so (Melts and Steak & Cheese include cheese). Add a Subway sauce / cheese item separately; a footlong (30 cm) = 2 portions. Check: Veggie Delite = white bread 71 g/174 kcal + those 5 vegetables (81 g, 16 kcal) = 152 g / 190 kcal vs the table's 152 g / 189 kcal. Finland's numbers: subway.dk, subway.se, subway.no and subway.fi run on the same Nordic Subway web system, and the Danish allergen list (5/10/2026) has the same breads, fillings and sauces as the Finnish one; Denmark itself publishes allergens only."
+  },
+  {
+   "id": "subway-spicy-italian-sub",
+   "brand": "Subway",
+   "section": "sandwich",
+   "en": "Subway Spicy Italian sub (15 cm)",
+   "da": "Subway Spicy Italian sub (15 cm)",
+   "portion_en": "1 sub (15 cm)",
+   "portion_da": "1 sub (15 cm)",
+   "weight": 200,
+   "n": {
+    "kcal": 383,
+    "protein": 18,
+    "carbs": 36,
+    "sugar": 7.1,
+    "fat": 19,
+    "satFat": 6.9,
+    "fibre": 3.1,
+    "salt": 2.5
+   },
+   "how": "official",
+   "country": "Finland",
+   "sources": [
+    "https://cdn.sanity.io/files/1w9rgnk1/production/e2b67d11b639ecafa69f928badcd4b32ec3e85fe.pdf",
+    "https://www.subway.fi/fi/allergeenit",
+    "https://www.subway.dk/da/category/subs",
+    "https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf"
+   ],
+   "evidence": "Subway Finland nutrition table 'Subway Ravintoainetaulukko October 2026' (PDF linked as 'Ravintoainetaulukko pdf' on subway.fi/fi/allergeenit), row 'Spicy Italian Sub', columns 'Arvo per annoskoko' (per serving: g, kJ, kcal, fat, sat. fat, carbs, sugars, fibre, protein, salt), seen 14 Dec 2026. Danish menu item checked on subway.dk (https://www.subway.dk/da/category/subs, seen 14 Dec 2026).",
+   "like": [
+    [
+     1624,
+     0.5
+    ],
+    [
+     489,
+     0.5
+    ]
+   ],
+   "icon": "sandwich",
+   "kw": "subway sub spicy italian salami pepperoni sandwich",
+   "notes": "15 cm sub as Subway's table defines it: white bread + the filling + lettuce, tomato, cucumber, red onion and green pepper; NO cheese and NO sauce unless the name says so (Melts and Steak & Cheese include cheese). Add a Subway sauce / cheese item separately; a footlong (30 cm) = 2 portions. Check: Veggie Delite = white bread 71 g/174 kcal + those 5 vegetables (81 g, 16 kcal) = 152 g / 190 kcal vs the table's 152 g / 189 kcal. Finland's numbers: subway.dk, subway.se, subway.no and subway.fi run on the same Nordic Subway web system, and the Danish allergen list (5/10/2026) has the same breads, fillings and sauces as the Finnish one; Denmark itself publishes allergens only."
+  },
+  {
+   "id": "subway-italian-bmt-sub",
+   "brand": "Subway",
+   "section": "sandwich",
+   "en": "Subway Italian B.M.T. sub (15 cm)",
+   "da": "Subway Italian B.M.T. sub (15 cm)",
+   "portion_en": "1 sub (15 cm)",
+   "portion_da": "1 sub (15 cm)",
+   "weight": 216,
+   "n": {
+    "kcal": 369,
+    "protein": 21,
+    "carbs": 36,
+    "sugar": 7.5,
+    "fat": 16,
+    "satFat": 5.7,
+    "fibre": 3.4,
+    "salt": 2.5
+   },
+   "how": "official",
+   "country": "Finland",
+   "sources": [
+    "https://cdn.sanity.io/files/1w9rgnk1/production/e2b67d11b639ecafa69f928badcd4b32ec3e85fe.pdf",
+    "https://www.subway.fi/fi/allergeenit",
+    "https://www.subway.dk/da/category/subs",
+    "https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf"
+   ],
+   "evidence": "Subway Finland nutrition table 'Subway Ravintoainetaulukko October 2026' (PDF linked as 'Ravintoainetaulukko pdf' on subway.fi/fi/allergeenit), row 'Italian B.M.T.® Sub', columns 'Arvo per annoskoko' (per serving: g, kJ, kcal, fat, sat. fat, carbs, sugars, fibre, protein, salt), seen 14 Dec 2026. Danish menu item checked on subway.dk (https://www.subway.dk/da/category/subs, seen 14 Dec 2026).",
+   "like": [
+    [
+     1624,
+     0.6
+    ],
+    [
+     489,
+     0.4
+    ]
+   ],
+   "icon": "sandwich",
+   "kw": "subway sub bmt b.m.t. italian salami pepperoni skinke ham sandwich",
+   "notes": "15 cm sub as Subway's table defines it: white bread + the filling + lettuce, tomato, cucumber, red onion and green pepper; NO cheese and NO sauce unless the name says so (Melts and Steak & Cheese include cheese). Add a Subway sauce / cheese item separately; a footlong (30 cm) = 2 portions. Check: Veggie Delite = white bread 71 g/174 kcal + those 5 vegetables (81 g, 16 kcal) = 152 g / 190 kcal vs the table's 152 g / 189 kcal. Finland's numbers: subway.dk, subway.se, subway.no and subway.fi run on the same Nordic Subway web system, and the Danish allergen list (5/10/2026) has the same breads, fillings and sauces as the Finnish one; Denmark itself publishes allergens only."
+  },
+  {
+   "id": "subway-subway-melt-sub",
+   "brand": "Subway",
+   "section": "sandwich",
+   "en": "Subway Melt sub (with cheese) (15 cm)",
+   "da": "Subway Melt sub (med ost) (15 cm)",
+   "portion_en": "1 sub (15 cm)",
+   "portion_da": "1 sub (15 cm)",
+   "weight": 208,
+   "n": {
+    "kcal": 310,
+    "protein": 21,
+    "carbs": 36,
+    "sugar": 8.2,
+    "fat": 9.5,
+    "satFat": 4.6,
+    "fibre": 3.3,
+    "salt": 1.7
+   },
+   "how": "official",
+   "country": "Finland",
+   "sources": [
+    "https://cdn.sanity.io/files/1w9rgnk1/production/e2b67d11b639ecafa69f928badcd4b32ec3e85fe.pdf",
+    "https://www.subway.fi/fi/allergeenit",
+    "https://www.subway.dk/da/category/subs",
+    "https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf"
+   ],
+   "evidence": "Subway Finland nutrition table 'Subway Ravintoainetaulukko October 2026' (PDF linked as 'Ravintoainetaulukko pdf' on subway.fi/fi/allergeenit), row 'Subway Melt Sub', columns 'Arvo per annoskoko' (per serving: g, kJ, kcal, fat, sat. fat, carbs, sugars, fibre, protein, salt), seen 14 Dec 2026. Danish menu item checked on subway.dk (https://www.subway.dk/da/category/subs, seen 14 Dec 2026).",
+   "like": [
+    [
+     1623,
+     0.5
+    ],
+    [
+     1624,
+     0.5
+    ]
+   ],
+   "icon": "sandwich",
+   "kw": "subway sub melt kalkun skinke bacon ost turkey ham cheese sandwich",
+   "notes": "15 cm sub as Subway's table defines it: white bread + the filling + lettuce, tomato, cucumber, red onion and green pepper; NO cheese and NO sauce unless the name says so (Melts and Steak & Cheese include cheese). Add a Subway sauce / cheese item separately; a footlong (30 cm) = 2 portions. Check: Veggie Delite = white bread 71 g/174 kcal + those 5 vegetables (81 g, 16 kcal) = 152 g / 190 kcal vs the table's 152 g / 189 kcal. Finland's numbers: subway.dk, subway.se, subway.no and subway.fi run on the same Nordic Subway web system, and the Danish allergen list (5/10/2026) has the same breads, fillings and sauces as the Finnish one; Denmark itself publishes allergens only."
+  },
+  {
+   "id": "subway-american-steakhouse-melt-sub",
+   "brand": "Subway",
+   "section": "sandwich",
+   "en": "Subway American Steakhouse Melt sub (with cheese) (15 cm)",
+   "da": "Subway American Steakhouse Melt sub (med ost) (15 cm)",
+   "portion_en": "1 sub (15 cm)",
+   "portion_da": "1 sub (15 cm)",
+   "weight": 201,
+   "n": {
+    "kcal": 311,
+    "protein": 17,
+    "carbs": 36,
+    "sugar": 7.9,
+    "fat": 11,
+    "satFat": 6,
+    "fibre": 3.7,
+    "salt": 1.2
+   },
+   "how": "official",
+   "country": "Finland",
+   "sources": [
+    "https://cdn.sanity.io/files/1w9rgnk1/production/e2b67d11b639ecafa69f928badcd4b32ec3e85fe.pdf",
+    "https://www.subway.fi/fi/allergeenit",
+    "https://www.subway.dk/da/category/subs",
+    "https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf"
+   ],
+   "evidence": "Subway Finland nutrition table 'Subway Ravintoainetaulukko October 2026' (PDF linked as 'Ravintoainetaulukko pdf' on subway.fi/fi/allergeenit), row 'American Steakhouse Melt Sub', columns 'Arvo per annoskoko' (per serving: g, kJ, kcal, fat, sat. fat, carbs, sugars, fibre, protein, salt), seen 14 Dec 2026. Danish menu item checked on subway.dk (https://www.subway.dk/da/category/subs, seen 14 Dec 2026).",
+   "like": [
+    [
+     1619,
+     1
+    ]
+   ],
+   "icon": "sandwich",
+   "kw": "subway sub steakhouse melt oksebof oksebøf beef patty ost cheese sandwich",
+   "notes": "15 cm sub as Subway's table defines it: white bread + the filling + lettuce, tomato, cucumber, red onion and green pepper; NO cheese and NO sauce unless the name says so (Melts and Steak & Cheese include cheese). Add a Subway sauce / cheese item separately; a footlong (30 cm) = 2 portions. Check: Veggie Delite = white bread 71 g/174 kcal + those 5 vegetables (81 g, 16 kcal) = 152 g / 190 kcal vs the table's 152 g / 189 kcal. Finland's numbers: subway.dk, subway.se, subway.no and subway.fi run on the same Nordic Subway web system, and the Danish allergen list (5/10/2026) has the same breads, fillings and sauces as the Finnish one; Denmark itself publishes allergens only."
+  },
+  {
+   "id": "subway-steak-cheese-sub",
+   "brand": "Subway",
+   "section": "sandwich",
+   "en": "Subway Steak & Cheese sub (15 cm)",
+   "da": "Subway Steak & Cheese sub (15 cm)",
+   "portion_en": "1 sub (15 cm)",
+   "portion_da": "1 sub (15 cm)",
+   "weight": 220,
+   "n": {
+    "kcal": 304,
+    "protein": 20,
+    "carbs": 39,
+    "sugar": 9.7,
+    "fat": 7.2,
+    "satFat": 3.7,
+    "fibre": 3.3,
+    "salt": 1.7
+   },
+   "how": "official",
+   "country": "Finland",
+   "sources": [
+    "https://cdn.sanity.io/files/1w9rgnk1/production/e2b67d11b639ecafa69f928badcd4b32ec3e85fe.pdf",
+    "https://www.subway.fi/fi/allergeenit",
+    "https://www.subway.dk/da/category/subs",
+    "https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf"
+   ],
+   "evidence": "Subway Finland nutrition table 'Subway Ravintoainetaulukko October 2026' (PDF linked as 'Ravintoainetaulukko pdf' on subway.fi/fi/allergeenit), row 'Steak & Cheese Sub', columns 'Arvo per annoskoko' (per serving: g, kJ, kcal, fat, sat. fat, carbs, sugars, fibre, protein, salt), seen 14 Dec 2026. Danish menu item checked on subway.dk (https://www.subway.dk/da/category/subs, seen 14 Dec 2026).",
+   "like": [
+    [
+     847,
+     0.6
+    ],
+    [
+     1624,
+     0.4
+    ]
+   ],
+   "icon": "sandwich",
+   "kw": "subway sub steak cheese oksekod oksekød bof bøf ost sandwich philly",
+   "notes": "15 cm sub as Subway's table defines it: white bread + the filling + lettuce, tomato, cucumber, red onion and green pepper; NO cheese and NO sauce unless the name says so (Melts and Steak & Cheese include cheese). Add a Subway sauce / cheese item separately; a footlong (30 cm) = 2 portions. Check: Veggie Delite = white bread 71 g/174 kcal + those 5 vegetables (81 g, 16 kcal) = 152 g / 190 kcal vs the table's 152 g / 189 kcal. Finland's numbers: subway.dk, subway.se, subway.no and subway.fi run on the same Nordic Subway web system, and the Danish allergen list (5/10/2026) has the same breads, fillings and sauces as the Finnish one; Denmark itself publishes allergens only."
+  },
+  {
+   "id": "subway-tuna-sub",
+   "brand": "Subway",
+   "section": "sandwich",
+   "en": "Subway Tuna sub (15 cm)",
+   "da": "Subway Tun sub (15 cm)",
+   "portion_en": "1 sub (15 cm)",
+   "portion_da": "1 sub (15 cm)",
+   "weight": 226,
+   "n": {
+    "kcal": 334,
+    "protein": 20,
+    "carbs": 37,
+    "sugar": 8,
+    "fat": 12,
+    "satFat": 1.8,
+    "fibre": 2.9,
+    "salt": 1.6
+   },
+   "how": "official",
+   "country": "Finland",
+   "sources": [
+    "https://cdn.sanity.io/files/1w9rgnk1/production/e2b67d11b639ecafa69f928badcd4b32ec3e85fe.pdf",
+    "https://www.subway.fi/fi/allergeenit",
+    "https://www.subway.dk/da/category/subs",
+    "https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf"
+   ],
+   "evidence": "Subway Finland nutrition table 'Subway Ravintoainetaulukko October 2026' (PDF linked as 'Ravintoainetaulukko pdf' on subway.fi/fi/allergeenit), row 'Tuna Sub (with Lite Mayonaise)', columns 'Arvo per annoskoko' (per serving: g, kJ, kcal, fat, sat. fat, carbs, sugars, fibre, protein, salt), seen 14 Dec 2026. Danish menu item checked on subway.dk (https://www.subway.dk/da/category/subs, seen 14 Dec 2026).",
+   "like": [
+    [
+     1626,
+     0.6
+    ],
+    [
+     1945,
+     0.4
+    ]
+   ],
+   "icon": "sandwich",
+   "kw": "subway sub tun tuna tunmayo tunsalat sandwich",
+   "notes": "15 cm sub as Subway's table defines it: white bread + the filling + lettuce, tomato, cucumber, red onion and green pepper; NO cheese and NO sauce unless the name says so (Melts and Steak & Cheese include cheese). Add a Subway sauce / cheese item separately; a footlong (30 cm) = 2 portions. Check: Veggie Delite = white bread 71 g/174 kcal + those 5 vegetables (81 g, 16 kcal) = 152 g / 190 kcal vs the table's 152 g / 189 kcal. Finland's numbers: subway.dk, subway.se, subway.no and subway.fi run on the same Nordic Subway web system, and the Danish allergen list (5/10/2026) has the same breads, fillings and sauces as the Finnish one; Denmark itself publishes allergens only. Tuna mixed with light mayonnaise, as in the table."
+  },
+  {
+   "id": "subway-veggie-delite-sub",
+   "brand": "Subway",
+   "section": "sandwich",
+   "en": "Subway Veggie Delite sub (15 cm)",
+   "da": "Subway Veggie Delite sub (15 cm)",
+   "portion_en": "1 sub (15 cm)",
+   "portion_da": "1 sub (15 cm)",
+   "weight": 152,
+   "n": {
+    "kcal": 189,
+    "protein": 8.5,
+    "carbs": 34,
+    "sugar": 7,
+    "fat": 2,
+    "satFat": 1,
+    "fibre": 2.9,
+    "salt": 0.6
+   },
+   "how": "official",
+   "country": "Finland",
+   "sources": [
+    "https://cdn.sanity.io/files/1w9rgnk1/production/e2b67d11b639ecafa69f928badcd4b32ec3e85fe.pdf",
+    "https://www.subway.fi/fi/allergeenit",
+    "https://www.subway.dk/da/category/subs",
+    "https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf"
+   ],
+   "evidence": "Subway Finland nutrition table 'Subway Ravintoainetaulukko October 2026' (PDF linked as 'Ravintoainetaulukko pdf' on subway.fi/fi/allergeenit), row 'Veggie Delite® Sub', columns 'Arvo per annoskoko' (per serving: g, kJ, kcal, fat, sat. fat, carbs, sugars, fibre, protein, salt), seen 14 Dec 2026. Danish menu item checked on subway.dk (https://www.subway.dk/da/category/subs, seen 14 Dec 2026).",
+   "like": [
+    [
+     1637,
+     1
+    ]
+   ],
+   "icon": "sandwich",
+   "kw": "subway sub veggie delite vegetar grontsager grøntsager vegetable sandwich",
+   "notes": "15 cm sub as Subway's table defines it: white bread + the filling + lettuce, tomato, cucumber, red onion and green pepper; NO cheese and NO sauce unless the name says so (Melts and Steak & Cheese include cheese). Add a Subway sauce / cheese item separately; a footlong (30 cm) = 2 portions. Check: Veggie Delite = white bread 71 g/174 kcal + those 5 vegetables (81 g, 16 kcal) = 152 g / 190 kcal vs the table's 152 g / 189 kcal. Finland's numbers: subway.dk, subway.se, subway.no and subway.fi run on the same Nordic Subway web system, and the Danish allergen list (5/10/2026) has the same breads, fillings and sauces as the Finnish one; Denmark itself publishes allergens only."
+  },
+  {
+   "id": "subway-vegan-patty-sub",
+   "brand": "Subway",
+   "section": "sandwich",
+   "en": "Subway Spicy Vegan Patty sub (15 cm)",
+   "da": "Subway Vegetar sub med vegansk steak (15 cm)",
+   "portion_en": "1 sub (15 cm)",
+   "portion_da": "1 sub (15 cm)",
+   "weight": 237,
+   "n": {
+    "kcal": 340,
+    "protein": 21,
+    "carbs": 42,
+    "sugar": 9.5,
+    "fat": 9.3,
+    "satFat": 2.7,
+    "fibre": 6.9,
+    "salt": 1.6
+   },
+   "how": "official",
+   "country": "Finland",
+   "sources": [
+    "https://cdn.sanity.io/files/1w9rgnk1/production/e2b67d11b639ecafa69f928badcd4b32ec3e85fe.pdf",
+    "https://www.subway.fi/fi/allergeenit",
+    "https://www.subway.dk/da/category/subs",
+    "https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf"
+   ],
+   "evidence": "Subway Finland nutrition table 'Subway Ravintoainetaulukko October 2026' (PDF linked as 'Ravintoainetaulukko pdf' on subway.fi/fi/allergeenit), row 'Spicy Vegan Patty Sub', columns 'Arvo per annoskoko' (per serving: g, kJ, kcal, fat, sat. fat, carbs, sugars, fibre, protein, salt), seen 14 Dec 2026. Danish menu item checked on subway.dk (https://www.subway.dk/da/category/subs, seen 14 Dec 2026).",
+   "like": [
+    [
+     1636,
+     1
+    ]
+   ],
+   "icon": "sandwich",
+   "kw": "subway sub vegetar vegansk steak vegan patty veggie patty plantebaseret sandwich spicy",
+   "notes": "15 cm sub as Subway's table defines it: white bread + the filling + lettuce, tomato, cucumber, red onion and green pepper; NO cheese and NO sauce unless the name says so (Melts and Steak & Cheese include cheese). Add a Subway sauce / cheese item separately; a footlong (30 cm) = 2 portions. Check: Veggie Delite = white bread 71 g/174 kcal + those 5 vegetables (81 g, 16 kcal) = 152 g / 190 kcal vs the table's 152 g / 189 kcal. Finland's numbers: subway.dk, subway.se, subway.no and subway.fi run on the same Nordic Subway web system, and the Danish allergen list (5/10/2026) has the same breads, fillings and sauces as the Finnish one; Denmark itself publishes allergens only. Denmark's 'Vegetar' (vegansk steak) = Finland's 'Spicy Vegan Patty Sub' (Kasvispihvi); Wolt lists it as 'Veggie Patty 15 cm'. Checker: the Danish menu lists it as 'Vegetar' (\"Vegansk steak fyldt med grøntsager\"); the Danish allergen list calls the filling 'Spicy Vegan Patty', the name now used in English."
+  },
+  {
+   "id": "subway-nochicken-teriyaki-sub",
+   "brand": "Subway",
+   "section": "sandwich",
+   "en": "Subway NoChicken Teriyaki sub (15 cm)",
+   "da": "Subway NoChicken Teriyaki sub (15 cm)",
+   "portion_en": "1 sub (15 cm)",
+   "portion_da": "1 sub (15 cm)",
+   "weight": 226,
+   "n": {
+    "kcal": 289,
+    "protein": 19,
+    "carbs": 42,
+    "sugar": 9.4,
+    "fat": 4.3,
+    "satFat": 1.5,
+    "fibre": 6.4,
+    "salt": 2.2
+   },
+   "how": "official",
+   "country": "Finland",
+   "sources": [
+    "https://cdn.sanity.io/files/1w9rgnk1/production/e2b67d11b639ecafa69f928badcd4b32ec3e85fe.pdf",
+    "https://www.subway.fi/fi/allergeenit",
+    "https://www.subway.dk/da/category/subs",
+    "https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf"
+   ],
+   "evidence": "Subway Finland nutrition table 'Subway Ravintoainetaulukko October 2026' (PDF linked as 'Ravintoainetaulukko pdf' on subway.fi/fi/allergeenit), row 'NoChicken Teriyaki Sub', columns 'Arvo per annoskoko' (per serving: g, kJ, kcal, fat, sat. fat, carbs, sugars, fibre, protein, salt), seen 14 Dec 2026. Danish menu item checked on subway.dk (https://www.subway.dk/da/category/subs, seen 14 Dec 2026).",
+   "like": [
+    [
+     1636,
+     1
+    ]
+   ],
+   "icon": "sandwich",
+   "kw": "subway sub nochicken no chicken vegansk plantebaseret soja teriyaki sandwich",
+   "notes": "15 cm sub as Subway's table defines it: white bread + the filling + lettuce, tomato, cucumber, red onion and green pepper; NO cheese and NO sauce unless the name says so (Melts and Steak & Cheese include cheese). Add a Subway sauce / cheese item separately; a footlong (30 cm) = 2 portions. Check: Veggie Delite = white bread 71 g/174 kcal + those 5 vegetables (81 g, 16 kcal) = 152 g / 190 kcal vs the table's 152 g / 189 kcal. Finland's numbers: subway.dk, subway.se, subway.no and subway.fi run on the same Nordic Subway web system, and the Danish allergen list (5/10/2026) has the same breads, fillings and sauces as the Finnish one; Denmark itself publishes allergens only."
+  },
+  {
+   "id": "subway-chicken-fajita-wrap",
+   "brand": "Subway",
+   "section": "wrap",
+   "en": "Subway Chicken Fajita wrap",
+   "da": "Subway Chicken Fajita wrap",
+   "portion_en": "1 wrap",
+   "portion_da": "1 wrap",
+   "weight": 282,
+   "n": {
+    "kcal": 417,
+    "protein": 31,
+    "carbs": 52,
+    "sugar": 8.4,
+    "fat": 7.7,
+    "satFat": 1.5,
+    "fibre": 4.8,
+    "salt": 3.3
+   },
+   "how": "official",
+   "country": "Finland",
+   "sources": [
+    "https://cdn.sanity.io/files/1w9rgnk1/production/e2b67d11b639ecafa69f928badcd4b32ec3e85fe.pdf",
+    "https://www.subway.fi/fi/allergeenit",
+    "https://www.subway.dk/da/category/wraps",
+    "https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf"
+   ],
+   "evidence": "Subway Finland nutrition table 'Subway Ravintoainetaulukko October 2026' (PDF linked as 'Ravintoainetaulukko pdf' on subway.fi/fi/allergeenit), row 'Wraps: Chicken Fajita Wrap (row printed as \"Chicken / Kana Fajita\")', columns 'Arvo per annoskoko' (per serving: g, kJ, kcal, fat, sat. fat, carbs, sugars, fibre, protein, salt), seen 14 Dec 2026. Danish menu item checked on subway.dk (https://www.subway.dk/da/category/wraps, seen 14 Dec 2026).",
+   "like": [
+    [
+     1622,
+     1
+    ]
+   ],
+   "icon": "kebab",
+   "kw": "subway wrap tortilla fajita kylling chicken",
+   "notes": "Wheat tortilla + the filling (wraps carry about twice the 15 cm sub's filling in Finland's table) + the 5 standard vegetables; no cheese or sauce unless named. Finland's numbers: subway.dk, subway.se, subway.no and subway.fi run on the same Nordic Subway web system, and the Danish allergen list (5/10/2026) has the same breads, fillings and sauces as the Finnish one; Denmark itself publishes allergens only."
+  },
+  {
+   "id": "subway-chicken-teriyaki-wrap",
+   "brand": "Subway",
+   "section": "wrap",
+   "en": "Subway Chicken Teriyaki wrap",
+   "da": "Subway Chicken Teriyaki wrap",
+   "portion_en": "1 wrap",
+   "portion_da": "1 wrap",
+   "weight": 318,
+   "n": {
+    "kcal": 435,
+    "protein": 33,
+    "carbs": 55,
+    "sugar": 10,
+    "fat": 8.1,
+    "satFat": 1.5,
+    "fibre": 4.8,
+    "salt": 2.5
+   },
+   "how": "official",
+   "country": "Finland",
+   "sources": [
+    "https://cdn.sanity.io/files/1w9rgnk1/production/e2b67d11b639ecafa69f928badcd4b32ec3e85fe.pdf",
+    "https://www.subway.fi/fi/allergeenit",
+    "https://www.subway.dk/da/category/wraps",
+    "https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf"
+   ],
+   "evidence": "Subway Finland nutrition table 'Subway Ravintoainetaulukko October 2026' (PDF linked as 'Ravintoainetaulukko pdf' on subway.fi/fi/allergeenit), row 'Wraps: Chicken Teriyaki Wrap', columns 'Arvo per annoskoko' (per serving: g, kJ, kcal, fat, sat. fat, carbs, sugars, fibre, protein, salt), seen 14 Dec 2026. Danish menu item checked on subway.dk (https://www.subway.dk/da/category/wraps, seen 14 Dec 2026).",
+   "like": [
+    [
+     1622,
+     1
+    ]
+   ],
+   "icon": "kebab",
+   "kw": "subway wrap tortilla teriyaki kylling chicken",
+   "notes": "Wheat tortilla + the filling (wraps carry about twice the 15 cm sub's filling in Finland's table) + the 5 standard vegetables; no cheese or sauce unless named. Finland's numbers: subway.dk, subway.se, subway.no and subway.fi run on the same Nordic Subway web system, and the Danish allergen list (5/10/2026) has the same breads, fillings and sauces as the Finnish one; Denmark itself publishes allergens only."
+  },
+  {
+   "id": "subway-nacho-chicken-wrap",
+   "brand": "Subway",
+   "section": "wrap",
+   "en": "Subway Nacho Chicken wrap",
+   "da": "Subway Nacho Chicken wrap",
+   "portion_en": "1 wrap",
+   "portion_da": "1 wrap",
+   "weight": 285,
+   "n": {
+    "kcal": 561,
+    "protein": 23,
+    "carbs": 71,
+    "sugar": 5.5,
+    "fat": 19,
+    "satFat": 2.6,
+    "fibre": 6.4,
+    "salt": 2.7
+   },
+   "how": "official",
+   "country": "Finland",
+   "sources": [
+    "https://cdn.sanity.io/files/1w9rgnk1/production/e2b67d11b639ecafa69f928badcd4b32ec3e85fe.pdf",
+    "https://www.subway.fi/fi/allergeenit",
+    "https://www.subway.dk/da/category/wraps",
+    "https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf"
+   ],
+   "evidence": "Subway Finland nutrition table 'Subway Ravintoainetaulukko October 2026' (PDF linked as 'Ravintoainetaulukko pdf' on subway.fi/fi/allergeenit), row 'Wraps: Nacho Chicken Wrap', columns 'Arvo per annoskoko' (per serving: g, kJ, kcal, fat, sat. fat, carbs, sugars, fibre, protein, salt), seen 14 Dec 2026. Danish menu item checked on subway.dk (https://www.subway.dk/da/category/wraps, seen 14 Dec 2026).",
+   "like": [
+    [
+     1622,
+     1
+    ]
+   ],
+   "icon": "kebab",
+   "kw": "subway wrap tortilla nacho kylling chicken",
+   "notes": "Wheat tortilla + the filling (wraps carry about twice the 15 cm sub's filling in Finland's table) + the 5 standard vegetables; no cheese or sauce unless named. Finland's numbers: subway.dk, subway.se, subway.no and subway.fi run on the same Nordic Subway web system, and the Danish allergen list (5/10/2026) has the same breads, fillings and sauces as the Finnish one; Denmark itself publishes allergens only."
+  },
+  {
+   "id": "subway-chicken-strips-wrap",
+   "brand": "Subway",
+   "section": "wrap",
+   "en": "Subway Chicken Strips wrap",
+   "da": "Subway Chicken Strips wrap",
+   "portion_en": "1 wrap",
+   "portion_da": "1 wrap",
+   "weight": 301,
+   "n": {
+    "kcal": 468,
+    "protein": 35,
+    "carbs": 53,
+    "sugar": 7.2,
+    "fat": 11,
+    "satFat": 3.7,
+    "fibre": 4.9,
+    "salt": 2.8
+   },
+   "how": "official",
+   "country": "Finland",
+   "sources": [
+    "https://cdn.sanity.io/files/1w9rgnk1/production/e2b67d11b639ecafa69f928badcd4b32ec3e85fe.pdf",
+    "https://www.subway.fi/fi/allergeenit",
+    "https://www.subway.dk/da/category/wraps",
+    "https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf"
+   ],
+   "evidence": "Subway Finland nutrition table 'Subway Ravintoainetaulukko October 2026' (PDF linked as 'Ravintoainetaulukko pdf' on subway.fi/fi/allergeenit), row 'Wraps: Chicken Breast Wrap', columns 'Arvo per annoskoko' (per serving: g, kJ, kcal, fat, sat. fat, carbs, sugars, fibre, protein, salt), seen 14 Dec 2026. Danish menu item checked on subway.dk (https://www.subway.dk/da/category/wraps, seen 14 Dec 2026).",
+   "like": [
+    [
+     1622,
+     1
+    ]
+   ],
+   "icon": "kebab",
+   "kw": "subway wrap tortilla chicken strips kyllingebryst chicken breast",
+   "notes": "Wheat tortilla + the filling (wraps carry about twice the 15 cm sub's filling in Finland's table) + the 5 standard vegetables; no cheese or sauce unless named. Finland's numbers: subway.dk, subway.se, subway.no and subway.fi run on the same Nordic Subway web system, and the Danish allergen list (5/10/2026) has the same breads, fillings and sauces as the Finnish one; Denmark itself publishes allergens only. Finland's row is 'Chicken Breast Wrap' = Denmark's 'Chicken Strips'."
+  },
+  {
+   "id": "subway-meatball-marinara-wrap",
+   "brand": "Subway",
+   "section": "wrap",
+   "en": "Subway Meatball Marinara wrap",
+   "da": "Subway Meatball Marinara wrap",
+   "portion_en": "1 wrap",
+   "portion_da": "1 wrap",
+   "weight": 319,
+   "n": {
+    "kcal": 607,
+    "protein": 28,
+    "carbs": 71,
+    "sugar": 14,
+    "fat": 27,
+    "satFat": 7.5,
+    "fibre": 9.4,
+    "salt": 3.1
+   },
+   "how": "official",
+   "country": "Finland",
+   "sources": [
+    "https://cdn.sanity.io/files/1w9rgnk1/production/e2b67d11b639ecafa69f928badcd4b32ec3e85fe.pdf",
+    "https://www.subway.fi/fi/allergeenit",
+    "https://www.subway.dk/da/category/wraps",
+    "https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf"
+   ],
+   "evidence": "Subway Finland nutrition table 'Subway Ravintoainetaulukko October 2026' (PDF linked as 'Ravintoainetaulukko pdf' on subway.fi/fi/allergeenit), row 'Wraps: Meatball Marinara Wrap', columns 'Arvo per annoskoko' (per serving: g, kJ, kcal, fat, sat. fat, carbs, sugars, fibre, protein, salt), seen 14 Dec 2026. Danish menu item checked on subway.dk (https://www.subway.dk/da/category/wraps, seen 14 Dec 2026).",
+   "like": [
+    [
+     1632,
+     1
+    ]
+   ],
+   "icon": "kebab",
+   "kw": "subway wrap tortilla meatball kodboller kødboller marinara",
+   "notes": "Wheat tortilla + the filling (wraps carry about twice the 15 cm sub's filling in Finland's table) + the 5 standard vegetables; no cheese or sauce unless named. Finland's numbers: subway.dk, subway.se, subway.no and subway.fi run on the same Nordic Subway web system, and the Danish allergen list (5/10/2026) has the same breads, fillings and sauces as the Finnish one; Denmark itself publishes allergens only. Limited period on the Danish menu (Dec 2026); Atwater sum 658 vs 607 kcal (8 %, within the check). Checker: in the same table the meatball filling row (95 g: 141 kcal but 8.6 g fat, 10.9 g carbs, 10 g protein = about 166 kcal by Atwater) under-states its own kcal, so the real kcal is probably 5-8 % above the printed one. The sub's printed numbers add up only with 2 slices of American cheese included (sat. fat 5.6 g = bread 0.9 + meatballs 2.2 + cheese 2.3), so cheese seems to be in it already. Danish menu: 'Kun her i en begrænset periode!' (limited time)."
+  },
+  {
+   "id": "subway-steak-cheese-wrap",
+   "brand": "Subway",
+   "section": "wrap",
+   "en": "Subway Steak & Cheese wrap",
+   "da": "Subway Steak & Cheese wrap",
+   "portion_en": "1 wrap",
+   "portion_da": "1 wrap",
+   "weight": 294,
+   "n": {
+    "kcal": 461,
+    "protein": 28,
+    "carbs": 57,
+    "sugar": 9.4,
+    "fat": 12,
+    "satFat": 4.5,
+    "fibre": 5.4,
+    "salt": 2.9
+   },
+   "how": "official",
+   "country": "Finland",
+   "sources": [
+    "https://cdn.sanity.io/files/1w9rgnk1/production/e2b67d11b639ecafa69f928badcd4b32ec3e85fe.pdf",
+    "https://www.subway.fi/fi/allergeenit",
+    "https://www.subway.dk/da/category/wraps",
+    "https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf"
+   ],
+   "evidence": "Subway Finland nutrition table 'Subway Ravintoainetaulukko October 2026' (PDF linked as 'Ravintoainetaulukko pdf' on subway.fi/fi/allergeenit), row 'Wraps: Steak & Cheese Wrap', columns 'Arvo per annoskoko' (per serving: g, kJ, kcal, fat, sat. fat, carbs, sugars, fibre, protein, salt), seen 14 Dec 2026. Danish menu item checked on subway.dk (https://www.subway.dk/da/category/wraps, seen 14 Dec 2026).",
+   "like": [
+    [
+     847,
+     0.6
+    ],
+    [
+     1624,
+     0.4
+    ]
+   ],
+   "icon": "kebab",
+   "kw": "subway wrap tortilla steak cheese oksekod oksekød ost",
+   "notes": "Wheat tortilla + the filling (wraps carry about twice the 15 cm sub's filling in Finland's table) + the 5 standard vegetables; no cheese or sauce unless named. Finland's numbers: subway.dk, subway.se, subway.no and subway.fi run on the same Nordic Subway web system, and the Danish allergen list (5/10/2026) has the same breads, fillings and sauces as the Finnish one; Denmark itself publishes allergens only."
+  },
+  {
+   "id": "subway-tuna-wrap",
+   "brand": "Subway",
+   "section": "wrap",
+   "en": "Subway Tuna wrap",
+   "da": "Subway Tun wrap",
+   "portion_en": "1 wrap",
+   "portion_da": "1 wrap",
+   "weight": 318,
+   "n": {
+    "kcal": 563,
+    "protein": 30,
+    "carbs": 52,
+    "sugar": 6.4,
+    "fat": 26,
+    "satFat": 2.4,
+    "fibre": 4.6,
+    "salt": 3
+   },
+   "how": "official",
+   "country": "Finland",
+   "sources": [
+    "https://cdn.sanity.io/files/1w9rgnk1/production/e2b67d11b639ecafa69f928badcd4b32ec3e85fe.pdf",
+    "https://www.subway.fi/fi/allergeenit",
+    "https://www.subway.dk/da/category/wraps",
+    "https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf"
+   ],
+   "evidence": "Subway Finland nutrition table 'Subway Ravintoainetaulukko October 2026' (PDF linked as 'Ravintoainetaulukko pdf' on subway.fi/fi/allergeenit), row 'Wraps: Tuna Wrap (with Lite Mayonaise)', columns 'Arvo per annoskoko' (per serving: g, kJ, kcal, fat, sat. fat, carbs, sugars, fibre, protein, salt), seen 14 Dec 2026. Danish menu item checked on subway.dk (https://www.subway.dk/da/category/wraps, seen 14 Dec 2026).",
+   "like": [
+    [
+     1626,
+     0.6
+    ],
+    [
+     1945,
+     0.4
+    ]
+   ],
+   "icon": "kebab",
+   "kw": "subway wrap tortilla tun tuna tunmayo",
+   "notes": "Wheat tortilla + the filling (wraps carry about twice the 15 cm sub's filling in Finland's table) + the 5 standard vegetables; no cheese or sauce unless named. Finland's numbers: subway.dk, subway.se, subway.no and subway.fi run on the same Nordic Subway web system, and the Danish allergen list (5/10/2026) has the same breads, fillings and sauces as the Finnish one; Denmark itself publishes allergens only. The table prints the serving size as 473 g, a typo: its own 563 kcal ÷ 177 kcal per 100 g = 318 g, so weight = 318 g (the per-serving nutrients are used as printed)."
+  },
+  {
+   "id": "subway-veggie-delite-wrap",
+   "brand": "Subway",
+   "section": "wrap",
+   "en": "Subway Veggie Delite wrap",
+   "da": "Subway Veggie Delite wrap",
+   "portion_en": "1 wrap",
+   "portion_da": "1 wrap",
+   "weight": 170,
+   "n": {
+    "kcal": 273,
+    "protein": 6.9,
+    "carbs": 47,
+    "sugar": 4.4,
+    "fat": 5.5,
+    "satFat": 0.7,
+    "fibre": 4.6,
+    "salt": 1.1
+   },
+   "how": "official",
+   "country": "Finland",
+   "sources": [
+    "https://cdn.sanity.io/files/1w9rgnk1/production/e2b67d11b639ecafa69f928badcd4b32ec3e85fe.pdf",
+    "https://www.subway.fi/fi/allergeenit",
+    "https://www.subway.dk/da/category/wraps",
+    "https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf"
+   ],
+   "evidence": "Subway Finland nutrition table 'Subway Ravintoainetaulukko October 2026' (PDF linked as 'Ravintoainetaulukko pdf' on subway.fi/fi/allergeenit), row 'Wraps: Veggie Delite Wrap', columns 'Arvo per annoskoko' (per serving: g, kJ, kcal, fat, sat. fat, carbs, sugars, fibre, protein, salt), seen 14 Dec 2026. Danish menu item checked on subway.dk (https://www.subway.dk/da/category/wraps, seen 14 Dec 2026).",
+   "like": [
+    [
+     1637,
+     1
+    ]
+   ],
+   "icon": "kebab",
+   "kw": "subway wrap tortilla veggie vegetar grontsager grøntsager",
+   "notes": "Wheat tortilla + the filling (wraps carry about twice the 15 cm sub's filling in Finland's table) + the 5 standard vegetables; no cheese or sauce unless named. Finland's numbers: subway.dk, subway.se, subway.no and subway.fi run on the same Nordic Subway web system, and the Danish allergen list (5/10/2026) has the same breads, fillings and sauces as the Finnish one; Denmark itself publishes allergens only. The table prints the serving size as '1,7', a typo: its own 273 kcal ÷ 161 kcal per 100 g = 170 g, so weight = 170 g (= tortilla 95 g + the 5 standard vegetables 81 g ≈ 176 g)."
+  },
+  {
+   "id": "subway-nochicken-teriyaki-wrap",
+   "brand": "Subway",
+   "section": "wrap",
+   "en": "Subway NoChicken Teriyaki wrap",
+   "da": "Subway NoChicken Teriyaki wrap",
+   "portion_en": "1 wrap",
+   "portion_da": "1 wrap",
+   "weight": 318,
+   "n": {
+    "kcal": 473,
+    "protein": 27,
+    "carbs": 63,
+    "sugar": 9.2,
+    "fat": 10,
+    "satFat": 1.7,
+    "fibre": 12,
+    "salt": 4.3
+   },
+   "how": "official",
+   "country": "Finland",
+   "sources": [
+    "https://cdn.sanity.io/files/1w9rgnk1/production/e2b67d11b639ecafa69f928badcd4b32ec3e85fe.pdf",
+    "https://www.subway.fi/fi/allergeenit",
+    "https://www.subway.dk/da/category/wraps",
+    "https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf"
+   ],
+   "evidence": "Subway Finland nutrition table 'Subway Ravintoainetaulukko October 2026' (PDF linked as 'Ravintoainetaulukko pdf' on subway.fi/fi/allergeenit), row 'Wraps: NoChicken Teriyaki Wrap', columns 'Arvo per annoskoko' (per serving: g, kJ, kcal, fat, sat. fat, carbs, sugars, fibre, protein, salt), seen 14 Dec 2026. Danish menu item checked on subway.dk (https://www.subway.dk/da/category/wraps, seen 14 Dec 2026).",
+   "like": [
+    [
+     1636,
+     1
+    ]
+   ],
+   "icon": "kebab",
+   "kw": "subway wrap tortilla nochicken no chicken vegansk plantebaseret",
+   "notes": "Wheat tortilla + the filling (wraps carry about twice the 15 cm sub's filling in Finland's table) + the 5 standard vegetables; no cheese or sauce unless named. Finland's numbers: subway.dk, subway.se, subway.no and subway.fi run on the same Nordic Subway web system, and the Danish allergen list (5/10/2026) has the same breads, fillings and sauces as the Finnish one; Denmark itself publishes allergens only."
+  },
+  {
+   "id": "subway-cookie-rainbow",
+   "brand": "Subway",
+   "section": "sweet",
+   "en": "Subway Rainbow cookie (chocolate chip with candy pieces)",
+   "da": "Subway Chocolate Chip cookie med rainbow candy",
+   "portion_en": "1 cookie",
+   "portion_da": "1 stk.",
+   "weight": 45,
+   "n": {
+    "kcal": 214,
+    "protein": 2.2,
+    "carbs": 28,
+    "sugar": 18,
+    "fat": 9.8,
+    "satFat": 5,
+    "fibre": 1.5,
+    "salt": 0.3
+   },
+   "how": "official",
+   "country": "Finland",
+   "sources": [
+    "https://cdn.sanity.io/files/1w9rgnk1/production/e2b67d11b639ecafa69f928badcd4b32ec3e85fe.pdf",
+    "https://www.subway.fi/fi/allergeenit",
+    "https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf"
+   ],
+   "evidence": "Subway Finland nutrition table 'Subway Ravintoainetaulukko October 2026' (PDF linked as 'Ravintoainetaulukko pdf' on subway.fi/fi/allergeenit), row 'Cookie, Rainbow', columns 'Arvo per annoskoko' (per serving: g, kJ, kcal, fat, sat. fat, carbs, sugars, fibre, protein, salt), seen 14 Dec 2026. Danish menu item checked on subway.dk (allergen list https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf, section Småkager, seen 14 Dec 2026).",
+   "like": [
+    [
+     1574,
+     1
+    ]
+   ],
+   "icon": "cookie",
+   "kw": "subway cookie rainbow chocolate chip smaakage småkage cookie",
+   "notes": "Finland's numbers: subway.dk, subway.se, subway.no and subway.fi run on the same Nordic Subway web system, and the Danish allergen list (5/10/2026) has the same breads, fillings and sauces as the Finnish one; Denmark itself publishes allergens only. Denmark: 'Chokolate Chip w/Rainbow candy pieces'; Finland: 'Cookie, Rainbow'."
+  },
+  {
+   "id": "subway-cookie-chocolate-chunk",
+   "brand": "Subway",
+   "section": "sweet",
+   "en": "Subway Chocolate Chunk cookie",
+   "da": "Subway Chocolate Chunk cookie",
+   "portion_en": "1 cookie",
+   "portion_da": "1 stk.",
+   "weight": 45,
+   "n": {
+    "kcal": 214,
+    "protein": 2.3,
+    "carbs": 28,
+    "sugar": 16,
+    "fat": 10,
+    "satFat": 5.1,
+    "fibre": 0.4,
+    "salt": 0.3
+   },
+   "how": "official",
+   "country": "Finland",
+   "sources": [
+    "https://cdn.sanity.io/files/1w9rgnk1/production/e2b67d11b639ecafa69f928badcd4b32ec3e85fe.pdf",
+    "https://www.subway.fi/fi/allergeenit",
+    "https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf"
+   ],
+   "evidence": "Subway Finland nutrition table 'Subway Ravintoainetaulukko October 2026' (PDF linked as 'Ravintoainetaulukko pdf' on subway.fi/fi/allergeenit), row 'Cookie, Chocolate Chunk', columns 'Arvo per annoskoko' (per serving: g, kJ, kcal, fat, sat. fat, carbs, sugars, fibre, protein, salt), seen 14 Dec 2026. Danish menu item checked on subway.dk (allergen list https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf, section Småkager, seen 14 Dec 2026).",
+   "like": [
+    [
+     1574,
+     1
+    ]
+   ],
+   "icon": "cookie",
+   "kw": "subway cookie chocolate chunk chokolade smaakage småkage",
+   "notes": "Finland's numbers: subway.dk, subway.se, subway.no and subway.fi run on the same Nordic Subway web system, and the Danish allergen list (5/10/2026) has the same breads, fillings and sauces as the Finnish one; Denmark itself publishes allergens only."
+  },
+  {
+   "id": "subway-cookie-white-chip-macadamia",
+   "brand": "Subway",
+   "section": "sweet",
+   "en": "Subway White Chip Macadamia cookie",
+   "da": "Subway White Chip Macadamia cookie",
+   "portion_en": "1 cookie",
+   "portion_da": "1 stk.",
+   "weight": 45,
+   "n": {
+    "kcal": 215,
+    "protein": 2.3,
+    "carbs": 27,
+    "sugar": 16,
+    "fat": 10,
+    "satFat": 5.1,
+    "fibre": 0.5,
+    "salt": 0.4
+   },
+   "how": "official",
+   "country": "Finland",
+   "sources": [
+    "https://cdn.sanity.io/files/1w9rgnk1/production/e2b67d11b639ecafa69f928badcd4b32ec3e85fe.pdf",
+    "https://www.subway.fi/fi/allergeenit",
+    "https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf"
+   ],
+   "evidence": "Subway Finland nutrition table 'Subway Ravintoainetaulukko October 2026' (PDF linked as 'Ravintoainetaulukko pdf' on subway.fi/fi/allergeenit), row 'Cookie, White Chocolate Chip Macadamia Nut', columns 'Arvo per annoskoko' (per serving: g, kJ, kcal, fat, sat. fat, carbs, sugars, fibre, protein, salt), seen 14 Dec 2026. Danish menu item checked on subway.dk (allergen list https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf, section Småkager, seen 14 Dec 2026).",
+   "like": [
+    [
+     1574,
+     1
+    ]
+   ],
+   "icon": "cookie",
+   "kw": "subway cookie white chip macadamia hvid chokolade nodder nødder smaakage småkage",
+   "notes": "Finland's numbers: subway.dk, subway.se, subway.no and subway.fi run on the same Nordic Subway web system, and the Danish allergen list (5/10/2026) has the same breads, fillings and sauces as the Finnish one; Denmark itself publishes allergens only."
+  },
+  {
+   "id": "subway-cookie-double-chocolate-vegan",
+   "brand": "Subway",
+   "section": "sweet",
+   "en": "Subway Double Chocolate cookie (vegan)",
+   "da": "Subway Double Chocolate cookie (vegansk)",
+   "portion_en": "1 cookie",
+   "portion_da": "1 stk.",
+   "weight": 45,
+   "n": {
+    "kcal": 209,
+    "protein": 2.2,
+    "carbs": 27,
+    "sugar": 17.5,
+    "fat": 9.4,
+    "satFat": 5.4,
+    "fibre": 0.54,
+    "salt": 0.4
+   },
+   "how": "official",
+   "country": "Finland",
+   "sources": [
+    "https://cdn.sanity.io/files/1w9rgnk1/production/e2b67d11b639ecafa69f928badcd4b32ec3e85fe.pdf",
+    "https://www.subway.fi/fi/allergeenit",
+    "https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf"
+   ],
+   "evidence": "Subway Finland nutrition table 'Subway Ravintoainetaulukko October 2026' (PDF linked as 'Ravintoainetaulukko pdf' on subway.fi/fi/allergeenit), row 'Cookie, Double Chocolate', columns 'Arvo per annoskoko' (per serving: g, kJ, kcal, fat, sat. fat, carbs, sugars, fibre, protein, salt), seen 14 Dec 2026. Danish menu item checked on subway.dk (allergen list https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf, section Småkager, seen 14 Dec 2026).",
+   "like": [
+    [
+     1574,
+     1
+    ]
+   ],
+   "icon": "cookie",
+   "kw": "subway cookie double chocolate vegan vegansk chokolade smaakage småkage",
+   "notes": "Finland's numbers: subway.dk, subway.se, subway.no and subway.fi run on the same Nordic Subway web system, and the Danish allergen list (5/10/2026) has the same breads, fillings and sauces as the Finnish one; Denmark itself publishes allergens only. Finland's allergen list names it 'Double Chocolate Cookie Vegan', as in Denmark. Checker: this row's per-100 g column (502 kcal, 33 g fat, 45 g carbs, 22 g sugars) does NOT match its per-serving column (209 kcal, 9.4 g fat, 27 g carbs, 17.5 g sugars per 45 g); the per-serving numbers are used: they fit the other Subway cookies and third-party listings of the UK vegan cookie (about 220 kcal, 11 g fat, 27 g carbs per 46 g; fatsecret.co.uk / calorieking, seen via search results 14 Dec 2026)."
+  },
+  {
+   "id": "subway-cookie-salted-caramel-brownie",
+   "brand": "Subway",
+   "section": "sweet",
+   "en": "Subway Salted Caramel Brownie cookie",
+   "da": "Subway Salted Caramel Brownie cookie",
+   "portion_en": "1 cookie",
+   "portion_da": "1 stk.",
+   "weight": 45,
+   "n": {
+    "kcal": 189,
+    "protein": 2.4,
+    "carbs": 28,
+    "sugar": 17,
+    "fat": 7.3,
+    "satFat": 3.5,
+    "fibre": 1.1,
+    "salt": 0.4
+   },
+   "how": "official",
+   "country": "Finland",
+   "sources": [
+    "https://cdn.sanity.io/files/1w9rgnk1/production/e2b67d11b639ecafa69f928badcd4b32ec3e85fe.pdf",
+    "https://www.subway.fi/fi/allergeenit",
+    "https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf"
+   ],
+   "evidence": "Subway Finland nutrition table 'Subway Ravintoainetaulukko October 2026' (PDF linked as 'Ravintoainetaulukko pdf' on subway.fi/fi/allergeenit), row 'Cookie, Salted Caramel Brownie', columns 'Arvo per annoskoko' (per serving: g, kJ, kcal, fat, sat. fat, carbs, sugars, fibre, protein, salt), seen 14 Dec 2026. Danish menu item checked on subway.dk (allergen list https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf, section Småkager, seen 14 Dec 2026).",
+   "like": [
+    [
+     1574,
+     1
+    ]
+   ],
+   "icon": "cookie",
+   "kw": "subway cookie salted caramel brownie karamel smaakage småkage",
+   "notes": "Finland's numbers: subway.dk, subway.se, subway.no and subway.fi run on the same Nordic Subway web system, and the Danish allergen list (5/10/2026) has the same breads, fillings and sauces as the Finnish one; Denmark itself publishes allergens only."
+  },
+  {
+   "id": "subway-sauce-chipotle-southwest",
+   "brand": "Subway",
+   "section": "sides",
+   "en": "Subway Chipotle Southwest sauce",
+   "da": "Subway Chipotle Southwest sauce",
+   "portion_en": "1 portion (14 g)",
+   "portion_da": "1 portion (14 g)",
+   "weight": 14,
+   "n": {
+    "kcal": 62,
+    "protein": 0.2,
+    "carbs": 1.2,
+    "sugar": 0.9,
+    "fat": 6.1,
+    "satFat": 0.4,
+    "fibre": 0.1,
+    "salt": 0.2
+   },
+   "how": "official",
+   "country": "Finland",
+   "sources": [
+    "https://cdn.sanity.io/files/1w9rgnk1/production/e2b67d11b639ecafa69f928badcd4b32ec3e85fe.pdf",
+    "https://www.subway.fi/fi/allergeenit",
+    "https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf"
+   ],
+   "evidence": "Subway Finland nutrition table 'Subway Ravintoainetaulukko October 2026' (PDF linked as 'Ravintoainetaulukko pdf' on subway.fi/fi/allergeenit), row 'Chipotle', columns 'Arvo per annoskoko' (per serving: g, kJ, kcal, fat, sat. fat, carbs, sugars, fibre, protein, salt), seen 14 Dec 2026. Danish menu item checked on subway.dk (allergen list https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf, seen 14 Dec 2026).",
+   "like": [
+    [
+     1966,
+     1
+    ]
+   ],
+   "icon": "dressing",
+   "kw": "subway extra chipotle southwest sauce dressing chili mayo",
+   "notes": "Add-on for a sub/wrap (the sub items exclude sauce and cheese). Finland's numbers: subway.dk, subway.se, subway.no and subway.fi run on the same Nordic Subway web system, and the Danish allergen list (5/10/2026) has the same breads, fillings and sauces as the Finnish one; Denmark itself publishes allergens only. Finland: 'Chipotle / Southwest (mild chili sauce)'."
+  },
+  {
+   "id": "subway-sauce-extra-spicy-chipotle",
+   "brand": "Subway",
+   "section": "sides",
+   "en": "Subway Extra Spicy Chipotle sauce",
+   "da": "Subway Extra Spicy Chipotle sauce",
+   "portion_en": "1 portion (14 g)",
+   "portion_da": "1 portion (14 g)",
+   "weight": 14,
+   "n": {
+    "kcal": 60,
+    "protein": 0.1,
+    "carbs": 1.1,
+    "sugar": 0.7,
+    "fat": 6,
+    "satFat": 0.5,
+    "fibre": 0,
+    "salt": 0.3
+   },
+   "how": "official",
+   "country": "Finland",
+   "sources": [
+    "https://cdn.sanity.io/files/1w9rgnk1/production/e2b67d11b639ecafa69f928badcd4b32ec3e85fe.pdf",
+    "https://www.subway.fi/fi/allergeenit",
+    "https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf"
+   ],
+   "evidence": "Subway Finland nutrition table 'Subway Ravintoainetaulukko October 2026' (PDF linked as 'Ravintoainetaulukko pdf' on subway.fi/fi/allergeenit), row 'Extra Spicy Southwest', columns 'Arvo per annoskoko' (per serving: g, kJ, kcal, fat, sat. fat, carbs, sugars, fibre, protein, salt), seen 14 Dec 2026. Danish menu item checked on subway.dk (allergen list https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf, seen 14 Dec 2026).",
+   "like": [
+    [
+     1966,
+     1
+    ]
+   ],
+   "icon": "dressing",
+   "kw": "subway extra extra spicy chipotle southwest staerk stærk sauce dressing",
+   "notes": "Add-on for a sub/wrap (the sub items exclude sauce and cheese). Finland's numbers: subway.dk, subway.se, subway.no and subway.fi run on the same Nordic Subway web system, and the Danish allergen list (5/10/2026) has the same breads, fillings and sauces as the Finnish one; Denmark itself publishes allergens only. Finland: 'Extra Spicy Southwest' (Extra tulinen Southwest). Checker: the per-serving column prints salt 0 g, but the same row's per-100 g column says 2 g salt, so 14 g = 0.28 g -> salt = 0.3 g (kcal/fat agree between the two columns: 429 kcal/100 g x 0.14 = 60 kcal)."
+  },
+  {
+   "id": "subway-sauce-bbq",
+   "brand": "Subway",
+   "section": "sides",
+   "en": "Subway BBQ sauce",
+   "da": "Subway BBQ sauce",
+   "portion_en": "1 portion (14 g)",
+   "portion_da": "1 portion (14 g)",
+   "weight": 14,
+   "n": {
+    "kcal": 24,
+    "protein": 0.1,
+    "carbs": 5.6,
+    "sugar": 4.9,
+    "fat": 0,
+    "satFat": 0,
+    "fibre": 0.1,
+    "salt": 0.2
+   },
+   "how": "official",
+   "country": "Finland",
+   "sources": [
+    "https://cdn.sanity.io/files/1w9rgnk1/production/e2b67d11b639ecafa69f928badcd4b32ec3e85fe.pdf",
+    "https://www.subway.fi/fi/allergeenit",
+    "https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf"
+   ],
+   "evidence": "Subway Finland nutrition table 'Subway Ravintoainetaulukko October 2026' (PDF linked as 'Ravintoainetaulukko pdf' on subway.fi/fi/allergeenit), row 'BBQ Sauce', columns 'Arvo per annoskoko' (per serving: g, kJ, kcal, fat, sat. fat, carbs, sugars, fibre, protein, salt), seen 14 Dec 2026. Danish menu item checked on subway.dk (allergen list https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf, seen 14 Dec 2026).",
+   "like": [
+    [
+     459,
+     1
+    ]
+   ],
+   "icon": "dressing",
+   "kw": "subway extra bbq barbecue sauce",
+   "notes": "Add-on for a sub/wrap (the sub items exclude sauce and cheese). Finland's numbers: subway.dk, subway.se, subway.no and subway.fi run on the same Nordic Subway web system, and the Danish allergen list (5/10/2026) has the same breads, fillings and sauces as the Finnish one; Denmark itself publishes allergens only. Checker: the per-serving column prints salt 0.1 g; the same row's per-100 g column (1.4 g salt; its kcal, carbs and sugars match the serving exactly) gives 1.4 x 0.14 = 0.196 g -> salt = 0.2 g."
+  },
+  {
+   "id": "subway-sauce-honey-mustard",
+   "brand": "Subway",
+   "section": "sides",
+   "en": "Subway Honey Mustard sauce",
+   "da": "Subway Honey Mustard sauce",
+   "portion_en": "1 portion (14 g)",
+   "portion_da": "1 portion (14 g)",
+   "weight": 14,
+   "n": {
+    "kcal": 29,
+    "protein": 0.3,
+    "carbs": 2.6,
+    "sugar": 2.3,
+    "fat": 1.8,
+    "satFat": 0.1,
+    "fibre": 0.2,
+    "salt": 0.2
+   },
+   "how": "official",
+   "country": "Finland",
+   "sources": [
+    "https://cdn.sanity.io/files/1w9rgnk1/production/e2b67d11b639ecafa69f928badcd4b32ec3e85fe.pdf",
+    "https://www.subway.fi/fi/allergeenit",
+    "https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf"
+   ],
+   "evidence": "Subway Finland nutrition table 'Subway Ravintoainetaulukko October 2026' (PDF linked as 'Ravintoainetaulukko pdf' on subway.fi/fi/allergeenit), row 'Honey & Wholegrain Mustard', columns 'Arvo per annoskoko' (per serving: g, kJ, kcal, fat, sat. fat, carbs, sugars, fibre, protein, salt), seen 14 Dec 2026. Danish menu item checked on subway.dk (allergen list https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf, seen 14 Dec 2026).",
+   "like": [
+    [
+     1963,
+     1
+    ]
+   ],
+   "icon": "dressing",
+   "kw": "subway extra honey mustard honning sennep sauce dressing",
+   "notes": "Add-on for a sub/wrap (the sub items exclude sauce and cheese). Finland's numbers: subway.dk, subway.se, subway.no and subway.fi run on the same Nordic Subway web system, and the Danish allergen list (5/10/2026) has the same breads, fillings and sauces as the Finnish one; Denmark itself publishes allergens only. Finland: 'Honey & Wholegrain Mustard'. Checker: the per-serving column prints salt 0 g, but the same row's per-100 g column says 1.5 g salt, so 14 g = 0.21 g -> salt = 0.2 g (kcal/fat agree between the two columns: 208 kcal/100 g x 0.14 = 29 kcal)."
+  },
+  {
+   "id": "subway-sauce-sweet-onion",
+   "brand": "Subway",
+   "section": "sides",
+   "en": "Subway Sweet Onion sauce",
+   "da": "Subway Sweet Onion sauce",
+   "portion_en": "1 portion (14 g)",
+   "portion_da": "1 portion (14 g)",
+   "weight": 14,
+   "n": {
+    "kcal": 22,
+    "protein": 0,
+    "carbs": 4.9,
+    "sugar": 4.2,
+    "fat": 0.2,
+    "satFat": 0,
+    "fibre": 0,
+    "salt": 0.1
+   },
+   "how": "official",
+   "country": "Finland",
+   "sources": [
+    "https://cdn.sanity.io/files/1w9rgnk1/production/e2b67d11b639ecafa69f928badcd4b32ec3e85fe.pdf",
+    "https://www.subway.fi/fi/allergeenit",
+    "https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf"
+   ],
+   "evidence": "Subway Finland nutrition table 'Subway Ravintoainetaulukko October 2026' (PDF linked as 'Ravintoainetaulukko pdf' on subway.fi/fi/allergeenit), row 'Sweet Onion Sauce', columns 'Arvo per annoskoko' (per serving: g, kJ, kcal, fat, sat. fat, carbs, sugars, fibre, protein, salt), seen 14 Dec 2026. Danish menu item checked on subway.dk (allergen list https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf, seen 14 Dec 2026).",
+   "like": [
+    [
+     459,
+     1
+    ]
+   ],
+   "icon": "dressing",
+   "kw": "subway extra sweet onion log løg sauce dressing",
+   "notes": "Add-on for a sub/wrap (the sub items exclude sauce and cheese). Finland's numbers: subway.dk, subway.se, subway.no and subway.fi run on the same Nordic Subway web system, and the Danish allergen list (5/10/2026) has the same breads, fillings and sauces as the Finnish one; Denmark itself publishes allergens only."
+  },
+  {
+   "id": "subway-cheese-american",
+   "brand": "Subway",
+   "section": "sides",
+   "en": "Subway American cheese (2 slices)",
+   "da": "Subway Amerikansk ost (2 skiver)",
+   "portion_en": "2 slices",
+   "portion_da": "2 skiver",
+   "weight": 12,
+   "n": {
+    "kcal": 42,
+    "protein": 2.3,
+    "carbs": 0.4,
+    "sugar": 0.4,
+    "fat": 3.5,
+    "satFat": 2.3,
+    "fibre": 0,
+    "salt": 0.3
+   },
+   "how": "official",
+   "country": "Finland",
+   "sources": [
+    "https://cdn.sanity.io/files/1w9rgnk1/production/e2b67d11b639ecafa69f928badcd4b32ec3e85fe.pdf",
+    "https://www.subway.fi/fi/allergeenit",
+    "https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf"
+   ],
+   "evidence": "Subway Finland nutrition table 'Subway Ravintoainetaulukko October 2026' (PDF linked as 'Ravintoainetaulukko pdf' on subway.fi/fi/allergeenit), row 'American Processed Cheese, 2 slices', columns 'Arvo per annoskoko' (per serving: g, kJ, kcal, fat, sat. fat, carbs, sugars, fibre, protein, salt), seen 14 Dec 2026. Danish menu item checked on subway.dk (allergen list https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf, seen 14 Dec 2026).",
+   "like": [
+    [
+     98,
+     1
+    ]
+   ],
+   "icon": "cheese",
+   "kw": "subway extra cheese ost american amerikansk skiveost",
+   "notes": "Add-on for a sub/wrap (the sub items exclude sauce and cheese). Finland's numbers: subway.dk, subway.se, subway.no and subway.fi run on the same Nordic Subway web system, and the Danish allergen list (5/10/2026) has the same breads, fillings and sauces as the Finnish one; Denmark itself publishes allergens only. Per serving the table prints carbs 0 g but sugars 0.4 g; its per-100 g column says 3.5 g carbs, so carbs = 3.5 x 12.0 g / 100 = 0.4 g."
+  },
+  {
+   "id": "subway-cheese-pepper-jack",
+   "brand": "Subway",
+   "section": "sides",
+   "en": "Subway Pepper Jack cheese (2 slices)",
+   "da": "Subway Pepper Jack-ost (2 skiver)",
+   "portion_en": "2 slices",
+   "portion_da": "2 skiver",
+   "weight": 14,
+   "n": {
+    "kcal": 45,
+    "protein": 2.5,
+    "carbs": 0.3,
+    "sugar": 0.3,
+    "fat": 3.8,
+    "satFat": 2.4,
+    "fibre": 0.2,
+    "salt": 0.5
+   },
+   "how": "official",
+   "country": "Finland",
+   "sources": [
+    "https://cdn.sanity.io/files/1w9rgnk1/production/e2b67d11b639ecafa69f928badcd4b32ec3e85fe.pdf",
+    "https://www.subway.fi/fi/allergeenit",
+    "https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf"
+   ],
+   "evidence": "Subway Finland nutrition table 'Subway Ravintoainetaulukko October 2026' (PDF linked as 'Ravintoainetaulukko pdf' on subway.fi/fi/allergeenit), row 'Pepperjack Cheese, 2 slices', columns 'Arvo per annoskoko' (per serving: g, kJ, kcal, fat, sat. fat, carbs, sugars, fibre, protein, salt), seen 14 Dec 2026. Danish menu item checked on subway.dk (allergen list https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf, seen 14 Dec 2026).",
+   "like": [
+    [
+     98,
+     1
+    ]
+   ],
+   "icon": "cheese",
+   "kw": "subway extra cheese ost pepper jack pepperjack",
+   "notes": "Add-on for a sub/wrap (the sub items exclude sauce and cheese). Finland's numbers: subway.dk, subway.se, subway.no and subway.fi run on the same Nordic Subway web system, and the Danish allergen list (5/10/2026) has the same breads, fillings and sauces as the Finnish one; Denmark itself publishes allergens only. Per serving the table prints carbs 0 g but sugars 0.3 g; its per-100 g column says 2.1 g carbs, so carbs = 2.1 x 14.0 g / 100 = 0.3 g."
+  },
+  {
+   "id": "subway-guacamole",
+   "brand": "Subway",
+   "section": "sides",
+   "en": "Subway Guacamole",
+   "da": "Subway Guacamole",
+   "portion_en": "1 portion (35 g)",
+   "portion_da": "1 portion (35 g)",
+   "weight": 35,
+   "n": {
+    "kcal": 68,
+    "protein": 0.7,
+    "carbs": 2.5,
+    "sugar": 0.4,
+    "fat": 6,
+    "satFat": 1,
+    "fibre": 0.6,
+    "salt": 0.2
+   },
+   "how": "official",
+   "country": "Finland",
+   "sources": [
+    "https://cdn.sanity.io/files/1w9rgnk1/production/e2b67d11b639ecafa69f928badcd4b32ec3e85fe.pdf",
+    "https://www.subway.fi/fi/allergeenit",
+    "https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf"
+   ],
+   "evidence": "Subway Finland nutrition table 'Subway Ravintoainetaulukko October 2026' (PDF linked as 'Ravintoainetaulukko pdf' on subway.fi/fi/allergeenit), row 'Guacamole', columns 'Arvo per annoskoko' (per serving: g, kJ, kcal, fat, sat. fat, carbs, sugars, fibre, protein, salt), seen 14 Dec 2026. Danish menu item checked on subway.dk (allergen list https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf, seen 14 Dec 2026).",
+   "like": [
+    [
+     616,
+     1
+    ]
+   ],
+   "icon": "avocado",
+   "kw": "subway extra guacamole avocado",
+   "notes": "Add-on for a sub/wrap (the sub items exclude sauce and cheese). Finland's numbers: subway.dk, subway.se, subway.no and subway.fi run on the same Nordic Subway web system, and the Danish allergen list (5/10/2026) has the same breads, fillings and sauces as the Finnish one; Denmark itself publishes allergens only."
+  },
+  {
+   "id": "subway-bacon",
+   "brand": "Subway",
+   "section": "sides",
+   "en": "Subway Bacon (2 slices)",
+   "da": "Subway Bacon (2 skiver)",
+   "portion_en": "2 slices",
+   "portion_da": "2 skiver",
+   "weight": 9,
+   "n": {
+    "kcal": 37,
+    "protein": 3,
+    "carbs": 0.2,
+    "sugar": 0.2,
+    "fat": 2.8,
+    "satFat": 1,
+    "fibre": 0,
+    "salt": 0.2
+   },
+   "how": "official",
+   "country": "Finland",
+   "sources": [
+    "https://cdn.sanity.io/files/1w9rgnk1/production/e2b67d11b639ecafa69f928badcd4b32ec3e85fe.pdf",
+    "https://www.subway.fi/fi/allergeenit",
+    "https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf"
+   ],
+   "evidence": "Subway Finland nutrition table 'Subway Ravintoainetaulukko October 2026' (PDF linked as 'Ravintoainetaulukko pdf' on subway.fi/fi/allergeenit), row 'Maple Bacon, 2 slices', columns 'Arvo per annoskoko' (per serving: g, kJ, kcal, fat, sat. fat, carbs, sugars, fibre, protein, salt), seen 14 Dec 2026. Danish menu item checked on subway.dk (allergen list https://cdn.sanity.io/files/1w9rgnk1/production/9953a628a79736f7ee4f35bce56bf8f8931894cc.pdf, seen 14 Dec 2026).",
+   "like": [
+    [
+     216,
+     1
+    ]
+   ],
+   "icon": "bacon",
+   "kw": "subway extra bacon flaesk flæsk",
+   "notes": "Add-on for a sub/wrap (the sub items exclude sauce and cheese). Finland's numbers: subway.dk, subway.se, subway.no and subway.fi run on the same Nordic Subway web system, and the Danish allergen list (5/10/2026) has the same breads, fillings and sauces as the Finnish one; Denmark itself publishes allergens only. Finland's row says 'Maple Bacon'; Denmark just 'Bacon'. The table gives sugars 0.3 g > carbs 0.2 g (per 100 g too: 3.1 > 2.5), impossible; sugars capped at the carbs value."
+  },
+  {
+   "id": "dominos-hawaiian-medium",
+   "brand": "Domino's",
+   "section": "pizza",
+   "en": "Domino's Hawaiian pizza, medium",
+   "da": "Domino's Hawaiian pizza, medium",
+   "portion_en": "1 medium pizza",
+   "portion_da": "1 medium pizza",
+   "weight": 0,
+   "n": {
+    "kcal": 1326,
+    "protein": 67,
+    "carbs": 152,
+    "sugar": 19,
+    "fat": 48,
+    "satFat": 20,
+    "fibre": 8.6,
+    "salt": 6.4
+   },
+   "how": "official",
+   "country": "Iceland",
+   "sources": [
+    "https://www.dominos.is/media/z2nirsi3/naeringargildi_matsedilspizzur_allt_isl-ens-28092026.pdf",
+    "https://www.dominos.is/innihaldslysingar-og-naeringartoflur",
+    "https://www.dominos.is/panta/pizzur",
+    "https://www.dominos.dk/menu/pizza",
+    "https://www.dominos.dk/om-dominos/",
+    "https://www.dominos.is/media/eqffcccr/matse%C3%B0ilspizzur-innihaldsl%C3%BDsing-og-ofnaemisvaldar-isl.pdf",
+    "https://www.dominos.is/media/uhfb4csh/bjarmi-og-godsilla-naeringargildi-og-innihaldsl%C3%BDsingar.pdf"
+   ],
+   "evidence": "Domino's Iceland PDF 'Næringargildi í heilum pizzum / Nutritional values in whole pizzas' (updated Sept 2026; linked as 'Matseðilspizzur - næringargildi í heilum pizzum' on dominos.is/innihaldslysingar-og-naeringartoflur), block 'Hawaian', 'Klassískur botn / Classic base', size 'Med' (kcal, kJ, fat, sat. fat, carbs, sugars, fibre, protein, salt), seen 14 Dec 2026. Danish toppings from dominos.dk/menu/pizza (seen 14 Dec 2026): Ananas, Skinke, Sauce og Mozzarella.",
+   "like": [
+    [
+     1970,
+     1
+    ]
+   ],
+   "icon": "pizza",
+   "kw": "dominos domino's domino pizza hawaii hawaiian ananas skinke ham pineapple hel whole",
+   "notes": "Same toppings in both countries (ham, pineapple, sauce, cheese). Iceland's numbers: dominos.dk/om-dominos says the Danish master franchise has been owned since 2023 by Pizza Pizza Denmark A/S, the group that also owns Domino's Iceland; Denmark itself publishes allergens only. Classic crust = Iceland's 'Klassískur botn'; the Danish allergy guide (dominos.dk/om-dominos/allergiguide) lists 'American Crust Dough' and 'Italian Crust Dough', like Iceland's classic and Italian bases. Sizes: the Danish menu sells Lille / Medium / Stor and neither country publishes diameters or weights, so Denmark's Lille / Medium are ASSUMED equal to Iceland's Small / Med (same owner group, same ordering system: the Danish site's texts include the same 'No crust oil' (KANT) option as Iceland's). Iceland's own small:medium kcal ratio is about 0.53-0.54. Iceland's 'Bjarmi' special lists whole-pizza and per-100 g values (1,714 kcal / 280 kcal per 100 g): a classic medium weighs about 610 g, a small about 315 g."
+  },
+  {
+   "id": "dominos-hawaiian-small",
+   "brand": "Domino's",
+   "section": "pizza",
+   "en": "Domino's Hawaiian pizza, small",
+   "da": "Domino's Hawaiian pizza, lille",
+   "portion_en": "1 small pizza",
+   "portion_da": "1 lille pizza",
+   "weight": 0,
+   "n": {
+    "kcal": 712,
+    "protein": 33,
+    "carbs": 88,
+    "sugar": 9,
+    "fat": 24,
+    "satFat": 9,
+    "fibre": 4.8,
+    "salt": 3.2
+   },
+   "how": "official",
+   "country": "Iceland",
+   "sources": [
+    "https://www.dominos.is/media/z2nirsi3/naeringargildi_matsedilspizzur_allt_isl-ens-28092026.pdf",
+    "https://www.dominos.is/innihaldslysingar-og-naeringartoflur",
+    "https://www.dominos.is/panta/pizzur",
+    "https://www.dominos.dk/menu/pizza",
+    "https://www.dominos.dk/om-dominos/",
+    "https://www.dominos.is/media/eqffcccr/matse%C3%B0ilspizzur-innihaldsl%C3%BDsing-og-ofnaemisvaldar-isl.pdf",
+    "https://www.dominos.is/media/uhfb4csh/bjarmi-og-godsilla-naeringargildi-og-innihaldsl%C3%BDsingar.pdf"
+   ],
+   "evidence": "Domino's Iceland PDF 'Næringargildi í heilum pizzum / Nutritional values in whole pizzas' (updated Sept 2026; linked as 'Matseðilspizzur - næringargildi í heilum pizzum' on dominos.is/innihaldslysingar-og-naeringartoflur), block 'Hawaian', 'Klassískur botn / Classic base', size 'Small' (kcal, kJ, fat, sat. fat, carbs, sugars, fibre, protein, salt), seen 14 Dec 2026. Danish toppings from dominos.dk/menu/pizza (seen 14 Dec 2026): Ananas, Skinke, Sauce og Mozzarella.",
+   "like": [
+    [
+     1970,
+     1
+    ]
+   ],
+   "icon": "pizza",
+   "kw": "dominos domino's domino pizza hawaii hawaiian ananas skinke ham pineapple lille small personal",
+   "notes": "Same toppings in both countries (ham, pineapple, sauce, cheese). Iceland's numbers: dominos.dk/om-dominos says the Danish master franchise has been owned since 2023 by Pizza Pizza Denmark A/S, the group that also owns Domino's Iceland; Denmark itself publishes allergens only. Classic crust = Iceland's 'Klassískur botn'; the Danish allergy guide (dominos.dk/om-dominos/allergiguide) lists 'American Crust Dough' and 'Italian Crust Dough', like Iceland's classic and Italian bases. Sizes: the Danish menu sells Lille / Medium / Stor and neither country publishes diameters or weights, so Denmark's Lille / Medium are ASSUMED equal to Iceland's Small / Med (same owner group, same ordering system: the Danish site's texts include the same 'No crust oil' (KANT) option as Iceland's). Iceland's own small:medium kcal ratio is about 0.53-0.54. Iceland's 'Bjarmi' special lists whole-pizza and per-100 g values (1,714 kcal / 280 kcal per 100 g): a classic medium weighs about 610 g, a small about 315 g."
+  },
+  {
+   "id": "dominos-classic-medium",
+   "brand": "Domino's",
+   "section": "pizza",
+   "en": "Domino's Classic pizza, medium",
+   "da": "Domino's Classic pizza, medium",
+   "portion_en": "1 medium pizza",
+   "portion_da": "1 medium pizza",
+   "weight": 0,
+   "n": {
+    "kcal": 1474,
+    "protein": 71,
+    "carbs": 148,
+    "sugar": 15,
+    "fat": 64,
+    "satFat": 27,
+    "fibre": 10,
+    "salt": 6.8
+   },
+   "how": "official",
+   "country": "Iceland",
+   "sources": [
+    "https://www.dominos.is/media/z2nirsi3/naeringargildi_matsedilspizzur_allt_isl-ens-28092026.pdf",
+    "https://www.dominos.is/innihaldslysingar-og-naeringartoflur",
+    "https://www.dominos.is/panta/pizzur",
+    "https://www.dominos.dk/menu/pizza",
+    "https://www.dominos.dk/om-dominos/",
+    "https://www.dominos.is/media/eqffcccr/matse%C3%B0ilspizzur-innihaldsl%C3%BDsing-og-ofnaemisvaldar-isl.pdf",
+    "https://www.dominos.is/media/uhfb4csh/bjarmi-og-godsilla-naeringargildi-og-innihaldsl%C3%BDsingar.pdf"
+   ],
+   "evidence": "Domino's Iceland PDF 'Næringargildi í heilum pizzum / Nutritional values in whole pizzas' (updated Sept 2026; linked as 'Matseðilspizzur - næringargildi í heilum pizzum' on dominos.is/innihaldslysingar-og-naeringartoflur), block 'Domino's Classic', 'Klassískur botn / Classic base', size 'Med' (kcal, kJ, fat, sat. fat, carbs, sugars, fibre, protein, salt), seen 14 Dec 2026. Danish toppings from dominos.dk/menu/pizza (seen 14 Dec 2026): Champignoner, Løg, Peberfrugt, Pepperoni (svinekød), Sauce og Mozzarella.",
+   "like": [
+    [
+     1648,
+     0.75
+    ],
+    [
+     1649,
+     0.25
+    ]
+   ],
+   "icon": "pizza",
+   "kw": "dominos domino's domino pizza classic pepperoni champignon svampe log løg peberfrugt hel whole",
+   "notes": "Same toppings in both countries (pepperoni, mushrooms, onion, green pepper, sauce, cheese). Iceland's numbers: dominos.dk/om-dominos says the Danish master franchise has been owned since 2023 by Pizza Pizza Denmark A/S, the group that also owns Domino's Iceland; Denmark itself publishes allergens only. Classic crust = Iceland's 'Klassískur botn'; the Danish allergy guide (dominos.dk/om-dominos/allergiguide) lists 'American Crust Dough' and 'Italian Crust Dough', like Iceland's classic and Italian bases. Sizes: the Danish menu sells Lille / Medium / Stor and neither country publishes diameters or weights, so Denmark's Lille / Medium are ASSUMED equal to Iceland's Small / Med (same owner group, same ordering system: the Danish site's texts include the same 'No crust oil' (KANT) option as Iceland's). Iceland's own small:medium kcal ratio is about 0.53-0.54. Iceland's 'Bjarmi' special lists whole-pizza and per-100 g values (1,714 kcal / 280 kcal per 100 g): a classic medium weighs about 610 g, a small about 315 g."
+  },
+  {
+   "id": "dominos-classic-small",
+   "brand": "Domino's",
+   "section": "pizza",
+   "en": "Domino's Classic pizza, small",
+   "da": "Domino's Classic pizza, lille",
+   "portion_en": "1 small pizza",
+   "portion_da": "1 lille pizza",
+   "weight": 0,
+   "n": {
+    "kcal": 775,
+    "protein": 34,
+    "carbs": 86,
+    "sugar": 7.3,
+    "fat": 31,
+    "satFat": 12,
+    "fibre": 5.5,
+    "salt": 3.3
+   },
+   "how": "official",
+   "country": "Iceland",
+   "sources": [
+    "https://www.dominos.is/media/z2nirsi3/naeringargildi_matsedilspizzur_allt_isl-ens-28092026.pdf",
+    "https://www.dominos.is/innihaldslysingar-og-naeringartoflur",
+    "https://www.dominos.is/panta/pizzur",
+    "https://www.dominos.dk/menu/pizza",
+    "https://www.dominos.dk/om-dominos/",
+    "https://www.dominos.is/media/eqffcccr/matse%C3%B0ilspizzur-innihaldsl%C3%BDsing-og-ofnaemisvaldar-isl.pdf",
+    "https://www.dominos.is/media/uhfb4csh/bjarmi-og-godsilla-naeringargildi-og-innihaldsl%C3%BDsingar.pdf"
+   ],
+   "evidence": "Domino's Iceland PDF 'Næringargildi í heilum pizzum / Nutritional values in whole pizzas' (updated Sept 2026; linked as 'Matseðilspizzur - næringargildi í heilum pizzum' on dominos.is/innihaldslysingar-og-naeringartoflur), block 'Domino's Classic', 'Klassískur botn / Classic base', size 'Small' (kcal, kJ, fat, sat. fat, carbs, sugars, fibre, protein, salt), seen 14 Dec 2026. Danish toppings from dominos.dk/menu/pizza (seen 14 Dec 2026): Champignoner, Løg, Peberfrugt, Pepperoni (svinekød), Sauce og Mozzarella.",
+   "like": [
+    [
+     1648,
+     0.75
+    ],
+    [
+     1649,
+     0.25
+    ]
+   ],
+   "icon": "pizza",
+   "kw": "dominos domino's domino pizza classic pepperoni champignon svampe log løg peberfrugt lille small personal",
+   "notes": "Same toppings in both countries (pepperoni, mushrooms, onion, green pepper, sauce, cheese). Iceland's numbers: dominos.dk/om-dominos says the Danish master franchise has been owned since 2023 by Pizza Pizza Denmark A/S, the group that also owns Domino's Iceland; Denmark itself publishes allergens only. Classic crust = Iceland's 'Klassískur botn'; the Danish allergy guide (dominos.dk/om-dominos/allergiguide) lists 'American Crust Dough' and 'Italian Crust Dough', like Iceland's classic and Italian bases. Sizes: the Danish menu sells Lille / Medium / Stor and neither country publishes diameters or weights, so Denmark's Lille / Medium are ASSUMED equal to Iceland's Small / Med (same owner group, same ordering system: the Danish site's texts include the same 'No crust oil' (KANT) option as Iceland's). Iceland's own small:medium kcal ratio is about 0.53-0.54. Iceland's 'Bjarmi' special lists whole-pizza and per-100 g values (1,714 kcal / 280 kcal per 100 g): a classic medium weighs about 610 g, a small about 315 g."
+  },
+  {
+   "id": "dominos-pepperoni-feast-medium",
+   "brand": "Domino's",
+   "section": "pizza",
+   "en": "Domino's Pepperoni Feast pizza, medium",
+   "da": "Domino's Pepperoni Feast pizza, medium",
+   "portion_en": "1 medium pizza",
+   "portion_da": "1 medium pizza",
+   "weight": 0,
+   "n": {
+    "kcal": 1782,
+    "protein": 91,
+    "carbs": 145,
+    "sugar": 13,
+    "fat": 92,
+    "satFat": 40,
+    "fibre": 8.1,
+    "salt": 9.1
+   },
+   "how": "official",
+   "country": "Iceland",
+   "sources": [
+    "https://www.dominos.is/media/z2nirsi3/naeringargildi_matsedilspizzur_allt_isl-ens-28092026.pdf",
+    "https://www.dominos.is/innihaldslysingar-og-naeringartoflur",
+    "https://www.dominos.is/panta/pizzur",
+    "https://www.dominos.dk/menu/pizza",
+    "https://www.dominos.dk/om-dominos/",
+    "https://www.dominos.is/media/eqffcccr/matse%C3%B0ilspizzur-innihaldsl%C3%BDsing-og-ofnaemisvaldar-isl.pdf",
+    "https://www.dominos.is/media/uhfb4csh/bjarmi-og-godsilla-naeringargildi-og-innihaldsl%C3%BDsingar.pdf"
+   ],
+   "evidence": "Domino's Iceland PDF 'Næringargildi í heilum pizzum / Nutritional values in whole pizzas' (updated Sept 2026; linked as 'Matseðilspizzur - næringargildi í heilum pizzum' on dominos.is/innihaldslysingar-og-naeringartoflur), block 'Pepperoni veisla', 'Klassískur botn / Classic base', size 'Med' (kcal, kJ, fat, sat. fat, carbs, sugars, fibre, protein, salt), seen 14 Dec 2026. Danish toppings from dominos.dk/menu/pizza (seen 14 Dec 2026): Pepperoni (svinekød), Sauce og Extra Mozzarella.",
+   "like": [
+    [
+     1648,
+     1
+    ]
+   ],
+   "icon": "pizza",
+   "kw": "dominos domino's domino pizza pepperoni feast salami extra ost hel whole",
+   "notes": "Iceland's 'Pepperoni veisla' (pepperoni feast) = 2x pepperoni + 2x cheese; Denmark's Pepperoni Feast = pepperoni + extra mozzarella, so the Danish one may have a little less pepperoni. Iceland's numbers: dominos.dk/om-dominos says the Danish master franchise has been owned since 2023 by Pizza Pizza Denmark A/S, the group that also owns Domino's Iceland; Denmark itself publishes allergens only. Classic crust = Iceland's 'Klassískur botn'; the Danish allergy guide (dominos.dk/om-dominos/allergiguide) lists 'American Crust Dough' and 'Italian Crust Dough', like Iceland's classic and Italian bases. Sizes: the Danish menu sells Lille / Medium / Stor and neither country publishes diameters or weights, so Denmark's Lille / Medium are ASSUMED equal to Iceland's Small / Med (same owner group, same ordering system: the Danish site's texts include the same 'No crust oil' (KANT) option as Iceland's). Iceland's own small:medium kcal ratio is about 0.53-0.54. Iceland's 'Bjarmi' special lists whole-pizza and per-100 g values (1,714 kcal / 280 kcal per 100 g): a classic medium weighs about 610 g, a small about 315 g."
+  },
+  {
+   "id": "dominos-pepperoni-feast-small",
+   "brand": "Domino's",
+   "section": "pizza",
+   "en": "Domino's Pepperoni Feast pizza, small",
+   "da": "Domino's Pepperoni Feast pizza, lille",
+   "portion_en": "1 small pizza",
+   "portion_da": "1 lille pizza",
+   "weight": 0,
+   "n": {
+    "kcal": 894,
+    "protein": 43,
+    "carbs": 85,
+    "sugar": 6.5,
+    "fat": 42,
+    "satFat": 17,
+    "fibre": 4.6,
+    "salt": 4.2
+   },
+   "how": "official",
+   "country": "Iceland",
+   "sources": [
+    "https://www.dominos.is/media/z2nirsi3/naeringargildi_matsedilspizzur_allt_isl-ens-28092026.pdf",
+    "https://www.dominos.is/innihaldslysingar-og-naeringartoflur",
+    "https://www.dominos.is/panta/pizzur",
+    "https://www.dominos.dk/menu/pizza",
+    "https://www.dominos.dk/om-dominos/",
+    "https://www.dominos.is/media/eqffcccr/matse%C3%B0ilspizzur-innihaldsl%C3%BDsing-og-ofnaemisvaldar-isl.pdf",
+    "https://www.dominos.is/media/uhfb4csh/bjarmi-og-godsilla-naeringargildi-og-innihaldsl%C3%BDsingar.pdf"
+   ],
+   "evidence": "Domino's Iceland PDF 'Næringargildi í heilum pizzum / Nutritional values in whole pizzas' (updated Sept 2026; linked as 'Matseðilspizzur - næringargildi í heilum pizzum' on dominos.is/innihaldslysingar-og-naeringartoflur), block 'Pepperoni veisla', 'Klassískur botn / Classic base', size 'Small' (kcal, kJ, fat, sat. fat, carbs, sugars, fibre, protein, salt), seen 14 Dec 2026. Danish toppings from dominos.dk/menu/pizza (seen 14 Dec 2026): Pepperoni (svinekød), Sauce og Extra Mozzarella.",
+   "like": [
+    [
+     1648,
+     1
+    ]
+   ],
+   "icon": "pizza",
+   "kw": "dominos domino's domino pizza pepperoni feast salami extra ost lille small personal",
+   "notes": "Iceland's 'Pepperoni veisla' (pepperoni feast) = 2x pepperoni + 2x cheese; Denmark's Pepperoni Feast = pepperoni + extra mozzarella, so the Danish one may have a little less pepperoni. Iceland's numbers: dominos.dk/om-dominos says the Danish master franchise has been owned since 2023 by Pizza Pizza Denmark A/S, the group that also owns Domino's Iceland; Denmark itself publishes allergens only. Classic crust = Iceland's 'Klassískur botn'; the Danish allergy guide (dominos.dk/om-dominos/allergiguide) lists 'American Crust Dough' and 'Italian Crust Dough', like Iceland's classic and Italian bases. Sizes: the Danish menu sells Lille / Medium / Stor and neither country publishes diameters or weights, so Denmark's Lille / Medium are ASSUMED equal to Iceland's Small / Med (same owner group, same ordering system: the Danish site's texts include the same 'No crust oil' (KANT) option as Iceland's). Iceland's own small:medium kcal ratio is about 0.53-0.54. Iceland's 'Bjarmi' special lists whole-pizza and per-100 g values (1,714 kcal / 280 kcal per 100 g): a classic medium weighs about 610 g, a small about 315 g."
+  },
+  {
+   "id": "dominos-chicken-king-kebab-medium",
+   "brand": "Domino's",
+   "section": "pizza",
+   "en": "Domino's Chicken King Kebab pizza, medium",
+   "da": "Domino's Chicken King Kebab pizza, medium",
+   "portion_en": "1 medium pizza",
+   "portion_da": "1 medium pizza",
+   "weight": 0,
+   "n": {
+    "kcal": 1371,
+    "protein": 73,
+    "carbs": 146,
+    "sugar": 13,
+    "fat": 53,
+    "satFat": 23,
+    "fibre": 8.9,
+    "salt": 5.8
+   },
+   "how": "estimate",
+   "country": "Iceland",
+   "sources": [
+    "https://www.dominos.is/media/z2nirsi3/naeringargildi_matsedilspizzur_allt_isl-ens-28092026.pdf",
+    "https://www.dominos.is/innihaldslysingar-og-naeringartoflur",
+    "https://www.dominos.is/panta/pizzur",
+    "https://www.dominos.dk/menu/pizza",
+    "https://www.dominos.dk/om-dominos/",
+    "https://www.dominos.is/media/eqffcccr/matse%C3%B0ilspizzur-innihaldsl%C3%BDsing-og-ofnaemisvaldar-isl.pdf",
+    "https://www.dominos.is/media/uhfb4csh/bjarmi-og-godsilla-naeringargildi-og-innihaldsl%C3%BDsingar.pdf"
+   ],
+   "evidence": "Estimate = the closest Icelandic pizza. Domino's Iceland PDF 'Næringargildi í heilum pizzum / Nutritional values in whole pizzas' (updated Sept 2026; linked as 'Matseðilspizzur - næringargildi í heilum pizzum' on dominos.is/innihaldslysingar-og-naeringartoflur), block 'Chicken Kebab', 'Klassískur botn / Classic base', size 'Med' (kcal, kJ, fat, sat. fat, carbs, sugars, fibre, protein, salt), seen 14 Dec 2026. Danish toppings from dominos.dk/menu/pizza (seen 14 Dec 2026): Kebabdressing, Kyllingekebab, Løg, Sort peber, Sauce og Mozzarella.",
+   "like": [
+    [
+     1971,
+     1
+    ]
+   ],
+   "icon": "pizza",
+   "kw": "dominos domino's domino pizza kebab kyllingekebab chicken kebabpizza dressing hel whole",
+   "notes": "ESTIMATE (checker): Denmark's kebab pizza is NOT the same recipe as Iceland's, so these are the numbers of Domino's Iceland's closest pizza, not official Danish-product numbers. Iceland's 'Chicken Kebab': chicken, garlic-sauce dressing, kebab seasoning, red onion, green pepper, sauce, cheese; Denmark's 'Chicken King Kebab' has no green pepper. Close match, not identical. Iceland's numbers: dominos.dk/om-dominos says the Danish master franchise has been owned since 2023 by Pizza Pizza Denmark A/S, the group that also owns Domino's Iceland; Denmark itself publishes allergens only. Classic crust = Iceland's 'Klassískur botn'; the Danish allergy guide (dominos.dk/om-dominos/allergiguide) lists 'American Crust Dough' and 'Italian Crust Dough', like Iceland's classic and Italian bases. Sizes: the Danish menu sells Lille / Medium / Stor and neither country publishes diameters or weights, so Denmark's Lille / Medium are ASSUMED equal to Iceland's Small / Med (same owner group, same ordering system: the Danish site's texts include the same 'No crust oil' (KANT) option as Iceland's). Iceland's own small:medium kcal ratio is about 0.53-0.54. Iceland's 'Bjarmi' special lists whole-pizza and per-100 g values (1,714 kcal / 280 kcal per 100 g): a classic medium weighs about 610 g, a small about 315 g."
+  },
+  {
+   "id": "dominos-chicken-king-kebab-small",
+   "brand": "Domino's",
+   "section": "pizza",
+   "en": "Domino's Chicken King Kebab pizza, small",
+   "da": "Domino's Chicken King Kebab pizza, lille",
+   "portion_en": "1 small pizza",
+   "portion_da": "1 lille pizza",
+   "weight": 0,
+   "n": {
+    "kcal": 733,
+    "protein": 35,
+    "carbs": 86,
+    "sugar": 6.7,
+    "fat": 27,
+    "satFat": 11,
+    "fibre": 5,
+    "salt": 2.9
+   },
+   "how": "estimate",
+   "country": "Iceland",
+   "sources": [
+    "https://www.dominos.is/media/z2nirsi3/naeringargildi_matsedilspizzur_allt_isl-ens-28092026.pdf",
+    "https://www.dominos.is/innihaldslysingar-og-naeringartoflur",
+    "https://www.dominos.is/panta/pizzur",
+    "https://www.dominos.dk/menu/pizza",
+    "https://www.dominos.dk/om-dominos/",
+    "https://www.dominos.is/media/eqffcccr/matse%C3%B0ilspizzur-innihaldsl%C3%BDsing-og-ofnaemisvaldar-isl.pdf",
+    "https://www.dominos.is/media/uhfb4csh/bjarmi-og-godsilla-naeringargildi-og-innihaldsl%C3%BDsingar.pdf"
+   ],
+   "evidence": "Estimate = the closest Icelandic pizza. Domino's Iceland PDF 'Næringargildi í heilum pizzum / Nutritional values in whole pizzas' (updated Sept 2026; linked as 'Matseðilspizzur - næringargildi í heilum pizzum' on dominos.is/innihaldslysingar-og-naeringartoflur), block 'Chicken Kebab', 'Klassískur botn / Classic base', size 'Small' (kcal, kJ, fat, sat. fat, carbs, sugars, fibre, protein, salt), seen 14 Dec 2026. Danish toppings from dominos.dk/menu/pizza (seen 14 Dec 2026): Kebabdressing, Kyllingekebab, Løg, Sort peber, Sauce og Mozzarella.",
+   "like": [
+    [
+     1971,
+     1
+    ]
+   ],
+   "icon": "pizza",
+   "kw": "dominos domino's domino pizza kebab kyllingekebab chicken kebabpizza dressing lille small personal",
+   "notes": "ESTIMATE (checker): Denmark's kebab pizza is NOT the same recipe as Iceland's, so these are the numbers of Domino's Iceland's closest pizza, not official Danish-product numbers. Iceland's 'Chicken Kebab': chicken, garlic-sauce dressing, kebab seasoning, red onion, green pepper, sauce, cheese; Denmark's 'Chicken King Kebab' has no green pepper. Close match, not identical. Iceland's numbers: dominos.dk/om-dominos says the Danish master franchise has been owned since 2023 by Pizza Pizza Denmark A/S, the group that also owns Domino's Iceland; Denmark itself publishes allergens only. Classic crust = Iceland's 'Klassískur botn'; the Danish allergy guide (dominos.dk/om-dominos/allergiguide) lists 'American Crust Dough' and 'Italian Crust Dough', like Iceland's classic and Italian bases. Sizes: the Danish menu sells Lille / Medium / Stor and neither country publishes diameters or weights, so Denmark's Lille / Medium are ASSUMED equal to Iceland's Small / Med (same owner group, same ordering system: the Danish site's texts include the same 'No crust oil' (KANT) option as Iceland's). Iceland's own small:medium kcal ratio is about 0.53-0.54. Iceland's 'Bjarmi' special lists whole-pizza and per-100 g values (1,714 kcal / 280 kcal per 100 g): a classic medium weighs about 610 g, a small about 315 g."
+  },
+  {
+   "id": "dominos-mixed-king-kebab-medium",
+   "brand": "Domino's",
+   "section": "pizza",
+   "en": "Domino's Mixed King Kebab pizza, medium",
+   "da": "Domino's Mixed King Kebab pizza, medium",
+   "portion_en": "1 medium pizza",
+   "portion_da": "1 medium pizza",
+   "weight": 0,
+   "n": {
+    "kcal": 1464,
+    "protein": 79,
+    "carbs": 152,
+    "sugar": 17,
+    "fat": 58,
+    "satFat": 26,
+    "fibre": 8.9,
+    "salt": 7.4
+   },
+   "how": "estimate",
+   "country": "Iceland",
+   "sources": [
+    "https://www.dominos.is/media/z2nirsi3/naeringargildi_matsedilspizzur_allt_isl-ens-28092026.pdf",
+    "https://www.dominos.is/innihaldslysingar-og-naeringartoflur",
+    "https://www.dominos.is/panta/pizzur",
+    "https://www.dominos.dk/menu/pizza",
+    "https://www.dominos.dk/om-dominos/",
+    "https://www.dominos.is/media/eqffcccr/matse%C3%B0ilspizzur-innihaldsl%C3%BDsing-og-ofnaemisvaldar-isl.pdf",
+    "https://www.dominos.is/media/uhfb4csh/bjarmi-og-godsilla-naeringargildi-og-innihaldsl%C3%BDsingar.pdf"
+   ],
+   "evidence": "Estimate = the closest Icelandic pizza. Domino's Iceland PDF 'Næringargildi í heilum pizzum / Nutritional values in whole pizzas' (updated Sept 2026; linked as 'Matseðilspizzur - næringargildi í heilum pizzum' on dominos.is/innihaldslysingar-og-naeringartoflur), block 'Mixed Kebab', 'Klassískur botn / Classic base', size 'Med' (kcal, kJ, fat, sat. fat, carbs, sugars, fibre, protein, salt), seen 14 Dec 2026. Danish toppings from dominos.dk/menu/pizza (seen 14 Dec 2026): Kebabdressing, Kebabkrydderi, Kyllingekebab, Løg, Oksekød-kebab, Sort peber, Sauce og Mozzarella.",
+   "like": [
+    [
+     1971,
+     1
+    ]
+   ],
+   "icon": "pizza",
+   "kw": "dominos domino's domino pizza kebab mixed blandet oksekebab kyllingekebab kebabpizza dressing hel whole",
+   "notes": "ESTIMATE (checker): Denmark's kebab pizza is NOT the same recipe as Iceland's, so these are the numbers of Domino's Iceland's closest pizza, not official Danish-product numbers. Iceland's 'Mixed Kebab': chicken + minced beef, garlic dressing, sriracha, kebab seasoning, red onion, green pepper; Denmark's 'Mixed King Kebab': chicken kebab + beef kebab, kebab dressing. Close match, not identical. Iceland's numbers: dominos.dk/om-dominos says the Danish master franchise has been owned since 2023 by Pizza Pizza Denmark A/S, the group that also owns Domino's Iceland; Denmark itself publishes allergens only. Classic crust = Iceland's 'Klassískur botn'; the Danish allergy guide (dominos.dk/om-dominos/allergiguide) lists 'American Crust Dough' and 'Italian Crust Dough', like Iceland's classic and Italian bases. Sizes: the Danish menu sells Lille / Medium / Stor and neither country publishes diameters or weights, so Denmark's Lille / Medium are ASSUMED equal to Iceland's Small / Med (same owner group, same ordering system: the Danish site's texts include the same 'No crust oil' (KANT) option as Iceland's). Iceland's own small:medium kcal ratio is about 0.53-0.54. Iceland's 'Bjarmi' special lists whole-pizza and per-100 g values (1,714 kcal / 280 kcal per 100 g): a classic medium weighs about 610 g, a small about 315 g."
+  },
+  {
+   "id": "dominos-mixed-king-kebab-small",
+   "brand": "Domino's",
+   "section": "pizza",
+   "en": "Domino's Mixed King Kebab pizza, small",
+   "da": "Domino's Mixed King Kebab pizza, lille",
+   "portion_en": "1 small pizza",
+   "portion_da": "1 lille pizza",
+   "weight": 0,
+   "n": {
+    "kcal": 775,
+    "protein": 38,
+    "carbs": 88,
+    "sugar": 9,
+    "fat": 29,
+    "satFat": 12,
+    "fibre": 5,
+    "salt": 3.7
+   },
+   "how": "estimate",
+   "country": "Iceland",
+   "sources": [
+    "https://www.dominos.is/media/z2nirsi3/naeringargildi_matsedilspizzur_allt_isl-ens-28092026.pdf",
+    "https://www.dominos.is/innihaldslysingar-og-naeringartoflur",
+    "https://www.dominos.is/panta/pizzur",
+    "https://www.dominos.dk/menu/pizza",
+    "https://www.dominos.dk/om-dominos/",
+    "https://www.dominos.is/media/eqffcccr/matse%C3%B0ilspizzur-innihaldsl%C3%BDsing-og-ofnaemisvaldar-isl.pdf",
+    "https://www.dominos.is/media/uhfb4csh/bjarmi-og-godsilla-naeringargildi-og-innihaldsl%C3%BDsingar.pdf"
+   ],
+   "evidence": "Estimate = the closest Icelandic pizza. Domino's Iceland PDF 'Næringargildi í heilum pizzum / Nutritional values in whole pizzas' (updated Sept 2026; linked as 'Matseðilspizzur - næringargildi í heilum pizzum' on dominos.is/innihaldslysingar-og-naeringartoflur), block 'Mixed Kebab', 'Klassískur botn / Classic base', size 'Small' (kcal, kJ, fat, sat. fat, carbs, sugars, fibre, protein, salt), seen 14 Dec 2026. Danish toppings from dominos.dk/menu/pizza (seen 14 Dec 2026): Kebabdressing, Kebabkrydderi, Kyllingekebab, Løg, Oksekød-kebab, Sort peber, Sauce og Mozzarella.",
+   "like": [
+    [
+     1971,
+     1
+    ]
+   ],
+   "icon": "pizza",
+   "kw": "dominos domino's domino pizza kebab mixed blandet oksekebab kyllingekebab kebabpizza dressing lille small personal",
+   "notes": "ESTIMATE (checker): Denmark's kebab pizza is NOT the same recipe as Iceland's, so these are the numbers of Domino's Iceland's closest pizza, not official Danish-product numbers. Iceland's 'Mixed Kebab': chicken + minced beef, garlic dressing, sriracha, kebab seasoning, red onion, green pepper; Denmark's 'Mixed King Kebab': chicken kebab + beef kebab, kebab dressing. Close match, not identical. Iceland's numbers: dominos.dk/om-dominos says the Danish master franchise has been owned since 2023 by Pizza Pizza Denmark A/S, the group that also owns Domino's Iceland; Denmark itself publishes allergens only. Classic crust = Iceland's 'Klassískur botn'; the Danish allergy guide (dominos.dk/om-dominos/allergiguide) lists 'American Crust Dough' and 'Italian Crust Dough', like Iceland's classic and Italian bases. Sizes: the Danish menu sells Lille / Medium / Stor and neither country publishes diameters or weights, so Denmark's Lille / Medium are ASSUMED equal to Iceland's Small / Med (same owner group, same ordering system: the Danish site's texts include the same 'No crust oil' (KANT) option as Iceland's). Iceland's own small:medium kcal ratio is about 0.53-0.54. Iceland's 'Bjarmi' special lists whole-pizza and per-100 g values (1,714 kcal / 280 kcal per 100 g): a classic medium weighs about 610 g, a small about 315 g."
+  }
+ ]
+}

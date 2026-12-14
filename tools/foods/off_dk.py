@@ -91,6 +91,49 @@ def clean_name(s):
     return s[:80].strip()
 
 
+# vitamins & minerals printed on the label (0.23.0): OFF columns in grams per 100 g -> the app's units (Frida's).
+# A product with (almost) every vitamin AND mineral filled in was computed from its ingredients by a contributor's tool
+# (long decimals, sometimes 1000x off: a shrimp cheese with 5.7 g iodine) -> skipped; the similar Frida food is better.
+# Fortified products print a few (plant drinks: calcium, D, B12; cereals: iron, B vitamins; juices: C) -> kept, if believable.
+MICRO_COLS = {'vitamin-a_100g': ('vitA', 1e6), 'vitamin-d_100g': ('vitD', 1e6), 'vitamin-e_100g': ('vitE', 1e3),
+              'vitamin-k_100g': ('vitK', 1e6), 'vitamin-c_100g': ('vitC', 1e3), 'vitamin-b1_100g': ('vitB1', 1e3),
+              'vitamin-b2_100g': ('vitB2', 1e3), 'vitamin-pp_100g': ('niacin', 1e3), 'vitamin-b6_100g': ('vitB6', 1e3),
+              'vitamin-b9_100g': ('folate', 1e6), 'folates_100g': ('folate', 1e6), 'vitamin-b12_100g': ('vitB12', 1e6),
+              'potassium_100g': ('potassium', 1e3), 'calcium_100g': ('calcium', 1e3), 'phosphorus_100g': ('phosphorus', 1e3),
+              'iron_100g': ('iron', 1e3), 'magnesium_100g': ('magnesium', 1e3), 'zinc_100g': ('zinc', 1e3),
+              'selenium_100g': ('selenium', 1e6), 'iodine_100g': ('iodine', 1e6)}
+_CAP = None
+
+
+def micro_caps():
+    """Highest believable = 3 x the highest value in Frida (liver, cod liver oil, yeast...)."""
+    global _CAP
+    if _CAP is None:
+        F = json.load(open(os.path.join(os.path.dirname(OUT), 'foods.json'), encoding='utf-8'))['foods']
+        vals = {}
+        for f in F:
+            for k, v in f['per100g'].items():
+                if isinstance(v, (int, float)) and v > 0: vals.setdefault(k, []).append(v)
+        # (lowest believable, highest believable): below 1/20 of Frida's middle value is a unit mistake (calcium 0.16 mg
+        # in naan bread, potassium 0.17 mg in minced beef, vitamin B2 0.00014 mg in milk)
+        _CAP = {k: (sorted(v)[len(v) // 2] / 20, 3 * max(v)) for k, v in vals.items()}
+    return _CAP
+
+
+def label_micros(n):
+    have = {c: num(n.get(c)) for c in MICRO_COLS if n.get(c) not in (None, '')}
+    if len(have) >= 14: return None          # computed from the ingredients, not printed
+    cap, out = micro_caps(), {}
+    for c, v in have.items():
+        k, mul = MICRO_COLS[c]
+        if v is None or v <= 0: continue     # 0 = typed by habit, not a measured zero
+        x = v * mul
+        lo, hi = cap.get(k, (0, 0))
+        if not lo <= x <= hi: continue
+        out[k] = float('%.3g' % x)
+    return out or None
+
+
 def keep(p):
     code = re.sub(r'\D', '', str(p.get('code') or ''))
     if not (8 <= len(code) <= 14): return None
@@ -131,6 +174,8 @@ def keep(p):
         if v is not None and v <= 100: row[key] = round(v, 2 if key == 'sa' else 1)
     if row.get('su', 0) > cb + 0.5: row.pop('su')   # sugars are part of the carbs: a bigger number is a typo
     if row.get('sf', 0) > ft + 0.5: row.pop('sf')   # saturated fat is part of the fat
+    v = label_micros(n)
+    if v: row['v'] = v
     pq = num(p.get('product_quantity'))
     if pq and 5 <= pq <= 5000: row['pq'] = round(pq)            # package size in g/ml -> "1 package" button
     sq = num(p.get('serving_quantity'))
@@ -223,6 +268,21 @@ def write(out):
 
 
 def main():
+    if '--vitamins' in sys.argv:
+        # add label vitamins to the existing file from a smaller extract (code + *_100g columns, tab-separated, gzip)
+        import csv, gzip
+        src = sys.argv[sys.argv.index('--vitamins') + 1]
+        V = {}
+        for r in csv.DictReader(gzip.open(src, 'rt', encoding='utf-8'), delimiter='\t'):
+            v = label_micros(r)
+            if v: V[r['code'].lstrip('0')] = v
+        d = json.load(open(OUT, encoding='utf-8'))
+        n = 0
+        for x in d['products']:
+            x.pop('v', None)
+            if x['c'].lstrip('0') in V: x['v'] = V[x['c'].lstrip('0')]; n += 1
+        json.dump(d, open(OUT, 'w'), ensure_ascii=False, separators=(',', ':'))
+        return print(f'label vitamins on {n} of {len(d["products"])} products')
     if '--dump' in sys.argv:
         # listed for Denmark first, then the other Danish signs; most scanned first inside each
         rows = sorted(from_dump(sys.stdin), key=lambda p: (p['pri'], -(num(p.get('unique_scans_n')) or 0)))

@@ -43,12 +43,13 @@ function equipmentClass(s) {
 const normName = s => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
 export async function loadData() {
-  const [foods, everyday, takeaway, persian, coffee, drawn, extra, mm, icons, customFoods, customEx, extraDrawings, aliases] = await Promise.all([
+  const [foods, everyday, takeaway, persian, coffee, peruvian, drawn, extra, mm, icons, customFoods, customEx, extraDrawings, aliases] = await Promise.all([
     getJson('data/foods/foods.json', { foods: [], units: {}, source: '' }),
     getJson('data/foods/everyday.json', { foods: [], categories: [] }),
     getJson('data/foods/takeaway.json', { items: [] }), // weighed Danish takeaway + chain items (tools/foods/takeaway.py)
     getJson('data/foods/persian.json', { items: [] }), // popular Persian dishes with sources (tools/foods/persian.py)
     getJson('data/foods/coffee.json', { items: [] }), // café drinks: recipe maths + chain averages (tools/foods/coffee.py)
+    getJson('data/foods/peruvian.json', { items: [] }), // 0.23.0: Peruvian dishes with sources (tools/foods/peruvian.py)
     getJson('data/exercises/exercises-drawn.json', []),
     getJson('data/exercises/exercises-extra.json', []),
     getJson('data/muscle-map/muscle-map.json', null),
@@ -102,6 +103,16 @@ export async function loadData() {
       niceEn: t.en, niceDa: t.da, group: 'Coffee', common: true, everyday: true, coffee: true, black: !!t.black,
       cat: 'coffee', icon: /chocolate/.test(t.id) ? 'cocoa' : /chai/.test(t.id) ? 'tea' : 'coffee', n: t.n, portion: t.portion, kw: t.kw || '', note: t.note || '', recipe: t.recipe || '', sources: t.sources || [], rank: data.everyday.length,
       s: (t.en + ' | ' + t.da + ' | ' + (t.kw || '') + (lang() === 'fa' && t.fa ? ' | ' + normDigits(t.fa) : '')).toLowerCase() }; // لاته finds the latte
+    data.foods.push(f); data.foodByKey.set(f.key, f); data.everyday.push(f);
+  }
+  // Peruvian dishes (owner 0.23.0): a Browse category with headings per kind; sourced like the Persian dishes (sources sheet).
+  // Persian name in the Persian app (`fa`: transliteration + a short explanation), Danish name in the Danish app.
+  if (peruvian.items.length && !data.categories.some(c => c.key === 'peruvian')) data.categories.splice(2, 0, { key: 'peruvian', da: 'Peruviansk mad', en: 'Peruvian food' });
+  for (const t of peruvian.items) {
+    const f = { key: 'pu:' + t.id, en: t.en, da: t.da, fa: t.fa || '', es: t.es || '', niceEn: t.en, niceDa: t.da, group: 'Peruvian', common: true, everyday: true, cuisine: 'peruvian',
+      cat: 'peruvian', kind: t.kind || 'main', meals: t.meals || [], icon: t.icon || '', n: t.n, portion: t.portion, kw: t.kw || '', method: t.method || '', sources: t.sources || [],
+      note: t.note || '', microNote: t.microNote || '', note_da: t.note_da, note_fa: t.note_fa, microNote_da: t.microNote_da, microNote_fa: t.microNote_fa, rank: data.everyday.length,
+      s: (t.en + ' | ' + t.da + ' | ' + (t.kw || '')).toLowerCase() };
     data.foods.push(f); data.foodByKey.set(f.key, f); data.everyday.push(f);
   }
   data.muscleMap = mm; data.icons = icons;
@@ -184,6 +195,10 @@ export function fillFrom(f, like) {
 // picks the similar Frida food for an own food / AI label (the same idea as tools/foods/like_match.py, smaller):
 // name search first, then the closest split of protein / carbs / fat and calories
 let likePool = null;
+// never a like food by macros alone (same list as tools/foods/like_match.py): infant milk for noodles, dried egg for seeds...
+const BAD_LIKE = new Set(['Breast milk and  infant formula', 'Infant food', 'Dried egg', 'Offal and other organs', 'Offal and fish eggs', 'Marine mammals',
+  'Yeast and baking powder', 'Bouillon, extracts and the like', 'Spices', 'Herbs', 'Salt', 'Seaweed and seaweed products', 'Whey and lactose',
+  'Other aquatic animal products', 'Game', 'Game birds']);
 const shares = n => { const p = n.protein || 0, c = n.carbs || 0, ft = n.fat || 0, e = 4 * p + 4 * c + 9 * ft; return e > 0 ? [4 * p / e, 4 * c / e, 9 * ft / e] : [0, 0, 0]; };
 const likeDist = (a, b) => { const x = shares(a), y = shares(b); return Math.abs(x[0] - y[0]) + Math.abs(x[1] - y[1]) + Math.abs(x[2] - y[2]) + 0.5 * Math.abs(Math.log(((a.kcal || 0) + 15) / ((b.kcal || 0) + 15))); };
 export function likeFor(name, n) {
@@ -198,7 +213,7 @@ export function likeFor(name, n) {
     if (hit) return hit;
   }
   let best = null, bd = 1e9;
-  for (const f of likePool) { const d = likeDist(n, f.n); if (d < bd) { bd = d; best = f; } }
+  for (const f of likePool) { if (BAD_LIKE.has(f.group) || f.common === false) continue; const d = likeDist(n, f.n); if (d < bd) { bd = d; best = f; } }
   return best;
 }
 // The user's own foods (typed in or scanned). Optional fields: brand, barcode, icon (pixel icon name), pack (grams).
@@ -222,6 +237,7 @@ export function loadShop() {
     data.shop = (j.products || []).map(p => {
       const n = { kcal: p.k, protein: p.p, carbs: p.cb, fat: p.f };
       if (p.su != null) n.sugar = p.su; if (p.sf != null) n.satFat = p.sf; if (p.fi != null) n.fibre = p.fi; if (p.sa != null) n.salt = p.sa;
+      if (p.v) Object.assign(n, p.v); // 0.23.0: vitamins & minerals printed on the label (fortified drinks, cereals, plant milks)
       const extra = [p.b, ...(p.st || [])].filter(Boolean).join(' ');
       return { key: 'o:' + p.c, en: p.n, da: p.n, brand: p.b || '', stores: p.st || [], group: 'Shop product', common: true, shop: true, barcode: p.c,
         pack: p.pq || 0, portion: p.sq && p.sq < 400 ? { da: '1 portion', en: '1 serving', g: p.sq } : null /* 500 g crème fraîche is a pack, not a serving */, n, kw: extra, s: (p.n + ' | ' + extra).toLowerCase(), like: p.l };
@@ -269,7 +285,7 @@ async function loadLangData() {
     for (const f of data.foods) {
       if (!f.takeaway) continue;
       const en = f.en.toLowerCase(), add = FA_CHAIN.filter(([k]) => (k === 'max' ? f.key.startsWith('tk:max-') : en.includes(k))).map(x => x[1]).join(' ');
-      if (add) { f.s += ' | ' + add; f.kw = (f.kw || '') + ' ' + add; f.w = null; }
+      if (add) { f.s += ' | ' + add; f.kw = (f.kw || '') + ' ' + add; f.w = null; f.sf = null; }
     }
   }
 }
@@ -283,7 +299,7 @@ export const entryName = e => { if (e.foodKey === 'q:quick' && QUICK_NAMES.inclu
 // Second line under a name: nothing (the whole app is in one language now)
 export const foodAlt = () => '';
 // The exact food in the Danish food database, shown so it is clear where the numbers come from.
-export const fridaName = f => (f.custom ? t('Your own food') : f.persian ? (f.method === 'calculated from recipe' ? t('Persian dish · calculated from a traditional recipe') : t('Persian dish · from published nutrition data')) : f.coffee ? t('Café recipe, checked against Starbucks and Coffee#1 nutrition sheets') : f.shop ? t('Open Food Facts (check against the label)') : f.takeaway ? (f.chain ? chainSource(f) : f.brand ? t('{brand} (official values)', { brand: f.brand }) : t('DTU, weighed Danish takeaway (2024)')) : lang() === 'da' ? f.da : lang() === 'fa' ? f.fa || f.en : f.en);
+export const fridaName = f => (f.custom ? t('Your own food') : f.persian ? (f.method === 'calculated from recipe' ? t('Persian dish · calculated from a traditional recipe') : t('Persian dish · from published nutrition data')) : f.cuisine === 'peruvian' ? (/^label/.test(f.method) ? t('Peruvian drink · from the product label') : /^measured/.test(f.method) ? t('Peruvian dish · from published nutrition data') : t('Peruvian dish · calculated from a traditional recipe')) : f.coffee ? t('Café recipe, checked against Starbucks and Coffee#1 nutrition sheets') : f.shop ? t('Open Food Facts (check against the label)') : f.takeaway ? (f.chain ? chainSource(f) : f.brand ? t('{brand} (official values)', { brand: f.brand }) : t('DTU, weighed Danish takeaway (2024)')) : lang() === 'da' ? f.da : lang() === 'fa' ? f.fa || f.en : f.en);
 // Chain items (0.21.0): where the numbers come from, short ("Data:" line) and long (sources sheet). Country names are
 // English keys translated at display (tools/i18n/dynamic.json).
 const chainSource = f => (/^dk/.test(f.how) ? t('{brand} Denmark (official values)', { brand: f.brand }) : f.how === 'official' ? t('{brand} {country} (official values)', { brand: f.brand, country: t(f.country) }) : t('{brand} (estimate)', { brand: f.brand }));
@@ -334,26 +350,30 @@ const stem = w => (w.length > 5 && w.endsWith('oes') ? w.slice(0, -2) : w.length
 const FA_CHAIN = [['mcdonald', 'مک‌دونالد مک‌دونالدز مکدونالد'], ['big mac', 'بیگ‌مک بیگ مک'], ['mcchicken', 'مک‌چیکن مک چیکن'], ['mcnugget', 'ناگت'],
   ['filet-o-fish', 'فیله فیش'], ['mcwrap', 'مک‌رپ رپ'], ['burger king', 'برگرکینگ برگر کینگ'], ['whopper', 'واپر ووپر'], ['max', 'مکس'], ['mcflurry', 'مک‌فلوری'], ['quarter pounder', 'کوارتر پوندر']];
 const wordsOf = s => s.toLowerCase().replace(/\u200c/g, '').split(/[^\p{L}\p{N}%]+/u).filter(Boolean).map(stem);
+// 0.23.0: Latin letters without their accents, so "pagen" finds Pågen, "smor" finds smør, "creme" finds crème
+// (the photo AI and people on a non-Danish keyboard type them that way). Persian letters are left alone.
+export const fold = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ø/g, 'o').replace(/æ/g, 'ae').replace(/ß/g, 'ss').normalize('NFC');
 // everydayOnly: search only the short everyday list (and the user's own foods).
 export function searchFoods(q, limit = 60, everydayOnly = false, list = null) {
   const toks = normDigits(q).toLowerCase().replace(/\u200c/g, '').split(/[^\p{L}\p{N}%]+/u).filter(Boolean); // ignores commas and other punctuation
   if (!toks.length) return [];
   const stems = toks.map(stem);
+  const ftoks = toks.map(fold), fstems = stems.map(fold);
   const joined = toks.length > 1 ? toks.join('') : ''; // «سیب زمینی» typed with a space = the one word «سیب‌زمینی»
   const res = [];
   for (const f of list || (everydayOnly ? data.everyday.concat(data.foods.filter(x => x.custom)) : data.foods)) {
     if (!everydayOnly && !settings.showRare && !f.common) continue;
-    if (!toks.every(t => f.s.includes(t) || (f.s.includes('\u200c') && f.s.replace(/\u200c/g, '').includes(t)))) continue;
+    if (!toks.every((t, i) => f.s.includes(t) || (f.s.includes('\u200c') && f.s.replace(/\u200c/g, '').includes(t)) || (f.sf ??= fold(f.s)).includes(ftoks[i]))) continue;
     // name word lists; for everyday foods the friendly names come first and count most
-    if (!f.w) { f.w = (f.everyday && !f.custom ? [f.niceEn, f.niceDa, f.en, f.da] : [f.en, f.da]).map(wordsOf); f.kww = wordsOf(f.kw || ''); f.faw = wordsOf(f.fa || ''); f.w.push(f.faw); }
+    if (!f.w) { f.w = (f.everyday && !f.custom ? [f.niceEn, f.niceDa, f.en, f.da] : [f.en, f.da]).map(wordsOf); f.kww = wordsOf(f.kw || ''); f.faw = wordsOf(f.fa || ''); f.w.push(f.faw); f.allW = [...f.w.flat(), ...f.kww]; f.allF = f.allW.map(fold); }
     let score = 0, ok = true;
     const nice = f.everyday && !f.custom;
     stems.forEach((t, i) => {
-      const all = [...f.w.flat(), ...f.kww];
-      const exact = all.includes(t), prefix = all.some(w => w.startsWith(t));
+      const all = f.allW, ft = fstems[i], allF = f.allF;
+      const exact = all.includes(t) || allF.includes(ft), prefix = all.some(w => w.startsWith(t)) || allF.some(w => w.startsWith(ft));
       // Danish joins words (letmælk, rugbrød), so a word ending in the search term is a good match,
       // as long as a real word sits in front of it ("ru" + "cola" is not one)
-      const suffix = !exact && t.length > 2 && all.some(w => w.endsWith(t) && w.length - t.length >= 3);
+      const suffix = !exact && t.length > 2 && allF.some(w => w.endsWith(ft) && w.length - ft.length >= 3);
       // a short term found only in the middle of a word is noise ("cola" inside "chocolate")
       if (!exact && !prefix && !suffix && t.length < 5) ok = false;
       score += exact ? 40 : suffix ? 32 : prefix ? 15 : 0;

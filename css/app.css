@@ -344,6 +344,8 @@ img.draw { background: #fff; }
 @media (prefers-reduced-motion: reduce) { .scanbox .aim::after { animation: none; } }
 .scanbox.off { aspect-ratio: 4 / 1.2; } .scanbox.off .aim { display: none; }
 .chip.torch { min-height: 48px; padding: 0 20px; font-size: 15px; } .chip.torch.dim { opacity: .6; } /* flashlight in the scanner */
+.torch-info b { display: block; font-weight: 600; margin-bottom: 4px; } .torch-info .log { display: block; white-space: pre-wrap; direction: ltr; text-align: left; }
+.torch-info { font-size: 13.5px; line-height: 1.45; color: var(--dim); background: var(--card2); border-radius: 12px; padding: 10px 12px; overflow-wrap: anywhere; margin: 8px 0; } /* what the phone said when the light failed */
 .center { text-align: center; } .center-row { justify-content: center; margin: 4px 0; }
 .note { background: var(--acc-soft); color: var(--ink); border-radius: 14px; padding: 10px 12px; font-size: 14px; margin: 0 0 10px; }
 .warnline { color: var(--warn); font-size: 13.5px; margin: 6px 0; } .warnline:empty { display: none; }

@@ -1,0 +1,2682 @@
+{
+ "chains": {
+  "MAX Burgers": {
+   "in_denmark": "https://www.max.dk/find-max/restauranter/ lists 6 MAX restaurants in Denmark (Herlev BIG Shopping, Ishøj, Copenhagen Kaktus/Dybbølsbro, Gammeltorv and Hovedbanegården, Ringsted), read 14 Dec 2026; Danish menu https://www.max.dk/mad/menu/.",
+   "nutrition_source": "MAX Denmark's own complete nutrition table https://www.max.dk/mad/naringsvardien/ (per portion + per 100 g: weight, kJ, kcal, fat, sat fat, carbs, sugars, protein, salt, fibre for every product), read 14 Dec 2026; checked against the per-100 g column, Danish product pages and MAX Sweden's table https://www.max.se/maten/naringsvarden/. Complete for food; coffee and soft drinks lack sugar/sat fat/salt/fibre (Coca-Cola filled from the Swedish table). Two items use Sweden's numbers (Grand Chili Cheese - not on the Danish menu any more; Sesame & Ginger Bowl - on the Danish menu without numbers), one is an estimate (Dobbelt Maxburger, copy error in MAX's table).",
+   "count": 68
+  }
+ },
+ "rejected": [
+  {
+   "chain": "MAX Burgers",
+   "why": "Donut (Danish menu): MAX gives 50 g = 99 kcal (198 kcal/100 g, fat 4.85 g, carbs 12 g) on the table and the product page. A sugar donut is ~400 kcal/100 g, so the published row looks halved (its per-100 g column reads like the real per-donut values); not added rather than guessing."
+  },
+  {
+   "chain": "MAX Burgers",
+   "why": "Lemonade: no portion weight, and 280 kcal per portion with only 32 g carbs, 0 g fat, 0 g protein does not add up (Atwater 128 kcal); same in Sweden."
+  },
+  {
+   "chain": "MAX Burgers",
+   "why": "Strawberry Mango Boba / Tropical Passion Boba: published kcal (225) is 28 % above what the published macros give (~175 kcal), in both DK and SE tables."
+  },
+  {
+   "chain": "MAX Burgers",
+   "why": "Passion Pop: sugars (60.7 g) larger than carbs (30.8 g) in both DK and SE tables."
+  },
+  {
+   "chain": "MAX Burgers",
+   "why": "Sundae Jordbær: Danish row has salt 28.6 g and kcal 285 vs ~237 from its macros (typos); MAX Sweden's Sundae Jordgubb (162.5 g, 286 kcal) adds up and could be used if wanted. Not added (Caramel/Chocolate/plain sundaes are)."
+  },
+  {
+   "chain": "MAX Burgers",
+   "why": "Creole fries: the Danish table (Liten 201 g / 516 kcal, Stor 251 g / 684 kcal) and the product page (271.2 g / 792 kcal) disagree; Cheese fries added instead."
+  },
+  {
+   "chain": "MAX Burgers",
+   "why": "Faxe Kondi, Coca-Cola Zero, Fanta Exotic Zero (Danish drink menu): no nutrition on max.dk (product pages show only CO2); the zero drinks are ~0 kcal anyway. Coca-Cola Light is in the table but not on the Danish menu."
+  },
+  {
+   "chain": "MAX Burgers",
+   "why": "Kaffe (plain coffee) rows copy the \"coffee with milk\" numbers (9 kcal/100 g); teas, Egekilde water: ~0 kcal, not useful as separate items."
+  },
+  {
+   "chain": "MAX Burgers",
+   "why": "Caesardressing: sat fat, sugar, salt and fibre missing; kcal 153 vs 137 from macros. Chilibearnaise: every value except fat is 0 (salt 0), looks unfinished."
+  },
+  {
+   "chain": "MAX Burgers",
+   "why": "Menus (Menuer, Minimenu): MAX publishes no nutrition per menu; log the burger + fries + drink parts. No breakfast on the Danish menu."
+  },
+  {
+   "chain": "MAX Burgers",
+   "why": "Left out to keep the list short (all are in the same Danish table and can be added the same way): Grilled Chicken Buffalo/Parmesan, Grand Chicken Buffalo/Parmesan, Fish Deluxe Buffalo/Parmesan, Crispy Supreme Buffalo/Parmesan, Dobbelt Maxoumi, Dobbelt Original Plant Beef, Salad Wrap Plant Beef, Veggieburger (kids), Chicken Tenders 5, Buffalo Hot Wings 10/20, Chicken wings 3/10, Crispy Green Nuggets 9, large Cheese fries / onion rings / mozzarella sticks / chilicheese / potato bites, Bønnesalat, Æblestykker, other dips (mayonnaise, ranch, hot creole, green & garlic, sourcream & pepper, umami, blue cheese, buffalo hot sauce, plant-based mayo, Brooklyn Tribute, Love Me Tender, Raising MAX's Sauce), spice sprinkles (krydda), Fanta small/large, other smoothies (Mucho Mango, Pink Peach), Blueberry Blizz, Havredrik, Minimælk, Frugtdrik, Dubai Style Chocolate shake, other sundaes, Churros 3/9/Deluxe, Lava cake / Hindbærtærte with soft ice, cappuccino, other lattes and iced lattes / matcha. Some of their numbers are quoted in the notes of the related items."
+  }
+ ],
+ "items": [
+  {
+   "id": "max-original-burger",
+   "brand": "MAX Burgers",
+   "section": "burger",
+   "en": "MAX Burgers Original burger",
+   "da": "MAX Burgers Original",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "weight": 225,
+   "n": {
+    "kcal": 539,
+    "protein": 23.2,
+    "carbs": 35.9,
+    "sugar": 6.9,
+    "fat": 33.4,
+    "satFat": 11.7,
+    "fibre": 1.9,
+    "salt": 1.8
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/hamburgere/original-burger/",
+    "https://www.max.dk/mad/menu/hamburgere/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Burgere\", row \"Original\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Description and the same numbers on the Danish product page. Listed on the Danish menu page https://www.max.dk/mad/menu/hamburgere/.",
+   "like": [
+    [
+     1619,
+     1
+    ]
+   ],
+   "icon": "burger",
+   "kw": "original burger max original ost cheese oksekød beef",
+   "notes": "Beef, cheddar-style cheese, tomato, iceberg, onion, original dressing, sesame bun. MAX Sweden lists the same nutrients with 243 g."
+  },
+  {
+   "id": "max-double-original-burger",
+   "brand": "MAX Burgers",
+   "section": "burger",
+   "en": "MAX Burgers Double Original burger",
+   "da": "MAX Burgers Dobbelt Original",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "weight": 325,
+   "n": {
+    "kcal": 784,
+    "protein": 40.4,
+    "carbs": 40.8,
+    "sugar": 10.2,
+    "fat": 50.9,
+    "satFat": 21.9,
+    "fibre": 1.9,
+    "salt": 3.3
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/hamburgere/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Burgere\", row \"Dobbelt Original\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Listed on the Danish menu page https://www.max.dk/mad/menu/hamburgere/.",
+   "like": [
+    [
+     1619,
+     1
+    ]
+   ],
+   "icon": "burger",
+   "kw": "dobbelt original double original burger dobbeltburger",
+   "notes": ""
+  },
+  {
+   "id": "max-cheeseburger",
+   "brand": "MAX Burgers",
+   "section": "burger",
+   "en": "MAX Burgers Cheeseburger",
+   "da": "MAX Burgers Cheeseburger",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "weight": 122.5,
+   "n": {
+    "kcal": 361,
+    "protein": 13.4,
+    "carbs": 23.7,
+    "sugar": 4.0,
+    "fat": 22.8,
+    "satFat": 6.7,
+    "fibre": 0.9,
+    "salt": 1.5
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/hamburgere/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Burgere\", row \"Cheeseburger\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Listed on the Danish menu page https://www.max.dk/mad/menu/hamburgere/.",
+   "like": [
+    [
+     1619,
+     1
+    ]
+   ],
+   "icon": "burger",
+   "kw": "cheeseburger ostburger cheese burger minimenu børnemenu kids",
+   "notes": "Published weight 122.5 g (the app used 122 g before). Also sold in the kids' Minimenu."
+  },
+  {
+   "id": "max-classic-68-cheese",
+   "brand": "MAX Burgers",
+   "section": "burger",
+   "en": "MAX Burgers Classic '68 Cheese",
+   "da": "MAX Burgers Classic '68 Cheese",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "weight": 292,
+   "n": {
+    "kcal": 704,
+    "protein": 38.9,
+    "carbs": 37.6,
+    "sugar": 9.2,
+    "fat": 43.0,
+    "satFat": 21.8,
+    "fibre": 2.7,
+    "salt": 2.8
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/hamburgere/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Burgere\", row \"Classic '68 Cheese\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Listed on the Danish menu page https://www.max.dk/mad/menu/hamburgere/.",
+   "like": [
+    [
+     1619,
+     1
+    ]
+   ],
+   "icon": "burger",
+   "kw": "classic 68 cheese classic68 sennep mustard pickles",
+   "notes": ""
+  },
+  {
+   "id": "max-grand-chili-cheese",
+   "brand": "MAX Burgers",
+   "section": "burger",
+   "en": "MAX Burgers Grand Chili Cheese",
+   "da": "MAX Burgers Grand Chili Cheese",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "weight": 372,
+   "n": {
+    "kcal": 990,
+    "protein": 38.0,
+    "carbs": 62.0,
+    "sugar": 10.0,
+    "fat": 65.0,
+    "satFat": 23.0,
+    "fibre": 3.0,
+    "salt": 3.9
+   },
+   "how": "official",
+   "country": "Sweden",
+   "sources": [
+    "https://www.max.se/maten/naringsvarden/",
+    "https://www.max.dk/mad/menu/hamburgere/",
+    "https://www.max.dk/mad/naringsvardien/"
+   ],
+   "evidence": "max.se \"Näringsvärden\" table, section \"Hamburgare\", row \"Grand Chili Cheese\", per portion, seen 14 Dec 2026. Not listed on max.dk/mad/menu/hamburgere/ nor in the Danish table (checked the same day).",
+   "like": [
+    [
+     1619,
+     1
+    ]
+   ],
+   "icon": "burger",
+   "kw": "grand chili cheese chiliburger chili cheese",
+   "notes": "NOT on MAX Denmark's menu or nutrition table in Dec 2026 (still sold in Sweden). Kept because old diary rows use this id; numbers = MAX Sweden's official table (372 g; the app used 362 g before).",
+   "old": true
+  },
+  {
+   "id": "max-hamburger",
+   "brand": "MAX Burgers",
+   "section": "burger",
+   "en": "MAX Burgers Hamburger",
+   "da": "MAX Burgers Hamburger",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "weight": 119,
+   "n": {
+    "kcal": 329,
+    "protein": 11.1,
+    "carbs": 23.4,
+    "sugar": 3.5,
+    "fat": 19.3,
+    "satFat": 4.4,
+    "fibre": 0.9,
+    "salt": 1.0
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/hamburgere/hamburger/",
+    "https://www.max.dk/mad/menu/hamburgere/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Burgere\", row \"Hamburger\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Description and the same numbers on the Danish product page. Listed on the Danish menu page https://www.max.dk/mad/menu/hamburgere/.",
+   "like": [
+    [
+     1616,
+     1
+    ]
+   ],
+   "icon": "burger",
+   "kw": "hamburger burger minimenu børnemenu kids almindelig",
+   "notes": "Beef, iceberg, original dressing, sesame bun. Also in the kids' Minimenu."
+  },
+  {
+   "id": "max-maxburger",
+   "brand": "MAX Burgers",
+   "section": "burger",
+   "en": "MAX Burgers Maxburger",
+   "da": "MAX Burgers Maxburger",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "weight": 225,
+   "n": {
+    "kcal": 569,
+    "protein": 23.2,
+    "carbs": 35.1,
+    "sugar": 6.2,
+    "fat": 36.8,
+    "satFat": 11.9,
+    "fibre": 1.9,
+    "salt": 1.9
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/hamburgere/maxburger2/",
+    "https://www.max.dk/mad/menu/hamburgere/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Burgere\", row \"Maxburger\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Description and the same numbers on the Danish product page. Listed on the Danish menu page https://www.max.dk/mad/menu/hamburgere/.",
+   "like": [
+    [
+     1619,
+     1
+    ]
+   ],
+   "icon": "burger",
+   "kw": "maxburger max burger mayonnaise ost",
+   "notes": "Beef, cheddar-style cheese, tomato, iceberg, onion, mayonnaise, sesame bun."
+  },
+  {
+   "id": "max-frisco",
+   "brand": "MAX Burgers",
+   "section": "burger",
+   "en": "MAX Burgers Frisco burger",
+   "da": "MAX Burgers Frisco",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "weight": 235,
+   "n": {
+    "kcal": 577,
+    "protein": 27.8,
+    "carbs": 37.4,
+    "sugar": 7.1,
+    "fat": 35.0,
+    "satFat": 13.0,
+    "fibre": 1.7,
+    "salt": 2.7
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/hamburgere/frisco-burger/",
+    "https://www.max.dk/mad/menu/hamburgere/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Burgere\", row \"Frisco\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Description and the same numbers on the Danish product page. Listed on the Danish menu page https://www.max.dk/mad/menu/hamburgere/.",
+   "like": [
+    [
+     1620,
+     1
+    ]
+   ],
+   "icon": "burger",
+   "kw": "frisco friscoburger bacon friscobrød",
+   "notes": "Beef, cheese, bacon, onion, tomato, iceberg, original dressing, frisco bread."
+  },
+  {
+   "id": "max-double-frisco",
+   "brand": "MAX Burgers",
+   "section": "burger",
+   "en": "MAX Burgers Double Frisco burger",
+   "da": "MAX Burgers Dobbelt Frisco",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "weight": 303,
+   "n": {
+    "kcal": 809,
+    "protein": 44.7,
+    "carbs": 39.4,
+    "sugar": 7.4,
+    "fat": 52.5,
+    "satFat": 23.2,
+    "fibre": 1.4,
+    "salt": 3.9
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/hamburgere/dobbelt-friscoburger/",
+    "https://www.max.dk/mad/menu/hamburgere/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Burgere\", row \"Dobbelt Frisco\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Description and the same numbers on the Danish product page. Listed on the Danish menu page https://www.max.dk/mad/menu/hamburgere/.",
+   "like": [
+    [
+     1620,
+     1
+    ]
+   ],
+   "icon": "burger",
+   "kw": "dobbelt frisco double frisco bacon dobbeltburger",
+   "notes": "MAX Sweden lists its Dubbel Frisco as 325 g / 813 kcal; the Danish table (and product page) say 303 g / 809 kcal."
+  },
+  {
+   "id": "max-original-cheese-dunk",
+   "brand": "MAX Burgers",
+   "section": "burger",
+   "en": "MAX Burgers Original Cheese Dunk (with melted cheddar dip)",
+   "da": "MAX Burgers Original Cheese Dunk",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "weight": 370,
+   "n": {
+    "kcal": 751,
+    "protein": 24.0,
+    "carbs": 46.0,
+    "sugar": 9.5,
+    "fat": 51.0,
+    "satFat": 14.0,
+    "fibre": 2.2,
+    "salt": 3.5
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/hamburgere/original-cheese-dunk/",
+    "https://www.max.dk/mad/menu/hamburgere/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Burgere\", row \"Original Cheese Dunk\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Description and the same numbers on the Danish product page. Listed on the Danish menu page https://www.max.dk/mad/menu/hamburgere/.",
+   "like": [
+    [
+     1619,
+     1
+    ]
+   ],
+   "icon": "burger",
+   "kw": "original cheese dunk cheddardip dip ostedip",
+   "notes": "Original burger served with melted cheddar dip (included). The Danish table and product page say 225 g (copied from the Original), but its own per-100 g row (203 kcal/100 g) gives 751 / 2.03 = 370 g, and MAX Sweden lists 370 g: weight set to 370 g; nutrients as published."
+  },
+  {
+   "id": "max-cheese-n-bacon",
+   "brand": "MAX Burgers",
+   "section": "burger",
+   "en": "MAX Burgers Cheese 'n' Bacon",
+   "da": "MAX Burgers Cheese 'n' Bacon",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "weight": 298,
+   "n": {
+    "kcal": 763,
+    "protein": 39.7,
+    "carbs": 35.5,
+    "sugar": 7.3,
+    "fat": 51.4,
+    "satFat": 20.8,
+    "fibre": 2.7,
+    "salt": 3.2
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/hamburgere/grand-deluxe-cheese-n-bacon/",
+    "https://www.max.dk/mad/menu/hamburgere/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Burgere\", row \"Cheese 'n' Bacon\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Description and the same numbers on the Danish product page. Listed on the Danish menu page https://www.max.dk/mad/menu/hamburgere/.",
+   "like": [
+    [
+     1620,
+     1
+    ]
+   ],
+   "icon": "burger",
+   "kw": "cheese n bacon cheese and bacon grand deluxe bacon ost",
+   "notes": "The Danish per-100 g row lists 13.3 g fibre (a copy of the protein figure); the per-portion 2.7 g is used."
+  },
+  {
+   "id": "max-triple-cheese",
+   "brand": "MAX Burgers",
+   "section": "burger",
+   "en": "MAX Burgers Triple Cheese",
+   "da": "MAX Burgers Triple Cheese",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "weight": 291.9,
+   "n": {
+    "kcal": 811,
+    "protein": 42.4,
+    "carbs": 35.5,
+    "sugar": 7.3,
+    "fat": 54.4,
+    "satFat": 24.4,
+    "fibre": 2.3,
+    "salt": 3.6
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/hamburgere/triple-cheese/",
+    "https://www.max.dk/mad/menu/hamburgere/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Burgere\", row \"Triple Cheese\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Description and the same numbers on the Danish product page. Listed on the Danish menu page https://www.max.dk/mad/menu/hamburgere/.",
+   "like": [
+    [
+     1619,
+     1
+    ]
+   ],
+   "icon": "burger",
+   "kw": "triple cheese tredobbelt ost emmentaler cheddar",
+   "notes": ""
+  },
+  {
+   "id": "max-classic-68-cheese-jr",
+   "brand": "MAX Burgers",
+   "section": "burger",
+   "en": "MAX Burgers Classic '68 Cheese Jr",
+   "da": "MAX Burgers Classic '68 Cheese Jr",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "weight": 128.8,
+   "n": {
+    "kcal": 289,
+    "protein": 14.5,
+    "carbs": 25.8,
+    "sugar": 4.7,
+    "fat": 13.8,
+    "satFat": 6.6,
+    "fibre": 1.1,
+    "salt": 1.7
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/hamburgere/classic-68-cheese-jr/",
+    "https://www.max.dk/mad/menu/hamburgere/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Burgere\", row \"Classic '68 Cheese Jr\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Description and the same numbers on the Danish product page. Listed on the Danish menu page https://www.max.dk/mad/menu/hamburgere/.",
+   "like": [
+    [
+     1619,
+     1
+    ]
+   ],
+   "icon": "burger",
+   "kw": "classic 68 cheese junior jr lille cheeseburger",
+   "notes": ""
+  },
+  {
+   "id": "max-double-cheeseburger",
+   "brand": "MAX Burgers",
+   "section": "burger",
+   "en": "MAX Burgers Double Cheeseburger",
+   "da": "MAX Burgers Dobbelt Cheeseburger",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "weight": 158.6,
+   "n": {
+    "kcal": 442,
+    "protein": 23.6,
+    "carbs": 23.1,
+    "sugar": 4.7,
+    "fat": 28.3,
+    "satFat": 13.0,
+    "fibre": 1.0,
+    "salt": 1.9
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/hamburgere/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Burgere\", row \"Dobbelt Cheeseburger\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Listed on the Danish menu page https://www.max.dk/mad/menu/hamburgere/.",
+   "like": [
+    [
+     1619,
+     1
+    ]
+   ],
+   "icon": "burger",
+   "kw": "dobbelt cheeseburger double cheeseburger ostburger",
+   "notes": ""
+  },
+  {
+   "id": "max-salad-wrap-burger",
+   "brand": "MAX Burgers",
+   "section": "burger",
+   "en": "MAX Burgers Salad Wrap burger (in lettuce, no bun)",
+   "da": "MAX Burgers Salat Wrap burger",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "weight": 293,
+   "n": {
+    "kcal": 538,
+    "protein": 30.3,
+    "carbs": 5.8,
+    "sugar": 3.6,
+    "fat": 43.1,
+    "satFat": 18.7,
+    "fibre": 1.0,
+    "salt": 0.8
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/hamburgere/salat-wrap-burger/",
+    "https://www.max.dk/mad/menu/hamburgere/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Burgere\", row \"Salat Wrap burger\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Description and the same numbers on the Danish product page. Listed on the Danish menu page https://www.max.dk/mad/menu/hamburgere/.",
+   "like": [
+    [
+     1067,
+     0.6
+    ],
+    [
+     98,
+     0.2
+    ],
+    [
+     1955,
+     0.2
+    ]
+   ],
+   "icon": "burger",
+   "kw": "salat wrap salad wrap lowcarb low carb uden brød no bun glutenfri salatblade",
+   "notes": "Beef burger served in iceberg leaves instead of a bun (cheese, tomato, onion, original dressing): only 5.8 g carbs."
+  },
+  {
+   "id": "max-double-maxburger",
+   "brand": "MAX Burgers",
+   "section": "burger",
+   "en": "MAX Burgers Double Maxburger",
+   "da": "MAX Burgers Dobbelt Maxburger",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "weight": 325,
+   "n": {
+    "kcal": 814,
+    "protein": 40.4,
+    "carbs": 40.0,
+    "sugar": 9.5,
+    "fat": 54.3,
+    "satFat": 22.1,
+    "fibre": 1.9,
+    "salt": 3.4
+   },
+   "how": "estimate",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/hamburgere/dobbelt-maxburger/",
+    "https://www.max.dk/mad/menu/hamburgere/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table (section Burgere, per portion), seen 14 Dec 2026. MAX's row for \"Dobbelt Maxburger\" (and its product page, and MAX Sweden's \"Dubbel Maxburgare\") repeats the single Maxburger exactly (225 g, 569 kcal) although the product page gives it 5.0 kg CO2e vs 2.8 for the Maxburger, so the published row is a copy error. Estimate = Maxburger row + (Dobbelt Original row - Original row) = the extra patty and cheese slice: weight +100, kcal +245, protein +17.2, carbs +4.9, sugar +3.3, fat +17.5, satFat +10.2, fibre +0, salt +1.5 (weight in g, kcal, the rest in g).",
+   "like": [
+    [
+     1619,
+     1
+    ]
+   ],
+   "icon": "burger",
+   "kw": "dobbelt maxburger double maxburger dobbeltburger mayonnaise",
+   "notes": "Estimated: MAX publishes the single Maxburger's numbers for the double (copy error). Calculated as Maxburger + the difference between Dobbelt Original and Original (one more patty + cheese)."
+  },
+  {
+   "id": "max-grilled-chicken-sandwich",
+   "brand": "MAX Burgers",
+   "section": "chicken",
+   "en": "MAX Burgers Grilled Chicken Sandwich",
+   "da": "MAX Burgers Grilled Chicken Sandwich",
+   "portion_en": "1 sandwich",
+   "portion_da": "1 sandwich",
+   "weight": 232,
+   "n": {
+    "kcal": 498,
+    "protein": 25.2,
+    "carbs": 36.2,
+    "sugar": 5.7,
+    "fat": 27.1,
+    "satFat": 3.9,
+    "fibre": 2.8,
+    "salt": 3.1
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/chicken-fish-salat/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Chicken, Fish & Salat\", row \"Grilled Chicken Sandwich\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Listed on the Danish menu page https://www.max.dk/mad/menu/chicken-fish-salat/.",
+   "like": [
+    [
+     1621,
+     1
+    ]
+   ],
+   "icon": "chicken",
+   "kw": "grilled chicken sandwich grillet kylling kyllingeburger chicken burger",
+   "notes": ""
+  },
+  {
+   "id": "max-grand-chicken-sandwich",
+   "brand": "MAX Burgers",
+   "section": "chicken",
+   "en": "MAX Burgers Grand Chicken Sandwich",
+   "da": "MAX Burgers Grand Chicken Sandwich",
+   "portion_en": "1 sandwich",
+   "portion_da": "1 sandwich",
+   "weight": 253.5,
+   "n": {
+    "kcal": 613,
+    "protein": 25.0,
+    "carbs": 56.3,
+    "sugar": 5.2,
+    "fat": 30.7,
+    "satFat": 3.1,
+    "fibre": 2.2,
+    "salt": 2.9
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/chicken-fish-salat/grand-chicken-sandwich/",
+    "https://www.max.dk/mad/menu/chicken-fish-salat/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Chicken, Fish & Salat\", row \"Grand Chicken Sandwich\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Description and the same numbers on the Danish product page. Listed on the Danish menu page https://www.max.dk/mad/menu/chicken-fish-salat/.",
+   "like": [
+    [
+     1621,
+     1
+    ]
+   ],
+   "icon": "chicken",
+   "kw": "grand chicken sandwich paneret kylling crispy chicken burger kyllingeburger",
+   "notes": "Marinated breaded chicken breast fillet, onion, pickles, mayonnaise, sesame bun. Also sold as Grand Chicken Buffalo (288.5 g, 660 kcal) and Grand Chicken Parmesan (294.2 g, 710 kcal), same table."
+  },
+  {
+   "id": "max-crispy-chicken-n-cheese",
+   "brand": "MAX Burgers",
+   "section": "chicken",
+   "en": "MAX Burgers Crispy Chicken 'n' Cheese",
+   "da": "MAX Burgers Crispy Chicken 'n' Cheese",
+   "portion_en": "1 sandwich",
+   "portion_da": "1 sandwich",
+   "weight": 246,
+   "n": {
+    "kcal": 568,
+    "protein": 22.6,
+    "carbs": 47.6,
+    "sugar": 7.5,
+    "fat": 30.9,
+    "satFat": 5.8,
+    "fibre": 3.5,
+    "salt": 3.28
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/chicken-fish-salat/crispy-chicken-n-cheese/",
+    "https://www.max.dk/mad/menu/chicken-fish-salat/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Chicken, Fish & Salat\", row \"Crispy Chicken 'n' Cheese\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Description and the same numbers on the Danish product page. Listed on the Danish menu page https://www.max.dk/mad/menu/chicken-fish-salat/.",
+   "like": [
+    [
+     1621,
+     0.85
+    ],
+    [
+     98,
+     0.15
+    ]
+   ],
+   "icon": "chicken",
+   "kw": "crispy chicken n cheese and cheese kylling ost creole",
+   "notes": ""
+  },
+  {
+   "id": "max-chicken-jr",
+   "brand": "MAX Burgers",
+   "section": "chicken",
+   "en": "MAX Burgers Chicken Jr.",
+   "da": "MAX Burgers Chicken Jr.",
+   "portion_en": "1 sandwich",
+   "portion_da": "1 sandwich",
+   "weight": 124.5,
+   "n": {
+    "kcal": 294,
+    "protein": 11.9,
+    "carbs": 29.2,
+    "sugar": 3.4,
+    "fat": 14.2,
+    "satFat": 1.7,
+    "fibre": 1.0,
+    "salt": 1.3
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/chicken-fish-salat/chicken-jr/",
+    "https://www.max.dk/mad/menu/chicken-fish-salat/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Chicken, Fish & Salat\", row \"Chicken Jr.\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Description and the same numbers on the Danish product page. Listed on the Danish menu page https://www.max.dk/mad/menu/chicken-fish-salat/.",
+   "like": [
+    [
+     1621,
+     1
+    ]
+   ],
+   "icon": "chicken",
+   "kw": "chicken jr junior lille kyllingeburger",
+   "notes": ""
+  },
+  {
+   "id": "max-fish-deluxe-sandwich",
+   "brand": "MAX Burgers",
+   "section": "chicken",
+   "en": "MAX Burgers Fish Deluxe Sandwich",
+   "da": "MAX Burgers Fish Deluxe Sandwich",
+   "portion_en": "1 sandwich",
+   "portion_da": "1 sandwich",
+   "weight": 237,
+   "n": {
+    "kcal": 580,
+    "protein": 21.2,
+    "carbs": 53.4,
+    "sugar": 5.2,
+    "fat": 30.7,
+    "satFat": 2.3,
+    "fibre": 1.8,
+    "salt": 1.9
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/chicken-fish-salat/fish-deluxe-sandwich/",
+    "https://www.max.dk/mad/menu/chicken-fish-salat/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Chicken, Fish & Salat\", row \"Fish Deluxe Sandwich\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Description and the same numbers on the Danish product page. Listed on the Danish menu page https://www.max.dk/mad/menu/chicken-fish-salat/.",
+   "like": [
+    [
+     1465,
+     0.55
+    ],
+    [
+     838,
+     0.3
+    ],
+    [
+     1964,
+     0.15
+    ]
+   ],
+   "icon": "fish",
+   "kw": "fish deluxe fiskeburger fisk fish burger",
+   "notes": "Also sold as Fish Deluxe Buffalo (272 g, 627 kcal) and Parmesan (289.2 g, 678 kcal), same table."
+  },
+  {
+   "id": "max-maxoumi",
+   "brand": "MAX Burgers",
+   "section": "chicken",
+   "en": "MAX Burgers Maxoumi (halloumi burger)",
+   "da": "MAX Burgers Maxoumi",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "weight": 210,
+   "n": {
+    "kcal": 596,
+    "protein": 20.0,
+    "carbs": 37.0,
+    "sugar": 9.1,
+    "fat": 40.6,
+    "satFat": 11.9,
+    "fibre": 2.1,
+    "salt": 2.4
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/green-family/maxoumi-burger/",
+    "https://www.max.dk/mad/menu/green-family/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Green Family\", row \"Maxoumi\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Description and the same numbers on the Danish product page. Listed on the Danish menu page https://www.max.dk/mad/menu/green-family/.",
+   "like": [
+    [
+     97,
+     0.45
+    ],
+    [
+     838,
+     0.3
+    ],
+    [
+     1964,
+     0.25
+    ]
+   ],
+   "icon": "burger",
+   "kw": "maxoumi halloumi grillost grill cheese vegetar vegetarian green family",
+   "notes": "Fried grill cheese (halloumi type) with jalapeño relish, tomato, onion, iceberg, mayonnaise, sesame bun. Dobbelt Maxoumi: 270 g, 836 kcal."
+  },
+  {
+   "id": "max-plant-beef-burger",
+   "brand": "MAX Burgers",
+   "section": "chicken",
+   "en": "MAX Burgers Plant Beef Burger",
+   "da": "MAX Burgers Plant Beef Burger",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "weight": 252.5,
+   "n": {
+    "kcal": 610,
+    "protein": 24.8,
+    "carbs": 43.7,
+    "sugar": 9.1,
+    "fat": 37.1,
+    "satFat": 14.2,
+    "fibre": 2.3,
+    "salt": 2.5
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/green-family/plant-beef-burger/",
+    "https://www.max.dk/mad/menu/green-family/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Green Family\", row \"Plant Beef Burger\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Description and the same numbers on the Danish product page. Listed on the Danish menu page https://www.max.dk/mad/menu/green-family/.",
+   "like": [
+    [
+     1786,
+     0.4
+    ],
+    [
+     838,
+     0.3
+    ],
+    [
+     1967,
+     0.3
+    ]
+   ],
+   "icon": "burger",
+   "kw": "plant beef plantebaseret vegansk vegan veggie green family sojaprotein",
+   "notes": "Soy-protein patty, tomato, onion, pickles, iceberg, ketchup, plant-based mayo, sesame bun. Dobbelt Original Plant Beef: 365 g, 953 kcal (same table)."
+  },
+  {
+   "id": "max-crispy-supreme-sandwich",
+   "brand": "MAX Burgers",
+   "section": "chicken",
+   "en": "MAX Burgers Crispy Supreme Sandwich (pea-based)",
+   "da": "MAX Burgers Crispy Supreme Sandwich",
+   "portion_en": "1 sandwich",
+   "portion_da": "1 sandwich",
+   "weight": 209,
+   "n": {
+    "kcal": 635,
+    "protein": 20.1,
+    "carbs": 47.3,
+    "sugar": 5.4,
+    "fat": 40.7,
+    "satFat": 3.8,
+    "fibre": 4.9,
+    "salt": 2.7
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/green-family/crispy-supreme-sandwich/",
+    "https://www.max.dk/mad/menu/green-family/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Green Family\", row \"Crispy Supreme Sandwich\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Description and the same numbers on the Danish product page. Listed on the Danish menu page https://www.max.dk/mad/menu/green-family/.",
+   "like": [
+    [
+     1790,
+     0.4
+    ],
+    [
+     838,
+     0.3
+    ],
+    [
+     1967,
+     0.3
+    ]
+   ],
+   "icon": "burger",
+   "kw": "crispy supreme plantebaseret vegansk vegan gule ærter pea green family",
+   "notes": "Breaded yellow-pea patty, onion, pickles, plant-based mayo, sesame bun."
+  },
+  {
+   "id": "max-mung-bean-burger",
+   "brand": "MAX Burgers",
+   "section": "chicken",
+   "en": "MAX Burgers Mung Bean Burger",
+   "da": "MAX Burgers Mung Bean Burger",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "weight": 262.2,
+   "n": {
+    "kcal": 584,
+    "protein": 18.2,
+    "carbs": 62.2,
+    "sugar": 8.1,
+    "fat": 26.6,
+    "satFat": 4.5,
+    "fibre": 8.0,
+    "salt": 2.44
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/green-family/mung-bean-burger/",
+    "https://www.max.dk/mad/menu/green-family/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Green Family\", row \"Mung Bean Burger\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Description and the same numbers on the Danish product page. Listed on the Danish menu page https://www.max.dk/mad/menu/green-family/.",
+   "like": [
+    [
+     1814,
+     0.35
+    ],
+    [
+     838,
+     0.35
+    ],
+    [
+     1955,
+     0.3
+    ]
+   ],
+   "icon": "burger",
+   "kw": "mung bean mungbønne bønneburger bean burger vegetar vegetarian green family",
+   "notes": "Bean patty with emmentaler-style cheese, creole dressing, jalapeño, tomato, onion, iceberg, sesame bun."
+  },
+  {
+   "id": "max-chicken-nuggets-4-pieces",
+   "brand": "MAX Burgers",
+   "section": "sides",
+   "en": "MAX Burgers Chicken Nuggets, 4 pieces",
+   "da": "MAX Burgers Chicken Nuggets, 4 stk.",
+   "portion_en": "4 pieces",
+   "portion_da": "4 stk.",
+   "weight": 80,
+   "n": {
+    "kcal": 189,
+    "protein": 11.0,
+    "carbs": 14.6,
+    "sugar": 0.6,
+    "fat": 9.5,
+    "satFat": 0.8,
+    "fibre": 0.0,
+    "salt": 0.9
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/chicken-fish-salat/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Chicken, Fish & Salat\", row \"Chicken Nuggets - 4 stk\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Listed on the Danish menu page https://www.max.dk/mad/menu/chicken-fish-salat/.",
+   "like": [
+    [
+     1645,
+     1
+    ]
+   ],
+   "icon": "nuggets",
+   "kw": "nuggets kylling chicken nuggets minimenu børnemenu",
+   "notes": "Dip not included. MAX lists 0 g fibre."
+  },
+  {
+   "id": "max-chicken-nuggets-6-pieces",
+   "brand": "MAX Burgers",
+   "section": "sides",
+   "en": "MAX Burgers Chicken Nuggets, 6 pieces",
+   "da": "MAX Burgers Chicken Nuggets, 6 stk.",
+   "portion_en": "6 pieces",
+   "portion_da": "6 stk.",
+   "weight": 120,
+   "n": {
+    "kcal": 283,
+    "protein": 16.6,
+    "carbs": 22.0,
+    "sugar": 1.0,
+    "fat": 14.3,
+    "satFat": 1.2,
+    "fibre": 0.0,
+    "salt": 1.3
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/chicken-fish-salat/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Chicken, Fish & Salat\", row \"Chicken Nuggets - 6 stk.\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Listed on the Danish menu page https://www.max.dk/mad/menu/chicken-fish-salat/.",
+   "like": [
+    [
+     1645,
+     1
+    ]
+   ],
+   "icon": "nuggets",
+   "kw": "nuggets kylling chicken nuggets",
+   "notes": "Dip not included. MAX lists 0 g fibre."
+  },
+  {
+   "id": "max-chicken-nuggets-9-pieces",
+   "brand": "MAX Burgers",
+   "section": "sides",
+   "en": "MAX Burgers Chicken Nuggets, 9 pieces",
+   "da": "MAX Burgers Chicken Nuggets, 9 stk.",
+   "portion_en": "9 pieces",
+   "portion_da": "9 stk.",
+   "weight": 180,
+   "n": {
+    "kcal": 425,
+    "protein": 24.8,
+    "carbs": 32.9,
+    "sugar": 1.4,
+    "fat": 21.4,
+    "satFat": 1.8,
+    "fibre": 0.0,
+    "salt": 2.0
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/chicken-fish-salat/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Chicken, Fish & Salat\", row \"Chicken Nuggets - 9 stk.\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Listed on the Danish menu page https://www.max.dk/mad/menu/chicken-fish-salat/.",
+   "like": [
+    [
+     1645,
+     1
+    ]
+   ],
+   "icon": "nuggets",
+   "kw": "nuggets kylling chicken nuggets",
+   "notes": "Dip not included. MAX lists 0 g fibre."
+  },
+  {
+   "id": "max-chicken-tenders-3-pieces",
+   "brand": "MAX Burgers",
+   "section": "sides",
+   "en": "MAX Burgers Chicken Tenders, 3 pieces",
+   "da": "MAX Burgers Chicken Tenders, 3 stk.",
+   "portion_en": "3 pieces",
+   "portion_da": "3 stk.",
+   "weight": 165,
+   "n": {
+    "kcal": 346,
+    "protein": 21.0,
+    "carbs": 33.0,
+    "sugar": 1.5,
+    "fat": 14.0,
+    "satFat": 1.7,
+    "fibre": 0.0,
+    "salt": 2.6
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/chicken-fish-salat/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Chicken, Fish & Salat\", row \"Chicken Tenders - 3 st\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Listed on the Danish menu page https://www.max.dk/mad/menu/chicken-fish-salat/.",
+   "like": [
+    [
+     1645,
+     1
+    ]
+   ],
+   "icon": "nuggets",
+   "kw": "chicken tenders kyllingestrimler strips paneret kylling",
+   "notes": "Dip not included. MAX lists 0 g fibre. 5 pieces: 275 g, 577 kcal."
+  },
+  {
+   "id": "max-buffalo-hot-wings-5-pieces",
+   "brand": "MAX Burgers",
+   "section": "sides",
+   "en": "MAX Burgers Buffalo Hot Wings, 5 pieces (with 2 dips)",
+   "da": "MAX Burgers Buffalo Hot Wings, 5-pak (med 2 dips)",
+   "portion_en": "5 pieces",
+   "portion_da": "5 stk.",
+   "weight": 298.5,
+   "n": {
+    "kcal": 864,
+    "protein": 44.0,
+    "carbs": 21.5,
+    "sugar": 3.7,
+    "fat": 67.8,
+    "satFat": 10.8,
+    "fibre": 2.1,
+    "salt": 6.3
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/chicken-fish-salat/buffalo-hot-wings/",
+    "https://www.max.dk/mad/menu/chicken-fish-salat/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Chicken, Fish & Salat\", row \"Buffalo Hot Wings - 5-pak\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Description on the Danish product page. Listed on the Danish menu page https://www.max.dk/mad/menu/chicken-fish-salat/.",
+   "like": [
+    [
+     1229,
+     0.75
+    ],
+    [
+     367,
+     0.25
+    ]
+   ],
+   "icon": "chickenwing",
+   "kw": "buffalo hot wings kyllingevinger vinger wings stærke spicy blue cheese",
+   "notes": "MAX Sweden's identical row is named \"5-pack & 2 dippar\", so the numbers include the 2 dips (blue cheese style dip or buffalo hot sauce). 10-pak: 507 g, 1427 kcal."
+  },
+  {
+   "id": "max-chicken-wings-5-pieces",
+   "brand": "MAX Burgers",
+   "section": "sides",
+   "en": "MAX Burgers Chicken wings, 5 pieces",
+   "da": "MAX Burgers Chicken wings, 5 stk.",
+   "portion_en": "5 pieces",
+   "portion_da": "5 stk.",
+   "weight": 205,
+   "n": {
+    "kcal": 554,
+    "protein": 41.8,
+    "carbs": 16.6,
+    "sugar": 1.0,
+    "fat": 35.6,
+    "satFat": 6.6,
+    "fibre": 2.0,
+    "salt": 3.0
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/tilbehor-dip/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Tilbehør & Dip\", row \"Chicken wings - 5 stk\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Listed on the Danish menu page https://www.max.dk/mad/menu/tilbehor-dip/.",
+   "like": [
+    [
+     1229,
+     1
+    ]
+   ],
+   "icon": "chickenwing",
+   "kw": "chicken wings kyllingevinger vinger wings",
+   "notes": "Side order from \"Tilbehør & Dip\" (3 pieces: 123 g, 332 kcal; 10 pieces: 417 g, 1126 kcal)."
+  },
+  {
+   "id": "max-crispy-green-nuggets-6-pieces",
+   "brand": "MAX Burgers",
+   "section": "sides",
+   "en": "MAX Burgers Crispy Green Nuggets (plant-based), 6 pieces",
+   "da": "MAX Burgers Crispy Green Nuggets, 6 stk.",
+   "portion_en": "6 pieces",
+   "portion_da": "6 stk.",
+   "weight": 92.4,
+   "n": {
+    "kcal": 357,
+    "protein": 15.9,
+    "carbs": 18.6,
+    "sugar": 0.6,
+    "fat": 24.5,
+    "satFat": 2.3,
+    "fibre": 3.3,
+    "salt": 1.8
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/green-family/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Green Family\", row \"Crispy Green Nuggets - 6 st\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Listed on the Danish menu page https://www.max.dk/mad/menu/green-family/.",
+   "like": [
+    [
+     1645,
+     0.5
+    ],
+    [
+     1788,
+     0.5
+    ]
+   ],
+   "icon": "nuggets",
+   "kw": "crispy green nuggets plantebaseret vegansk vegan veggie nuggets",
+   "notes": "MAX Sweden lists 120 g for the same 357 kcal; the Danish 92.4 g matches its own 386 kcal/100 g. 9 pieces: 138.6 g, 535 kcal."
+  },
+  {
+   "id": "max-crispy-fries-small",
+   "brand": "MAX Burgers",
+   "section": "sides",
+   "en": "MAX Burgers Crispy fries, small",
+   "da": "MAX Burgers Crispy fries, lille",
+   "portion_en": "1 small portion",
+   "portion_da": "1 lille portion",
+   "weight": 55,
+   "n": {
+    "kcal": 172,
+    "protein": 1.9,
+    "carbs": 25.4,
+    "sugar": 0.3,
+    "fat": 6.9,
+    "satFat": 0.3,
+    "fibre": 1.7,
+    "salt": 0.4
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/tilbehor-dip/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Tilbehør & Dip\", row \"Crispy fries - Lille\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Listed on the Danish menu page https://www.max.dk/mad/menu/tilbehor-dip/.",
+   "like": [
+    [
+     1209,
+     1
+    ]
+   ],
+   "icon": "fries",
+   "kw": "pommes frites fries crispy fries lille small",
+   "notes": ""
+  },
+  {
+   "id": "max-crispy-fries-medium",
+   "brand": "MAX Burgers",
+   "section": "sides",
+   "en": "MAX Burgers Crispy fries, medium",
+   "da": "MAX Burgers Crispy fries, mellem",
+   "portion_en": "1 medium portion",
+   "portion_da": "1 mellem portion",
+   "weight": 115,
+   "n": {
+    "kcal": 360,
+    "protein": 3.5,
+    "carbs": 53.0,
+    "sugar": 0.6,
+    "fat": 14.5,
+    "satFat": 0.7,
+    "fibre": 3.5,
+    "salt": 0.9
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/tilbehor-dip/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Tilbehør & Dip\", row \"Crispy fries - Mellem\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Listed on the Danish menu page https://www.max.dk/mad/menu/tilbehor-dip/.",
+   "like": [
+    [
+     1209,
+     1
+    ]
+   ],
+   "icon": "fries",
+   "kw": "pommes frites fries crispy fries mellem medium",
+   "notes": "Per-portion protein 3.5 g as published (the per-100 g row gives 3.0 g/100 g; MAX Sweden lists 4.0 g)."
+  },
+  {
+   "id": "max-crispy-fries-large",
+   "brand": "MAX Burgers",
+   "section": "sides",
+   "en": "MAX Burgers Crispy fries, large",
+   "da": "MAX Burgers Crispy fries, stor",
+   "portion_en": "1 large portion",
+   "portion_da": "1 stor portion",
+   "weight": 165,
+   "n": {
+    "kcal": 516,
+    "protein": 5.0,
+    "carbs": 76.1,
+    "sugar": 0.8,
+    "fat": 20.8,
+    "satFat": 1.0,
+    "fibre": 5.0,
+    "salt": 1.3
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/tilbehor-dip/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Tilbehør & Dip\", row \"Crispy fries - Stor\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Listed on the Danish menu page https://www.max.dk/mad/menu/tilbehor-dip/.",
+   "like": [
+    [
+     1209,
+     1
+    ]
+   ],
+   "icon": "fries",
+   "kw": "pommes frites fries crispy fries stor large",
+   "notes": ""
+  },
+  {
+   "id": "max-sweet-potato-fries",
+   "brand": "MAX Burgers",
+   "section": "sides",
+   "en": "MAX Burgers Sweet potato fries",
+   "da": "MAX Burgers Sweet Potato fries",
+   "portion_en": "1 portion",
+   "portion_da": "1 portion",
+   "weight": 130,
+   "n": {
+    "kcal": 449,
+    "protein": 2.8,
+    "carbs": 62.8,
+    "sugar": 9.9,
+    "fat": 20.5,
+    "satFat": 0.8,
+    "fibre": 3.5,
+    "salt": 0.6
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/tilbehor-dip/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Tilbehør & Dip\", row \"Sweet Potato fries\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Listed on the Danish menu page https://www.max.dk/mad/menu/tilbehor-dip/.",
+   "like": [
+    [
+     1840,
+     1
+    ]
+   ],
+   "icon": "sweetpotato",
+   "kw": "sweet potato fries søde kartofler sødkartoffel fritter batat",
+   "notes": ""
+  },
+  {
+   "id": "max-cheese-fries",
+   "brand": "MAX Burgers",
+   "section": "sides",
+   "en": "MAX Burgers Cheese fries",
+   "da": "MAX Burgers Cheese fries",
+   "portion_en": "1 portion",
+   "portion_da": "1 portion",
+   "weight": 212,
+   "n": {
+    "kcal": 577,
+    "protein": 4.7,
+    "carbs": 59.9,
+    "sugar": 4.4,
+    "fat": 33.7,
+    "satFat": 2.3,
+    "fibre": 4.0,
+    "salt": 2.6
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/tilbehor-dip/tillbehor/cheese-fries/",
+    "https://www.max.dk/mad/menu/tilbehor-dip/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Tilbehør & Dip\", row \"Cheese fries - Cheese fries\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Description on the Danish product page. Listed on the Danish menu page https://www.max.dk/mad/menu/tilbehor-dip/.",
+   "like": [
+    [
+     1209,
+     0.7
+    ],
+    [
+     98,
+     0.15
+    ],
+    [
+     1955,
+     0.15
+    ]
+   ],
+   "icon": "fries",
+   "kw": "cheese fries ostefritter pommes frites cheddar jalapeños loaded fries",
+   "notes": "Fries with original dressing, jalapeños, onion and melted cheddar dip. Large (Stor) Cheese fries: 260 g, 720 kcal."
+  },
+  {
+   "id": "max-onion-rings-small",
+   "brand": "MAX Burgers",
+   "section": "sides",
+   "en": "MAX Burgers Onion rings, small",
+   "da": "MAX Burgers Løgringe, lille",
+   "portion_en": "1 small portion",
+   "portion_da": "1 lille portion",
+   "weight": 110,
+   "n": {
+    "kcal": 384,
+    "protein": 4.8,
+    "carbs": 38.3,
+    "sugar": 5.0,
+    "fat": 22.4,
+    "satFat": 2.2,
+    "fibre": 0.0,
+    "salt": 1.3
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/tilbehor-dip/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Tilbehør & Dip\", row \"Løgringe - Lille\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Listed on the Danish menu page https://www.max.dk/mad/menu/tilbehor-dip/.",
+   "like": [
+    [
+     838,
+     0.4
+    ],
+    [
+     1483,
+     0.45
+    ],
+    [
+     716,
+     0.15
+    ]
+   ],
+   "icon": "onion",
+   "kw": "løgringe onion rings løg ringe lille small",
+   "notes": "MAX lists 0 g fibre (unlikely for battered onion; probably not measured). Large: 172 g, 600 kcal. Like foods = wheat batter + frying oil + onion."
+  },
+  {
+   "id": "max-mozzarella-sticks-small",
+   "brand": "MAX Burgers",
+   "section": "sides",
+   "en": "MAX Burgers Mozzarella sticks, small",
+   "da": "MAX Burgers Mozzarella Sticks, lille",
+   "portion_en": "1 small portion",
+   "portion_da": "1 lille portion",
+   "weight": 77,
+   "n": {
+    "kcal": 240,
+    "protein": 10.4,
+    "carbs": 20.3,
+    "sugar": 1.4,
+    "fat": 13.0,
+    "satFat": 4.6,
+    "fibre": 0.0,
+    "salt": 1.4
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/tilbehor-dip/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Tilbehør & Dip\", row \"Mozzarella Sticks - Lille\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Listed on the Danish menu page https://www.max.dk/mad/menu/tilbehor-dip/.",
+   "like": [
+    [
+     97,
+     0.55
+    ],
+    [
+     838,
+     0.25
+    ],
+    [
+     1483,
+     0.2
+    ]
+   ],
+   "icon": "mozzarella",
+   "kw": "mozzarella sticks ost paneret cheese sticks lille small",
+   "notes": "MAX lists 0 g fibre. Large: 125 g, 389 kcal."
+  },
+  {
+   "id": "max-chilicheese-small",
+   "brand": "MAX Burgers",
+   "section": "sides",
+   "en": "MAX Burgers Chili cheese bites, small",
+   "da": "MAX Burgers Chilicheese, lille",
+   "portion_en": "1 small portion",
+   "portion_da": "1 lille portion",
+   "weight": 83,
+   "n": {
+    "kcal": 218,
+    "protein": 7.2,
+    "carbs": 17.6,
+    "sugar": 3.6,
+    "fat": 12.8,
+    "satFat": 4.9,
+    "fibre": 1.5,
+    "salt": 1.36
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/tilbehor-dip/tillbehor/chilicheese/",
+    "https://www.max.dk/mad/menu/tilbehor-dip/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Tilbehør & Dip\", row \"Chilicheese - Lille\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Description on the Danish product page. Listed on the Danish menu page https://www.max.dk/mad/menu/tilbehor-dip/.",
+   "like": [
+    [
+     98,
+     0.55
+    ],
+    [
+     838,
+     0.25
+    ],
+    [
+     1483,
+     0.2
+    ]
+   ],
+   "icon": "cheese",
+   "kw": "chilicheese chili cheese jalapeño ostebites cheese bites friteret ost",
+   "notes": "Fried cheddar-style cheese with jalapeños. Table weight 83 g (its per-100 g row implies 80 g). Large: 124 g, 326 kcal."
+  },
+  {
+   "id": "max-potato-bites-medium",
+   "brand": "MAX Burgers",
+   "section": "sides",
+   "en": "MAX Burgers Potato Bites, medium",
+   "da": "MAX Burgers Potato Bites, medium",
+   "portion_en": "1 medium portion",
+   "portion_da": "1 mellem portion",
+   "weight": 150,
+   "n": {
+    "kcal": 280,
+    "protein": 3.7,
+    "carbs": 33.0,
+    "sugar": 0.3,
+    "fat": 14.0,
+    "satFat": 1.6,
+    "fibre": 4.0,
+    "salt": 1.2
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/tilbehor-dip/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Tilbehør & Dip\", row \"Potato Bites - Medium\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Listed on the Danish menu page https://www.max.dk/mad/menu/tilbehor-dip/.",
+   "like": [
+    [
+     1845,
+     1
+    ]
+   ],
+   "icon": "potato",
+   "kw": "potato bites kartoffelbites kroketter tater tots",
+   "notes": "Large: 220 g, 411 kcal."
+  },
+  {
+   "id": "max-dirty-potato-bites",
+   "brand": "MAX Burgers",
+   "section": "sides",
+   "en": "MAX Burgers Dirty Potato Bites",
+   "da": "MAX Burgers Dirty Potato Bites",
+   "portion_en": "1 portion",
+   "portion_da": "1 portion",
+   "weight": 325,
+   "n": {
+    "kcal": 650,
+    "protein": 7.0,
+    "carbs": 56.0,
+    "sugar": 4.3,
+    "fat": 42.0,
+    "satFat": 4.4,
+    "fibre": 6.8,
+    "salt": 2.6
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/tilbehor-dip/tillbehor/dirty-potato-bites/",
+    "https://www.max.dk/mad/menu/tilbehor-dip/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Tilbehør & Dip\", row \"Dirty Potato Bites\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Description and the same numbers on the Danish product page. Listed on the Danish menu page https://www.max.dk/mad/menu/tilbehor-dip/.",
+   "like": [
+    [
+     1845,
+     0.75
+    ],
+    [
+     1955,
+     0.15
+    ],
+    [
+     98,
+     0.1
+    ]
+   ],
+   "icon": "potato",
+   "kw": "dirty potato bites loaded cheddar jalapeños kartoffelbites",
+   "notes": "Potato bites with original dressing, jalapeños, onion and melted cheddar dip."
+  },
+  {
+   "id": "max-dip-bearnaise",
+   "brand": "MAX Burgers",
+   "section": "sides",
+   "en": "MAX Burgers Bearnaise dip",
+   "da": "MAX Burgers Bearnaise dip",
+   "portion_en": "1 dip",
+   "portion_da": "1 dip",
+   "weight": 35,
+   "n": {
+    "kcal": 242,
+    "protein": 0.3,
+    "carbs": 0.1,
+    "sugar": 0.1,
+    "fat": 27.0,
+    "satFat": 2.0,
+    "fibre": 0.4,
+    "salt": 0.4
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/tilbehor-dip/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Tilbehør & Dip\", row \"Bearnaise\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Listed on the Danish menu page https://www.max.dk/mad/menu/tilbehor-dip/.",
+   "like": [
+    [
+     1964,
+     1
+    ]
+   ],
+   "icon": "mayo",
+   "kw": "bearnaise béarnaise dip sauce bernaise",
+   "notes": ""
+  },
+  {
+   "id": "max-dip-original",
+   "brand": "MAX Burgers",
+   "section": "sides",
+   "en": "MAX Burgers Original dip (dressing)",
+   "da": "MAX Burgers Original dip",
+   "portion_en": "1 dip",
+   "portion_da": "1 dip",
+   "weight": 35,
+   "n": {
+    "kcal": 178,
+    "protein": 0.4,
+    "carbs": 3.1,
+    "sugar": 2.4,
+    "fat": 18.6,
+    "satFat": 1.4,
+    "fibre": 0.4,
+    "salt": 0.3
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/tilbehor-dip/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Tilbehør & Dip\", row \"Original\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Listed on the Danish menu page https://www.max.dk/mad/menu/tilbehor-dip/.",
+   "like": [
+    [
+     1955,
+     1
+    ]
+   ],
+   "icon": "dressing",
+   "kw": "original dip dressing burgerdressing sauce",
+   "notes": ""
+  },
+  {
+   "id": "max-dip-aioli",
+   "brand": "MAX Burgers",
+   "section": "sides",
+   "en": "MAX Burgers Aioli dip",
+   "da": "MAX Burgers Aioli dip",
+   "portion_en": "1 dip",
+   "portion_da": "1 dip",
+   "weight": 40,
+   "n": {
+    "kcal": 276,
+    "protein": 0.4,
+    "carbs": 0.4,
+    "sugar": 0.1,
+    "fat": 31.2,
+    "satFat": 2.4,
+    "fibre": 0.0,
+    "salt": 0.4
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/tilbehor-dip/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Tilbehør & Dip\", row \"Aioli\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Listed on the Danish menu page https://www.max.dk/mad/menu/tilbehor-dip/.",
+   "like": [
+    [
+     1957,
+     1
+    ]
+   ],
+   "icon": "mayo",
+   "kw": "aioli hvidløg garlic dip sauce",
+   "notes": ""
+  },
+  {
+   "id": "max-dip-barbecue",
+   "brand": "MAX Burgers",
+   "section": "sides",
+   "en": "MAX Burgers Barbecue dip",
+   "da": "MAX Burgers Barbeque dip",
+   "portion_en": "1 dip",
+   "portion_da": "1 dip",
+   "weight": 35,
+   "n": {
+    "kcal": 46,
+    "protein": 0.4,
+    "carbs": 10.9,
+    "sugar": 9.8,
+    "fat": 0.2,
+    "satFat": 0.1,
+    "fibre": 0.0,
+    "salt": 0.3
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/tilbehor-dip/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Tilbehør & Dip\", row \"Barbeque\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Listed on the Danish menu page https://www.max.dk/mad/menu/tilbehor-dip/.",
+   "like": [
+    [
+     459,
+     1
+    ]
+   ],
+   "icon": "ketchup",
+   "kw": "barbeque barbecue bbq dip sauce",
+   "notes": ""
+  },
+  {
+   "id": "max-dip-sweet-sour",
+   "brand": "MAX Burgers",
+   "section": "sides",
+   "en": "MAX Burgers Sweet & Sour dip",
+   "da": "MAX Burgers Sweet & Sour dip",
+   "portion_en": "1 dip",
+   "portion_da": "1 dip",
+   "weight": 35,
+   "n": {
+    "kcal": 42,
+    "protein": 0.1,
+    "carbs": 9.8,
+    "sugar": 8.8,
+    "fat": 0.0,
+    "satFat": 0.0,
+    "fibre": 0.4,
+    "salt": 0.6
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/tilbehor-dip/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Tilbehør & Dip\", row \"Sweet & Sour\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Listed on the Danish menu page https://www.max.dk/mad/menu/tilbehor-dip/.",
+   "like": [
+    [
+     1262,
+     1
+    ]
+   ],
+   "icon": "ketchup",
+   "kw": "sweet sour sursød dip sauce",
+   "notes": ""
+  },
+  {
+   "id": "max-dip-melted-cheddar",
+   "brand": "MAX Burgers",
+   "section": "sides",
+   "en": "MAX Burgers Melted cheddar dip",
+   "da": "MAX Burgers Smeltet cheddardip",
+   "portion_en": "1 dip",
+   "portion_da": "1 dip",
+   "weight": 30,
+   "n": {
+    "kcal": 42,
+    "protein": 0.6,
+    "carbs": 2.4,
+    "sugar": 0.6,
+    "fat": 3.3,
+    "satFat": 0.5,
+    "fibre": 0.0,
+    "salt": 0.3
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/tilbehor-dip/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Tilbehør & Dip\", row \"Smeltet cheddardip\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Listed on the Danish menu page https://www.max.dk/mad/menu/tilbehor-dip/.",
+   "like": [
+    [
+     98,
+     0.6
+    ],
+    [
+     33,
+     0.4
+    ]
+   ],
+   "icon": "cheese",
+   "kw": "cheddardip cheddar dip ostedip cheese dip smeltet ost",
+   "notes": "XL cheddar dip: 130 g, 182 kcal."
+  },
+  {
+   "id": "max-green-kale-caesar-bowl",
+   "brand": "MAX Burgers",
+   "section": "salad",
+   "en": "MAX Burgers Green Kale Caesar Bowl",
+   "da": "MAX Burgers Green Kale Caesar Bowl",
+   "portion_en": "1 bowl",
+   "portion_da": "1 skål",
+   "weight": 430,
+   "n": {
+    "kcal": 1010,
+    "protein": 47.2,
+    "carbs": 94.5,
+    "sugar": 13.7,
+    "fat": 50.1,
+    "satFat": 8.0,
+    "fibre": 12.1,
+    "salt": 4.6
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/chicken-fish-salat/green-kale-caesar-salad/",
+    "https://www.max.dk/mad/menu/chicken-fish-salat/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Chicken, Fish & Salat\", row \"Green Kale Caesar Bowl\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Description and the same numbers on the Danish product page. Listed on the Danish menu page https://www.max.dk/mad/menu/chicken-fish-salat/.",
+   "like": [
+    [
+     1229,
+     0.4
+    ],
+    [
+     1961,
+     0.3
+    ],
+    [
+     1807,
+     0.3
+    ]
+   ],
+   "icon": "salad",
+   "kw": "green kale caesar bowl salat salad cæsar kylling chicken quinoa linser",
+   "notes": "Fried chicken breast on iceberg, lentil & quinoa salad, cabbage salad, soybeans, pickled red onion, parmesan, caesar dressing. MAX Sweden lists the same 430 g bowl at 808 kcal (P 36.9, C 62.8, F 45.3 g); the Danish table and product page say 1010 kcal: Danish numbers used."
+  },
+  {
+   "id": "max-sesame-ginger-bowl",
+   "brand": "MAX Burgers",
+   "section": "salad",
+   "en": "MAX Burgers Sesame & Ginger Bowl",
+   "da": "MAX Burgers Sesame & Ginger Bowl",
+   "portion_en": "1 bowl",
+   "portion_da": "1 skål",
+   "weight": 411,
+   "n": {
+    "kcal": 674,
+    "protein": 31.1,
+    "carbs": 68.3,
+    "sugar": 16.9,
+    "fat": 30.2,
+    "satFat": 2.8,
+    "fibre": 8.2,
+    "salt": 5.2
+   },
+   "how": "official",
+   "country": "Sweden",
+   "sources": [
+    "https://www.max.se/maten/naringsvarden/",
+    "https://www.max.se/maten/meny/sallader/sesame-ginger-salad/",
+    "https://www.max.dk/mad/menu/chicken-fish-salat/sesame-ginger-salad/"
+   ],
+   "evidence": "max.se \"Näringsvärden\" table, section \"Salad Bowls\", row \"Sesame & Ginger Bowl\", per portion, seen 14 Dec 2026. Same values on the Swedish product page (Sesame & Ginger Bowl, 411 g). The Danish product page lists the bowl with the same ingredients but no nutrition.",
+   "like": [
+    [
+     1229,
+     0.45
+    ],
+    [
+     1807,
+     0.3
+    ],
+    [
+     1806,
+     0.25
+    ]
+   ],
+   "icon": "salad",
+   "kw": "sesame ginger bowl salat salad sesam ingefær kylling chicken linser",
+   "notes": "On the Danish menu (product page has no numbers; not in the Danish table): MAX Sweden's official values for the same bowl (411 g). The Danish Caesar bowl is listed ~25 % higher than the Swedish one, so the Danish version of this bowl may be higher too."
+  },
+  {
+   "id": "max-coca-cola-small",
+   "brand": "MAX Burgers",
+   "section": "drink",
+   "en": "MAX Burgers Coca-Cola, small",
+   "da": "MAX Burgers Coca-Cola, lille",
+   "portion_en": "1 small cup",
+   "portion_da": "1 lille",
+   "weight": 300,
+   "n": {
+    "kcal": 126,
+    "protein": 0.0,
+    "carbs": 32.0,
+    "sugar": 32.0,
+    "fat": 0.0,
+    "satFat": 0,
+    "fibre": 0,
+    "salt": 0
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/drik/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Drik\", row \"Sodavand, Coca-Cola - Lille\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Listed on the Danish menu page https://www.max.dk/mad/menu/drik/.",
+   "like": [
+    [
+     1889,
+     1
+    ]
+   ],
+   "icon": "soda",
+   "kw": "coca cola coke cola sodavand lille small",
+   "notes": "Sugar, fibre and salt are missing in the Danish table; MAX Sweden's table gives the same 400 ml cup (Läsk, Coca-Cola - Mellan) as 42.4 g carbs of which 42.4 g sugars, 0 g fibre, 0 g salt: sugar = carbs, fibre 0, salt 0, sat fat 0 (fat 0). 300 ml."
+  },
+  {
+   "id": "max-coca-cola-medium",
+   "brand": "MAX Burgers",
+   "section": "drink",
+   "en": "MAX Burgers Coca-Cola, medium",
+   "da": "MAX Burgers Coca-Cola, mellem",
+   "portion_en": "1 medium cup",
+   "portion_da": "1 mellem",
+   "weight": 400,
+   "n": {
+    "kcal": 168,
+    "protein": 0.0,
+    "carbs": 42.0,
+    "sugar": 42.0,
+    "fat": 0.0,
+    "satFat": 0,
+    "fibre": 0,
+    "salt": 0
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/drik/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Drik\", row \"Sodavand, Coca-Cola - Mellem\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Listed on the Danish menu page https://www.max.dk/mad/menu/drik/.",
+   "like": [
+    [
+     1889,
+     1
+    ]
+   ],
+   "icon": "soda",
+   "kw": "coca cola coke cola sodavand mellem medium",
+   "notes": "Sugar, fibre and salt are missing in the Danish table; MAX Sweden's table gives the same 400 ml cup (Läsk, Coca-Cola - Mellan) as 42.4 g carbs of which 42.4 g sugars, 0 g fibre, 0 g salt: sugar = carbs, fibre 0, salt 0, sat fat 0 (fat 0). 400 ml."
+  },
+  {
+   "id": "max-coca-cola-large",
+   "brand": "MAX Burgers",
+   "section": "drink",
+   "en": "MAX Burgers Coca-Cola, large",
+   "da": "MAX Burgers Coca-Cola, stor",
+   "portion_en": "1 large cup",
+   "portion_da": "1 stor",
+   "weight": 500,
+   "n": {
+    "kcal": 210,
+    "protein": 0.0,
+    "carbs": 55.0,
+    "sugar": 55.0,
+    "fat": 0.0,
+    "satFat": 0,
+    "fibre": 0,
+    "salt": 0
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/drik/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Drik\", row \"Sodavand, Coca-Cola - Stor\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Listed on the Danish menu page https://www.max.dk/mad/menu/drik/.",
+   "like": [
+    [
+     1889,
+     1
+    ]
+   ],
+   "icon": "soda",
+   "kw": "coca cola coke cola sodavand stor large",
+   "notes": "Sugar, fibre and salt are missing in the Danish table; MAX Sweden's table gives the same 400 ml cup (Läsk, Coca-Cola - Mellan) as 42.4 g carbs of which 42.4 g sugars, 0 g fibre, 0 g salt: sugar = carbs, fibre 0, salt 0, sat fat 0 (fat 0). 500 ml."
+  },
+  {
+   "id": "max-fanta-medium",
+   "brand": "MAX Burgers",
+   "section": "drink",
+   "en": "MAX Burgers Fanta, medium",
+   "da": "MAX Burgers Fanta, mellem",
+   "portion_en": "1 medium cup",
+   "portion_da": "1 mellem",
+   "weight": 400,
+   "n": {
+    "kcal": 200,
+    "protein": 0.0,
+    "carbs": 48.0,
+    "sugar": null,
+    "fat": 0.0,
+    "satFat": 0,
+    "fibre": null,
+    "salt": null
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/drik/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Drik\", row \"Sodavand, Fanta - Mellem\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Listed on the Danish menu page https://www.max.dk/mad/menu/drik/.",
+   "like": [
+    [
+     1889,
+     1
+    ]
+   ],
+   "icon": "soda",
+   "kw": "fanta appelsin orange sodavand mellem medium",
+   "notes": "400 ml. MAX lists 50 kcal/100 ml (12 g carbs); sugar, fibre, salt not given (fat 0 so sat fat 0). Small 300 ml: 150 kcal; large 500 ml: 250 kcal."
+  },
+  {
+   "id": "max-smoothie-very-berry",
+   "brand": "MAX Burgers",
+   "section": "drink",
+   "en": "MAX Burgers Very Berry smoothie",
+   "da": "MAX Burgers Very Berry",
+   "portion_en": "1 cup",
+   "portion_da": "1 bæger",
+   "weight": 500,
+   "n": {
+    "kcal": 222,
+    "protein": 1.4,
+    "carbs": 49.2,
+    "sugar": 45.9,
+    "fat": 0.4,
+    "satFat": 0.0,
+    "fibre": 3.8,
+    "salt": 0.0
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/drik/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Drik\", row \"Very Berry\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Listed on the Danish menu page https://www.max.dk/mad/menu/drik/.",
+   "like": [
+    [
+     1872,
+     1
+    ]
+   ],
+   "icon": "smoothie",
+   "kw": "very berry smoothie bær berries",
+   "notes": "500 g."
+  },
+  {
+   "id": "max-strawberry-breeze",
+   "brand": "MAX Burgers",
+   "section": "drink",
+   "en": "MAX Burgers Strawberry Breeze (slush)",
+   "da": "MAX Burgers Strawberry Breeze",
+   "portion_en": "1 cup",
+   "portion_da": "1 bæger",
+   "weight": 298,
+   "n": {
+    "kcal": 162,
+    "protein": 0.7,
+    "carbs": 36.5,
+    "sugar": 36.0,
+    "fat": 0.7,
+    "satFat": 0.0,
+    "fibre": 0.7,
+    "salt": 0.01
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/drik/strawberry-breeze/",
+    "https://www.max.dk/mad/menu/drik/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Drik\", row \"Strawberry Breeze\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Description and the same numbers on the Danish product page. Listed on the Danish menu page https://www.max.dk/mad/menu/drik/.",
+   "like": [
+    [
+     1893,
+     1
+    ]
+   ],
+   "icon": "smoothie",
+   "kw": "strawberry breeze jordbær slush frozen fanta",
+   "notes": "Fanta Orange Zero blended with ice, strawberry syrup and lemonade; 298 g."
+  },
+  {
+   "id": "max-latte-medium",
+   "brand": "MAX Burgers",
+   "section": "drink",
+   "en": "MAX Burgers Latte, medium",
+   "da": "MAX Burgers Latte, mellem",
+   "portion_en": "1 medium cup",
+   "portion_da": "1 mellem",
+   "weight": 321,
+   "n": {
+    "kcal": 123,
+    "protein": 8.9,
+    "carbs": 14.1,
+    "sugar": null,
+    "fat": 4.0,
+    "satFat": null,
+    "fibre": null,
+    "salt": null
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/kaffe-desserter/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Kaffe & Desserter\", row \"Latte - Mellem\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Listed on the Danish menu page https://www.max.dk/mad/menu/kaffe-desserter/.",
+   "like": [
+    [
+     33,
+     1
+    ]
+   ],
+   "icon": "coffee",
+   "kw": "latte caffe latte kaffe coffee mælk mellem medium",
+   "notes": "321 g. Sugar, sat fat, fibre and salt not given (filled from milk)."
+  },
+  {
+   "id": "max-iced-caramel-latte",
+   "brand": "MAX Burgers",
+   "section": "drink",
+   "en": "MAX Burgers Iced caramel latte",
+   "da": "MAX Burgers Iced caramel latte",
+   "portion_en": "1 cup",
+   "portion_da": "1 bæger",
+   "weight": 359,
+   "n": {
+    "kcal": 342,
+    "protein": 11.1,
+    "carbs": 62.1,
+    "sugar": 54.2,
+    "fat": 6.2,
+    "satFat": 3.4,
+    "fibre": 0.0,
+    "salt": 0.44
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/kaffe-desserter/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Kaffe & Desserter\", row \"Iced caramel latte\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Listed on the Danish menu page https://www.max.dk/mad/menu/kaffe-desserter/.",
+   "like": [
+    [
+     33,
+     0.45
+    ],
+    [
+     1098,
+     0.55
+    ]
+   ],
+   "icon": "coffee",
+   "kw": "iced caramel latte iskaffe karamel ice coffee",
+   "notes": "359 g."
+  },
+  {
+   "id": "max-premium-shake-vanilla",
+   "brand": "MAX Burgers",
+   "section": "sweet",
+   "en": "MAX Burgers Premium Shake, vanilla",
+   "da": "MAX Burgers Premium Shake Vanilje",
+   "portion_en": "1 cup",
+   "portion_da": "1 bæger",
+   "weight": 325,
+   "n": {
+    "kcal": 482,
+    "protein": 9.8,
+    "carbs": 67.5,
+    "sugar": 54.0,
+    "fat": 19.4,
+    "satFat": 10.9,
+    "fibre": 0.0,
+    "salt": 0.3
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/luksusshake/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Premium Shake\", row \"Premium Shake Vanilje\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Listed on the Danish menu page https://www.max.dk/mad/menu/luksusshake/.",
+   "like": [
+    [
+     1929,
+     0.75
+    ],
+    [
+     6,
+     0.25
+    ]
+   ],
+   "icon": "milk",
+   "kw": "premium shake milkshake shake luksusshake vanilje vanilla",
+   "notes": "One size. MAX lists 0 g fibre."
+  },
+  {
+   "id": "max-premium-shake-chocolate",
+   "brand": "MAX Burgers",
+   "section": "sweet",
+   "en": "MAX Burgers Premium Shake, chocolate",
+   "da": "MAX Burgers Premium Shake Chokolade",
+   "portion_en": "1 cup",
+   "portion_da": "1 bæger",
+   "weight": 379,
+   "n": {
+    "kcal": 759,
+    "protein": 13.9,
+    "carbs": 80.2,
+    "sugar": 72.8,
+    "fat": 42.4,
+    "satFat": 30.0,
+    "fibre": 0.0,
+    "salt": 1.0
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/luksusshake/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Premium Shake\", row \"Premium Shake Chokolade\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Listed on the Danish menu page https://www.max.dk/mad/menu/luksusshake/.",
+   "like": [
+    [
+     1921,
+     0.75
+    ],
+    [
+     6,
+     0.25
+    ]
+   ],
+   "icon": "milk",
+   "kw": "premium shake milkshake shake luksusshake chokolade chocolate",
+   "notes": "One size. MAX lists 0 g fibre."
+  },
+  {
+   "id": "max-premium-shake-strawberry",
+   "brand": "MAX Burgers",
+   "section": "sweet",
+   "en": "MAX Burgers Premium Shake, strawberry",
+   "da": "MAX Burgers Premium Shake Jordbær",
+   "portion_en": "1 cup",
+   "portion_da": "1 bæger",
+   "weight": 399,
+   "n": {
+    "kcal": 503,
+    "protein": 12.3,
+    "carbs": 55.9,
+    "sugar": 54.7,
+    "fat": 20.9,
+    "satFat": 17.0,
+    "fibre": 0.9,
+    "salt": 0.8
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/luksusshake/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Premium Shake\", row \"Premium Shake Jordbær\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Listed on the Danish menu page https://www.max.dk/mad/menu/luksusshake/.",
+   "like": [
+    [
+     1924,
+     0.75
+    ],
+    [
+     6,
+     0.25
+    ]
+   ],
+   "icon": "milk",
+   "kw": "premium shake milkshake shake luksusshake jordbær strawberry",
+   "notes": "One size."
+  },
+  {
+   "id": "max-premium-shake-espresso-caramel",
+   "brand": "MAX Burgers",
+   "section": "sweet",
+   "en": "MAX Burgers Premium Shake, espresso caramel",
+   "da": "MAX Burgers Premium Shake Espresso Caramel",
+   "portion_en": "1 cup",
+   "portion_da": "1 bæger",
+   "weight": 369,
+   "n": {
+    "kcal": 538,
+    "protein": 13.0,
+    "carbs": 71.4,
+    "sugar": 63.1,
+    "fat": 22.6,
+    "satFat": 18.0,
+    "fibre": 0.0,
+    "salt": 1.0
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/luksusshake/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Premium Shake\", row \"Premium Shake Espresso Caramel\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Listed on the Danish menu page https://www.max.dk/mad/menu/luksusshake/.",
+   "like": [
+    [
+     1925,
+     0.75
+    ],
+    [
+     6,
+     0.25
+    ]
+   ],
+   "icon": "milk",
+   "kw": "premium shake milkshake shake luksusshake espresso caramel espresso caramel",
+   "notes": "One size. MAX lists 0 g fibre."
+  },
+  {
+   "id": "max-sundae-plain",
+   "brand": "MAX Burgers",
+   "section": "sweet",
+   "en": "MAX Burgers Sundae (plain soft ice)",
+   "da": "MAX Burgers Sundae naturlig",
+   "portion_en": "1 dessert cup",
+   "portion_da": "1 bæger",
+   "weight": 125,
+   "n": {
+    "kcal": 199,
+    "protein": 4.5,
+    "carbs": 25.0,
+    "sugar": 22.5,
+    "fat": 9.1,
+    "satFat": 8.5,
+    "fibre": 0.0,
+    "salt": 0.3
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/kaffe-desserter/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Kaffe & Desserter\", row \"Sundae naturlig\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Listed on the Danish menu page https://www.max.dk/mad/menu/kaffe-desserter/.",
+   "like": [
+    [
+     1929,
+     1
+    ]
+   ],
+   "icon": "icecream",
+   "kw": "sundae softice soft ice is ice cream naturel",
+   "notes": ""
+  },
+  {
+   "id": "max-sundae-caramel",
+   "brand": "MAX Burgers",
+   "section": "sweet",
+   "en": "MAX Burgers Sundae with caramel sauce",
+   "da": "MAX Burgers Sundae Karamel",
+   "portion_en": "1 dessert cup",
+   "portion_da": "1 bæger",
+   "weight": 164,
+   "n": {
+    "kcal": 326,
+    "protein": 5.7,
+    "carbs": 51.5,
+    "sugar": 41.2,
+    "fat": 11.1,
+    "satFat": 9.6,
+    "fibre": 0.0,
+    "salt": 0.4
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/kaffe-desserter/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Kaffe & Desserter\", row \"Sundae Karamel\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Listed on the Danish menu page https://www.max.dk/mad/menu/kaffe-desserter/.",
+   "like": [
+    [
+     1925,
+     1
+    ]
+   ],
+   "icon": "icecream",
+   "kw": "sundae karamel caramel softice is ice cream",
+   "notes": ""
+  },
+  {
+   "id": "max-sundae-chocolate",
+   "brand": "MAX Burgers",
+   "section": "sweet",
+   "en": "MAX Burgers Sundae with chocolate sauce",
+   "da": "MAX Burgers Sundae Chokolade",
+   "portion_en": "1 dessert cup",
+   "portion_da": "1 bæger",
+   "weight": 164,
+   "n": {
+    "kcal": 312,
+    "protein": 5.1,
+    "carbs": 51.9,
+    "sugar": null,
+    "fat": 9.3,
+    "satFat": 8.7,
+    "fibre": 0.0,
+    "salt": 0.3
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/kaffe-desserter/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Kaffe & Desserter\", row \"Sundae Chokolade\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Listed on the Danish menu page https://www.max.dk/mad/menu/kaffe-desserter/.",
+   "like": [
+    [
+     1921,
+     1
+    ]
+   ],
+   "icon": "icecream",
+   "kw": "sundae chokolade chocolate softice is ice cream",
+   "notes": "The Danish table says 22.5 g sugars of 51.9 g carbs (13.7 g/100 g), which cannot be right for soft ice with chocolate sauce (MAX Sweden: 51.5 g sugars of 57.7 g carbs): sugar left out (null) so it is filled from the like food."
+  },
+  {
+   "id": "max-choco-churros-5-pieces",
+   "brand": "MAX Burgers",
+   "section": "sweet",
+   "en": "MAX Burgers Choco Churros, 5 pieces",
+   "da": "MAX Burgers Choco Churros, 5 stk.",
+   "portion_en": "5 pieces",
+   "portion_da": "5 stk.",
+   "weight": 90,
+   "n": {
+    "kcal": 337,
+    "protein": 4.2,
+    "carbs": 33.3,
+    "sugar": 13.5,
+    "fat": 19.8,
+    "satFat": 2.5,
+    "fibre": 3.1,
+    "salt": 0.99
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/kaffe-desserter/choco-churros/",
+    "https://www.max.dk/mad/menu/kaffe-desserter/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Kaffe & Desserter\", row \"Choco Churros - 5\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Description and the same numbers on the Danish product page. Listed on the Danish menu page https://www.max.dk/mad/menu/kaffe-desserter/.",
+   "like": [
+    [
+     1578,
+     0.7
+    ],
+    [
+     675,
+     0.3
+    ]
+   ],
+   "icon": "cookie",
+   "kw": "choco churros churro chokolade chocolate filled",
+   "notes": "Churro bites filled with chocolate. 3 pieces: 54 g, 202 kcal; 9 pieces: 162 g, 606 kcal."
+  },
+  {
+   "id": "max-chocolate-lava-cake",
+   "brand": "MAX Burgers",
+   "section": "sweet",
+   "en": "MAX Burgers Chocolate Lava Cake",
+   "da": "MAX Burgers Chocolate Lava Cake",
+   "portion_en": "1 piece",
+   "portion_da": "1 stk.",
+   "weight": 70,
+   "n": {
+    "kcal": 275,
+    "protein": 4.3,
+    "carbs": 29.1,
+    "sugar": 21.4,
+    "fat": 15.3,
+    "satFat": 4.3,
+    "fibre": 2.0,
+    "salt": 0.1
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/kaffe-desserter/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Kaffe & Desserter\", row \"Chocolate Lava Cake\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Listed on the Danish menu page https://www.max.dk/mad/menu/kaffe-desserter/.",
+   "like": [
+    [
+     276,
+     1
+    ]
+   ],
+   "icon": "cake",
+   "kw": "chocolate lava cake chokoladekage fondant moelleux",
+   "notes": "70 g. The per-100 g row says 297 kcal/100 g but its own macros (and the portion row) give 393 kcal/100 g: portion row used. With soft ice: 120 g, 357 kcal."
+  },
+  {
+   "id": "max-raspberry-pie",
+   "brand": "MAX Burgers",
+   "section": "sweet",
+   "en": "MAX Burgers Raspberry pie",
+   "da": "MAX Burgers Hindbærtærte",
+   "portion_en": "1 piece",
+   "portion_da": "1 stk.",
+   "weight": 90,
+   "n": {
+    "kcal": 252,
+    "protein": 3.5,
+    "carbs": 28.8,
+    "sugar": 11.7,
+    "fat": 12.6,
+    "satFat": 7.9,
+    "fibre": 1.4,
+    "salt": 0.4
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.max.dk/mad/naringsvardien/",
+    "https://www.max.dk/mad/menu/kaffe-desserter/"
+   ],
+   "evidence": "max.dk \"Næringsværdier\" table, section \"Kaffe & Desserter\", row \"Hindbærtærte\", columns per portion (Næringsværdi/portion), seen 14 Dec 2026. Listed on the Danish menu page https://www.max.dk/mad/menu/kaffe-desserter/.",
+   "like": [
+    [
+     551,
+     0.65
+    ],
+    [
+     972,
+     0.35
+    ]
+   ],
+   "icon": "cake",
+   "kw": "hindbærtærte raspberry pie tærte hindbær",
+   "notes": "90 g. With soft ice: 140 g, 343 kcal."
+  }
+ ]
+}

@@ -11,7 +11,7 @@ without a published weight are stored PER PORTION ("per": "portion": 1 Big Mac =
 are not two dürüms; they stay in "All foods").
 Run: python3 tools/foods/takeaway.py   (then python3 tools/foods/everyday.py)
 """
-import json, os, re
+import json, os, re, sys
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 src = json.load(open(os.path.join(ROOT, 'tools', 'foods', 'takeaway-research.json')))
 KEEP = {1209, 1262, 1968, 1954, 1976}  # plain fries, ketchup, remoulade, garlic dressing, seaweed: still useful alone
@@ -93,9 +93,56 @@ for c in CH:
     if c.get('icon'): x['icon'] = c['icon']  # pixel icon (burger, fries, icecream...); the name alone finds none for "Big Mac"
     chain_ids.add(c['id'])
     items.append(x)
+# 0.23.0 (owner: "add other fast food chains ... 7-Eleven and Max"): tools/foods/chains-more-*.json, one file per group of
+# chains (MAX, 7-Eleven + Circle K, burger/chicken, pizza/sandwich/sushi, cafés/bakeries/IKEA), every number with its source:
+# {chains: {brand: {...}}, rejected: [...], items: [{id, brand, section, en, da, portion_en, portion_da, weight, n (ONE portion),
+# how: dk|official|estimate, country, sources, evidence, like, icon, kw, notes}]}. With a published weight the item is stored
+# per 100 g with that portion (the user can log grams or "1 burger"); without one, per portion like the 0.21.0 chain items.
+# Vitamins and minerals + a missing sugar/satFat/fibre/salt come from `like` (as above).
+import glob
+FIDS = set(FRIDA)
+for fn in sorted(glob.glob(os.path.join(ROOT, 'tools', 'foods', 'chains-more-*.json'))):
+    for c in json.load(open(fn, encoding='utf-8')).get('items', []):
+        src_n = {k: v for k, v in (c.get('n') or {}).items() if v is not None}
+        if src_n.get('kcal') is None: continue
+        like = [[int(fid), float(sh)] for fid, sh in (c.get('like') or []) if int(fid) in FIDS and float(sh) > 0]
+        w = c.get('weight') or 0
+        kc = float(src_n['kcal'])
+        n, est = {'kcal': round(kc)}, []
+        for k in MAIN:
+            v = src_n.get(k)
+            if v is None and like:
+                v = like_value(like, k, kc)
+                if v is not None: est.append(k)
+            if v is not None: n[k] = float(v)
+        if like:
+            for k in MICRO:
+                v = like_value(like, k, kc)
+                if v is not None: n[k] = v
+        if n.get('sugar') is not None and n.get('carbs') is not None: n['sugar'] = min(n['sugar'], n['carbs'])
+        if n.get('satFat') is not None and n.get('fat') is not None: n['satFat'] = min(n['satFat'], n['fat'])
+        if w and w > 0:  # per 100 g
+            n = {k: (round(v / w * 100) if k == 'kcal' else r3(v / w * 100)) for k, v in n.items()}
+        else:
+            n = {k: (round(v) if k == 'kcal' else r3(v)) for k, v in n.items()}
+        for k in MAIN:
+            if k in n: n[k] = round(n[k], 2 if k == 'salt' else 1)
+        if n.get('salt') is not None: n['sodium'] = round(n['salt'] * 400)
+        x = {'id': c['id'], 'da': c['da'], 'en': c['en'], 'place': c['brand'], 'brand': c['brand'], 'per': '100g' if w else 'portion',
+             'portion': {'da': c.get('portion_da') or '1 portion', 'en': c.get('portion_en') or '1 portion', 'g': w or None},
+             'n': n, 'confidence': 'official' if c.get('how') != 'estimate' else 'estimate', 'how': c.get('how') or 'estimate',
+             'country': c.get('country') or '', 'sources': c.get('sources') or [], 'section': c.get('section') or '', 'weight': w,
+             'microFrom': ['f:%d' % fid for fid, _ in like], 'kw': c.get('kw') or '', 'estimated': est}
+        if c.get('icon'): x['icon'] = c['icon']
+        if c['id'] in chain_ids: sys.exit(f"{c['id']} is in two chain files")
+        chain_ids.add(c['id'])
+        items.append(x)
 items = [x for x in items if not (x['id'] in chain_ids and 'how' not in x)]  # the research copy of a replaced item goes
 items.sort(key=lambda x: 0 if not x['brand'] else 1 if x.get('how') else 2)  # Browse: DTU-weighed, then McDonald's / Burger King, then MAX
-BRAND_WORDS = {"McDonald's": 'mcdonalds mcdonald mcd macdonalds mc donalds', 'Burger King': 'burgerking bk'}
+BRAND_WORDS = {"McDonald's": 'mcdonalds mcdonald mcd macdonalds mc donalds', 'Burger King': 'burgerking bk', 'MAX Burgers': 'max maxburgers',
+               '7-Eleven': '7eleven seven eleven 7 eleven seveneleven', 'Circle K': 'circlek circle k', "Domino's": 'dominos domino', 'Pizza Hut': 'pizzahut',
+               'Sunset Boulevard': 'sunset', 'KFC': 'kfc kentucky', 'Subway': 'subway', 'IKEA': 'ikea', 'Joe & The Juice': 'joe juice joeandthejuice',
+               'Starbucks': 'starbucks', 'Espresso House': 'espressohouse', 'Lagkagehuset': 'lagkagehuset ole steen', 'Five Guys': 'fiveguys five guys'}
 for x in items:
     if x.get('how') and BRAND_WORDS.get(x['brand']): x['kw'] = (x.get('kw', '') + ' ' + BRAND_WORDS[x['brand']]).strip()
 ids = [x['id'] for x in items]

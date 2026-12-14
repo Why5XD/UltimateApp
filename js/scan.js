@@ -3,7 +3,7 @@
 // when the phone has none). The barcode is only a product number, so it is looked up in the user's own foods
 // first (works offline), then in Open Food Facts (free product database, needs internet). If it is not there,
 // the user types the numbers from the label once and the barcode is remembered with the food.
-import { h, add, db, fmt, num, numK } from './core.js';
+import { h, add, db, fmt, num, numK, APP_VERSION } from './core.js';
 import { data, customFoodRow, findByBarcode, findShopBarcode, loadShop, iconUrl, iconNameFor, searchFoods, likeFor } from './data.js';
 import { sheet, numInput, toast, confirmBox } from './ui.js';
 import { nativeVersion, NATIVE_LATEST } from './native.js';
@@ -58,11 +58,56 @@ async function makeReader(video) {
   };
 }
 
+/* ---------- Camera + flashlight ---------- */
+// 0.23.0 (owner: "the flash does not work ... it gives an error when I try and turn it on"). Two things go wrong on
+// Android phones: (1) the browser opens a back lens WITHOUT the flashlight (phones with 2-4 back cameras, e.g. Samsung:
+// the light belongs to the main lens only), (2) the usual way of switching the light fails on some phones while another
+// way works. So a tap tries three ways, then the other back cameras (the one that works is remembered for next time),
+// and when everything fails it shows what the phone said, so the owner can send a screenshot.
+const CAM_KEY = 'lifestyle.scanCam'; // deviceId of the back camera whose flashlight worked
+const lsGet = k => { try { return localStorage.getItem(k) || ''; } catch { return ''; } };
+const lsSet = (k, v) => { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch { /* private mode */ } };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const camOpts = id => ({ audio: false, video: { ...(id ? { deviceId: { exact: id } } : { facingMode: { ideal: 'environment' } }), width: { ideal: 1280 }, height: { ideal: 720 } } });
+const errText = e => (e ? [e.name, e.constraint, e.message].filter(Boolean).join(': ') : 'unknown').slice(0, 160);
+const nudged = new WeakSet();
+
+// Many Android phones only say that a camera has a flashlight a moment after its first picture, or after an
+// ImageCapture asked, so ask again a few times. `gone()` stops waiting (sheet closed or another camera opened).
+async function torchReported(track, gone, waits = [0, 400, 1200, 2500]) {
+  for (const wait of waits) {
+    if (gone()) return false;
+    if (wait) await sleep(wait);
+    if (gone()) return false;
+    if (wait && window.ImageCapture && !nudged.has(track)) { nudged.add(track); try { await new ImageCapture(track).getPhotoCapabilities(); } catch { /* not supported */ } }
+    const c = track.getCapabilities ? track.getCapabilities() : {};
+    if (c.torch) return true;
+  }
+  return false;
+}
+
+// Switches the light: the standard way first, then two ways some phones need. Returns null, or the last error.
+export async function setTorch(track, want, log = () => {}) {
+  const ways = [
+    ['advanced', () => track.applyConstraints({ advanced: [{ torch: want }] })],
+    ['plain', () => track.applyConstraints({ torch: want })],
+  ];
+  if (window.ImageCapture) ways.push(['imagecapture', async () => { await new ImageCapture(track).getPhotoCapabilities(); await sleep(150); return track.applyConstraints({ advanced: [{ torch: want }] }); }]);
+  let last = null;
+  for (const [name, go] of ways) {
+    if (track.readyState === 'ended') return last || new Error('camera closed');
+    try { await go(); log(`${want ? 'on' : 'off'} (${name}): ok`); return null; }
+    catch (e) { last = e || new Error('failed'); log(`${want ? 'on' : 'off'} (${name}): ${errText(e)}`); }
+  }
+  return last;
+}
+
 // Opens the camera; resolves with the barcode digits, or null when closed.
 export function scanSheet() {
   return new Promise(resolve => {
-    let stream = null, timer = 0, finished = false, closeSheet = () => {};
-    const stop = () => { clearTimeout(timer); if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; };
+    let stream = null, track = null, timer = 0, finished = false, closeSheet = () => {};
+    const closeCam = () => { if (stream) stream.getTracks().forEach(x => x.stop()); stream = null; };
+    const stop = () => { clearTimeout(timer); closeCam(); };
     const finish = code => { if (finished) return; finished = true; stop(); resolve(code); closeSheet(); };
 
     closeSheet = sheet(t('Scan barcode'), b => {
@@ -71,49 +116,111 @@ export function scanSheet() {
       const box = h('div', { class: 'scanbox' }, video, h('i', { class: 'aim' }));
       const msg = h('p', { class: 'muted center' }, t('Starting the camera…'));
       const tools = h('div', { class: 'row gap center-row' });
-      add(b, box, msg, tools,
+      const info = h('div', { class: 'torch-info', hidden: true }); // what the phone said, shown only when the light failed
+      add(b, box, msg, tools, info,
         h('button', { class: 'btn ghost block', onclick: () => typeCode(finish) }, t('Type the barcode numbers instead')));
 
+      const dbg = [];
+      const log = s => { dbg.push(s); if (dbg.length > 30) dbg.shift(); };
+      const gum = o => navigator.mediaDevices.getUserMedia(o);
       const fail = text => { box.classList.add('off'); msg.className = 'warnline center'; msg.textContent = text; };
-      (async () => {
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return fail(t('This browser cannot use the camera. Type the barcode numbers instead.'));
-        try {
-          stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } } });
-        } catch (e) {
-          if (nativeVersion() && nativeVersion() < NATIVE_LATEST) return fail(t('To scan inside the LifeStyle app, install the newest version of the app first: gear icon → About → "Update the Android app". Until then you can type the barcode numbers.'));
-          return fail(e && e.name === 'NotAllowedError'
-            ? t('LifeStyle may not use the camera. Allow the camera in your phone\'s settings for this app, then try again. Or type the barcode numbers.')
-            : t('The camera could not start. Close other apps that use the camera and try again, or type the barcode numbers.'));
-        }
-        if (finished) return stop();
-        video.srcObject = stream;
+      // shows a camera stream in the box (the barcode reader reads the <video>, so it keeps working after a switch)
+      const use = async s => {
+        stream = s; track = s.getVideoTracks()[0];
+        video.srcObject = s;
         await video.play().catch(() => {});
-        const track = stream.getVideoTracks()[0];
         const caps = track.getCapabilities ? track.getCapabilities() : {};
         if (caps.focusMode && caps.focusMode.includes('continuous')) track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }).catch(() => {});
-        // Flashlight (owner 0.17.2: "add a flash ... when it's dark"). Many Android phones only report the torch a moment
-        // after the camera shows its first picture (or after an ImageCapture is made), so ask again a few times. The button
-        // is always shown: when the phone says no, a tap explains it instead of the button being missing.
-        let on = false, torchOk = !!caps.torch, switching = false;
-        const fl = h('button', { class: 'chip torch', 'aria-pressed': 'false', onclick: async () => {
-          if (!torchOk) return toast(t('This phone does not let the app turn on the flashlight here. Turn on more light, or type the barcode numbers.'), 'warn');
-          if (switching) return; switching = true; const want = !on; // a quick double tap must not get out of step with the light
-          try { await track.applyConstraints({ advanced: [{ torch: want }] }); on = want; }
-          catch { switching = false; return toast(t('The flashlight could not be turned on.'), 'warn'); }
-          switching = false;
-          fl.classList.toggle('on', on); fl.setAttribute('aria-pressed', String(on)); fl.textContent = on ? t('🔦 Light off') : t('🔦 Light on');
-        } }, t('🔦 Light on'));
+        log(`camera: ${track.label || '?'}`);
+      };
+      const camId = () => { try { return (track && track.getSettings && track.getSettings().deviceId) || ''; } catch { return ''; } };
+
+      (async () => {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return fail(t('This browser cannot use the camera. Type the barcode numbers instead.'));
+        let s = null;
+        const saved = lsGet(CAM_KEY);
+        if (saved) { try { s = await gum(camOpts(saved)); } catch (e) { log(`saved camera: ${errText(e)}`); lsSet(CAM_KEY, ''); } }
+        if (!s) {
+          try { s = await gum(camOpts('')); } catch (e) {
+            if (nativeVersion() && nativeVersion() < NATIVE_LATEST) return fail(t('To scan inside the LifeStyle app, install the newest version of the app first: gear icon → About → "Update the Android app". Until then you can type the barcode numbers.'));
+            return fail(e && e.name === 'NotAllowedError'
+              ? t('LifeStyle may not use the camera. Allow the camera in your phone\'s settings for this app, then try again. Or type the barcode numbers.')
+              : t('The camera could not start. Close other apps that use the camera and try again, or type the barcode numbers.'));
+          }
+        }
+        if (finished) { s.getTracks().forEach(x => x.stop()); return; }
+        await use(s);
+
+        // Flashlight (owner 0.17.2: "add a flash ... when it's dark"). The button is always shown: when the phone says no,
+        // a tap looks for the back camera that has the light, and explains when there is none.
+        let on = false, torchOk = false, busy = false;
+        const fl = h('button', { class: 'chip torch', 'aria-pressed': 'false' }, t('🔦 Light on'));
+        const label = () => { fl.classList.toggle('on', on); fl.setAttribute('aria-pressed', String(on)); fl.textContent = on ? t('🔦 Light off') : t('🔦 Light on'); };
+        const showInfo = () => {
+          const chrome = (navigator.userAgent.match(/Chrome\/(\d+)/) || [])[1];
+          info.replaceChildren(h('b', {}, t('What the phone said (take a screenshot of this if the flashlight still does not work):')),
+            h('span', { class: 'log', dir: 'ltr' }, [`LifeStyle ${APP_VERSION}${nativeVersion() ? ` · app ${nativeVersion()}` : ''}${chrome ? ` · Chrome ${chrome}` : ''}`, ...dbg].join('\n')));
+          info.hidden = false;
+        };
+        const back = async id => { // reopens a camera after a failed search / to switch the light off for sure
+          closeCam();
+          for (const o of [camOpts(id), camOpts('')]) { try { const s2 = await gum(o); if (finished) { s2.getTracks().forEach(x => x.stop()); return; } await use(s2); return; } catch (e) { log(`reopen: ${errText(e)}`); } }
+          fail(t('The camera could not start. Close other apps that use the camera and try again, or type the barcode numbers.'));
+        };
+        // tries the phone's other back cameras one by one (only one camera can be open at a time on most phones)
+        const hunt = async () => {
+          if (!navigator.mediaDevices.enumerateDevices) return false;
+          const first = camId();
+          let list = [];
+          try { list = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'videoinput'); } catch (e) { log(`camera list: ${errText(e)}`); return false; }
+          log(`cameras: ${list.map(d => d.label || '?').join(' | ')}`);
+          const isBack = d => /back|rear|environment/i.test(d.label) ? 1 : 0;
+          const cands = list.filter(d => d.deviceId && d.deviceId !== first && !/front|user|selfie/i.test(d.label)).sort((a, c) => isBack(c) - isBack(a)).slice(0, 5);
+          if (!cands.length) return false;
+          msg.textContent = t('Looking for the camera with the flashlight…');
+          for (const d of cands) {
+            if (finished) return false;
+            closeCam();
+            let s2;
+            try { s2 = await gum(camOpts(d.deviceId)); } catch (e) { log(`${d.label || '?'}: ${errText(e)}`); continue; }
+            if (finished) { s2.getTracks().forEach(x => x.stop()); return false; }
+            await use(s2);
+            const tr = track;
+            if (!await torchReported(tr, () => finished || tr !== track, [200, 600, 1200])) { log(`${d.label || '?'}: no flashlight`); continue; }
+            if (!await setTorch(tr, true, log)) { lsSet(CAM_KEY, d.deviceId); msg.textContent = t('Point the camera at the barcode on the package.'); return true; }
+          }
+          if (!finished) { await back(first); if (!box.classList.contains('off')) msg.textContent = t('Point the camera at the barcode on the package.'); }
+          return false;
+        };
+        fl.onclick = async () => {
+          if (busy || finished) return; busy = true; // a quick double tap must not get out of step with the light
+          try {
+            if (on) {
+              const e = await setTorch(track, false, log);
+              if (e) await back(camId()); // a closed camera always turns its light off
+              on = false; return label();
+            }
+            if (!torchOk) { const tr = track; torchOk = await torchReported(tr, () => finished || tr !== track, [0, 300]); }
+            let ok = torchOk && !await setTorch(track, true, log);
+            if (!ok && !finished) ok = await hunt();
+            if (finished) return;
+            if (!ok) {
+              toast(torchOk ? t('The flashlight could not be turned on.') : t('This phone does not let the app turn on the flashlight here. Turn on more light, or type the barcode numbers.'), 'warn');
+              return showInfo();
+            }
+            torchOk = true; on = true; fl.classList.remove('dim'); info.hidden = true; label();
+          } finally { busy = false; }
+        };
         tools.append(fl);
         (async () => {
-          for (const wait of [0, 400, 1200, 2500]) {
-            if (torchOk || finished) return;
-            await new Promise(r => setTimeout(r, wait));
-            try { if (wait === 400 && window.ImageCapture) await new ImageCapture(track).getPhotoCapabilities(); } catch { /* not supported */ }
-            const c = track.getCapabilities ? track.getCapabilities() : {};
-            if (c.torch) torchOk = true;
-          }
+          const tr = track;
+          const okNow = await torchReported(tr, () => finished || tr !== track);
+          if (tr !== track || finished) return;
+          torchOk = torchOk || okNow;
+          log(`flashlight reported: ${okNow ? 'yes' : 'no'}`);
           if (!torchOk) fl.classList.add('dim');
         })();
+
         msg.textContent = t('Point the camera at the barcode on the package.');
         let read;
         try { read = await makeReader(video); } catch { return fail(t('The barcode reader could not load. Type the barcode numbers instead.')); }

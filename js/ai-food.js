@@ -112,10 +112,19 @@ const productOut = f => ({ key: f.key, name: foodName(f), brand: f.brand || '', 
   ...(f.pack ? { pack_g: f.pack } : {}), ...(f.portion && f.portion.g ? { serving_g: f.portion.g } : {}), ...(f.barcode ? { barcode: f.barcode } : {}), ...(f.custom ? { own_food: true } : {}) });
 export async function productTool(query) {
   await loadShop();
-  const own = searchFoods(String(query || ''), 40).filter(f => f.custom && f.n && f.n.kcal != null).slice(0, 3);
-  const shop = searchShop(String(query || ''), 8).filter(f => f.n && f.n.kcal != null);
-  const r = [...own, ...shop].slice(0, 8).map(productOut);
-  return r.length ? r : { found: 0, hint: 'Nothing found. Try fewer words (brand + main word), or read the nutrition label.' };
+  const find = q => [...searchFoods(q, 40).filter(f => f.custom && f.n && f.n.kcal != null).slice(0, 3), ...searchShop(q, 8).filter(f => f.n && f.n.kcal != null)];
+  let hits = find(String(query || '')), loose = false;
+  // 0.23.0: every word must match, so one extra word printed on the pack ("Lurpak Dansk Smør saltet") found nothing:
+  // then try with one word left out at a time and keep the products found most often (and first)
+  const words = String(query || '').split(/\s+/).filter(Boolean);
+  if (!hits.length && words.length > 1 && words.length <= 8) {
+    const tally = new Map();
+    words.forEach((_, i) => find(words.filter((__, j) => j !== i).join(' ')).forEach((f, r) => { const c = tally.get(f) || [0, 0]; c[0]++; c[1] += r; tally.set(f, c); }));
+    hits = [...tally].sort((a, b) => b[1][0] - a[1][0] || a[1][1] - b[1][1]).map(x => x[0]); loose = true;
+  }
+  const r = hits.slice(0, 8).map(productOut);
+  return !r.length ? { found: 0, hint: 'Nothing found. Try fewer words (brand + main word), or read the nutrition label.' }
+    : loose ? { note: 'No product matches all the words; these match all but one. Check name, flavour and size carefully.', products: r } : r;
 }
 export async function barcodeTool(digits) {
   const code = String(digits || '').replace(/\D/g, '');

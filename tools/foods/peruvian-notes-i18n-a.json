@@ -1,0 +1,152 @@
+{
+ "lomo-saltado": {
+  "da": {
+   "note": "Strimler af oksekød wokstegt med rødløg, tomat, ají amarillo-chili, sojasauce og eddike, blandet med pommes frites. Risene ved siden af er ikke regnet med.",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; oksekødet giver jern, zink og B12; tomat og chili giver A- og C-vitamin (frisk ají amarillo er regnet med C-vitamin fra Perus egen fødevaretabel); sojasaucen giver det meste af natriummet."
+  },
+  "fa": {
+   "note": "نوارهای گوشت گاو که با پیاز قرمز، گوجه، فلفل آخی آماریو، سس سویا و سرکه تفت داده و با سیب‌زمینی سرخ‌کرده قاطی می‌شود. برنج کنار آن حساب نشده است.",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ گوشت گاو آهن، روی و B12 می‌دهد؛ گوجه و فلفل ویتامین A و C می‌دهند (ویتامین C فلفل تازهٔ آخی آماریو از جدول مواد غذایی خود پرو آمده است)؛ بیشتر سدیم از سس سویاست."
+  }
+ },
+ "aji-de-gallina": {
+  "da": {
+   "note": "Revet kylling i en cremet sauce af gul chili, brød udblødt i mælk, nødder og parmesan. Ris, kogt kartoffel, æg og oliven på tallerkenen er ikke regnet med.",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; kyllingen giver protein og niacin; ost og kondenseret mælk giver calcium; chilipastaen giver A- og C-vitamin (frisk ají amarillo er regnet med C-vitamin fra Perus egen fødevaretabel); brød og mel er regnet uberigede."
+  },
+  "fa": {
+   "note": "مرغ ریش‌ریش‌شده در سسی خامه‌ای از فلفل زرد، نان خیس‌خورده در شیر، مغز گردو یا پکان و پنیر پارمزان. برنج، سیب‌زمینی آب‌پز، تخم‌مرغ و زیتونِ کنار بشقاب حساب نشده‌اند.",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ مرغ پروتئین و نیاسین می‌دهد؛ پنیر و شیر تغلیظ‌شده کلسیم می‌دهند؛ خمیر فلفل ویتامین A و C می‌دهد (ویتامین C فلفل تازهٔ آخی آماریو از جدول مواد غذایی خود پرو آمده است)؛ نان و آرد بدون ویتامین افزوده حساب شده‌اند."
+  }
+ },
+ "arroz-con-pollo": {
+  "da": {
+   "note": "Ris kogt grønne med koriander og øl, med et kyllingelår, ærter, gulerod og rød peber. Løgsalaten ovenpå er ikke regnet med; mængden af olie varierer meget fra kok til kok.",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; gulerod og rød peber giver A- og C-vitamin; kyllingelåret giver zink, B12 og niacin; koriander og spinat giver K-vitamin; risene er regnet uberigede."
+  },
+  "fa": {
+   "note": "برنجی که با گشنیز و آبجو سبز پخته می‌شود، با ران مرغ، نخودفرنگی، هویج و فلفل دلمه‌ای قرمز. سالاد پیازِ رویش حساب نشده است؛ مقدار روغن از آشپزی به آشپز دیگر خیلی فرق می‌کند.",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ هویج و فلفل دلمه‌ای قرمز ویتامین A و C می‌دهند؛ ران مرغ روی، B12 و نیاسین می‌دهد؛ گشنیز و اسفناج ویتامین K اضافه می‌کنند؛ برنج بدون ویتامین افزوده حساب شده است."
+  }
+ },
+ "arroz-chaufa": {
+  "da": {
+   "note": "Peruviansk-kinesiske (\"chifa\") stegte ris med kylling, æg, forårsløg, ingefær og sojasauce.",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; ægget giver A-, D-vitamin, B12 og folat; kyllingen giver niacin og selen; forårsløg giver K-vitamin; sojasaucen giver det meste af natriummet; risene er regnet uberigede."
+  },
+  "fa": {
+   "note": "برنج سرخ‌شدهٔ پرویی‌-چینی («چیفا») با مرغ، تخم‌مرغ، پیازچه، زنجبیل و سس سویا.",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ تخم‌مرغ ویتامین A، D، B12 و فولات می‌دهد؛ مرغ نیاسین و سلنیوم می‌دهد؛ پیازچه ویتامین K اضافه می‌کند؛ بیشتر سدیم از سس سویاست؛ برنج بدون ویتامین افزوده حساب شده است."
+  }
+ },
+ "tallarin-saltado": {
+  "da": {
+   "note": "Nudler wokstegt med kylling, løg, peberfrugt, grønt og sojasauce på den kinesisk-peruvianske \"chifa\"-måde. Mængden af olie varierer meget fra kok til kok.",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; rød peber giver det meste af C- og A-vitaminet; forårsløg og pak choi giver K-vitamin; kyllingen giver niacin og selen; nudlerne er regnet uberigede."
+  },
+  "fa": {
+   "note": "رشته‌فرنگی که با مرغ، پیاز، فلفل دلمه‌ای، سبزی و سس سویا به سبک پرویی‌-چینی («چیفا») تفت داده می‌شود. مقدار روغن از آشپزی به آشپز دیگر خیلی فرق می‌کند.",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ فلفل دلمه‌ای قرمز بیشتر ویتامین C و A را می‌دهد؛ پیازچه و پاک‌چوی ویتامین K اضافه می‌کنند؛ مرغ نیاسین و سلنیوم می‌دهد؛ رشته‌فرنگی بدون ویتامین افزوده حساب شده است."
+  }
+ },
+ "tallarines-verdes": {
+  "da": {
+   "note": "Spaghetti i en grøn sauce af basilikum, spinat, frisk ost, kondenseret mælk og nødder. Serveres oftest med en tynd bøf, som ikke er regnet med.",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; spinat og basilikum giver K-vitamin, A-vitamin og folat; queso fresco, kondenseret mælk og parmesan giver calcium og B12; pastaen er regnet uberiget."
+  },
+  "fa": {
+   "note": "اسپاگتی در سسی سبز از ریحان، اسفناج، پنیر تازه، شیر تغلیظ‌شده و مغز گردو یا پکان. معمولاً با یک استیک نازک سرو می‌شود که حساب نشده است.",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ اسفناج و ریحان ویتامین K، ویتامین A و فولات می‌دهند؛ پنیر تازه، شیر تغلیظ‌شده و پارمزان کلسیم و B12 می‌دهند؛ پاستا بدون ویتامین افزوده حساب شده است."
+  }
+ },
+ "seco-de-res": {
+  "da": {
+   "note": "Oksekød langtidssimret i en koriandersauce med kartofler, ærter og gulerødder. Ris og bønner ved siden af er ikke regnet med; mængden af olie varierer meget fra kok til kok.",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; oksekødet giver jern, zink og B12; gulerod og spinat giver A- og K-vitamin; kartofler og chili giver C-vitamin (frisk ají amarillo er regnet med C-vitamin fra Perus egen fødevaretabel)."
+  },
+  "fa": {
+   "note": "گوشت گاوی که آرام در سس گشنیز با سیب‌زمینی، نخودفرنگی و هویج پخته می‌شود. برنج و لوبیای کنارش حساب نشده‌اند؛ مقدار روغن از آشپزی به آشپز دیگر خیلی فرق می‌کند.",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ گوشت گاو آهن، روی و B12 می‌دهد؛ هویج و اسفناج ویتامین A و K می‌دهند؛ سیب‌زمینی و فلفل ویتامین C اضافه می‌کنند (ویتامین C فلفل تازهٔ آخی آماریو از جدول مواد غذایی خود پرو آمده است)."
+  }
+ },
+ "estofado-de-pollo": {
+  "da": {
+   "note": "Kyllingelår simret i tomatsauce med kartofler, gulerødder og ærter (én opskrift har rosiner og sød vin i). Risene ved siden af er ikke regnet med.",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; guleroden giver det meste af A-vitaminet; kartofler og ærter giver C-vitamin, kalium og folat; kyllingen giver zink, B12 og niacin."
+  },
+  "fa": {
+   "note": "ران مرغ که در سس گوجه با سیب‌زمینی، هویج و نخودفرنگی پخته می‌شود (یکی از دستورها کشمش و شراب شیرین هم دارد). برنج کنارش حساب نشده است.",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ بیشتر ویتامین A از هویج است؛ سیب‌زمینی و نخودفرنگی ویتامین C، پتاسیم و فولات می‌دهند؛ مرغ روی، B12 و نیاسین می‌دهد."
+  }
+ },
+ "cau-cau": {
+  "da": {
+   "note": "Oksekallun simret med kartoffeltern, ærter, gul chili, gurkemeje og mynte. En let gryderet; risene ved siden af er ikke regnet med.",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; kallunen giver calcium, zink og B12; kartofler og ærter giver C-vitamin, kalium og folat; chili og ærter giver lidt A-vitamin (frisk ají amarillo er regnet med C-vitamin fra Perus egen fødevaretabel)."
+  },
+  "fa": {
+   "note": "سیرابی گاو که با سیب‌زمینی خردشده، نخودفرنگی، فلفل زرد، زردچوبه و نعنا پخته می‌شود. خورشی سبک است؛ برنج کنارش حساب نشده است.",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ سیرابی کلسیم، روی و B12 می‌دهد؛ سیب‌زمینی و نخودفرنگی ویتامین C، پتاسیم و فولات می‌دهند؛ فلفل و نخودفرنگی کمی ویتامین A می‌دهند (ویتامین C فلفل تازهٔ آخی آماریو از جدول مواد غذایی خود پرو آمده است)."
+  }
+ },
+ "tacu-tacu": {
+  "da": {
+   "note": "Rester af ris og bønner moset og stegt til en sprød kage med løg, hvidløg og chili. Bøffen, spejlægget eller den stegte banan ovenpå er ikke regnet med.",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; bønnerne giver fibre, folat, jern, magnesium og kalium; stegeolien giver E- og K-vitamin; risene er regnet uberigede."
+  },
+  "fa": {
+   "note": "برنج و لوبیای مانده که له و با پیاز، سیر و فلفل به شکل کیکی ترد سرخ می‌شود. استیک، تخم‌مرغ نیمرو یا موز سرخ‌شدهٔ رویش حساب نشده است.",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ لوبیا فیبر، فولات، آهن، منیزیم و پتاسیم می‌دهد؛ روغن سرخ‌کردن ویتامین E و K می‌دهد؛ برنج بدون ویتامین افزوده حساب شده است."
+  }
+ },
+ "arroz-tapado": {
+  "da": {
+   "note": "En form af ris fyldt med hakket oksekød kogt med løg, tomat, rosiner, oliven og hårdkogt æg.",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; guleroden giver det meste af A-vitaminet; oksekød og æg giver jern, zink og B12; ærter og persille giver C- og K-vitamin; risene er regnet uberigede."
+  },
+  "fa": {
+   "note": "قالبی از برنج که داخلش گوشت چرخ‌کرده پخته با پیاز، گوجه، کشمش، زیتون و تخم‌مرغ آب‌پز است.",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ بیشتر ویتامین A از هویج است؛ گوشت گاو و تخم‌مرغ آهن، روی و B12 می‌دهند؛ نخودفرنگی و جعفری ویتامین C و K اضافه می‌کنند؛ برنج بدون ویتامین افزوده حساب شده است."
+  }
+ },
+ "rocoto-relleno": {
+  "da": {
+   "note": "En stærk rocoto-peber, blancheret så den bliver mildere, fyldt med oksekød, løg, rosiner, oliven, æg og jordnødder og bagt med æg, mælk og ost. Kartoffelgratinen ved siden af er ikke regnet med.",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; peberen giver A- og K-vitamin (rocoto er regnet med C-vitamin fra Perus egen fødevaretabel, langt lavere end for andre chilier); kondenseret mælk og ost giver calcium; oksekødet giver jern, zink og B12."
+  },
+  "fa": {
+   "note": "فلفل تند روکوتو که چند بار آب‌پز می‌شود تا تندی‌اش کم شود، با گوشت، پیاز، کشمش، زیتون، تخم‌مرغ و بادام‌زمینی پر می‌شود و با تخم‌مرغ، شیر و پنیر در فر می‌پزد. خوراک سیب‌زمینی کنارش حساب نشده است.",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ فلفل ویتامین A و K می‌دهد (ویتامین C روکوتو از جدول مواد غذایی خود پرو آمده و خیلی کمتر از فلفل‌های دیگر است)؛ شیر تغلیظ‌شده و پنیر کلسیم می‌دهند؛ گوشت گاو آهن، روی و B12 می‌دهد."
+  }
+ },
+ "arroz-con-mariscos": {
+  "da": {
+   "note": "Mindre sikkert: de to opskrifter er meget forskellige i olie og ost. Ris kogt med blandede skaldyr, chilipasta, rød peber og ærter, ofte med parmesan.",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; muslinger og andre skaldyr giver B12, selen og zink; rød peber giver C- og A-vitamin; parmesan giver calcium; risene er regnet uberigede."
+  },
+  "fa": {
+   "note": "کمتر مطمئنیم: دو دستور پخت در مقدار روغن و پنیر خیلی با هم فرق دارند. برنجی که با غذاهای دریایی مخلوط، خمیر فلفل، فلفل دلمه‌ای قرمز و نخودفرنگی پخته می‌شود، اغلب با پنیر پارمزان.",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ صدف و دیگر غذاهای دریایی B12، سلنیوم و روی می‌دهند؛ فلفل دلمه‌ای قرمز ویتامین C و A می‌دهد؛ پارمزان کلسیم می‌دهد؛ برنج بدون ویتامین افزوده حساب شده است."
+  }
+ },
+ "sudado-de-pescado": {
+  "da": {
+   "note": "Fisk dampet i en suppe af tomat, løg, chili og koriander; tallene gælder med suppen (og kartofler i én opskrift). Risene ved siden af er ikke regnet med.",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; fisken giver protein, B12, selen og A-vitamin; tomat og chili giver C-vitamin (frisk ají amarillo er regnet med C-vitamin fra Perus egen fødevaretabel); fiskefonden giver det meste af natriummet."
+  },
+  "fa": {
+   "note": "ماهی که در آبی از گوجه، پیاز، فلفل و گشنیز بخارپز می‌شود؛ اعداد با آب خورش (و در یکی از دستورها با سیب‌زمینی) حساب شده‌اند. برنج کنارش حساب نشده است.",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ ماهی پروتئین، B12، سلنیوم و ویتامین A می‌دهد؛ گوجه و فلفل ویتامین C می‌دهند (ویتامین C فلفل تازهٔ آخی آماریو از جدول مواد غذایی خود پرو آمده است)؛ بیشتر سدیم از آب ماهی است."
+  }
+ },
+ "pollo-a-la-brasa": {
+  "da": {
+   "note": "Mindre sikkert: regnet ud fra målt amerikansk grillkylling, da der ikke fandtes peruvianske tal. Kylling marineret i sojasauce, hvidløg, spidskommen og øl og grillet på spyd; kød og skind, uden ben. Pommes frites og salat er separate fødevarer.",
+   "microNote": "Værdierne er USDA's målte grillkylling (kød og skind), ikke en opskrift; kylling giver niacin, B6, B12, selen, zink og fosfor; natriummet kommer fra krydderiet, og peruvianske marinader med sojasauce kan være saltere.."
+  },
+  "fa": {
+   "note": "کمتر مطمئنیم: از مرغ کبابی آمریکاییِ اندازه‌گیری‌شده حساب شده، چون عدد پرویی پیدا نشد. مرغی که در سس سویا، سیر، زیره و آبجو خوابانده و روی سیخ گردان کباب می‌شود؛ گوشت و پوست، بدون استخوان. سیب‌زمینی سرخ‌کرده و سالاد جدا حساب می‌شوند.",
+   "microNote": "این مقادیر از مرغ کبابیِ اندازه‌گیری‌شدهٔ USDA (گوشت و پوست) است، نه از دستور پخت؛ مرغ نیاسین، ویتامین B6، B12، سلنیوم، روی و فسفر می‌دهد؛ سدیم از چاشنی است و مرینیت پرویی با سس سویا می‌تواند شورتر باشد.."
+  }
+ }
+}

@@ -87,14 +87,26 @@ def main():
     # shop products
     p = os.path.join(D, 'off-dk.json')
     off = json.load(open(p, encoding='utf-8'))
-    rough_n = 0
+    rough_n = picked = none_n = 0
+    # 0.23.0: hand-checked picks (tools/foods/like-picks.json, made by reading each product's name, brand, OFF categories and
+    # ingredients; every batch checked a second time) for products the name matcher could only match by macros
+    pp = os.path.join(ROOT, 'tools', 'foods', 'like-picks.json')
+    picks = json.load(open(pp, encoding='utf-8')) if os.path.exists(pp) else {}
     for x in off['products']:
+        pk = picks.get(x['c'].lstrip('0'))
+        if pk == 'none' and x['k'] < 25 and (x.get('p') or 0) < 1:
+            x.pop('l', None); none_n += 1; continue     # water, zero drinks, sweetener: nothing to borrow
+        if pk and pk != 'none' and int(pk) in M.byid:
+            like = M.byid[int(pk)]['per100g']['kcal']
+            if 0.2 <= (x['k'] + 15) / (like + 15) <= 5:
+                x['l'] = int(pk); picked += 1; continue
         m, sc, rough = M.match(x['n'], x['k'], x.get('p'), x.get('cb'), x.get('f'))
         x['l'] = m['id']; rough_n += rough
     with open(p, 'w', encoding='utf-8') as fh:
         json.dump(off, fh, ensure_ascii=False, separators=(',', ':'))
     for r in report: print('%-8s %-55s -> %s%s' % (r[0], r[1][:55], 'ROUGH ' if r[3] else '', r[2][:50]))
-    print('like-map: %d foods; shop products: %d (%d by macros only)' % (len(like), len(off['products']), rough_n))
+    print('like-map: %d foods; shop products: %d (%d hand-checked picks, %d with nothing to borrow, %d by macros only)'
+          % (len(like), len(off['products']), picked, none_n, rough_n))
 
 
 if __name__ == '__main__':

@@ -57,6 +57,12 @@ def dist(a, b):
     return d
 
 
+# never a like food by macros alone (only when the name says so): infant milk for noodles, dried egg for hemp seeds...
+BAD_GROUPS = {'Breast milk and  infant formula', 'Infant food', 'Dried egg', 'Offal and other organs', 'Offal and fish eggs',
+              'Marine mammals', 'Yeast and baking powder', 'Bouillon, extracts and the like', 'Spices', 'Herbs', 'Salt',
+              'Seaweed and seaweed products', 'Whey and lactose', 'Other aquatic animal products', 'Game', 'Game birds'}
+
+
 class Matcher:
     def __init__(self, min_micros=15):
         F = json.load(open(os.path.join(ROOT, 'data', 'foods', 'foods.json'), encoding='utf-8'))['foods']
@@ -78,6 +84,7 @@ class Matcher:
         for i, ws in enumerate(self.fw):
             for w in ws: self.byword.setdefault(w, []).append(i)
         self.vocab = sorted(self.byword, key=len, reverse=True)
+        self.fallback = [i for i, f in enumerate(self.foods) if f['group'] not in BAD_GROUPS and f.get('common', True)]
 
     def ok(self, i, exclude, alcohol):
         f = self.foods[i]
@@ -106,5 +113,5 @@ class Matcher:
         if best is not None and hit.get(best, 0) >= 2.0:
             return self.foods[best], round(bs, 2), False
         # fallback: closest macros
-        i = min((j for j in range(len(self.foods)) if self.ok(j, exclude, alcohol)), key=lambda j: dist(me, self.mac[j]))
+        i = min((j for j in self.fallback if self.ok(j, exclude, alcohol)), key=lambda j: dist(me, self.mac[j]))
         return self.foods[i], -99, True
