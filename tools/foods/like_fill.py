@@ -90,15 +90,18 @@ def main():
     rough_n = picked = none_n = 0
     # 0.23.0: hand-checked picks (tools/foods/like-picks.json, made by reading each product's name, brand, OFF categories and
     # ingredients; every batch checked a second time) for products the name matcher could only match by macros
-    pp = os.path.join(ROOT, 'tools', 'foods', 'like-picks.json')
-    picks = json.load(open(pp, encoding='utf-8')) if os.path.exists(pp) else {}
+    # like-picks-sport.json: sports products by kind (written by sport_dk.py)
+    picks = {}
+    for fn in ('like-picks.json', 'like-picks-sport.json'):
+        pp = os.path.join(ROOT, 'tools', 'foods', fn)
+        if os.path.exists(pp): picks.update(json.load(open(pp, encoding='utf-8')))
     for x in off['products']:
         pk = picks.get(x['c'].lstrip('0'))
         if pk == 'none' and x['k'] < 25 and (x.get('p') or 0) < 1:
             x.pop('l', None); none_n += 1; continue     # water, zero drinks, sweetener: nothing to borrow
         if pk and pk != 'none' and int(pk) in M.byid:
-            like = M.byid[int(pk)]['per100g']['kcal']
-            if 0.2 <= (x['k'] + 15) / (like + 15) <= 5:
+            lk = M.byid[int(pk)]['per100g']['kcal']
+            if 0.2 <= (x['k'] + 15) / (lk + 15) <= 5:
                 x['l'] = int(pk); picked += 1; continue
         m, sc, rough = M.match(x['n'], x['k'], x.get('p'), x.get('cb'), x.get('f'))
         x['l'] = m['id']; rough_n += rough

@@ -238,7 +238,7 @@ export function loadShop() {
       const n = { kcal: p.k, protein: p.p, carbs: p.cb, fat: p.f };
       if (p.su != null) n.sugar = p.su; if (p.sf != null) n.satFat = p.sf; if (p.fi != null) n.fibre = p.fi; if (p.sa != null) n.salt = p.sa;
       if (p.v) Object.assign(n, p.v); // 0.23.0: vitamins & minerals printed on the label (fortified drinks, cereals, plant milks)
-      const extra = [p.b, ...(p.st || [])].filter(Boolean).join(' ');
+      const extra = [p.b, ...(p.st || []), p.w].filter(Boolean).join(' '); // w: extra search words (0.23.0 sports products: "proteinbar")
       return { key: 'o:' + p.c, en: p.n, da: p.n, brand: p.b || '', stores: p.st || [], group: 'Shop product', common: true, shop: true, barcode: p.c,
         pack: p.pq || 0, portion: p.sq && p.sq < 400 ? { da: '1 portion', en: '1 serving', g: p.sq } : null /* 500 g crème fraîche is a pack, not a serving */, n, kw: extra, s: (p.n + ' | ' + extra).toLowerCase(), like: p.l };
     });

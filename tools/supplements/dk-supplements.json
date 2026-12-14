@@ -1,0 +1,4741 @@
+{
+ "source": "Labels and barcodes read from Danish shop product pages (med24.dk, matas.dk, webapoteket.dk, apopro.dk) and Open Food Facts product pages, 14 Dec 2026. Nutrient amounts are per ONE tick (see \"dose\"). EU reference amounts (NRV, Regulation 1169/2011 Annex XIII) for the extra lines.",
+ "checked": "14 Dec 2026",
+ "units": {
+  "n": "vitA µg, vitD µg, vitE mg, vitK µg, vitC mg, vitB1 mg, vitB2 mg, niacin mg, vitB6 mg, folate µg, vitB12 µg, calcium/magnesium/iron/zinc/potassium/phosphorus mg, selenium µg, iodine µg",
+  "extra": "[label, amount, unit, EU NRV or 0]"
+ },
+ "products": [
+  {
+   "key": "livol-multivitamin-voksen",
+   "name": "Livol Multivitamin Voksen",
+   "brand": "Livol",
+   "short": "Livol Voksen",
+   "kind": "multi",
+   "item": "Multivitamin",
+   "icon": "vitamins",
+   "dose": "1 tablet",
+   "goal": 1,
+   "n": {
+    "vitA": 800,
+    "vitD": 20,
+    "vitE": 12,
+    "vitC": 80,
+    "vitB1": 1.65,
+    "vitB2": 1.4,
+    "niacin": 24,
+    "vitB6": 2.1,
+    "folate": 400,
+    "vitB12": 2.5,
+    "calcium": 120,
+    "magnesium": 56.25,
+    "iron": 14,
+    "zinc": 8,
+    "selenium": 55,
+    "iodine": 150
+   },
+   "extra": [
+    [
+     "Biotin",
+     50,
+     "µg",
+     50
+    ],
+    [
+     "Pantothenic acid (B5)",
+     9,
+     "mg",
+     6
+    ],
+    [
+     "Copper",
+     0.4,
+     "mg",
+     1
+    ],
+    [
+     "Manganese",
+     2,
+     "mg",
+     2
+    ],
+    [
+     "Chromium",
+     40,
+     "µg",
+     40
+    ],
+    [
+     "Molybdenum",
+     50,
+     "µg",
+     50
+    ]
+   ],
+   "barcodes": [
+    "5702071500179",
+    "5702071500667"
+   ],
+   "barcode_sources": [
+    "https://www.med24.dk/kosttilskud/vitaminer/multivitaminer/livol-multivitamin-voksen-150-tabl",
+    "https://world.openfoodfacts.org/product/5702071500667"
+   ],
+   "pack": "150 tablets",
+   "sources": [
+    "https://www.med24.dk/kosttilskud/vitaminer/multivitaminer/livol-multivitamin-voksen-150-tabl"
+   ],
+   "evidence": "med24.dk product page, nutrient table ('Daglig dosis / Mængde / Enhed / RI') + 'Dosering og anvendelse'; EAN = gtin13 in the page's product data; read 14 Dec 2026.",
+   "notes": "5702071500667 is the 165-tablet pack listed on Open Food Facts (brand Livol, \"Multivitamin Voksen\", 165 tabletter); its label may be an older version. Adults and children over 11."
+  },
+  {
+   "key": "livol-multivitamin-50-plus",
+   "name": "Livol Multivitamin 50+",
+   "brand": "Livol",
+   "short": "Livol 50+",
+   "kind": "multi",
+   "item": "Multivitamin",
+   "icon": "vitamins",
+   "dose": "2 tablets",
+   "goal": 1,
+   "n": {
+    "vitA": 600,
+    "vitD": 25,
+    "vitE": 10,
+    "vitC": 75,
+    "vitB1": 1.3,
+    "vitB2": 1.5,
+    "niacin": 17,
+    "vitB6": 1.6,
+    "folate": 300,
+    "vitB12": 2,
+    "calcium": 400,
+    "magnesium": 67.5,
+    "iron": 9,
+    "zinc": 9,
+    "selenium": 50,
+    "iodine": 150
+   },
+   "extra": [
+    [
+     "Biotin",
+     50,
+     "µg",
+     50
+    ],
+    [
+     "Pantothenic acid (B5)",
+     6,
+     "mg",
+     6
+    ],
+    [
+     "Copper",
+     0.9,
+     "mg",
+     1
+    ],
+    [
+     "Manganese",
+     2,
+     "mg",
+     2
+    ],
+    [
+     "Chromium",
+     40,
+     "µg",
+     40
+    ],
+    [
+     "Molybdenum",
+     50,
+     "µg",
+     50
+    ]
+   ],
+   "barcodes": [
+    "5702071500155"
+   ],
+   "barcode_sources": [
+    "https://www.med24.dk/kosttilskud/vitaminer/multivitaminer/livol-multivitamin-50-plus-150-tabl"
+   ],
+   "pack": "150 tablets",
+   "sources": [
+    "https://www.med24.dk/kosttilskud/vitaminer/multivitaminer/livol-multivitamin-50-plus-150-tabl"
+   ],
+   "evidence": "med24.dk product page, nutrient table ('Daglig dosis / Mængde / Enhed / RI') + 'Dosering og anvendelse'; EAN = gtin13 in the page's product data; read 14 Dec 2026.",
+   "notes": "Label: 2 tablets a day with a meal, adults over 50; the table is per 2 tablets."
+  },
+  {
+   "key": "livol-multivitamin-basis",
+   "name": "Livol Multivitamin Basis",
+   "brand": "Livol",
+   "short": "Livol Basis",
+   "kind": "multi",
+   "item": "Multivitamin",
+   "icon": "vitamins",
+   "dose": "1 tablet",
+   "goal": 1,
+   "n": {
+    "vitA": 800,
+    "vitD": 20,
+    "vitE": 12,
+    "vitC": 80,
+    "vitB1": 1.1,
+    "vitB2": 1.4,
+    "niacin": 16,
+    "vitB6": 1.4,
+    "folate": 200,
+    "vitB12": 2.5,
+    "magnesium": 85,
+    "iron": 14,
+    "zinc": 8,
+    "selenium": 55,
+    "iodine": 150
+   },
+   "extra": [
+    [
+     "Pantothenic acid (B5)",
+     6,
+     "mg",
+     6
+    ],
+    [
+     "Copper",
+     0.4,
+     "mg",
+     1
+    ],
+    [
+     "Manganese",
+     2,
+     "mg",
+     2
+    ],
+    [
+     "Chromium",
+     40,
+     "µg",
+     40
+    ],
+    [
+     "Molybdenum",
+     50,
+     "µg",
+     50
+    ]
+   ],
+   "barcodes": [
+    "5702071500209"
+   ],
+   "barcode_sources": [
+    "https://www.med24.dk/kosttilskud/vitaminer/multivitaminer/livol-multivitamin-basis-230-tabl"
+   ],
+   "pack": "230 tablets",
+   "sources": [
+    "https://www.med24.dk/kosttilskud/vitaminer/multivitaminer/livol-multivitamin-basis-230-tabl"
+   ],
+   "evidence": "med24.dk product page, nutrient table ('Daglig dosis / Mængde / Enhed / RI') + 'Dosering og anvendelse'; EAN = gtin13 in the page's product data; read 14 Dec 2026.",
+   "notes": ""
+  },
+  {
+   "key": "livol-multivitamin-gravid",
+   "name": "Livol Multivitamin Gravid",
+   "brand": "Livol",
+   "short": "Livol Gravid",
+   "kind": "multi",
+   "item": "Multivitamin",
+   "icon": "vitamins",
+   "dose": "2 tablets",
+   "goal": 1,
+   "n": {
+    "vitA": 400,
+    "vitD": 10,
+    "vitE": 10,
+    "vitC": 85,
+    "vitB1": 1.5,
+    "vitB2": 1.6,
+    "niacin": 17,
+    "vitB6": 1.5,
+    "folate": 400,
+    "vitB12": 2,
+    "calcium": 400,
+    "magnesium": 90,
+    "iron": 27,
+    "zinc": 8,
+    "selenium": 55,
+    "iodine": 175
+   },
+   "extra": [
+    [
+     "Biotin",
+     50,
+     "µg",
+     50
+    ],
+    [
+     "Pantothenic acid (B5)",
+     6,
+     "mg",
+     6
+    ],
+    [
+     "Copper",
+     0.4,
+     "mg",
+     1
+    ],
+    [
+     "Manganese",
+     2,
+     "mg",
+     2
+    ],
+    [
+     "Chromium",
+     40,
+     "µg",
+     40
+    ],
+    [
+     "Molybdenum",
+     50,
+     "µg",
+     50
+    ]
+   ],
+   "barcodes": [
+    "5702071386087"
+   ],
+   "barcode_sources": [
+    "https://www.med24.dk/kosttilskud/vitaminer/multivitaminer/livol-multivitamin-gravid-150-tabl"
+   ],
+   "pack": "150 tablets",
+   "sources": [
+    "https://www.med24.dk/kosttilskud/vitaminer/multivitaminer/livol-multivitamin-gravid-150-tabl"
+   ],
+   "evidence": "med24.dk product page, nutrient table ('Daglig dosis / Mængde / Enhed / RI') + 'Dosering og anvendelse'; EAN = gtin13 in the page's product data; read 14 Dec 2026. The table row printed 'Vitamin B 1,5 mg 107 %' is read as vitamin B6 (107 % of the 1.4 mg RI).",
+   "notes": "Pregnancy multivitamin; label: 2 tablets a day; table per 2 tablets."
+  },
+  {
+   "key": "livol-multivitamin-boern-jordbaer",
+   "name": "Livol Multivitamin Børn Jordbær",
+   "brand": "Livol",
+   "short": "Livol Børn",
+   "kind": "multi",
+   "item": "Multivitamin",
+   "icon": "vitamins",
+   "dose": "1 chewable tablet",
+   "goal": 1,
+   "n": {
+    "vitA": 365,
+    "vitD": 10,
+    "vitE": 5,
+    "vitC": 40,
+    "vitB1": 0.7,
+    "vitB2": 0.8,
+    "niacin": 9,
+    "vitB6": 0.8,
+    "folate": 75,
+    "vitB12": 1,
+    "magnesium": 56.3,
+    "iron": 2.1,
+    "zinc": 2,
+    "selenium": 20
+   },
+   "extra": [
+    [
+     "Pantothenic acid (B5)",
+     2,
+     "mg",
+     6
+    ],
+    [
+     "Molybdenum",
+     17,
+     "µg",
+     50
+    ]
+   ],
+   "barcodes": [
+    "5702071500247"
+   ],
+   "barcode_sources": [
+    "https://www.med24.dk/kosttilskud/anvendelsesomraader/boern-3-10-aar/livol-multivitamin-boern-jordbaer-150-tyggetabl"
+   ],
+   "pack": "150 chewable tablets",
+   "sources": [
+    "https://www.med24.dk/kosttilskud/anvendelsesomraader/boern-3-10-aar/livol-multivitamin-boern-jordbaer-150-tyggetabl"
+   ],
+   "evidence": "med24.dk product page, nutrient table ('Daglig dosis / Mængde / Enhed / RI') + 'Dosering og anvendelse'; EAN = gtin13 in the page's product data; read 14 Dec 2026.",
+   "notes": "For children 3-10 years (1 a day)."
+  },
+  {
+   "key": "multi-tabs-man",
+   "name": "Multi-tabs Man",
+   "brand": "Multi-tabs",
+   "short": "Multi-tabs Man",
+   "kind": "multi",
+   "item": "Multivitamin",
+   "icon": "vitamins",
+   "dose": "1 tablet",
+   "goal": 1,
+   "n": {
+    "vitA": 800,
+    "vitD": 10,
+    "vitE": 24,
+    "vitK": 30,
+    "vitC": 80,
+    "vitB1": 1.8,
+    "vitB2": 2.1,
+    "niacin": 20,
+    "vitB6": 2.1,
+    "folate": 200,
+    "vitB12": 3,
+    "calcium": 200,
+    "phosphorus": 105,
+    "magnesium": 120,
+    "iron": 3.75,
+    "zinc": 5,
+    "selenium": 30,
+    "iodine": 100
+   },
+   "extra": [
+    [
+     "Biotin",
+     62.5,
+     "µg",
+     50
+    ],
+    [
+     "Pantothenic acid (B5)",
+     7.5,
+     "mg",
+     6
+    ],
+    [
+     "Copper",
+     0.5,
+     "mg",
+     1
+    ],
+    [
+     "Chromium",
+     40,
+     "µg",
+     40
+    ],
+    [
+     "Molybdenum",
+     50,
+     "µg",
+     50
+    ]
+   ],
+   "barcodes": [
+    "5054563127921"
+   ],
+   "barcode_sources": [
+    "https://www.med24.dk/kosttilskud/vitaminer/multivitaminer/-multitabs-centrum-man-60-tabl",
+    "https://www.webapoteket.dk/multi-tabs-man-60-stk"
+   ],
+   "pack": "60 tablets",
+   "sources": [
+    "https://www.med24.dk/kosttilskud/vitaminer/multivitaminer/-multitabs-centrum-man-60-tabl"
+   ],
+   "evidence": "med24.dk product page, nutrient table ('Daglig dosis / Mængde / Enhed / RI') + 'Dosering og anvendelse'; EAN = gtin13 in the page's product data; read 14 Dec 2026.",
+   "notes": "Adults and children from 11. med24 lists it as \"MultiTabs Centrum Man\" (the range is now made by Centrum/Haleon)."
+  },
+  {
+   "key": "multi-tabs-woman",
+   "name": "Multi-tabs Woman",
+   "brand": "Multi-tabs",
+   "short": "Multi-tabs Woman",
+   "kind": "multi",
+   "item": "Multivitamin",
+   "icon": "vitamins",
+   "dose": "1 tablet",
+   "goal": 1,
+   "n": {
+    "vitA": 667,
+    "vitD": 10,
+    "vitE": 16,
+    "vitK": 24.5,
+    "vitC": 80,
+    "vitB1": 1.32,
+    "vitB2": 2.1,
+    "niacin": 16,
+    "vitB6": 2.1,
+    "folate": 300,
+    "vitB12": 3,
+    "calcium": 320,
+    "phosphorus": 105,
+    "magnesium": 100,
+    "iron": 10,
+    "zinc": 5,
+    "selenium": 30,
+    "iodine": 100
+   },
+   "extra": [
+    [
+     "Biotin",
+     62.5,
+     "µg",
+     50
+    ],
+    [
+     "Pantothenic acid (B5)",
+     7.5,
+     "mg",
+     6
+    ],
+    [
+     "Copper",
+     0.5,
+     "mg",
+     1
+    ],
+    [
+     "Chromium",
+     40,
+     "µg",
+     40
+    ],
+    [
+     "Molybdenum",
+     50,
+     "µg",
+     50
+    ]
+   ],
+   "barcodes": [
+    "5054563127846"
+   ],
+   "barcode_sources": [
+    "https://www.med24.dk/kosttilskud/vitaminer/multivitaminer/-multitabs-centrum-woman-60-tabl"
+   ],
+   "pack": "60 tablets",
+   "sources": [
+    "https://www.med24.dk/kosttilskud/vitaminer/multivitaminer/-multitabs-centrum-woman-60-tabl"
+   ],
+   "evidence": "med24.dk product page, nutrient table ('Daglig dosis / Mængde / Enhed / RI') + 'Dosering og anvendelse'; EAN = gtin13 in the page's product data; read 14 Dec 2026.",
+   "notes": "Adults and children from 11."
+  },
+  {
+   "key": "multi-tabs-man-50-plus",
+   "name": "Multi-tabs Man 50+",
+   "brand": "Multi-tabs",
+   "short": "Multi-tabs Man 50+",
+   "kind": "multi",
+   "item": "Multivitamin",
+   "icon": "vitamins",
+   "dose": "1 tablet",
+   "goal": 1,
+   "n": {
+    "vitA": 800,
+    "vitD": 15,
+    "vitE": 24,
+    "vitK": 30,
+    "vitC": 80,
+    "vitB1": 1.65,
+    "vitB2": 2.1,
+    "niacin": 24,
+    "vitB6": 2.1,
+    "folate": 300,
+    "vitB12": 7.5,
+    "calcium": 200,
+    "phosphorus": 105,
+    "magnesium": 135,
+    "iron": 2.1,
+    "zinc": 5,
+    "selenium": 45,
+    "iodine": 100
+   },
+   "extra": [
+    [
+     "Biotin",
+     75,
+     "µg",
+     50
+    ],
+    [
+     "Pantothenic acid (B5)",
+     9,
+     "mg",
+     6
+    ],
+    [
+     "Copper",
+     0.5,
+     "mg",
+     1
+    ],
+    [
+     "Chromium",
+     40,
+     "µg",
+     40
+    ],
+    [
+     "Molybdenum",
+     50,
+     "µg",
+     50
+    ]
+   ],
+   "barcodes": [
+    "5054563127884"
+   ],
+   "barcode_sources": [
+    "https://www.med24.dk/kosttilskud/vitaminer/multivitaminer/-multitabs-centrum-man-50-plus-60-tabl"
+   ],
+   "pack": "60 tablets",
+   "sources": [
+    "https://www.med24.dk/kosttilskud/vitaminer/multivitaminer/-multitabs-centrum-man-50-plus-60-tabl"
+   ],
+   "evidence": "med24.dk product page, nutrient table ('Daglig dosis / Mængde / Enhed / RI') + 'Dosering og anvendelse'; EAN = gtin13 in the page's product data; read 14 Dec 2026.",
+   "notes": "Adults over 50."
+  },
+  {
+   "key": "multi-tabs-woman-50-plus",
+   "name": "Multi-tabs Woman 50+",
+   "brand": "Multi-tabs",
+   "short": "Multi-tabs W 50+",
+   "kind": "multi",
+   "item": "Multivitamin",
+   "icon": "vitamins",
+   "dose": "1 tablet",
+   "goal": 1,
+   "n": {
+    "vitA": 800,
+    "vitD": 15,
+    "vitE": 16,
+    "vitK": 30,
+    "vitC": 80,
+    "vitB1": 1.5,
+    "vitB2": 1.8,
+    "niacin": 20,
+    "vitB6": 2.1,
+    "folate": 300,
+    "vitB12": 7.5,
+    "calcium": 340,
+    "phosphorus": 105,
+    "magnesium": 107,
+    "iron": 4.2,
+    "zinc": 5,
+    "selenium": 30,
+    "iodine": 100
+   },
+   "extra": [
+    [
+     "Biotin",
+     75,
+     "µg",
+     50
+    ],
+    [
+     "Pantothenic acid (B5)",
+     9,
+     "mg",
+     6
+    ],
+    [
+     "Copper",
+     0.5,
+     "mg",
+     1
+    ],
+    [
+     "Chromium",
+     40,
+     "µg",
+     40
+    ],
+    [
+     "Molybdenum",
+     50,
+     "µg",
+     50
+    ]
+   ],
+   "barcodes": [
+    "5054563127808"
+   ],
+   "barcode_sources": [
+    "https://www.med24.dk/kosttilskud/vitaminer/multivitaminer/-multitabs-centrum-by-centrum-woman-50-plus-60-tabl"
+   ],
+   "pack": "60 tablets",
+   "sources": [
+    "https://www.med24.dk/kosttilskud/vitaminer/multivitaminer/-multitabs-centrum-by-centrum-woman-50-plus-60-tabl"
+   ],
+   "evidence": "med24.dk product page, nutrient table ('Daglig dosis / Mængde / Enhed / RI') + 'Dosering og anvendelse'; EAN = gtin13 in the page's product data; read 14 Dec 2026.",
+   "notes": "Women 50 and over."
+  },
+  {
+   "key": "multi-tabs-50-plus",
+   "name": "Multi-tabs 50+",
+   "brand": "Multi-tabs",
+   "short": "Multi-tabs 50+",
+   "kind": "multi",
+   "item": "Multivitamin",
+   "icon": "vitamins",
+   "dose": "1 tablet",
+   "goal": 1,
+   "n": {
+    "vitA": 800,
+    "vitD": 10,
+    "vitE": 9,
+    "vitC": 75,
+    "vitB1": 0.94,
+    "vitB2": 1.4,
+    "niacin": 15.5,
+    "vitB6": 1.15,
+    "folate": 300,
+    "vitB12": 2,
+    "calcium": 250,
+    "iron": 9,
+    "zinc": 8,
+    "selenium": 45,
+    "iodine": 150
+   },
+   "extra": [
+    [
+     "Biotin",
+     50,
+     "µg",
+     50
+    ],
+    [
+     "Pantothenic acid (B5)",
+     6,
+     "mg",
+     6
+    ],
+    [
+     "Copper",
+     0.9,
+     "mg",
+     1
+    ],
+    [
+     "Manganese",
+     1.8,
+     "mg",
+     2
+    ],
+    [
+     "Chromium",
+     40,
+     "µg",
+     40
+    ]
+   ],
+   "barcodes": [
+    "5054563127723"
+   ],
+   "barcode_sources": [
+    "https://www.med24.dk/kosttilskud/vitaminer/multivitaminer/-multitabs-centrum-50-plus-100-tabl"
+   ],
+   "pack": "100 tablets",
+   "sources": [
+    "https://www.med24.dk/kosttilskud/vitaminer/multivitaminer/-multitabs-centrum-50-plus-100-tabl"
+   ],
+   "evidence": "med24.dk product page, nutrient table ('Daglig dosis / Mængde / Enhed / RI') + 'Dosering og anvendelse'; EAN = gtin13 in the page's product data; read 14 Dec 2026.",
+   "notes": "Adults over 50. Copper is printed as 900 µg (= 0.9 mg)."
+  },
+  {
+   "key": "multi-tabs-kids-tutti-frutti",
+   "name": "Multi-tabs Kids Tutti Frutti",
+   "brand": "Multi-tabs",
+   "short": "Multi-tabs Kids",
+   "kind": "multi",
+   "item": "Multivitamin",
+   "icon": "vitamins",
+   "dose": "1 chewable tablet",
+   "goal": 1,
+   "n": {
+    "vitA": 150,
+    "vitD": 10,
+    "vitE": 5,
+    "vitK": 30,
+    "vitC": 40,
+    "vitB1": 0.55,
+    "vitB2": 0.8,
+    "niacin": 9,
+    "vitB6": 0.66,
+    "folate": 80,
+    "vitB12": 1,
+    "iron": 4,
+    "zinc": 1.5,
+    "selenium": 25
+   },
+   "extra": [
+    [
+     "Pantothenic acid (B5)",
+     2,
+     "mg",
+     6
+    ]
+   ],
+   "barcodes": [
+    "5054563126115"
+   ],
+   "barcode_sources": [
+    "https://www.med24.dk/kosttilskud/vitaminer/multivitaminer/-multitabs-centrum-kids-tutti-frutti-90-tyggetabl"
+   ],
+   "pack": "90 chewable tablets",
+   "sources": [
+    "https://www.med24.dk/kosttilskud/vitaminer/multivitaminer/-multitabs-centrum-kids-tutti-frutti-90-tyggetabl"
+   ],
+   "evidence": "med24.dk product page, nutrient table ('Daglig dosis / Mængde / Enhed / RI') + 'Dosering og anvendelse'; EAN = gtin13 in the page's product data; read 14 Dec 2026.",
+   "notes": "Children from 3 years, 1 chewable tablet a day."
+  },
+  {
+   "key": "multi-tabs-family",
+   "name": "Multi-tabs Family",
+   "brand": "Multi-tabs",
+   "short": "Multi-tabs Family",
+   "kind": "multi",
+   "item": "Multivitamin",
+   "icon": "vitamins",
+   "dose": "1 tablet",
+   "goal": 1,
+   "n": {
+    "vitA": 400,
+    "vitD": 5,
+    "vitE": 15,
+    "vitK": 75,
+    "vitC": 80,
+    "vitB1": 0.87,
+    "vitB2": 1.4,
+    "niacin": 16,
+    "vitB6": 1.15,
+    "folate": 200,
+    "vitB12": 2.5,
+    "magnesium": 75,
+    "iron": 10,
+    "zinc": 10,
+    "selenium": 55,
+    "iodine": 150
+   },
+   "extra": [
+    [
+     "Biotin",
+     50,
+     "µg",
+     50
+    ],
+    [
+     "Pantothenic acid (B5)",
+     6,
+     "mg",
+     6
+    ],
+    [
+     "Copper",
+     1,
+     "mg",
+     1
+    ],
+    [
+     "Manganese",
+     2,
+     "mg",
+     2
+    ],
+    [
+     "Chromium",
+     40,
+     "µg",
+     40
+    ]
+   ],
+   "barcodes": [
+    "5054563124746"
+   ],
+   "barcode_sources": [
+    "https://www.matas.dk/multi-tabs-family-190-tabl"
+   ],
+   "pack": "190 tablets",
+   "sources": [
+    "https://www.matas.dk/multi-tabs-family-190-tabl"
+   ],
+   "evidence": "matas.dk product page: nutrient table 'Indhold pr. daglig dosis' (or the 'Om produktet' label text) + 'Dosis'; EAN from 'Specifikationer' (EAN row); read 14 Dec 2026.",
+   "notes": "Adults and teenagers over 11."
+  },
+  {
+   "key": "multi-tabs-pregnant",
+   "name": "Multi-tabs Pregnant Multivitamin",
+   "brand": "Multi-tabs",
+   "short": "Multi-tabs Gravid",
+   "kind": "multi",
+   "item": "Multivitamin",
+   "icon": "vitamins",
+   "dose": "1 tablet",
+   "goal": 1,
+   "n": {
+    "vitD": 10,
+    "vitE": 10,
+    "vitK": 70,
+    "vitC": 85,
+    "vitB1": 1.5,
+    "vitB2": 1.6,
+    "niacin": 17,
+    "vitB6": 1.4,
+    "folate": 400,
+    "vitB12": 2,
+    "magnesium": 90,
+    "iron": 15,
+    "zinc": 8,
+    "selenium": 60,
+    "iodine": 75
+   },
+   "extra": [
+    [
+     "Pantothenic acid (B5)",
+     6,
+     "mg",
+     6
+    ],
+    [
+     "Copper",
+     0.4,
+     "mg",
+     1
+    ],
+    [
+     "Manganese",
+     1.8,
+     "mg",
+     2
+    ],
+    [
+     "Chromium",
+     25,
+     "µg",
+     40
+    ]
+   ],
+   "barcodes": [
+    "5054563159755"
+   ],
+   "barcode_sources": [
+    "https://www.matas.dk/multi-tabs-pregnant-multivitamin-120-tabl"
+   ],
+   "pack": "120 tablets",
+   "sources": [
+    "https://www.matas.dk/multi-tabs-pregnant-multivitamin-120-tabl"
+   ],
+   "evidence": "matas.dk product page: nutrient table 'Indhold pr. daglig dosis' (or the 'Om produktet' label text) + 'Dosis'; EAN from 'Specifikationer' (EAN row); read 14 Dec 2026.",
+   "notes": "For pregnancy / planning pregnancy; no vitamin A on the label."
+  },
+  {
+   "key": "multi-tabs-vitamin-d-boost",
+   "name": "Multi-tabs Vitamin D Boost Multivitamin",
+   "brand": "Multi-tabs",
+   "short": "Multi-tabs D Boost",
+   "kind": "multi",
+   "item": "Multivitamin",
+   "icon": "vitamins",
+   "dose": "1 tablet",
+   "goal": 1,
+   "n": {
+    "vitA": 800,
+    "vitD": 30,
+    "vitE": 24,
+    "vitK": 30,
+    "vitC": 80,
+    "vitB1": 1.7,
+    "vitB2": 2.1,
+    "niacin": 24,
+    "vitB6": 2.1,
+    "folate": 300,
+    "vitB12": 7.5,
+    "calcium": 200,
+    "phosphorus": 105,
+    "magnesium": 135,
+    "iron": 2.1,
+    "zinc": 5,
+    "selenium": 45,
+    "iodine": 100
+   },
+   "extra": [
+    [
+     "Biotin",
+     75,
+     "µg",
+     50
+    ],
+    [
+     "Pantothenic acid (B5)",
+     9,
+     "mg",
+     6
+    ],
+    [
+     "Copper",
+     0.5,
+     "mg",
+     1
+    ],
+    [
+     "Chromium",
+     40,
+     "µg",
+     40
+    ],
+    [
+     "Molybdenum",
+     50,
+     "µg",
+     50
+    ]
+   ],
+   "barcodes": [
+    "5054563279484"
+   ],
+   "barcode_sources": [
+    "https://www.matas.dk/multi-tabs-vitamin-d-boost-multivitamin-60-stk"
+   ],
+   "pack": "60 tablets",
+   "sources": [
+    "https://www.matas.dk/multi-tabs-vitamin-d-boost-multivitamin-60-stk"
+   ],
+   "evidence": "matas.dk product page: nutrient table 'Indhold pr. daglig dosis' (or the 'Om produktet' label text) + 'Dosis'; EAN from 'Specifikationer' (EAN row); read 14 Dec 2026.",
+   "notes": ""
+  },
+  {
+   "key": "multi-tabs-kids-gummies",
+   "name": "Multi-tabs Kids Gummies Multivitamin",
+   "brand": "Multi-tabs",
+   "short": "Multi-tabs Gummies",
+   "kind": "multi",
+   "item": "Multivitamin",
+   "icon": "vitamins",
+   "dose": "1 gummy",
+   "goal": 1,
+   "n": {
+    "vitA": 330,
+    "vitD": 5,
+    "vitE": 5,
+    "vitC": 40,
+    "niacin": 8,
+    "vitB6": 0.8,
+    "vitB12": 1,
+    "zinc": 2.8,
+    "iodine": 50
+   },
+   "extra": [
+    [
+     "Biotin",
+     12,
+     "µg",
+     50
+    ]
+   ],
+   "barcodes": [
+    "5054563191984"
+   ],
+   "barcode_sources": [
+    "https://www.matas.dk/multi-tabs-kids-multivitamin-gummies-60-stk"
+   ],
+   "pack": "60 gummies",
+   "sources": [
+    "https://www.matas.dk/multi-tabs-kids-multivitamin-gummies-60-stk"
+   ],
+   "evidence": "matas.dk product page: nutrient table 'Indhold pr. daglig dosis' (or the 'Om produktet' label text) + 'Dosis'; EAN from 'Specifikationer' (EAN row); read 14 Dec 2026.",
+   "notes": "Children from 4 years, 1 gummy a day."
+  },
+  {
+   "key": "multi-tabs-immuno",
+   "name": "Multi-tabs Immuno",
+   "brand": "Multi-tabs",
+   "short": "Multi-tabs Immuno",
+   "kind": "multi",
+   "item": "Multivitamin",
+   "icon": "vitamins",
+   "dose": "1 tablet",
+   "goal": 1,
+   "n": {
+    "vitA": 400,
+    "vitD": 10,
+    "vitE": 12,
+    "vitC": 80,
+    "vitB1": 0.87,
+    "vitB2": 1.4,
+    "niacin": 16,
+    "vitB6": 1.15,
+    "folate": 200,
+    "vitB12": 3.75,
+    "iron": 2.33,
+    "zinc": 10,
+    "selenium": 50,
+    "iodine": 150
+   },
+   "extra": [
+    [
+     "Pantothenic acid (B5)",
+     6,
+     "mg",
+     6
+    ],
+    [
+     "Biotin",
+     50,
+     "µg",
+     50
+    ],
+    [
+     "Copper",
+     0.7,
+     "mg",
+     1
+    ],
+    [
+     "Manganese",
+     2,
+     "mg",
+     2
+    ],
+    [
+     "Chromium",
+     40,
+     "µg",
+     40
+    ],
+    [
+     "Lactobacillus rhamnosus GG",
+     1,
+     "billion CFU",
+     0
+    ]
+   ],
+   "barcodes": [
+    "5054563126153"
+   ],
+   "barcode_sources": [
+    "https://www.webapoteket.dk/multi-tabs-immuno-60-stk"
+   ],
+   "pack": "60 tablets",
+   "sources": [
+    "https://www.webapoteket.dk/multi-tabs-immuno-60-stk"
+   ],
+   "evidence": "webapoteket.dk product page: 'Indhold' table (Mængde pr. dagsdosis / % af RI) + dosage text; EAN = gtin13 in the page's product data; read 14 Dec 2026. The page's % RI column is blank ('-').",
+   "notes": "Multivitamin with lactic acid bacteria (LGG, 1 billion CFU). Adults and children over 11."
+  },
+  {
+   "key": "centrum-50-plus",
+   "name": "Centrum 50+",
+   "brand": "Centrum",
+   "short": "Centrum 50+",
+   "kind": "multi",
+   "item": "Multivitamin",
+   "icon": "vitamins",
+   "dose": "1 tablet",
+   "goal": 1,
+   "n": {
+    "vitA": 800,
+    "vitD": 5,
+    "vitE": 18,
+    "vitK": 30,
+    "vitC": 120,
+    "vitB1": 1.7,
+    "vitB2": 2.1,
+    "niacin": 24,
+    "vitB6": 2.1,
+    "folate": 300,
+    "vitB12": 3,
+    "calcium": 162,
+    "phosphorus": 125,
+    "magnesium": 100,
+    "iron": 2.1,
+    "zinc": 5,
+    "selenium": 30,
+    "iodine": 100
+   },
+   "extra": [
+    [
+     "Biotin",
+     75,
+     "µg",
+     50
+    ],
+    [
+     "Pantothenic acid (B5)",
+     9,
+     "mg",
+     6
+    ],
+    [
+     "Copper",
+     0.5,
+     "mg",
+     1
+    ],
+    [
+     "Manganese",
+     2,
+     "mg",
+     2
+    ],
+    [
+     "Chromium",
+     40,
+     "µg",
+     40
+    ],
+    [
+     "Molybdenum",
+     50,
+     "µg",
+     50
+    ]
+   ],
+   "barcodes": [
+    "5054563312327"
+   ],
+   "barcode_sources": [
+    "https://www.matas.dk/centrum-50-tabletter-100-stk"
+   ],
+   "pack": "100 tablets",
+   "sources": [
+    "https://www.matas.dk/centrum-50-tabletter-100-stk"
+   ],
+   "evidence": "matas.dk product page: nutrient table 'Indhold pr. daglig dosis' (or the 'Om produktet' label text) + 'Dosis'; EAN from 'Specifikationer' (EAN row); read 14 Dec 2026.",
+   "notes": "Different recipe and barcode from \"Multi-tabs 50+\" (multi-tabs-50-plus)."
+  },
+  {
+   "key": "centrum-men-50-plus",
+   "name": "Centrum Men 50+",
+   "brand": "Centrum",
+   "short": "Centrum Men 50+",
+   "kind": "multi",
+   "item": "Multivitamin",
+   "icon": "vitamins",
+   "dose": "1 tablet",
+   "goal": 1,
+   "n": {
+    "vitA": 800,
+    "vitD": 15,
+    "vitE": 24,
+    "vitK": 30,
+    "vitC": 80,
+    "vitB1": 1.7,
+    "vitB2": 2.1,
+    "niacin": 24,
+    "vitB6": 2.1,
+    "folate": 300,
+    "vitB12": 7.5,
+    "calcium": 200,
+    "phosphorus": 105,
+    "magnesium": 135,
+    "iron": 2.1,
+    "zinc": 5,
+    "selenium": 45,
+    "iodine": 100
+   },
+   "extra": [
+    [
+     "Biotin",
+     75,
+     "µg",
+     50
+    ],
+    [
+     "Pantothenic acid (B5)",
+     9,
+     "mg",
+     6
+    ],
+    [
+     "Copper",
+     0.5,
+     "mg",
+     1
+    ],
+    [
+     "Chromium",
+     40,
+     "µg",
+     40
+    ],
+    [
+     "Molybdenum",
+     50,
+     "µg",
+     50
+    ]
+   ],
+   "barcodes": [
+    "5054563312648"
+   ],
+   "barcode_sources": [
+    "https://www.matas.dk/centrum-men-tabletter-60-stk_10366559"
+   ],
+   "pack": "60 tablets",
+   "sources": [
+    "https://www.matas.dk/centrum-men-tabletter-60-stk_10366559"
+   ],
+   "evidence": "matas.dk product page: nutrient table 'Indhold pr. daglig dosis' (or the 'Om produktet' label text) + 'Dosis'; EAN from 'Specifikationer' (EAN row); read 14 Dec 2026.",
+   "notes": "Matas URL says \"Centrum Men tabletter 60 stk\"; the product text says \"Centrum Men 50+\". Almost the same recipe as Multi-tabs Man 50+ (B1 1.7 vs 1.65 mg) but its own barcode."
+  },
+  {
+   "key": "matas-multivitamin-basis",
+   "name": "Matas Striber Multivitamin Basis",
+   "brand": "Matas Striber",
+   "short": "Matas Basis",
+   "kind": "multi",
+   "item": "Multivitamin",
+   "icon": "vitamins",
+   "dose": "1 tablet",
+   "goal": 1,
+   "n": {
+    "vitA": 400,
+    "vitD": 5,
+    "vitE": 12,
+    "vitK": 75,
+    "vitC": 80,
+    "vitB1": 1.1,
+    "vitB2": 1.4,
+    "niacin": 16,
+    "vitB6": 1.4,
+    "folate": 200,
+    "vitB12": 2.5,
+    "iron": 14,
+    "zinc": 7,
+    "selenium": 55,
+    "iodine": 60
+   },
+   "extra": [
+    [
+     "Pantothenic acid (B5)",
+     6,
+     "mg",
+     6
+    ],
+    [
+     "Copper",
+     0.3,
+     "mg",
+     1
+    ],
+    [
+     "Manganese",
+     0.5,
+     "mg",
+     2
+    ],
+    [
+     "Chromium",
+     40,
+     "µg",
+     40
+    ],
+    [
+     "Molybdenum",
+     50,
+     "µg",
+     50
+    ]
+   ],
+   "barcodes": [
+    "5719808095525"
+   ],
+   "barcode_sources": [
+    "https://www.matas.dk/matas-striber-multivitamin-basis-300-tabl_809552"
+   ],
+   "pack": "300 tablets",
+   "sources": [
+    "https://www.matas.dk/matas-striber-multivitamin-basis-300-tabl_809552"
+   ],
+   "evidence": "matas.dk product page: nutrient table 'Indhold pr. daglig dosis' (or the 'Om produktet' label text) + 'Dosis'; EAN from 'Specifikationer' (EAN row); read 14 Dec 2026.",
+   "notes": "Matas own brand. Adults and children from 11."
+  },
+  {
+   "key": "matas-multivitamin-50-plus",
+   "name": "Matas Striber Multivitamin 50+",
+   "brand": "Matas Striber",
+   "short": "Matas 50+",
+   "kind": "multi",
+   "item": "Multivitamin",
+   "icon": "vitamins",
+   "dose": "2 tablets",
+   "goal": 1,
+   "n": {
+    "vitA": 400,
+    "vitD": 20,
+    "vitE": 10,
+    "vitC": 75,
+    "vitB1": 1.3,
+    "vitB2": 1.5,
+    "niacin": 17,
+    "vitB6": 1.6,
+    "folate": 300,
+    "vitB12": 2,
+    "calcium": 400,
+    "magnesium": 67.5,
+    "iron": 9,
+    "zinc": 7,
+    "selenium": 50,
+    "iodine": 60
+   },
+   "extra": [
+    [
+     "Biotin",
+     50,
+     "µg",
+     50
+    ],
+    [
+     "Pantothenic acid (B5)",
+     6,
+     "mg",
+     6
+    ],
+    [
+     "Copper",
+     0.3,
+     "mg",
+     1
+    ],
+    [
+     "Manganese",
+     0.5,
+     "mg",
+     2
+    ],
+    [
+     "Chromium",
+     40,
+     "µg",
+     40
+    ],
+    [
+     "Molybdenum",
+     50,
+     "µg",
+     50
+    ]
+   ],
+   "barcodes": [
+    "5719808107495"
+   ],
+   "barcode_sources": [
+    "https://www.matas.dk/matas-striber-multivitamin-50-180-tabl_810749"
+   ],
+   "pack": "180 tablets",
+   "sources": [
+    "https://www.matas.dk/matas-striber-multivitamin-50-180-tabl_810749"
+   ],
+   "evidence": "matas.dk product page: nutrient table 'Indhold pr. daglig dosis' (or the 'Om produktet' label text) + 'Dosis'; EAN from 'Specifikationer' (EAN row); read 14 Dec 2026.",
+   "notes": "Label: 2 tablets a day with a main meal; table per 2 tablets. A 300-tablet pack exists (not checked)."
+  },
+  {
+   "key": "matas-multivitamin-gravid",
+   "name": "Matas Striber Multivitamin Gravid",
+   "brand": "Matas Striber",
+   "short": "Matas Gravid",
+   "kind": "multi",
+   "item": "Multivitamin",
+   "icon": "vitamins",
+   "dose": "2 tablets",
+   "goal": 1,
+   "n": {
+    "vitA": 400,
+    "vitD": 10,
+    "vitE": 10,
+    "vitC": 85,
+    "vitB1": 1.5,
+    "vitB2": 1.6,
+    "niacin": 17,
+    "vitB6": 1.5,
+    "folate": 400,
+    "vitB12": 2,
+    "calcium": 500,
+    "magnesium": 90,
+    "iron": 10,
+    "zinc": 7,
+    "selenium": 55,
+    "iodine": 60
+   },
+   "extra": [
+    [
+     "Biotin",
+     50,
+     "µg",
+     50
+    ],
+    [
+     "Pantothenic acid (B5)",
+     6,
+     "mg",
+     6
+    ],
+    [
+     "Manganese",
+     2,
+     "mg",
+     2
+    ],
+    [
+     "Chromium",
+     40,
+     "µg",
+     40
+    ],
+    [
+     "Molybdenum",
+     50,
+     "µg",
+     50
+    ]
+   ],
+   "barcodes": [
+    "5719808078887"
+   ],
+   "barcode_sources": [
+    "https://www.matas.dk/matas-striber-multivitamin-gravid-180-tabl_807888"
+   ],
+   "pack": "180 tablets",
+   "sources": [
+    "https://www.matas.dk/matas-striber-multivitamin-gravid-180-tabl_807888"
+   ],
+   "evidence": "matas.dk product page: nutrient table 'Indhold pr. daglig dosis' (or the 'Om produktet' label text) + 'Dosis'; EAN from 'Specifikationer' (EAN row); read 14 Dec 2026.",
+   "notes": "Pregnancy; label: 2 tablets a day; table per 2 tablets."
+  },
+  {
+   "key": "matas-multivitamin-boern",
+   "name": "Matas Striber Multivitamin Børn",
+   "brand": "Matas Striber",
+   "short": "Matas Børn",
+   "kind": "multi",
+   "item": "Multivitamin",
+   "icon": "vitamins",
+   "dose": "1 chewable tablet",
+   "goal": 1,
+   "n": {
+    "vitD": 10,
+    "vitE": 5,
+    "vitC": 40,
+    "vitB1": 0.7,
+    "vitB2": 0.8,
+    "niacin": 9,
+    "vitB6": 0.8,
+    "folate": 75,
+    "vitB12": 1,
+    "calcium": 100,
+    "magnesium": 25.5,
+    "iron": 4,
+    "selenium": 20
+   },
+   "extra": [
+    [
+     "Pantothenic acid (B5)",
+     2,
+     "mg",
+     6
+    ],
+    [
+     "Molybdenum",
+     17,
+     "µg",
+     50
+    ]
+   ],
+   "barcodes": [
+    "5719808028073"
+   ],
+   "barcode_sources": [
+    "https://www.matas.dk/matas-striber-matas-multivitamin-boern-m-sukker-180-tabletter"
+   ],
+   "pack": "180 chewable tablets",
+   "sources": [
+    "https://www.matas.dk/matas-striber-matas-multivitamin-boern-m-sukker-180-tabletter"
+   ],
+   "evidence": "matas.dk product page: nutrient table 'Indhold pr. daglig dosis' (or the 'Om produktet' label text) + 'Dosis'; EAN from 'Specifikationer' (EAN row); read 14 Dec 2026.",
+   "notes": "Children from 3 years (raspberry/strawberry, with sugar). No vitamin A on the label."
+  },
+  {
+   "key": "matas-gummies-multivitamin",
+   "name": "Matas Striber Gummies Multivitamin",
+   "brand": "Matas Striber",
+   "short": "Matas Gummies",
+   "kind": "multi",
+   "item": "Multivitamin",
+   "icon": "vitamins",
+   "dose": "2 gummies",
+   "goal": 1,
+   "n": {
+    "vitA": 400,
+    "vitD": 5,
+    "vitE": 12,
+    "vitK": 75,
+    "vitC": 80,
+    "niacin": 16,
+    "vitB6": 1.4,
+    "folate": 200,
+    "vitB12": 2.5,
+    "zinc": 3,
+    "iodine": 45
+   },
+   "extra": [
+    [
+     "Biotin",
+     50,
+     "µg",
+     50
+    ]
+   ],
+   "barcodes": [
+    "5719808054799"
+   ],
+   "barcode_sources": [
+    "https://www.matas.dk/matas-striber-matas-gummies-multivitamin-60-stk"
+   ],
+   "pack": "60 gummies",
+   "sources": [
+    "https://www.matas.dk/matas-striber-matas-gummies-multivitamin-60-stk"
+   ],
+   "evidence": "matas.dk product page: nutrient table 'Indhold pr. daglig dosis' (or the 'Om produktet' label text) + 'Dosis'; EAN from 'Specifikationer' (EAN row); read 14 Dec 2026.",
+   "notes": "Adults and children over 11: 2 gummies a day; table per 2 gummies."
+  },
+  {
+   "key": "kids-zoo-multivitamin-mineraler",
+   "name": "Kids Zoo Multivitamin + Mineraler",
+   "brand": "Kids Zoo",
+   "short": "Kids Zoo Multi",
+   "kind": "multi",
+   "item": "Multivitamin",
+   "icon": "vitamins",
+   "dose": "2 gummies",
+   "goal": 1,
+   "n": {
+    "vitA": 400,
+    "vitD": 10,
+    "vitE": 12,
+    "vitK": 75,
+    "vitC": 80,
+    "vitB1": 0.17,
+    "vitB2": 0.21,
+    "niacin": 3.2,
+    "vitB6": 1.4,
+    "folate": 200,
+    "vitB12": 2.5,
+    "magnesium": 56,
+    "zinc": 2,
+    "selenium": 11,
+    "iodine": 30
+   },
+   "extra": [
+    [
+     "Biotin",
+     50,
+     "µg",
+     50
+    ],
+    [
+     "Pantothenic acid (B5)",
+     6,
+     "mg",
+     6
+    ]
+   ],
+   "barcodes": [
+    "5701629014199"
+   ],
+   "barcode_sources": [
+    "https://www.matas.dk/kids-zoo-multivitamin-mineraler-60-stk"
+   ],
+   "pack": "60 gummies",
+   "sources": [
+    "https://www.matas.dk/kids-zoo-multivitamin-mineraler-60-stk"
+   ],
+   "evidence": "matas.dk product page: nutrient table 'Indhold pr. daglig dosis' (or the 'Om produktet' label text) + 'Dosis'; EAN from 'Specifikationer' (EAN row); read 14 Dec 2026.",
+   "notes": "Children from 3 years: 2 gummies a day; table per daily dose."
+  },
+  {
+   "key": "longo-vital-classic",
+   "name": "LongoVital Classic",
+   "brand": "Longo Vital",
+   "short": "LongoVital",
+   "kind": "multi",
+   "item": "Multivitamin",
+   "icon": "leaf",
+   "dose": "3 tablets",
+   "goal": 1,
+   "n": {
+    "vitA": 800,
+    "vitD": 25,
+    "vitE": 12,
+    "vitK": 75,
+    "vitC": 80,
+    "vitB1": 1.1,
+    "vitB2": 1.4,
+    "niacin": 16,
+    "vitB6": 1.4
+   },
+   "extra": [
+    [
+     "Pantothenic acid (B5)",
+     6,
+     "mg",
+     6
+    ],
+    [
+     "Paprika",
+     360,
+     "mg",
+     0
+    ],
+    [
+     "Rosemary leaf",
+     48,
+     "mg",
+     0
+    ],
+    [
+     "Peppermint leaf",
+     24,
+     "mg",
+     0
+    ],
+    [
+     "Yarrow flower",
+     18,
+     "mg",
+     0
+    ],
+    [
+     "Pumpkin seeds",
+     6,
+     "mg",
+     0
+    ],
+    [
+     "Hawthorn leaf and flower",
+     6,
+     "mg",
+     0
+    ]
+   ],
+   "barcodes": [
+    "5702071501978"
+   ],
+   "barcode_sources": [
+    "https://www.matas.dk/longo-vital-classic-180-stk"
+   ],
+   "pack": "180 tablets",
+   "sources": [
+    "https://www.matas.dk/longo-vital-classic-180-stk"
+   ],
+   "evidence": "matas.dk product page: nutrient table 'Indhold pr. daglig dosis' (or the 'Om produktet' label text) + 'Dosis'; EAN from 'Specifikationer' (EAN row); read 14 Dec 2026.",
+   "notes": "Herbal multivitamin (no minerals). Label: 3 tablets with breakfast, adults and children from 11; not for pregnant/breastfeeding."
+  },
+  {
+   "key": "nani-multivitamin",
+   "name": "Nani Multivitamin",
+   "brand": "Nani",
+   "short": "Nani Multi",
+   "kind": "multi",
+   "item": "Multivitamin",
+   "icon": "vitamins",
+   "dose": "1 capsule",
+   "goal": 1,
+   "n": {
+    "vitA": 125,
+    "vitD": 5,
+    "vitE": 5,
+    "vitK": 10,
+    "vitC": 20,
+    "vitB1": 0.65,
+    "vitB2": 0.85,
+    "niacin": 9.6,
+    "vitB6": 0.85,
+    "folate": 100,
+    "vitB12": 1.5,
+    "iron": 1.2,
+    "zinc": 2,
+    "selenium": 27.5,
+    "iodine": 37.5
+   },
+   "extra": [
+    [
+     "Biotin",
+     30,
+     "µg",
+     50
+    ],
+    [
+     "Pantothenic acid (B5)",
+     3.6,
+     "mg",
+     6
+    ],
+    [
+     "Copper",
+     0.2,
+     "mg",
+     1
+    ],
+    [
+     "Manganese",
+     0.4,
+     "mg",
+     2
+    ],
+    [
+     "Chromium",
+     9,
+     "µg",
+     40
+    ],
+    [
+     "Molybdenum",
+     11.25,
+     "µg",
+     50
+    ]
+   ],
+   "barcodes": [
+    "5713258053173"
+   ],
+   "barcode_sources": [
+    "https://www.med24.dk/kosttilskud/vitaminer/multivitaminer/nani-multivitamin-60-kaps"
+   ],
+   "pack": "60 capsules",
+   "sources": [
+    "https://www.med24.dk/kosttilskud/vitaminer/multivitaminer/nani-multivitamin-60-kaps"
+   ],
+   "evidence": "med24.dk product page, nutrient table ('Daglig dosis / Mængde / Enhed / RI') + 'Dosering og anvendelse'; EAN = gtin13 in the page's product data; read 14 Dec 2026. The label table is per 2 capsules; values here = label / 2.",
+   "notes": "Label: 1-2 capsules a day (one tick = 1 capsule). Vitamin A comes from beta-carotene (label gives µg vitamin A)."
+  },
+  {
+   "key": "biosym-omnimin",
+   "name": "Biosym Omnimin",
+   "brand": "Biosym",
+   "short": "Omnimin",
+   "kind": "multi",
+   "item": "Multivitamin",
+   "icon": "vitamins",
+   "dose": "1 tablet",
+   "goal": 1,
+   "n": {
+    "vitA": 400,
+    "vitD": 10,
+    "vitE": 12,
+    "vitK": 37.5,
+    "vitC": 200,
+    "vitB1": 10,
+    "vitB2": 10,
+    "niacin": 15,
+    "vitB6": 4,
+    "folate": 200,
+    "vitB12": 12.5,
+    "calcium": 100,
+    "magnesium": 50,
+    "zinc": 6,
+    "iron": 5,
+    "selenium": 55,
+    "iodine": 75
+   },
+   "extra": [
+    [
+     "Biotin",
+     100,
+     "µg",
+     50
+    ],
+    [
+     "Pantothenic acid (B5)",
+     10,
+     "mg",
+     6
+    ],
+    [
+     "Copper",
+     0.25,
+     "mg",
+     1
+    ],
+    [
+     "Manganese",
+     0.25,
+     "mg",
+     2
+    ],
+    [
+     "Chromium",
+     50,
+     "µg",
+     40
+    ],
+    [
+     "Molybdenum",
+     25,
+     "µg",
+     50
+    ],
+    [
+     "Boron",
+     1.5,
+     "mg",
+     0
+    ],
+    [
+     "Silicon",
+     10,
+     "mg",
+     0
+    ],
+    [
+     "Inositol",
+     25,
+     "mg",
+     0
+    ],
+    [
+     "Choline",
+     25,
+     "mg",
+     0
+    ]
+   ],
+   "barcodes": [
+    "5705380168689"
+   ],
+   "barcode_sources": [
+    "https://www.med24.dk/kosttilskud/vitaminer/multivitaminer/omnimin-160-tabl"
+   ],
+   "pack": "160 tablets",
+   "sources": [
+    "https://www.med24.dk/kosttilskud/vitaminer/multivitaminer/omnimin-160-tabl"
+   ],
+   "evidence": "med24.dk product page, nutrient table ('Daglig dosis / Mængde / Enhed / RI') + 'Dosering og anvendelse'; EAN = gtin13 in the page's product data; read 14 Dec 2026. The label table is per 2 tablets; values here = label / 2 (vitamin K 75 µg per 2 = K1 55 + K2 20).",
+   "notes": "Label: 1-2 tablets a day (one tick = 1 tablet)."
+  },
+  {
+   "key": "mivitotal-plus",
+   "name": "Mivitotal Plus",
+   "brand": "Mivitotal",
+   "short": "Mivitotal Plus",
+   "kind": "multi",
+   "item": "Multivitamin",
+   "icon": "drop",
+   "dose": "15 ml",
+   "goal": 2,
+   "n": {
+    "vitA": 125,
+    "vitD": 7.5,
+    "vitE": 30,
+    "vitC": 200,
+    "vitB1": 4.0,
+    "vitB2": 5.0,
+    "niacin": 10,
+    "vitB6": 5.0,
+    "folate": 250,
+    "vitB12": 9,
+    "calcium": 100,
+    "magnesium": 113,
+    "zinc": 7.5,
+    "selenium": 55,
+    "iodine": 75
+   },
+   "extra": [
+    [
+     "Biotin",
+     50,
+     "µg",
+     50
+    ],
+    [
+     "Pantothenic acid (B5)",
+     12,
+     "mg",
+     6
+    ],
+    [
+     "Manganese",
+     1.4,
+     "mg",
+     2
+    ]
+   ],
+   "barcodes": [
+    "7394098900261"
+   ],
+   "barcode_sources": [
+    "https://www.med24.dk/kosttilskud/vitaminer/multivitaminer/mivitotal-plus-1-l"
+   ],
+   "pack": "1 litre",
+   "sources": [
+    "https://www.med24.dk/kosttilskud/vitaminer/multivitaminer/mivitotal-plus-1-l"
+   ],
+   "evidence": "med24.dk product page, nutrient table ('Daglig dosis / Mængde / Enhed / RI') + 'Dosering og anvendelse'; EAN = gtin13 in the page's product data; read 14 Dec 2026. The table has three columns 5 ml / 15 ml / 30 ml; the 15 ml column is used.",
+   "notes": "Liquid. Adults and children over 11: 1 tablespoon (15 ml) twice a day (goal 2); children 3-11: 5 ml a day."
+  },
+  {
+   "key": "solaray-spektro-multi-vita-min",
+   "name": "Solaray Spektro Multi-Vita-Min",
+   "brand": "Solaray",
+   "short": "Spektro",
+   "kind": "multi",
+   "item": "Multivitamin",
+   "icon": "vitamins",
+   "dose": "1 capsule",
+   "goal": 1,
+   "n": {
+    "vitA": 300,
+    "vitD": 10,
+    "vitE": 30,
+    "vitK": 25,
+    "vitC": 90,
+    "vitB1": 2.4,
+    "vitB2": 2.9,
+    "niacin": 10,
+    "vitB6": 3.0,
+    "folate": 230,
+    "vitB12": 10,
+    "calcium": 200,
+    "magnesium": 90,
+    "iron": 5,
+    "zinc": 4,
+    "selenium": 32
+   },
+   "extra": [
+    [
+     "Biotin",
+     56,
+     "µg",
+     50
+    ],
+    [
+     "Pantothenic acid (B5)",
+     4.7,
+     "mg",
+     6
+    ],
+    [
+     "Copper",
+     0.5,
+     "mg",
+     1
+    ],
+    [
+     "Manganese",
+     1.6,
+     "mg",
+     2
+    ],
+    [
+     "Chromium",
+     63,
+     "µg",
+     40
+    ],
+    [
+     "Plant and bee blend",
+     97,
+     "mg",
+     0
+    ]
+   ],
+   "barcodes": [
+    "0076280501254",
+    "076280501254"
+   ],
+   "barcode_sources": [
+    "https://www.webapoteket.dk/solaray-spektro-multi-vita-min-200-stk"
+   ],
+   "pack": "100 or 200 capsules",
+   "sources": [
+    "https://www.med24.dk/kosttilskud/vitaminer/multivitaminer/solaray-spektro-multi-vita-min-100-kaps",
+    "https://www.webapoteket.dk/solaray-spektro-multi-vita-min-200-stk"
+   ],
+   "evidence": "med24.dk product page, nutrient table ('Daglig dosis / Mængde / Enhed / RI') + 'Dosering og anvendelse'; EAN = gtin13 in the page's product data; read 14 Dec 2026. Barcode: webapoteket.dk 200-capsule page (gtin13 0076280501254), same label there.",
+   "notes": "Same product and numbers as PILLS.spektro in js/habits.js (the owner's first vitamin). 0076280501254 and 076280501254 are the same code (EAN-13 / UPC-A form). The 100-capsule pack barcode was NOT verified: med24 shows none, and webapoteket's \"100 stk\" page shows gtin 0076280784145 but describes the variant WITHOUT iron and vitamin K, so it was left out."
+  },
+  {
+   "key": "solaray-spektro-50-plus",
+   "name": "Solaray Spektro 50+ Multi-Vita-Min",
+   "brand": "Solaray",
+   "short": "Spektro 50+",
+   "kind": "multi",
+   "item": "Multivitamin",
+   "icon": "vitamins",
+   "dose": "2 capsules",
+   "goal": 1,
+   "n": {
+    "vitA": 1000,
+    "vitD": 10,
+    "vitE": 155,
+    "vitC": 358,
+    "vitB1": 28,
+    "vitB2": 20,
+    "niacin": 90,
+    "vitB6": 8,
+    "folate": 350,
+    "vitB12": 1100,
+    "calcium": 150,
+    "magnesium": 90,
+    "zinc": 15,
+    "selenium": 100
+   },
+   "extra": [
+    [
+     "Biotin",
+     300,
+     "µg",
+     50
+    ],
+    [
+     "Pantothenic acid (B5)",
+     50,
+     "mg",
+     6
+    ],
+    [
+     "Copper",
+     0.5,
+     "mg",
+     1
+    ],
+    [
+     "Manganese",
+     4,
+     "mg",
+     2
+    ],
+    [
+     "Chromium",
+     100,
+     "µg",
+     40
+    ],
+    [
+     "Herb and bee blend",
+     132,
+     "mg",
+     0
+    ]
+   ],
+   "barcodes": [
+    "076280446234",
+    "0076280446234"
+   ],
+   "barcode_sources": [
+    "https://www.matas.dk/solaray-spektro50-200-stk"
+   ],
+   "pack": "100 or 200 capsules",
+   "sources": [
+    "https://www.med24.dk/kosttilskud/vitaminer/multivitaminer/solaray-spektro-50-plus-multi-vita-min-100-kaps",
+    "https://www.matas.dk/solaray-spektro50-200-stk"
+   ],
+   "evidence": "med24.dk product page, nutrient table ('Daglig dosis / Mængde / Enhed / RI') + 'Dosering og anvendelse'; EAN = gtin13 in the page's product data; read 14 Dec 2026. Same numbers on matas.dk (200 capsules), where the EAN row shows 076280446234.",
+   "notes": "Adults from 18: 2 capsules a day with a meal; table per 2 capsules. Vitamin E 155 mg (1292 % RI) as printed on both shops. Barcode verified for the 200-capsule pack only (12-digit UPC-A; the 13-digit form with a leading 0 is the same code)."
+  },
+  {
+   "key": "apovit-multi-voksen",
+   "name": "Apovit Multi Voksen",
+   "brand": "Apovit",
+   "short": "Apovit Voksen",
+   "kind": "multi",
+   "item": "Multivitamin",
+   "icon": "vitamins",
+   "dose": "1 tablet",
+   "goal": 1,
+   "n": {
+    "vitA": 800,
+    "vitB1": 1.1,
+    "vitB2": 1.4,
+    "vitB6": 1.4,
+    "vitB12": 2.5,
+    "folate": 200,
+    "niacin": 16,
+    "vitC": 80,
+    "vitD": 5,
+    "vitE": 12,
+    "magnesium": 100,
+    "iron": 14,
+    "zinc": 10,
+    "iodine": 150,
+    "selenium": 55
+   },
+   "extra": [
+    [
+     "Pantothenic acid (B5)",
+     6,
+     "mg",
+     6
+    ],
+    [
+     "Copper",
+     1,
+     "mg",
+     1
+    ],
+    [
+     "Manganese",
+     0.5,
+     "mg",
+     2
+    ],
+    [
+     "Chromium",
+     40,
+     "µg",
+     40
+    ],
+    [
+     "Molybdenum",
+     50,
+     "µg",
+     50
+    ]
+   ],
+   "barcodes": [
+    "5702582214633",
+    "5702582214640"
+   ],
+   "barcode_sources": [
+    "https://www.webapoteket.dk/apovit-multi-voksen-100-stk",
+    "https://www.webapoteket.dk/apovit-multi-voksen-200-stk"
+   ],
+   "pack": "100 or 200 tablets",
+   "sources": [
+    "https://www.webapoteket.dk/apovit-multi-voksen-100-stk",
+    "https://www.webapoteket.dk/apovit-multi-voksen-200-stk"
+   ],
+   "evidence": "webapoteket.dk product page: 'Indhold' table (Mængde pr. dagsdosis / % af RI) + dosage text; EAN = gtin13 in the page's product data; read 14 Dec 2026.",
+   "notes": "Pharmacy brand. 100-tablet pack 5702582214633, 200-tablet pack 5702582214640."
+  },
+  {
+   "key": "apovit-50-plus",
+   "name": "Apovit 50+",
+   "brand": "Apovit",
+   "short": "Apovit 50+",
+   "kind": "multi",
+   "item": "Multivitamin",
+   "icon": "vitamins",
+   "dose": "1 tablet",
+   "goal": 1,
+   "n": {
+    "vitA": 800,
+    "vitB1": 1.65,
+    "vitB2": 1.4,
+    "vitB6": 2.1,
+    "vitB12": 3,
+    "folate": 400,
+    "niacin": 24,
+    "vitC": 120,
+    "vitD": 10,
+    "vitE": 30,
+    "magnesium": 90,
+    "iron": 9,
+    "zinc": 15,
+    "iodine": 150,
+    "selenium": 110
+   },
+   "extra": [
+    [
+     "Pantothenic acid (B5)",
+     9,
+     "mg",
+     6
+    ],
+    [
+     "Biotin",
+     50,
+     "µg",
+     50
+    ],
+    [
+     "Copper",
+     1,
+     "mg",
+     1
+    ],
+    [
+     "Manganese",
+     0.5,
+     "mg",
+     2
+    ],
+    [
+     "Chromium",
+     40,
+     "µg",
+     40
+    ],
+    [
+     "Molybdenum",
+     50,
+     "µg",
+     50
+    ]
+   ],
+   "barcodes": [
+    "5702582214619",
+    "5702582214626"
+   ],
+   "barcode_sources": [
+    "https://www.webapoteket.dk/apovit-50-100-stk",
+    "https://www.webapoteket.dk/apovit-50-200-stk"
+   ],
+   "pack": "100 or 200 tablets",
+   "sources": [
+    "https://www.webapoteket.dk/apovit-50-100-stk",
+    "https://www.webapoteket.dk/apovit-50-200-stk",
+    "https://apopro.dk/produkt/apovit-50--kosttilskud-200-stk-221462"
+   ],
+   "evidence": "webapoteket.dk product page: 'Indhold' table (Mængde pr. dagsdosis / % af RI) + dosage text; EAN = gtin13 in the page's product data; read 14 Dec 2026.",
+   "notes": "Vitamin C: webapoteket prints \"120 µg / 100 %\" (a typo); apopro.dk's label table says 120 mg / 150 % RI, which is used. 100-tablet pack 5702582214619, 200-tablet pack 5702582214626."
+  },
+  {
+   "key": "apovit-multi-45-kvinde",
+   "name": "Apovit Multi 45+ Kvinde",
+   "brand": "Apovit",
+   "short": "Apovit 45+ Kvinde",
+   "kind": "multi",
+   "item": "Multivitamin",
+   "icon": "vitamins",
+   "dose": "1 tablet",
+   "goal": 1,
+   "n": {
+    "vitA": 800,
+    "vitD": 15,
+    "vitE": 12,
+    "vitK": 50,
+    "vitC": 80,
+    "vitB1": 1.4,
+    "vitB2": 1.8,
+    "niacin": 24,
+    "vitB6": 3.5,
+    "folate": 200,
+    "vitB12": 50,
+    "calcium": 160,
+    "magnesium": 75,
+    "iron": 7,
+    "zinc": 8,
+    "selenium": 120,
+    "iodine": 75
+   },
+   "extra": [
+    [
+     "Biotin",
+     200,
+     "µg",
+     50
+    ],
+    [
+     "Pantothenic acid (B5)",
+     10,
+     "mg",
+     6
+    ],
+    [
+     "Copper",
+     0.5,
+     "mg",
+     1
+    ],
+    [
+     "Chromium",
+     40,
+     "µg",
+     40
+    ]
+   ],
+   "barcodes": [
+    "5711313010840"
+   ],
+   "barcode_sources": [
+    "https://www.webapoteket.dk/apovit-multi-45-kvinde-150-stk"
+   ],
+   "pack": "150 tablets",
+   "sources": [
+    "https://www.webapoteket.dk/apovit-multi-45-kvinde-150-stk"
+   ],
+   "evidence": "webapoteket.dk product page: 'Indhold' table (Mængde pr. dagsdosis / % af RI) + dosage text; EAN = gtin13 in the page's product data; read 14 Dec 2026.",
+   "notes": "Women over 45 (adults from 18)."
+  },
+  {
+   "key": "apovit-multi-appelsin",
+   "name": "Apovit Multi Appelsin",
+   "brand": "Apovit",
+   "short": "Apovit Appelsin",
+   "kind": "multi",
+   "item": "Multivitamin",
+   "icon": "vitamins",
+   "dose": "1 chewable tablet",
+   "goal": 1,
+   "n": {
+    "vitA": 800,
+    "vitB1": 1.1,
+    "vitB2": 1.4,
+    "vitB6": 1.4,
+    "vitB12": 2.5,
+    "folate": 200,
+    "niacin": 16,
+    "vitC": 80,
+    "vitD": 5,
+    "vitE": 12,
+    "iron": 14,
+    "zinc": 10,
+    "iodine": 150,
+    "selenium": 55
+   },
+   "extra": [
+    [
+     "Pantothenic acid (B5)",
+     6,
+     "mg",
+     6
+    ],
+    [
+     "Manganese",
+     0.5,
+     "mg",
+     2
+    ],
+    [
+     "Chromium",
+     40,
+     "µg",
+     40
+    ],
+    [
+     "Molybdenum",
+     50,
+     "µg",
+     50
+    ]
+   ],
+   "barcodes": [
+    "5702582214688"
+   ],
+   "barcode_sources": [
+    "https://www.webapoteket.dk/apovit-multi-appelsin-75-stk"
+   ],
+   "pack": "75 chewable tablets",
+   "sources": [
+    "https://www.webapoteket.dk/apovit-multi-appelsin-75-stk"
+   ],
+   "evidence": "webapoteket.dk product page: 'Indhold' table (Mængde pr. dagsdosis / % af RI) + dosage text; EAN = gtin13 in the page's product data; read 14 Dec 2026.",
+   "notes": "Orange chewable tablet for adults and children from 11."
+  },
+  {
+   "key": "apovit-gravid-multi",
+   "name": "Apovit Gravid Multi 400 µg",
+   "brand": "Apovit",
+   "short": "Apovit Gravid",
+   "kind": "multi",
+   "item": "Multivitamin",
+   "icon": "vitamins",
+   "dose": "1 tablet",
+   "goal": 1,
+   "n": {
+    "vitA": 400,
+    "vitB1": 1.5,
+    "vitB2": 1.6,
+    "vitB6": 1.5,
+    "vitB12": 2,
+    "folate": 400,
+    "niacin": 17,
+    "vitC": 85,
+    "vitD": 10,
+    "vitE": 10,
+    "magnesium": 90,
+    "zinc": 9,
+    "iodine": 175,
+    "selenium": 60
+   },
+   "extra": [
+    [
+     "Pantothenic acid (B5)",
+     6,
+     "mg",
+     6
+    ],
+    [
+     "Biotin",
+     50,
+     "µg",
+     50
+    ],
+    [
+     "Manganese",
+     0.5,
+     "mg",
+     2
+    ],
+    [
+     "Chromium",
+     40,
+     "µg",
+     40
+    ],
+    [
+     "Molybdenum",
+     50,
+     "µg",
+     50
+    ]
+   ],
+   "barcodes": [
+    "5702582214695"
+   ],
+   "barcode_sources": [
+    "https://www.webapoteket.dk/apovit-gravid-multi-400-g-100-stk"
+   ],
+   "pack": "100 tablets",
+   "sources": [
+    "https://www.webapoteket.dk/apovit-gravid-multi-400-g-100-stk"
+   ],
+   "evidence": "webapoteket.dk product page: 'Indhold' table (Mængde pr. dagsdosis / % af RI) + dosage text; EAN = gtin13 in the page's product data; read 14 Dec 2026.",
+   "notes": "Pregnancy multivitamin; no iron on the label."
+  },
+  {
+   "key": "apotekets-multivitamin",
+   "name": "Apotekets Multivitamin",
+   "brand": "Apotekets",
+   "short": "Apotekets Multi",
+   "kind": "multi",
+   "item": "Multivitamin",
+   "icon": "vitamins",
+   "dose": "1 tablet",
+   "goal": 1,
+   "n": {
+    "vitA": 800,
+    "vitD": 10,
+    "vitE": 12,
+    "vitK": 75,
+    "vitC": 80,
+    "vitB1": 1.1,
+    "vitB2": 1.4,
+    "niacin": 16,
+    "vitB6": 1.4,
+    "folate": 200,
+    "vitB12": 2.5,
+    "magnesium": 75,
+    "iron": 14,
+    "zinc": 8,
+    "selenium": 55,
+    "iodine": 60
+   },
+   "extra": [
+    [
+     "Biotin",
+     50,
+     "µg",
+     50
+    ],
+    [
+     "Pantothenic acid (B5)",
+     6,
+     "mg",
+     6
+    ],
+    [
+     "Copper",
+     1,
+     "mg",
+     1
+    ],
+    [
+     "Manganese",
+     0.5,
+     "mg",
+     2
+    ],
+    [
+     "Chromium",
+     40,
+     "µg",
+     40
+    ]
+   ],
+   "barcodes": [
+    "5709556014244"
+   ],
+   "barcode_sources": [
+    "https://www.webapoteket.dk/apotekets-multivitamin-100-stk"
+   ],
+   "pack": "100 tablets",
+   "sources": [
+    "https://www.webapoteket.dk/apotekets-multivitamin-100-stk"
+   ],
+   "evidence": "webapoteket.dk product page: 'Indhold' table (Mængde pr. dagsdosis / % af RI) + dosage text; EAN = gtin13 in the page's product data; read 14 Dec 2026.",
+   "notes": "Danish pharmacies' own brand (\"Apotekets\"). 300-tablet pack exists (not checked)."
+  },
+  {
+   "key": "livol-d3-10",
+   "name": "Livol D3 vitamin 10 µg",
+   "brand": "Livol",
+   "short": "Livol D3 10 µg",
+   "kind": "other",
+   "item": "Vitamin D",
+   "icon": "pill",
+   "dose": "1 tablet",
+   "goal": 1,
+   "n": {
+    "vitD": 10
+   },
+   "extra": [],
+   "barcodes": [
+    "5702071500094"
+   ],
+   "barcode_sources": [
+    "https://www.med24.dk/kosttilskud/vitaminer/d-vitamin/livol-d3-vitamin-10-g-220-tabl"
+   ],
+   "pack": "220 tablets",
+   "sources": [
+    "https://www.med24.dk/kosttilskud/vitaminer/d-vitamin/livol-d3-vitamin-10-g-220-tabl"
+   ],
+   "evidence": "med24.dk product page, nutrient table ('Daglig dosis / Mængde / Enhed / RI') + 'Dosering og anvendelse'; EAN = gtin13 in the page's product data; read 14 Dec 2026.",
+   "notes": "Label: children 3-10 one tablet, adults and children from 11 one or two tablets a day (one tick = 1 tablet)."
+  },
+  {
+   "key": "livol-d-35",
+   "name": "Livol D-vitamin 35 µg",
+   "brand": "Livol",
+   "short": "Livol D 35 µg",
+   "kind": "other",
+   "item": "Vitamin D",
+   "icon": "pill",
+   "dose": "1 tablet",
+   "goal": 1,
+   "n": {
+    "vitD": 35
+   },
+   "extra": [],
+   "barcodes": [
+    "5702071500148"
+   ],
+   "barcode_sources": [
+    "https://www.med24.dk/kosttilskud/vitaminer/d-vitamin/livol-d-vitamin-35-g-350-tabl"
+   ],
+   "pack": "350 tablets",
+   "sources": [
+    "https://www.med24.dk/kosttilskud/vitaminer/d-vitamin/livol-d-vitamin-35-g-350-tabl"
+   ],
+   "evidence": "med24.dk product page, nutrient table ('Daglig dosis / Mængde / Enhed / RI') + 'Dosering og anvendelse'; EAN = gtin13 in the page's product data; read 14 Dec 2026.",
+   "notes": ""
+  },
+  {
+   "key": "pharmanord-d-pearls-20",
+   "name": "Pharma Nord D-Pearls 20 µg",
+   "brand": "Pharma Nord",
+   "short": "D-Pearls 20 µg",
+   "kind": "other",
+   "item": "Vitamin D",
+   "icon": "pill",
+   "dose": "1 capsule",
+   "goal": 1,
+   "n": {
+    "vitD": 20
+   },
+   "extra": [],
+   "barcodes": [
+    "5709976137301"
+   ],
+   "barcode_sources": [
+    "https://www.med24.dk/kosttilskud/vitaminer/d-vitamin/d-pearls-20-g-120-kaps"
+   ],
+   "pack": "120 capsules",
+   "sources": [
+    "https://www.med24.dk/kosttilskud/vitaminer/d-vitamin/d-pearls-20-g-120-kaps"
+   ],
+   "evidence": "med24.dk product page, nutrient table ('Daglig dosis / Mængde / Enhed / RI') + 'Dosering og anvendelse'; EAN = gtin13 in the page's product data; read 14 Dec 2026.",
+   "notes": "Small oil capsules."
+  },
+  {
+   "key": "pharmanord-d-pearls-38",
+   "name": "Pharma Nord D-Pearls 38 µg",
+   "brand": "Pharma Nord",
+   "short": "D-Pearls 38 µg",
+   "kind": "other",
+   "item": "Vitamin D",
+   "icon": "pill",
+   "dose": "1 capsule",
+   "goal": 1,
+   "n": {
+    "vitD": 38
+   },
+   "extra": [],
+   "barcodes": [
+    "5709976138605"
+   ],
+   "barcode_sources": [
+    "https://www.med24.dk/kosttilskud/vitaminer/d-vitamin/d-pearls-38-g-240-kaps"
+   ],
+   "pack": "240 capsules",
+   "sources": [
+    "https://www.med24.dk/kosttilskud/vitaminer/d-vitamin/d-pearls-38-g-240-kaps"
+   ],
+   "evidence": "med24.dk product page, nutrient table ('Daglig dosis / Mængde / Enhed / RI') + 'Dosering og anvendelse'; EAN = gtin13 in the page's product data; read 14 Dec 2026.",
+   "notes": "Small oil capsules."
+  },
+  {
+   "key": "pharmanord-d-pearls-80",
+   "name": "Pharma Nord D-Pearls 80 µg",
+   "brand": "Pharma Nord",
+   "short": "D-Pearls 80 µg",
+   "kind": "other",
+   "item": "Vitamin D",
+   "icon": "pill",
+   "dose": "1 capsule",
+   "goal": 1,
+   "n": {
+    "vitD": 80
+   },
+   "extra": [],
+   "barcodes": [
+    "5709976123205"
+   ],
+   "barcode_sources": [
+    "https://www.med24.dk/kosttilskud/vitaminer/d-vitamin/d-pearls-80-g-80-kaps"
+   ],
+   "pack": "80 capsules",
+   "sources": [
+    "https://www.med24.dk/kosttilskud/vitaminer/d-vitamin/d-pearls-80-g-80-kaps"
+   ],
+   "evidence": "med24.dk product page, nutrient table ('Daglig dosis / Mængde / Enhed / RI') + 'Dosering og anvendelse'; EAN = gtin13 in the page's product data; read 14 Dec 2026.",
+   "notes": "High dose (1600 % RI)."
+  },
+  {
+   "key": "nani-vitamin-d3-40",
+   "name": "Nani Vitamin D3 40 µg",
+   "brand": "Nani",
+   "short": "Nani D3 40 µg",
+   "kind": "other",
+   "item": "Vitamin D",
+   "icon": "pill",
+   "dose": "1 capsule",
+   "goal": 1,
+   "n": {
+    "vitD": 40
+   },
+   "extra": [],
+   "barcodes": [
+    "5713258054095"
+   ],
+   "barcode_sources": [
+    "https://www.med24.dk/kosttilskud/vitaminer/d-vitamin/nani-vitamin-d3-40-g-90-kaps"
+   ],
+   "pack": "90 capsules",
+   "sources": [
+    "https://www.med24.dk/kosttilskud/vitaminer/d-vitamin/nani-vitamin-d3-40-g-90-kaps"
+   ],
+   "evidence": "med24.dk product page, nutrient table ('Daglig dosis / Mængde / Enhed / RI') + 'Dosering og anvendelse'; EAN = gtin13 in the page's product data; read 14 Dec 2026.",
+   "notes": ""
+  },
+  {
+   "key": "matas-d-vitamin-70",
+   "name": "Matas Striber D-vitamin 70 µg",
+   "brand": "Matas Striber",
+   "short": "Matas D 70 µg",
+   "kind": "other",
+   "item": "Vitamin D",
+   "icon": "pill",
+   "dose": "1 tablet",
+   "goal": 1,
+   "n": {
+    "vitD": 70
+   },
+   "extra": [],
+   "barcodes": [
+    "5719807612914"
+   ],
+   "barcode_sources": [
+    "https://www.matas.dk/matas-striber-d-vitamin-70-mcg-180-tabl"
+   ],
+   "pack": "180 tablets",
+   "sources": [
+    "https://www.matas.dk/matas-striber-d-vitamin-70-mcg-180-tabl"
+   ],
+   "evidence": "matas.dk product page: nutrient table 'Indhold pr. daglig dosis' (or the 'Om produktet' label text) + 'Dosis'; EAN from 'Specifikationer' (EAN row); read 14 Dec 2026.",
+   "notes": "High dose (1400 % RI)."
+  },
+  {
+   "key": "bodylab-vitamin-d",
+   "name": "Bodylab Vitamin D 60 µg",
+   "brand": "Bodylab",
+   "short": "Bodylab D 60 µg",
+   "kind": "other",
+   "item": "Vitamin D",
+   "icon": "pill",
+   "dose": "1 capsule",
+   "goal": 1,
+   "n": {
+    "vitD": 60
+   },
+   "extra": [],
+   "barcodes": [
+    "5711657018632"
+   ],
+   "barcode_sources": [
+    "https://www.matas.dk/bodylab-vitamin-d-90-kaps"
+   ],
+   "pack": "90 capsules",
+   "sources": [
+    "https://www.matas.dk/bodylab-vitamin-d-90-kaps"
+   ],
+   "evidence": "matas.dk product page: nutrient table 'Indhold pr. daglig dosis' (or the 'Om produktet' label text) + 'Dosis'; EAN from 'Specifikationer' (EAN row); read 14 Dec 2026.",
+   "notes": ""
+  },
+  {
+   "key": "apovit-d-vitamin-10",
+   "name": "Apovit D-vitamin 10 µg",
+   "brand": "Apovit",
+   "short": "Apovit D 10 µg",
+   "kind": "other",
+   "item": "Vitamin D",
+   "icon": "pill",
+   "dose": "1 tablet",
+   "goal": 1,
+   "n": {
+    "vitD": 10
+   },
+   "extra": [],
+   "barcodes": [
+    "5702582115824"
+   ],
+   "barcode_sources": [
+    "https://www.webapoteket.dk/apovit-d-vitamin-10-g-200-stk",
+    "https://world.openfoodfacts.org/product/5702582115824"
+   ],
+   "pack": "200 tablets",
+   "sources": [
+    "https://www.webapoteket.dk/apovit-d-vitamin-10-g-200-stk"
+   ],
+   "evidence": "webapoteket.dk product page: 'Indhold' table (Mængde pr. dagsdosis / % af RI) + dosage text; EAN = gtin13 in the page's product data; read 14 Dec 2026.",
+   "notes": "Adults and children from 4: 1 tablet a day. Same barcode also on Open Food Facts (\"Apovit D3 Vitamin\")."
+  },
+  {
+   "key": "apovit-d-vitamin-35",
+   "name": "Apovit D-vitamin 35 µg",
+   "brand": "Apovit",
+   "short": "Apovit D 35 µg",
+   "kind": "other",
+   "item": "Vitamin D",
+   "icon": "pill",
+   "dose": "1 tablet",
+   "goal": 1,
+   "n": {
+    "vitD": 35
+   },
+   "extra": [],
+   "barcodes": [
+    "5702582111901"
+   ],
+   "barcode_sources": [
+    "https://www.webapoteket.dk/apovit-d-vitamin-35-g-200-stk"
+   ],
+   "pack": "200 tablets",
+   "sources": [
+    "https://www.webapoteket.dk/apovit-d-vitamin-35-g-200-stk"
+   ],
+   "evidence": "webapoteket.dk product page: 'Indhold' table (Mængde pr. dagsdosis / % af RI) + dosage text; EAN = gtin13 in the page's product data; read 14 Dec 2026.",
+   "notes": ""
+  },
+  {
+   "key": "solgar-vitamin-d3-25",
+   "name": "Solgar Vitamin D3 1000 IU (25 µg)",
+   "brand": "Solgar",
+   "short": "Solgar D3 25 µg",
+   "kind": "other",
+   "item": "Vitamin D",
+   "icon": "pill",
+   "dose": "1 softgel",
+   "goal": 1,
+   "n": {
+    "vitD": 25
+   },
+   "extra": [],
+   "barcodes": [
+    "033984033412",
+    "0033984033412"
+   ],
+   "barcode_sources": [
+    "https://www.matas.dk/solgar-vitamin-d3-25-ug-250-kaps"
+   ],
+   "pack": "250 softgels",
+   "sources": [
+    "https://www.matas.dk/solgar-vitamin-d3-25-ug-250-kaps"
+   ],
+   "evidence": "matas.dk product page: nutrient table 'Indhold pr. daglig dosis' (or the 'Om produktet' label text) + 'Dosis'; EAN from 'Specifikationer' (EAN row); read 14 Dec 2026.",
+   "notes": "Matas' EAN row prints \"33984033412\" (leading zero dropped): the UPC-A is 033984033412, EAN-13 form 0033984033412 (same code, check digit OK). Match a scan ignoring leading zeros."
+  },
+  {
+   "key": "livol-c-500",
+   "name": "Livol C-vitamin 500 mg",
+   "brand": "Livol",
+   "short": "Livol C 500 mg",
+   "kind": "other",
+   "item": "Vitamin C",
+   "icon": "pill",
+   "dose": "1 tablet",
+   "goal": 1,
+   "n": {
+    "vitC": 500
+   },
+   "extra": [],
+   "barcodes": [
+    "5702071500131"
+   ],
+   "barcode_sources": [
+    "https://www.med24.dk/kosttilskud/vitaminer/c-vitamin/livol-c-vitamin-500-mg-230-tabl"
+   ],
+   "pack": "230 tablets",
+   "sources": [
+    "https://www.med24.dk/kosttilskud/vitaminer/c-vitamin/livol-c-vitamin-500-mg-230-tabl"
+   ],
+   "evidence": "med24.dk product page, nutrient table ('Daglig dosis / Mængde / Enhed / RI') + 'Dosering og anvendelse'; EAN = gtin13 in the page's product data; read 14 Dec 2026.",
+   "notes": ""
+  },
+  {
+   "key": "matas-c-vitamin-500",
+   "name": "Matas Striber C-vitamin 500 mg",
+   "brand": "Matas Striber",
+   "short": "Matas C 500 mg",
+   "kind": "other",
+   "item": "Vitamin C",
+   "icon": "pill",
+   "dose": "1 tablet",
+   "goal": 1,
+   "n": {
+    "vitC": 500
+   },
+   "extra": [],
+   "barcodes": [
+    "5719801008720"
+   ],
+   "barcode_sources": [
+    "https://www.matas.dk/matas-striber-c-vitamin-500-mg-200-tabl"
+   ],
+   "pack": "200 tablets",
+   "sources": [
+    "https://www.matas.dk/matas-striber-c-vitamin-500-mg-200-tabl"
+   ],
+   "evidence": "matas.dk product page: nutrient table 'Indhold pr. daglig dosis' (or the 'Om produktet' label text) + 'Dosis'; EAN from 'Specifikationer' (EAN row); read 14 Dec 2026.",
+   "notes": ""
+  },
+  {
+   "key": "apovit-c-vitamin-500",
+   "name": "Apovit C-vitamin 500 mg",
+   "brand": "Apovit",
+   "short": "Apovit C 500 mg",
+   "kind": "other",
+   "item": "Vitamin C",
+   "icon": "pill",
+   "dose": "1 tablet",
+   "goal": 1,
+   "n": {
+    "vitC": 500
+   },
+   "extra": [],
+   "barcodes": [
+    "5702582207253"
+   ],
+   "barcode_sources": [
+    "https://www.webapoteket.dk/apovit-c-vitamin-500-mg-100-stk"
+   ],
+   "pack": "100 tablets",
+   "sources": [
+    "https://www.webapoteket.dk/apovit-c-vitamin-500-mg-100-stk"
+   ],
+   "evidence": "webapoteket.dk product page: 'Indhold' table (Mængde pr. dagsdosis / % af RI) + dosage text; EAN = gtin13 in the page's product data; read 14 Dec 2026.",
+   "notes": ""
+  },
+  {
+   "key": "livol-b-vitaminer",
+   "name": "Livol B-vitaminer",
+   "brand": "Livol",
+   "short": "Livol B-vitaminer",
+   "kind": "other",
+   "item": "B vitamins",
+   "icon": "pill",
+   "dose": "2 tablets",
+   "goal": 1,
+   "n": {
+    "vitB1": 28,
+    "vitB2": 22,
+    "niacin": 120,
+    "vitB6": 10,
+    "folate": 360,
+    "vitB12": 18
+   },
+   "extra": [
+    [
+     "Pantothenic acid (B5)",
+     54,
+     "mg",
+     6
+    ]
+   ],
+   "barcodes": [
+    "5702071500124"
+   ],
+   "barcode_sources": [
+    "https://www.med24.dk/kosttilskud/vitaminer/b-vitamin/sammensatte-b-vitaminer/livol-b-vitaminer-280-tabl"
+   ],
+   "pack": "280 tablets",
+   "sources": [
+    "https://www.med24.dk/kosttilskud/vitaminer/b-vitamin/sammensatte-b-vitaminer/livol-b-vitaminer-280-tabl"
+   ],
+   "evidence": "med24.dk product page, nutrient table ('Daglig dosis / Mængde / Enhed / RI') + 'Dosering og anvendelse'; EAN = gtin13 in the page's product data; read 14 Dec 2026.",
+   "notes": "Label: adults and children over 15, 2 tablets with a meal; table per 2 tablets."
+  },
+  {
+   "key": "pharmanord-bio-b-kompleks",
+   "name": "Pharma Nord Bio-B-Kompleks",
+   "brand": "Pharma Nord",
+   "short": "Bio-B-Kompleks",
+   "kind": "other",
+   "item": "B vitamins",
+   "icon": "pill",
+   "dose": "1 tablet",
+   "goal": 1,
+   "n": {
+    "niacin": 50,
+    "vitB6": 10,
+    "vitB2": 8,
+    "vitB1": 7,
+    "folate": 400,
+    "vitB12": 5
+   },
+   "extra": [
+    [
+     "Pantothenic acid (B5)",
+     25,
+     "mg",
+     6
+    ],
+    [
+     "Biotin",
+     300,
+     "µg",
+     50
+    ]
+   ],
+   "barcodes": [
+    "5709976350205"
+   ],
+   "barcode_sources": [
+    "https://www.med24.dk/kosttilskud/veganske-kosttilskud/bio-b-kompleks-60-tabl"
+   ],
+   "pack": "60 tablets",
+   "sources": [
+    "https://www.med24.dk/kosttilskud/veganske-kosttilskud/bio-b-kompleks-60-tabl"
+   ],
+   "evidence": "med24.dk product page, nutrient table ('Daglig dosis / Mængde / Enhed / RI') + 'Dosering og anvendelse'; EAN = gtin13 in the page's product data; read 14 Dec 2026.",
+   "notes": ""
+  },
+  {
+   "key": "nani-vitamin-b12",
+   "name": "Nani Vitamin B12",
+   "brand": "Nani",
+   "short": "Nani B12",
+   "kind": "other",
+   "item": "B12",
+   "icon": "pill",
+   "dose": "1 lozenge",
+   "goal": 1,
+   "n": {
+    "vitB12": 500
+   },
+   "extra": [],
+   "barcodes": [
+    "5713258053081"
+   ],
+   "barcode_sources": [
+    "https://www.med24.dk/kosttilskud/vitaminer/b-vitamin/b12-vitamin-cobalamin/nani-vitamin-b12-90-sugetabl"
+   ],
+   "pack": "90 lozenges",
+   "sources": [
+    "https://www.med24.dk/kosttilskud/vitaminer/b-vitamin/b12-vitamin-cobalamin/nani-vitamin-b12-90-sugetabl"
+   ],
+   "evidence": "med24.dk product page, nutrient table ('Daglig dosis / Mængde / Enhed / RI') + 'Dosering og anvendelse'; EAN = gtin13 in the page's product data; read 14 Dec 2026.",
+   "notes": "Methylcobalamin 500 µg."
+  },
+  {
+   "key": "matas-b12-1mg",
+   "name": "Matas Striber B12-vitamin 1 mg",
+   "brand": "Matas Striber",
+   "short": "Matas B12 1 mg",
+   "kind": "other",
+   "item": "B12",
+   "icon": "pill",
+   "dose": "1 lozenge",
+   "goal": 1,
+   "n": {
+    "vitB12": 1000
+   },
+   "extra": [],
+   "barcodes": [
+    "5719807613362"
+   ],
+   "barcode_sources": [
+    "https://www.matas.dk/matas-striber-b12-1-mg-100-tabl"
+   ],
+   "pack": "100 lozenges",
+   "sources": [
+    "https://www.matas.dk/matas-striber-b12-1-mg-100-tabl"
+   ],
+   "evidence": "matas.dk product page: nutrient table 'Indhold pr. daglig dosis' (or the 'Om produktet' label text) + 'Dosis'; EAN from 'Specifikationer' (EAN row); read 14 Dec 2026.",
+   "notes": "Citrus lozenge, 1000 µg."
+  },
+  {
+   "key": "pharmanord-bio-active-b12",
+   "name": "Pharma Nord Bio-Active B12",
+   "brand": "Pharma Nord",
+   "short": "Bio-Active B12",
+   "kind": "other",
+   "item": "B12",
+   "icon": "pill",
+   "dose": "1 tablet",
+   "goal": 1,
+   "n": {
+    "vitB12": 600
+   },
+   "extra": [],
+   "barcodes": [
+    "5709976351202"
+   ],
+   "barcode_sources": [
+    "https://www.matas.dk/pharma-nord-bio-active-b12-60-tabl-60-tabl"
+   ],
+   "pack": "60 tablets",
+   "sources": [
+    "https://www.matas.dk/pharma-nord-bio-active-b12-60-tabl-60-tabl"
+   ],
+   "evidence": "matas.dk product page: nutrient table 'Indhold pr. daglig dosis' (or the 'Om produktet' label text) + 'Dosis'; EAN from 'Specifikationer' (EAN row); read 14 Dec 2026.",
+   "notes": "Label: 1-2 tablets a day (one tick = 1 tablet, 600 µg)."
+  },
+  {
+   "key": "apovit-b12-1000",
+   "name": "Apovit B12-vitamin 1000 µg",
+   "brand": "Apovit",
+   "short": "Apovit B12",
+   "kind": "other",
+   "item": "B12",
+   "icon": "pill",
+   "dose": "1 chewable tablet",
+   "goal": 1,
+   "n": {
+    "vitB12": 1000
+   },
+   "extra": [],
+   "barcodes": [
+    "5711313007390"
+   ],
+   "barcode_sources": [
+    "https://www.webapoteket.dk/apovit-b12-vitamin-1000-g-1000-g-90-stk"
+   ],
+   "pack": "90 chewable tablets",
+   "sources": [
+    "https://www.webapoteket.dk/apovit-b12-vitamin-1000-g-1000-g-90-stk"
+   ],
+   "evidence": "webapoteket.dk product page: 'Indhold' table (Mængde pr. dagsdosis / % af RI) + dosage text; EAN = gtin13 in the page's product data; read 14 Dec 2026.",
+   "notes": ""
+  },
+  {
+   "key": "pharmanord-bio-folin-400",
+   "name": "Pharma Nord Bio-Folin 400 µg",
+   "brand": "Pharma Nord",
+   "short": "Bio-Folin 400",
+   "kind": "other",
+   "item": "Folic acid",
+   "icon": "pill",
+   "dose": "1 tablet",
+   "goal": 1,
+   "n": {
+    "folate": 400
+   },
+   "extra": [],
+   "barcodes": [
+    "5709976400306"
+   ],
+   "barcode_sources": [
+    "https://www.med24.dk/kosttilskud/vitaminer/b-vitamin/b9-vitamin-folat/folinsyre/bio-folin-400-g-180-tabl"
+   ],
+   "pack": "180 tablets",
+   "sources": [
+    "https://www.med24.dk/kosttilskud/vitaminer/b-vitamin/b9-vitamin-folat/folinsyre/bio-folin-400-g-180-tabl"
+   ],
+   "evidence": "med24.dk product page, nutrient table ('Daglig dosis / Mængde / Enhed / RI') + 'Dosering og anvendelse'; EAN = gtin13 in the page's product data; read 14 Dec 2026.",
+   "notes": "Folate as methylfolate (5-MTHF glucosamine salt)."
+  },
+  {
+   "key": "matas-folsyre-200",
+   "name": "Matas Striber Folsyre 200 µg",
+   "brand": "Matas Striber",
+   "short": "Matas Folsyre 200",
+   "kind": "other",
+   "item": "Folic acid",
+   "icon": "pill",
+   "dose": "1 tablet",
+   "goal": 1,
+   "n": {
+    "folate": 200
+   },
+   "extra": [],
+   "barcodes": [
+    "5719807612839"
+   ],
+   "barcode_sources": [
+    "https://www.matas.dk/matas-striber-folsyre-200-mcg-100-tabl"
+   ],
+   "pack": "100 tablets",
+   "sources": [
+    "https://www.matas.dk/matas-striber-folsyre-200-mcg-100-tabl"
+   ],
+   "evidence": "matas.dk product page: nutrient table 'Indhold pr. daglig dosis' (or the 'Om produktet' label text) + 'Dosis'; EAN from 'Specifikationer' (EAN row); read 14 Dec 2026.",
+   "notes": "Label: 1-2 tablets a day (one tick = 1 tablet)."
+  },
+  {
+   "key": "apovit-folsyre-400",
+   "name": "Apovit Folsyre 400 µg",
+   "brand": "Apovit",
+   "short": "Apovit Folsyre",
+   "kind": "other",
+   "item": "Folic acid",
+   "icon": "pill",
+   "dose": "1 tablet",
+   "goal": 1,
+   "n": {
+    "folate": 400
+   },
+   "extra": [],
+   "barcodes": [
+    "5702582154373"
+   ],
+   "barcode_sources": [
+    "https://www.webapoteket.dk/apovit-folsyre-400-g-100-stk"
+   ],
+   "pack": "100 tablets",
+   "sources": [
+    "https://www.webapoteket.dk/apovit-folsyre-400-g-100-stk"
+   ],
+   "evidence": "webapoteket.dk product page: 'Indhold' table (Mængde pr. dagsdosis / % af RI) + dosage text; EAN = gtin13 in the page's product data; read 14 Dec 2026.",
+   "notes": "Label prints 0.4 mg = 400 µg."
+  },
+  {
+   "key": "livol-magnesium",
+   "name": "Livol Magnesium",
+   "brand": "Livol",
+   "short": "Livol Magnesium",
+   "kind": "other",
+   "item": "Magnesium",
+   "icon": "pill",
+   "dose": "1 tablet",
+   "goal": 1,
+   "n": {
+    "magnesium": 233
+   },
+   "extra": [],
+   "barcodes": [
+    "5702071500070"
+   ],
+   "barcode_sources": [
+    "https://www.med24.dk/kosttilskud/mineraler/magnesium/livol-magnesium-150-tabl"
+   ],
+   "pack": "150 tablets",
+   "sources": [
+    "https://www.med24.dk/kosttilskud/mineraler/magnesium/livol-magnesium-150-tabl"
+   ],
+   "evidence": "med24.dk product page, nutrient table ('Daglig dosis / Mængde / Enhed / RI') + 'Dosering og anvendelse'; EAN = gtin13 in the page's product data; read 14 Dec 2026.",
+   "notes": ""
+  },
+  {
+   "key": "pharmanord-bio-magnesium",
+   "name": "Pharma Nord Bio-Magnesium",
+   "brand": "Pharma Nord",
+   "short": "Bio-Magnesium",
+   "kind": "other",
+   "item": "Magnesium",
+   "icon": "pill",
+   "dose": "1 tablet",
+   "goal": 1,
+   "n": {
+    "magnesium": 200
+   },
+   "extra": [],
+   "barcodes": [
+    "5709976231207"
+   ],
+   "barcode_sources": [
+    "https://www.med24.dk/kosttilskud/mineraler/magnesium/bio-magnesium-60-tabl"
+   ],
+   "pack": "60 tablets",
+   "sources": [
+    "https://www.med24.dk/kosttilskud/mineraler/magnesium/bio-magnesium-60-tabl"
+   ],
+   "evidence": "med24.dk product page, nutrient table ('Daglig dosis / Mængde / Enhed / RI') + 'Dosering og anvendelse'; EAN = gtin13 in the page's product data; read 14 Dec 2026.",
+   "notes": ""
+  },
+  {
+   "key": "nani-magnesium",
+   "name": "Nani Magnesium",
+   "brand": "Nani",
+   "short": "Nani Magnesium",
+   "kind": "other",
+   "item": "Magnesium",
+   "icon": "pill",
+   "dose": "1 capsule",
+   "goal": 1,
+   "n": {
+    "magnesium": 100
+   },
+   "extra": [],
+   "barcodes": [
+    "5713258053159"
+   ],
+   "barcode_sources": [
+    "https://www.med24.dk/kosttilskud/mineraler/magnesium/nani-magnesium-60-kaps"
+   ],
+   "pack": "60 capsules",
+   "sources": [
+    "https://www.med24.dk/kosttilskud/mineraler/magnesium/nani-magnesium-60-kaps"
+   ],
+   "evidence": "med24.dk product page, nutrient table ('Daglig dosis / Mængde / Enhed / RI') + 'Dosering og anvendelse'; EAN = gtin13 in the page's product data; read 14 Dec 2026.",
+   "notes": ""
+  },
+  {
+   "key": "matas-magnesium-200",
+   "name": "Matas Striber Magnesium 200 mg",
+   "brand": "Matas Striber",
+   "short": "Matas Magnesium",
+   "kind": "other",
+   "item": "Magnesium",
+   "icon": "pill",
+   "dose": "1 tablet",
+   "goal": 1,
+   "n": {
+    "magnesium": 200
+   },
+   "extra": [],
+   "barcodes": [
+    "5719807613041"
+   ],
+   "barcode_sources": [
+    "https://www.matas.dk/matas-striber-magnesium-200-mg-300-tabl"
+   ],
+   "pack": "300 tablets",
+   "sources": [
+    "https://www.matas.dk/matas-striber-magnesium-200-mg-300-tabl"
+   ],
+   "evidence": "matas.dk product page: nutrient table 'Indhold pr. daglig dosis' (or the 'Om produktet' label text) + 'Dosis'; EAN from 'Specifikationer' (EAN row); read 14 Dec 2026.",
+   "notes": "A 100-tablet pack exists (not checked)."
+  },
+  {
+   "key": "matas-magnesium-glycinat",
+   "name": "Matas Striber Magnesium Glycinat",
+   "brand": "Matas Striber",
+   "short": "Matas Mg Glycinat",
+   "kind": "other",
+   "item": "Magnesium",
+   "icon": "pill",
+   "dose": "3 capsules",
+   "goal": 1,
+   "n": {
+    "magnesium": 200
+   },
+   "extra": [],
+   "barcodes": [
+    "5719808460927"
+   ],
+   "barcode_sources": [
+    "https://www.matas.dk/matas-striber-magnesium-glycinat-90-stk"
+   ],
+   "pack": "90 capsules",
+   "sources": [
+    "https://www.matas.dk/matas-striber-magnesium-glycinat-90-stk"
+   ],
+   "evidence": "matas.dk product page: nutrient table 'Indhold pr. daglig dosis' (or the 'Om produktet' label text) + 'Dosis'; EAN from 'Specifikationer' (EAN row); read 14 Dec 2026.",
+   "notes": "Label: 3 capsules a day (67 mg each); table per 3 capsules."
+  },
+  {
+   "key": "bodylab-magnesium",
+   "name": "Bodylab Magnesium",
+   "brand": "Bodylab",
+   "short": "Bodylab Magnesium",
+   "kind": "other",
+   "item": "Magnesium",
+   "icon": "pill",
+   "dose": "1 capsule",
+   "goal": 1,
+   "n": {
+    "magnesium": 230
+   },
+   "extra": [],
+   "barcodes": [
+    "5711657018595"
+   ],
+   "barcode_sources": [
+    "https://www.matas.dk/bodylab-magnesium-90-kaps",
+    "https://world.openfoodfacts.org/product/5711657018595"
+   ],
+   "pack": "90 capsules",
+   "sources": [
+    "https://www.matas.dk/bodylab-magnesium-90-kaps"
+   ],
+   "evidence": "matas.dk product page: nutrient table 'Indhold pr. daglig dosis' (or the 'Om produktet' label text) + 'Dosis'; EAN from 'Specifikationer' (EAN row); read 14 Dec 2026.",
+   "notes": "Same barcode on Open Food Facts (Bodylab Magnesium, 90 styk)."
+  },
+  {
+   "key": "apovit-magnesium-230",
+   "name": "Apovit Magnesium 230 mg",
+   "brand": "Apovit",
+   "short": "Apovit Magnesium",
+   "kind": "other",
+   "item": "Magnesium",
+   "icon": "pill",
+   "dose": "1 tablet",
+   "goal": 1,
+   "n": {
+    "magnesium": 230
+   },
+   "extra": [],
+   "barcodes": [
+    "5702582214602"
+   ],
+   "barcode_sources": [
+    "https://www.webapoteket.dk/apovit-magnesium-230-mg-60-stk"
+   ],
+   "pack": "60 tablets",
+   "sources": [
+    "https://www.webapoteket.dk/apovit-magnesium-230-mg-60-stk"
+   ],
+   "evidence": "webapoteket.dk product page: 'Indhold' table (Mængde pr. dagsdosis / % af RI) + dosage text; EAN = gtin13 in the page's product data; read 14 Dec 2026.",
+   "notes": ""
+  },
+  {
+   "key": "biosym-omnizink-3",
+   "name": "Biosym OmniZink 3",
+   "brand": "Biosym",
+   "short": "OmniZink 3",
+   "kind": "other",
+   "item": "Zinc",
+   "icon": "pill",
+   "dose": "1 tablet",
+   "goal": 1,
+   "n": {
+    "zinc": 20
+   },
+   "extra": [],
+   "barcodes": [
+    "5705380168641"
+   ],
+   "barcode_sources": [
+    "https://www.med24.dk/kosttilskud/mineraler/zink/omnizink-3-100-tabl"
+   ],
+   "pack": "100 tablets",
+   "sources": [
+    "https://www.med24.dk/kosttilskud/mineraler/zink/omnizink-3-100-tabl"
+   ],
+   "evidence": "med24.dk product page, nutrient table ('Daglig dosis / Mængde / Enhed / RI') + 'Dosering og anvendelse'; EAN = gtin13 in the page's product data; read 14 Dec 2026.",
+   "notes": "Label: adults, 1 tablet a day."
+  },
+  {
+   "key": "matas-zink-8",
+   "name": "Matas Striber Zink 8 mg",
+   "brand": "Matas Striber",
+   "short": "Matas Zink 8 mg",
+   "kind": "other",
+   "item": "Zinc",
+   "icon": "pill",
+   "dose": "1 tablet",
+   "goal": 1,
+   "n": {
+    "zinc": 8
+   },
+   "extra": [],
+   "barcodes": [
+    "5719807613065"
+   ],
+   "barcode_sources": [
+    "https://www.matas.dk/matas-striber-zink-8-mg-100-tabl"
+   ],
+   "pack": "100 tablets",
+   "sources": [
+    "https://www.matas.dk/matas-striber-zink-8-mg-100-tabl"
+   ],
+   "evidence": "matas.dk product page: nutrient table 'Indhold pr. daglig dosis' (or the 'Om produktet' label text) + 'Dosis'; EAN from 'Specifikationer' (EAN row); read 14 Dec 2026.",
+   "notes": ""
+  },
+  {
+   "key": "pharmanord-bio-zink",
+   "name": "Pharma Nord Bio-Zink",
+   "brand": "Pharma Nord",
+   "short": "Bio-Zink",
+   "kind": "other",
+   "item": "Zinc",
+   "icon": "pill",
+   "dose": "1 tablet",
+   "goal": 1,
+   "n": {
+    "zinc": 8
+   },
+   "extra": [],
+   "barcodes": [
+    "5709976103405"
+   ],
+   "barcode_sources": [
+    "https://www.matas.dk/pharma-nord-bio-zink-120-tabl"
+   ],
+   "pack": "120 tablets",
+   "sources": [
+    "https://www.matas.dk/pharma-nord-bio-zink-120-tabl"
+   ],
+   "evidence": "matas.dk product page: nutrient table 'Indhold pr. daglig dosis' (or the 'Om produktet' label text) + 'Dosis'; EAN from 'Specifikationer' (EAN row); read 14 Dec 2026.",
+   "notes": ""
+  },
+  {
+   "key": "apovit-zink-15",
+   "name": "Apovit Zink 15 mg",
+   "brand": "Apovit",
+   "short": "Apovit Zink 15 mg",
+   "kind": "other",
+   "item": "Zinc",
+   "icon": "pill",
+   "dose": "1 tablet",
+   "goal": 1,
+   "n": {
+    "zinc": 15
+   },
+   "extra": [],
+   "barcodes": [
+    "5702582214596"
+   ],
+   "barcode_sources": [
+    "https://www.webapoteket.dk/apovit-zink-15-mg-100-stk"
+   ],
+   "pack": "100 depot tablets",
+   "sources": [
+    "https://www.webapoteket.dk/apovit-zink-15-mg-100-stk"
+   ],
+   "evidence": "webapoteket.dk product page: 'Indhold' table (Mængde pr. dagsdosis / % af RI) + dosage text; EAN = gtin13 in the page's product data; read 14 Dec 2026.",
+   "notes": ""
+  },
+  {
+   "key": "bodylab-zma",
+   "name": "Bodylab ZMA",
+   "brand": "Bodylab",
+   "short": "Bodylab ZMA",
+   "kind": "other",
+   "item": "ZMA",
+   "icon": "pill",
+   "dose": "2 capsules",
+   "goal": 1,
+   "n": {
+    "magnesium": 180,
+    "zinc": 20,
+    "vitB6": 6.7
+   },
+   "extra": [],
+   "barcodes": [
+    "5711657024688"
+   ],
+   "barcode_sources": [
+    "https://www.med24.dk/kosttilskud/vitaminer/multivitaminer/bodylab-zma-120-kap"
+   ],
+   "pack": "120 capsules",
+   "sources": [
+    "https://www.med24.dk/kosttilskud/vitaminer/multivitaminer/bodylab-zma-120-kap"
+   ],
+   "evidence": "med24.dk product page, nutrient table ('Daglig dosis / Mængde / Enhed / RI') + 'Dosering og anvendelse'; EAN = gtin13 in the page's product data; read 14 Dec 2026.",
+   "notes": "Zinc + magnesium + B6. Label: 2 capsules a day with water; table per daily dose."
+  },
+  {
+   "key": "matas-selen-110",
+   "name": "Matas Striber Selen 110 µg",
+   "brand": "Matas Striber",
+   "short": "Matas Selen 110",
+   "kind": "other",
+   "item": "Selenium",
+   "icon": "pill",
+   "dose": "1 tablet",
+   "goal": 1,
+   "n": {
+    "selenium": 110
+   },
+   "extra": [],
+   "barcodes": [
+    "5719807613058"
+   ],
+   "barcode_sources": [
+    "https://www.matas.dk/matas-striber-selen-110-mcg-100-tabl"
+   ],
+   "pack": "100 tablets",
+   "sources": [
+    "https://www.matas.dk/matas-striber-selen-110-mcg-100-tabl"
+   ],
+   "evidence": "matas.dk product page: nutrient table 'Indhold pr. daglig dosis' (or the 'Om produktet' label text) + 'Dosis'; EAN from 'Specifikationer' (EAN row); read 14 Dec 2026.",
+   "notes": "Organic selenium."
+  },
+  {
+   "key": "pharmanord-bio-selen-zink",
+   "name": "Pharma Nord Bio-Selen + Zink",
+   "brand": "Pharma Nord",
+   "short": "Bio-Selen+Zink",
+   "kind": "other",
+   "item": "Selenium + zinc",
+   "icon": "pill",
+   "dose": "1 tablet",
+   "goal": 1,
+   "n": {
+    "vitA": 800,
+    "vitB6": 2,
+    "vitC": 90,
+    "vitE": 15,
+    "selenium": 100,
+    "zinc": 8
+   },
+   "extra": [],
+   "barcodes": [
+    "5709976011304"
+   ],
+   "barcode_sources": [
+    "https://www.med24.dk/kosttilskud/mineraler/zink/bio-selen-plus-zink-90-tabl",
+    "https://www.matas.dk/pharma-nord-bio-selen-zink-90-tabl"
+   ],
+   "pack": "90 tablets",
+   "sources": [
+    "https://www.med24.dk/kosttilskud/mineraler/zink/bio-selen-plus-zink-90-tabl",
+    "https://www.matas.dk/pharma-nord-bio-selen-zink-90-tabl"
+   ],
+   "evidence": "med24.dk product page, nutrient table ('Daglig dosis / Mængde / Enhed / RI') + 'Dosering og anvendelse'; EAN = gtin13 in the page's product data; read 14 Dec 2026. Same EAN and table on matas.dk.",
+   "notes": "Selenium yeast (SelenoPrecise) with zinc and vitamins A, B6, C, E. A 360-tablet pack exists (not checked)."
+  },
+  {
+   "key": "aminojern",
+   "name": "AminoJern",
+   "brand": "aminoJern",
+   "short": "AminoJern",
+   "kind": "other",
+   "item": "Iron",
+   "icon": "pill",
+   "dose": "1 tablet",
+   "goal": 1,
+   "n": {
+    "iron": 25
+   },
+   "extra": [],
+   "barcodes": [
+    "5707366004011"
+   ],
+   "barcode_sources": [
+    "https://www.med24.dk/kosttilskud/mineraler/jern/aminojern-100-tabl"
+   ],
+   "pack": "100 tablets",
+   "sources": [
+    "https://www.med24.dk/kosttilskud/mineraler/jern/aminojern-100-tabl"
+   ],
+   "evidence": "med24.dk product page, nutrient table ('Daglig dosis / Mængde / Enhed / RI') + 'Dosering og anvendelse'; EAN = gtin13 in the page's product data; read 14 Dec 2026.",
+   "notes": "Iron as Ferrochel amino acid chelate. Also for pregnant women (label)."
+  },
+  {
+   "key": "livol-jern",
+   "name": "Livol Jern",
+   "brand": "Livol",
+   "short": "Livol Jern",
+   "kind": "other",
+   "item": "Iron",
+   "icon": "pill",
+   "dose": "1 chewable tablet",
+   "goal": 1,
+   "n": {
+    "iron": 14,
+    "vitC": 12
+   },
+   "extra": [],
+   "barcodes": [
+    "5702071506751"
+   ],
+   "barcode_sources": [
+    "https://www.med24.dk/kosttilskud/mineraler/jern/livol-jern-140-tyggetabl"
+   ],
+   "pack": "140 chewable tablets",
+   "sources": [
+    "https://www.med24.dk/kosttilskud/mineraler/jern/livol-jern-140-tyggetabl"
+   ],
+   "evidence": "med24.dk product page, nutrient table ('Daglig dosis / Mængde / Enhed / RI') + 'Dosering og anvendelse'; EAN = gtin13 in the page's product data; read 14 Dec 2026.",
+   "notes": ""
+  },
+  {
+   "key": "matas-jern-haemoglobin",
+   "name": "Matas Striber Jern + Hæmoglobin",
+   "brand": "Matas Striber",
+   "short": "Matas Jern",
+   "kind": "other",
+   "item": "Iron",
+   "icon": "pill",
+   "dose": "1 tablet",
+   "goal": 1,
+   "n": {
+    "iron": 10,
+    "vitC": 15
+   },
+   "extra": [
+    [
+     "Haemoglobin",
+     350,
+     "mg",
+     0
+    ]
+   ],
+   "barcodes": [
+    "5719807613027"
+   ],
+   "barcode_sources": [
+    "https://www.matas.dk/matas-striber-jern-haemoglobin-100-tabl"
+   ],
+   "pack": "100 tablets",
+   "sources": [
+    "https://www.matas.dk/matas-striber-jern-haemoglobin-100-tabl"
+   ],
+   "evidence": "matas.dk product page: nutrient table 'Indhold pr. daglig dosis' (or the 'Om produktet' label text) + 'Dosis'; EAN from 'Specifikationer' (EAN row); read 14 Dec 2026.",
+   "notes": "Iron from 350 mg haemoglobin + 28 mg ferrous fumarate (10 mg iron in total). Label: 1-2 tablets a day (one tick = 1 tablet)."
+  },
+  {
+   "key": "apotekets-jern-25",
+   "name": "Apotekets Jern 25 mg",
+   "brand": "Apotekets",
+   "short": "Apotekets Jern 25",
+   "kind": "other",
+   "item": "Iron",
+   "icon": "pill",
+   "dose": "1 tablet",
+   "goal": 1,
+   "n": {
+    "iron": 25
+   },
+   "extra": [],
+   "barcodes": [
+    "5709556014817"
+   ],
+   "barcode_sources": [
+    "https://www.webapoteket.dk/apotekets-jern-25-mg-25-mg-100-stk"
+   ],
+   "pack": "100 tablets",
+   "sources": [
+    "https://www.webapoteket.dk/apotekets-jern-25-mg-25-mg-100-stk"
+   ],
+   "evidence": "webapoteket.dk product page: 'Indhold' table (Mængde pr. dagsdosis / % af RI) + dosage text; EAN = gtin13 in the page's product data; read 14 Dec 2026.",
+   "notes": "Ferrous bisglycinate (Ferrochel)."
+  },
+  {
+   "key": "livol-kalk-d",
+   "name": "Livol Kalk + D-vitamin",
+   "brand": "Livol",
+   "short": "Livol Kalk + D",
+   "kind": "other",
+   "item": "Calcium + D",
+   "icon": "pill",
+   "dose": "1 tablet",
+   "goal": 1,
+   "n": {
+    "calcium": 400,
+    "vitD": 5
+   },
+   "extra": [],
+   "barcodes": [
+    "5702071500100"
+   ],
+   "barcode_sources": [
+    "https://www.med24.dk/kosttilskud/mineraler/calcium-kalk/livol-kalk-plus-d-vitamin-225-tabl"
+   ],
+   "pack": "225 tablets",
+   "sources": [
+    "https://www.med24.dk/kosttilskud/mineraler/calcium-kalk/livol-kalk-plus-d-vitamin-225-tabl"
+   ],
+   "evidence": "med24.dk product page, nutrient table ('Daglig dosis / Mængde / Enhed / RI') + 'Dosering og anvendelse'; EAN = gtin13 in the page's product data; read 14 Dec 2026. The label table is per 2 tablets (800 mg + 10 µg); values here = label / 2.",
+   "notes": "Label: 1 tablet 1-2 times a day (one tick = 1 tablet)."
+  },
+  {
+   "key": "unikalk-forte-20",
+   "name": "UniKalk Forte 20",
+   "brand": "UniKalk",
+   "short": "UniKalk Forte 20",
+   "kind": "other",
+   "item": "Calcium + D",
+   "icon": "pill",
+   "dose": "1 tablet",
+   "goal": 1,
+   "n": {
+    "calcium": 400,
+    "vitD": 20
+   },
+   "extra": [],
+   "barcodes": [
+    "5702071507352"
+   ],
+   "barcode_sources": [
+    "https://www.med24.dk/kosttilskud/mineraler/calcium-kalk/unikalk-forte-20-180-tabl"
+   ],
+   "pack": "180 tablets",
+   "sources": [
+    "https://www.med24.dk/kosttilskud/mineraler/calcium-kalk/unikalk-forte-20-180-tabl"
+   ],
+   "evidence": "med24.dk product page, nutrient table ('Daglig dosis / Mængde / Enhed / RI') + 'Dosering og anvendelse'; EAN = gtin13 in the page's product data; read 14 Dec 2026.",
+   "notes": "Label: 1 tablet 1-2 times a day, spread over two meals."
+  },
+  {
+   "key": "pharmanord-bio-calcium-d3-k1-k2",
+   "name": "Pharma Nord Bio-Calcium + D3 + K1 + K2",
+   "brand": "Pharma Nord",
+   "short": "Bio-Calcium",
+   "kind": "other",
+   "item": "Calcium + D",
+   "icon": "pill",
+   "dose": "2 tablets",
+   "goal": 1,
+   "n": {
+    "calcium": 1000,
+    "vitD": 10,
+    "vitK": 70
+   },
+   "extra": [],
+   "barcodes": [
+    "5709976131507"
+   ],
+   "barcode_sources": [
+    "https://www.med24.dk/kosttilskud/mineraler/calcium-kalk/bio-calcium-plus-d3-plus-k1-plus-k2-150-tabl"
+   ],
+   "pack": "150 tablets",
+   "sources": [
+    "https://www.med24.dk/kosttilskud/mineraler/calcium-kalk/bio-calcium-plus-d3-plus-k1-plus-k2-150-tabl"
+   ],
+   "evidence": "med24.dk product page, nutrient table ('Daglig dosis / Mængde / Enhed / RI') + 'Dosering og anvendelse'; EAN = gtin13 in the page's product data; read 14 Dec 2026.",
+   "notes": "Label: 2 tablets a day (chew or swallow); table per 2 tablets."
+  },
+  {
+   "key": "matas-kalk-400-d3-20",
+   "name": "Matas Striber Kalk 400 mg + D3 20 µg",
+   "brand": "Matas Striber",
+   "short": "Matas Kalk + D3",
+   "kind": "other",
+   "item": "Calcium + D",
+   "icon": "pill",
+   "dose": "1 tablet",
+   "goal": 2,
+   "n": {
+    "calcium": 400,
+    "vitD": 20
+   },
+   "extra": [],
+   "barcodes": [
+    "5719807612969"
+   ],
+   "barcode_sources": [
+    "https://www.matas.dk/matas-striber-kalk-400-mgd3-20-mcg-180-tabl"
+   ],
+   "pack": "180 tablets",
+   "sources": [
+    "https://www.matas.dk/matas-striber-kalk-400-mgd3-20-mcg-180-tabl"
+   ],
+   "evidence": "matas.dk product page: nutrient table 'Indhold pr. daglig dosis' (or the 'Om produktet' label text) + 'Dosis'; EAN from 'Specifikationer' (EAN row); read 14 Dec 2026. Label daily dose (2 tablets) = 800 mg calcium + 40 µg D; values here = per tablet.",
+   "notes": "Label: 2 tablets a day, 1 morning + 1 evening (goal 2)."
+  },
+  {
+   "key": "multi-tabs-kalk-500-d3",
+   "name": "Multi-tabs Kalk 500 mg + D3 25 µg",
+   "brand": "Multi-tabs",
+   "short": "Multi-tabs Kalk",
+   "kind": "other",
+   "item": "Calcium + D",
+   "icon": "pill",
+   "dose": "1 tablet",
+   "goal": 1,
+   "n": {
+    "calcium": 500,
+    "vitD": 25
+   },
+   "extra": [],
+   "barcodes": [
+    "5054563950420"
+   ],
+   "barcode_sources": [
+    "https://www.matas.dk/multi-tabs-kalk-500mg-d3-tabletter-150-stk-tilskud-til-knogler-og-muskel-150-tabl"
+   ],
+   "pack": "150 tablets",
+   "sources": [
+    "https://www.matas.dk/multi-tabs-kalk-500mg-d3-tabletter-150-stk-tilskud-til-knogler-og-muskel-150-tabl"
+   ],
+   "evidence": "matas.dk product page: nutrient table 'Indhold pr. daglig dosis' (or the 'Om produktet' label text) + 'Dosis'; EAN from 'Specifikationer' (EAN row); read 14 Dec 2026.",
+   "notes": "Adults: 1 tablet a day with a meal."
+  },
+  {
+   "key": "apotekets-kalk-d-400-10",
+   "name": "Apotekets Kalk og D-vitamin 400 mg / 10 µg",
+   "brand": "Apotekets",
+   "short": "Apotekets Kalk+D",
+   "kind": "other",
+   "item": "Calcium + D",
+   "icon": "pill",
+   "dose": "1 tablet",
+   "goal": 2,
+   "n": {
+    "calcium": 400,
+    "vitD": 10
+   },
+   "extra": [],
+   "barcodes": [
+    "5709556007376"
+   ],
+   "barcode_sources": [
+    "https://www.webapoteket.dk/apotekets-kalk-og-d-vitamin-400-10-mg-g-240-stk"
+   ],
+   "pack": "240 tablets",
+   "sources": [
+    "https://www.webapoteket.dk/apotekets-kalk-og-d-vitamin-400-10-mg-g-240-stk"
+   ],
+   "evidence": "webapoteket.dk product page: 'Indhold' table (Mængde pr. dagsdosis / % af RI) + dosage text; EAN = gtin13 in the page's product data; read 14 Dec 2026. The table is per daily dose (800 mg + 20 µg = 2 tablets); values here = per tablet.",
+   "notes": "Label: 1 tablet 2-3 times a day with a meal (goal 2)."
+  },
+  {
+   "key": "matas-fiskeolie-1000",
+   "name": "Matas Striber Fiskeolie 1000 mg",
+   "brand": "Matas Striber",
+   "short": "Matas Fiskeolie",
+   "kind": "other",
+   "item": "Fish oil",
+   "icon": "drop",
+   "dose": "1 capsule",
+   "goal": 1,
+   "n": {},
+   "extra": [
+    [
+     "Omega-3 (EPA + DHA)",
+     500,
+     "mg",
+     250
+    ],
+    [
+     "EPA",
+     300,
+     "mg",
+     0
+    ],
+    [
+     "DHA",
+     200,
+     "mg",
+     0
+    ],
+    [
+     "Omega-3 fatty acids, total",
+     600,
+     "mg",
+     0
+    ],
+    [
+     "Fish oil",
+     1000,
+     "mg",
+     0
+    ]
+   ],
+   "barcodes": [
+    "5719801008454"
+   ],
+   "barcode_sources": [
+    "https://www.matas.dk/matas-striber-fiskeolie-1000-mg-120-kaps"
+   ],
+   "pack": "120 capsules",
+   "sources": [
+    "https://www.matas.dk/matas-striber-fiskeolie-1000-mg-120-kaps"
+   ],
+   "evidence": "matas.dk product page: nutrient table 'Indhold pr. daglig dosis' (or the 'Om produktet' label text) + 'Dosis'; EAN from 'Specifikationer' (EAN row); read 14 Dec 2026. EPA + DHA = 300 + 200 = 500 mg (calculated).",
+   "notes": "Label: 1-3 capsules a day just before a main meal (one tick = 1 capsule). 140 and 180 capsule packs exist (not checked)."
+  },
+  {
+   "key": "apovit-omega-3-500",
+   "name": "Apovit Omega-3 500 mg",
+   "brand": "Apovit",
+   "short": "Apovit Omega-3",
+   "kind": "other",
+   "item": "Fish oil",
+   "icon": "drop",
+   "dose": "1 capsule",
+   "goal": 1,
+   "n": {},
+   "extra": [
+    [
+     "Omega-3 (EPA + DHA)",
+     263,
+     "mg",
+     250
+    ],
+    [
+     "EPA",
+     158,
+     "mg",
+     0
+    ],
+    [
+     "DHA",
+     105,
+     "mg",
+     0
+    ],
+    [
+     "Omega-3 fatty acids, total",
+     313,
+     "mg",
+     0
+    ],
+    [
+     "Fish oil",
+     500,
+     "mg",
+     0
+    ]
+   ],
+   "barcodes": [
+    "5702582202449"
+   ],
+   "barcode_sources": [
+    "https://www.webapoteket.dk/apovit-omega-3-500-mg-120-stk"
+   ],
+   "pack": "120 capsules",
+   "sources": [
+    "https://www.webapoteket.dk/apovit-omega-3-500-mg-120-stk"
+   ],
+   "evidence": "webapoteket.dk product page: 'Indhold' table (Mængde pr. dagsdosis / % af RI) + dosage text; EAN = gtin13 in the page's product data; read 14 Dec 2026. EPA + DHA = 158 + 105 = 263 mg (calculated).",
+   "notes": "Label: 1-3 capsules a day (one tick = 1 capsule)."
+  },
+  {
+   "key": "pharmanord-bio-marin-plus",
+   "name": "Pharma Nord Bio-Marin Plus",
+   "brand": "Pharma Nord",
+   "short": "Bio-Marin Plus",
+   "kind": "other",
+   "item": "Fish oil",
+   "icon": "drop",
+   "dose": "1 capsule",
+   "goal": 1,
+   "n": {
+    "folate": 100,
+    "vitB12": 1
+   },
+   "extra": [
+    [
+     "Omega-3 (EPA + DHA)",
+     300,
+     "mg",
+     250
+    ],
+    [
+     "EPA",
+     185,
+     "mg",
+     0
+    ],
+    [
+     "DHA",
+     115,
+     "mg",
+     0
+    ],
+    [
+     "Omega-3 fatty acids, total",
+     325,
+     "mg",
+     0
+    ],
+    [
+     "Fish oil",
+     500,
+     "mg",
+     0
+    ]
+   ],
+   "barcodes": [
+    "5709976093508"
+   ],
+   "barcode_sources": [
+    "https://www.med24.dk/kosttilskud/olier/fiskeolie/bio-marin-plus-150-kaps"
+   ],
+   "pack": "150 capsules",
+   "sources": [
+    "https://www.med24.dk/kosttilskud/olier/fiskeolie/bio-marin-plus-150-kaps"
+   ],
+   "evidence": "med24.dk product page, nutrient table ('Daglig dosis / Mængde / Enhed / RI') + 'Dosering og anvendelse'; EAN = gtin13 in the page's product data; read 14 Dec 2026. EPA + DHA = 185 + 115 = 300 mg (calculated).",
+   "notes": "Fish oil with folic acid and B12. Label: 1-4 capsules a day (one tick = 1 capsule)."
+  },
+  {
+   "key": "nani-omega-3-fiskeolie",
+   "name": "Nani Omega 3 fiskeolie",
+   "brand": "Nani",
+   "short": "Nani Omega 3",
+   "kind": "other",
+   "item": "Fish oil",
+   "icon": "drop",
+   "dose": "3 capsules",
+   "goal": 1,
+   "n": {},
+   "extra": [
+    [
+     "Omega-3 (EPA + DHA)",
+     420,
+     "mg",
+     250
+    ],
+    [
+     "EPA",
+     240,
+     "mg",
+     0
+    ],
+    [
+     "DHA",
+     180,
+     "mg",
+     0
+    ],
+    [
+     "Omega-3 fatty acids, total",
+     570,
+     "mg",
+     0
+    ],
+    [
+     "Wild salmon oil",
+     3000,
+     "mg",
+     0
+    ]
+   ],
+   "barcodes": [
+    "5713258055009"
+   ],
+   "barcode_sources": [
+    "https://www.med24.dk/kosttilskud/olier/fiskeolie/nani-omega-3-fiskeolie-90-kaps"
+   ],
+   "pack": "90 capsules",
+   "sources": [
+    "https://www.med24.dk/kosttilskud/olier/fiskeolie/nani-omega-3-fiskeolie-90-kaps"
+   ],
+   "evidence": "med24.dk product page, nutrient table ('Daglig dosis / Mængde / Enhed / RI') + 'Dosering og anvendelse'; EAN = gtin13 in the page's product data; read 14 Dec 2026. EPA + DHA = 240 + 180 = 420 mg (calculated).",
+   "notes": "Wild salmon oil. Label: 3 capsules of 1000 mg a day; table per 3 capsules."
+  },
+  {
+   "key": "bodylab-omega-3",
+   "name": "Bodylab Omega 3",
+   "brand": "Bodylab",
+   "short": "Bodylab Omega 3",
+   "kind": "other",
+   "item": "Omega-3",
+   "icon": "drop",
+   "dose": "3 capsules",
+   "goal": 1,
+   "n": {},
+   "extra": [
+    [
+     "Omega-3 (EPA + DHA)",
+     1650,
+     "mg",
+     250
+    ],
+    [
+     "EPA",
+     990,
+     "mg",
+     0
+    ],
+    [
+     "DHA",
+     660,
+     "mg",
+     0
+    ],
+    [
+     "Omega-3 fatty acids, total",
+     1950,
+     "mg",
+     0
+    ],
+    [
+     "Fish oil",
+     3000,
+     "mg",
+     0
+    ]
+   ],
+   "barcodes": [
+    "5711657050168"
+   ],
+   "barcode_sources": [
+    "https://www.matas.dk/bodylab-omega3-120-stk-200-g",
+    "https://world.openfoodfacts.org/product/5711657050168"
+   ],
+   "pack": "120 capsules",
+   "sources": [
+    "https://www.matas.dk/bodylab-omega3-120-stk-200-g"
+   ],
+   "evidence": "matas.dk product page: nutrient table 'Indhold pr. daglig dosis' (or the 'Om produktet' label text) + 'Dosis'; EAN from 'Specifikationer' (EAN row); read 14 Dec 2026. EPA + DHA = 990 + 660 = 1650 mg (calculated).",
+   "notes": "Label: 3 capsules a day with a meal; table per 3 capsules. Same barcode on Open Food Facts (\"Omega-3 fish oil\", 120 capsules)."
+  },
+  {
+   "key": "mollers-tran-citron",
+   "name": "Möller's Tran Citron",
+   "brand": "Möller's",
+   "short": "Møllers Tran",
+   "kind": "other",
+   "item": "Cod liver oil",
+   "icon": "drop",
+   "dose": "5 ml",
+   "goal": 1,
+   "n": {
+    "vitD": 10,
+    "vitA": 250,
+    "vitE": 3
+   },
+   "extra": [
+    [
+     "Omega-3 (EPA + DHA)",
+     860,
+     "mg",
+     250
+    ],
+    [
+     "EPA",
+     360,
+     "mg",
+     0
+    ],
+    [
+     "DHA",
+     500,
+     "mg",
+     0
+    ],
+    [
+     "Omega-3 fatty acids, total",
+     1110,
+     "mg",
+     0
+    ],
+    [
+     "Cod liver oil",
+     4600,
+     "mg",
+     0
+    ]
+   ],
+   "barcodes": [
+    "7070866024598"
+   ],
+   "barcode_sources": [
+    "https://www.med24.dk/kosttilskud/olier/fiskeolie/moellers-tran-citron-250-ml"
+   ],
+   "pack": "250 ml",
+   "sources": [
+    "https://www.med24.dk/kosttilskud/olier/fiskeolie/moellers-tran-citron-250-ml"
+   ],
+   "evidence": "med24.dk product page, nutrient table ('Daglig dosis / Mængde / Enhed / RI') + 'Dosering og anvendelse'; EAN = gtin13 in the page's product data; read 14 Dec 2026. EPA + DHA = 360 + 500 = 860 mg (calculated).",
+   "notes": "Liquid cod liver oil, lemon taste. Adults and children from 3: 1 teaspoon (5 ml) a day. Keep in the fridge after opening. A 500 ml bottle exists (not checked)."
+  },
+  {
+   "key": "mollers-tran-aeble",
+   "name": "Möller's Tran Omega-3 Æblesmag",
+   "brand": "Möller's",
+   "short": "Møllers Tran Æble",
+   "kind": "other",
+   "item": "Cod liver oil",
+   "icon": "drop",
+   "dose": "5 ml",
+   "goal": 1,
+   "n": {
+    "vitD": 10,
+    "vitA": 250,
+    "vitE": 3
+   },
+   "extra": [
+    [
+     "Omega-3 (EPA + DHA)",
+     920,
+     "mg",
+     250
+    ],
+    [
+     "EPA",
+     370,
+     "mg",
+     0
+    ],
+    [
+     "DHA",
+     550,
+     "mg",
+     0
+    ],
+    [
+     "Omega-3 fatty acids, total",
+     1170,
+     "mg",
+     0
+    ],
+    [
+     "Cod liver oil",
+     4600,
+     "mg",
+     0
+    ]
+   ],
+   "barcodes": [
+    "7070866035938"
+   ],
+   "barcode_sources": [
+    "https://www.matas.dk/mollers-tran-omega-3-aeblesmag-250-ml"
+   ],
+   "pack": "250 ml",
+   "sources": [
+    "https://www.matas.dk/mollers-tran-omega-3-aeblesmag-250-ml"
+   ],
+   "evidence": "matas.dk product page: nutrient table 'Indhold pr. daglig dosis' (or the 'Om produktet' label text) + 'Dosis'; EAN from 'Specifikationer' (EAN row); read 14 Dec 2026. EPA + DHA = 370 + 550 = 920 mg (calculated).",
+   "notes": "Liquid cod liver oil, apple taste. From 3 years: 1 teaspoon (5 ml) a day."
+  },
+  {
+   "key": "mollers-trankapsler",
+   "name": "Möller's Tran Trankapsler",
+   "brand": "Möller's",
+   "short": "Møllers Kapsler",
+   "kind": "other",
+   "item": "Cod liver oil",
+   "icon": "drop",
+   "dose": "1 capsule",
+   "goal": 3,
+   "n": {
+    "vitA": 62.5,
+    "vitD": 3.75,
+    "vitE": 0.75
+   },
+   "extra": [
+    [
+     "Omega-3 (EPA + DHA)",
+     115,
+     "mg",
+     250
+    ],
+    [
+     "EPA",
+     48,
+     "mg",
+     0
+    ],
+    [
+     "DHA",
+     67,
+     "mg",
+     0
+    ],
+    [
+     "Omega-3 fatty acids, total",
+     147,
+     "mg",
+     0
+    ],
+    [
+     "Cod liver oil",
+     600,
+     "mg",
+     0
+    ]
+   ],
+   "barcodes": [
+    "5702071503927"
+   ],
+   "barcode_sources": [
+    "https://www.matas.dk/mollers-tran-trankapsler-150-kaps"
+   ],
+   "pack": "150 capsules",
+   "sources": [
+    "https://www.matas.dk/mollers-tran-trankapsler-150-kaps"
+   ],
+   "evidence": "matas.dk product page: nutrient table 'Indhold pr. daglig dosis' (or the 'Om produktet' label text) + 'Dosis'; EAN from 'Specifikationer' (EAN row); read 14 Dec 2026. Label gives 3- and 4-capsule columns; values here = 4-capsule column / 4 (A 250 µg, D 15 µg, E 3 mg, tran 2400 mg, omega-3 588, EPA 192, DHA 268 mg). EPA + DHA = 115 mg per capsule (calculated).",
+   "notes": "Label: 3-4 capsules a day from 11 years (goal 3, one tick = 1 capsule)."
+  },
+  {
+   "key": "matas-torskelevertran",
+   "name": "Matas Striber Torskelevertran",
+   "brand": "Matas Striber",
+   "short": "Matas Tran",
+   "kind": "other",
+   "item": "Cod liver oil",
+   "icon": "drop",
+   "dose": "10 ml",
+   "goal": 1,
+   "n": {
+    "vitA": 460,
+    "vitD": 20,
+    "vitE": 9.2
+   },
+   "extra": [
+    [
+     "Omega-3 (EPA + DHA)",
+     1610,
+     "mg",
+     250
+    ],
+    [
+     "EPA",
+     690,
+     "mg",
+     0
+    ],
+    [
+     "DHA",
+     920,
+     "mg",
+     0
+    ],
+    [
+     "Omega-3 fatty acids, total",
+     2160,
+     "mg",
+     0
+    ]
+   ],
+   "barcodes": [
+    "5719807613195"
+   ],
+   "barcode_sources": [
+    "https://www.matas.dk/matas-striber-torskelevertran-500-ml"
+   ],
+   "pack": "500 ml",
+   "sources": [
+    "https://www.matas.dk/matas-striber-torskelevertran-500-ml"
+   ],
+   "evidence": "matas.dk product page: nutrient table 'Indhold pr. daglig dosis' (or the 'Om produktet' label text) + 'Dosis'; EAN from 'Specifikationer' (EAN row); read 14 Dec 2026. EPA + DHA = 690 + 920 = 1610 mg (calculated).",
+   "notes": "Liquid cod liver oil. Adults and children over 11: 10 ml (2 teaspoons) a day. Keep in the fridge after opening (1 month)."
+  },
+  {
+   "key": "pharmanord-bio-quinone-q10-gold-100",
+   "name": "Pharma Nord Bio-Quinone Active Q10 Gold 100 mg",
+   "brand": "Pharma Nord",
+   "short": "Q10 Gold 100 mg",
+   "kind": "other",
+   "item": "Q10",
+   "icon": "heart",
+   "dose": "1 capsule",
+   "goal": 1,
+   "n": {
+    "vitB2": 1.4
+   },
+   "extra": [
+    [
+     "Coenzyme Q10",
+     100,
+     "mg",
+     0
+    ]
+   ],
+   "barcodes": [
+    "5709976177208"
+   ],
+   "barcode_sources": [
+    "https://www.med24.dk/kosttilskud/q10-coenzym/bio-quinone-aktivt-q10-gold-100-mg-90-kaps"
+   ],
+   "pack": "90 capsules",
+   "sources": [
+    "https://www.med24.dk/kosttilskud/q10-coenzym/bio-quinone-aktivt-q10-gold-100-mg-90-kaps"
+   ],
+   "evidence": "med24.dk product page, nutrient table ('Daglig dosis / Mængde / Enhed / RI') + 'Dosering og anvendelse'; EAN = gtin13 in the page's product data; read 14 Dec 2026.",
+   "notes": "Q10 (ubiquinone) in vegetable oil, with vitamin B2. A 180-capsule pack exists (not checked)."
+  },
+  {
+   "key": "matas-q10-30",
+   "name": "Matas Striber Q10 Co-enzym 30 mg",
+   "brand": "Matas Striber",
+   "short": "Matas Q10 30 mg",
+   "kind": "other",
+   "item": "Q10",
+   "icon": "heart",
+   "dose": "1 capsule",
+   "goal": 1,
+   "n": {},
+   "extra": [
+    [
+     "Coenzyme Q10",
+     30,
+     "mg",
+     0
+    ]
+   ],
+   "barcodes": [
+    "5719807613348"
+   ],
+   "barcode_sources": [
+    "https://www.matas.dk/matas-striber-q10-co-enzym-30-mg-120-kaps"
+   ],
+   "pack": "120 capsules",
+   "sources": [
+    "https://www.matas.dk/matas-striber-q10-co-enzym-30-mg-120-kaps"
+   ],
+   "evidence": "matas.dk product page: nutrient table 'Indhold pr. daglig dosis' (or the 'Om produktet' label text) + 'Dosis'; EAN from 'Specifikationer' (EAN row); read 14 Dec 2026.",
+   "notes": "Label: 1-2 capsules a day with a meal (one tick = 1 capsule). Talk to a doctor if on blood thinners (label)."
+  },
+  {
+   "key": "bodylab-kreatinpulver",
+   "name": "Bodylab Kreatinpulver",
+   "brand": "Bodylab",
+   "short": "Bodylab Kreatin",
+   "kind": "other",
+   "item": "Creatine",
+   "icon": "creatine",
+   "dose": "1 scoop (3 g)",
+   "goal": 1,
+   "n": {},
+   "extra": [
+    [
+     "Creatine monohydrate",
+     3000,
+     "mg",
+     0
+    ]
+   ],
+   "barcodes": [
+    "5711657017505"
+   ],
+   "barcode_sources": [
+    "https://www.med24.dk/slank-og-fitness/sportsernaering/kreatin/bodylab-kreatinpulver-300-g",
+    "https://world.openfoodfacts.org/product/5711657017505"
+   ],
+   "pack": "300 g",
+   "sources": [
+    "https://www.med24.dk/slank-og-fitness/sportsernaering/kreatin/bodylab-kreatinpulver-300-g"
+   ],
+   "evidence": "med24.dk product page text 'Anvendelse' (3 g = 1 scoop, 100 % micronised creatine monohydrate); EAN = gtin13 in the page's product data; read 14 Dec 2026.",
+   "notes": "Neutral powder. Same barcode on Open Food Facts (\"Creatine (Bodylab)\", 300 g)."
+  },
+  {
+   "key": "purepower-kreatin",
+   "name": "PurePower Kreatin",
+   "brand": "PurePower",
+   "short": "PurePower Kreatin",
+   "kind": "other",
+   "item": "Creatine",
+   "icon": "creatine",
+   "dose": "1 scoop (3.4 g)",
+   "goal": 1,
+   "n": {},
+   "extra": [
+    [
+     "Creatine monohydrate",
+     3400,
+     "mg",
+     0
+    ],
+    [
+     "of which creatine",
+     3000,
+     "mg",
+     0
+    ]
+   ],
+   "barcodes": [
+    "5701477962185"
+   ],
+   "barcode_sources": [
+    "https://www.med24.dk/slank-og-fitness/sportsernaering/kreatin/purepower-kreatin-300-g"
+   ],
+   "pack": "300 g",
+   "sources": [
+    "https://www.med24.dk/slank-og-fitness/sportsernaering/kreatin/purepower-kreatin-300-g"
+   ],
+   "evidence": "med24.dk product page text 'Anvendelse' (3.4 g = 3 g creatine = 1 level scoop); EAN = gtin13 in the page's product data; read 14 Dec 2026.",
+   "notes": "Unflavoured creatine monohydrate powder."
+  },
+  {
+   "key": "purepower-kreatinkapsler",
+   "name": "PurePower Kreatinkapsler",
+   "brand": "PurePower",
+   "short": "PurePower Kapsler",
+   "kind": "other",
+   "item": "Creatine",
+   "icon": "creatine",
+   "dose": "4 capsules",
+   "goal": 1,
+   "n": {},
+   "extra": [
+    [
+     "Creatine monohydrate",
+     3000,
+     "mg",
+     0
+    ]
+   ],
+   "barcodes": [
+    "5701477962222"
+   ],
+   "barcode_sources": [
+    "https://www.matas.dk/purepower-kreatinkapsler-120-kaps"
+   ],
+   "pack": "120 capsules",
+   "sources": [
+    "https://www.matas.dk/purepower-kreatinkapsler-120-kaps"
+   ],
+   "evidence": "matas.dk product page: nutrient table 'Indhold pr. daglig dosis' (or the 'Om produktet' label text) + 'Dosis'; EAN from 'Specifikationer' (EAN row); read 14 Dec 2026.",
+   "notes": "Label: 4 capsules a day = 3.0 g creatine monohydrate."
+  },
+  {
+   "key": "bodylab-kreatin-kapsler",
+   "name": "Bodylab Kreatin kapsler",
+   "brand": "Bodylab",
+   "short": "Bodylab Kapsler",
+   "kind": "other",
+   "item": "Creatine",
+   "icon": "creatine",
+   "dose": "6 capsules",
+   "goal": 1,
+   "n": {},
+   "extra": [
+    [
+     "Creatine",
+     3000,
+     "mg",
+     0
+    ]
+   ],
+   "barcodes": [
+    "5711657050243"
+   ],
+   "barcode_sources": [
+    "https://www.matas.dk/bodylab-kreatin-180-kaps"
+   ],
+   "pack": "180 capsules",
+   "sources": [
+    "https://www.matas.dk/bodylab-kreatin-180-kaps"
+   ],
+   "evidence": "matas.dk product page: nutrient table 'Indhold pr. daglig dosis' (or the 'Om produktet' label text) + 'Dosis'; EAN from 'Specifikationer' (EAN row); read 14 Dec 2026.",
+   "notes": "Label: daily dose 3 g = 6 capsules (the dose line says \"6 tabletter\", the table \"6 kapsler\")."
+  },
+  {
+   "key": "matas-kreatintablet",
+   "name": "Matas Striber Kreatintabletter",
+   "brand": "Matas Striber",
+   "short": "Matas Kreatin",
+   "kind": "other",
+   "item": "Creatine",
+   "icon": "creatine",
+   "dose": "5 tablets",
+   "goal": 1,
+   "n": {},
+   "extra": [
+    [
+     "Creatine monohydrate",
+     3400,
+     "mg",
+     0
+    ],
+    [
+     "of which creatine",
+     3000,
+     "mg",
+     0
+    ]
+   ],
+   "barcodes": [
+    "5719808451239"
+   ],
+   "barcode_sources": [
+    "https://www.matas.dk/matas-striber-kreatintablet-150-stk"
+   ],
+   "pack": "150 tablets",
+   "sources": [
+    "https://www.matas.dk/matas-striber-kreatintablet-150-stk"
+   ],
+   "evidence": "matas.dk product page: nutrient table 'Indhold pr. daglig dosis' (or the 'Om produktet' label text) + 'Dosis'; EAN from 'Specifikationer' (EAN row); read 14 Dec 2026.",
+   "notes": "Label: 5 tablets a day for adult athletes."
+  },
+  {
+   "key": "heey-creatine-monohydrate",
+   "name": "Heey! Creatine Monohydrate",
+   "brand": "Heey!",
+   "short": "Heey! Creatine",
+   "kind": "other",
+   "item": "Creatine",
+   "icon": "creatine",
+   "dose": "1 serving (3 g)",
+   "goal": 1,
+   "n": {},
+   "extra": [
+    [
+     "Creatine monohydrate",
+     3000,
+     "mg",
+     0
+    ]
+   ],
+   "barcodes": [
+    "7350143100437"
+   ],
+   "barcode_sources": [
+    "https://www.webapoteket.dk/heey-creatine-monohydrate-unflavoured-300-g"
+   ],
+   "pack": "300 g",
+   "sources": [
+    "https://www.webapoteket.dk/heey-creatine-monohydrate-unflavoured-300-g"
+   ],
+   "evidence": "webapoteket.dk product page: 'Indhold' table (Mængde pr. dagsdosis / % af RI) + dosage text; EAN = gtin13 in the page's product data; read 14 Dec 2026.",
+   "notes": "Unflavoured powder; adults 3 g a day."
+  }
+ ],
+ "rejected": [
+  {
+   "name": "Pharma Nord Bio-C-Vitamin 750 mg",
+   "why": "Registered medicine, not a food supplement: the med24.dk page tells the reader to read the package leaflet (indlægsseddel), lists side effects and has no RI column (seen 14 Dec 2026)."
+  },
+  {
+   "name": "Glucosamin Pharma Nord 400 mg",
+   "why": "Over-the-counter medicine (\"håndkøbslægemiddel til slidgigt\", webapoteket.dk, 14 Dec 2026), not a supplement. No glucosamine food supplement was found in the Matas or Med24 product lists."
+  },
+  {
+   "name": "VitaCare Glucosamin 1500 mg",
+   "why": "Over-the-counter medicine (\"håndkøbslægemiddel\", webapoteket.dk, 14 Dec 2026)."
+  },
+  {
+   "name": "Apovit B-Combin Stærk",
+   "why": "Sold as a \"stærkt vitamin- og mineralpræparat\" (strong vitamin preparation = medicine class in DK); its webapoteket page returned no product data either."
+  },
+  {
+   "name": "Apovit Extra Multi (60 / 200 tablets)",
+   "why": "The webapoteket.dk page returned no product data or barcode on 14 Dec 2026; apopro.dk shows the label but no EAN. Not added to avoid an unverified entry."
+  },
+  {
+   "name": "Solaray Spektro Multi-Vita-Min 100 capsules: barcode 0076280784145",
+   "why": "Webapoteket's \"100 stk\" page shows this gtin but its text and table describe the variant WITHOUT iron and vitamin K, so it is not clear which pack the code belongs to. The Spektro entry uses only the 200-capsule barcode. A Swedish shop (apotea.se) lists 7058990134390 for the 100-capsule pack; not used because it is not a Danish page."
+  },
+  {
+   "name": "Pharma Nord Bio-Multi Total",
+   "why": "Not found in the product sitemaps of matas.dk, med24.dk or webapoteket.dk (14 Dec 2026); apparently not sold in Denmark now."
+  },
+  {
+   "name": "Nutramino Creatine",
+   "why": "No Danish shop page with label numbers and barcode found (search results only showed a sports-shop page without EAN)."
+  },
+  {
+   "name": "Melatonin products",
+   "why": "Prescription medicine in Denmark (task rule: skip medicines)."
+  },
+  {
+   "name": "Kirkland Signature Glucosamine Chondroitin & MSM",
+   "why": "Not sold in Danish shops; already in the app as PILLS[\"kirkland-gcm\"] from the owner's own bottle."
+  },
+  {
+   "name": "UniKalk Basic (calcium only), Apovit D-vitamin 85 µg",
+   "why": "Labels and EANs were found (UniKalk Basic 5702071501091, 400 mg calcium per tablet; Apovit D 85 µg 5702582148716) but they were left out to keep the list at 100 products; easy to add later."
+  },
+  {
+   "name": "Probiotics without vitamins (Bio-Kult, Matas Mælkesyrebakterier, Symbioflor ...)",
+   "why": "Task rule: probiotics only when vitamins are listed (Multi-tabs Immuno was kept)."
+  },
+  {
+   "name": "Herbal-only products (ginger, rosenrod, turmeric, cranberry ...)",
+   "why": "No vitamins or minerals on the label (task rule)."
+  }
+ ]
+}

@@ -1,0 +1,2890 @@
+{
+ "chains": {
+  "Lagkagehuset": {
+   "in_denmark": "Danish bakery chain (Ole & Steen abroad) with shops across Denmark; shop list at https://lagkagehuset.dk/butikker and full Danish menu at https://lagkagehuset.dk/menu (seen 14 Dec 2026).",
+   "nutrition_source": "Lagkagehuset's own Danish 'Varedeklaration' PDF per product (linked from every product page on lagkagehuset.dk): net weight of one piece + full Danish nutrition table per 100 g (energy, fat, saturates, carbs, sugars, fibre, protein, salt). Complete for every item used; 2 checked items had no PDF (kanelstangstykke, brunsvigerstykke) and were left out, the whole kanelstang (525 g, to share) was skipped.",
+   "count": 47
+  },
+  "Starbucks": {
+   "in_denmark": "Starbucks coffee houses in Denmark (licensed operator Berjaya Food since 2024, before Salling Group: https://www.worldcoffeeportal.com/news/malaysias-berjaya-food-to-open-licensed-starbucks-stores-in-three-nordic-markets/); Danish menu with these items on Wolt, Starbucks Salling Aalborg: https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling (seen 14 Dec 2026).",
+   "nutrition_source": "No Danish table: starbucks.dk did not answer (connection reset). Used Starbucks Norway's official PDFs from starbucks.no/nutrition: the core beverage book 2026 (every drink by size and milk: kcal, fat, saturates, carbs, sugar, fibre, protein, salt) and the food/pastry table (2026-11). Bakery items only where the Danish menu has the same product AND the Swedish and Norwegian tables agree exactly (shared Nordic product). Danish sandwiches and Danish pastries (kardemommesnurre, honninghjerte, norske klejner) are local and have no published numbers, so they were left out.",
+   "count": 26
+  }
+ },
+ "rejected": [
+  {
+   "chain": "Espresso House",
+   "why": "Has many Danish shops and says all nutrition is on its menu pages, but the numbers are only loaded by the app/website's internal data service after the page opens (the public product pages, e.g. https://dk.espressohouse.com/menu/mad/focaccia-kylling-and-mozzarella, contain no numbers, and the English pages say nutrition is 'only available in Danish'). Reading that service would mean calling a hidden API, so nothing was taken. Product list (sitemap, 14 Dec 2026): focaccias, bagels, toasties, sourdough rolls, Caesar salad, croissants, skyr, buns, cookies, muffins, frapinos, smoothies; a person can copy the numbers from the app."
+  },
+  {
+   "chain": "Joe & The Juice",
+   "why": "joejuice.com's robots.txt forbids automated access without written permission, so the site was not read. No full nutrition table found anywhere: UK menus show kcal only (e.g. HS1 St Pancras menu PDF https://prod.highspeed1.co.uk/media/4aepn3sv/joe-the-juice-st-pancras-menu.pdf: Tunacado 340 kcal without bread?, Joe's Club 430 kcal; Deliveroo UK listings: Tunacado sandwich 506 kcal, Joe's Club 529, Avocado 542, Serrano 535, Steak 524, Trust Your Gut shake 310, Muscle Up 327, The Nutty 527, Acai bowl 543, Power bowl 376 - seen only in search-result text). Macros only exist in user-made databases (FatSecret, fddb), so items would be kcal-only; rejected under the owner's 'not only kcal' rule."
+  },
+  {
+   "chain": "IKEA restaurant & bistro",
+   "why": "ikea.com/dk (and /gb) restaurant and food pages publish no nutrition for the meatball plate, plant balls, salmon, hot dog, veggie dog, soft ice, cinnamon bun or frozen yoghurt; IKEA help pages say to ask the restaurant staff. Only user databases (FatSecret, Open Food Facts for the packaged frozen meatballs) have numbers."
+  },
+  {
+   "chain": "Ole & Steen (UK)",
+   "why": "Same company as Lagkagehuset. The UK allergen PDF (https://cdn.sanity.io/files/of2lz0sx/production/3935a011aaabad52a4ff7128304a65f4067a0ca4.pdf, v22 17.11.2026) gives kcal per serving only; the Danish Lagkagehuset labels used here are complete, so the UK file was not needed."
+  },
+  {
+   "chain": "Emmerys",
+   "why": "No nutrition published on its site or anywhere readable (searched 14 Dec 2026)."
+  },
+  {
+   "chain": "Baresso",
+   "why": "No nutrition or allergen table found (searched 14 Dec 2026)."
+  },
+  {
+   "chain": "Original Coffee",
+   "why": "No nutrition published anywhere readable (searched 14 Dec 2026)."
+  },
+  {
+   "chain": "Paradis Is",
+   "why": "No nutrition per scoop/cone published; only unrelated Norwegian products named Paradis in food databases."
+  },
+  {
+   "chain": "Dunkin'",
+   "why": "No proof of Danish shops in 2026 (only a 2015 SSP franchise press release and an undated HappyCow listing for Copenhagen Central Station); the Danish menu could not be checked, so UK numbers were not used."
+  },
+  {
+   "chain": "Sbarro",
+   "why": "No Sbarro restaurant found in Denmark."
+  },
+  {
+   "chain": "Starbucks (Danish sandwiches, croissants, local pastries)",
+   "why": "Danish Starbucks sandwiches ('hjemmelavet' focaccia/ciabatta/rugbrød sandwiches, croissant med skinke og ost, croissant roll med æg og bacon), croissants and Danish pastries are local products; the Swedish and Norwegian tables differ for these (e.g. croissant 70 g/251 kcal in Sweden vs 80 g/338 kcal in Norway), so no country's numbers can be assumed for Denmark. Frappuccino 'White Mocha' is not in the Norwegian book (only a coffee-free White Chocolate Cream), so it was left out."
+  }
+ ],
+ "items": [
+  {
+   "id": "lagkagehuset-croissant",
+   "brand": "Lagkagehuset",
+   "section": "bakery",
+   "en": "Lagkagehuset Croissant",
+   "da": "Lagkagehuset Croissant",
+   "portion_en": "1 croissant",
+   "portion_da": "1 stk.",
+   "weight": 80,
+   "n": {
+    "kcal": 335,
+    "protein": 7.0,
+    "carbs": 29.6,
+    "sugar": 5.4,
+    "fat": 20.8,
+    "satFat": 13.6,
+    "fibre": 1.3,
+    "salt": 1.12
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://lagkagehuset.dk/products/102730",
+    "https://lagkagehuset.dk/menu"
+   ],
+   "evidence": "Lagkagehuset \"Varedeklaration\" PDF for item 102730 \"Croissant\" (dated 24. april 2026), \"Næringsindhold pr. 100 g\": 1.752 kJ / 419.0 kcal, fat 26.0, sat. 17.0, carbs 37.0, sugars 6.7, fibre 1.6, protein 8.8, salt 1.4; \"Nettovægt: 80 g\" = one piece. Linked from the Danish product page, seen 14 Dec 2026. Per-portion = per 100 g x net weight / 100.",
+   "like": [
+    [
+     223,
+     1
+    ]
+   ],
+   "icon": "croissant",
+   "kw": "lagkagehuset ole steen bageri bakery croissant smørcroissant butter croissant morgenmad",
+   "notes": "Description on lagkagehuset.dk: Klassisk smørbagt croissant"
+  },
+  {
+   "id": "lagkagehuset-chocolate-croissant",
+   "brand": "Lagkagehuset",
+   "section": "bakery",
+   "en": "Lagkagehuset Chocolate croissant",
+   "da": "Lagkagehuset Chokolade croissant",
+   "portion_en": "1 croissant",
+   "portion_da": "1 stk.",
+   "weight": 90,
+   "n": {
+    "kcal": 392,
+    "protein": 6.9,
+    "carbs": 34.2,
+    "sugar": 12.6,
+    "fat": 25.2,
+    "satFat": 12.6,
+    "fibre": 2.2,
+    "salt": 0.99
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://lagkagehuset.dk/products/102731",
+    "https://lagkagehuset.dk/menu"
+   ],
+   "evidence": "Lagkagehuset \"Varedeklaration\" PDF for item 102731 \"Chokolade croissant\" (dated 10. august 2026), \"Næringsindhold pr. 100 g\": 1.823 kJ / 436.0 kcal, fat 28.0, sat. 14.0, carbs 38.0, sugars 14.0, fibre 2.4, protein 7.7, salt 1.1; \"Nettovægt: 90 g\" = one piece. Linked from the Danish product page, seen 14 Dec 2026. Per-portion = per 100 g x net weight / 100.",
+   "like": [
+    [
+     223,
+     0.8
+    ],
+    [
+     1022,
+     0.2
+    ]
+   ],
+   "icon": "croissant",
+   "kw": "lagkagehuset ole steen bageri bakery chokoladecroissant pain au chocolat chocolate croissant",
+   "notes": "Description on lagkagehuset.dk: Smørbagt traditionel croissant med chokolade."
+  },
+  {
+   "id": "lagkagehuset-almond-croissant",
+   "brand": "Lagkagehuset",
+   "section": "bakery",
+   "en": "Lagkagehuset Almond croissant",
+   "da": "Lagkagehuset Mandelcroissant",
+   "portion_en": "1 croissant",
+   "portion_da": "1 stk.",
+   "weight": 105,
+   "n": {
+    "kcal": 538,
+    "protein": 10.2,
+    "carbs": 38.9,
+    "sugar": 15.8,
+    "fat": 37.8,
+    "satFat": 15.8,
+    "fibre": 2.9,
+    "salt": 1.16
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://lagkagehuset.dk/products/102782",
+    "https://lagkagehuset.dk/menu"
+   ],
+   "evidence": "Lagkagehuset \"Varedeklaration\" PDF for item 102782 \"Mandelcroissant\" (dated 10. december 2026), \"Næringsindhold pr. 100 g\": 2.142 kJ / 512.0 kcal, fat 36.0, sat. 15.0, carbs 37.0, sugars 15.0, fibre 2.8, protein 9.7, salt 1.1; \"Nettovægt: 105 g\" = one piece. Linked from the Danish product page, seen 14 Dec 2026. Per-portion = per 100 g x net weight / 100.",
+   "like": [
+    [
+     223,
+     0.7
+    ],
+    [
+     787,
+     0.3
+    ]
+   ],
+   "icon": "croissant",
+   "kw": "lagkagehuset ole steen bageri bakery mandel croissant almond remonce mandelflager",
+   "notes": "Description on lagkagehuset.dk: Smørbagt croissant fyldt med sød mandelremonce, toppet med sprøde mandelflager og et drys flormelis."
+  },
+  {
+   "id": "lagkagehuset-tebirkes",
+   "brand": "Lagkagehuset",
+   "section": "bakery",
+   "en": "Lagkagehuset Tebirkes (poppy seed pastry)",
+   "da": "Lagkagehuset Tebirkes",
+   "portion_en": "1 item",
+   "portion_da": "1 stk.",
+   "weight": 80,
+   "n": {
+    "kcal": 454,
+    "protein": 6.8,
+    "carbs": 32.8,
+    "sugar": 12.8,
+    "fat": 32.8,
+    "satFat": 12.8,
+    "fibre": 2.5,
+    "salt": 0.7
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://lagkagehuset.dk/products/101061",
+    "https://lagkagehuset.dk/menu"
+   ],
+   "evidence": "Lagkagehuset \"Varedeklaration\" PDF for item 101061 \"Tebirkes\" (dated 13. oktober 2026), \"Næringsindhold pr. 100 g\": 2.378 kJ / 568.0 kcal, fat 41.0, sat. 16.0, carbs 41.0, sugars 16.0, fibre 3.1, protein 8.5, salt 0.87; \"Nettovægt: 80 g\" = one piece. Linked from the Danish product page, seen 14 Dec 2026. Per-portion = per 100 g x net weight / 100.",
+   "like": [
+    [
+     230,
+     1
+    ]
+   ],
+   "icon": "danish",
+   "kw": "lagkagehuset ole steen bageri bakery tebirkes birkes wienerbrød remonce poppy seed danish pastry",
+   "notes": "Description on lagkagehuset.dk: Wienerbrød med remonce og blå birkes."
+  },
+  {
+   "id": "lagkagehuset-froesnapper",
+   "brand": "Lagkagehuset",
+   "section": "bakery",
+   "en": "Lagkagehuset Frøsnapper (seeded pastry twist)",
+   "da": "Lagkagehuset Frøsnapper",
+   "portion_en": "1 item",
+   "portion_da": "1 stk.",
+   "weight": 90,
+   "n": {
+    "kcal": 474,
+    "protein": 7.1,
+    "carbs": 34.2,
+    "sugar": 12.6,
+    "fat": 34.2,
+    "satFat": 13.5,
+    "fibre": 2.7,
+    "salt": 0.74
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://lagkagehuset.dk/products/101062",
+    "https://lagkagehuset.dk/menu"
+   ],
+   "evidence": "Lagkagehuset \"Varedeklaration\" PDF for item 101062 \"Frøsnapper\" (dated 13. oktober 2026), \"Næringsindhold pr. 100 g\": 2.206 kJ / 527.0 kcal, fat 38.0, sat. 15.0, carbs 38.0, sugars 14.0, fibre 3.0, protein 7.9, salt 0.82; \"Nettovægt: 90 g\" = one piece. Linked from the Danish product page, seen 14 Dec 2026. Per-portion = per 100 g x net weight / 100.",
+   "like": [
+    [
+     230,
+     1
+    ]
+   ],
+   "icon": "danish",
+   "kw": "lagkagehuset ole steen bageri bakery frøsnapper frosnapper wienerbrød birkes hørfrø seeds danish pastry",
+   "notes": "Description on lagkagehuset.dk: Wienerbrød med remonce, blå birkes og hørfrø."
+  },
+  {
+   "id": "lagkagehuset-kanelsnegl",
+   "brand": "Lagkagehuset",
+   "section": "bakery",
+   "en": "Lagkagehuset Cinnamon snail (kanelsnegl)",
+   "da": "Lagkagehuset Kanelsnegl",
+   "portion_en": "1 item",
+   "portion_da": "1 stk.",
+   "weight": 105,
+   "n": {
+    "kcal": 441,
+    "protein": 4.1,
+    "carbs": 39.9,
+    "sugar": 23.1,
+    "fat": 29.4,
+    "satFat": 11.6,
+    "fibre": 1.6,
+    "salt": 0.64
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://lagkagehuset.dk/products/114165",
+    "https://lagkagehuset.dk/menu"
+   ],
+   "evidence": "Lagkagehuset \"Varedeklaration\" PDF for item 114165 \"Kanelsnegl\" (dated 13. oktober 2026), \"Næringsindhold pr. 100 g\": 1.759 kJ / 420.0 kcal, fat 28.0, sat. 11.0, carbs 38.0, sugars 22.0, fibre 1.5, protein 3.9, salt 0.61; \"Nettovægt: 105 g\" = one piece. Linked from the Danish product page, seen 14 Dec 2026. Per-portion = per 100 g x net weight / 100.",
+   "like": [
+    [
+     279,
+     1
+    ]
+   ],
+   "icon": "danish",
+   "kw": "lagkagehuset ole steen bageri bakery kanelsnegl kanel snegl cinnamon roll swirl wienerbrød",
+   "notes": "Description on lagkagehuset.dk: En wienerbrødssnegl med kanelremonce og hvid glasur."
+  },
+  {
+   "id": "lagkagehuset-direktoersnegl",
+   "brand": "Lagkagehuset",
+   "section": "bakery",
+   "en": "Lagkagehuset Chocolate-topped cinnamon snail (direktørsnegl)",
+   "da": "Lagkagehuset Direktørsnegl",
+   "portion_en": "1 item",
+   "portion_da": "1 stk.",
+   "weight": 130,
+   "n": {
+    "kcal": 618,
+    "protein": 5.6,
+    "carbs": 55.9,
+    "sugar": 32.5,
+    "fat": 41.6,
+    "satFat": 15.6,
+    "fibre": 1.8,
+    "salt": 0.78
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://lagkagehuset.dk/products/114168",
+    "https://lagkagehuset.dk/menu"
+   ],
+   "evidence": "Lagkagehuset \"Varedeklaration\" PDF for item 114168 \"Direktørsnegl\" (dated 13. oktober 2026), \"Næringsindhold pr. 100 g\": 1.989 kJ / 475.0 kcal, fat 32.0, sat. 12.0, carbs 43.0, sugars 25.0, fibre 1.4, protein 4.3, salt 0.6; \"Nettovægt: 130 g\" = one piece. Linked from the Danish product page, seen 14 Dec 2026. Per-portion = per 100 g x net weight / 100.",
+   "like": [
+    [
+     279,
+     0.8
+    ],
+    [
+     1022,
+     0.2
+    ]
+   ],
+   "icon": "danish",
+   "kw": "lagkagehuset ole steen bageri bakery direktørsnegl direktorsnegl snegl chokolade wienerbrød",
+   "notes": "Description on lagkagehuset.dk: En wienerbrødssnegl med kakaoremonce bagt på en sprød linsebund og toppet med mørk glasur."
+  },
+  {
+   "id": "lagkagehuset-chokosnegl",
+   "brand": "Lagkagehuset",
+   "section": "bakery",
+   "en": "Lagkagehuset Chocolate snail (chokosnegl)",
+   "da": "Lagkagehuset Chokosnegl",
+   "portion_en": "1 item (195 g)",
+   "portion_da": "1 stk. (195 g)",
+   "weight": 195,
+   "n": {
+    "kcal": 803,
+    "protein": 7.8,
+    "carbs": 68.2,
+    "sugar": 37.0,
+    "fat": 54.6,
+    "satFat": 21.4,
+    "fibre": 3.5,
+    "salt": 1.44
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://lagkagehuset.dk/products/114170",
+    "https://lagkagehuset.dk/menu"
+   ],
+   "evidence": "Lagkagehuset \"Varedeklaration\" PDF for item 114170 \"Chokosnegl\" (dated 13. oktober 2026), \"Næringsindhold pr. 100 g\": 1.722 kJ / 412.0 kcal, fat 28.0, sat. 11.0, carbs 35.0, sugars 19.0, fibre 1.8, protein 4.0, salt 0.74; \"Nettovægt: 195 g\" = one piece. Linked from the Danish product page, seen 14 Dec 2026. Per-portion = per 100 g x net weight / 100.",
+   "like": [
+    [
+     279,
+     0.85
+    ],
+    [
+     1022,
+     0.15
+    ]
+   ],
+   "icon": "danish",
+   "kw": "lagkagehuset ole steen bageri bakery chokosnegl chokoladesnegl snegl chocolate cinnamon roll wienerbrød",
+   "notes": "A big one: 195 g per piece (Lagkagehuset label). Description on lagkagehuset.dk: Chokosneglen er lavet på wienerbrødsdej og er med kanelremonce og chokoladeglasur."
+  },
+  {
+   "id": "lagkagehuset-kanelsnurre",
+   "brand": "Lagkagehuset",
+   "section": "bakery",
+   "en": "Lagkagehuset Cinnamon twist bun (kanelsnurre)",
+   "da": "Lagkagehuset Kanelsnurre",
+   "portion_en": "1 item",
+   "portion_da": "1 stk.",
+   "weight": 115,
+   "n": {
+    "kcal": 407,
+    "protein": 7.4,
+    "carbs": 55.2,
+    "sugar": 24.1,
+    "fat": 16.1,
+    "satFat": 6.7,
+    "fibre": 2.4,
+    "salt": 1.26
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://lagkagehuset.dk/products/109521",
+    "https://lagkagehuset.dk/menu"
+   ],
+   "evidence": "Lagkagehuset \"Varedeklaration\" PDF for item 109521 \"Kanelsnurre\" (dated 13. oktober 2026), \"Næringsindhold pr. 100 g\": 1.479 kJ / 354.0 kcal, fat 14.0, sat. 5.8, carbs 48.0, sugars 21.0, fibre 2.1, protein 6.4, salt 1.1; \"Nettovægt: 115 g\" = one piece. Linked from the Danish product page, seen 14 Dec 2026. Per-portion = per 100 g x net weight / 100.",
+   "like": [
+    [
+     1334,
+     0.6
+    ],
+    [
+     279,
+     0.4
+    ]
+   ],
+   "icon": "danish",
+   "kw": "lagkagehuset ole steen bageri bakery kanelsnurre kanel snurre cinnamon swirl twist bun bløddej",
+   "notes": "Description on lagkagehuset.dk: En blød snurre flettet med kanelremonce og pyntet med perlesukker.  t t"
+  },
+  {
+   "id": "lagkagehuset-kardemommesnurre",
+   "brand": "Lagkagehuset",
+   "section": "bakery",
+   "en": "Lagkagehuset Cardamom twist bun (kardemommesnurre)",
+   "da": "Lagkagehuset Kardemommesnurre",
+   "portion_en": "1 item",
+   "portion_da": "1 stk.",
+   "weight": 112,
+   "n": {
+    "kcal": 391,
+    "protein": 8.4,
+    "carbs": 52.6,
+    "sugar": 22.4,
+    "fat": 15.7,
+    "satFat": 5.5,
+    "fibre": 2.2,
+    "salt": 1.46
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://lagkagehuset.dk/products/108398",
+    "https://lagkagehuset.dk/menu"
+   ],
+   "evidence": "Lagkagehuset \"Varedeklaration\" PDF for item 108398 \"Kardemommesnurre\" (dated 13. oktober 2026), \"Næringsindhold pr. 100 g\": 1.459 kJ / 349.0 kcal, fat 14.0, sat. 4.9, carbs 47.0, sugars 20.0, fibre 2.0, protein 7.5, salt 1.3; \"Nettovægt: 112 g\" = one piece. Linked from the Danish product page, seen 14 Dec 2026. Per-portion = per 100 g x net weight / 100.",
+   "like": [
+    [
+     1334,
+     0.7
+    ],
+    [
+     279,
+     0.3
+    ]
+   ],
+   "icon": "danish",
+   "kw": "lagkagehuset ole steen bageri bakery kardemommesnurre kardemomme snurre cardamom bun swirl",
+   "notes": "Description on lagkagehuset.dk: En blød kardemommesnurre flettet med kardemommeremonce og drysset let med sukker og kardemomme."
+  },
+  {
+   "id": "lagkagehuset-spandauer",
+   "brand": "Lagkagehuset",
+   "section": "bakery",
+   "en": "Lagkagehuset Custard Danish (spandauer)",
+   "da": "Lagkagehuset Spandauer med creme",
+   "portion_en": "1 item",
+   "portion_da": "1 stk.",
+   "weight": 105,
+   "n": {
+    "kcal": 354,
+    "protein": 5.1,
+    "carbs": 27.3,
+    "sugar": 9.6,
+    "fat": 25.2,
+    "satFat": 10.5,
+    "fibre": 1.1,
+    "salt": 0.63
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://lagkagehuset.dk/products/107365",
+    "https://lagkagehuset.dk/menu"
+   ],
+   "evidence": "Lagkagehuset \"Varedeklaration\" PDF for item 107365 \"Spandauer med 28% creme\" (dated 10. december 2026), \"Næringsindhold pr. 100 g\": 1.41 kJ / 337.0 kcal, fat 24.0, sat. 10.0, carbs 26.0, sugars 9.1, fibre 1.0, protein 4.9, salt 0.6; \"Nettovægt: 105 g\" = one piece. Linked from the Danish product page, seen 14 Dec 2026. Per-portion = per 100 g x net weight / 100.",
+   "like": [
+    [
+     181,
+     1
+    ]
+   ],
+   "icon": "danish",
+   "kw": "lagkagehuset ole steen bageri bakery spandauer creme wienerbrød custard danish pastry",
+   "notes": "Description on lagkagehuset.dk: Et klassisk wienerbrød der fås med creme."
+  },
+  {
+   "id": "lagkagehuset-kaffestang",
+   "brand": "Lagkagehuset",
+   "section": "bakery",
+   "en": "Lagkagehuset Coffee bar with macaroon (kaffestang)",
+   "da": "Lagkagehuset Kaffestang med makron",
+   "portion_en": "1 item",
+   "portion_da": "1 stk.",
+   "weight": 140,
+   "n": {
+    "kcal": 512,
+    "protein": 9.7,
+    "carbs": 92.4,
+    "sugar": 68.6,
+    "fat": 10.6,
+    "satFat": 1.7,
+    "fibre": 2.9,
+    "salt": 0.71
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://lagkagehuset.dk/products/102613",
+    "https://lagkagehuset.dk/menu"
+   ],
+   "evidence": "Lagkagehuset \"Varedeklaration\" PDF for item 102613 \"Kaffestang med 71 % makronmasse\" (dated 20. oktober 2026), \"Næringsindhold pr. 100 g\": 1.533 kJ / 366.0 kcal, fat 7.6, sat. 1.2, carbs 66.0, sugars 49.0, fibre 2.1, protein 6.9, salt 0.51; \"Nettovægt: 140 g\" = one piece. Linked from the Danish product page, seen 14 Dec 2026. Per-portion = per 100 g x net weight / 100.",
+   "like": [
+    [
+     343,
+     0.5
+    ],
+    [
+     787,
+     0.5
+    ]
+   ],
+   "icon": "danish",
+   "kw": "lagkagehuset ole steen bageri bakery kaffestang makron makroner wienerbrød macaroon",
+   "notes": "Label name: Kaffestang med 71 % makronmasse. Description on lagkagehuset.dk: Et wienerbrød der minder om kanelsneglen, men som her er med makroner."
+  },
+  {
+   "id": "lagkagehuset-berliner",
+   "brand": "Lagkagehuset",
+   "section": "bakery",
+   "en": "Lagkagehuset Berliner doughnut with raspberry jam",
+   "da": "Lagkagehuset Berliner med hindbær",
+   "portion_en": "1 item",
+   "portion_da": "1 stk.",
+   "weight": 104,
+   "n": {
+    "kcal": 339,
+    "protein": 6.3,
+    "carbs": 39.5,
+    "sugar": 14.6,
+    "fat": 16.6,
+    "satFat": 5.5,
+    "fibre": 1.7,
+    "salt": 0.72
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://lagkagehuset.dk/products/114217",
+    "https://lagkagehuset.dk/menu"
+   ],
+   "evidence": "Lagkagehuset \"Varedeklaration\" PDF for item 114217 \"Berliner LKH m. hindbær\" (dated 30. oktober 2026), \"Næringsindhold pr. 100 g\": 1.365 kJ / 326.0 kcal, fat 16.0, sat. 5.3, carbs 38.0, sugars 14.0, fibre 1.6, protein 6.1, salt 0.69; \"Nettovægt: 104 g\" = one piece. Linked from the Danish product page, seen 14 Dec 2026. Per-portion = per 100 g x net weight / 100.",
+   "like": [
+    [
+     1334,
+     0.8
+    ],
+    [
+     972,
+     0.2
+    ]
+   ],
+   "icon": "cake",
+   "kw": "lagkagehuset ole steen bageri bakery berliner bismarck doughnut donut hindbær raspberry jam",
+   "notes": "Description on lagkagehuset.dk: Julebolle med kardemomme, hindbærmarmelade og stødt melis."
+  },
+  {
+   "id": "lagkagehuset-grov-surdejsbolle",
+   "brand": "Lagkagehuset",
+   "section": "breakfast",
+   "en": "Lagkagehuset Wholegrain sourdough roll",
+   "da": "Lagkagehuset Grov surdejsbolle",
+   "portion_en": "1 roll",
+   "portion_da": "1 stk.",
+   "weight": 130,
+   "n": {
+    "kcal": 295,
+    "protein": 13.0,
+    "carbs": 42.9,
+    "sugar": 0.5,
+    "fat": 6.5,
+    "satFat": 0.9,
+    "fibre": 5.3,
+    "salt": 1.95
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://lagkagehuset.dk/products/101005",
+    "https://lagkagehuset.dk/menu"
+   ],
+   "evidence": "Lagkagehuset \"Varedeklaration\" PDF for item 101005 \"Grov surdejsbolle LN\" (dated 5. august 2026), \"Næringsindhold pr. 100 g\": 948.0 kJ / 227.0 kcal, fat 5.0, sat. 0.7, carbs 33.0, sugars 0.4, fibre 4.1, protein 10.0, salt 1.5; \"Nettovægt: 130 g\" = one piece. Linked from the Danish product page, seen 14 Dec 2026. Per-portion = per 100 g x net weight / 100.",
+   "like": [
+    [
+     1047,
+     1
+    ]
+   ],
+   "icon": "roll",
+   "kw": "lagkagehuset ole steen bageri bakery grov surdejsbolle grovbolle sourdough roll bolle",
+   "notes": "Description on lagkagehuset.dk: En grov bolle bagt med hvedemel, rugmel, solsikkekerner, hørfrø, havregryn og surdej."
+  },
+  {
+   "id": "lagkagehuset-haandvaerker",
+   "brand": "Lagkagehuset",
+   "section": "breakfast",
+   "en": "Lagkagehuset Poppy seed roll (håndværker)",
+   "da": "Lagkagehuset Håndværker",
+   "portion_en": "1 roll",
+   "portion_da": "1 stk.",
+   "weight": 55,
+   "n": {
+    "kcal": 158,
+    "protein": 5.4,
+    "carbs": 28.6,
+    "sugar": 0.8,
+    "fat": 1.9,
+    "satFat": 0.4,
+    "fibre": 2.2,
+    "salt": 1.04
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://lagkagehuset.dk/products/101010",
+    "https://lagkagehuset.dk/menu"
+   ],
+   "evidence": "Lagkagehuset \"Varedeklaration\" PDF for item 101010 \"Håndværker\" (dated 20. oktober 2026), \"Næringsindhold pr. 100 g\": 1.204 kJ / 288.0 kcal, fat 3.4, sat. 0.8, carbs 52.0, sugars 1.4, fibre 4.0, protein 9.8, salt 1.9; \"Nettovægt: 55 g\" = one piece. Linked from the Danish product page, seen 14 Dec 2026. Per-portion = per 100 g x net weight / 100.",
+   "like": [
+    [
+     1063,
+     1
+    ]
+   ],
+   "icon": "roll",
+   "kw": "lagkagehuset ole steen bageri bakery håndværker haandvaerker rundstykke blå birkes poppy seed roll",
+   "notes": "Description on lagkagehuset.dk: Et klassisk rundstykke med blå birkes."
+  },
+  {
+   "id": "lagkagehuset-rundstykke",
+   "brand": "Lagkagehuset",
+   "section": "breakfast",
+   "en": "Lagkagehuset Bread roll (rundstykke)",
+   "da": "Lagkagehuset Rundstykke",
+   "portion_en": "1 roll",
+   "portion_da": "1 stk.",
+   "weight": 55,
+   "n": {
+    "kcal": 156,
+    "protein": 5.3,
+    "carbs": 28.6,
+    "sugar": 0.8,
+    "fat": 1.9,
+    "satFat": 0.4,
+    "fibre": 1.7,
+    "salt": 0.99
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://lagkagehuset.dk/products/101015",
+    "https://lagkagehuset.dk/menu"
+   ],
+   "evidence": "Lagkagehuset \"Varedeklaration\" PDF for item 101015 \"Rundstykke\" (dated 22. oktober 2026), \"Næringsindhold pr. 100 g\": 1.188 kJ / 284.0 kcal, fat 3.4, sat. 0.8, carbs 52.0, sugars 1.4, fibre 3.0, protein 9.6, salt 1.8; \"Nettovægt: 55 g\" = one piece. Linked from the Danish product page, seen 14 Dec 2026. Per-portion = per 100 g x net weight / 100.",
+   "like": [
+    [
+     1063,
+     1
+    ]
+   ],
+   "icon": "roll",
+   "kw": "lagkagehuset ole steen bageri bakery rundstykke bread roll morgenbrød birkes",
+   "notes": "Description on lagkagehuset.dk: Et klassisk rundstykke med lys birkes."
+  },
+  {
+   "id": "lagkagehuset-birkes",
+   "brand": "Lagkagehuset",
+   "section": "breakfast",
+   "en": "Lagkagehuset Birkes (poppy seed pastry roll)",
+   "da": "Lagkagehuset Birkes",
+   "portion_en": "1 item",
+   "portion_da": "1 stk.",
+   "weight": 80,
+   "n": {
+    "kcal": 320,
+    "protein": 6.9,
+    "carbs": 31.2,
+    "sugar": 2.0,
+    "fat": 18.4,
+    "satFat": 7.5,
+    "fibre": 1.5,
+    "salt": 0.8
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://lagkagehuset.dk/products/101051",
+    "https://lagkagehuset.dk/menu"
+   ],
+   "evidence": "Lagkagehuset \"Varedeklaration\" PDF for item 101051 \"Birkes alm\" (dated 5. august 2026), \"Næringsindhold pr. 100 g\": 1.674 kJ / 400.0 kcal, fat 23.0, sat. 9.4, carbs 39.0, sugars 2.5, fibre 1.9, protein 8.6, salt 1.0; \"Nettovægt: 80 g\" = one piece. Linked from the Danish product page, seen 14 Dec 2026. Per-portion = per 100 g x net weight / 100.",
+   "like": [
+    [
+     230,
+     1
+    ]
+   ],
+   "icon": "roll",
+   "kw": "lagkagehuset ole steen bageri bakery birkes poppy seed roll morgenbrød",
+   "notes": "Laminated roll: 23 g fat per 100 g, much richer than a rundstykke. Description on lagkagehuset.dk: Birkes er lavet af en rullet dej, Den indeholder hvedemel og på toppen er der lyse birkes."
+  },
+  {
+   "id": "lagkagehuset-skagenstykke",
+   "brand": "Lagkagehuset",
+   "section": "breakfast",
+   "en": "Lagkagehuset Seeded roll (skagenstykke)",
+   "da": "Lagkagehuset Skagenstykke",
+   "portion_en": "1 roll",
+   "portion_da": "1 stk.",
+   "weight": 90,
+   "n": {
+    "kcal": 259,
+    "protein": 9.0,
+    "carbs": 39.6,
+    "sugar": 1.5,
+    "fat": 5.9,
+    "satFat": 0.7,
+    "fibre": 4.7,
+    "salt": 1.26
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://lagkagehuset.dk/products/101078",
+    "https://lagkagehuset.dk/menu"
+   ],
+   "evidence": "Lagkagehuset \"Varedeklaration\" PDF for item 101078 \"Skagenstykke\" (dated 22. oktober 2026), \"Næringsindhold pr. 100 g\": 1.204 kJ / 288.0 kcal, fat 6.6, sat. 0.8, carbs 44.0, sugars 1.7, fibre 5.2, protein 10.0, salt 1.4; \"Nettovægt: 90 g\" = one piece. Linked from the Danish product page, seen 14 Dec 2026. Per-portion = per 100 g x net weight / 100.",
+   "like": [
+    [
+     1047,
+     1
+    ]
+   ],
+   "icon": "roll",
+   "kw": "lagkagehuset ole steen bageri bakery skagenstykke grovstykke kerner seeded roll grovbolle",
+   "notes": "Description on lagkagehuset.dk: Et grovstykke bagt på hvedemel, rugsigtemel og surdej. Bollen er med solsikkekerner, rugkerner, hørfrø, chiafrø og birkes."
+  },
+  {
+   "id": "lagkagehuset-christianshavner-bolle",
+   "brand": "Lagkagehuset",
+   "section": "breakfast",
+   "en": "Lagkagehuset Christianshavner roll",
+   "da": "Lagkagehuset Christianshavner bolle",
+   "portion_en": "1 roll",
+   "portion_da": "1 stk.",
+   "weight": 95,
+   "n": {
+    "kcal": 253,
+    "protein": 9.4,
+    "carbs": 45.6,
+    "sugar": 0.8,
+    "fat": 2.3,
+    "satFat": 0.4,
+    "fibre": 4.3,
+    "salt": 1.99
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://lagkagehuset.dk/products/107610",
+    "https://lagkagehuset.dk/menu"
+   ],
+   "evidence": "Lagkagehuset \"Varedeklaration\" PDF for item 107610 \"Christianshavnerbolle\" (dated 25. september 2026), \"Næringsindhold pr. 100 g\": 1.112 kJ / 266.0 kcal, fat 2.4, sat. 0.4, carbs 48.0, sugars 0.8, fibre 4.5, protein 9.9, salt 2.1; \"Nettovægt: 95 g\" = one piece. Linked from the Danish product page, seen 14 Dec 2026. Per-portion = per 100 g x net weight / 100.",
+   "like": [
+    [
+     1014,
+     1
+    ]
+   ],
+   "icon": "roll",
+   "kw": "lagkagehuset ole steen bageri bakery christianshavner bolle morgenbolle roll",
+   "notes": "Description on lagkagehuset.dk: Lækker morgenbolle med sprød skorpe og saftig krumme, bagt på Tipo 00, ølandshvede, mørk malt og hvedekerner. Toppet med hvedeflager og hørfrø."
+  },
+  {
+   "id": "lagkagehuset-tebolle",
+   "brand": "Lagkagehuset",
+   "section": "breakfast",
+   "en": "Lagkagehuset Tea bun with cardamom (tebolle)",
+   "da": "Lagkagehuset Tebolle",
+   "portion_en": "1 bun",
+   "portion_da": "1 stk.",
+   "weight": 65,
+   "n": {
+    "kcal": 187,
+    "protein": 5.9,
+    "carbs": 29.9,
+    "sugar": 4.2,
+    "fat": 4.3,
+    "satFat": 1.4,
+    "fibre": 1.5,
+    "salt": 0.72
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://lagkagehuset.dk/products/102610",
+    "https://lagkagehuset.dk/menu"
+   ],
+   "evidence": "Lagkagehuset \"Varedeklaration\" PDF for item 102610 \"Tebolle\" (dated 19. august 2026), \"Næringsindhold pr. 100 g\": 1.207 kJ / 288.0 kcal, fat 6.6, sat. 2.2, carbs 46.0, sugars 6.4, fibre 2.3, protein 9.1, salt 1.1; \"Nettovægt: 65 g\" = one piece. Linked from the Danish product page, seen 14 Dec 2026. Per-portion = per 100 g x net weight / 100.",
+   "like": [
+    [
+     1334,
+     1
+    ]
+   ],
+   "icon": "roll",
+   "kw": "lagkagehuset ole steen bageri bakery tebolle tea bun bløddejsbolle kardemomme",
+   "notes": "Description on lagkagehuset.dk: En bløddejsbolle med kardemomme."
+  },
+  {
+   "id": "lagkagehuset-stor-chokoladebolle",
+   "brand": "Lagkagehuset",
+   "section": "breakfast",
+   "en": "Lagkagehuset Large chocolate bun",
+   "da": "Lagkagehuset Stor chokoladebolle",
+   "portion_en": "1 bun",
+   "portion_da": "1 stk.",
+   "weight": 100,
+   "n": {
+    "kcal": 335,
+    "protein": 8.4,
+    "carbs": 47.0,
+    "sugar": 13.0,
+    "fat": 12.0,
+    "satFat": 5.8,
+    "fibre": 3.2,
+    "salt": 0.97
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://lagkagehuset.dk/products/102690",
+    "https://lagkagehuset.dk/menu"
+   ],
+   "evidence": "Lagkagehuset \"Varedeklaration\" PDF for item 102690 \"Stor chokoladebolle\" (dated 5. august 2026), \"Næringsindhold pr. 100 g\": 1.403 kJ / 335.0 kcal, fat 12.0, sat. 5.8, carbs 47.0, sugars 13.0, fibre 3.2, protein 8.4, salt 0.97; \"Nettovægt: 100 g\" = one piece. Linked from the Danish product page, seen 14 Dec 2026. Per-portion = per 100 g x net weight / 100.",
+   "like": [
+    [
+     1334,
+     0.8
+    ],
+    [
+     1022,
+     0.2
+    ]
+   ],
+   "icon": "roll",
+   "kw": "lagkagehuset ole steen bageri bakery chokoladebolle chokolade bolle chocolate bun",
+   "notes": "Description on lagkagehuset.dk: En blød hvedebolle med mørk chokolade."
+  },
+  {
+   "id": "lagkagehuset-chokorug",
+   "brand": "Lagkagehuset",
+   "section": "breakfast",
+   "en": "Lagkagehuset Rye roll with chocolate (chokorug)",
+   "da": "Lagkagehuset Chokorug",
+   "portion_en": "1 roll",
+   "portion_da": "1 stk.",
+   "weight": 50,
+   "n": {
+    "kcal": 200,
+    "protein": 4.2,
+    "carbs": 22.0,
+    "sugar": 8.5,
+    "fat": 9.5,
+    "satFat": 4.0,
+    "fibre": 4.0,
+    "salt": 0.6
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://lagkagehuset.dk/products/102649",
+    "https://lagkagehuset.dk/menu"
+   ],
+   "evidence": "Lagkagehuset \"Varedeklaration\" PDF for item 102649 \"Chokorug\" (dated 25. september 2026), \"Næringsindhold pr. 100 g\": 1.671 kJ / 399.0 kcal, fat 19.0, sat. 8.1, carbs 44.0, sugars 17.0, fibre 7.9, protein 8.3, salt 1.2; \"Nettovægt: 50 g\" = one piece. Linked from the Danish product page, seen 14 Dec 2026. Per-portion = per 100 g x net weight / 100.",
+   "like": [
+    [
+     1676,
+     0.5
+    ],
+    [
+     1022,
+     0.5
+    ]
+   ],
+   "icon": "ryebread",
+   "kw": "lagkagehuset ole steen bageri bakery chokorug rugbolle chokolade rye chocolate roll",
+   "notes": "Description on lagkagehuset.dk: En bolle lavet af rugbrødsstykker med mørk chokolade. Bollen er vendt i nødder."
+  },
+  {
+   "id": "lagkagehuset-skinke-ost-croissant",
+   "brand": "Lagkagehuset",
+   "section": "breakfast",
+   "en": "Lagkagehuset Ham & cheese croissant",
+   "da": "Lagkagehuset Skinke & Ost Croissant",
+   "portion_en": "1 croissant",
+   "portion_da": "1 stk.",
+   "weight": 135,
+   "n": {
+    "kcal": 450,
+    "protein": 18.9,
+    "carbs": 29.7,
+    "sugar": 5.8,
+    "fat": 28.4,
+    "satFat": 17.6,
+    "fibre": 1.2,
+    "salt": 2.16
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://lagkagehuset.dk/products/109466",
+    "https://lagkagehuset.dk/menu"
+   ],
+   "evidence": "Lagkagehuset \"Varedeklaration\" PDF for item 109466 \"Croissant med skinke og ost\" (dated 20. maj 2026), \"Næringsindhold pr. 100 g\": 1.393 kJ / 333.0 kcal, fat 21.0, sat. 13.0, carbs 22.0, sugars 4.3, fibre 0.9, protein 14.0, salt 1.6; \"Nettovægt: 135 g\" = one piece. Linked from the Danish product page, seen 14 Dec 2026. Per-portion = per 100 g x net weight / 100.",
+   "like": [
+    [
+     223,
+     0.6
+    ],
+    [
+     148,
+     0.25
+    ],
+    [
+     693,
+     0.15
+    ]
+   ],
+   "icon": "croissant",
+   "kw": "lagkagehuset ole steen bageri bakery skinke ost croissant ham cheese",
+   "notes": "Description on lagkagehuset.dk: Skinke og ost i smørbagt croissant."
+  },
+  {
+   "id": "lagkagehuset-skyr-rabarber",
+   "brand": "Lagkagehuset",
+   "section": "breakfast",
+   "en": "Lagkagehuset Skyr with rhubarb-strawberry compote",
+   "da": "Lagkagehuset Skyr med rabarber",
+   "portion_en": "1 cup",
+   "portion_da": "1 bæger",
+   "weight": 255,
+   "n": {
+    "kcal": 250,
+    "protein": 18.4,
+    "carbs": 28.0,
+    "sugar": 18.1,
+    "fat": 6.6,
+    "satFat": 2.8,
+    "fibre": 2.5,
+    "salt": 0.41
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://lagkagehuset.dk/products/107224",
+    "https://lagkagehuset.dk/menu"
+   ],
+   "evidence": "Lagkagehuset \"Varedeklaration\" PDF for item 107224 \"Skyr med rabarber jordbærkompot\" (dated 4. november 2026), \"Næringsindhold pr. 100 g\": 411.0 kJ / 98.0 kcal, fat 2.6, sat. 1.1, carbs 11.0, sugars 7.1, fibre 1.0, protein 7.2, salt 0.16; \"Nettovægt: 255 g\" = one piece. Linked from the Danish product page, seen 14 Dec 2026. Per-portion = per 100 g x net weight / 100.",
+   "like": [
+    [
+     1693,
+     0.7
+    ],
+    [
+     997,
+     0.3
+    ]
+   ],
+   "icon": "yogurt",
+   "kw": "lagkagehuset ole steen bageri bakery skyr rabarber jordbær kompot crumble rhubarb yogurt",
+   "notes": "Skyr with rhubarb-strawberry compote and rye-bread crumble. Description on lagkagehuset.dk: En skyr med rabarber- og jordbærkompot og rugbrødscrumble som er pyntet med friske jordbær."
+  },
+  {
+   "id": "lagkagehuset-flaeskestegssandwich",
+   "brand": "Lagkagehuset",
+   "section": "sandwich",
+   "en": "Lagkagehuset Roast pork sandwich (flæskestegssandwich)",
+   "da": "Lagkagehuset Flæskestegssandwich",
+   "portion_en": "1 sandwich",
+   "portion_da": "1 stk.",
+   "weight": 306,
+   "n": {
+    "kcal": 719,
+    "protein": 27.5,
+    "carbs": 67.3,
+    "sugar": 9.8,
+    "fat": 36.7,
+    "satFat": 5.8,
+    "fibre": 3.1,
+    "salt": 4.28
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://lagkagehuset.dk/products/102788",
+    "https://lagkagehuset.dk/menu"
+   ],
+   "evidence": "Lagkagehuset \"Varedeklaration\" PDF for item 102788 \"Flæskestegssandwich\" (dated 28. oktober 2026), \"Næringsindhold pr. 100 g\": 982.0 kJ / 235.0 kcal, fat 12.0, sat. 1.9, carbs 22.0, sugars 3.2, fibre 1.0, protein 9.0, salt 1.4; \"Nettovægt: 306 g\" = one piece. Linked from the Danish product page, seen 14 Dec 2026. Per-portion = per 100 g x net weight / 100.",
+   "like": [
+    [
+     1628,
+     1
+    ]
+   ],
+   "icon": "sandwich",
+   "kw": "lagkagehuset ole steen bageri bakery flæskestegssandwich flæskesteg kamsteg roast pork sandwich rødkål",
+   "notes": "Description on lagkagehuset.dk: Tyndskåret kamsteg, sprøde flæskesvær, syltet rødkål, friske æbler og sennepsdressing i luftigt focaccia."
+  },
+  {
+   "id": "lagkagehuset-kylling-chilimayo-sandwich",
+   "brand": "Lagkagehuset",
+   "section": "sandwich",
+   "en": "Lagkagehuset Chicken & chili mayo sandwich",
+   "da": "Lagkagehuset Kylling & Chilimayo Sandwich",
+   "portion_en": "1 sandwich",
+   "portion_da": "1 stk.",
+   "weight": 255,
+   "n": {
+    "kcal": 645,
+    "protein": 24.7,
+    "carbs": 68.8,
+    "sugar": 12.2,
+    "fat": 30.6,
+    "satFat": 3.3,
+    "fibre": 3.6,
+    "salt": 4.33
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://lagkagehuset.dk/products/106032",
+    "https://lagkagehuset.dk/menu"
+   ],
+   "evidence": "Lagkagehuset \"Varedeklaration\" PDF for item 106032 \"Kylling og chilimayo sandwich\" (dated 7. oktober 2026), \"Næringsindhold pr. 100 g\": 1.058 kJ / 253.0 kcal, fat 12.0, sat. 1.3, carbs 27.0, sugars 4.8, fibre 1.4, protein 9.7, salt 1.7; \"Nettovægt: 255 g\" = one piece. Linked from the Danish product page, seen 14 Dec 2026. Per-portion = per 100 g x net weight / 100.",
+   "like": [
+    [
+     1622,
+     1
+    ]
+   ],
+   "icon": "sandwich",
+   "kw": "lagkagehuset ole steen bageri bakery kylling chilimayo sandwich chicken chili mayo",
+   "notes": "Description on lagkagehuset.dk: Kyllingefilet, chilimayo, pesto, tørrede tranebær og salat i lyst sandwichbrød.  Kyllingen er velfærdsmærket"
+  },
+  {
+   "id": "lagkagehuset-kylling-karry-sandwich",
+   "brand": "Lagkagehuset",
+   "section": "sandwich",
+   "en": "Lagkagehuset Chicken curry sandwich",
+   "da": "Lagkagehuset Kylling Karry Sandwich",
+   "portion_en": "1 sandwich",
+   "portion_da": "1 stk.",
+   "weight": 275,
+   "n": {
+    "kcal": 580,
+    "protein": 25.0,
+    "carbs": 63.2,
+    "sugar": 6.9,
+    "fat": 24.5,
+    "satFat": 2.2,
+    "fibre": 3.8,
+    "salt": 4.4
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://lagkagehuset.dk/products/109463",
+    "https://lagkagehuset.dk/menu"
+   ],
+   "evidence": "Lagkagehuset \"Varedeklaration\" PDF for item 109463 \"Kylling karry sandwich\" (dated 8. oktober 2026), \"Næringsindhold pr. 100 g\": 883.0 kJ / 211.0 kcal, fat 8.9, sat. 0.8, carbs 23.0, sugars 2.5, fibre 1.4, protein 9.1, salt 1.6; \"Nettovægt: 275 g\" = one piece. Linked from the Danish product page, seen 14 Dec 2026. Per-portion = per 100 g x net weight / 100.",
+   "like": [
+    [
+     1622,
+     0.7
+    ],
+    [
+     1950,
+     0.3
+    ]
+   ],
+   "icon": "sandwich",
+   "kw": "lagkagehuset ole steen bageri bakery kylling karry sandwich chicken curry focaccia",
+   "notes": "Description on lagkagehuset.dk: Kylling, salat, soltørrede tomater og karrymayo i luftigt, groft focaccia.  Vi bruger 2-hjertet dansk velfærdskylling."
+  },
+  {
+   "id": "lagkagehuset-club-sandwich",
+   "brand": "Lagkagehuset",
+   "section": "sandwich",
+   "en": "Lagkagehuset Club sandwich",
+   "da": "Lagkagehuset Club Sandwich",
+   "portion_en": "1 sandwich",
+   "portion_da": "1 stk.",
+   "weight": 295,
+   "n": {
+    "kcal": 596,
+    "protein": 27.7,
+    "carbs": 62.0,
+    "sugar": 6.2,
+    "fat": 26.0,
+    "satFat": 3.2,
+    "fibre": 3.5,
+    "salt": 4.72
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://lagkagehuset.dk/products/110061",
+    "https://lagkagehuset.dk/menu"
+   ],
+   "evidence": "Lagkagehuset \"Varedeklaration\" PDF for item 110061 \"Sandwich - club\" (dated 7. oktober 2026), \"Næringsindhold pr. 100 g\": 844.0 kJ / 202.0 kcal, fat 8.8, sat. 1.1, carbs 21.0, sugars 2.1, fibre 1.2, protein 9.4, salt 1.6; \"Nettovægt: 295 g\" = one piece. Linked from the Danish product page, seen 14 Dec 2026. Per-portion = per 100 g x net weight / 100.",
+   "like": [
+    [
+     1623,
+     1
+    ]
+   ],
+   "icon": "sandwich",
+   "kw": "lagkagehuset ole steen bageri bakery club sandwich kylling bacon chicken",
+   "notes": "Description on lagkagehuset.dk: Kylling, bacon, tomater, salat og karrydressing i luftigt focaccia.  Vi bruger 2-hjertet dansk velfærdskylling."
+  },
+  {
+   "id": "lagkagehuset-tunsandwich",
+   "brand": "Lagkagehuset",
+   "section": "sandwich",
+   "en": "Lagkagehuset Tuna sandwich",
+   "da": "Lagkagehuset Tunsandwich",
+   "portion_en": "1 sandwich",
+   "portion_da": "1 stk.",
+   "weight": 275,
+   "n": {
+    "kcal": 468,
+    "protein": 30.2,
+    "carbs": 57.8,
+    "sugar": 3.6,
+    "fat": 11.6,
+    "satFat": 1.9,
+    "fibre": 4.7,
+    "salt": 3.58
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://lagkagehuset.dk/products/110071",
+    "https://lagkagehuset.dk/menu"
+   ],
+   "evidence": "Lagkagehuset \"Varedeklaration\" PDF for item 110071 \"Tunsandwich\" (dated 8. oktober 2026), \"Næringsindhold pr. 100 g\": 712.0 kJ / 170.0 kcal, fat 4.2, sat. 0.7, carbs 21.0, sugars 1.3, fibre 1.7, protein 11.0, salt 1.3; \"Nettovægt: 275 g\" = one piece. Linked from the Danish product page, seen 14 Dec 2026. Per-portion = per 100 g x net weight / 100.",
+   "like": [
+    [
+     1626,
+     1
+    ]
+   ],
+   "icon": "sandwich",
+   "kw": "lagkagehuset ole steen bageri bakery tunsandwich tun tuna sandwich tunmousse",
+   "notes": "Description on lagkagehuset.dk: Tunmousse og sprød salat i luftigt, groft focaccia."
+  },
+  {
+   "id": "lagkagehuset-skinke-ost-sandwich",
+   "brand": "Lagkagehuset",
+   "section": "sandwich",
+   "en": "Lagkagehuset Ham & cheese sandwich",
+   "da": "Lagkagehuset Skinke & Ost Sandwich",
+   "portion_en": "1 sandwich",
+   "portion_da": "1 stk.",
+   "weight": 245,
+   "n": {
+    "kcal": 649,
+    "protein": 24.5,
+    "carbs": 58.8,
+    "sugar": 2.0,
+    "fat": 34.3,
+    "satFat": 6.4,
+    "fibre": 2.5,
+    "salt": 3.92
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://lagkagehuset.dk/products/110068",
+    "https://lagkagehuset.dk/menu"
+   ],
+   "evidence": "Lagkagehuset \"Varedeklaration\" PDF for item 110068 \"Sandwich - Skinke og ost\" (dated 8. oktober 2026), \"Næringsindhold pr. 100 g\": 1.107 kJ / 265.0 kcal, fat 14.0, sat. 2.6, carbs 24.0, sugars 0.8, fibre 1.0, protein 10.0, salt 1.6; \"Nettovægt: 245 g\" = one piece. Linked from the Danish product page, seen 14 Dec 2026. Per-portion = per 100 g x net weight / 100.",
+   "like": [
+    [
+     1624,
+     1
+    ]
+   ],
+   "icon": "sandwich",
+   "kw": "lagkagehuset ole steen bageri bakery skinke ost sandwich ham cheese focaccia",
+   "notes": "Description on lagkagehuset.dk: Cotto skinke, ost, salat og sennepsdressing i luftigt focaccia."
+  },
+  {
+   "id": "lagkagehuset-skinke-ost-toastie",
+   "brand": "Lagkagehuset",
+   "section": "sandwich",
+   "en": "Lagkagehuset Ham & cheese toastie",
+   "da": "Lagkagehuset Skinke & Ost Toastie",
+   "portion_en": "1 toastie",
+   "portion_da": "1 stk.",
+   "weight": 270,
+   "n": {
+    "kcal": 799,
+    "protein": 32.4,
+    "carbs": 56.7,
+    "sugar": 2.2,
+    "fat": 48.6,
+    "satFat": 11.3,
+    "fibre": 2.4,
+    "salt": 4.32
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://lagkagehuset.dk/products/109467",
+    "https://lagkagehuset.dk/menu"
+   ],
+   "evidence": "Lagkagehuset \"Varedeklaration\" PDF for item 109467 \"Toastie med skinke og ost\" (dated 8. oktober 2026), \"Næringsindhold pr. 100 g\": 1.238 kJ / 296.0 kcal, fat 18.0, sat. 4.2, carbs 21.0, sugars 0.8, fibre 0.9, protein 12.0, salt 1.6; \"Nettovægt: 270 g\" = one piece. Linked from the Danish product page, seen 14 Dec 2026. Per-portion = per 100 g x net weight / 100.",
+   "like": [
+    [
+     1138,
+     1
+    ]
+   ],
+   "icon": "toast",
+   "kw": "lagkagehuset ole steen bageri bakery skinke ost toastie toast ham cheese parisertoast",
+   "notes": "Description on lagkagehuset.dk: Cotto skinke, ost og sennepsdressing i luftigt focaccia. Serveres lun."
+  },
+  {
+   "id": "lagkagehuset-hummus-avocado-sandwich",
+   "brand": "Lagkagehuset",
+   "section": "sandwich",
+   "en": "Lagkagehuset Hummus & avocado sandwich",
+   "da": "Lagkagehuset Hummus & Avocado Sandwich",
+   "portion_en": "1 sandwich",
+   "portion_da": "1 stk.",
+   "weight": 275,
+   "n": {
+    "kcal": 723,
+    "protein": 19.8,
+    "carbs": 77.0,
+    "sugar": 7.2,
+    "fat": 33.0,
+    "satFat": 3.6,
+    "fibre": 12.6,
+    "salt": 3.85
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://lagkagehuset.dk/products/110062",
+    "https://lagkagehuset.dk/menu"
+   ],
+   "evidence": "Lagkagehuset \"Varedeklaration\" PDF for item 110062 \"Sandwich - Hummus og avocado\" (dated 8. oktober 2026), \"Næringsindhold pr. 100 g\": 1.099 kJ / 263.0 kcal, fat 12.0, sat. 1.3, carbs 28.0, sugars 2.6, fibre 4.6, protein 7.2, salt 1.4; \"Nettovægt: 275 g\" = one piece. Linked from the Danish product page, seen 14 Dec 2026. Per-portion = per 100 g x net weight / 100.",
+   "like": [
+    [
+     786,
+     0.5
+    ],
+    [
+     616,
+     0.25
+    ],
+    [
+     1813,
+     0.25
+    ]
+   ],
+   "icon": "sandwich",
+   "kw": "lagkagehuset ole steen bageri bakery hummus avocado sandwich vegetar vegetarian chiabolle",
+   "notes": "Description on lagkagehuset.dk: Hummus, avocado, pesto, syltede rødløg i grov chiabolle."
+  },
+  {
+   "id": "lagkagehuset-laks-cream-cheese-sandwich",
+   "brand": "Lagkagehuset",
+   "section": "sandwich",
+   "en": "Lagkagehuset Smoked salmon & cream cheese sandwich",
+   "da": "Lagkagehuset Røget Laks & Cream Cheese Sandwich",
+   "portion_en": "1 sandwich",
+   "portion_da": "1 stk.",
+   "weight": 240,
+   "n": {
+    "kcal": 562,
+    "protein": 23.0,
+    "carbs": 60.0,
+    "sugar": 5.5,
+    "fat": 23.3,
+    "satFat": 7.0,
+    "fibre": 9.6,
+    "salt": 4.8
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://lagkagehuset.dk/products/110067",
+    "https://lagkagehuset.dk/menu"
+   ],
+   "evidence": "Lagkagehuset \"Varedeklaration\" PDF for item 110067 \"Røget laks og creme cheese sandwich\" (dated 8. oktober 2026), \"Næringsindhold pr. 100 g\": 978.0 kJ / 234.0 kcal, fat 9.7, sat. 2.9, carbs 25.0, sugars 2.3, fibre 4.0, protein 9.6, salt 2.0; \"Nettovægt: 240 g\" = one piece. Linked from the Danish product page, seen 14 Dec 2026. Per-portion = per 100 g x net weight / 100.",
+   "like": [
+    [
+     1626,
+     0.6
+    ],
+    [
+     1552,
+     0.2
+    ],
+    [
+     1773,
+     0.2
+    ]
+   ],
+   "icon": "sandwich",
+   "kw": "lagkagehuset ole steen bageri bakery røget laks cream cheese sandwich smoked salmon flødeost",
+   "notes": "Description on lagkagehuset.dk: Røget laks, syltede rødløg, rucola, pesto og cream cheese i grov Chiabolle."
+  },
+  {
+   "id": "lagkagehuset-poelsehorn",
+   "brand": "Lagkagehuset",
+   "section": "snack",
+   "en": "Lagkagehuset Sausage roll (pølsehorn)",
+   "da": "Lagkagehuset Pølsehorn",
+   "portion_en": "1 item",
+   "portion_da": "1 stk.",
+   "weight": 95,
+   "n": {
+    "kcal": 350,
+    "protein": 13.3,
+    "carbs": 37.0,
+    "sugar": 5.6,
+    "fat": 15.2,
+    "satFat": 4.9,
+    "fibre": 2.9,
+    "salt": 2.18
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://lagkagehuset.dk/products/106030",
+    "https://lagkagehuset.dk/menu"
+   ],
+   "evidence": "Lagkagehuset \"Varedeklaration\" PDF for item 106030 \"Pølsehorn\" (dated 21. august 2026), \"Næringsindhold pr. 100 g\": 1.538 kJ / 368.0 kcal, fat 16.0, sat. 5.2, carbs 39.0, sugars 5.9, fibre 3.1, protein 14.0, salt 2.3; \"Nettovægt: 95 g\" = one piece. Linked from the Danish product page, seen 14 Dec 2026. Per-portion = per 100 g x net weight / 100.",
+   "like": [
+    [
+     838,
+     0.55
+    ],
+    [
+     900,
+     0.45
+    ]
+   ],
+   "icon": "sausage",
+   "kw": "lagkagehuset ole steen bageri bakery pølsehorn polsehorn pølse sausage roll",
+   "notes": "Description on lagkagehuset.dk: Et klassisk pølsehorn af bløddej med hørfrø."
+  },
+  {
+   "id": "lagkagehuset-margherita-minipizza",
+   "brand": "Lagkagehuset",
+   "section": "pizza",
+   "en": "Lagkagehuset Margherita mini pizza (sourdough)",
+   "da": "Lagkagehuset Margherita, Minipizza m. surdej",
+   "portion_en": "1 mini pizza",
+   "portion_da": "1 stk.",
+   "weight": 200,
+   "n": {
+    "kcal": 514,
+    "protein": 26.0,
+    "carbs": 70.0,
+    "sugar": 3.2,
+    "fat": 13.4,
+    "satFat": 8.4,
+    "fibre": 3.4,
+    "salt": 4.0
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://lagkagehuset.dk/products/109213",
+    "https://lagkagehuset.dk/menu"
+   ],
+   "evidence": "Lagkagehuset \"Varedeklaration\" PDF for item 109213 \"Mini pizza m.surdej, Margherita\" (dated 20. oktober 2026), \"Næringsindhold pr. 100 g\": 1.074 kJ / 257.0 kcal, fat 6.7, sat. 4.2, carbs 35.0, sugars 1.6, fibre 1.7, protein 13.0, salt 2.0; \"Nettovægt: 200 g\" = one piece. Linked from the Danish product page, seen 14 Dec 2026. Per-portion = per 100 g x net weight / 100.",
+   "like": [
+    [
+     1646,
+     1
+    ]
+   ],
+   "icon": "pizza",
+   "kw": "lagkagehuset ole steen bageri bakery minipizza margherita pizza surdej mini pizza",
+   "notes": "Description on lagkagehuset.dk: Margherita minipizza m. surdej med tomatsauce, ost og oregano."
+  },
+  {
+   "id": "lagkagehuset-traestamme",
+   "brand": "Lagkagehuset",
+   "section": "sweet",
+   "en": "Lagkagehuset Træstamme (chocolate-marzipan log)",
+   "da": "Lagkagehuset Træstamme",
+   "portion_en": "1 item",
+   "portion_da": "1 stk.",
+   "weight": 109,
+   "n": {
+    "kcal": 416,
+    "protein": 6.2,
+    "carbs": 48.0,
+    "sugar": 34.9,
+    "fat": 21.8,
+    "satFat": 7.8,
+    "fibre": 3.5,
+    "salt": 0.43
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://lagkagehuset.dk/products/107048",
+    "https://lagkagehuset.dk/menu"
+   ],
+   "evidence": "Lagkagehuset \"Varedeklaration\" PDF for item 107048 \"Træstamme\" (dated 2. november 2026), \"Næringsindhold pr. 100 g\": 1.6 kJ / 382.0 kcal, fat 20.0, sat. 7.2, carbs 44.0, sugars 32.0, fibre 3.2, protein 5.7, salt 0.39; \"Nettovægt: 109 g\" = one piece. Linked from the Danish product page, seen 14 Dec 2026. Per-portion = per 100 g x net weight / 100.",
+   "like": [
+    [
+     1581,
+     0.7
+    ],
+    [
+     787,
+     0.3
+    ]
+   ],
+   "icon": "cake",
+   "kw": "lagkagehuset ole steen bageri bakery træstamme traestamme marcipan trøffel rum log cake",
+   "notes": "Description on lagkagehuset.dk: Trøffelmasse med romsmag og hindbærmarmelade omkranset af marcipan og dyppet i chokolade i begge ender."
+  },
+  {
+   "id": "lagkagehuset-romkugle",
+   "brand": "Lagkagehuset",
+   "section": "sweet",
+   "en": "Lagkagehuset Rum ball (romkugle)",
+   "da": "Lagkagehuset Romkugle",
+   "portion_en": "1 item",
+   "portion_da": "1 stk.",
+   "weight": 95,
+   "n": {
+    "kcal": 346,
+    "protein": 4.9,
+    "carbs": 35.1,
+    "sugar": 20.9,
+    "fat": 19.9,
+    "satFat": 9.5,
+    "fibre": 3.0,
+    "salt": 0.51
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://lagkagehuset.dk/products/107050",
+    "https://lagkagehuset.dk/menu"
+   ],
+   "evidence": "Lagkagehuset \"Varedeklaration\" PDF for item 107050 \"Romkugle\" (dated 2. november 2026), \"Næringsindhold pr. 100 g\": 1.522 kJ / 364.0 kcal, fat 21.0, sat. 10.0, carbs 37.0, sugars 22.0, fibre 3.2, protein 5.2, salt 0.54; \"Nettovægt: 95 g\" = one piece. Linked from the Danish product page, seen 14 Dec 2026. Per-portion = per 100 g x net weight / 100.",
+   "like": [
+    [
+     1581,
+     1
+    ]
+   ],
+   "icon": "chocolate",
+   "kw": "lagkagehuset ole steen bageri bakery romkugle romkugler rum ball trøffel",
+   "notes": "Description on lagkagehuset.dk: Trøffelmasse med romsmag og hindbærmarmelade overtrukket med chokolade og krymmel."
+  },
+  {
+   "id": "lagkagehuset-studenterbroed",
+   "brand": "Lagkagehuset",
+   "section": "sweet",
+   "en": "Lagkagehuset Studenterbrød (chocolate truffle slice)",
+   "da": "Lagkagehuset Studenterbrød",
+   "portion_en": "1 item",
+   "portion_da": "1 stk.",
+   "weight": 114,
+   "n": {
+    "kcal": 390,
+    "protein": 4.9,
+    "carbs": 50.2,
+    "sugar": 30.8,
+    "fat": 18.2,
+    "satFat": 8.3,
+    "fibre": 2.4,
+    "salt": 0.52
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://lagkagehuset.dk/products/107104",
+    "https://lagkagehuset.dk/menu"
+   ],
+   "evidence": "Lagkagehuset \"Varedeklaration\" PDF for item 107104 \"Studenterbrød\" (dated 2. november 2026), \"Næringsindhold pr. 100 g\": 1.431 kJ / 342.0 kcal, fat 16.0, sat. 7.3, carbs 44.0, sugars 27.0, fibre 2.1, protein 4.3, salt 0.46; \"Nettovægt: 114 g\" = one piece. Linked from the Danish product page, seen 14 Dec 2026. Per-portion = per 100 g x net weight / 100.",
+   "like": [
+    [
+     1581,
+     1
+    ]
+   ],
+   "icon": "cake",
+   "kw": "lagkagehuset ole steen bageri bakery studenterbrød studenterbrod kage cake slice",
+   "notes": "Description on lagkagehuset.dk: Studenterbrød"
+  },
+  {
+   "id": "lagkagehuset-chokolademuffin",
+   "brand": "Lagkagehuset",
+   "section": "sweet",
+   "en": "Lagkagehuset Chocolate muffin",
+   "da": "Lagkagehuset Chokolademuffin",
+   "portion_en": "1 muffin",
+   "portion_da": "1 stk.",
+   "weight": 92,
+   "n": {
+    "kcal": 436,
+    "protein": 4.4,
+    "carbs": 42.3,
+    "sugar": 30.4,
+    "fat": 27.6,
+    "satFat": 6.7,
+    "fibre": 2.6,
+    "salt": 0.88
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://lagkagehuset.dk/products/107040",
+    "https://lagkagehuset.dk/menu"
+   ],
+   "evidence": "Lagkagehuset \"Varedeklaration\" PDF for item 107040 \"Chokolademuffin\" (dated 30. juli 2026), \"Næringsindhold pr. 100 g\": 1.985 kJ / 474.0 kcal, fat 30.0, sat. 7.3, carbs 46.0, sugars 33.0, fibre 2.8, protein 4.8, salt 0.96; \"Nettovægt: 92 g\" = one piece. Linked from the Danish product page, seen 14 Dec 2026. Per-portion = per 100 g x net weight / 100.",
+   "like": [
+    [
+     276,
+     1
+    ]
+   ],
+   "icon": "cake",
+   "kw": "lagkagehuset ole steen bageri bakery chokolademuffin muffin chocolate",
+   "notes": "Description on lagkagehuset.dk: Blød og svampet i konsistensen, og pyntes med små chokoladeknapper, for at give en kontrast i den svampede kage, når du tager en bid."
+  },
+  {
+   "id": "lagkagehuset-brownie",
+   "brand": "Lagkagehuset",
+   "section": "sweet",
+   "en": "Lagkagehuset Chocolate brownie",
+   "da": "Lagkagehuset Brownie med chokolade",
+   "portion_en": "1 piece",
+   "portion_da": "1 stk.",
+   "weight": 90,
+   "n": {
+    "kcal": 431,
+    "protein": 4.5,
+    "carbs": 45.9,
+    "sugar": 36.9,
+    "fat": 25.2,
+    "satFat": 15.3,
+    "fibre": 2.2,
+    "salt": 0.87
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://lagkagehuset.dk/products/107293",
+    "https://lagkagehuset.dk/menu"
+   ],
+   "evidence": "Lagkagehuset \"Varedeklaration\" PDF for item 107293 \"Brownie med chokolade, stk\" (dated 4. august 2026), \"Næringsindhold pr. 100 g\": 2.005 kJ / 479.0 kcal, fat 28.0, sat. 17.0, carbs 51.0, sugars 41.0, fibre 2.4, protein 5.0, salt 0.97; \"Nettovægt: 90 g\" = one piece. Linked from the Danish product page, seen 14 Dec 2026. Per-portion = per 100 g x net weight / 100.",
+   "like": [
+    [
+     276,
+     1
+    ]
+   ],
+   "icon": "cake",
+   "kw": "lagkagehuset ole steen bageri bakery brownie chokolade chocolate",
+   "notes": "Description on lagkagehuset.dk: En klassisk chokoladebrownie med chokoladestykker."
+  },
+  {
+   "id": "lagkagehuset-smoerbagt-cookie",
+   "brand": "Lagkagehuset",
+   "section": "sweet",
+   "en": "Lagkagehuset Butter-baked chocolate cookie",
+   "da": "Lagkagehuset Smørbagt Cookie",
+   "portion_en": "1 cookie",
+   "portion_da": "1 stk.",
+   "weight": 115,
+   "n": {
+    "kcal": 553,
+    "protein": 7.0,
+    "carbs": 66.7,
+    "sugar": 44.8,
+    "fat": 27.6,
+    "satFat": 13.8,
+    "fibre": 4.6,
+    "salt": 0.38
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://lagkagehuset.dk/products/107130",
+    "https://lagkagehuset.dk/menu"
+   ],
+   "evidence": "Lagkagehuset \"Varedeklaration\" PDF for item 107130 \"Smørbagt cookie\" (dated 3. november 2026), \"Næringsindhold pr. 100 g\": 2.013 kJ / 481.0 kcal, fat 24.0, sat. 12.0, carbs 58.0, sugars 39.0, fibre 4.0, protein 6.1, salt 0.33; \"Nettovægt: 115 g\" = one piece. Linked from the Danish product page, seen 14 Dec 2026. Per-portion = per 100 g x net weight / 100.",
+   "like": [
+    [
+     1574,
+     1
+    ]
+   ],
+   "icon": "cookie",
+   "kw": "lagkagehuset ole steen bageri bakery cookie småkage chokolade hasselnød chocolate chip",
+   "notes": "Big cookie: 115 g. Description on lagkagehuset.dk: Stor, smørbagt og chewy cookie fyldt med mørke chokoladestykker, stykker af hasselnødder og dyppet i mørk chokolade."
+  },
+  {
+   "id": "lagkagehuset-passionssnitte",
+   "brand": "Lagkagehuset",
+   "section": "sweet",
+   "en": "Lagkagehuset Passion fruit slice, vegan (passionssnitte)",
+   "da": "Lagkagehuset Passionssnitte",
+   "portion_en": "1 slice",
+   "portion_da": "1 stk.",
+   "weight": 115,
+   "n": {
+    "kcal": 416,
+    "protein": 2.3,
+    "carbs": 39.1,
+    "sugar": 31.0,
+    "fat": 27.6,
+    "satFat": 14.9,
+    "fibre": 2.6,
+    "salt": 0.34
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://lagkagehuset.dk/products/107204",
+    "https://lagkagehuset.dk/menu"
+   ],
+   "evidence": "Lagkagehuset \"Varedeklaration\" PDF for item 107204 \"Passionssnitte\" (dated 21. august 2026), \"Næringsindhold pr. 100 g\": 1.514 kJ / 362.0 kcal, fat 24.0, sat. 13.0, carbs 34.0, sugars 27.0, fibre 2.3, protein 2.0, salt 0.3; \"Nettovægt: 115 g\" = one piece. Linked from the Danish product page, seen 14 Dec 2026. Per-portion = per 100 g x net weight / 100.",
+   "like": [
+    [
+     830,
+     0.7
+    ],
+    [
+     1022,
+     0.3
+    ]
+   ],
+   "icon": "cake",
+   "kw": "lagkagehuset ole steen bageri bakery passionssnitte passionsfrugt snitte vegansk vegan cake",
+   "notes": "Description on lagkagehuset.dk: En vegansk kage med en sprød chokoladebund bagt med puffede ris og kokos. Den har en mousse af plantebaseret fløde-alternativ, passionspuré og citron, og på toppen er der passionsgelé og hakket pistacie."
+  },
+  {
+   "id": "lagkagehuset-gaasebryst",
+   "brand": "Lagkagehuset",
+   "section": "sweet",
+   "en": "Lagkagehuset Gåsebryst (cream cake with marzipan)",
+   "da": "Lagkagehuset Gåsebryst",
+   "portion_en": "1 item",
+   "portion_da": "1 stk.",
+   "weight": 227,
+   "n": {
+    "kcal": 799,
+    "protein": 7.7,
+    "carbs": 72.6,
+    "sugar": 61.3,
+    "fat": 52.2,
+    "satFat": 27.2,
+    "fibre": 3.4,
+    "salt": 0.45
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://lagkagehuset.dk/products/111035",
+    "https://lagkagehuset.dk/menu"
+   ],
+   "evidence": "Lagkagehuset \"Varedeklaration\" PDF for item 111035 \"Gåsebryst\" (dated 16. september 2026), \"Næringsindhold pr. 100 g\": 1.472 kJ / 352.0 kcal, fat 23.0, sat. 12.0, carbs 32.0, sugars 27.0, fibre 1.5, protein 3.4, salt 0.2; \"Nettovægt: 227 g\" = one piece. Linked from the Danish product page, seen 14 Dec 2026. Per-portion = per 100 g x net weight / 100.",
+   "like": [
+    [
+     1045,
+     1
+    ]
+   ],
+   "icon": "cake",
+   "kw": "lagkagehuset ole steen bageri bakery gåsebryst gaasebryst flødeskumskage marcipan svesker cream cake",
+   "notes": "A big cake: 227 g per piece (label). Description on lagkagehuset.dk: Gåsebryst har en butterdej bund og er med flødecreme og sveskemarmelade. Den er overtrukket med marcipan og indeholder chokolade."
+  },
+  {
+   "id": "lagkagehuset-floedebolle-karamel",
+   "brand": "Lagkagehuset",
+   "section": "sweet",
+   "en": "Lagkagehuset Chocolate marshmallow treat with caramel (flødebolle)",
+   "da": "Lagkagehuset Flødebolle med karamel",
+   "portion_en": "1 item",
+   "portion_da": "1 stk.",
+   "weight": 112,
+   "n": {
+    "kcal": 475,
+    "protein": 9.0,
+    "carbs": 51.5,
+    "sugar": 41.4,
+    "fat": 24.6,
+    "satFat": 6.9,
+    "fibre": 4.3,
+    "salt": 0.11
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://lagkagehuset.dk/products/107012",
+    "https://lagkagehuset.dk/menu"
+   ],
+   "evidence": "Lagkagehuset \"Varedeklaration\" PDF for item 107012 \"Flødebolle med 11 % karamel\" (dated 30. juli 2026), \"Næringsindhold pr. 100 g\": 1.773 kJ / 424.0 kcal, fat 22.0, sat. 6.2, carbs 46.0, sugars 37.0, fibre 3.8, protein 8.0, salt 0.1; \"Nettovægt: 112 g\" = one piece. Linked from the Danish product page, seen 14 Dec 2026. Per-portion = per 100 g x net weight / 100.",
+   "like": [
+    [
+     330,
+     1
+    ]
+   ],
+   "icon": "creampuff",
+   "kw": "lagkagehuset ole steen bageri bakery flødebolle flodebolle karamel marcipan chocolate marshmallow",
+   "notes": "Description on lagkagehuset.dk: Flødebolle med blød karamel og mandler på toppen. Den har en marcipanbund."
+  },
+  {
+   "id": "lagkagehuset-cheesecake-hindbaer",
+   "brand": "Lagkagehuset",
+   "section": "sweet",
+   "en": "Lagkagehuset Raspberry cheesecake slice",
+   "da": "Lagkagehuset Cheesecake m. hindbær",
+   "portion_en": "1 slice",
+   "portion_da": "1 stk.",
+   "weight": 118,
+   "n": {
+    "kcal": 413,
+    "protein": 3.2,
+    "carbs": 31.9,
+    "sugar": 20.1,
+    "fat": 30.7,
+    "satFat": 18.9,
+    "fibre": 1.4,
+    "salt": 0.71
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://lagkagehuset.dk/products/108305",
+    "https://lagkagehuset.dk/menu"
+   ],
+   "evidence": "Lagkagehuset \"Varedeklaration\" PDF for item 108305 \"Cheesecakesnitte med hindbær\" (dated 25. september 2026), \"Næringsindhold pr. 100 g\": 1.463 kJ / 350.0 kcal, fat 26.0, sat. 16.0, carbs 27.0, sugars 17.0, fibre 1.2, protein 2.7, salt 0.6; \"Nettovægt: 118 g\" = one piece. Linked from the Danish product page, seen 14 Dec 2026. Per-portion = per 100 g x net weight / 100.",
+   "like": [
+    [
+     830,
+     0.6
+    ],
+    [
+     1773,
+     0.4
+    ]
+   ],
+   "icon": "cake",
+   "kw": "lagkagehuset ole steen bageri bakery cheesecake hindbær raspberry kage",
+   "notes": "Description on lagkagehuset.dk: Cheesecakesnitte med en chewy kikse- og rugbrødsbund, blød cream cheese mousse toppet med frisk hindbærgelé."
+  },
+  {
+   "id": "lagkagehuset-hindbaersnitte",
+   "brand": "Lagkagehuset",
+   "section": "sweet",
+   "en": "Lagkagehuset Raspberry slice (hindbærsnitte)",
+   "da": "Lagkagehuset Hindbærsnitte",
+   "portion_en": "1 slice",
+   "portion_da": "1 stk.",
+   "weight": 122,
+   "n": {
+    "kcal": 486,
+    "protein": 5.2,
+    "carbs": 68.3,
+    "sugar": 40.3,
+    "fat": 20.7,
+    "satFat": 9.2,
+    "fibre": 1.8,
+    "salt": 0.34
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://lagkagehuset.dk/products/107044",
+    "https://lagkagehuset.dk/menu"
+   ],
+   "evidence": "Lagkagehuset \"Varedeklaration\" PDF for item 107044 \"Hindbærsnitte\" (dated 3. november 2026), \"Næringsindhold pr. 100 g\": 1.664 kJ / 398.0 kcal, fat 17.0, sat. 7.5, carbs 56.0, sugars 33.0, fibre 1.5, protein 4.3, salt 0.28; \"Nettovægt: 122 g\" = one piece. Linked from the Danish product page, seen 14 Dec 2026. Per-portion = per 100 g x net weight / 100.",
+   "like": [
+    [
+     551,
+     0.8
+    ],
+    [
+     972,
+     0.2
+    ]
+   ],
+   "icon": "cake",
+   "kw": "lagkagehuset ole steen bageri bakery hindbærsnitte hindbaersnitte raspberry slice mørdej glasur",
+   "notes": "Description on lagkagehuset.dk: Hindbærsnitten er lavet af mørdejsbunde og er med hindbærmarmelade, glasur og frysetørrede hindbær."
+  },
+  {
+   "id": "lagkagehuset-smoothie-jordbaer-banan",
+   "brand": "Lagkagehuset",
+   "section": "drink",
+   "en": "Lagkagehuset Strawberry & banana smoothie (330 ml)",
+   "da": "Lagkagehuset Smoothie: Jordbær & Banan, 330 ml",
+   "portion_en": "1 bottle (330 ml)",
+   "portion_da": "1 flaske (330 ml)",
+   "weight": 330,
+   "n": {
+    "kcal": 182,
+    "protein": 2.0,
+    "carbs": 37.6,
+    "sugar": 31.7,
+    "fat": 1.3,
+    "satFat": 0.3,
+    "fibre": 5.9,
+    "salt": 0.0
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://lagkagehuset.dk/products/116053",
+    "https://lagkagehuset.dk/menu"
+   ],
+   "evidence": "Product data sheet \"Produktdatablad – Jordbær, banan og æble smoothie 330 ml\" (producer Frankly juice A/S, version 0.1-2024), section \"Næringsdeklaration\" per 100 g / 100 ml: 229 kJ / 55 kcal, fat 0.4, sat. 0.1, carbs 11.4, sugars 9.6, fibre 1.8, protein 0.6, salt 0.0; linked as \"Varedeklaration\" on the product page, seen 14 Dec 2026. Portion = 330 ml x per 100 ml.",
+   "like": [
+    [
+     1872,
+     1
+    ]
+   ],
+   "icon": "smoothie",
+   "kw": "lagkagehuset ole steen bageri bakery smoothie jordbær banan æble strawberry banana",
+   "notes": "Made for Lagkagehuset by Frankly juice; label per 100 ml, 1 ml counted as 1 g. Description on lagkagehuset.dk: Økologisk smoothie med saftige æbler, søde jordbær og banan. 330 ml.  Pantgebyr tillægges ved betaling."
+  },
+  {
+   "id": "starbucks-blueberry-muffin",
+   "brand": "Starbucks",
+   "section": "sweet",
+   "en": "Starbucks Blueberry Muffin",
+   "da": "Starbucks Blueberry Muffin",
+   "portion_en": "1 item",
+   "portion_da": "1 stk.",
+   "weight": 115,
+   "n": {
+    "kcal": 435,
+    "protein": 6.7,
+    "carbs": 52.7,
+    "sugar": 22.2,
+    "fat": 21.6,
+    "satFat": 3.2,
+    "fibre": 1.5,
+    "salt": 0.77
+   },
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-11/N%C3%A6ringsinnhold%20mat%20og%20pastries_SBUX_NO%20til%20hjemmeside_v3_0.pdf",
+    "https://www.starbucks.no/sites/starbucks-no-pwa/files/2025-09/N%C3%A6ringsinnhold%20mat%20og%20pastries_SBUX_SE%20til%20hjemmeside.pdf",
+    "https://www.starbucks.no/nutrition",
+    "https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling"
+   ],
+   "evidence": "Starbucks Norway \"NÆRINGSINNHOLD PER SERVERINGSSTØRRELSE STARBUCKS NORGE\" (PDF linked on starbucks.no/nutrition, file dated 2026-11), row \"Blueberry Muffin\": 115 g, 435 kcal, fat 21.6, sat. 3.2, carbs 52.7, sugar 22.2, fibre 1.5, protein 6.7, salt 0.77; the Starbucks Sweden table (same site, 2025-09) has the identical row. Item on the Danish Starbucks menu (Wolt, Starbucks Salling Aalborg), seen 14 Dec 2026.",
+   "like": [
+    [
+     281,
+     1
+    ]
+   ],
+   "icon": "cake",
+   "kw": "starbucks blåbærmuffin blueberry muffin blåbær",
+   "notes": "Denmark publishes no Starbucks nutrition (starbucks.dk did not answer); this bakery item has the same name on the Danish menu and identical numbers in the Swedish and Norwegian tables, so it is the shared Nordic product."
+  },
+  {
+   "id": "starbucks-triple-chocolate-muffin",
+   "brand": "Starbucks",
+   "section": "sweet",
+   "en": "Starbucks Triple Chocolate Muffin",
+   "da": "Starbucks Triple Chocolate Muffin",
+   "portion_en": "1 item",
+   "portion_da": "1 stk.",
+   "weight": 115,
+   "n": {
+    "kcal": 509,
+    "protein": 6.6,
+    "carbs": 53.0,
+    "sugar": 29.6,
+    "fat": 29.4,
+    "satFat": 5.1,
+    "fibre": null,
+    "salt": 0.94
+   },
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-11/N%C3%A6ringsinnhold%20mat%20og%20pastries_SBUX_NO%20til%20hjemmeside_v3_0.pdf",
+    "https://www.starbucks.no/sites/starbucks-no-pwa/files/2025-09/N%C3%A6ringsinnhold%20mat%20og%20pastries_SBUX_SE%20til%20hjemmeside.pdf",
+    "https://www.starbucks.no/nutrition",
+    "https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling"
+   ],
+   "evidence": "Starbucks Norway \"NÆRINGSINNHOLD PER SERVERINGSSTØRRELSE STARBUCKS NORGE\" (PDF linked on starbucks.no/nutrition, file dated 2026-11), row \"Triple Chocolate Muffin\": 115 g, 509 kcal, fat 29.4, sat. 5.1, carbs 53.0, sugar 29.6, fibre 0.0, protein 6.6, salt 0.94; the Starbucks Sweden table (same site, 2025-09) has the identical row. Item on the Danish Starbucks menu (Wolt, Starbucks Salling Aalborg), seen 14 Dec 2026.",
+   "like": [
+    [
+     276,
+     1
+    ]
+   ],
+   "icon": "cake",
+   "kw": "starbucks chokolademuffin triple chocolate muffin chokolade",
+   "notes": "Denmark publishes no Starbucks nutrition (starbucks.dk did not answer); this bakery item has the same name on the Danish menu and identical numbers in the Swedish and Norwegian tables, so it is the shared Nordic product. The table prints fibre 0.0 for this cocoa muffin (both Sweden and Norway); that is unlikely, so fibre is left empty to be estimated from the like food."
+  },
+  {
+   "id": "starbucks-triple-chocolate-cookie",
+   "brand": "Starbucks",
+   "section": "sweet",
+   "en": "Starbucks Triple Chocolate Cookie",
+   "da": "Starbucks Triple Chocolate Cookie",
+   "portion_en": "1 item",
+   "portion_da": "1 stk.",
+   "weight": 72,
+   "n": {
+    "kcal": 347,
+    "protein": 3.6,
+    "carbs": 42.9,
+    "sugar": 30.5,
+    "fat": 17.4,
+    "satFat": 9.1,
+    "fibre": 1.7,
+    "salt": 0.47
+   },
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-11/N%C3%A6ringsinnhold%20mat%20og%20pastries_SBUX_NO%20til%20hjemmeside_v3_0.pdf",
+    "https://www.starbucks.no/sites/starbucks-no-pwa/files/2025-09/N%C3%A6ringsinnhold%20mat%20og%20pastries_SBUX_SE%20til%20hjemmeside.pdf",
+    "https://www.starbucks.no/nutrition",
+    "https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling"
+   ],
+   "evidence": "Starbucks Norway \"NÆRINGSINNHOLD PER SERVERINGSSTØRRELSE STARBUCKS NORGE\" (PDF linked on starbucks.no/nutrition, file dated 2026-11), row \"Triple Chocolate Cookie\": 72 g, 347 kcal, fat 17.4, sat. 9.1, carbs 42.9, sugar 30.5, fibre 1.7, protein 3.6, salt 0.47; the Starbucks Sweden table (same site, 2025-09) has the identical row. Item on the Danish Starbucks menu (Wolt, Starbucks Salling Aalborg), seen 14 Dec 2026.",
+   "like": [
+    [
+     1574,
+     1
+    ]
+   ],
+   "icon": "cookie",
+   "kw": "starbucks cookie chokolade småkage triple chocolate",
+   "notes": "Denmark publishes no Starbucks nutrition (starbucks.dk did not answer); this bakery item has the same name on the Danish menu and identical numbers in the Swedish and Norwegian tables, so it is the shared Nordic product."
+  },
+  {
+   "id": "starbucks-strawberry-cheesecake",
+   "brand": "Starbucks",
+   "section": "sweet",
+   "en": "Starbucks Strawberry Cheesecake",
+   "da": "Starbucks Strawberry Cheesecake",
+   "portion_en": "1 item",
+   "portion_da": "1 stk.",
+   "weight": 157,
+   "n": {
+    "kcal": 397,
+    "protein": 6.8,
+    "carbs": 39.3,
+    "sugar": 29.7,
+    "fat": 23.6,
+    "satFat": 12.6,
+    "fibre": 0.8,
+    "salt": 0.55
+   },
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-11/N%C3%A6ringsinnhold%20mat%20og%20pastries_SBUX_NO%20til%20hjemmeside_v3_0.pdf",
+    "https://www.starbucks.no/sites/starbucks-no-pwa/files/2025-09/N%C3%A6ringsinnhold%20mat%20og%20pastries_SBUX_SE%20til%20hjemmeside.pdf",
+    "https://www.starbucks.no/nutrition",
+    "https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling"
+   ],
+   "evidence": "Starbucks Norway \"NÆRINGSINNHOLD PER SERVERINGSSTØRRELSE STARBUCKS NORGE\" (PDF linked on starbucks.no/nutrition, file dated 2026-11), row \"Strawberry Cheesecake\": 157 g, 397 kcal, fat 23.6, sat. 12.6, carbs 39.3, sugar 29.7, fibre 0.8, protein 6.8, salt 0.55; the Starbucks Sweden table (same site, 2025-09) has the identical row. Item on the Danish Starbucks menu (Wolt, Starbucks Salling Aalborg), seen 14 Dec 2026.",
+   "like": [
+    [
+     830,
+     0.6
+    ],
+    [
+     1773,
+     0.4
+    ]
+   ],
+   "icon": "cake",
+   "kw": "starbucks cheesecake jordbær strawberry kage",
+   "notes": "Denmark publishes no Starbucks nutrition (starbucks.dk did not answer); this bakery item has the same name on the Danish menu and identical numbers in the Swedish and Norwegian tables, so it is the shared Nordic product."
+  },
+  {
+   "id": "starbucks-lemon-loaf-cake",
+   "brand": "Starbucks",
+   "section": "sweet",
+   "en": "Starbucks Lemon Loaf Cake",
+   "da": "Starbucks Lemon Loaf Cake",
+   "portion_en": "1 item",
+   "portion_da": "1 stk.",
+   "weight": 90,
+   "n": {
+    "kcal": 354,
+    "protein": 5.2,
+    "carbs": 42.5,
+    "sugar": 21.9,
+    "fat": 17.9,
+    "satFat": 4.2,
+    "fibre": 0.6,
+    "salt": 0.94
+   },
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-11/N%C3%A6ringsinnhold%20mat%20og%20pastries_SBUX_NO%20til%20hjemmeside_v3_0.pdf",
+    "https://www.starbucks.no/sites/starbucks-no-pwa/files/2025-09/N%C3%A6ringsinnhold%20mat%20og%20pastries_SBUX_SE%20til%20hjemmeside.pdf",
+    "https://www.starbucks.no/nutrition",
+    "https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling"
+   ],
+   "evidence": "Starbucks Norway \"NÆRINGSINNHOLD PER SERVERINGSSTØRRELSE STARBUCKS NORGE\" (PDF linked on starbucks.no/nutrition, file dated 2026-11), row \"Lemon Loaf Cake\": 90 g, 354 kcal, fat 17.9, sat. 4.2, carbs 42.5, sugar 21.9, fibre 0.6, protein 5.2, salt 0.94; the Starbucks Sweden table (same site, 2025-09) has the identical row. Item on the Danish Starbucks menu (Wolt, Starbucks Salling Aalborg), seen 14 Dec 2026.",
+   "like": [
+    [
+     259,
+     1
+    ]
+   ],
+   "icon": "cake",
+   "kw": "starbucks citronkage lemon loaf cake citron",
+   "notes": "Denmark publishes no Starbucks nutrition (starbucks.dk did not answer); this bakery item has the same name on the Danish menu and identical numbers in the Swedish and Norwegian tables, so it is the shared Nordic product."
+  },
+  {
+   "id": "starbucks-cinnamon-roll",
+   "brand": "Starbucks",
+   "section": "bakery",
+   "en": "Starbucks Cinnamon Roll",
+   "da": "Starbucks Cinnamon Roll",
+   "portion_en": "1 item",
+   "portion_da": "1 stk.",
+   "weight": 100,
+   "n": {
+    "kcal": 386,
+    "protein": 6.2,
+    "carbs": 53.6,
+    "sugar": 22.3,
+    "fat": 15.8,
+    "satFat": 9.5,
+    "fibre": 2.1,
+    "salt": 0.5
+   },
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-11/N%C3%A6ringsinnhold%20mat%20og%20pastries_SBUX_NO%20til%20hjemmeside_v3_0.pdf",
+    "https://www.starbucks.no/sites/starbucks-no-pwa/files/2025-09/N%C3%A6ringsinnhold%20mat%20og%20pastries_SBUX_SE%20til%20hjemmeside.pdf",
+    "https://www.starbucks.no/nutrition",
+    "https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling"
+   ],
+   "evidence": "Starbucks Norway \"NÆRINGSINNHOLD PER SERVERINGSSTØRRELSE STARBUCKS NORGE\" (PDF linked on starbucks.no/nutrition, file dated 2026-11), row \"Cinnamon Roll\": 100 g, 386 kcal, fat 15.8, sat. 9.5, carbs 53.6, sugar 22.3, fibre 2.1, protein 6.2, salt 0.5; the Starbucks Sweden table (same site, 2025-09) has the identical row. Item on the Danish Starbucks menu (Wolt, Starbucks Salling Aalborg), seen 14 Dec 2026.",
+   "like": [
+    [
+     279,
+     1
+    ]
+   ],
+   "icon": "danish",
+   "kw": "starbucks kanelsnegl cinnamon roll kanel",
+   "notes": "Denmark publishes no Starbucks nutrition (starbucks.dk did not answer); this bakery item has the same name on the Danish menu and identical numbers in the Swedish and Norwegian tables, so it is the shared Nordic product."
+  },
+  {
+   "id": "starbucks-caramel-frappuccino",
+   "brand": "Starbucks",
+   "section": "drink",
+   "en": "Starbucks Caramel Frappuccino",
+   "da": "Starbucks Caramel Frappuccino",
+   "portion_en": "1 grande (473 ml)",
+   "portion_da": "1 grande (473 ml)",
+   "weight": 0,
+   "n": {
+    "kcal": 346,
+    "protein": 5.0,
+    "carbs": 45.6,
+    "sugar": 43.9,
+    "fat": 15.8,
+    "satFat": 11,
+    "fibre": 0.2,
+    "salt": 0.6
+   },
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-08/Beverage%20Nutritional%20and%20Allergens%20core%202026.pdf",
+    "https://www.starbucks.no/nutrition",
+    "https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling"
+   ],
+   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Caramel Frappuccino® - semi skimmed milk\", size Grande: 346 kcal, fat 15.8, sat. 11, carbs 45.6, sugar 43.9, fibre 0.2, protein 5.0, salt 0.6. Drink listed on the Danish Starbucks menu (Wolt, Starbucks Salling Aalborg), seen 14 Dec 2026.",
+   "like": [
+    [
+     1683,
+     1
+    ]
+   ],
+   "icon": "coffee",
+   "kw": "starbucks frappuccino frappe frappé iskaffe karamel caramel blended coffee whipped cream flødeskum",
+   "notes": "Grande (16 oz) made the standard way: with semi-skimmed milk (close to Danish letmælk) and the standard toppings in the recipe (whipped cream where the drink has it). Starbucks drink recipes are the same across Europe; Denmark publishes no numbers of its own. Tall is about 3/4 of this, Venti about 1.3x."
+  },
+  {
+   "id": "starbucks-mocha-frappuccino",
+   "brand": "Starbucks",
+   "section": "drink",
+   "en": "Starbucks Mocha Frappuccino",
+   "da": "Starbucks Mocha Frappuccino",
+   "portion_en": "1 grande (473 ml)",
+   "portion_da": "1 grande (473 ml)",
+   "weight": 0,
+   "n": {
+    "kcal": 314,
+    "protein": 5.5,
+    "carbs": 39.1,
+    "sugar": 37.7,
+    "fat": 14.6,
+    "satFat": 10.2,
+    "fibre": 1.3,
+    "salt": 0.53
+   },
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-08/Beverage%20Nutritional%20and%20Allergens%20core%202026.pdf",
+    "https://www.starbucks.no/nutrition",
+    "https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling"
+   ],
+   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Mocha Frappuccino® - semi skimmed milk\", size Grande: 314 kcal, fat 14.6, sat. 10.2, carbs 39.1, sugar 37.7, fibre 1.3, protein 5.5, salt 0.53. Drink listed on the Danish Starbucks menu (Wolt, Starbucks Salling Aalborg), seen 14 Dec 2026.",
+   "like": [
+    [
+     1683,
+     1
+    ]
+   ],
+   "icon": "coffee",
+   "kw": "starbucks frappuccino frappe frappé iskaffe mocha chokolade blended coffee",
+   "notes": "Grande (16 oz) made the standard way: with semi-skimmed milk (close to Danish letmælk) and the standard toppings in the recipe (whipped cream where the drink has it). Starbucks drink recipes are the same across Europe; Denmark publishes no numbers of its own. Tall is about 3/4 of this, Venti about 1.3x."
+  },
+  {
+   "id": "starbucks-coffee-frappuccino",
+   "brand": "Starbucks",
+   "section": "drink",
+   "en": "Starbucks Coffee Frappuccino",
+   "da": "Starbucks Coffee Frappuccino",
+   "portion_en": "1 grande (473 ml)",
+   "portion_da": "1 grande (473 ml)",
+   "weight": 0,
+   "n": {
+    "kcal": 283,
+    "protein": 4.9,
+    "carbs": 34.1,
+    "sugar": 33,
+    "fat": 14,
+    "satFat": 9.9,
+    "fibre": 0.2,
+    "salt": 0.55
+   },
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-08/Beverage%20Nutritional%20and%20Allergens%20core%202026.pdf",
+    "https://www.starbucks.no/nutrition",
+    "https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling"
+   ],
+   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Coffee Frappuccino® - semi skimmed milk\", size Grande: 283 kcal, fat 14, sat. 9.9, carbs 34.1, sugar 33, fibre 0.2, protein 4.9, salt 0.55. Drink listed on the Danish Starbucks menu (Wolt, Starbucks Salling Aalborg), seen 14 Dec 2026.",
+   "like": [
+    [
+     1683,
+     1
+    ]
+   ],
+   "icon": "coffee",
+   "kw": "starbucks frappuccino frappe frappé iskaffe coffee blended",
+   "notes": "Grande (16 oz) made the standard way: with semi-skimmed milk (close to Danish letmælk) and the standard toppings in the recipe (whipped cream where the drink has it). Starbucks drink recipes are the same across Europe; Denmark publishes no numbers of its own. Tall is about 3/4 of this, Venti about 1.3x."
+  },
+  {
+   "id": "starbucks-caramel-cream-frappuccino",
+   "brand": "Starbucks",
+   "section": "drink",
+   "en": "Starbucks Caramel Cream Frappuccino (no coffee)",
+   "da": "Starbucks Caramel Cream Frappuccino",
+   "portion_en": "1 grande (473 ml)",
+   "portion_da": "1 grande (473 ml)",
+   "weight": 0,
+   "n": {
+    "kcal": 336,
+    "protein": 5.8,
+    "carbs": 41.5,
+    "sugar": 40.3,
+    "fat": 16.3,
+    "satFat": 11.4,
+    "fibre": 0.0,
+    "salt": 0.61
+   },
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-08/Beverage%20Nutritional%20and%20Allergens%20core%202026.pdf",
+    "https://www.starbucks.no/nutrition",
+    "https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling"
+   ],
+   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Caramel Cream Frappuccino® - semi skimmed milk\", size Grande: 336 kcal, fat 16.3, sat. 11.4, carbs 41.5, sugar 40.3, fibre 0.0, protein 5.8, salt 0.61. Drink listed on the Danish Starbucks menu (Wolt, Starbucks Salling Aalborg), seen 14 Dec 2026.",
+   "like": [
+    [
+     1683,
+     1
+    ]
+   ],
+   "icon": "smoothie",
+   "kw": "starbucks frappuccino creme cream karamel caramel uden kaffe no coffee milkshake",
+   "notes": "Grande (16 oz) made the standard way: with semi-skimmed milk (close to Danish letmælk) and the standard toppings in the recipe (whipped cream where the drink has it). Starbucks drink recipes are the same across Europe; Denmark publishes no numbers of its own. Tall is about 3/4 of this, Venti about 1.3x."
+  },
+  {
+   "id": "starbucks-chocolate-cream-frappuccino",
+   "brand": "Starbucks",
+   "section": "drink",
+   "en": "Starbucks Chocolate Cream Frappuccino (no coffee)",
+   "da": "Starbucks Chocolate Cream Frappuccino",
+   "portion_en": "1 grande (473 ml)",
+   "portion_da": "1 grande (473 ml)",
+   "weight": 0,
+   "n": {
+    "kcal": 322,
+    "protein": 6.8,
+    "carbs": 38.3,
+    "sugar": 37.1,
+    "fat": 15.4,
+    "satFat": 10.8,
+    "fibre": 1.5,
+    "salt": 0.57
+   },
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-08/Beverage%20Nutritional%20and%20Allergens%20core%202026.pdf",
+    "https://www.starbucks.no/nutrition",
+    "https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling"
+   ],
+   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Chocolate Cream Frappuccino® - semi skimmed milk\", size Grande: 322 kcal, fat 15.4, sat. 10.8, carbs 38.3, sugar 37.1, fibre 1.5, protein 6.8, salt 0.57. Drink listed on the Danish Starbucks menu (Wolt, Starbucks Salling Aalborg), seen 14 Dec 2026.",
+   "like": [
+    [
+     1683,
+     1
+    ]
+   ],
+   "icon": "smoothie",
+   "kw": "starbucks frappuccino creme cream chokolade chocolate uden kaffe milkshake",
+   "notes": "Grande (16 oz) made the standard way: with semi-skimmed milk (close to Danish letmælk) and the standard toppings in the recipe (whipped cream where the drink has it). Starbucks drink recipes are the same across Europe; Denmark publishes no numbers of its own. Tall is about 3/4 of this, Venti about 1.3x."
+  },
+  {
+   "id": "starbucks-strawberries-cream-frappuccino",
+   "brand": "Starbucks",
+   "section": "drink",
+   "en": "Starbucks Strawberries & Cream Frappuccino (no coffee)",
+   "da": "Starbucks Strawberries & Cream Frappuccino",
+   "portion_en": "1 grande (473 ml)",
+   "portion_da": "1 grande (473 ml)",
+   "weight": 0,
+   "n": {
+    "kcal": 310,
+    "protein": 5.6,
+    "carbs": 39.2,
+    "sugar": 37.8,
+    "fat": 14.4,
+    "satFat": 10.2,
+    "fibre": 0.3,
+    "salt": 0.54
+   },
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-08/Beverage%20Nutritional%20and%20Allergens%20core%202026.pdf",
+    "https://www.starbucks.no/nutrition",
+    "https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling"
+   ],
+   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Strawberries & Cream Frappuccino® - semi skimmed milk\", size Grande: 310 kcal, fat 14.4, sat. 10.2, carbs 39.2, sugar 37.8, fibre 0.3, protein 5.6, salt 0.54. Drink listed on the Danish Starbucks menu (Wolt, Starbucks Salling Aalborg), seen 14 Dec 2026.",
+   "like": [
+    [
+     1683,
+     1
+    ]
+   ],
+   "icon": "smoothie",
+   "kw": "starbucks frappuccino jordbær strawberry cream creme uden kaffe milkshake",
+   "notes": "Grande (16 oz) made the standard way: with semi-skimmed milk (close to Danish letmælk) and the standard toppings in the recipe (whipped cream where the drink has it). Starbucks drink recipes are the same across Europe; Denmark publishes no numbers of its own. Tall is about 3/4 of this, Venti about 1.3x."
+  },
+  {
+   "id": "starbucks-caramel-macchiato",
+   "brand": "Starbucks",
+   "section": "drink",
+   "en": "Starbucks Caramel Macchiato",
+   "da": "Starbucks Caramel Macchiato",
+   "portion_en": "1 grande (473 ml)",
+   "portion_da": "1 grande (473 ml)",
+   "weight": 0,
+   "n": {
+    "kcal": 214,
+    "protein": 10.9,
+    "carbs": 28.9,
+    "sugar": 27.6,
+    "fat": 6.0,
+    "satFat": 3.8,
+    "fibre": 0.3,
+    "salt": 0.35
+   },
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-08/Beverage%20Nutritional%20and%20Allergens%20core%202026.pdf",
+    "https://www.starbucks.no/nutrition",
+    "https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling"
+   ],
+   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Caramel Macchiato - semi skimmed milk\", size Grande: 214 kcal, fat 6.0, sat. 3.8, carbs 28.9, sugar 27.6, fibre 0.3, protein 10.9, salt 0.35. Drink listed on the Danish Starbucks menu (Wolt, Starbucks Salling Aalborg), seen 14 Dec 2026.",
+   "like": [
+    [
+     33,
+     0.7
+    ],
+    [
+     77,
+     0.3
+    ]
+   ],
+   "icon": "coffee",
+   "kw": "starbucks caramel macchiato karamel latte vanilje",
+   "notes": "Grande (16 oz) made the standard way: with semi-skimmed milk (close to Danish letmælk) and the standard toppings in the recipe (whipped cream where the drink has it). Starbucks drink recipes are the same across Europe; Denmark publishes no numbers of its own. Tall is about 3/4 of this, Venti about 1.3x."
+  },
+  {
+   "id": "starbucks-iced-caramel-macchiato",
+   "brand": "Starbucks",
+   "section": "drink",
+   "en": "Starbucks Iced Caramel Macchiato",
+   "da": "Starbucks Iced Caramel Macchiato",
+   "portion_en": "1 grande (473 ml)",
+   "portion_da": "1 grande (473 ml)",
+   "weight": 0,
+   "n": {
+    "kcal": 201,
+    "protein": 9.6,
+    "carbs": 27.9,
+    "sugar": 26.6,
+    "fat": 5.6,
+    "satFat": 3.6,
+    "fibre": 0.3,
+    "salt": 0.31
+   },
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-08/Beverage%20Nutritional%20and%20Allergens%20core%202026.pdf",
+    "https://www.starbucks.no/nutrition",
+    "https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling"
+   ],
+   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Iced Caramel Macchiato - semi skimmed milk\", size Grande: 201 kcal, fat 5.6, sat. 3.6, carbs 27.9, sugar 26.6, fibre 0.3, protein 9.6, salt 0.31. Drink listed on the Danish Starbucks menu (Wolt, Starbucks Salling Aalborg), seen 14 Dec 2026.",
+   "like": [
+    [
+     33,
+     0.7
+    ],
+    [
+     77,
+     0.3
+    ]
+   ],
+   "icon": "coffee",
+   "kw": "starbucks iced caramel macchiato iskaffe karamel kold",
+   "notes": "Grande (16 oz) made the standard way: with semi-skimmed milk (close to Danish letmælk) and the standard toppings in the recipe (whipped cream where the drink has it). Starbucks drink recipes are the same across Europe; Denmark publishes no numbers of its own. Tall is about 3/4 of this, Venti about 1.3x."
+  },
+  {
+   "id": "starbucks-caffe-mocha",
+   "brand": "Starbucks",
+   "section": "drink",
+   "en": "Starbucks Caffè Mocha (with whipped cream)",
+   "da": "Starbucks Caffé Mocha",
+   "portion_en": "1 grande (473 ml)",
+   "portion_da": "1 grande (473 ml)",
+   "weight": 0,
+   "n": {
+    "kcal": 281,
+    "protein": 10.9,
+    "carbs": 32.2,
+    "sugar": 30.1,
+    "fat": 11.2,
+    "satFat": 7.5,
+    "fibre": 3.9,
+    "salt": 0.26
+   },
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-08/Beverage%20Nutritional%20and%20Allergens%20core%202026.pdf",
+    "https://www.starbucks.no/nutrition",
+    "https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling"
+   ],
+   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Mocha - semi skimmed milk\", size Grande: 281 kcal, fat 11.2, sat. 7.5, carbs 32.2, sugar 30.1, fibre 3.9, protein 10.9, salt 0.26. Drink listed on the Danish Starbucks menu (Wolt, Starbucks Salling Aalborg), seen 14 Dec 2026.",
+   "like": [
+    [
+     33,
+     0.5
+    ],
+    [
+     1079,
+     0.3
+    ],
+    [
+     1174,
+     0.2
+    ]
+   ],
+   "icon": "coffee",
+   "kw": "starbucks mocha mokka caffe mocha chokolade kaffe flødeskum",
+   "notes": "Grande (16 oz) made the standard way: with semi-skimmed milk (close to Danish letmælk) and the standard toppings in the recipe (whipped cream where the drink has it). Starbucks drink recipes are the same across Europe; Denmark publishes no numbers of its own. Tall is about 3/4 of this, Venti about 1.3x."
+  },
+  {
+   "id": "starbucks-iced-caffe-mocha",
+   "brand": "Starbucks",
+   "section": "drink",
+   "en": "Starbucks Iced Caffè Mocha",
+   "da": "Starbucks Iced Caffé Mocha",
+   "portion_en": "1 grande (473 ml)",
+   "portion_da": "1 grande (473 ml)",
+   "weight": 0,
+   "n": {
+    "kcal": 340,
+    "protein": 10.5,
+    "carbs": 32.9,
+    "sugar": 30.7,
+    "fat": 17.7,
+    "satFat": 12.2,
+    "fibre": 3.9,
+    "salt": 0.24
+   },
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-08/Beverage%20Nutritional%20and%20Allergens%20core%202026.pdf",
+    "https://www.starbucks.no/nutrition",
+    "https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling"
+   ],
+   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Iced Mocha - semi skimmed milk\", size Grande: 340 kcal, fat 17.7, sat. 12.2, carbs 32.9, sugar 30.7, fibre 3.9, protein 10.5, salt 0.24. Drink listed on the Danish Starbucks menu (Wolt, Starbucks Salling Aalborg), seen 14 Dec 2026.",
+   "like": [
+    [
+     33,
+     0.45
+    ],
+    [
+     1079,
+     0.25
+    ],
+    [
+     1174,
+     0.3
+    ]
+   ],
+   "icon": "coffee",
+   "kw": "starbucks iced mocha iskaffe mokka chokolade kold",
+   "notes": "Grande (16 oz) made the standard way: with semi-skimmed milk (close to Danish letmælk) and the standard toppings in the recipe (whipped cream where the drink has it). Starbucks drink recipes are the same across Europe; Denmark publishes no numbers of its own. Tall is about 3/4 of this, Venti about 1.3x."
+  },
+  {
+   "id": "starbucks-white-chocolate-mocha",
+   "brand": "Starbucks",
+   "section": "drink",
+   "en": "Starbucks White Chocolate Mocha",
+   "da": "Starbucks White Chocolate Mocha",
+   "portion_en": "1 grande (473 ml)",
+   "portion_da": "1 grande (473 ml)",
+   "weight": 0,
+   "n": {
+    "kcal": 345,
+    "protein": 11.3,
+    "carbs": 46.2,
+    "sugar": 45.4,
+    "fat": 12.7,
+    "satFat": 9.1,
+    "fibre": 0.3,
+    "salt": 0.5
+   },
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-08/Beverage%20Nutritional%20and%20Allergens%20core%202026.pdf",
+    "https://www.starbucks.no/nutrition",
+    "https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling"
+   ],
+   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"White Mocha - semi skimmed milk\", size Grande: 345 kcal, fat 12.7, sat. 9.1, carbs 46.2, sugar 45.4, fibre 0.3, protein 11.3, salt 0.5. Drink listed on the Danish Starbucks menu (Wolt, Starbucks Salling Aalborg), seen 14 Dec 2026.",
+   "like": [
+    [
+     33,
+     0.45
+    ],
+    [
+     77,
+     0.35
+    ],
+    [
+     1174,
+     0.2
+    ]
+   ],
+   "icon": "coffee",
+   "kw": "starbucks white chocolate mocha hvid chokolade white mocha",
+   "notes": "Grande (16 oz) made the standard way: with semi-skimmed milk (close to Danish letmælk) and the standard toppings in the recipe (whipped cream where the drink has it). Starbucks drink recipes are the same across Europe; Denmark publishes no numbers of its own. Tall is about 3/4 of this, Venti about 1.3x."
+  },
+  {
+   "id": "starbucks-iced-white-chocolate-mocha",
+   "brand": "Starbucks",
+   "section": "drink",
+   "en": "Starbucks Iced White Chocolate Mocha",
+   "da": "Starbucks Iced White Chocolate Mocha",
+   "portion_en": "1 grande (473 ml)",
+   "portion_da": "1 grande (473 ml)",
+   "weight": 0,
+   "n": {
+    "kcal": 401,
+    "protein": 10.6,
+    "carbs": 46.5,
+    "sugar": 45.7,
+    "fat": 19.1,
+    "satFat": 13.7,
+    "fibre": 0.3,
+    "salt": 0.48
+   },
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-08/Beverage%20Nutritional%20and%20Allergens%20core%202026.pdf",
+    "https://www.starbucks.no/nutrition",
+    "https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling"
+   ],
+   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Iced White Mocha - semi skimmed milk\", size Grande: 401 kcal, fat 19.1, sat. 13.7, carbs 46.5, sugar 45.7, fibre 0.3, protein 10.6, salt 0.48. Drink listed on the Danish Starbucks menu (Wolt, Starbucks Salling Aalborg), seen 14 Dec 2026.",
+   "like": [
+    [
+     33,
+     0.35
+    ],
+    [
+     77,
+     0.35
+    ],
+    [
+     1174,
+     0.3
+    ]
+   ],
+   "icon": "coffee",
+   "kw": "starbucks iced white chocolate mocha hvid chokolade iskaffe kold",
+   "notes": "Grande (16 oz) made the standard way: with semi-skimmed milk (close to Danish letmælk) and the standard toppings in the recipe (whipped cream where the drink has it). Starbucks drink recipes are the same across Europe; Denmark publishes no numbers of its own. Tall is about 3/4 of this, Venti about 1.3x."
+  },
+  {
+   "id": "starbucks-chai-tea-latte",
+   "brand": "Starbucks",
+   "section": "drink",
+   "en": "Starbucks Chai Tea Latte",
+   "da": "Starbucks Chai Tea Latte",
+   "portion_en": "1 grande (473 ml)",
+   "portion_da": "1 grande (473 ml)",
+   "weight": 0,
+   "n": {
+    "kcal": 263,
+    "protein": 9.3,
+    "carbs": 45.2,
+    "sugar": 45.1,
+    "fat": 4.5,
+    "satFat": 4.4,
+    "fibre": 2.4,
+    "salt": 0.3
+   },
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-08/Beverage%20Nutritional%20and%20Allergens%20core%202026.pdf",
+    "https://www.starbucks.no/nutrition",
+    "https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling"
+   ],
+   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Chai Tea Latte - semi skimmed milk\", size Grande: 263 kcal, fat 4.5, sat. 4.4, carbs 45.2, sugar 45.1, fibre 2.4, protein 9.3, salt 0.3. Drink listed on the Danish Starbucks menu (Wolt, Starbucks Salling Aalborg), seen 14 Dec 2026.",
+   "like": [
+    [
+     33,
+     0.55
+    ],
+    [
+     77,
+     0.45
+    ]
+   ],
+   "icon": "tea",
+   "kw": "starbucks chai latte chai te tea latte krydret",
+   "notes": "Grande (16 oz) made the standard way: with semi-skimmed milk (close to Danish letmælk) and the standard toppings in the recipe (whipped cream where the drink has it). Starbucks drink recipes are the same across Europe; Denmark publishes no numbers of its own. Tall is about 3/4 of this, Venti about 1.3x."
+  },
+  {
+   "id": "starbucks-iced-chai-tea-latte",
+   "brand": "Starbucks",
+   "section": "drink",
+   "en": "Starbucks Iced Chai Tea Latte",
+   "da": "Starbucks Iced Chai Tea Latte",
+   "portion_en": "1 grande (473 ml)",
+   "portion_da": "1 grande (473 ml)",
+   "weight": 0,
+   "n": {
+    "kcal": 220,
+    "protein": 6.2,
+    "carbs": 40.9,
+    "sugar": 40.8,
+    "fat": 3.0,
+    "satFat": 2.9,
+    "fibre": 2.4,
+    "salt": 0.2
+   },
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-08/Beverage%20Nutritional%20and%20Allergens%20core%202026.pdf",
+    "https://www.starbucks.no/nutrition",
+    "https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling"
+   ],
+   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Iced Chai Tea Latte - semi skimmed milk\", size Grande: 220 kcal, fat 3.0, sat. 2.9, carbs 40.9, sugar 40.8, fibre 2.4, protein 6.2, salt 0.2. Drink listed on the Danish Starbucks menu (Wolt, Starbucks Salling Aalborg), seen 14 Dec 2026.",
+   "like": [
+    [
+     33,
+     0.45
+    ],
+    [
+     77,
+     0.55
+    ]
+   ],
+   "icon": "icetea",
+   "kw": "starbucks iced chai latte ischai kold chai te",
+   "notes": "Grande (16 oz) made the standard way: with semi-skimmed milk (close to Danish letmælk) and the standard toppings in the recipe (whipped cream where the drink has it). Starbucks drink recipes are the same across Europe; Denmark publishes no numbers of its own. Tall is about 3/4 of this, Venti about 1.3x."
+  },
+  {
+   "id": "starbucks-matcha-tea-latte",
+   "brand": "Starbucks",
+   "section": "drink",
+   "en": "Starbucks Matcha Green Tea Latte",
+   "da": "Starbucks Matcha Green Tea Latte",
+   "portion_en": "1 grande (473 ml)",
+   "portion_da": "1 grande (473 ml)",
+   "weight": 0,
+   "n": {
+    "kcal": 151,
+    "protein": 10.9,
+    "carbs": 15.0,
+    "sugar": 13.6,
+    "fat": 5.0,
+    "satFat": 4.9,
+    "fibre": 1.4,
+    "salt": 0.31
+   },
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-08/Beverage%20Nutritional%20and%20Allergens%20core%202026.pdf",
+    "https://www.starbucks.no/nutrition",
+    "https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling"
+   ],
+   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Matcha Green Tea Latte - semi skimmed milk\", size Grande: 151 kcal, fat 5.0, sat. 4.9, carbs 15.0, sugar 13.6, fibre 1.4, protein 10.9, salt 0.31. Drink listed on the Danish Starbucks menu (Wolt, Starbucks Salling Aalborg), seen 14 Dec 2026.",
+   "like": [
+    [
+     33,
+     0.9
+    ],
+    [
+     77,
+     0.1
+    ]
+   ],
+   "icon": "tea",
+   "kw": "starbucks matcha latte grøn te green tea",
+   "notes": "Grande (16 oz) made the standard way: with semi-skimmed milk (close to Danish letmælk) and the standard toppings in the recipe (whipped cream where the drink has it). Starbucks drink recipes are the same across Europe; Denmark publishes no numbers of its own. Tall is about 3/4 of this, Venti about 1.3x."
+  },
+  {
+   "id": "starbucks-iced-matcha-tea-latte",
+   "brand": "Starbucks",
+   "section": "drink",
+   "en": "Starbucks Iced Matcha Green Tea Latte",
+   "da": "Starbucks Iced Matcha Green Tea Latte",
+   "portion_en": "1 grande (473 ml)",
+   "portion_da": "1 grande (473 ml)",
+   "weight": 0,
+   "n": {
+    "kcal": 127,
+    "protein": 9.2,
+    "carbs": 12.7,
+    "sugar": 11.0,
+    "fat": 4.1,
+    "satFat": 3.9,
+    "fibre": 1.7,
+    "salt": 0.25
+   },
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-08/Beverage%20Nutritional%20and%20Allergens%20core%202026.pdf",
+    "https://www.starbucks.no/nutrition",
+    "https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling"
+   ],
+   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Iced Matcha Green Tea Latte - semi skimmed milk\", size Grande: 127 kcal, fat 4.1, sat. 3.9, carbs 12.7, sugar 11.0, fibre 1.7, protein 9.2, salt 0.25. Drink listed on the Danish Starbucks menu (Wolt, Starbucks Salling Aalborg), seen 14 Dec 2026.",
+   "like": [
+    [
+     33,
+     0.9
+    ],
+    [
+     77,
+     0.1
+    ]
+   ],
+   "icon": "icetea",
+   "kw": "starbucks iced matcha latte ismatcha grøn te kold",
+   "notes": "Grande (16 oz) made the standard way: with semi-skimmed milk (close to Danish letmælk) and the standard toppings in the recipe (whipped cream where the drink has it). Starbucks drink recipes are the same across Europe; Denmark publishes no numbers of its own. Tall is about 3/4 of this, Venti about 1.3x."
+  },
+  {
+   "id": "starbucks-classic-hot-chocolate",
+   "brand": "Starbucks",
+   "section": "drink",
+   "en": "Starbucks Classic Hot Chocolate",
+   "da": "Starbucks Classic Hot Chocolate",
+   "portion_en": "1 grande (473 ml)",
+   "portion_da": "1 grande (473 ml)",
+   "weight": 0,
+   "n": {
+    "kcal": 309,
+    "protein": 12.7,
+    "carbs": 35.4,
+    "sugar": 34,
+    "fat": 12.1,
+    "satFat": 8.1,
+    "fibre": 3.9,
+    "salt": 0.32
+   },
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-08/Beverage%20Nutritional%20and%20Allergens%20core%202026.pdf",
+    "https://www.starbucks.no/nutrition",
+    "https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling"
+   ],
+   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Classic Hot Chocolate - semi skimmed milk\", size Grande: 309 kcal, fat 12.1, sat. 8.1, carbs 35.4, sugar 34, fibre 3.9, protein 12.7, salt 0.32. Drink listed on the Danish Starbucks menu (Wolt, Starbucks Salling Aalborg), seen 14 Dec 2026.",
+   "like": [
+    [
+     33,
+     0.5
+    ],
+    [
+     1079,
+     0.35
+    ],
+    [
+     1174,
+     0.15
+    ]
+   ],
+   "icon": "cocoa",
+   "kw": "starbucks varm chokolade kakao hot chocolate cocoa flødeskum",
+   "notes": "Grande (16 oz) made the standard way: with semi-skimmed milk (close to Danish letmælk) and the standard toppings in the recipe (whipped cream where the drink has it). Starbucks drink recipes are the same across Europe; Denmark publishes no numbers of its own. Tall is about 3/4 of this, Venti about 1.3x."
+  },
+  {
+   "id": "starbucks-refresha-strawberry-acai",
+   "brand": "Starbucks",
+   "section": "drink",
+   "en": "Starbucks Strawberry Açaí Refresha",
+   "da": "Starbucks Refresha Strawberry Acai",
+   "portion_en": "1 grande (473 ml)",
+   "portion_da": "1 grande (473 ml)",
+   "weight": 0,
+   "n": {
+    "kcal": 89,
+    "protein": 0.4,
+    "carbs": 21.1,
+    "sugar": 20.9,
+    "fat": 0.2,
+    "satFat": 0.0,
+    "fibre": 0.6,
+    "salt": 0.0
+   },
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-08/Beverage%20Nutritional%20and%20Allergens%20core%202026.pdf",
+    "https://www.starbucks.no/nutrition",
+    "https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling"
+   ],
+   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Starbucks Refresha® Strawberry Acai\", size Grande: 89 kcal, fat 0.2, sat. 0.0, carbs 21.1, sugar 20.9, fibre 0.6, protein 0.4, salt 0.0. Drink listed on the Danish Starbucks menu (Wolt, Starbucks Salling Aalborg), seen 14 Dec 2026.",
+   "like": [
+    [
+     407,
+     1
+    ]
+   ],
+   "icon": "juice",
+   "kw": "starbucks refresha refresher jordbær acai strawberry iced drink",
+   "notes": "Grande (16 oz) made the standard way: with semi-skimmed milk (close to Danish letmælk) and the standard toppings in the recipe (whipped cream where the drink has it). Starbucks drink recipes are the same across Europe; Denmark publishes no numbers of its own. Tall is about 3/4 of this, Venti about 1.3x."
+  },
+  {
+   "id": "starbucks-refresha-cool-lime",
+   "brand": "Starbucks",
+   "section": "drink",
+   "en": "Starbucks Cool Lime Refresha",
+   "da": "Starbucks Cool Lime Refresha",
+   "portion_en": "1 grande (473 ml)",
+   "portion_da": "1 grande (473 ml)",
+   "weight": 0,
+   "n": {
+    "kcal": 75,
+    "protein": 0.3,
+    "carbs": 18.2,
+    "sugar": 17.5,
+    "fat": 0.1,
+    "satFat": 0.0,
+    "fibre": 0.4,
+    "salt": 0.05
+   },
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-08/Beverage%20Nutritional%20and%20Allergens%20core%202026.pdf",
+    "https://www.starbucks.no/nutrition",
+    "https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling"
+   ],
+   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Cool Lime Starbucks Refresha™\", size Grande: 75 kcal, fat 0.1, sat. 0.0, carbs 18.2, sugar 17.5, fibre 0.4, protein 0.3, salt 0.05. Drink listed on the Danish Starbucks menu (Wolt, Starbucks Salling Aalborg), seen 14 Dec 2026.",
+   "like": [
+    [
+     407,
+     0.6
+    ],
+    [
+     1889,
+     0.4
+    ]
+   ],
+   "icon": "juice",
+   "kw": "starbucks refresha refresher lime cool lime iced drink",
+   "notes": "Grande (16 oz) made the standard way: with semi-skimmed milk (close to Danish letmælk) and the standard toppings in the recipe (whipped cream where the drink has it). Starbucks drink recipes are the same across Europe; Denmark publishes no numbers of its own. Tall is about 3/4 of this, Venti about 1.3x."
+  },
+  {
+   "id": "starbucks-iced-brown-sugar-oat-shaken-espresso",
+   "brand": "Starbucks",
+   "section": "drink",
+   "en": "Starbucks Iced Brown Sugar Oat Shaken Espresso",
+   "da": "Starbucks Iced Brown Sugar Oat Shaken Espresso",
+   "portion_en": "1 grande (473 ml)",
+   "portion_da": "1 grande (473 ml)",
+   "weight": 0,
+   "n": {
+    "kcal": 128,
+    "protein": 1.6,
+    "carbs": 19.9,
+    "sugar": 14.1,
+    "fat": 4.4,
+    "satFat": 0.5,
+    "fibre": 1.8,
+    "salt": 0.18
+   },
+   "how": "official",
+   "country": "Norway",
+   "sources": [
+    "https://www.starbucks.no/sites/starbucks-no-pwa/files/2026-08/Beverage%20Nutritional%20and%20Allergens%20core%202026.pdf",
+    "https://www.starbucks.no/nutrition",
+    "https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling"
+   ],
+   "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Iced Brown Sugar Oat Shaken Espresso - oat drink\", size Grande: 128 kcal, fat 4.4, sat. 0.5, carbs 19.9, sugar 14.1, fibre 1.8, protein 1.6, salt 0.18. Drink listed on the Danish Starbucks menu (Wolt, Starbucks Salling Aalborg), seen 14 Dec 2026.",
+   "like": [
+    [
+     1690,
+     0.6
+    ],
+    [
+     876,
+     0.4
+    ]
+   ],
+   "icon": "coffee",
+   "kw": "starbucks iced brown sugar oat shaken espresso havre havredrik brun farin iskaffe",
+   "notes": "Grande (16 oz) made the standard way: with oat drink, as the Danish menu describes it. Starbucks drink recipes are the same across Europe; Denmark publishes no numbers of its own. Tall is about 3/4 of this, Venti about 1.3x."
+  }
+ ]
+}

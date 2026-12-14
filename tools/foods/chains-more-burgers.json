@@ -550,7 +550,7 @@
    "evidence": "Carl's Jr. Danmark \"GUIDE TIL NÆRINGSINDHOLD\" PDF (file title \"NÆRINGSINDHOLD CJR 28-07-2026\", footer \"OPDATERET: 28/07/2026\"), linked as \"Næringsindhold\" in the carlsjr.dk footer; row \"LETTUCE WRAP\", columns Energi (kJ) 2353, Kalorier 563, Fedt 41, Mættet fedtsyrer 19, Salt 3.5, Sukker 5.7, Protein 39 (per portion); seen 14 Dec 2026. Item and the same kJ/kcal listed on the Danish menu page carlsjr.dk/menu/ (seen 14 Dec 2026).",
    "like": [
     [
-     1067,
+     1739,
      0.65
     ],
     [
@@ -1790,7 +1790,7 @@
    "evidence": "Five Guys \"Denmark-DK.pdf\" (Allergen guide + \"Vejledning i ingredienser til brug i Danmark\" + nutrition table \"TIL BRUG I DANMARK\", code \"Denmark-FGI-FOH12-Nutritional information-DE-V150626\"), linked from fiveguys.dk \"Oplysninger om ernæring og allergi\"; columns \"Typiske værdier pr. portion\" (kJ, kcal, fat, sat fat, carbs, sugars, fibre, protein, salt, g); seen 14 Dec 2026. Sum of rows: \"Burgerbolle\" + 2 x \"Burgerbøf af oksekød\". Build from Five Guys' own Canadian menu (fiveguys.ca/menu/Burgers and /Dogs, seen 14 Dec 2026): Hamburger 840 -> Cheeseburger 980 kcal (+2 x 70 kcal cheese slices), Little Hamburger 540 -> Little Cheeseburger 610 (+1 slice), bacon adds 80 kcal to both sizes (the same bacon serving), Hot Dog 520 -> Cheese Dog 590 (+1 slice) -> Bacon Dog 600 (+bacon).",
    "like": [
     [
-     1067,
+     1739,
      0.62
     ],
     [
@@ -1831,7 +1831,7 @@
    "evidence": "Five Guys \"Denmark-DK.pdf\" (Allergen guide + \"Vejledning i ingredienser til brug i Danmark\" + nutrition table \"TIL BRUG I DANMARK\", code \"Denmark-FGI-FOH12-Nutritional information-DE-V150626\"), linked from fiveguys.dk \"Oplysninger om ernæring og allergi\"; columns \"Typiske værdier pr. portion\" (kJ, kcal, fat, sat fat, carbs, sugars, fibre, protein, salt, g); seen 14 Dec 2026. Sum of rows: \"Burgerbolle\" + 2 x \"Burgerbøf af oksekød\" + 2 x \"Ost (1 skive)\". Build from Five Guys' own Canadian menu (fiveguys.ca/menu/Burgers and /Dogs, seen 14 Dec 2026): Hamburger 840 -> Cheeseburger 980 kcal (+2 x 70 kcal cheese slices), Little Hamburger 540 -> Little Cheeseburger 610 (+1 slice), bacon adds 80 kcal to both sizes (the same bacon serving), Hot Dog 520 -> Cheese Dog 590 (+1 slice) -> Bacon Dog 600 (+bacon).",
    "like": [
     [
-     1067,
+     1739,
      0.51
     ],
     [
@@ -1876,7 +1876,7 @@
    "evidence": "Five Guys \"Denmark-DK.pdf\" (Allergen guide + \"Vejledning i ingredienser til brug i Danmark\" + nutrition table \"TIL BRUG I DANMARK\", code \"Denmark-FGI-FOH12-Nutritional information-DE-V150626\"), linked from fiveguys.dk \"Oplysninger om ernæring og allergi\"; columns \"Typiske værdier pr. portion\" (kJ, kcal, fat, sat fat, carbs, sugars, fibre, protein, salt, g); seen 14 Dec 2026. Sum of rows: \"Burgerbolle\" + 2 x \"Burgerbøf af oksekød\" + \"Bacon (2 stykker)\". Build from Five Guys' own Canadian menu (fiveguys.ca/menu/Burgers and /Dogs, seen 14 Dec 2026): Hamburger 840 -> Cheeseburger 980 kcal (+2 x 70 kcal cheese slices), Little Hamburger 540 -> Little Cheeseburger 610 (+1 slice), bacon adds 80 kcal to both sizes (the same bacon serving), Hot Dog 520 -> Cheese Dog 590 (+1 slice) -> Bacon Dog 600 (+bacon).",
    "like": [
     [
-     1067,
+     1739,
      0.55
     ],
     [
@@ -1921,7 +1921,7 @@
    "evidence": "Five Guys \"Denmark-DK.pdf\" (Allergen guide + \"Vejledning i ingredienser til brug i Danmark\" + nutrition table \"TIL BRUG I DANMARK\", code \"Denmark-FGI-FOH12-Nutritional information-DE-V150626\"), linked from fiveguys.dk \"Oplysninger om ernæring og allergi\"; columns \"Typiske værdier pr. portion\" (kJ, kcal, fat, sat fat, carbs, sugars, fibre, protein, salt, g); seen 14 Dec 2026. Sum of rows: \"Burgerbolle\" + 2 x \"Burgerbøf af oksekød\" + 2 x \"Ost (1 skive)\" + \"Bacon (2 stykker)\". Build from Five Guys' own Canadian menu (fiveguys.ca/menu/Burgers and /Dogs, seen 14 Dec 2026): Hamburger 840 -> Cheeseburger 980 kcal (+2 x 70 kcal cheese slices), Little Hamburger 540 -> Little Cheeseburger 610 (+1 slice), bacon adds 80 kcal to both sizes (the same bacon serving), Hot Dog 520 -> Cheese Dog 590 (+1 slice) -> Bacon Dog 600 (+bacon).",
    "like": [
     [
-     1067,
+     1739,
      0.51
     ],
     [
@@ -1970,7 +1970,7 @@
      0.55
     ],
     [
-     1067,
+     1739,
      0.45
     ]
    ],
@@ -2011,7 +2011,7 @@
      0.47
     ],
     [
-     1067,
+     1739,
      0.39
     ],
     [
@@ -2056,7 +2056,7 @@
      0.47
     ],
     [
-     1067,
+     1739,
      0.38
     ],
     [
@@ -2101,7 +2101,7 @@
      0.47
     ],
     [
-     1067,
+     1739,
      0.38
     ],
     [
@@ -2143,7 +2143,7 @@
    "evidence": "Five Guys \"Denmark-DK.pdf\" (Allergen guide + \"Vejledning i ingredienser til brug i Danmark\" + nutrition table \"TIL BRUG I DANMARK\", code \"Denmark-FGI-FOH12-Nutritional information-DE-V150626\"), linked from fiveguys.dk \"Oplysninger om ernæring og allergi\"; columns \"Typiske værdier pr. portion\" (kJ, kcal, fat, sat fat, carbs, sugars, fibre, protein, salt, g); seen 14 Dec 2026. Sum of rows: \"Burgerbolle\" + 2 x \"Burgerbøf af oksekød\" + 2 x \"Ost (1 skive)\" + \"Grillede løg\" + \"Grillede svampe\" + \"Salat\" + \"Pickles\" + \"Tomater\" + \"Tomatketchup\" + \"Sennep\" + \"Mayonnaise\". Build from Five Guys' own Canadian menu (fiveguys.ca/menu/Burgers and /Dogs, seen 14 Dec 2026): Hamburger 840 -> Cheeseburger 980 kcal (+2 x 70 kcal cheese slices), Little Hamburger 540 -> Little Cheeseburger 610 (+1 slice), bacon adds 80 kcal to both sizes (the same bacon serving), Hot Dog 520 -> Cheese Dog 590 (+1 slice) -> Bacon Dog 600 (+bacon).",
    "like": [
     [
-     1067,
+     1739,
      0.51
     ],
     [
@@ -2193,7 +2193,7 @@
      0.43
     ],
     [
-     1067,
+     1739,
      0.36
     ],
     [
