@@ -1,0 +1,3181 @@
+{
+ "chains": {
+  "Carl's Jr.": {
+   "in_denmark": "12 restaurants listed on https://carlsjr.dk/om-carls-jr/find-os/ on 14 Dec 2026 (Vejle, Kolding Storcenter, Skalborg/Aalborg, Tilst, Odense, Storcenter Nord Aarhus, Sønderborg, Viborg, Næstved Storcenter, Slagelse, Randers Storcenter, Nyborg); Danish franchise held by Salling Group (the site's images are served from digitalassets.sallinggroup.com).",
+   "nutrition_source": "Carl's Jr. Denmark's own 'GUIDE TIL NÆRINGSINDHOLD' PDF (updated 28/07/2026, linked as 'Næringsindhold' on carlsjr.dk): per portion kJ, kcal, fat, saturated fat, salt, sugar, protein for every product - NO carbohydrate, NO fibre, NO weights. Carbs were calculated by difference from the published kcal, protein and fat (shown in each item's notes); fibre is left empty for the 'like' food. Same kJ/kcal also on carlsjr.dk/menu/. Salt left out for the potato sides (the printed 4.0-8.9 g look like a column error). Desserts and drinks rejected (see rejected).",
+   "count": 44
+  },
+  "Five Guys": {
+   "in_denmark": "2 restaurants in Copenhagen (Fisketorvet, Field's) listed on https://restaurants.fiveguys.dk/copenhagen on 14 Dec 2026; Danish site https://www.fiveguys.dk/.",
+   "nutrition_source": "Five Guys' own Danish guide 'Denmark-DK.pdf' (allergens + ingredients + nutrition 'TIL BRUG I DANMARK', V150626, linked from fiveguys.dk/oplysninger-om-ernaering-og-allergi/): per portion AND per 100 g kJ, kcal, fat, sat fat, carbs, sugars, fibre, protein, salt and grams for every component (bun, patty, cheese slice, bacon, hot dog, fries sizes, each topping, shake base and mix-ins) and for the 4 sandwiches. Complete. Burgers, hot dogs and shakes are sums of the listed components; how many patties / cheese slices go into each burger is taken from Five Guys Canada's official menu kcal (fiveguys.ca). One printed typo fixed (Oreo mix-in protein 11.4 -> 1.14 g; explained in the note). Only 2 restaurants (under the 5-restaurant bar for 'other' chains), kept because it was named in the task and Denmark has its own complete table.",
+   "count": 33
+  }
+ },
+ "rejected": [
+  {
+   "chain": "Sunset Boulevard",
+   "why": "Biggest Danish-owned burger/sandwich chain (47 restaurants in Denmark per its own press release on via.ritzau.dk, 'Sunset Boulevard sætter ny omsætningsrekord', and the list on sunset-boulevard.dk/restauranter), but it publishes NO nutrition anywhere: sunset-boulevard.dk/allergeneoverblik/ only says allergens are shown per product inside the online ordering (shop.sunset-boulevard.dk is a JavaScript app; not read through its internal API). Product pages (e.g. /produkter/hereford-bearnaise/) have descriptions only. Checked 14 Dec 2026."
+  },
+  {
+   "chain": "KFC (Denmark)",
+   "why": "KFC re-opened in Denmark in 2026 with NSP Gallus (the Swedish franchisee; first restaurant at Field's, plan of 3 in Copenhagen in 2026 per sn.dk 'KFC vil genåbne i Danmark med ny samarbejdspartner'). kfc.dk now has an allergen table only (kfc.dk/allergener_dk.html, 'Allergener-DK-2026-05-13', products: Hot Wings, Crispy Strips, Nuggets, Originalfilet, Krunchyfilet, Krunchy/Krunchy Stacker/Krunchy BBQ Cheese, Colonel's, Cheese & Bacon, Kentucky BBQ, Zinger Drip, Twisters, Chili Cheese, Veggie Strips, fries, coleslaw, cheese fries, milkshakes, dips). The older Danish nutrition PDF (kfc.dk/wp-content/uploads/2024/05/Nutrition-Allergens-April-2024.pdf, former operator) answers 404. The same operator's Swedish site kfc.nu/allergener shows allergen images only; KFC Norway (kfc.no, other operator) says 'Næringsinnhold: Ikke på nettsiden ennå'; KFC Finland shows none. UK/German/French KFC tables exist but are for different recipes and sizes (Gallus menu names like Krunchy, Colonel's, Zinger Drip are not the same products), so nothing was added. Checked 14 Dec 2026."
+  },
+  {
+   "chain": "Jagger",
+   "why": "18 restaurants (Copenhagen area, listed on jagger.dk/restauranter/ on 14 Dec 2026). Its PDF 'Ingrediensallergenenaerringstabel-opdateret-7.7.26-JAGGER.pdf' is named 'ingredient + allergen + nutrition table' but holds ingredients and allergens only (no kcal or macros in any of its 4 pages)."
+  },
+  {
+   "chain": "Halifax",
+   "why": "10 restaurants (Amager, Frederiksberg, Hillerød, København K, Køge, Lyngby, Østerbro, Roskilde, Valby, Vesterbro on halifax.dk), but only an allergen list is published (halifax.dk/wp-content/uploads/2026/09/August-2026_Allergeneliste_DAEN.pdf); no nutrition. Checked 14 Dec 2026."
+  },
+  {
+   "chain": "Gasoline Grill",
+   "why": "About 8 Copenhagen locations on gasolinegrill.com (several marked \"temporarily closed\"); the menu page has descriptions only, no nutrition anywhere. Checked 14 Dec 2026."
+  },
+  {
+   "chain": "Cocks & Cows",
+   "why": "6 places (Gammel Strand, SP34, Lyngby, Tivoli Food Hall, Tisvilde, CPH Airport on cocksandcows.dk); only an allergen table (cocksandcows.dk/da/allergens-list/), no nutrition. Checked 14 Dec 2026."
+  },
+  {
+   "chain": "Burger Shack",
+   "why": "Danish chain (DiningSix; Copenhagen area, Aarhus, Odense, Aalborg per Wolt and VisitDenmark), but no nutrition was found in any search, and burgershack.dk could not be reached from here (connection failed), so nothing could be checked. Not estimated."
+  },
+  {
+   "chain": "Tommi's Burger Joint",
+   "why": "Only one restaurant in Denmark (Høkerboderne, Kødbyen, Copenhagen; VisitCopenhagen) and no published nutrition."
+  },
+  {
+   "chain": "Bastard Burgers",
+   "why": "No Danish restaurant on its own list: bastardburgers.com lists only Swedish restaurants (bastardburgers.com/dk/ answers 404); an old third-party listing (Rådhuspladsen 55) could not be confirmed. Checked 14 Dec 2026."
+  },
+  {
+   "chain": "Popeyes",
+   "why": "No restaurants in Denmark found (2026 expansion news covers the UK, Ireland, Romania, Hungary, Italy only); popeyes.dk does not resolve."
+  },
+  {
+   "chain": "Wendy's",
+   "why": "No restaurants in Denmark (2026 European openings: UK, Ireland, Italy); wendys.dk only redirects to a LinkedIn page."
+  },
+  {
+   "chain": "Taco Bell",
+   "why": "No restaurants in Denmark found (2026 European news: Germany, Poland, Ireland); tacobell.dk does not resolve."
+  },
+  {
+   "chain": "Chipotle",
+   "why": "No Chipotle restaurants in Denmark; chipotle.dk is an unrelated site about the smoked chili."
+  },
+  {
+   "chain": "Shake Shack",
+   "why": "Not open in Denmark: shakeshack.dk is a placeholder page (\"Her kommer: www.shakeshack.dk\"), checked 14 Dec 2026."
+  },
+  {
+   "chain": "Texas Chicken / Wingstop / Leon",
+   "why": "No restaurants in Denmark found in searches (Wingstop Europe = UK, Ireland, France; Leon = UK); wingstop.dk / texaschicken.dk do not resolve."
+  },
+  {
+   "chain": "Carl's Jr. desserts",
+   "why": "Sundaes and Carl's Twist (Oreo/KitKat/Daim) disagree between the PDF (sundae chocolate 127 kcal, Twist Oreo 227) and the Danish menu page (200 and 273 kcal); without carbs or weights it can't be told which is right, so they were left out. Lava cake is in the PDF but not on the menu page."
+  },
+  {
+   "chain": "Carl's Jr. drinks and specials",
+   "why": "Drinks in the PDF look per 100 ml, not per bottle/can (apple juice 25 cl = 12 kcal and 2.4 g sugar; Monster Mango Loco 0.5 L = 24 kcal); left out. Limited-time items (Bacon Ranch Fries, Hawaiian Big Angus, pistachio and raspberry-Oreo shakes) and 'Bacon Cheeseburger' (in the PDF but not on the menu page) left out. Soft drinks have no numbers."
+  },
+  {
+   "chain": "Five Guys extras",
+   "why": "Biscoff-and-peach shake (limited time on fiveguys.dk: \"Nu tilgængelig i en begrænset periode\"; peach is not in the table), Reese's Cups and Oreo Crème mix-ins (on the menu page but not in the nutrition table), peanuts (free, given per 100 g only), single toppings other than mayonnaise/ketchup/BBQ (in the \"All the Way\" item), HP sauce, coffee mix-in shake and drinks (Coca-Cola Freestyle: the guide gives no numbers) left out."
+  }
+ ],
+ "items": [
+  {
+   "id": "carlsjr-hamburger",
+   "brand": "Carl's Jr.",
+   "section": "burger",
+   "en": "Carl's Jr. Hamburger",
+   "da": "Carl's Jr. Hamburger",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "weight": 0,
+   "n": {
+    "kcal": 246,
+    "protein": 12.0,
+    "carbs": 31.5,
+    "sugar": 8.2,
+    "fat": 8.0,
+    "satFat": 2.4,
+    "fibre": null,
+    "salt": 1.0
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://assets.eu.ctfassets.net/azaice2z1u7s/ydfm4dpHssZLy6jG4O7sv/7f890e880db49a9dd066b4883639914c/7e99d58e-72f5-4e22-913e-e8c2e1822079.pdf",
+    "https://carlsjr.dk/menu/"
+   ],
+   "evidence": "Carl's Jr. Danmark \"GUIDE TIL NÆRINGSINDHOLD\" PDF (file title \"NÆRINGSINDHOLD CJR 28-07-2026\", footer \"OPDATERET: 28/07/2026\"), linked as \"Næringsindhold\" in the carlsjr.dk footer; row \"HAMBURGER\", columns Energi (kJ) 1034, Kalorier 246, Fedt 8, Mættet fedtsyrer 2.4, Salt 1, Sukker 8.2, Protein 12 (per portion); seen 14 Dec 2026. Item and the same kJ/kcal listed on the Danish menu page carlsjr.dk/menu/ (seen 14 Dec 2026).",
+   "like": [
+    [
+     1616,
+     1
+    ]
+   ],
+   "icon": "burger",
+   "kw": "hamburger burger bøf carls jr carlsjr carl's carl junior",
+   "notes": "Beef patty, ketchup, mustard, pickles. Carbs are not in the Danish table: carbs = (kcal - 4 x protein - 9 x fat) / 4 = (246 - 4 x 12 - 9 x 8) / 4 = 31.5 g (includes the small energy share of fibre, which Carl's Jr. does not publish)."
+  },
+  {
+   "id": "carlsjr-cheeseburger",
+   "brand": "Carl's Jr.",
+   "section": "burger",
+   "en": "Carl's Jr. Cheeseburger",
+   "da": "Carl's Jr. Cheeseburger",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "weight": 0,
+   "n": {
+    "kcal": 285,
+    "protein": 15.0,
+    "carbs": 31.5,
+    "sugar": 8.6,
+    "fat": 11.0,
+    "satFat": 4.4,
+    "fibre": null,
+    "salt": 1.5
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://assets.eu.ctfassets.net/azaice2z1u7s/ydfm4dpHssZLy6jG4O7sv/7f890e880db49a9dd066b4883639914c/7e99d58e-72f5-4e22-913e-e8c2e1822079.pdf",
+    "https://carlsjr.dk/menu/"
+   ],
+   "evidence": "Carl's Jr. Danmark \"GUIDE TIL NÆRINGSINDHOLD\" PDF (file title \"NÆRINGSINDHOLD CJR 28-07-2026\", footer \"OPDATERET: 28/07/2026\"), linked as \"Næringsindhold\" in the carlsjr.dk footer; row \"CHEESEBURGER\", columns Energi (kJ) 1197, Kalorier 285, Fedt 11, Mættet fedtsyrer 4.4, Salt 1.5, Sukker 8.6, Protein 15 (per portion); seen 14 Dec 2026. Item and the same kJ/kcal listed on the Danish menu page carlsjr.dk/menu/ (seen 14 Dec 2026).",
+   "like": [
+    [
+     1619,
+     1
+    ]
+   ],
+   "icon": "burger",
+   "kw": "cheeseburger ost burger carls jr carlsjr carl's carl junior",
+   "notes": "Beef patty, cheddar, ketchup, mustard, pickles. Carbs are not in the Danish table: carbs = (kcal - 4 x protein - 9 x fat) / 4 = (285 - 4 x 15 - 9 x 11) / 4 = 31.5 g (includes the small energy share of fibre, which Carl's Jr. does not publish)."
+  },
+  {
+   "id": "carlsjr-double-delicious",
+   "brand": "Carl's Jr.",
+   "section": "burger",
+   "en": "Carl's Jr. Double Delicious burger (2 patties)",
+   "da": "Carl's Jr. Double Delicious Burger",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "weight": 0,
+   "n": {
+    "kcal": 394,
+    "protein": 23.0,
+    "carbs": 37.2,
+    "sugar": 11.0,
+    "fat": 17.0,
+    "satFat": 6.6,
+    "fibre": null,
+    "salt": 1.8
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://assets.eu.ctfassets.net/azaice2z1u7s/ydfm4dpHssZLy6jG4O7sv/7f890e880db49a9dd066b4883639914c/7e99d58e-72f5-4e22-913e-e8c2e1822079.pdf",
+    "https://carlsjr.dk/menu/"
+   ],
+   "evidence": "Carl's Jr. Danmark \"GUIDE TIL NÆRINGSINDHOLD\" PDF (file title \"NÆRINGSINDHOLD CJR 28-07-2026\", footer \"OPDATERET: 28/07/2026\"), linked as \"Næringsindhold\" in the carlsjr.dk footer; row \"DOUBLE DELICIOUS\", columns Energi (kJ) 1655, Kalorier 394, Fedt 17, Mættet fedtsyrer 6.6, Salt 1.8, Sukker 11, Protein 23 (per portion); seen 14 Dec 2026. Item and the same kJ/kcal listed on the Danish menu page carlsjr.dk/menu/ (seen 14 Dec 2026).",
+   "like": [
+    [
+     1619,
+     1
+    ]
+   ],
+   "icon": "burger",
+   "kw": "double delicious dobbelt cheeseburger 2 bøffer carls jr carlsjr carl's carl junior",
+   "notes": "2 beef patties, cheddar, ketchup, mustard, onion, pickles. Carbs are not in the Danish table: carbs = (kcal - 4 x protein - 9 x fat) / 4 = (394 - 4 x 23 - 9 x 17) / 4 = 37.2 g (includes the small energy share of fibre, which Carl's Jr. does not publish)."
+  },
+  {
+   "id": "carlsjr-california-cheeseburger",
+   "brand": "Carl's Jr.",
+   "section": "burger",
+   "en": "Carl's Jr. California Cheeseburger",
+   "da": "Carl's Jr. California Cheeseburger",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "weight": 0,
+   "n": {
+    "kcal": 528,
+    "protein": 25.0,
+    "carbs": 41.8,
+    "sugar": 10.0,
+    "fat": 29.0,
+    "satFat": 7.5,
+    "fibre": null,
+    "salt": 2.2
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://assets.eu.ctfassets.net/azaice2z1u7s/ydfm4dpHssZLy6jG4O7sv/7f890e880db49a9dd066b4883639914c/7e99d58e-72f5-4e22-913e-e8c2e1822079.pdf",
+    "https://carlsjr.dk/menu/"
+   ],
+   "evidence": "Carl's Jr. Danmark \"GUIDE TIL NÆRINGSINDHOLD\" PDF (file title \"NÆRINGSINDHOLD CJR 28-07-2026\", footer \"OPDATERET: 28/07/2026\"), linked as \"Næringsindhold\" in the carlsjr.dk footer; row \"CALIFORNIA CHEESEBURGER\", columns Energi (kJ) 2219, Kalorier 528, Fedt 29, Mættet fedtsyrer 7.5, Salt 2.2, Sukker 10, Protein 25 (per portion); seen 14 Dec 2026. Item and the same kJ/kcal listed on the Danish menu page carlsjr.dk/menu/ (seen 14 Dec 2026).",
+   "like": [
+    [
+     1619,
+     1
+    ]
+   ],
+   "icon": "burger",
+   "kw": "california cheeseburger grillet løg carls jr carlsjr carl's carl junior",
+   "notes": "Beef patty, cheddar, grilled onions, classic sauce, tomato, lettuce. Carbs are not in the Danish table: carbs = (kcal - 4 x protein - 9 x fat) / 4 = (528 - 4 x 25 - 9 x 29) / 4 = 41.8 g (includes the small energy share of fibre, which Carl's Jr. does not publish)."
+  },
+  {
+   "id": "carlsjr-famous-star",
+   "brand": "Carl's Jr.",
+   "section": "burger",
+   "en": "Carl's Jr. Famous Star with cheese",
+   "da": "Carl's Jr. Famous Star",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "weight": 0,
+   "n": {
+    "kcal": 522,
+    "protein": 25.0,
+    "carbs": 40.2,
+    "sugar": 10.0,
+    "fat": 29.0,
+    "satFat": 7.4,
+    "fibre": null,
+    "salt": 2.3
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://assets.eu.ctfassets.net/azaice2z1u7s/ydfm4dpHssZLy6jG4O7sv/7f890e880db49a9dd066b4883639914c/7e99d58e-72f5-4e22-913e-e8c2e1822079.pdf",
+    "https://carlsjr.dk/menu/"
+   ],
+   "evidence": "Carl's Jr. Danmark \"GUIDE TIL NÆRINGSINDHOLD\" PDF (file title \"NÆRINGSINDHOLD CJR 28-07-2026\", footer \"OPDATERET: 28/07/2026\"), linked as \"Næringsindhold\" in the carlsjr.dk footer; row \"FAMOUS STAR® WITH CHEESE\", columns Energi (kJ) 2194, Kalorier 522, Fedt 29, Mættet fedtsyrer 7.4, Salt 2.3, Sukker 10, Protein 25 (per portion); seen 14 Dec 2026. Item and the same kJ/kcal listed on the Danish menu page carlsjr.dk/menu/ (seen 14 Dec 2026).",
+   "like": [
+    [
+     1619,
+     1
+    ]
+   ],
+   "icon": "burger",
+   "kw": "famous star famousstar cheeseburger carls jr carlsjr carl's carl junior",
+   "notes": "Beef patty, cheddar, special sauce, mayonnaise, lettuce, tomato, onion, pickles. Much smaller than the US Famous Star (US 670 kcal). Carbs are not in the Danish table: carbs = (kcal - 4 x protein - 9 x fat) / 4 = (522 - 4 x 25 - 9 x 29) / 4 = 40.2 g (includes the small energy share of fibre, which Carl's Jr. does not publish)."
+  },
+  {
+   "id": "carlsjr-super-star",
+   "brand": "Carl's Jr.",
+   "section": "burger",
+   "en": "Carl's Jr. Super Star with cheese (2 patties)",
+   "da": "Carl's Jr. Super Star",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "weight": 0,
+   "n": {
+    "kcal": 720,
+    "protein": 42.0,
+    "carbs": 43.5,
+    "sugar": 10.0,
+    "fat": 42.0,
+    "satFat": 14.0,
+    "fibre": null,
+    "salt": 2.9
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://assets.eu.ctfassets.net/azaice2z1u7s/ydfm4dpHssZLy6jG4O7sv/7f890e880db49a9dd066b4883639914c/7e99d58e-72f5-4e22-913e-e8c2e1822079.pdf",
+    "https://carlsjr.dk/menu/"
+   ],
+   "evidence": "Carl's Jr. Danmark \"GUIDE TIL NÆRINGSINDHOLD\" PDF (file title \"NÆRINGSINDHOLD CJR 28-07-2026\", footer \"OPDATERET: 28/07/2026\"), linked as \"Næringsindhold\" in the carlsjr.dk footer; row \"SUPER STAR® WITH CHEESE\", columns Energi (kJ) 3024, Kalorier 720, Fedt 42, Mættet fedtsyrer 14, Salt 2.9, Sukker 10, Protein 42 (per portion); seen 14 Dec 2026. Item and the same kJ/kcal listed on the Danish menu page carlsjr.dk/menu/ (seen 14 Dec 2026).",
+   "like": [
+    [
+     1619,
+     1
+    ]
+   ],
+   "icon": "burger",
+   "kw": "super star superstar dobbelt cheeseburger carls jr carlsjr carl's carl junior",
+   "notes": "2 beef patties, cheddar, special sauce, mayonnaise, lettuce, onion, tomato, pickles. Carbs are not in the Danish table: carbs = (kcal - 4 x protein - 9 x fat) / 4 = (720 - 4 x 42 - 9 x 42) / 4 = 43.5 g (includes the small energy share of fibre, which Carl's Jr. does not publish)."
+  },
+  {
+   "id": "carlsjr-western-bacon-cheeseburger",
+   "brand": "Carl's Jr.",
+   "section": "burger",
+   "en": "Carl's Jr. Western Bacon Cheeseburger",
+   "da": "Carl's Jr. Western Bacon Cheeseburger",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "weight": 0,
+   "n": {
+    "kcal": 649,
+    "protein": 31.0,
+    "carbs": 57.0,
+    "sugar": 15.0,
+    "fat": 33.0,
+    "satFat": 12.0,
+    "fibre": null,
+    "salt": 4.0
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://assets.eu.ctfassets.net/azaice2z1u7s/ydfm4dpHssZLy6jG4O7sv/7f890e880db49a9dd066b4883639914c/7e99d58e-72f5-4e22-913e-e8c2e1822079.pdf",
+    "https://carlsjr.dk/menu/"
+   ],
+   "evidence": "Carl's Jr. Danmark \"GUIDE TIL NÆRINGSINDHOLD\" PDF (file title \"NÆRINGSINDHOLD CJR 28-07-2026\", footer \"OPDATERET: 28/07/2026\"), linked as \"Næringsindhold\" in the carlsjr.dk footer; row \"WESTERN BACON CHEESEBURGER®\", columns Energi (kJ) 2731, Kalorier 649, Fedt 33, Mættet fedtsyrer 12, Salt 4, Sukker 15, Protein 31 (per portion); seen 14 Dec 2026. Item and the same kJ/kcal listed on the Danish menu page carlsjr.dk/menu/ (seen 14 Dec 2026).",
+   "like": [
+    [
+     1620,
+     1
+    ]
+   ],
+   "icon": "burger",
+   "kw": "western bacon cheeseburger løgringe bbq carls jr carlsjr carl's carl junior",
+   "notes": "Beef patty, cheddar, bacon, onion rings, BBQ sauce. Carbs are not in the Danish table: carbs = (kcal - 4 x protein - 9 x fat) / 4 = (649 - 4 x 31 - 9 x 33) / 4 = 57.0 g (includes the small energy share of fibre, which Carl's Jr. does not publish)."
+  },
+  {
+   "id": "carlsjr-double-western-bacon",
+   "brand": "Carl's Jr.",
+   "section": "burger",
+   "en": "Carl's Jr. Double Western Bacon Cheeseburger",
+   "da": "Carl's Jr. Double Western Bacon Cheeseburger",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "weight": 0,
+   "n": {
+    "kcal": 890,
+    "protein": 49.0,
+    "carbs": 61.0,
+    "sugar": 16.0,
+    "fat": 50.0,
+    "satFat": 18.0,
+    "fibre": null,
+    "salt": 4.7
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://assets.eu.ctfassets.net/azaice2z1u7s/ydfm4dpHssZLy6jG4O7sv/7f890e880db49a9dd066b4883639914c/7e99d58e-72f5-4e22-913e-e8c2e1822079.pdf",
+    "https://carlsjr.dk/menu/"
+   ],
+   "evidence": "Carl's Jr. Danmark \"GUIDE TIL NÆRINGSINDHOLD\" PDF (file title \"NÆRINGSINDHOLD CJR 28-07-2026\", footer \"OPDATERET: 28/07/2026\"), linked as \"Næringsindhold\" in the carlsjr.dk footer; row \"DOUBLE WESTERN BACON CHEESEBURGER®\", columns Energi (kJ) 3742, Kalorier 890, Fedt 50, Mættet fedtsyrer 18, Salt 4.7, Sukker 16, Protein 49 (per portion); seen 14 Dec 2026. Item and the same kJ/kcal listed on the Danish menu page carlsjr.dk/menu/ (seen 14 Dec 2026).",
+   "like": [
+    [
+     1620,
+     1
+    ]
+   ],
+   "icon": "burger",
+   "kw": "double western bacon dobbelt løgringe bbq carls jr carlsjr carl's carl junior",
+   "notes": "2 beef patties, cheddar, bacon, onion rings, BBQ sauce. Carbs are not in the Danish table: carbs = (kcal - 4 x protein - 9 x fat) / 4 = (890 - 4 x 49 - 9 x 50) / 4 = 61.0 g (includes the small energy share of fibre, which Carl's Jr. does not publish)."
+  },
+  {
+   "id": "carlsjr-big-carl",
+   "brand": "Carl's Jr.",
+   "section": "burger",
+   "en": "Carl's Jr. Big Carl (2 patties)",
+   "da": "Carl's Jr. Big Carl",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "weight": 0,
+   "n": {
+    "kcal": 692,
+    "protein": 42.0,
+    "carbs": 38.8,
+    "sugar": 10.0,
+    "fat": 41.0,
+    "satFat": 14.0,
+    "fibre": null,
+    "salt": 2.8
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://assets.eu.ctfassets.net/azaice2z1u7s/ydfm4dpHssZLy6jG4O7sv/7f890e880db49a9dd066b4883639914c/7e99d58e-72f5-4e22-913e-e8c2e1822079.pdf",
+    "https://carlsjr.dk/menu/"
+   ],
+   "evidence": "Carl's Jr. Danmark \"GUIDE TIL NÆRINGSINDHOLD\" PDF (file title \"NÆRINGSINDHOLD CJR 28-07-2026\", footer \"OPDATERET: 28/07/2026\"), linked as \"Næringsindhold\" in the carlsjr.dk footer; row \"THE BIG CARL®\", columns Energi (kJ) 2909, Kalorier 692, Fedt 41, Mættet fedtsyrer 14, Salt 2.8, Sukker 10, Protein 42 (per portion); seen 14 Dec 2026. Item and the same kJ/kcal listed on the Danish menu page carlsjr.dk/menu/ (seen 14 Dec 2026).",
+   "like": [
+    [
+     1619,
+     1
+    ]
+   ],
+   "icon": "burger",
+   "kw": "big carl bigcarl dobbelt carls jr carlsjr carl's carl junior",
+   "notes": "2 beef patties, cheddar, lettuce, classic sauce. Carbs are not in the Danish table: carbs = (kcal - 4 x protein - 9 x fat) / 4 = (692 - 4 x 42 - 9 x 41) / 4 = 38.8 g (includes the small energy share of fibre, which Carl's Jr. does not publish)."
+  },
+  {
+   "id": "carlsjr-original-big-angus",
+   "brand": "Carl's Jr.",
+   "section": "burger",
+   "en": "Carl's Jr. Original Big Angus burger",
+   "da": "Carl's Jr. Original Big Angus",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "weight": 0,
+   "n": {
+    "kcal": 648,
+    "protein": 32.0,
+    "carbs": 46.8,
+    "sugar": 11.0,
+    "fat": 37.0,
+    "satFat": 11.0,
+    "fibre": null,
+    "salt": 2.2
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://assets.eu.ctfassets.net/azaice2z1u7s/ydfm4dpHssZLy6jG4O7sv/7f890e880db49a9dd066b4883639914c/7e99d58e-72f5-4e22-913e-e8c2e1822079.pdf",
+    "https://carlsjr.dk/menu/"
+   ],
+   "evidence": "Carl's Jr. Danmark \"GUIDE TIL NÆRINGSINDHOLD\" PDF (file title \"NÆRINGSINDHOLD CJR 28-07-2026\", footer \"OPDATERET: 28/07/2026\"), linked as \"Næringsindhold\" in the carlsjr.dk footer; row \"ORIGINAL BIG ANGUS\", columns Energi (kJ) 2724, Kalorier 648, Fedt 37, Mættet fedtsyrer 11, Salt 2.2, Sukker 11, Protein 32 (per portion); seen 14 Dec 2026. Item and the same kJ/kcal listed on the Danish menu page carlsjr.dk/menu/ (seen 14 Dec 2026).",
+   "like": [
+    [
+     1619,
+     1
+    ]
+   ],
+   "icon": "burger",
+   "kw": "original big angus angusburger 150 g carls jr carlsjr carl's carl junior",
+   "notes": "150 g Angus patty, cheddar, ketchup, mayonnaise, mustard, lettuce, red onion, tomato, pickles. Carbs are not in the Danish table: carbs = (kcal - 4 x protein - 9 x fat) / 4 = (648 - 4 x 32 - 9 x 37) / 4 = 46.8 g (includes the small energy share of fibre, which Carl's Jr. does not publish)."
+  },
+  {
+   "id": "carlsjr-guacamole-big-angus",
+   "brand": "Carl's Jr.",
+   "section": "burger",
+   "en": "Carl's Jr. Guacamole Big Angus burger",
+   "da": "Carl's Jr. Guacamole Big Angus",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "weight": 0,
+   "n": {
+    "kcal": 799,
+    "protein": 37.0,
+    "carbs": 45.8,
+    "sugar": 8.6,
+    "fat": 52.0,
+    "satFat": 17.0,
+    "fibre": null,
+    "salt": 4.0
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://assets.eu.ctfassets.net/azaice2z1u7s/ydfm4dpHssZLy6jG4O7sv/7f890e880db49a9dd066b4883639914c/7e99d58e-72f5-4e22-913e-e8c2e1822079.pdf",
+    "https://carlsjr.dk/menu/"
+   ],
+   "evidence": "Carl's Jr. Danmark \"GUIDE TIL NÆRINGSINDHOLD\" PDF (file title \"NÆRINGSINDHOLD CJR 28-07-2026\", footer \"OPDATERET: 28/07/2026\"), linked as \"Næringsindhold\" in the carlsjr.dk footer; row \"GUACAMOLE BIG ANGUS\", columns Energi (kJ) 3352, Kalorier 799, Fedt 52, Mættet fedtsyrer 17, Salt 4, Sukker 8.6, Protein 37 (per portion); seen 14 Dec 2026. Item and the same kJ/kcal listed on the Danish menu page carlsjr.dk/menu/ (seen 14 Dec 2026).",
+   "like": [
+    [
+     1619,
+     0.92
+    ],
+    [
+     616,
+     0.08
+    ]
+   ],
+   "icon": "burger",
+   "kw": "guacamole big angus avocado carls jr carlsjr carl's carl junior",
+   "notes": "150 g Angus patty, Emmentaler, lettuce, red onion, tomato, guacamole, Santa Fe sauce. Carbs are not in the Danish table: carbs = (kcal - 4 x protein - 9 x fat) / 4 = (799 - 4 x 37 - 9 x 52) / 4 = 45.8 g (includes the small energy share of fibre, which Carl's Jr. does not publish)."
+  },
+  {
+   "id": "carlsjr-el-diablo-big-angus",
+   "brand": "Carl's Jr.",
+   "section": "burger",
+   "en": "Carl's Jr. El Diablo Big Angus burger",
+   "da": "Carl's Jr. El Diablo Big Angus",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "weight": 0,
+   "n": {
+    "kcal": 988,
+    "protein": 43.0,
+    "carbs": 69.0,
+    "sugar": 12.0,
+    "fat": 60.0,
+    "satFat": 21.0,
+    "fibre": null,
+    "salt": 5.8
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://assets.eu.ctfassets.net/azaice2z1u7s/ydfm4dpHssZLy6jG4O7sv/7f890e880db49a9dd066b4883639914c/7e99d58e-72f5-4e22-913e-e8c2e1822079.pdf",
+    "https://carlsjr.dk/menu/"
+   ],
+   "evidence": "Carl's Jr. Danmark \"GUIDE TIL NÆRINGSINDHOLD\" PDF (file title \"NÆRINGSINDHOLD CJR 28-07-2026\", footer \"OPDATERET: 28/07/2026\"), linked as \"Næringsindhold\" in the carlsjr.dk footer; row \"EL DIABLO BIG ANGUS\", columns Energi (kJ) 4154, Kalorier 988, Fedt 60, Mættet fedtsyrer 21, Salt 5.8, Sukker 12, Protein 43 (per portion); seen 14 Dec 2026. Item and the same kJ/kcal listed on the Danish menu page carlsjr.dk/menu/ (seen 14 Dec 2026).",
+   "like": [
+    [
+     1620,
+     1
+    ]
+   ],
+   "icon": "burger",
+   "kw": "el diablo big angus jalapeno stærk chili carls jr carlsjr carl's carl junior",
+   "notes": "150 g Angus patty, Emmentaler, bacon, chili cheese poppers, Santa Fe dressing, jalapeños. Carbs are not in the Danish table: carbs = (kcal - 4 x protein - 9 x fat) / 4 = (988 - 4 x 43 - 9 x 60) / 4 = 69.0 g (includes the small energy share of fibre, which Carl's Jr. does not publish)."
+  },
+  {
+   "id": "carlsjr-lettuce-wrap",
+   "brand": "Carl's Jr.",
+   "section": "burger",
+   "en": "Carl's Jr. Lettuce Wrap burger (Angus patty in lettuce, no bun)",
+   "da": "Carl's Jr. Lettuce Wrap",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "weight": 0,
+   "n": {
+    "kcal": 563,
+    "protein": 39.0,
+    "carbs": 9.5,
+    "sugar": 5.7,
+    "fat": 41.0,
+    "satFat": 19.0,
+    "fibre": null,
+    "salt": 3.5
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://assets.eu.ctfassets.net/azaice2z1u7s/ydfm4dpHssZLy6jG4O7sv/7f890e880db49a9dd066b4883639914c/7e99d58e-72f5-4e22-913e-e8c2e1822079.pdf",
+    "https://carlsjr.dk/menu/"
+   ],
+   "evidence": "Carl's Jr. Danmark \"GUIDE TIL NÆRINGSINDHOLD\" PDF (file title \"NÆRINGSINDHOLD CJR 28-07-2026\", footer \"OPDATERET: 28/07/2026\"), linked as \"Næringsindhold\" in the carlsjr.dk footer; row \"LETTUCE WRAP\", columns Energi (kJ) 2353, Kalorier 563, Fedt 41, Mættet fedtsyrer 19, Salt 3.5, Sukker 5.7, Protein 39 (per portion); seen 14 Dec 2026. Item and the same kJ/kcal listed on the Danish menu page carlsjr.dk/menu/ (seen 14 Dec 2026).",
+   "like": [
+    [
+     1067,
+     0.65
+    ],
+    [
+     321,
+     0.2
+    ],
+    [
+     1964,
+     0.15
+    ]
+   ],
+   "icon": "burger",
+   "kw": "lettuce wrap salatblade uden brød low carb carls jr carlsjr carl's carl junior",
+   "notes": "150 g Angus patty in lettuce leaves (no bun), cheddar, ketchup, mustard, mayonnaise, tomato, red onion, pickles. Carbs are not in the Danish table: carbs = (kcal - 4 x protein - 9 x fat) / 4 = (563 - 4 x 39 - 9 x 41) / 4 = 9.5 g (includes the small energy share of fibre, which Carl's Jr. does not publish)."
+  },
+  {
+   "id": "carlsjr-monster-big-angus",
+   "brand": "Carl's Jr.",
+   "section": "burger",
+   "en": "Carl's Jr. Monster Big Angus burger (2 x 150 g)",
+   "da": "Carl's Jr. Monster Big Angus",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "weight": 0,
+   "n": {
+    "kcal": 1111,
+    "protein": 68.0,
+    "carbs": 41.0,
+    "sugar": 9.3,
+    "fat": 75.0,
+    "satFat": 30.0,
+    "fibre": null,
+    "salt": 5.4
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://assets.eu.ctfassets.net/azaice2z1u7s/ydfm4dpHssZLy6jG4O7sv/7f890e880db49a9dd066b4883639914c/7e99d58e-72f5-4e22-913e-e8c2e1822079.pdf",
+    "https://carlsjr.dk/menu/"
+   ],
+   "evidence": "Carl's Jr. Danmark \"GUIDE TIL NÆRINGSINDHOLD\" PDF (file title \"NÆRINGSINDHOLD CJR 28-07-2026\", footer \"OPDATERET: 28/07/2026\"), linked as \"Næringsindhold\" in the carlsjr.dk footer; row \"MONSTER BURGER\", columns Energi (kJ) 4663, Kalorier 1111, Fedt 75, Mættet fedtsyrer 30, Salt 5.4, Sukker 9.3, Protein 68 (per portion); seen 14 Dec 2026. Item and the same kJ/kcal listed on the Danish menu page carlsjr.dk/menu/ (seen 14 Dec 2026).",
+   "like": [
+    [
+     1620,
+     1
+    ]
+   ],
+   "icon": "burger",
+   "kw": "monster big angus dobbelt bacon carls jr carlsjr carl's carl junior",
+   "notes": "2 x 150 g Angus patties, cheddar, bacon, mayonnaise. Table row name: \"MONSTER BURGER\". Carbs are not in the Danish table: carbs = (kcal - 4 x protein - 9 x fat) / 4 = (1111 - 4 x 68 - 9 x 75) / 4 = 41.0 g (includes the small energy share of fibre, which Carl's Jr. does not publish)."
+  },
+  {
+   "id": "carlsjr-veggie-star",
+   "brand": "Carl's Jr.",
+   "section": "burger",
+   "en": "Carl's Jr. Veggie Star (cheese & spinach patty)",
+   "da": "Carl's Jr. Veggie Star",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "weight": 0,
+   "n": {
+    "kcal": 598,
+    "protein": 20.0,
+    "carbs": 68.8,
+    "sugar": 9.5,
+    "fat": 27.0,
+    "satFat": 6.9,
+    "fibre": null,
+    "salt": 3.8
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://assets.eu.ctfassets.net/azaice2z1u7s/ydfm4dpHssZLy6jG4O7sv/7f890e880db49a9dd066b4883639914c/7e99d58e-72f5-4e22-913e-e8c2e1822079.pdf",
+    "https://carlsjr.dk/menu/"
+   ],
+   "evidence": "Carl's Jr. Danmark \"GUIDE TIL NÆRINGSINDHOLD\" PDF (file title \"NÆRINGSINDHOLD CJR 28-07-2026\", footer \"OPDATERET: 28/07/2026\"), linked as \"Næringsindhold\" in the carlsjr.dk footer; row \"VEGGIE STAR BURGER\", columns Energi (kJ) 2515, Kalorier 598, Fedt 27, Mættet fedtsyrer 6.9, Salt 3.8, Sukker 9.5, Protein 20 (per portion); seen 14 Dec 2026. Item and the same kJ/kcal listed on the Danish menu page carlsjr.dk/menu/ (seen 14 Dec 2026).",
+   "like": [
+    [
+     838,
+     0.55
+    ],
+    [
+     148,
+     0.44
+    ],
+    [
+     50,
+     0.01
+    ]
+   ],
+   "icon": "burger",
+   "kw": "veggie star vegetar vegetarburger spinat ost carls jr carlsjr carl's carl junior",
+   "notes": "Cheese & spinach patty, special sauce, mayonnaise, lettuce, tomato, onion, pickles. Carbs are not in the Danish table: carbs = (kcal - 4 x protein - 9 x fat) / 4 = (598 - 4 x 20 - 9 x 27) / 4 = 68.8 g (includes the small energy share of fibre, which Carl's Jr. does not publish)."
+  },
+  {
+   "id": "carlsjr-bacon-carl",
+   "brand": "Carl's Jr.",
+   "section": "burger",
+   "en": "Carl's Jr. Bacon Carl burger",
+   "da": "Carl's Jr. Bacon Carl",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "weight": 0,
+   "n": {
+    "kcal": 682,
+    "protein": 35.0,
+    "carbs": 38.8,
+    "sugar": 10.0,
+    "fat": 43.0,
+    "satFat": 16.0,
+    "fibre": null,
+    "salt": 4.6
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://assets.eu.ctfassets.net/azaice2z1u7s/ydfm4dpHssZLy6jG4O7sv/7f890e880db49a9dd066b4883639914c/7e99d58e-72f5-4e22-913e-e8c2e1822079.pdf",
+    "https://carlsjr.dk/menu/"
+   ],
+   "evidence": "Carl's Jr. Danmark \"GUIDE TIL NÆRINGSINDHOLD\" PDF (file title \"NÆRINGSINDHOLD CJR 28-07-2026\", footer \"OPDATERET: 28/07/2026\"), linked as \"Næringsindhold\" in the carlsjr.dk footer; row \"BACON CARL BURGER\", columns Energi (kJ) 2863, Kalorier 682, Fedt 43, Mættet fedtsyrer 16, Salt 4.6, Sukker 10, Protein 35 (per portion); seen 14 Dec 2026. Item and the same kJ/kcal listed on the Danish menu page carlsjr.dk/menu/ (seen 14 Dec 2026).",
+   "like": [
+    [
+     1620,
+     1
+    ]
+   ],
+   "icon": "burger",
+   "kw": "bacon carl baconburger carls jr carlsjr carl's carl junior",
+   "notes": "Beef patty, classic sauce, cheddar, lettuce, bacon. Carbs are not in the Danish table: carbs = (kcal - 4 x protein - 9 x fat) / 4 = (682 - 4 x 35 - 9 x 43) / 4 = 38.8 g (includes the small energy share of fibre, which Carl's Jr. does not publish)."
+  },
+  {
+   "id": "carlsjr-carl-ranch-cheeseburger",
+   "brand": "Carl's Jr.",
+   "section": "burger",
+   "en": "Carl's Jr. Carl Ranch Cheeseburger",
+   "da": "Carl's Jr. Carl Ranch Cheeseburger",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "weight": 0,
+   "n": {
+    "kcal": 561,
+    "protein": 27.0,
+    "carbs": 39.0,
+    "sugar": 8.4,
+    "fat": 33.0,
+    "satFat": 10.0,
+    "fibre": null,
+    "salt": 2.6
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://assets.eu.ctfassets.net/azaice2z1u7s/ydfm4dpHssZLy6jG4O7sv/7f890e880db49a9dd066b4883639914c/7e99d58e-72f5-4e22-913e-e8c2e1822079.pdf",
+    "https://carlsjr.dk/menu/"
+   ],
+   "evidence": "Carl's Jr. Danmark \"GUIDE TIL NÆRINGSINDHOLD\" PDF (file title \"NÆRINGSINDHOLD CJR 28-07-2026\", footer \"OPDATERET: 28/07/2026\"), linked as \"Næringsindhold\" in the carlsjr.dk footer; row \"CARL RANCH BURGER\", columns Energi (kJ) 2356, Kalorier 561, Fedt 33, Mættet fedtsyrer 10, Salt 2.6, Sukker 8.4, Protein 27 (per portion); seen 14 Dec 2026. Item and the same kJ/kcal listed on the Danish menu page carlsjr.dk/menu/ (seen 14 Dec 2026).",
+   "like": [
+    [
+     1619,
+     1
+    ]
+   ],
+   "icon": "burger",
+   "kw": "ranch cheeseburger carl ranch carls jr carlsjr carl's carl junior",
+   "notes": "Beef patty, cheddar, tomato, lettuce, ranch sauce. Carbs are not in the Danish table: carbs = (kcal - 4 x protein - 9 x fat) / 4 = (561 - 4 x 27 - 9 x 33) / 4 = 39.0 g (includes the small energy share of fibre, which Carl's Jr. does not publish)."
+  },
+  {
+   "id": "carlsjr-chicken-tenders-3",
+   "brand": "Carl's Jr.",
+   "section": "chicken",
+   "en": "Carl's Jr. Hand-breaded chicken tenders, 3 pieces (no dip)",
+   "da": "Carl's Jr. 3 stk. Chicken Tenders",
+   "portion_en": "3 pieces",
+   "portion_da": "3 stk.",
+   "weight": 0,
+   "n": {
+    "kcal": 351,
+    "protein": 32.0,
+    "carbs": 8.5,
+    "sugar": 1.6,
+    "fat": 21.0,
+    "satFat": 2.3,
+    "fibre": null,
+    "salt": 2.0
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://assets.eu.ctfassets.net/azaice2z1u7s/ydfm4dpHssZLy6jG4O7sv/7f890e880db49a9dd066b4883639914c/7e99d58e-72f5-4e22-913e-e8c2e1822079.pdf",
+    "https://carlsjr.dk/menu/"
+   ],
+   "evidence": "Carl's Jr. Danmark \"GUIDE TIL NÆRINGSINDHOLD\" PDF (file title \"NÆRINGSINDHOLD CJR 28-07-2026\", footer \"OPDATERET: 28/07/2026\"), linked as \"Næringsindhold\" in the carlsjr.dk footer; row \"HB CHICKEN TENDERS 3 PIECES\", columns Energi (kJ) 1474, Kalorier 351, Fedt 21, Mættet fedtsyrer 2.3, Salt 2, Sukker 1.6, Protein 32 (per portion); seen 14 Dec 2026. Item and the same kJ/kcal listed on the Danish menu page carlsjr.dk/menu/ (seen 14 Dec 2026).",
+   "like": [
+    [
+     1229,
+     1
+    ]
+   ],
+   "icon": "nuggets",
+   "kw": "chicken tenders kylling strips paneret carls jr carlsjr carl's carl junior",
+   "notes": "Without dip. Carbs are not in the Danish table: carbs = (kcal - 4 x protein - 9 x fat) / 4 = (351 - 4 x 32 - 9 x 21) / 4 = 8.5 g (includes the small energy share of fibre, which Carl's Jr. does not publish)."
+  },
+  {
+   "id": "carlsjr-chicken-tenders-5",
+   "brand": "Carl's Jr.",
+   "section": "chicken",
+   "en": "Carl's Jr. Hand-breaded chicken tenders, 5 pieces (no dip)",
+   "da": "Carl's Jr. 5 stk. Chicken Tenders",
+   "portion_en": "5 pieces",
+   "portion_da": "5 stk.",
+   "weight": 0,
+   "n": {
+    "kcal": 608,
+    "protein": 53.0,
+    "carbs": 13.5,
+    "sugar": 2.9,
+    "fat": 38.0,
+    "satFat": 4.0,
+    "fibre": null,
+    "salt": 3.4
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://assets.eu.ctfassets.net/azaice2z1u7s/ydfm4dpHssZLy6jG4O7sv/7f890e880db49a9dd066b4883639914c/7e99d58e-72f5-4e22-913e-e8c2e1822079.pdf",
+    "https://carlsjr.dk/menu/"
+   ],
+   "evidence": "Carl's Jr. Danmark \"GUIDE TIL NÆRINGSINDHOLD\" PDF (file title \"NÆRINGSINDHOLD CJR 28-07-2026\", footer \"OPDATERET: 28/07/2026\"), linked as \"Næringsindhold\" in the carlsjr.dk footer; row \"HB CHICKEN TENDERS 5PIECES\", columns Energi (kJ) 2554, Kalorier 608, Fedt 38, Mættet fedtsyrer 4, Salt 3.4, Sukker 2.9, Protein 53 (per portion); seen 14 Dec 2026. Item and the same kJ/kcal listed on the Danish menu page carlsjr.dk/menu/ (seen 14 Dec 2026).",
+   "like": [
+    [
+     1229,
+     1
+    ]
+   ],
+   "icon": "nuggets",
+   "kw": "chicken tenders kylling strips paneret carls jr carlsjr carl's carl junior",
+   "notes": "Without dip. Carbs are not in the Danish table: carbs = (kcal - 4 x protein - 9 x fat) / 4 = (608 - 4 x 53 - 9 x 38) / 4 = 13.5 g (includes the small energy share of fibre, which Carl's Jr. does not publish)."
+  },
+  {
+   "id": "carlsjr-guacamole-bacon-chicken",
+   "brand": "Carl's Jr.",
+   "section": "chicken",
+   "en": "Carl's Jr. Guacamole Bacon Chicken Sandwich",
+   "da": "Carl's Jr. Guacamole Bacon Chicken Sandwich",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "weight": 0,
+   "n": {
+    "kcal": 701,
+    "protein": 29.0,
+    "carbs": 49.5,
+    "sugar": 8.7,
+    "fat": 43.0,
+    "satFat": 11.0,
+    "fibre": null,
+    "salt": 4.6
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://assets.eu.ctfassets.net/azaice2z1u7s/ydfm4dpHssZLy6jG4O7sv/7f890e880db49a9dd066b4883639914c/7e99d58e-72f5-4e22-913e-e8c2e1822079.pdf",
+    "https://carlsjr.dk/menu/"
+   ],
+   "evidence": "Carl's Jr. Danmark \"GUIDE TIL NÆRINGSINDHOLD\" PDF (file title \"NÆRINGSINDHOLD CJR 28-07-2026\", footer \"OPDATERET: 28/07/2026\"), linked as \"Næringsindhold\" in the carlsjr.dk footer; row \"GUACAMOLE BACON CHICKEN SANDWICH\", columns Energi (kJ) 2942, Kalorier 701, Fedt 43, Mættet fedtsyrer 11, Salt 4.6, Sukker 8.7, Protein 29 (per portion); seen 14 Dec 2026. Item and the same kJ/kcal listed on the Danish menu page carlsjr.dk/menu/ (seen 14 Dec 2026).",
+   "like": [
+    [
+     1623,
+     0.92
+    ],
+    [
+     616,
+     0.08
+    ]
+   ],
+   "icon": "chicken",
+   "kw": "guacamole bacon chicken kyllingeburger sandwich avocado carls jr carlsjr carl's carl junior",
+   "notes": "Hand-breaded chicken fillet, Emmentaler, bacon, guacamole, Santa Fe sauce, lettuce, tomato, red onion. Carbs are not in the Danish table: carbs = (kcal - 4 x protein - 9 x fat) / 4 = (701 - 4 x 29 - 9 x 43) / 4 = 49.5 g (includes the small energy share of fibre, which Carl's Jr. does not publish)."
+  },
+  {
+   "id": "carlsjr-chicken-club",
+   "brand": "Carl's Jr.",
+   "section": "chicken",
+   "en": "Carl's Jr. Chicken Club Sandwich",
+   "da": "Carl's Jr. Chicken Club Sandwich",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "weight": 0,
+   "n": {
+    "kcal": 610,
+    "protein": 28.0,
+    "carbs": 45.8,
+    "sugar": 9.2,
+    "fat": 35.0,
+    "satFat": 10.0,
+    "fibre": null,
+    "salt": 3.9
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://assets.eu.ctfassets.net/azaice2z1u7s/ydfm4dpHssZLy6jG4O7sv/7f890e880db49a9dd066b4883639914c/7e99d58e-72f5-4e22-913e-e8c2e1822079.pdf",
+    "https://carlsjr.dk/menu/"
+   ],
+   "evidence": "Carl's Jr. Danmark \"GUIDE TIL NÆRINGSINDHOLD\" PDF (file title \"NÆRINGSINDHOLD CJR 28-07-2026\", footer \"OPDATERET: 28/07/2026\"), linked as \"Næringsindhold\" in the carlsjr.dk footer; row \"CHICKEN CLUB SANDWICH\", columns Energi (kJ) 2565, Kalorier 610, Fedt 35, Mættet fedtsyrer 10, Salt 3.9, Sukker 9.2, Protein 28 (per portion); seen 14 Dec 2026. Item and the same kJ/kcal listed on the Danish menu page carlsjr.dk/menu/ (seen 14 Dec 2026).",
+   "like": [
+    [
+     1623,
+     1
+    ]
+   ],
+   "icon": "chicken",
+   "kw": "chicken club kyllingeburger sandwich bacon ranch carls jr carlsjr carl's carl junior",
+   "notes": "Hand-breaded chicken fillet, Emmentaler, bacon, ranch dressing, lettuce, tomato. Carbs are not in the Danish table: carbs = (kcal - 4 x protein - 9 x fat) / 4 = (610 - 4 x 28 - 9 x 35) / 4 = 45.8 g (includes the small energy share of fibre, which Carl's Jr. does not publish)."
+  },
+  {
+   "id": "carlsjr-california-chicken",
+   "brand": "Carl's Jr.",
+   "section": "chicken",
+   "en": "Carl's Jr. California Chicken Sandwich",
+   "da": "Carl's Jr. California Chicken Sandwich",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "weight": 0,
+   "n": {
+    "kcal": 454,
+    "protein": 24.0,
+    "carbs": 40.0,
+    "sugar": 9.2,
+    "fat": 22.0,
+    "satFat": 3.6,
+    "fibre": null,
+    "salt": 2.7
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://assets.eu.ctfassets.net/azaice2z1u7s/ydfm4dpHssZLy6jG4O7sv/7f890e880db49a9dd066b4883639914c/7e99d58e-72f5-4e22-913e-e8c2e1822079.pdf",
+    "https://carlsjr.dk/menu/"
+   ],
+   "evidence": "Carl's Jr. Danmark \"GUIDE TIL NÆRINGSINDHOLD\" PDF (file title \"NÆRINGSINDHOLD CJR 28-07-2026\", footer \"OPDATERET: 28/07/2026\"), linked as \"Næringsindhold\" in the carlsjr.dk footer; row \"CALIFORNIA CHICKEN BURGER\", columns Energi (kJ) 1912, Kalorier 454, Fedt 22, Mættet fedtsyrer 3.6, Salt 2.7, Sukker 9.2, Protein 24 (per portion); seen 14 Dec 2026. Item and the same kJ/kcal listed on the Danish menu page carlsjr.dk/menu/ (seen 14 Dec 2026).",
+   "like": [
+    [
+     1621,
+     1
+    ]
+   ],
+   "icon": "chicken",
+   "kw": "california chicken kyllingeburger sandwich carls jr carlsjr carl's carl junior",
+   "notes": "Hand-breaded chicken fillet, cheddar, classic sauce, lettuce. Table row name: \"CALIFORNIA CHICKEN BURGER\". Carbs are not in the Danish table: carbs = (kcal - 4 x protein - 9 x fat) / 4 = (454 - 4 x 24 - 9 x 22) / 4 = 40.0 g (includes the small energy share of fibre, which Carl's Jr. does not publish)."
+  },
+  {
+   "id": "carlsjr-crispy-chicken-salad",
+   "brand": "Carl's Jr.",
+   "section": "salad",
+   "en": "Carl's Jr. Crispy Chicken Salad (with dressing)",
+   "da": "Carl's Jr. Crispy Chicken Salat",
+   "portion_en": "1 salad",
+   "portion_da": "1 salat",
+   "weight": 0,
+   "n": {
+    "kcal": 509,
+    "protein": 31.0,
+    "carbs": 28.8,
+    "sugar": 5.7,
+    "fat": 30.0,
+    "satFat": 8.9,
+    "fibre": null,
+    "salt": 2.4
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://assets.eu.ctfassets.net/azaice2z1u7s/ydfm4dpHssZLy6jG4O7sv/7f890e880db49a9dd066b4883639914c/7e99d58e-72f5-4e22-913e-e8c2e1822079.pdf",
+    "https://carlsjr.dk/menu/"
+   ],
+   "evidence": "Carl's Jr. Danmark \"GUIDE TIL NÆRINGSINDHOLD\" PDF (file title \"NÆRINGSINDHOLD CJR 28-07-2026\", footer \"OPDATERET: 28/07/2026\"), linked as \"Næringsindhold\" in the carlsjr.dk footer; row \"CRISPY CHICKEN SALAD\", columns Energi (kJ) 2140, Kalorier 509, Fedt 30, Mættet fedtsyrer 8.9, Salt 2.4, Sukker 5.7, Protein 31 (per portion); seen 14 Dec 2026. Item and the same kJ/kcal listed on the Danish menu page carlsjr.dk/menu/ (seen 14 Dec 2026).",
+   "like": [
+    [
+     1229,
+     0.5
+    ],
+    [
+     1978,
+     0.3
+    ],
+    [
+     1953,
+     0.2
+    ]
+   ],
+   "icon": "salad",
+   "kw": "crispy chicken salat salad kyllingesalat carls jr carlsjr carl's carl junior",
+   "notes": "Hand-breaded chicken tenders, grated cheese, crème fraîche dressing, lettuce, tomato, onion, cucumber, croutons. Carbs are not in the Danish table: carbs = (kcal - 4 x protein - 9 x fat) / 4 = (509 - 4 x 31 - 9 x 30) / 4 = 28.8 g (includes the small energy share of fibre, which Carl's Jr. does not publish)."
+  },
+  {
+   "id": "carlsjr-fries-small",
+   "brand": "Carl's Jr.",
+   "section": "sides",
+   "en": "Carl's Jr. Fries, small",
+   "da": "Carl's Jr. Small fries",
+   "portion_en": "1 small portion",
+   "portion_da": "1 lille portion",
+   "weight": 0,
+   "n": {
+    "kcal": 153,
+    "protein": 1.5,
+    "carbs": 15.8,
+    "sugar": 0.0,
+    "fat": 9.3,
+    "satFat": 0.8,
+    "fibre": null,
+    "salt": null
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://assets.eu.ctfassets.net/azaice2z1u7s/ydfm4dpHssZLy6jG4O7sv/7f890e880db49a9dd066b4883639914c/7e99d58e-72f5-4e22-913e-e8c2e1822079.pdf",
+    "https://carlsjr.dk/menu/"
+   ],
+   "evidence": "Carl's Jr. Danmark \"GUIDE TIL NÆRINGSINDHOLD\" PDF (file title \"NÆRINGSINDHOLD CJR 28-07-2026\", footer \"OPDATERET: 28/07/2026\"), linked as \"Næringsindhold\" in the carlsjr.dk footer; row \"KIDS FRIES\", columns Energi (kJ) 643, Kalorier 153, Fedt 9.3, Mættet fedtsyrer 0.8, Salt 4, Sukker 0, Protein 1.5 (per portion); seen 14 Dec 2026. Item and the same kJ/kcal listed on the Danish menu page carlsjr.dk/menu/ (seen 14 Dec 2026).",
+   "like": [
+    [
+     1209,
+     1
+    ]
+   ],
+   "icon": "fries",
+   "kw": "pommes frites lille small fries kids carls jr carlsjr carl's carl junior",
+   "notes": "Table row name \"KIDS FRIES\"; the menu calls it \"Small fries\" (same 643 kJ / 153 kcal). Carbs are not in the Danish table: carbs = (kcal - 4 x protein - 9 x fat) / 4 = (153 - 4 x 1.5 - 9 x 9.3) / 4 = 15.8 g (includes the small energy share of fibre, which Carl's Jr. does not publish). Salt left out: the table says 4 g salt for this potato side, which would be several % salt by weight (not believable next to 1.0-2.3 g in the burgers); looks like a column error."
+  },
+  {
+   "id": "carlsjr-fries-medium",
+   "brand": "Carl's Jr.",
+   "section": "sides",
+   "en": "Carl's Jr. Fries, medium",
+   "da": "Carl's Jr. Medium fries",
+   "portion_en": "1 medium portion",
+   "portion_da": "1 mellem portion",
+   "weight": 0,
+   "n": {
+    "kcal": 263,
+    "protein": 2.5,
+    "carbs": 27.2,
+    "sugar": 0.0,
+    "fat": 16.0,
+    "satFat": 1.4,
+    "fibre": null,
+    "salt": null
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://assets.eu.ctfassets.net/azaice2z1u7s/ydfm4dpHssZLy6jG4O7sv/7f890e880db49a9dd066b4883639914c/7e99d58e-72f5-4e22-913e-e8c2e1822079.pdf",
+    "https://carlsjr.dk/menu/"
+   ],
+   "evidence": "Carl's Jr. Danmark \"GUIDE TIL NÆRINGSINDHOLD\" PDF (file title \"NÆRINGSINDHOLD CJR 28-07-2026\", footer \"OPDATERET: 28/07/2026\"), linked as \"Næringsindhold\" in the carlsjr.dk footer; row \"MEDIUM FRIES\", columns Energi (kJ) 1103, Kalorier 263, Fedt 16, Mættet fedtsyrer 1.4, Salt 6.2, Sukker 0, Protein 2.5 (per portion); seen 14 Dec 2026. Item and the same kJ/kcal listed on the Danish menu page carlsjr.dk/menu/ (seen 14 Dec 2026).",
+   "like": [
+    [
+     1209,
+     1
+    ]
+   ],
+   "icon": "fries",
+   "kw": "pommes frites mellem medium fries carls jr carlsjr carl's carl junior",
+   "notes": "Carbs are not in the Danish table: carbs = (kcal - 4 x protein - 9 x fat) / 4 = (263 - 4 x 2.5 - 9 x 16) / 4 = 27.2 g (includes the small energy share of fibre, which Carl's Jr. does not publish). Salt left out: the table says 6.2 g salt for this potato side, which would be several % salt by weight (not believable next to 1.0-2.3 g in the burgers); looks like a column error."
+  },
+  {
+   "id": "carlsjr-fries-large",
+   "brand": "Carl's Jr.",
+   "section": "sides",
+   "en": "Carl's Jr. Fries, large",
+   "da": "Carl's Jr. Large fries",
+   "portion_en": "1 large portion",
+   "portion_da": "1 stor portion",
+   "weight": 0,
+   "n": {
+    "kcal": 431,
+    "protein": 4.1,
+    "carbs": 45.2,
+    "sugar": 0.0,
+    "fat": 26.0,
+    "satFat": 2.3,
+    "fibre": null,
+    "salt": null
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://assets.eu.ctfassets.net/azaice2z1u7s/ydfm4dpHssZLy6jG4O7sv/7f890e880db49a9dd066b4883639914c/7e99d58e-72f5-4e22-913e-e8c2e1822079.pdf",
+    "https://carlsjr.dk/menu/"
+   ],
+   "evidence": "Carl's Jr. Danmark \"GUIDE TIL NÆRINGSINDHOLD\" PDF (file title \"NÆRINGSINDHOLD CJR 28-07-2026\", footer \"OPDATERET: 28/07/2026\"), linked as \"Næringsindhold\" in the carlsjr.dk footer; row \"LARGE FRIES\", columns Energi (kJ) 1812, Kalorier 431, Fedt 26, Mættet fedtsyrer 2.3, Salt 7.4, Sukker 0, Protein 4.1 (per portion); seen 14 Dec 2026. Item and the same kJ/kcal listed on the Danish menu page carlsjr.dk/menu/ (seen 14 Dec 2026).",
+   "like": [
+    [
+     1209,
+     1
+    ]
+   ],
+   "icon": "fries",
+   "kw": "pommes frites stor large fries carls jr carlsjr carl's carl junior",
+   "notes": "Carbs are not in the Danish table: carbs = (kcal - 4 x protein - 9 x fat) / 4 = (431 - 4 x 4.1 - 9 x 26) / 4 = 45.2 g (includes the small energy share of fibre, which Carl's Jr. does not publish). Salt left out: the table says 7.4 g salt for this potato side, which would be several % salt by weight (not believable next to 1.0-2.3 g in the burgers); looks like a column error."
+  },
+  {
+   "id": "carlsjr-chili-cheese-fries",
+   "brand": "Carl's Jr.",
+   "section": "sides",
+   "en": "Carl's Jr. Chili cheese fries",
+   "da": "Carl's Jr. Chili cheese fries",
+   "portion_en": "1 portion",
+   "portion_da": "1 portion",
+   "weight": 0,
+   "n": {
+    "kcal": 463,
+    "protein": 17.0,
+    "carbs": 33.5,
+    "sugar": 1.7,
+    "fat": 29.0,
+    "satFat": 8.4,
+    "fibre": null,
+    "salt": null
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://assets.eu.ctfassets.net/azaice2z1u7s/ydfm4dpHssZLy6jG4O7sv/7f890e880db49a9dd066b4883639914c/7e99d58e-72f5-4e22-913e-e8c2e1822079.pdf",
+    "https://carlsjr.dk/menu/"
+   ],
+   "evidence": "Carl's Jr. Danmark \"GUIDE TIL NÆRINGSINDHOLD\" PDF (file title \"NÆRINGSINDHOLD CJR 28-07-2026\", footer \"OPDATERET: 28/07/2026\"), linked as \"Næringsindhold\" in the carlsjr.dk footer; row \"CHILI CHEESE FRIES\", columns Energi (kJ) 1939, Kalorier 463, Fedt 29, Mættet fedtsyrer 8.4, Salt 8.9, Sukker 1.7, Protein 17 (per portion); seen 14 Dec 2026. Item and the same kJ/kcal listed on the Danish menu page carlsjr.dk/menu/ (seen 14 Dec 2026).",
+   "like": [
+    [
+     1209,
+     0.6
+    ],
+    [
+     1809,
+     0.05
+    ],
+    [
+     321,
+     0.35
+    ]
+   ],
+   "icon": "fries",
+   "kw": "chili cheese fries pommes frites ost chili kødsauce carls jr carlsjr carl's carl junior",
+   "notes": "Fries, chili meat sauce, grated cheese. Carbs are not in the Danish table: carbs = (kcal - 4 x protein - 9 x fat) / 4 = (463 - 4 x 17 - 9 x 29) / 4 = 33.5 g (includes the small energy share of fibre, which Carl's Jr. does not publish). Salt left out: the table says 8.9 g salt for this potato side, which would be several % salt by weight (not believable next to 1.0-2.3 g in the burgers); looks like a column error."
+  },
+  {
+   "id": "carlsjr-crisscuts",
+   "brand": "Carl's Jr.",
+   "section": "sides",
+   "en": "Carl's Jr. CrissCut fries (waffle fries)",
+   "da": "Carl's Jr. Crisscuts",
+   "portion_en": "1 portion",
+   "portion_da": "1 portion",
+   "weight": 0,
+   "n": {
+    "kcal": 442,
+    "protein": 4.9,
+    "carbs": 44.8,
+    "sugar": 0.0,
+    "fat": 27.0,
+    "satFat": 2.1,
+    "fibre": null,
+    "salt": null
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://assets.eu.ctfassets.net/azaice2z1u7s/ydfm4dpHssZLy6jG4O7sv/7f890e880db49a9dd066b4883639914c/7e99d58e-72f5-4e22-913e-e8c2e1822079.pdf",
+    "https://carlsjr.dk/menu/"
+   ],
+   "evidence": "Carl's Jr. Danmark \"GUIDE TIL NÆRINGSINDHOLD\" PDF (file title \"NÆRINGSINDHOLD CJR 28-07-2026\", footer \"OPDATERET: 28/07/2026\"), linked as \"Næringsindhold\" in the carlsjr.dk footer; row \"CRISSCUTS\", columns Energi (kJ) 1856, Kalorier 442, Fedt 27, Mættet fedtsyrer 2.1, Salt 5.8, Sukker 0, Protein 4.9 (per portion); seen 14 Dec 2026. Item and the same kJ/kcal listed on the Danish menu page carlsjr.dk/menu/ (seen 14 Dec 2026).",
+   "like": [
+    [
+     1209,
+     1
+    ]
+   ],
+   "icon": "fries",
+   "kw": "crisscuts crisscut criss cut vaffelfritter waffle fries kartofler carls jr carlsjr carl's carl junior",
+   "notes": "Carbs are not in the Danish table: carbs = (kcal - 4 x protein - 9 x fat) / 4 = (442 - 4 x 4.9 - 9 x 27) / 4 = 44.8 g (includes the small energy share of fibre, which Carl's Jr. does not publish). Salt left out: the table says 5.8 g salt for this potato side, which would be several % salt by weight (not believable next to 1.0-2.3 g in the burgers); looks like a column error."
+  },
+  {
+   "id": "carlsjr-onion-rings",
+   "brand": "Carl's Jr.",
+   "section": "sides",
+   "en": "Carl's Jr. Onion rings",
+   "da": "Carl's Jr. Onion rings",
+   "portion_en": "1 portion",
+   "portion_da": "1 portion",
+   "weight": 0,
+   "n": {
+    "kcal": 549,
+    "protein": 8.2,
+    "carbs": 52.6,
+    "sugar": 5.6,
+    "fat": 34.0,
+    "satFat": 3.4,
+    "fibre": null,
+    "salt": 1.5
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://assets.eu.ctfassets.net/azaice2z1u7s/ydfm4dpHssZLy6jG4O7sv/7f890e880db49a9dd066b4883639914c/7e99d58e-72f5-4e22-913e-e8c2e1822079.pdf",
+    "https://carlsjr.dk/menu/"
+   ],
+   "evidence": "Carl's Jr. Danmark \"GUIDE TIL NÆRINGSINDHOLD\" PDF (file title \"NÆRINGSINDHOLD CJR 28-07-2026\", footer \"OPDATERET: 28/07/2026\"), linked as \"Næringsindhold\" in the carlsjr.dk footer; row \"ONION RINGS\", columns Energi (kJ) 2311, Kalorier 549, Fedt 34, Mættet fedtsyrer 3.4, Salt 1.5, Sukker 5.6, Protein 8.2 (per portion); seen 14 Dec 2026. Item and the same kJ/kcal listed on the Danish menu page carlsjr.dk/menu/ (seen 14 Dec 2026).",
+   "like": [
+    [
+     114,
+     0.2
+    ],
+    [
+     838,
+     0.3
+    ],
+    [
+     1964,
+     0.5
+    ]
+   ],
+   "icon": "onion",
+   "kw": "onion rings løgringe carls jr carlsjr carl's carl junior",
+   "notes": "Like foods = fried onion + wheat bread + mayonnaise (onion, batter, frying fat) for vitamins and a believable fibre. Carbs are not in the Danish table: carbs = (kcal - 4 x protein - 9 x fat) / 4 = (549 - 4 x 8.2 - 9 x 34) / 4 = 52.6 g (includes the small energy share of fibre, which Carl's Jr. does not publish)."
+  },
+  {
+   "id": "carlsjr-chili-cheese-poppers-3",
+   "brand": "Carl's Jr.",
+   "section": "sides",
+   "en": "Carl's Jr. Chili cheese poppers, 3 pieces",
+   "da": "Carl's Jr. 3 stk. Chili cheese poppers",
+   "portion_en": "3 pieces",
+   "portion_da": "3 stk.",
+   "weight": 0,
+   "n": {
+    "kcal": 209,
+    "protein": 5.4,
+    "carbs": 19.9,
+    "sugar": 2.5,
+    "fat": 12.0,
+    "satFat": 4.2,
+    "fibre": null,
+    "salt": 1.1
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://assets.eu.ctfassets.net/azaice2z1u7s/ydfm4dpHssZLy6jG4O7sv/7f890e880db49a9dd066b4883639914c/7e99d58e-72f5-4e22-913e-e8c2e1822079.pdf",
+    "https://carlsjr.dk/menu/"
+   ],
+   "evidence": "Carl's Jr. Danmark \"GUIDE TIL NÆRINGSINDHOLD\" PDF (file title \"NÆRINGSINDHOLD CJR 28-07-2026\", footer \"OPDATERET: 28/07/2026\"), linked as \"Næringsindhold\" in the carlsjr.dk footer; row \"3 CHILI POPPERS\", columns Energi (kJ) 878, Kalorier 209, Fedt 12, Mættet fedtsyrer 4.2, Salt 1.1, Sukker 2.5, Protein 5.4 (per portion); seen 14 Dec 2026. Item and the same kJ/kcal listed on the Danish menu page carlsjr.dk/menu/ (seen 14 Dec 2026).",
+   "like": [
+    [
+     98,
+     0.5
+    ],
+    [
+     1229,
+     0.47
+    ],
+    [
+     37,
+     0.03
+    ]
+   ],
+   "icon": "chili",
+   "kw": "chili cheese poppers jalapeno ost carls jr carlsjr carl's carl junior",
+   "notes": "Breaded jalapeño + cheese bites. Carbs are not in the Danish table: carbs = (kcal - 4 x protein - 9 x fat) / 4 = (209 - 4 x 5.4 - 9 x 12) / 4 = 19.9 g (includes the small energy share of fibre, which Carl's Jr. does not publish)."
+  },
+  {
+   "id": "carlsjr-chili-cheese-poppers-8",
+   "brand": "Carl's Jr.",
+   "section": "sides",
+   "en": "Carl's Jr. Chili cheese poppers, 8 pieces",
+   "da": "Carl's Jr. 8 stk. Chili cheese poppers",
+   "portion_en": "8 pieces",
+   "portion_da": "8 stk.",
+   "weight": 0,
+   "n": {
+    "kcal": 574,
+    "protein": 15.0,
+    "carbs": 56.5,
+    "sugar": 6.8,
+    "fat": 32.0,
+    "satFat": 12.0,
+    "fibre": null,
+    "salt": 3.1
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://assets.eu.ctfassets.net/azaice2z1u7s/ydfm4dpHssZLy6jG4O7sv/7f890e880db49a9dd066b4883639914c/7e99d58e-72f5-4e22-913e-e8c2e1822079.pdf",
+    "https://carlsjr.dk/menu/"
+   ],
+   "evidence": "Carl's Jr. Danmark \"GUIDE TIL NÆRINGSINDHOLD\" PDF (file title \"NÆRINGSINDHOLD CJR 28-07-2026\", footer \"OPDATERET: 28/07/2026\"), linked as \"Næringsindhold\" in the carlsjr.dk footer; row \"8 CHILI POPPERS\", columns Energi (kJ) 2414, Kalorier 574, Fedt 32, Mættet fedtsyrer 12, Salt 3.1, Sukker 6.8, Protein 15 (per portion); seen 14 Dec 2026. Item and the same kJ/kcal listed on the Danish menu page carlsjr.dk/menu/ (seen 14 Dec 2026).",
+   "like": [
+    [
+     98,
+     0.5
+    ],
+    [
+     1229,
+     0.47
+    ],
+    [
+     37,
+     0.03
+    ]
+   ],
+   "icon": "chili",
+   "kw": "chili cheese poppers jalapeno ost carls jr carlsjr carl's carl junior",
+   "notes": "Breaded jalapeño + cheese bites. Carbs are not in the Danish table: carbs = (kcal - 4 x protein - 9 x fat) / 4 = (574 - 4 x 15 - 9 x 32) / 4 = 56.5 g (includes the small energy share of fibre, which Carl's Jr. does not publish)."
+  },
+  {
+   "id": "carlsjr-shake-vanilla",
+   "brand": "Carl's Jr.",
+   "section": "sweet",
+   "en": "Carl's Jr. Hand-scooped milkshake, vanilla",
+   "da": "Carl's Jr. Hand-scooped milkshake vanilje",
+   "portion_en": "1 milkshake",
+   "portion_da": "1 milkshake",
+   "weight": 0,
+   "n": {
+    "kcal": 587,
+    "protein": 8.4,
+    "carbs": 77.6,
+    "sugar": 71.0,
+    "fat": 27.0,
+    "satFat": 21.0,
+    "fibre": null,
+    "salt": 0.5
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://assets.eu.ctfassets.net/azaice2z1u7s/ydfm4dpHssZLy6jG4O7sv/7f890e880db49a9dd066b4883639914c/7e99d58e-72f5-4e22-913e-e8c2e1822079.pdf",
+    "https://carlsjr.dk/menu/"
+   ],
+   "evidence": "Carl's Jr. Danmark \"GUIDE TIL NÆRINGSINDHOLD\" PDF (file title \"NÆRINGSINDHOLD CJR 28-07-2026\", footer \"OPDATERET: 28/07/2026\"), linked as \"Næringsindhold\" in the carlsjr.dk footer; row \"VANILLA SHAKE\", columns Energi (kJ) 2464, Kalorier 587, Fedt 27, Mættet fedtsyrer 21, Salt 0.5, Sukker 71, Protein 8.4 (per portion); seen 14 Dec 2026. Item and the same kJ/kcal listed on the Danish menu page carlsjr.dk/menu/ (seen 14 Dec 2026).",
+   "like": [
+    [
+     1929,
+     0.7
+    ],
+    [
+     1683,
+     0.2
+    ],
+    [
+     1174,
+     0.1
+    ]
+   ],
+   "icon": "milk",
+   "kw": "milkshake shake vanilje vanilla carls jr carlsjr carl's carl junior",
+   "notes": "Vanilla ice cream, vanilla syrup, milk, whipped cream. Carbs are not in the Danish table: carbs = (kcal - 4 x protein - 9 x fat) / 4 = (587 - 4 x 8.4 - 9 x 27) / 4 = 77.6 g (includes the small energy share of fibre, which Carl's Jr. does not publish)."
+  },
+  {
+   "id": "carlsjr-shake-chocolate",
+   "brand": "Carl's Jr.",
+   "section": "sweet",
+   "en": "Carl's Jr. Hand-scooped milkshake, chocolate",
+   "da": "Carl's Jr. Hand-scooped milkshake chokolade",
+   "portion_en": "1 milkshake",
+   "portion_da": "1 milkshake",
+   "weight": 0,
+   "n": {
+    "kcal": 591,
+    "protein": 9.4,
+    "carbs": 75.3,
+    "sugar": 69.0,
+    "fat": 28.0,
+    "satFat": 22.0,
+    "fibre": null,
+    "salt": 0.5
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://assets.eu.ctfassets.net/azaice2z1u7s/ydfm4dpHssZLy6jG4O7sv/7f890e880db49a9dd066b4883639914c/7e99d58e-72f5-4e22-913e-e8c2e1822079.pdf",
+    "https://carlsjr.dk/menu/"
+   ],
+   "evidence": "Carl's Jr. Danmark \"GUIDE TIL NÆRINGSINDHOLD\" PDF (file title \"NÆRINGSINDHOLD CJR 28-07-2026\", footer \"OPDATERET: 28/07/2026\"), linked as \"Næringsindhold\" in the carlsjr.dk footer; row \"CHOCOLATE SHAKE\", columns Energi (kJ) 2485, Kalorier 591, Fedt 28, Mættet fedtsyrer 22, Salt 0.5, Sukker 69, Protein 9.4 (per portion); seen 14 Dec 2026. Item and the same kJ/kcal listed on the Danish menu page carlsjr.dk/menu/ (seen 14 Dec 2026).",
+   "like": [
+    [
+     1929,
+     0.6
+    ],
+    [
+     1921,
+     0.3
+    ],
+    [
+     1174,
+     0.1
+    ]
+   ],
+   "icon": "milk",
+   "kw": "milkshake shake chokolade chocolate carls jr carlsjr carl's carl junior",
+   "notes": "Vanilla ice cream, chocolate sauce, milk, whipped cream. Carbs are not in the Danish table: carbs = (kcal - 4 x protein - 9 x fat) / 4 = (591 - 4 x 9.4 - 9 x 28) / 4 = 75.3 g (includes the small energy share of fibre, which Carl's Jr. does not publish)."
+  },
+  {
+   "id": "carlsjr-shake-strawberry",
+   "brand": "Carl's Jr.",
+   "section": "sweet",
+   "en": "Carl's Jr. Hand-scooped milkshake, strawberry",
+   "da": "Carl's Jr. Hand-scooped milkshake jordbær",
+   "portion_en": "1 milkshake",
+   "portion_da": "1 milkshake",
+   "weight": 0,
+   "n": {
+    "kcal": 587,
+    "protein": 8.6,
+    "carbs": 77.4,
+    "sugar": 71.0,
+    "fat": 27.0,
+    "satFat": 21.0,
+    "fibre": null,
+    "salt": 0.4
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://assets.eu.ctfassets.net/azaice2z1u7s/ydfm4dpHssZLy6jG4O7sv/7f890e880db49a9dd066b4883639914c/7e99d58e-72f5-4e22-913e-e8c2e1822079.pdf",
+    "https://carlsjr.dk/menu/"
+   ],
+   "evidence": "Carl's Jr. Danmark \"GUIDE TIL NÆRINGSINDHOLD\" PDF (file title \"NÆRINGSINDHOLD CJR 28-07-2026\", footer \"OPDATERET: 28/07/2026\"), linked as \"Næringsindhold\" in the carlsjr.dk footer; row \"STRAWBERRY SHAKE\", columns Energi (kJ) 2460, Kalorier 587, Fedt 27, Mættet fedtsyrer 21, Salt 0.4, Sukker 71, Protein 8.6 (per portion); seen 14 Dec 2026. Item and the same kJ/kcal listed on the Danish menu page carlsjr.dk/menu/ (seen 14 Dec 2026).",
+   "like": [
+    [
+     1929,
+     0.6
+    ],
+    [
+     1924,
+     0.3
+    ],
+    [
+     1174,
+     0.1
+    ]
+   ],
+   "icon": "milk",
+   "kw": "milkshake shake jordbær strawberry carls jr carlsjr carl's carl junior",
+   "notes": "Vanilla ice cream, strawberry sauce, milk, whipped cream. Carbs are not in the Danish table: carbs = (kcal - 4 x protein - 9 x fat) / 4 = (587 - 4 x 8.6 - 9 x 27) / 4 = 77.4 g (includes the small energy share of fibre, which Carl's Jr. does not publish)."
+  },
+  {
+   "id": "carlsjr-shake-oreo",
+   "brand": "Carl's Jr.",
+   "section": "sweet",
+   "en": "Carl's Jr. Hand-scooped milkshake, Oreo",
+   "da": "Carl's Jr. Hand-scooped milkshake oreo",
+   "portion_en": "1 milkshake",
+   "portion_da": "1 milkshake",
+   "weight": 0,
+   "n": {
+    "kcal": 683,
+    "protein": 9.4,
+    "carbs": 91.6,
+    "sugar": 79.0,
+    "fat": 31.0,
+    "satFat": 23.0,
+    "fibre": null,
+    "salt": 0.6
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://assets.eu.ctfassets.net/azaice2z1u7s/ydfm4dpHssZLy6jG4O7sv/7f890e880db49a9dd066b4883639914c/7e99d58e-72f5-4e22-913e-e8c2e1822079.pdf",
+    "https://carlsjr.dk/menu/"
+   ],
+   "evidence": "Carl's Jr. Danmark \"GUIDE TIL NÆRINGSINDHOLD\" PDF (file title \"NÆRINGSINDHOLD CJR 28-07-2026\", footer \"OPDATERET: 28/07/2026\"), linked as \"Næringsindhold\" in the carlsjr.dk footer; row \"OREO® COOKIE SHAKE\", columns Energi (kJ) 2863, Kalorier 683, Fedt 31, Mættet fedtsyrer 23, Salt 0.6, Sukker 79, Protein 9.4 (per portion); seen 14 Dec 2026. Item and the same kJ/kcal listed on the Danish menu page carlsjr.dk/menu/ (seen 14 Dec 2026).",
+   "like": [
+    [
+     1929,
+     0.75
+    ],
+    [
+     1587,
+     0.15
+    ],
+    [
+     1174,
+     0.1
+    ]
+   ],
+   "icon": "milk",
+   "kw": "milkshake shake oreo cookie kiks carls jr carlsjr carl's carl junior",
+   "notes": "Vanilla ice cream, Oreo, milk, whipped cream. Carbs are not in the Danish table: carbs = (kcal - 4 x protein - 9 x fat) / 4 = (683 - 4 x 9.4 - 9 x 31) / 4 = 91.6 g (includes the small energy share of fibre, which Carl's Jr. does not publish)."
+  },
+  {
+   "id": "carlsjr-dip-aioli",
+   "brand": "Carl's Jr.",
+   "section": "sides",
+   "en": "Carl's Jr. Aioli dip (28 g)",
+   "da": "Carl's Jr. Aioli dip",
+   "portion_en": "1 dip (28 g)",
+   "portion_da": "1 dip (28 g)",
+   "weight": 28,
+   "n": {
+    "kcal": 166,
+    "protein": 0.0,
+    "carbs": 0.3,
+    "sugar": 0.3,
+    "fat": 18.5,
+    "satFat": 1.3,
+    "fibre": null,
+    "salt": 0.4
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://assets.eu.ctfassets.net/azaice2z1u7s/ydfm4dpHssZLy6jG4O7sv/7f890e880db49a9dd066b4883639914c/7e99d58e-72f5-4e22-913e-e8c2e1822079.pdf"
+   ],
+   "evidence": "Carl's Jr. Danmark \"GUIDE TIL NÆRINGSINDHOLD\" PDF (file title \"NÆRINGSINDHOLD CJR 28-07-2026\", footer \"OPDATERET: 28/07/2026\"), linked as \"Næringsindhold\" in the carlsjr.dk footer; row \"AIOLI DIP 28G\", columns Energi (kJ) 694, Kalorier 166, Fedt 18.5, Mættet fedtsyrer 1.3, Salt 0.4, Sukker 0.3, Protein 0 (per portion); seen 14 Dec 2026.",
+   "like": [
+    [
+     1957,
+     1
+    ]
+   ],
+   "icon": "mayo",
+   "kw": "aioli dip hvidløg garlic carls jr carlsjr carl's carl junior",
+   "notes": "Carbs are not in the Danish table: carbs = (kcal - 4 x protein - 9 x fat) / 4 = (166 - 4 x 0 - 9 x 18.5) / 4 = -0.1 g (includes the small energy share of fibre, which Carl's Jr. does not publish). That gives less than the published sugar (0.3 g), so carbs = sugar."
+  },
+  {
+   "id": "carlsjr-dip-bearnaise",
+   "brand": "Carl's Jr.",
+   "section": "sides",
+   "en": "Carl's Jr. Bearnaise dip (28 g)",
+   "da": "Carl's Jr. Bearnaise dip",
+   "portion_en": "1 dip (28 g)",
+   "portion_da": "1 dip (28 g)",
+   "weight": 28,
+   "n": {
+    "kcal": 97,
+    "protein": 0.0,
+    "carbs": 1.5,
+    "sugar": 0.9,
+    "fat": 10.1,
+    "satFat": 0.7,
+    "fibre": null,
+    "salt": 0.4
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://assets.eu.ctfassets.net/azaice2z1u7s/ydfm4dpHssZLy6jG4O7sv/7f890e880db49a9dd066b4883639914c/7e99d58e-72f5-4e22-913e-e8c2e1822079.pdf"
+   ],
+   "evidence": "Carl's Jr. Danmark \"GUIDE TIL NÆRINGSINDHOLD\" PDF (file title \"NÆRINGSINDHOLD CJR 28-07-2026\", footer \"OPDATERET: 28/07/2026\"), linked as \"Næringsindhold\" in the carlsjr.dk footer; row \"BEARNAISE DIP 28G\", columns Energi (kJ) 405, Kalorier 97, Fedt 10.1, Mættet fedtsyrer 0.7, Salt 0.4, Sukker 0.9, Protein 0 (per portion); seen 14 Dec 2026.",
+   "like": [
+    [
+     1964,
+     1
+    ]
+   ],
+   "icon": "mayo",
+   "kw": "bearnaise bearnaisedip dip carls jr carlsjr carl's carl junior",
+   "notes": "Carbs are not in the Danish table: carbs = (kcal - 4 x protein - 9 x fat) / 4 = (97 - 4 x 0 - 9 x 10.1) / 4 = 1.5 g (includes the small energy share of fibre, which Carl's Jr. does not publish)."
+  },
+  {
+   "id": "carlsjr-dip-chili-mayo",
+   "brand": "Carl's Jr.",
+   "section": "sides",
+   "en": "Carl's Jr. Chili mayo dip (28 g)",
+   "da": "Carl's Jr. Chili mayo",
+   "portion_en": "1 dip (28 g)",
+   "portion_da": "1 dip (28 g)",
+   "weight": 28,
+   "n": {
+    "kcal": 128,
+    "protein": 0.0,
+    "carbs": 1.8,
+    "sugar": 1.1,
+    "fat": 13.4,
+    "satFat": 1.0,
+    "fibre": null,
+    "salt": 0.4
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://assets.eu.ctfassets.net/azaice2z1u7s/ydfm4dpHssZLy6jG4O7sv/7f890e880db49a9dd066b4883639914c/7e99d58e-72f5-4e22-913e-e8c2e1822079.pdf"
+   ],
+   "evidence": "Carl's Jr. Danmark \"GUIDE TIL NÆRINGSINDHOLD\" PDF (file title \"NÆRINGSINDHOLD CJR 28-07-2026\", footer \"OPDATERET: 28/07/2026\"), linked as \"Næringsindhold\" in the carlsjr.dk footer; row \"CHILI MAYO 28G\", columns Energi (kJ) 534, Kalorier 128, Fedt 13.4, Mættet fedtsyrer 1, Salt 0.4, Sukker 1.1, Protein 0 (per portion); seen 14 Dec 2026.",
+   "like": [
+    [
+     1966,
+     1
+    ]
+   ],
+   "icon": "mayo",
+   "kw": "chili mayo chilimayo dip carls jr carlsjr carl's carl junior",
+   "notes": "Carbs are not in the Danish table: carbs = (kcal - 4 x protein - 9 x fat) / 4 = (128 - 4 x 0 - 9 x 13.4) / 4 = 1.8 g (includes the small energy share of fibre, which Carl's Jr. does not publish)."
+  },
+  {
+   "id": "carlsjr-dip-ranch",
+   "brand": "Carl's Jr.",
+   "section": "sides",
+   "en": "Carl's Jr. Ranch sauce (28 g)",
+   "da": "Carl's Jr. Ranch sauce",
+   "portion_en": "1 dip (28 g)",
+   "portion_da": "1 dip (28 g)",
+   "weight": 28,
+   "n": {
+    "kcal": 129,
+    "protein": 0.0,
+    "carbs": 2.1,
+    "sugar": 1.4,
+    "fat": 13.4,
+    "satFat": 1.2,
+    "fibre": null,
+    "salt": 0.6
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://assets.eu.ctfassets.net/azaice2z1u7s/ydfm4dpHssZLy6jG4O7sv/7f890e880db49a9dd066b4883639914c/7e99d58e-72f5-4e22-913e-e8c2e1822079.pdf"
+   ],
+   "evidence": "Carl's Jr. Danmark \"GUIDE TIL NÆRINGSINDHOLD\" PDF (file title \"NÆRINGSINDHOLD CJR 28-07-2026\", footer \"OPDATERET: 28/07/2026\"), linked as \"Næringsindhold\" in the carlsjr.dk footer; row \"RANCH SAUCE 28G\", columns Energi (kJ) 538, Kalorier 129, Fedt 13.4, Mættet fedtsyrer 1.2, Salt 0.6, Sukker 1.4, Protein 0 (per portion); seen 14 Dec 2026.",
+   "like": [
+    [
+     1953,
+     0.5
+    ],
+    [
+     1964,
+     0.5
+    ]
+   ],
+   "icon": "dressing",
+   "kw": "ranch sauce dressing dip carls jr carlsjr carl's carl junior",
+   "notes": "Carbs are not in the Danish table: carbs = (kcal - 4 x protein - 9 x fat) / 4 = (129 - 4 x 0 - 9 x 13.4) / 4 = 2.1 g (includes the small energy share of fibre, which Carl's Jr. does not publish)."
+  },
+  {
+   "id": "carlsjr-dip-bbq",
+   "brand": "Carl's Jr.",
+   "section": "sides",
+   "en": "Carl's Jr. BBQ sauce (28 g)",
+   "da": "Carl's Jr. BBQ sauce",
+   "portion_en": "1 dip (28 g)",
+   "portion_da": "1 dip (28 g)",
+   "weight": 28,
+   "n": {
+    "kcal": 39,
+    "protein": 0.5,
+    "carbs": 9.2,
+    "sugar": 6.7,
+    "fat": 0.0,
+    "satFat": 0.0,
+    "fibre": null,
+    "salt": 1.0
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://assets.eu.ctfassets.net/azaice2z1u7s/ydfm4dpHssZLy6jG4O7sv/7f890e880db49a9dd066b4883639914c/7e99d58e-72f5-4e22-913e-e8c2e1822079.pdf"
+   ],
+   "evidence": "Carl's Jr. Danmark \"GUIDE TIL NÆRINGSINDHOLD\" PDF (file title \"NÆRINGSINDHOLD CJR 28-07-2026\", footer \"OPDATERET: 28/07/2026\"), linked as \"Næringsindhold\" in the carlsjr.dk footer; row \"BBQ SAUCE 28G\", columns Energi (kJ) 165, Kalorier 39, Fedt 0, Mættet fedtsyrer 0, Salt 1, Sukker 6.7, Protein 0.5 (per portion); seen 14 Dec 2026.",
+   "like": [
+    [
+     459,
+     1
+    ]
+   ],
+   "icon": "ketchup",
+   "kw": "bbq barbecue sauce dip carls jr carlsjr carl's carl junior",
+   "notes": "Carbs are not in the Danish table: carbs = (kcal - 4 x protein - 9 x fat) / 4 = (39 - 4 x 0.5 - 9 x 0) / 4 = 9.2 g (includes the small energy share of fibre, which Carl's Jr. does not publish). The table gives saturated fat 0.1 g with total fat 0 g (rounding); saturated fat set to 0 g."
+  },
+  {
+   "id": "carlsjr-dip-classic",
+   "brand": "Carl's Jr.",
+   "section": "sides",
+   "en": "Carl's Jr. Classic sauce (28 g)",
+   "da": "Carl's Jr. Classic sauce",
+   "portion_en": "1 dip (28 g)",
+   "portion_da": "1 dip (28 g)",
+   "weight": 28,
+   "n": {
+    "kcal": 90,
+    "protein": 0.0,
+    "carbs": 2.9,
+    "sugar": 2.5,
+    "fat": 8.7,
+    "satFat": 0.6,
+    "fibre": null,
+    "salt": 0.6
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://assets.eu.ctfassets.net/azaice2z1u7s/ydfm4dpHssZLy6jG4O7sv/7f890e880db49a9dd066b4883639914c/7e99d58e-72f5-4e22-913e-e8c2e1822079.pdf"
+   ],
+   "evidence": "Carl's Jr. Danmark \"GUIDE TIL NÆRINGSINDHOLD\" PDF (file title \"NÆRINGSINDHOLD CJR 28-07-2026\", footer \"OPDATERET: 28/07/2026\"), linked as \"Næringsindhold\" in the carlsjr.dk footer; row \"CLASSIC SAUCE 28G\", columns Energi (kJ) 379, Kalorier 90, Fedt 8.7, Mættet fedtsyrer 0.6, Salt 0.6, Sukker 2.5, Protein 0 (per portion); seen 14 Dec 2026.",
+   "like": [
+    [
+     1955,
+     1
+    ]
+   ],
+   "icon": "dressing",
+   "kw": "classic sauce burgerdressing dip carls jr carlsjr carl's carl junior",
+   "notes": "Carbs are not in the Danish table: carbs = (kcal - 4 x protein - 9 x fat) / 4 = (90 - 4 x 0 - 9 x 8.7) / 4 = 2.9 g (includes the small energy share of fibre, which Carl's Jr. does not publish)."
+  },
+  {
+   "id": "carlsjr-dip-special",
+   "brand": "Carl's Jr.",
+   "section": "sides",
+   "en": "Carl's Jr. Special sauce (28 g)",
+   "da": "Carl's Jr. Special sauce",
+   "portion_en": "1 dip (28 g)",
+   "portion_da": "1 dip (28 g)",
+   "weight": 28,
+   "n": {
+    "kcal": 19,
+    "protein": 0.0,
+    "carbs": 4.8,
+    "sugar": 2.8,
+    "fat": 0.0,
+    "satFat": 0.0,
+    "fibre": null,
+    "salt": 0.7
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://assets.eu.ctfassets.net/azaice2z1u7s/ydfm4dpHssZLy6jG4O7sv/7f890e880db49a9dd066b4883639914c/7e99d58e-72f5-4e22-913e-e8c2e1822079.pdf"
+   ],
+   "evidence": "Carl's Jr. Danmark \"GUIDE TIL NÆRINGSINDHOLD\" PDF (file title \"NÆRINGSINDHOLD CJR 28-07-2026\", footer \"OPDATERET: 28/07/2026\"), linked as \"Næringsindhold\" in the carlsjr.dk footer; row \"SPECIAL SAUCE 28G\", columns Energi (kJ) 79, Kalorier 19, Fedt 0, Mættet fedtsyrer 0, Salt 0.7, Sukker 2.8, Protein 0 (per portion); seen 14 Dec 2026.",
+   "like": [
+    [
+     1262,
+     1
+    ]
+   ],
+   "icon": "ketchup",
+   "kw": "special sauce dip carls jr carlsjr carl's carl junior",
+   "notes": "Only 19 kcal and 0 g fat per 28 g in the table (a tomato-type sauce, not a mayonnaise). Carbs are not in the Danish table: carbs = (kcal - 4 x protein - 9 x fat) / 4 = (19 - 4 x 0 - 9 x 0) / 4 = 4.8 g (includes the small energy share of fibre, which Carl's Jr. does not publish)."
+  },
+  {
+   "id": "carlsjr-ketchup",
+   "brand": "Carl's Jr.",
+   "section": "sides",
+   "en": "Carl's Jr. Heinz ketchup (11 g sachet)",
+   "da": "Carl's Jr. Heinz ketchup",
+   "portion_en": "1 sachet (11 g)",
+   "portion_da": "1 brev (11 g)",
+   "weight": 11,
+   "n": {
+    "kcal": 11,
+    "protein": 0.0,
+    "carbs": 2.8,
+    "sugar": 2.5,
+    "fat": 0.0,
+    "satFat": 0.0,
+    "fibre": null,
+    "salt": 0.2
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://assets.eu.ctfassets.net/azaice2z1u7s/ydfm4dpHssZLy6jG4O7sv/7f890e880db49a9dd066b4883639914c/7e99d58e-72f5-4e22-913e-e8c2e1822079.pdf"
+   ],
+   "evidence": "Carl's Jr. Danmark \"GUIDE TIL NÆRINGSINDHOLD\" PDF (file title \"NÆRINGSINDHOLD CJR 28-07-2026\", footer \"OPDATERET: 28/07/2026\"), linked as \"Næringsindhold\" in the carlsjr.dk footer; row \"HEINZ KETCHUP 11G\", columns Energi (kJ) 48, Kalorier 11, Fedt 0, Mættet fedtsyrer 0, Salt 0.2, Sukker 2.5, Protein 0 (per portion); seen 14 Dec 2026.",
+   "like": [
+    [
+     1262,
+     1
+    ]
+   ],
+   "icon": "ketchup",
+   "kw": "ketchup heinz carls jr carlsjr carl's carl junior",
+   "notes": "Carbs are not in the Danish table: carbs = (kcal - 4 x protein - 9 x fat) / 4 = (11 - 4 x 0 - 9 x 0) / 4 = 2.8 g (includes the small energy share of fibre, which Carl's Jr. does not publish)."
+  },
+  {
+   "id": "carlsjr-mayo",
+   "brand": "Carl's Jr.",
+   "section": "sides",
+   "en": "Carl's Jr. Heinz salad mayo (17 g sachet)",
+   "da": "Carl's Jr. Heinz salat mayo",
+   "portion_en": "1 sachet (17 g)",
+   "portion_da": "1 brev (17 g)",
+   "weight": 17,
+   "n": {
+    "kcal": 94,
+    "protein": 0.0,
+    "carbs": 1.2,
+    "sugar": 0.7,
+    "fat": 9.9,
+    "satFat": 0.8,
+    "fibre": null,
+    "salt": 0.3
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://assets.eu.ctfassets.net/azaice2z1u7s/ydfm4dpHssZLy6jG4O7sv/7f890e880db49a9dd066b4883639914c/7e99d58e-72f5-4e22-913e-e8c2e1822079.pdf"
+   ],
+   "evidence": "Carl's Jr. Danmark \"GUIDE TIL NÆRINGSINDHOLD\" PDF (file title \"NÆRINGSINDHOLD CJR 28-07-2026\", footer \"OPDATERET: 28/07/2026\"), linked as \"Næringsindhold\" in the carlsjr.dk footer; row \"HEINZ SALAT MAYO 17G\", columns Energi (kJ) 386, Kalorier 94, Fedt 9.9, Mættet fedtsyrer 0.8, Salt 0.3, Sukker 0.7, Protein 0 (per portion); seen 14 Dec 2026.",
+   "like": [
+    [
+     1964,
+     1
+    ]
+   ],
+   "icon": "mayo",
+   "kw": "mayo mayonnaise heinz carls jr carlsjr carl's carl junior",
+   "notes": "Carbs are not in the Danish table: carbs = (kcal - 4 x protein - 9 x fat) / 4 = (94 - 4 x 0 - 9 x 9.9) / 4 = 1.2 g (includes the small energy share of fibre, which Carl's Jr. does not publish)."
+  },
+  {
+   "id": "fiveguys-hamburger",
+   "brand": "Five Guys",
+   "section": "burger",
+   "en": "Five Guys Hamburger (2 patties, no toppings)",
+   "da": "Five Guys Hamburger (2 bøffer, uden fyld)",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "weight": 211,
+   "n": {
+    "kcal": 628,
+    "protein": 42.0,
+    "carbs": 37.8,
+    "sugar": 6.4,
+    "fat": 35.5,
+    "satFat": 13.8,
+    "fibre": 2.0,
+    "salt": 0.75
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.fiveguys.com/-/media/public-site/files/allergen-ingredients-and-nutrition-info/combined-guide/Denmark-DK.pdf",
+    "https://www.fiveguys.dk/oplysninger-om-ernaering-og-allergi/",
+    "https://www.fiveguys.ca/menu/Burgers"
+   ],
+   "evidence": "Five Guys \"Denmark-DK.pdf\" (Allergen guide + \"Vejledning i ingredienser til brug i Danmark\" + nutrition table \"TIL BRUG I DANMARK\", code \"Denmark-FGI-FOH12-Nutritional information-DE-V150626\"), linked from fiveguys.dk \"Oplysninger om ernæring og allergi\"; columns \"Typiske værdier pr. portion\" (kJ, kcal, fat, sat fat, carbs, sugars, fibre, protein, salt, g); seen 14 Dec 2026. Sum of rows: \"Burgerbolle\" + 2 x \"Burgerbøf af oksekød\". Build from Five Guys' own Canadian menu (fiveguys.ca/menu/Burgers and /Dogs, seen 14 Dec 2026): Hamburger 840 -> Cheeseburger 980 kcal (+2 x 70 kcal cheese slices), Little Hamburger 540 -> Little Cheeseburger 610 (+1 slice), bacon adds 80 kcal to both sizes (the same bacon serving), Hot Dog 520 -> Cheese Dog 590 (+1 slice) -> Bacon Dog 600 (+bacon).",
+   "like": [
+    [
+     1067,
+     0.62
+    ],
+    [
+     838,
+     0.38
+    ]
+   ],
+   "icon": "burger",
+   "kw": "hamburger burger dobbelt bøf",
+   "notes": "Plain, as the components are listed: toppings are free and extra (add \"Five Guys toppings All the Way\" or single sauces)."
+  },
+  {
+   "id": "fiveguys-cheeseburger",
+   "brand": "Five Guys",
+   "section": "burger",
+   "en": "Five Guys Cheeseburger (2 patties, 2 cheese slices, no toppings)",
+   "da": "Five Guys Cheeseburger (2 bøffer, 2 skiver ost, uden fyld)",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "weight": 249,
+   "n": {
+    "kcal": 769,
+    "protein": 49.4,
+    "carbs": 39.0,
+    "sugar": 7.6,
+    "fat": 46.9,
+    "satFat": 21.0,
+    "fibre": 2.0,
+    "salt": 2.15
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.fiveguys.com/-/media/public-site/files/allergen-ingredients-and-nutrition-info/combined-guide/Denmark-DK.pdf",
+    "https://www.fiveguys.dk/oplysninger-om-ernaering-og-allergi/",
+    "https://www.fiveguys.ca/menu/Burgers"
+   ],
+   "evidence": "Five Guys \"Denmark-DK.pdf\" (Allergen guide + \"Vejledning i ingredienser til brug i Danmark\" + nutrition table \"TIL BRUG I DANMARK\", code \"Denmark-FGI-FOH12-Nutritional information-DE-V150626\"), linked from fiveguys.dk \"Oplysninger om ernæring og allergi\"; columns \"Typiske værdier pr. portion\" (kJ, kcal, fat, sat fat, carbs, sugars, fibre, protein, salt, g); seen 14 Dec 2026. Sum of rows: \"Burgerbolle\" + 2 x \"Burgerbøf af oksekød\" + 2 x \"Ost (1 skive)\". Build from Five Guys' own Canadian menu (fiveguys.ca/menu/Burgers and /Dogs, seen 14 Dec 2026): Hamburger 840 -> Cheeseburger 980 kcal (+2 x 70 kcal cheese slices), Little Hamburger 540 -> Little Cheeseburger 610 (+1 slice), bacon adds 80 kcal to both sizes (the same bacon serving), Hot Dog 520 -> Cheese Dog 590 (+1 slice) -> Bacon Dog 600 (+bacon).",
+   "like": [
+    [
+     1067,
+     0.51
+    ],
+    [
+     838,
+     0.31
+    ],
+    [
+     98,
+     0.18
+    ]
+   ],
+   "icon": "burger",
+   "kw": "cheeseburger ost burger",
+   "notes": "Plain, as the components are listed: toppings are free and extra (add \"Five Guys toppings All the Way\" or single sauces)."
+  },
+  {
+   "id": "fiveguys-bacon-burger",
+   "brand": "Five Guys",
+   "section": "burger",
+   "en": "Five Guys Bacon Burger (2 patties, no toppings)",
+   "da": "Five Guys Baconburger (2 bøffer, uden fyld)",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "weight": 225,
+   "n": {
+    "kcal": 704,
+    "protein": 48.2,
+    "carbs": 38.4,
+    "sugar": 6.5,
+    "fat": 41.0,
+    "satFat": 15.9,
+    "fibre": 2.1,
+    "salt": 1.39
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.fiveguys.com/-/media/public-site/files/allergen-ingredients-and-nutrition-info/combined-guide/Denmark-DK.pdf",
+    "https://www.fiveguys.dk/oplysninger-om-ernaering-og-allergi/",
+    "https://www.fiveguys.ca/menu/Burgers"
+   ],
+   "evidence": "Five Guys \"Denmark-DK.pdf\" (Allergen guide + \"Vejledning i ingredienser til brug i Danmark\" + nutrition table \"TIL BRUG I DANMARK\", code \"Denmark-FGI-FOH12-Nutritional information-DE-V150626\"), linked from fiveguys.dk \"Oplysninger om ernæring og allergi\"; columns \"Typiske værdier pr. portion\" (kJ, kcal, fat, sat fat, carbs, sugars, fibre, protein, salt, g); seen 14 Dec 2026. Sum of rows: \"Burgerbolle\" + 2 x \"Burgerbøf af oksekød\" + \"Bacon (2 stykker)\". Build from Five Guys' own Canadian menu (fiveguys.ca/menu/Burgers and /Dogs, seen 14 Dec 2026): Hamburger 840 -> Cheeseburger 980 kcal (+2 x 70 kcal cheese slices), Little Hamburger 540 -> Little Cheeseburger 610 (+1 slice), bacon adds 80 kcal to both sizes (the same bacon serving), Hot Dog 520 -> Cheese Dog 590 (+1 slice) -> Bacon Dog 600 (+bacon).",
+   "like": [
+    [
+     1067,
+     0.55
+    ],
+    [
+     838,
+     0.34
+    ],
+    [
+     216,
+     0.11
+    ]
+   ],
+   "icon": "burger",
+   "kw": "bacon burger baconburger",
+   "notes": "Plain, as the components are listed: toppings are free and extra (add \"Five Guys toppings All the Way\" or single sauces)."
+  },
+  {
+   "id": "fiveguys-bacon-cheeseburger",
+   "brand": "Five Guys",
+   "section": "burger",
+   "en": "Five Guys Bacon Cheeseburger (2 patties, no toppings)",
+   "da": "Five Guys Burger med bacon og ost (2 bøffer, uden fyld)",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "weight": 263,
+   "n": {
+    "kcal": 845,
+    "protein": 55.6,
+    "carbs": 39.6,
+    "sugar": 7.7,
+    "fat": 52.4,
+    "satFat": 23.1,
+    "fibre": 2.1,
+    "salt": 2.79
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.fiveguys.com/-/media/public-site/files/allergen-ingredients-and-nutrition-info/combined-guide/Denmark-DK.pdf",
+    "https://www.fiveguys.dk/oplysninger-om-ernaering-og-allergi/",
+    "https://www.fiveguys.ca/menu/Burgers"
+   ],
+   "evidence": "Five Guys \"Denmark-DK.pdf\" (Allergen guide + \"Vejledning i ingredienser til brug i Danmark\" + nutrition table \"TIL BRUG I DANMARK\", code \"Denmark-FGI-FOH12-Nutritional information-DE-V150626\"), linked from fiveguys.dk \"Oplysninger om ernæring og allergi\"; columns \"Typiske værdier pr. portion\" (kJ, kcal, fat, sat fat, carbs, sugars, fibre, protein, salt, g); seen 14 Dec 2026. Sum of rows: \"Burgerbolle\" + 2 x \"Burgerbøf af oksekød\" + 2 x \"Ost (1 skive)\" + \"Bacon (2 stykker)\". Build from Five Guys' own Canadian menu (fiveguys.ca/menu/Burgers and /Dogs, seen 14 Dec 2026): Hamburger 840 -> Cheeseburger 980 kcal (+2 x 70 kcal cheese slices), Little Hamburger 540 -> Little Cheeseburger 610 (+1 slice), bacon adds 80 kcal to both sizes (the same bacon serving), Hot Dog 520 -> Cheese Dog 590 (+1 slice) -> Bacon Dog 600 (+bacon).",
+   "like": [
+    [
+     1067,
+     0.51
+    ],
+    [
+     838,
+     0.31
+    ],
+    [
+     98,
+     0.18
+    ]
+   ],
+   "icon": "burger",
+   "kw": "bacon cheeseburger burger med bacon og ost",
+   "notes": "Plain, as the components are listed: toppings are free and extra (add \"Five Guys toppings All the Way\" or single sauces)."
+  },
+  {
+   "id": "fiveguys-little-hamburger",
+   "brand": "Five Guys",
+   "section": "burger",
+   "en": "Five Guys Little Hamburger (1 patty, no toppings)",
+   "da": "Five Guys Lille hamburger (1 bøf, uden fyld)",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "weight": 144,
+   "n": {
+    "kcal": 433,
+    "protein": 24.0,
+    "carbs": 37.7,
+    "sugar": 6.3,
+    "fat": 21.5,
+    "satFat": 8.2,
+    "fibre": 1.7,
+    "salt": 0.62
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.fiveguys.com/-/media/public-site/files/allergen-ingredients-and-nutrition-info/combined-guide/Denmark-DK.pdf",
+    "https://www.fiveguys.dk/oplysninger-om-ernaering-og-allergi/",
+    "https://www.fiveguys.ca/menu/Burgers"
+   ],
+   "evidence": "Five Guys \"Denmark-DK.pdf\" (Allergen guide + \"Vejledning i ingredienser til brug i Danmark\" + nutrition table \"TIL BRUG I DANMARK\", code \"Denmark-FGI-FOH12-Nutritional information-DE-V150626\"), linked from fiveguys.dk \"Oplysninger om ernæring og allergi\"; columns \"Typiske værdier pr. portion\" (kJ, kcal, fat, sat fat, carbs, sugars, fibre, protein, salt, g); seen 14 Dec 2026. Sum of rows: \"Burgerbolle\" + \"Burgerbøf af oksekød\". Build from Five Guys' own Canadian menu (fiveguys.ca/menu/Burgers and /Dogs, seen 14 Dec 2026): Hamburger 840 -> Cheeseburger 980 kcal (+2 x 70 kcal cheese slices), Little Hamburger 540 -> Little Cheeseburger 610 (+1 slice), bacon adds 80 kcal to both sizes (the same bacon serving), Hot Dog 520 -> Cheese Dog 590 (+1 slice) -> Bacon Dog 600 (+bacon).",
+   "like": [
+    [
+     838,
+     0.55
+    ],
+    [
+     1067,
+     0.45
+    ]
+   ],
+   "icon": "burger",
+   "kw": "little hamburger lille burger",
+   "notes": "Plain, as the components are listed: toppings are free and extra (add \"Five Guys toppings All the Way\" or single sauces)."
+  },
+  {
+   "id": "fiveguys-little-cheeseburger",
+   "brand": "Five Guys",
+   "section": "burger",
+   "en": "Five Guys Little Cheeseburger (1 patty, no toppings)",
+   "da": "Five Guys Lille cheeseburger (1 bøf, uden fyld)",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "weight": 163,
+   "n": {
+    "kcal": 504,
+    "protein": 27.7,
+    "carbs": 38.3,
+    "sugar": 6.9,
+    "fat": 27.2,
+    "satFat": 11.8,
+    "fibre": 1.7,
+    "salt": 1.32
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.fiveguys.com/-/media/public-site/files/allergen-ingredients-and-nutrition-info/combined-guide/Denmark-DK.pdf",
+    "https://www.fiveguys.dk/oplysninger-om-ernaering-og-allergi/",
+    "https://www.fiveguys.ca/menu/Burgers"
+   ],
+   "evidence": "Five Guys \"Denmark-DK.pdf\" (Allergen guide + \"Vejledning i ingredienser til brug i Danmark\" + nutrition table \"TIL BRUG I DANMARK\", code \"Denmark-FGI-FOH12-Nutritional information-DE-V150626\"), linked from fiveguys.dk \"Oplysninger om ernæring og allergi\"; columns \"Typiske værdier pr. portion\" (kJ, kcal, fat, sat fat, carbs, sugars, fibre, protein, salt, g); seen 14 Dec 2026. Sum of rows: \"Burgerbolle\" + \"Burgerbøf af oksekød\" + \"Ost (1 skive)\". Build from Five Guys' own Canadian menu (fiveguys.ca/menu/Burgers and /Dogs, seen 14 Dec 2026): Hamburger 840 -> Cheeseburger 980 kcal (+2 x 70 kcal cheese slices), Little Hamburger 540 -> Little Cheeseburger 610 (+1 slice), bacon adds 80 kcal to both sizes (the same bacon serving), Hot Dog 520 -> Cheese Dog 590 (+1 slice) -> Bacon Dog 600 (+bacon).",
+   "like": [
+    [
+     838,
+     0.47
+    ],
+    [
+     1067,
+     0.39
+    ],
+    [
+     98,
+     0.14
+    ]
+   ],
+   "icon": "burger",
+   "kw": "little cheeseburger lille cheeseburger",
+   "notes": "Plain, as the components are listed: toppings are free and extra (add \"Five Guys toppings All the Way\" or single sauces)."
+  },
+  {
+   "id": "fiveguys-little-bacon-burger",
+   "brand": "Five Guys",
+   "section": "burger",
+   "en": "Five Guys Little Bacon Burger (1 patty, no toppings)",
+   "da": "Five Guys Lille baconburger (1 bøf, uden fyld)",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "weight": 158,
+   "n": {
+    "kcal": 509,
+    "protein": 30.2,
+    "carbs": 38.3,
+    "sugar": 6.4,
+    "fat": 27.0,
+    "satFat": 10.3,
+    "fibre": 1.8,
+    "salt": 1.26
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.fiveguys.com/-/media/public-site/files/allergen-ingredients-and-nutrition-info/combined-guide/Denmark-DK.pdf",
+    "https://www.fiveguys.dk/oplysninger-om-ernaering-og-allergi/",
+    "https://www.fiveguys.ca/menu/Burgers"
+   ],
+   "evidence": "Five Guys \"Denmark-DK.pdf\" (Allergen guide + \"Vejledning i ingredienser til brug i Danmark\" + nutrition table \"TIL BRUG I DANMARK\", code \"Denmark-FGI-FOH12-Nutritional information-DE-V150626\"), linked from fiveguys.dk \"Oplysninger om ernæring og allergi\"; columns \"Typiske værdier pr. portion\" (kJ, kcal, fat, sat fat, carbs, sugars, fibre, protein, salt, g); seen 14 Dec 2026. Sum of rows: \"Burgerbolle\" + \"Burgerbøf af oksekød\" + \"Bacon (2 stykker)\". Build from Five Guys' own Canadian menu (fiveguys.ca/menu/Burgers and /Dogs, seen 14 Dec 2026): Hamburger 840 -> Cheeseburger 980 kcal (+2 x 70 kcal cheese slices), Little Hamburger 540 -> Little Cheeseburger 610 (+1 slice), bacon adds 80 kcal to both sizes (the same bacon serving), Hot Dog 520 -> Cheese Dog 590 (+1 slice) -> Bacon Dog 600 (+bacon).",
+   "like": [
+    [
+     838,
+     0.47
+    ],
+    [
+     1067,
+     0.38
+    ],
+    [
+     216,
+     0.15
+    ]
+   ],
+   "icon": "burger",
+   "kw": "little bacon burger lille baconburger",
+   "notes": "Plain, as the components are listed: toppings are free and extra (add \"Five Guys toppings All the Way\" or single sauces)."
+  },
+  {
+   "id": "fiveguys-little-bacon-cheeseburger",
+   "brand": "Five Guys",
+   "section": "burger",
+   "en": "Five Guys Little Bacon Cheeseburger (1 patty, no toppings)",
+   "da": "Five Guys Lille burger med bacon og ost (1 bøf, uden fyld)",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "weight": 177,
+   "n": {
+    "kcal": 580,
+    "protein": 33.9,
+    "carbs": 38.9,
+    "sugar": 7.0,
+    "fat": 32.7,
+    "satFat": 13.9,
+    "fibre": 1.8,
+    "salt": 1.96
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.fiveguys.com/-/media/public-site/files/allergen-ingredients-and-nutrition-info/combined-guide/Denmark-DK.pdf",
+    "https://www.fiveguys.dk/oplysninger-om-ernaering-og-allergi/",
+    "https://www.fiveguys.ca/menu/Burgers"
+   ],
+   "evidence": "Five Guys \"Denmark-DK.pdf\" (Allergen guide + \"Vejledning i ingredienser til brug i Danmark\" + nutrition table \"TIL BRUG I DANMARK\", code \"Denmark-FGI-FOH12-Nutritional information-DE-V150626\"), linked from fiveguys.dk \"Oplysninger om ernæring og allergi\"; columns \"Typiske værdier pr. portion\" (kJ, kcal, fat, sat fat, carbs, sugars, fibre, protein, salt, g); seen 14 Dec 2026. Sum of rows: \"Burgerbolle\" + \"Burgerbøf af oksekød\" + \"Ost (1 skive)\" + \"Bacon (2 stykker)\". Build from Five Guys' own Canadian menu (fiveguys.ca/menu/Burgers and /Dogs, seen 14 Dec 2026): Hamburger 840 -> Cheeseburger 980 kcal (+2 x 70 kcal cheese slices), Little Hamburger 540 -> Little Cheeseburger 610 (+1 slice), bacon adds 80 kcal to both sizes (the same bacon serving), Hot Dog 520 -> Cheese Dog 590 (+1 slice) -> Bacon Dog 600 (+bacon).",
+   "like": [
+    [
+     838,
+     0.47
+    ],
+    [
+     1067,
+     0.38
+    ],
+    [
+     216,
+     0.15
+    ]
+   ],
+   "icon": "burger",
+   "kw": "little bacon cheeseburger lille burger med bacon og ost",
+   "notes": "Plain, as the components are listed: toppings are free and extra (add \"Five Guys toppings All the Way\" or single sauces)."
+  },
+  {
+   "id": "fiveguys-cheeseburger-all-the-way",
+   "brand": "Five Guys",
+   "section": "burger",
+   "en": "Five Guys Cheeseburger \"All the Way\" (2 patties, 2 cheese)",
+   "da": "Five Guys Cheeseburger \"All the Way\" (2 bøffer, 2 skiver ost)",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "weight": 422,
+   "n": {
+    "kcal": 933,
+    "protein": 51.4,
+    "carbs": 48.0,
+    "sugar": 14.8,
+    "fat": 59.7,
+    "satFat": 23.0,
+    "fibre": 4.3,
+    "salt": 3.44
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.fiveguys.com/-/media/public-site/files/allergen-ingredients-and-nutrition-info/combined-guide/Denmark-DK.pdf",
+    "https://www.fiveguys.dk/oplysninger-om-ernaering-og-allergi/",
+    "https://www.fiveguys.ca/menu/Burgers",
+    "https://www.fiveguys.dk/menu/burgermenu-hamburgere-cheeseburgere-og-meget-mere/"
+   ],
+   "evidence": "Five Guys \"Denmark-DK.pdf\" (Allergen guide + \"Vejledning i ingredienser til brug i Danmark\" + nutrition table \"TIL BRUG I DANMARK\", code \"Denmark-FGI-FOH12-Nutritional information-DE-V150626\"), linked from fiveguys.dk \"Oplysninger om ernæring og allergi\"; columns \"Typiske værdier pr. portion\" (kJ, kcal, fat, sat fat, carbs, sugars, fibre, protein, salt, g); seen 14 Dec 2026. Sum of rows: \"Burgerbolle\" + 2 x \"Burgerbøf af oksekød\" + 2 x \"Ost (1 skive)\" + \"Grillede løg\" + \"Grillede svampe\" + \"Salat\" + \"Pickles\" + \"Tomater\" + \"Tomatketchup\" + \"Sennep\" + \"Mayonnaise\". Build from Five Guys' own Canadian menu (fiveguys.ca/menu/Burgers and /Dogs, seen 14 Dec 2026): Hamburger 840 -> Cheeseburger 980 kcal (+2 x 70 kcal cheese slices), Little Hamburger 540 -> Little Cheeseburger 610 (+1 slice), bacon adds 80 kcal to both sizes (the same bacon serving), Hot Dog 520 -> Cheese Dog 590 (+1 slice) -> Bacon Dog 600 (+bacon).",
+   "like": [
+    [
+     1067,
+     0.51
+    ],
+    [
+     838,
+     0.31
+    ],
+    [
+     98,
+     0.18
+    ]
+   ],
+   "icon": "burger",
+   "kw": "cheeseburger all the way alt fyld mayo",
+   "notes": "\"All the Way\" = grilled onions, grilled mushrooms, lettuce, pickles, tomatoes, ketchup, mustard and mayonnaise (fiveguys.dk burger menu, \"Populære valg\"), one listed serving of each."
+  },
+  {
+   "id": "fiveguys-little-cheeseburger-all-the-way",
+   "brand": "Five Guys",
+   "section": "burger",
+   "en": "Five Guys Little Cheeseburger \"All the Way\" (1 patty)",
+   "da": "Five Guys Lille cheeseburger \"All the Way\" (1 bøf)",
+   "portion_en": "1 burger",
+   "portion_da": "1 burger",
+   "weight": 336,
+   "n": {
+    "kcal": 668,
+    "protein": 29.7,
+    "carbs": 47.3,
+    "sugar": 14.1,
+    "fat": 40.0,
+    "satFat": 13.8,
+    "fibre": 4.0,
+    "salt": 2.61
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.fiveguys.com/-/media/public-site/files/allergen-ingredients-and-nutrition-info/combined-guide/Denmark-DK.pdf",
+    "https://www.fiveguys.dk/oplysninger-om-ernaering-og-allergi/",
+    "https://www.fiveguys.ca/menu/Burgers",
+    "https://www.fiveguys.dk/menu/burgermenu-hamburgere-cheeseburgere-og-meget-mere/"
+   ],
+   "evidence": "Five Guys \"Denmark-DK.pdf\" (Allergen guide + \"Vejledning i ingredienser til brug i Danmark\" + nutrition table \"TIL BRUG I DANMARK\", code \"Denmark-FGI-FOH12-Nutritional information-DE-V150626\"), linked from fiveguys.dk \"Oplysninger om ernæring og allergi\"; columns \"Typiske værdier pr. portion\" (kJ, kcal, fat, sat fat, carbs, sugars, fibre, protein, salt, g); seen 14 Dec 2026. Sum of rows: \"Burgerbolle\" + \"Burgerbøf af oksekød\" + \"Ost (1 skive)\" + \"Grillede løg\" + \"Grillede svampe\" + \"Salat\" + \"Pickles\" + \"Tomater\" + \"Tomatketchup\" + \"Sennep\" + \"Mayonnaise\". Build from Five Guys' own Canadian menu (fiveguys.ca/menu/Burgers and /Dogs, seen 14 Dec 2026): Hamburger 840 -> Cheeseburger 980 kcal (+2 x 70 kcal cheese slices), Little Hamburger 540 -> Little Cheeseburger 610 (+1 slice), bacon adds 80 kcal to both sizes (the same bacon serving), Hot Dog 520 -> Cheese Dog 590 (+1 slice) -> Bacon Dog 600 (+bacon).",
+   "like": [
+    [
+     838,
+     0.43
+    ],
+    [
+     1067,
+     0.36
+    ],
+    [
+     1964,
+     0.21
+    ]
+   ],
+   "icon": "burger",
+   "kw": "little cheeseburger lille all the way alt fyld",
+   "notes": "\"All the Way\" = grilled onions, grilled mushrooms, lettuce, pickles, tomatoes, ketchup, mustard and mayonnaise (fiveguys.dk burger menu, \"Populære valg\"), one listed serving of each."
+  },
+  {
+   "id": "fiveguys-hotdog",
+   "brand": "Five Guys",
+   "section": "hotdog",
+   "en": "Five Guys Hot dog (all-beef, no toppings)",
+   "da": "Five Guys Hotdog (uden fyld)",
+   "portion_en": "1 hot dog",
+   "portion_da": "1 hotdog",
+   "weight": 146,
+   "n": {
+    "kcal": 407,
+    "protein": 16.3,
+    "carbs": 36.1,
+    "sugar": 6.3,
+    "fat": 21.7,
+    "satFat": 8.7,
+    "fibre": 1.6,
+    "salt": 1.84
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.fiveguys.com/-/media/public-site/files/allergen-ingredients-and-nutrition-info/combined-guide/Denmark-DK.pdf",
+    "https://www.fiveguys.dk/oplysninger-om-ernaering-og-allergi/",
+    "https://www.fiveguys.ca/menu/Dogs",
+    "https://www.fiveguys.dk/menu/hotdogmenu-hotdog-hotdog-med-ost-eller-bacon/"
+   ],
+   "evidence": "Five Guys \"Denmark-DK.pdf\" (Allergen guide + \"Vejledning i ingredienser til brug i Danmark\" + nutrition table \"TIL BRUG I DANMARK\", code \"Denmark-FGI-FOH12-Nutritional information-DE-V150626\"), linked from fiveguys.dk \"Oplysninger om ernæring og allergi\"; columns \"Typiske værdier pr. portion\" (kJ, kcal, fat, sat fat, carbs, sugars, fibre, protein, salt, g); seen 14 Dec 2026. Sum of rows: \"Hotdog\" + \"Hotdog-bolle\". Build from Five Guys' own Canadian menu (fiveguys.ca/menu/Burgers and /Dogs, seen 14 Dec 2026): Hamburger 840 -> Cheeseburger 980 kcal (+2 x 70 kcal cheese slices), Little Hamburger 540 -> Little Cheeseburger 610 (+1 slice), bacon adds 80 kcal to both sizes (the same bacon serving), Hot Dog 520 -> Cheese Dog 590 (+1 slice) -> Bacon Dog 600 (+bacon).",
+   "like": [
+    [
+     766,
+     0.53
+    ],
+    [
+     1192,
+     0.47
+    ]
+   ],
+   "icon": "hotdog",
+   "kw": "hotdog pølse oksekødspølse",
+   "notes": "Plain, as the components are listed: toppings are free and extra (add \"Five Guys toppings All the Way\" or single sauces)."
+  },
+  {
+   "id": "fiveguys-cheese-dog",
+   "brand": "Five Guys",
+   "section": "hotdog",
+   "en": "Five Guys Cheese dog (no toppings)",
+   "da": "Five Guys Hotdog med ost (uden fyld)",
+   "portion_en": "1 hot dog",
+   "portion_da": "1 hotdog",
+   "weight": 165,
+   "n": {
+    "kcal": 478,
+    "protein": 20.0,
+    "carbs": 36.7,
+    "sugar": 6.9,
+    "fat": 27.4,
+    "satFat": 12.3,
+    "fibre": 1.6,
+    "salt": 2.54
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.fiveguys.com/-/media/public-site/files/allergen-ingredients-and-nutrition-info/combined-guide/Denmark-DK.pdf",
+    "https://www.fiveguys.dk/oplysninger-om-ernaering-og-allergi/",
+    "https://www.fiveguys.ca/menu/Dogs",
+    "https://www.fiveguys.dk/menu/hotdogmenu-hotdog-hotdog-med-ost-eller-bacon/"
+   ],
+   "evidence": "Five Guys \"Denmark-DK.pdf\" (Allergen guide + \"Vejledning i ingredienser til brug i Danmark\" + nutrition table \"TIL BRUG I DANMARK\", code \"Denmark-FGI-FOH12-Nutritional information-DE-V150626\"), linked from fiveguys.dk \"Oplysninger om ernæring og allergi\"; columns \"Typiske værdier pr. portion\" (kJ, kcal, fat, sat fat, carbs, sugars, fibre, protein, salt, g); seen 14 Dec 2026. Sum of rows: \"Hotdog\" + \"Hotdog-bolle\" + \"Ost (1 skive)\". Build from Five Guys' own Canadian menu (fiveguys.ca/menu/Burgers and /Dogs, seen 14 Dec 2026): Hamburger 840 -> Cheeseburger 980 kcal (+2 x 70 kcal cheese slices), Little Hamburger 540 -> Little Cheeseburger 610 (+1 slice), bacon adds 80 kcal to both sizes (the same bacon serving), Hot Dog 520 -> Cheese Dog 590 (+1 slice) -> Bacon Dog 600 (+bacon).",
+   "like": [
+    [
+     766,
+     0.45
+    ],
+    [
+     1192,
+     0.4
+    ],
+    [
+     98,
+     0.15
+    ]
+   ],
+   "icon": "hotdog",
+   "kw": "cheese dog hotdog med ost pølse",
+   "notes": "Plain, as the components are listed: toppings are free and extra (add \"Five Guys toppings All the Way\" or single sauces)."
+  },
+  {
+   "id": "fiveguys-bacon-dog",
+   "brand": "Five Guys",
+   "section": "hotdog",
+   "en": "Five Guys Bacon dog (no toppings)",
+   "da": "Five Guys Hotdog med bacon (uden fyld)",
+   "portion_en": "1 hot dog",
+   "portion_da": "1 hotdog",
+   "weight": 160,
+   "n": {
+    "kcal": 483,
+    "protein": 22.5,
+    "carbs": 36.7,
+    "sugar": 6.4,
+    "fat": 27.2,
+    "satFat": 10.8,
+    "fibre": 1.7,
+    "salt": 2.48
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.fiveguys.com/-/media/public-site/files/allergen-ingredients-and-nutrition-info/combined-guide/Denmark-DK.pdf",
+    "https://www.fiveguys.dk/oplysninger-om-ernaering-og-allergi/",
+    "https://www.fiveguys.ca/menu/Dogs",
+    "https://www.fiveguys.dk/menu/hotdogmenu-hotdog-hotdog-med-ost-eller-bacon/"
+   ],
+   "evidence": "Five Guys \"Denmark-DK.pdf\" (Allergen guide + \"Vejledning i ingredienser til brug i Danmark\" + nutrition table \"TIL BRUG I DANMARK\", code \"Denmark-FGI-FOH12-Nutritional information-DE-V150626\"), linked from fiveguys.dk \"Oplysninger om ernæring og allergi\"; columns \"Typiske værdier pr. portion\" (kJ, kcal, fat, sat fat, carbs, sugars, fibre, protein, salt, g); seen 14 Dec 2026. Sum of rows: \"Hotdog\" + \"Hotdog-bolle\" + \"Bacon (2 stykker)\". Build from Five Guys' own Canadian menu (fiveguys.ca/menu/Burgers and /Dogs, seen 14 Dec 2026): Hamburger 840 -> Cheeseburger 980 kcal (+2 x 70 kcal cheese slices), Little Hamburger 540 -> Little Cheeseburger 610 (+1 slice), bacon adds 80 kcal to both sizes (the same bacon serving), Hot Dog 520 -> Cheese Dog 590 (+1 slice) -> Bacon Dog 600 (+bacon).",
+   "like": [
+    [
+     766,
+     0.44
+    ],
+    [
+     1192,
+     0.4
+    ],
+    [
+     216,
+     0.16
+    ]
+   ],
+   "icon": "hotdog",
+   "kw": "bacon dog hotdog med bacon pølse",
+   "notes": "Plain, as the components are listed: toppings are free and extra (add \"Five Guys toppings All the Way\" or single sauces)."
+  },
+  {
+   "id": "fiveguys-bacon-cheese-dog",
+   "brand": "Five Guys",
+   "section": "hotdog",
+   "en": "Five Guys Bacon cheese dog (no toppings)",
+   "da": "Five Guys Hotdog med bacon og ost (uden fyld)",
+   "portion_en": "1 hot dog",
+   "portion_da": "1 hotdog",
+   "weight": 179,
+   "n": {
+    "kcal": 554,
+    "protein": 26.2,
+    "carbs": 37.3,
+    "sugar": 7.0,
+    "fat": 32.9,
+    "satFat": 14.4,
+    "fibre": 1.7,
+    "salt": 3.18
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.fiveguys.com/-/media/public-site/files/allergen-ingredients-and-nutrition-info/combined-guide/Denmark-DK.pdf",
+    "https://www.fiveguys.dk/oplysninger-om-ernaering-og-allergi/",
+    "https://www.fiveguys.ca/menu/Dogs",
+    "https://www.fiveguys.dk/menu/hotdogmenu-hotdog-hotdog-med-ost-eller-bacon/"
+   ],
+   "evidence": "Five Guys \"Denmark-DK.pdf\" (Allergen guide + \"Vejledning i ingredienser til brug i Danmark\" + nutrition table \"TIL BRUG I DANMARK\", code \"Denmark-FGI-FOH12-Nutritional information-DE-V150626\"), linked from fiveguys.dk \"Oplysninger om ernæring og allergi\"; columns \"Typiske værdier pr. portion\" (kJ, kcal, fat, sat fat, carbs, sugars, fibre, protein, salt, g); seen 14 Dec 2026. Sum of rows: \"Hotdog\" + \"Hotdog-bolle\" + \"Ost (1 skive)\" + \"Bacon (2 stykker)\". Build from Five Guys' own Canadian menu (fiveguys.ca/menu/Burgers and /Dogs, seen 14 Dec 2026): Hamburger 840 -> Cheeseburger 980 kcal (+2 x 70 kcal cheese slices), Little Hamburger 540 -> Little Cheeseburger 610 (+1 slice), bacon adds 80 kcal to both sizes (the same bacon serving), Hot Dog 520 -> Cheese Dog 590 (+1 slice) -> Bacon Dog 600 (+bacon).",
+   "like": [
+    [
+     766,
+     0.44
+    ],
+    [
+     1192,
+     0.4
+    ],
+    [
+     216,
+     0.16
+    ]
+   ],
+   "icon": "hotdog",
+   "kw": "bacon cheese dog hotdog med bacon og ost pølse",
+   "notes": "Plain, as the components are listed: toppings are free and extra (add \"Five Guys toppings All the Way\" or single sauces)."
+  },
+  {
+   "id": "fiveguys-fries-little",
+   "brand": "Five Guys",
+   "section": "sides",
+   "en": "Five Guys Fries, little (256 g)",
+   "da": "Five Guys Pommes frites, lille",
+   "portion_en": "1 little portion",
+   "portion_da": "1 lille portion",
+   "weight": 256,
+   "n": {
+    "kcal": 694,
+    "protein": 10.0,
+    "carbs": 74.0,
+    "sugar": 1.0,
+    "fat": 41.0,
+    "satFat": 5.6,
+    "fibre": 6.7,
+    "salt": 1.11
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.fiveguys.com/-/media/public-site/files/allergen-ingredients-and-nutrition-info/combined-guide/Denmark-DK.pdf",
+    "https://www.fiveguys.dk/oplysninger-om-ernaering-og-allergi/"
+   ],
+   "evidence": "Five Guys \"Denmark-DK.pdf\" (Allergen guide + \"Vejledning i ingredienser til brug i Danmark\" + nutrition table \"TIL BRUG I DANMARK\", code \"Denmark-FGI-FOH12-Nutritional information-DE-V150626\"), linked from fiveguys.dk \"Oplysninger om ernæring og allergi\"; columns \"Typiske værdier pr. portion\" (kJ, kcal, fat, sat fat, carbs, sugars, fibre, protein, salt, g); seen 14 Dec 2026. Row: \"Lille POMMES FRITES\".",
+   "like": [
+    [
+     1209,
+     1
+    ]
+   ],
+   "icon": "fries",
+   "kw": "pommes frites fries lille little",
+   "notes": "Fried in refined peanut oil; Five Guys portions are big (a \"little\" fries is 256 g). Five Guys style = lightly salted."
+  },
+  {
+   "id": "fiveguys-fries-regular",
+   "brand": "Five Guys",
+   "section": "sides",
+   "en": "Five Guys Fries, regular (414 g)",
+   "da": "Five Guys Pommes frites, normal",
+   "portion_en": "1 regular portion",
+   "portion_da": "1 normal portion",
+   "weight": 414,
+   "n": {
+    "kcal": 1122,
+    "protein": 17.0,
+    "carbs": 120.0,
+    "sugar": 1.7,
+    "fat": 66.0,
+    "satFat": 9.1,
+    "fibre": 11.0,
+    "salt": 1.79
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.fiveguys.com/-/media/public-site/files/allergen-ingredients-and-nutrition-info/combined-guide/Denmark-DK.pdf",
+    "https://www.fiveguys.dk/oplysninger-om-ernaering-og-allergi/"
+   ],
+   "evidence": "Five Guys \"Denmark-DK.pdf\" (Allergen guide + \"Vejledning i ingredienser til brug i Danmark\" + nutrition table \"TIL BRUG I DANMARK\", code \"Denmark-FGI-FOH12-Nutritional information-DE-V150626\"), linked from fiveguys.dk \"Oplysninger om ernæring og allergi\"; columns \"Typiske værdier pr. portion\" (kJ, kcal, fat, sat fat, carbs, sugars, fibre, protein, salt, g); seen 14 Dec 2026. Row: \"Normal POMMES FRITES\".",
+   "like": [
+    [
+     1209,
+     1
+    ]
+   ],
+   "icon": "fries",
+   "kw": "pommes frites fries normal regular",
+   "notes": "Fried in refined peanut oil; Five Guys portions are big (a \"little\" fries is 256 g). Five Guys style = lightly salted."
+  },
+  {
+   "id": "fiveguys-fries-large",
+   "brand": "Five Guys",
+   "section": "sides",
+   "en": "Five Guys Fries, large (550 g)",
+   "da": "Five Guys Pommes frites, stor",
+   "portion_en": "1 large portion",
+   "portion_da": "1 stor portion",
+   "weight": 550,
+   "n": {
+    "kcal": 1491,
+    "protein": 23.0,
+    "carbs": 160.0,
+    "sugar": 2.2,
+    "fat": 88.0,
+    "satFat": 12.0,
+    "fibre": 14.0,
+    "salt": 2.38
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.fiveguys.com/-/media/public-site/files/allergen-ingredients-and-nutrition-info/combined-guide/Denmark-DK.pdf",
+    "https://www.fiveguys.dk/oplysninger-om-ernaering-og-allergi/"
+   ],
+   "evidence": "Five Guys \"Denmark-DK.pdf\" (Allergen guide + \"Vejledning i ingredienser til brug i Danmark\" + nutrition table \"TIL BRUG I DANMARK\", code \"Denmark-FGI-FOH12-Nutritional information-DE-V150626\"), linked from fiveguys.dk \"Oplysninger om ernæring og allergi\"; columns \"Typiske værdier pr. portion\" (kJ, kcal, fat, sat fat, carbs, sugars, fibre, protein, salt, g); seen 14 Dec 2026. Row: \"Stor POMMES FRITES\".",
+   "like": [
+    [
+     1209,
+     1
+    ]
+   ],
+   "icon": "fries",
+   "kw": "pommes frites fries stor large",
+   "notes": "Fried in refined peanut oil; Five Guys portions are big (a \"little\" fries is 256 g). Five Guys style = lightly salted."
+  },
+  {
+   "id": "fiveguys-cajun-fries-regular",
+   "brand": "Five Guys",
+   "section": "sides",
+   "en": "Five Guys Cajun fries, regular",
+   "da": "Five Guys Pommes frites cajun-stil, normal",
+   "portion_en": "1 regular portion",
+   "portion_da": "1 normal portion",
+   "weight": 421,
+   "n": {
+    "kcal": 1142,
+    "protein": 17.8,
+    "carbs": 122.9,
+    "sugar": 2.8,
+    "fat": 66.3,
+    "satFat": 9.1,
+    "fibre": 11.0,
+    "salt": 2.95
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.fiveguys.com/-/media/public-site/files/allergen-ingredients-and-nutrition-info/combined-guide/Denmark-DK.pdf",
+    "https://www.fiveguys.dk/oplysninger-om-ernaering-og-allergi/"
+   ],
+   "evidence": "Five Guys \"Denmark-DK.pdf\" (Allergen guide + \"Vejledning i ingredienser til brug i Danmark\" + nutrition table \"TIL BRUG I DANMARK\", code \"Denmark-FGI-FOH12-Nutritional information-DE-V150626\"), linked from fiveguys.dk \"Oplysninger om ernæring og allergi\"; columns \"Typiske værdier pr. portion\" (kJ, kcal, fat, sat fat, carbs, sugars, fibre, protein, salt, g); seen 14 Dec 2026. Sum of rows: \"Normal POMMES FRITES\" + \"Cajun-krydderi\".",
+   "like": [
+    [
+     1209,
+     1
+    ]
+   ],
+   "icon": "fries",
+   "kw": "cajun fries pommes frites krydderi",
+   "notes": "Fried in refined peanut oil; Five Guys portions are big (a \"little\" fries is 256 g). Five Guys style = lightly salted. Cajun = regular fries + one listed serving (7 g) of Cajun seasoning."
+  },
+  {
+   "id": "fiveguys-shake-vanilla",
+   "brand": "Five Guys",
+   "section": "sweet",
+   "en": "Five Guys Milkshake, vanilla (with whipped cream)",
+   "da": "Five Guys Milkshake, vanilje (med flødeskum)",
+   "portion_en": "1 milkshake",
+   "portion_da": "1 milkshake",
+   "weight": 427,
+   "n": {
+    "kcal": 776,
+    "protein": 9.8,
+    "carbs": 81.8,
+    "sugar": 80.6,
+    "fat": 45.2,
+    "satFat": 30.1,
+    "fibre": 0.4,
+    "salt": 0.42
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.fiveguys.com/-/media/public-site/files/allergen-ingredients-and-nutrition-info/combined-guide/Denmark-DK.pdf",
+    "https://www.fiveguys.dk/oplysninger-om-ernaering-og-allergi/",
+    "https://www.fiveguys.dk/menu/milkshakemenu-haandlavede-milkshakes-med-fyld/"
+   ],
+   "evidence": "Five Guys \"Denmark-DK.pdf\" (Allergen guide + \"Vejledning i ingredienser til brug i Danmark\" + nutrition table \"TIL BRUG I DANMARK\", code \"Denmark-FGI-FOH12-Nutritional information-DE-V150626\"), linked from fiveguys.dk \"Oplysninger om ernæring og allergi\"; columns \"Typiske værdier pr. portion\" (kJ, kcal, fat, sat fat, carbs, sugars, fibre, protein, salt, g); seen 14 Dec 2026. Sum of rows: \"Five Guys milkshake-base\" + \"Flødeskum\".",
+   "like": [
+    [
+     1929,
+     0.71
+    ],
+    [
+     1683,
+     0.18
+    ],
+    [
+     1174,
+     0.11
+    ]
+   ],
+   "icon": "milk",
+   "kw": "milkshake vanilje vanilla shake",
+   "notes": "Five Guys shakes = vanilla shake base + mix-in + whipped cream on top (fiveguys.dk milkshake menu); one listed serving of each."
+  },
+  {
+   "id": "fiveguys-shake-chocolate",
+   "brand": "Five Guys",
+   "section": "sweet",
+   "en": "Five Guys Milkshake, chocolate (with whipped cream)",
+   "da": "Five Guys Milkshake, chokolade (med flødeskum)",
+   "portion_en": "1 milkshake",
+   "portion_da": "1 milkshake",
+   "weight": 496,
+   "n": {
+    "kcal": 994,
+    "protein": 11.1,
+    "carbs": 129.4,
+    "sugar": 111.0,
+    "fat": 47.2,
+    "satFat": 31.3,
+    "fibre": 2.3,
+    "salt": 0.42
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.fiveguys.com/-/media/public-site/files/allergen-ingredients-and-nutrition-info/combined-guide/Denmark-DK.pdf",
+    "https://www.fiveguys.dk/oplysninger-om-ernaering-og-allergi/",
+    "https://www.fiveguys.dk/menu/milkshakemenu-haandlavede-milkshakes-med-fyld/"
+   ],
+   "evidence": "Five Guys \"Denmark-DK.pdf\" (Allergen guide + \"Vejledning i ingredienser til brug i Danmark\" + nutrition table \"TIL BRUG I DANMARK\", code \"Denmark-FGI-FOH12-Nutritional information-DE-V150626\"), linked from fiveguys.dk \"Oplysninger om ernæring og allergi\"; columns \"Typiske værdier pr. portion\" (kJ, kcal, fat, sat fat, carbs, sugars, fibre, protein, salt, g); seen 14 Dec 2026. Sum of rows: \"Five Guys milkshake-base\" + \"Chokolade\" + \"Flødeskum\".",
+   "like": [
+    [
+     1929,
+     0.61
+    ],
+    [
+     1206,
+     0.24
+    ],
+    [
+     1683,
+     0.15
+    ]
+   ],
+   "icon": "milk",
+   "kw": "milkshake chokolade chocolate shake",
+   "notes": "Five Guys shakes = vanilla shake base + mix-in + whipped cream on top (fiveguys.dk milkshake menu); one listed serving of each."
+  },
+  {
+   "id": "fiveguys-shake-strawberry",
+   "brand": "Five Guys",
+   "section": "sweet",
+   "en": "Five Guys Milkshake, strawberry (with whipped cream)",
+   "da": "Five Guys Milkshake, jordbær (med flødeskum)",
+   "portion_en": "1 milkshake",
+   "portion_da": "1 milkshake",
+   "weight": 507,
+   "n": {
+    "kcal": 870,
+    "protein": 10.1,
+    "carbs": 105.0,
+    "sugar": 103.8,
+    "fat": 45.4,
+    "satFat": 30.2,
+    "fibre": 1.1,
+    "salt": 0.44
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.fiveguys.com/-/media/public-site/files/allergen-ingredients-and-nutrition-info/combined-guide/Denmark-DK.pdf",
+    "https://www.fiveguys.dk/oplysninger-om-ernaering-og-allergi/",
+    "https://www.fiveguys.dk/menu/milkshakemenu-haandlavede-milkshakes-med-fyld/"
+   ],
+   "evidence": "Five Guys \"Denmark-DK.pdf\" (Allergen guide + \"Vejledning i ingredienser til brug i Danmark\" + nutrition table \"TIL BRUG I DANMARK\", code \"Denmark-FGI-FOH12-Nutritional information-DE-V150626\"), linked from fiveguys.dk \"Oplysninger om ernæring og allergi\"; columns \"Typiske værdier pr. portion\" (kJ, kcal, fat, sat fat, carbs, sugars, fibre, protein, salt, g); seen 14 Dec 2026. Sum of rows: \"Five Guys milkshake-base\" + \"Jordbær\" + \"Flødeskum\".",
+   "like": [
+    [
+     1929,
+     0.7
+    ],
+    [
+     1683,
+     0.18
+    ],
+    [
+     1,
+     0.12
+    ]
+   ],
+   "icon": "milk",
+   "kw": "milkshake jordbær strawberry shake",
+   "notes": "Five Guys shakes = vanilla shake base + mix-in + whipped cream on top (fiveguys.dk milkshake menu); one listed serving of each."
+  },
+  {
+   "id": "fiveguys-shake-banana",
+   "brand": "Five Guys",
+   "section": "sweet",
+   "en": "Five Guys Milkshake, banana (with whipped cream)",
+   "da": "Five Guys Milkshake, banan (med flødeskum)",
+   "portion_en": "1 milkshake",
+   "portion_da": "1 milkshake",
+   "weight": 507,
+   "n": {
+    "kcal": 934,
+    "protein": 10.2,
+    "carbs": 118.8,
+    "sugar": 115.6,
+    "fat": 45.3,
+    "satFat": 30.4,
+    "fibre": 0.9,
+    "salt": 0.42
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.fiveguys.com/-/media/public-site/files/allergen-ingredients-and-nutrition-info/combined-guide/Denmark-DK.pdf",
+    "https://www.fiveguys.dk/oplysninger-om-ernaering-og-allergi/",
+    "https://www.fiveguys.dk/menu/milkshakemenu-haandlavede-milkshakes-med-fyld/"
+   ],
+   "evidence": "Five Guys \"Denmark-DK.pdf\" (Allergen guide + \"Vejledning i ingredienser til brug i Danmark\" + nutrition table \"TIL BRUG I DANMARK\", code \"Denmark-FGI-FOH12-Nutritional information-DE-V150626\"), linked from fiveguys.dk \"Oplysninger om ernæring og allergi\"; columns \"Typiske værdier pr. portion\" (kJ, kcal, fat, sat fat, carbs, sugars, fibre, protein, salt, g); seen 14 Dec 2026. Sum of rows: \"Five Guys milkshake-base\" + \"Banan\" + \"Flødeskum\".",
+   "like": [
+    [
+     1929,
+     0.65
+    ],
+    [
+     3,
+     0.19
+    ],
+    [
+     1683,
+     0.16
+    ]
+   ],
+   "icon": "milk",
+   "kw": "milkshake banan banana shake",
+   "notes": "Five Guys shakes = vanilla shake base + mix-in + whipped cream on top (fiveguys.dk milkshake menu); one listed serving of each."
+  },
+  {
+   "id": "fiveguys-shake-oreo",
+   "brand": "Five Guys",
+   "section": "sweet",
+   "en": "Five Guys Milkshake, Oreo (with whipped cream)",
+   "da": "Five Guys Milkshake, Oreo (med flødeskum)",
+   "portion_en": "1 milkshake",
+   "portion_da": "1 milkshake",
+   "weight": 452,
+   "n": {
+    "kcal": 894,
+    "protein": 10.9,
+    "carbs": 98.6,
+    "sugar": 89.9,
+    "fat": 50.0,
+    "satFat": 31.5,
+    "fibre": 1.1,
+    "salt": 0.61
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.fiveguys.com/-/media/public-site/files/allergen-ingredients-and-nutrition-info/combined-guide/Denmark-DK.pdf",
+    "https://www.fiveguys.dk/oplysninger-om-ernaering-og-allergi/",
+    "https://www.fiveguys.dk/menu/milkshakemenu-haandlavede-milkshakes-med-fyld/"
+   ],
+   "evidence": "Five Guys \"Denmark-DK.pdf\" (Allergen guide + \"Vejledning i ingredienser til brug i Danmark\" + nutrition table \"TIL BRUG I DANMARK\", code \"Denmark-FGI-FOH12-Nutritional information-DE-V150626\"), linked from fiveguys.dk \"Oplysninger om ernæring og allergi\"; columns \"Typiske værdier pr. portion\" (kJ, kcal, fat, sat fat, carbs, sugars, fibre, protein, salt, g); seen 14 Dec 2026. Sum of rows: \"Five Guys milkshake-base\" + \"Oreo -cookiestykker\" + \"Flødeskum\".",
+   "like": [
+    [
+     1929,
+     0.68
+    ],
+    [
+     1683,
+     0.17
+    ],
+    [
+     1587,
+     0.15
+    ]
+   ],
+   "icon": "milk",
+   "kw": "milkshake oreo kiks cookie shake",
+   "notes": "Five Guys shakes = vanilla shake base + mix-in + whipped cream on top (fiveguys.dk milkshake menu); one listed serving of each. Oreo row fixed: the guide prints protein 11.4 g per 25 g (45.6 g/100 g), Atwater 627 vs 472 kcal/100 g; a decimal slip, 1.14 g used."
+  },
+  {
+   "id": "fiveguys-shake-peanut-butter",
+   "brand": "Five Guys",
+   "section": "sweet",
+   "en": "Five Guys Milkshake, peanut butter (with whipped cream)",
+   "da": "Five Guys Milkshake, jordnøddesmør (med flødeskum)",
+   "portion_en": "1 milkshake",
+   "portion_da": "1 milkshake",
+   "weight": 483,
+   "n": {
+    "kcal": 1104,
+    "protein": 22.1,
+    "carbs": 90.2,
+    "sugar": 85.2,
+    "fat": 73.2,
+    "satFat": 34.5,
+    "fibre": 4.6,
+    "salt": 1.32
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.fiveguys.com/-/media/public-site/files/allergen-ingredients-and-nutrition-info/combined-guide/Denmark-DK.pdf",
+    "https://www.fiveguys.dk/oplysninger-om-ernaering-og-allergi/",
+    "https://www.fiveguys.dk/menu/milkshakemenu-haandlavede-milkshakes-med-fyld/"
+   ],
+   "evidence": "Five Guys \"Denmark-DK.pdf\" (Allergen guide + \"Vejledning i ingredienser til brug i Danmark\" + nutrition table \"TIL BRUG I DANMARK\", code \"Denmark-FGI-FOH12-Nutritional information-DE-V150626\"), linked from fiveguys.dk \"Oplysninger om ernæring og allergi\"; columns \"Typiske værdier pr. portion\" (kJ, kcal, fat, sat fat, carbs, sugars, fibre, protein, salt, g); seen 14 Dec 2026. Sum of rows: \"Five Guys milkshake-base\" + \"Peanutbutter\" + \"Flødeskum\".",
+   "like": [
+    [
+     1929,
+     0.54
+    ],
+    [
+     1162,
+     0.32
+    ],
+    [
+     1683,
+     0.14
+    ]
+   ],
+   "icon": "milk",
+   "kw": "milkshake jordnøddesmør peanut butter peanutbutter shake",
+   "notes": "Five Guys shakes = vanilla shake base + mix-in + whipped cream on top (fiveguys.dk milkshake menu); one listed serving of each."
+  },
+  {
+   "id": "fiveguys-shake-salted-caramel",
+   "brand": "Five Guys",
+   "section": "sweet",
+   "en": "Five Guys Milkshake, salted caramel (with whipped cream)",
+   "da": "Five Guys Milkshake, saltet karamel (med flødeskum)",
+   "portion_en": "1 milkshake",
+   "portion_da": "1 milkshake",
+   "weight": 494,
+   "n": {
+    "kcal": 989,
+    "protein": 9.8,
+    "carbs": 131.4,
+    "sugar": 118.8,
+    "fat": 46.6,
+    "satFat": 31.0,
+    "fibre": 0.4,
+    "salt": 1.42
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.fiveguys.com/-/media/public-site/files/allergen-ingredients-and-nutrition-info/combined-guide/Denmark-DK.pdf",
+    "https://www.fiveguys.dk/oplysninger-om-ernaering-og-allergi/",
+    "https://www.fiveguys.dk/menu/milkshakemenu-haandlavede-milkshakes-med-fyld/"
+   ],
+   "evidence": "Five Guys \"Denmark-DK.pdf\" (Allergen guide + \"Vejledning i ingredienser til brug i Danmark\" + nutrition table \"TIL BRUG I DANMARK\", code \"Denmark-FGI-FOH12-Nutritional information-DE-V150626\"), linked from fiveguys.dk \"Oplysninger om ernæring og allergi\"; columns \"Typiske værdier pr. portion\" (kJ, kcal, fat, sat fat, carbs, sugars, fibre, protein, salt, g); seen 14 Dec 2026. Sum of rows: \"Five Guys milkshake-base\" + \"Salt karamel\" + \"Flødeskum\".",
+   "like": [
+    [
+     1929,
+     0.61
+    ],
+    [
+     1008,
+     0.24
+    ],
+    [
+     1683,
+     0.15
+    ]
+   ],
+   "icon": "milk",
+   "kw": "milkshake saltet karamel salted caramel shake",
+   "notes": "Five Guys shakes = vanilla shake base + mix-in + whipped cream on top (fiveguys.dk milkshake menu); one listed serving of each."
+  },
+  {
+   "id": "fiveguys-blt",
+   "brand": "Five Guys",
+   "section": "sandwich",
+   "en": "Five Guys BLT sandwich",
+   "da": "Five Guys BLT",
+   "portion_en": "1 sandwich",
+   "portion_da": "1 sandwich",
+   "weight": 200,
+   "n": {
+    "kcal": 652,
+    "protein": 22.0,
+    "carbs": 45.0,
+    "sugar": 8.8,
+    "fat": 41.0,
+    "satFat": 9.9,
+    "fibre": 3.6,
+    "salt": 2.67
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.fiveguys.com/-/media/public-site/files/allergen-ingredients-and-nutrition-info/combined-guide/Denmark-DK.pdf",
+    "https://www.fiveguys.dk/oplysninger-om-ernaering-og-allergi/",
+    "https://www.fiveguys.dk/menu/menu-med-klassiske-sandwicher-fra-blt-veggie-sandwich-og-meget-mere/"
+   ],
+   "evidence": "Five Guys \"Denmark-DK.pdf\" (Allergen guide + \"Vejledning i ingredienser til brug i Danmark\" + nutrition table \"TIL BRUG I DANMARK\", code \"Denmark-FGI-FOH12-Nutritional information-DE-V150626\"), linked from fiveguys.dk \"Oplysninger om ernæring og allergi\"; columns \"Typiske værdier pr. portion\" (kJ, kcal, fat, sat fat, carbs, sugars, fibre, protein, salt, g); seen 14 Dec 2026. Row: \"BLT\".",
+   "like": [
+    [
+     1137,
+     0.45
+    ],
+    [
+     838,
+     0.3
+    ],
+    [
+     1964,
+     0.25
+    ]
+   ],
+   "icon": "sandwich",
+   "kw": "blt bacon lettuce tomato sandwich",
+   "notes": "Apple-wood smoked bacon, tomato slices, mayonnaise and lettuce on a toasted sesame bun (fiveguys.dk sandwich menu). Weight = kcal per portion / kcal per 100 g (the guide gives both columns but no grams for the sandwiches)."
+  },
+  {
+   "id": "fiveguys-grilled-cheese",
+   "brand": "Five Guys",
+   "section": "sandwich",
+   "en": "Five Guys Grilled cheese sandwich",
+   "da": "Five Guys Grillet ost",
+   "portion_en": "1 sandwich",
+   "portion_da": "1 sandwich",
+   "weight": 118,
+   "n": {
+    "kcal": 434,
+    "protein": 12.0,
+    "carbs": 42.0,
+    "sugar": 7.3,
+    "fat": 24.0,
+    "satFat": 7.6,
+    "fibre": 2.2,
+    "salt": 2.2
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.fiveguys.com/-/media/public-site/files/allergen-ingredients-and-nutrition-info/combined-guide/Denmark-DK.pdf",
+    "https://www.fiveguys.dk/oplysninger-om-ernaering-og-allergi/",
+    "https://www.fiveguys.dk/menu/menu-med-klassiske-sandwicher-fra-blt-veggie-sandwich-og-meget-mere/"
+   ],
+   "evidence": "Five Guys \"Denmark-DK.pdf\" (Allergen guide + \"Vejledning i ingredienser til brug i Danmark\" + nutrition table \"TIL BRUG I DANMARK\", code \"Denmark-FGI-FOH12-Nutritional information-DE-V150626\"), linked from fiveguys.dk \"Oplysninger om ernæring og allergi\"; columns \"Typiske værdier pr. portion\" (kJ, kcal, fat, sat fat, carbs, sugars, fibre, protein, salt, g); seen 14 Dec 2026. Row: \"Grillet ost\".",
+   "like": [
+    [
+     838,
+     0.5
+    ],
+    [
+     98,
+     0.4
+    ],
+    [
+     1964,
+     0.1
+    ]
+   ],
+   "icon": "toast",
+   "kw": "grilled cheese grillet ost sandwich toast",
+   "notes": "American-style cheese slices melted on an open sesame bun and grilled (fiveguys.dk sandwich menu); plain, toppings extra. Weight = kcal per portion / kcal per 100 g (the guide gives both columns but no grams for the sandwiches)."
+  },
+  {
+   "id": "fiveguys-veggie-sandwich",
+   "brand": "Five Guys",
+   "section": "sandwich",
+   "en": "Five Guys Veggie sandwich",
+   "da": "Five Guys Grøntsagssandwich",
+   "portion_en": "1 sandwich",
+   "portion_da": "1 sandwich",
+   "weight": 256,
+   "n": {
+    "kcal": 330,
+    "protein": 10.0,
+    "carbs": 52.0,
+    "sugar": 13.0,
+    "fat": 7.4,
+    "satFat": 2.4,
+    "fibre": 5.4,
+    "salt": 1.2
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.fiveguys.com/-/media/public-site/files/allergen-ingredients-and-nutrition-info/combined-guide/Denmark-DK.pdf",
+    "https://www.fiveguys.dk/oplysninger-om-ernaering-og-allergi/",
+    "https://www.fiveguys.dk/menu/menu-med-klassiske-sandwicher-fra-blt-veggie-sandwich-og-meget-mere/"
+   ],
+   "evidence": "Five Guys \"Denmark-DK.pdf\" (Allergen guide + \"Vejledning i ingredienser til brug i Danmark\" + nutrition table \"TIL BRUG I DANMARK\", code \"Denmark-FGI-FOH12-Nutritional information-DE-V150626\"), linked from fiveguys.dk \"Oplysninger om ernæring og allergi\"; columns \"Typiske værdier pr. portion\" (kJ, kcal, fat, sat fat, carbs, sugars, fibre, protein, salt, g); seen 14 Dec 2026. Row: \"Grøn sandwich\".",
+   "like": [
+    [
+     838,
+     0.8
+    ],
+    [
+     961,
+     0.05
+    ],
+    [
+     716,
+     0.15
+    ]
+   ],
+   "icon": "sandwich",
+   "kw": "veggie sandwich grøntsagssandwich grøn sandwich vegetar",
+   "notes": "Grilled onions, mushrooms and green pepper with lettuce and tomatoes on a sesame bun (guide row \"Grøn sandwich\"). Weight = kcal per portion / kcal per 100 g (the guide gives both columns but no grams for the sandwiches)."
+  },
+  {
+   "id": "fiveguys-cheese-veggie-sandwich",
+   "brand": "Five Guys",
+   "section": "sandwich",
+   "en": "Five Guys Cheese veggie sandwich",
+   "da": "Five Guys Sandwich med ost og grøntsager",
+   "portion_en": "1 sandwich",
+   "portion_da": "1 sandwich",
+   "weight": 293,
+   "n": {
+    "kcal": 428,
+    "protein": 14.0,
+    "carbs": 57.0,
+    "sugar": 15.0,
+    "fat": 14.0,
+    "satFat": 5.9,
+    "fibre": 5.9,
+    "salt": 2.5
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.fiveguys.com/-/media/public-site/files/allergen-ingredients-and-nutrition-info/combined-guide/Denmark-DK.pdf",
+    "https://www.fiveguys.dk/oplysninger-om-ernaering-og-allergi/",
+    "https://www.fiveguys.dk/menu/menu-med-klassiske-sandwicher-fra-blt-veggie-sandwich-og-meget-mere/"
+   ],
+   "evidence": "Five Guys \"Denmark-DK.pdf\" (Allergen guide + \"Vejledning i ingredienser til brug i Danmark\" + nutrition table \"TIL BRUG I DANMARK\", code \"Denmark-FGI-FOH12-Nutritional information-DE-V150626\"), linked from fiveguys.dk \"Oplysninger om ernæring og allergi\"; columns \"Typiske værdier pr. portion\" (kJ, kcal, fat, sat fat, carbs, sugars, fibre, protein, salt, g); seen 14 Dec 2026. Row: \"Grøn sandwich med ost\".",
+   "like": [
+    [
+     838,
+     0.65
+    ],
+    [
+     98,
+     0.25
+    ],
+    [
+     716,
+     0.1
+    ]
+   ],
+   "icon": "sandwich",
+   "kw": "cheese veggie sandwich ost grøntsager vegetar",
+   "notes": "Veggie sandwich + American-style cheese (guide row \"Grøn sandwich med ost\"). Weight = kcal per portion / kcal per 100 g (the guide gives both columns but no grams for the sandwiches)."
+  },
+  {
+   "id": "fiveguys-toppings-all-the-way",
+   "brand": "Five Guys",
+   "section": "sides",
+   "en": "Five Guys toppings \"All the Way\" (8 toppings)",
+   "da": "Five Guys fyld \"All the Way\" (8 slags fyld)",
+   "portion_en": "1 serving",
+   "portion_da": "1 portion",
+   "weight": 173,
+   "n": {
+    "kcal": 164,
+    "protein": 2.0,
+    "carbs": 9.0,
+    "sugar": 7.2,
+    "fat": 12.8,
+    "satFat": 2.0,
+    "fibre": 2.3,
+    "salt": 1.29
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.fiveguys.com/-/media/public-site/files/allergen-ingredients-and-nutrition-info/combined-guide/Denmark-DK.pdf",
+    "https://www.fiveguys.dk/oplysninger-om-ernaering-og-allergi/",
+    "https://www.fiveguys.dk/menu/burgermenu-hamburgere-cheeseburgere-og-meget-mere/"
+   ],
+   "evidence": "Five Guys \"Denmark-DK.pdf\" (Allergen guide + \"Vejledning i ingredienser til brug i Danmark\" + nutrition table \"TIL BRUG I DANMARK\", code \"Denmark-FGI-FOH12-Nutritional information-DE-V150626\"), linked from fiveguys.dk \"Oplysninger om ernæring og allergi\"; columns \"Typiske værdier pr. portion\" (kJ, kcal, fat, sat fat, carbs, sugars, fibre, protein, salt, g); seen 14 Dec 2026. Sum of rows: \"Grillede løg\" + \"Grillede svampe\" + \"Salat\" + \"Pickles\" + \"Tomater\" + \"Tomatketchup\" + \"Sennep\" + \"Mayonnaise\".",
+   "like": [
+    [
+     1964,
+     0.82
+    ],
+    [
+     1262,
+     0.1
+    ],
+    [
+     716,
+     0.08
+    ]
+   ],
+   "icon": "salad",
+   "kw": "all the way toppings fyld grillede løg svampe salat pickles tomat ketchup sennep mayonnaise",
+   "notes": "\"All the Way\" = grilled onions, grilled mushrooms, lettuce, pickles, tomatoes, ketchup, mustard and mayonnaise (fiveguys.dk burger menu, \"Populære valg\"); one listed serving of each. Add it to a plain burger, hot dog or sandwich."
+  },
+  {
+   "id": "fiveguys-mayonnaise",
+   "brand": "Five Guys",
+   "section": "sides",
+   "en": "Five Guys mayonnaise (topping)",
+   "da": "Five Guys mayonnaise (fyld)",
+   "portion_en": "1 serving (15 g)",
+   "portion_da": "1 portion (15 g)",
+   "weight": 15,
+   "n": {
+    "kcal": 113,
+    "protein": 0.2,
+    "carbs": 0.3,
+    "sugar": 0.3,
+    "fat": 12.3,
+    "satFat": 2.0,
+    "fibre": 0.0,
+    "salt": 0.2
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.fiveguys.com/-/media/public-site/files/allergen-ingredients-and-nutrition-info/combined-guide/Denmark-DK.pdf",
+    "https://www.fiveguys.dk/oplysninger-om-ernaering-og-allergi/"
+   ],
+   "evidence": "Five Guys \"Denmark-DK.pdf\" (Allergen guide + \"Vejledning i ingredienser til brug i Danmark\" + nutrition table \"TIL BRUG I DANMARK\", code \"Denmark-FGI-FOH12-Nutritional information-DE-V150626\"), linked from fiveguys.dk \"Oplysninger om ernæring og allergi\"; columns \"Typiske værdier pr. portion\" (kJ, kcal, fat, sat fat, carbs, sugars, fibre, protein, salt, g); seen 14 Dec 2026. Row: \"Mayonnaise\".",
+   "like": [
+    [
+     1964,
+     1
+    ]
+   ],
+   "icon": "mayo",
+   "kw": "mayonnaise mayo topping fyld",
+   "notes": "One topping serving as listed."
+  },
+  {
+   "id": "fiveguys-ketchup",
+   "brand": "Five Guys",
+   "section": "sides",
+   "en": "Five Guys ketchup (topping)",
+   "da": "Five Guys ketchup (fyld)",
+   "portion_en": "1 serving (14 g)",
+   "portion_da": "1 portion (14 g)",
+   "weight": 14,
+   "n": {
+    "kcal": 14,
+    "protein": 0.2,
+    "carbs": 3.2,
+    "sugar": 3.2,
+    "fat": 0.0,
+    "satFat": 0.0,
+    "fibre": 0.0,
+    "salt": 0.25
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.fiveguys.com/-/media/public-site/files/allergen-ingredients-and-nutrition-info/combined-guide/Denmark-DK.pdf",
+    "https://www.fiveguys.dk/oplysninger-om-ernaering-og-allergi/"
+   ],
+   "evidence": "Five Guys \"Denmark-DK.pdf\" (Allergen guide + \"Vejledning i ingredienser til brug i Danmark\" + nutrition table \"TIL BRUG I DANMARK\", code \"Denmark-FGI-FOH12-Nutritional information-DE-V150626\"), linked from fiveguys.dk \"Oplysninger om ernæring og allergi\"; columns \"Typiske værdier pr. portion\" (kJ, kcal, fat, sat fat, carbs, sugars, fibre, protein, salt, g); seen 14 Dec 2026. Row: \"Tomatketchup\".",
+   "like": [
+    [
+     1262,
+     1
+    ]
+   ],
+   "icon": "ketchup",
+   "kw": "ketchup tomatketchup topping fyld",
+   "notes": "One topping serving as listed."
+  },
+  {
+   "id": "fiveguys-bbq-sauce",
+   "brand": "Five Guys",
+   "section": "sides",
+   "en": "Five Guys BBQ sauce (topping)",
+   "da": "Five Guys BBQ-sauce (fyld)",
+   "portion_en": "1 serving (15 g)",
+   "portion_da": "1 portion (15 g)",
+   "weight": 15,
+   "n": {
+    "kcal": 19,
+    "protein": 0.2,
+    "carbs": 4.3,
+    "sugar": 4.1,
+    "fat": 0.0,
+    "satFat": 0.0,
+    "fibre": 0.2,
+    "salt": 0.36
+   },
+   "how": "dk",
+   "country": "Denmark",
+   "sources": [
+    "https://www.fiveguys.com/-/media/public-site/files/allergen-ingredients-and-nutrition-info/combined-guide/Denmark-DK.pdf",
+    "https://www.fiveguys.dk/oplysninger-om-ernaering-og-allergi/"
+   ],
+   "evidence": "Five Guys \"Denmark-DK.pdf\" (Allergen guide + \"Vejledning i ingredienser til brug i Danmark\" + nutrition table \"TIL BRUG I DANMARK\", code \"Denmark-FGI-FOH12-Nutritional information-DE-V150626\"), linked from fiveguys.dk \"Oplysninger om ernæring og allergi\"; columns \"Typiske værdier pr. portion\" (kJ, kcal, fat, sat fat, carbs, sugars, fibre, protein, salt, g); seen 14 Dec 2026. Row: \"BBQ-sauce\".",
+   "like": [
+    [
+     459,
+     1
+    ]
+   ],
+   "icon": "ketchup",
+   "kw": "bbq barbecue sauce topping fyld",
+   "notes": "One topping serving as listed."
+  }
+ ]
+}
