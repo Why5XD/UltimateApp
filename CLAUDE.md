@@ -450,6 +450,14 @@ phone's data is tied to the web address and database name, so never rename those
   yazdi, nan-e keshmeshi, nan-e gerdooee, ash-e mast (less sure). Rejected: naz khatoon (sources disagree on what it is),
   halim bademjan (no oil amount), ash-e doogh (pages gone/blocked). STILL TO DO Persian: pashmak, lavashak, sweet ajil, halim
   bademjan, kaleh pacheh, keshmesh polo, shishlik, kabab bakhtiari, ash-e doogh, naz khatoon (pick one recipe type).
+- **Scanner flashlight, 0.22.1 (owner: "the flash does not work ... it gives an error when I try and turn it on"):** js/scan.js
+  `setTorch(track, want, log)` tries 3 ways (`applyConstraints({advanced:[{torch}]})`, plain `{torch}`, ImageCapture nudge + advanced);
+  when the opened camera has no light or all 3 fail, a tap tries the phone's OTHER back cameras one by one (phones with 2-4 back
+  lenses: the light belongs to the main lens; only one camera open at a time), keeps the one whose light works and remembers it
+  in localStorage `lifestyle.scanCam` (next scan opens it first; a failing saved id is dropped). Switching off that fails
+  restarts the camera (a closed camera's light is always off). When nothing works: toast + a box "What the phone said" (app/
+  Chrome version, camera labels, every error) for a screenshot. Can't be checked on a real phone from here: test t55torch fakes
+  2 cameras (`--use-fake-device-for-media-stream=device-count=2`) + refused calls (lens / plain / none / off, en/da/fa).
 - **Bug hunt 0.19.0 (2 hunters):** a tap inside a sheet in its first 350 ms is ignored (capture handler on the sheet wrap:
   the 2nd tap of a double tap logged Recent foods / copied yesterday / switched tool options); own recipes keep `recipe` in
   customFoodRow (½ recipe chips); Vitamins & minerals amounts `.num` (Persian order); food + shop search read Persian digits
@@ -636,7 +644,7 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.22.0)
+## The app (version 0.22.1)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.
