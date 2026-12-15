@@ -3,22 +3,26 @@
 import { db, today, addDays, parseIso, niceDate, settings, sumNutrients, workoutVolume } from './core.js';
 import { nextRoutine, ofRoutine } from './view-train.js';
 import { dayBonus } from './activity.js';
-import { activeHabits, habitDay, habitName } from './habits.js';
+import { activeHabits, habitDay, habitName, isCount } from './habits.js';
 import { t, tn, locale } from './i18n.js';
 
 export const native = typeof window !== 'undefined' && window.LifeStyleNative ? window.LifeStyleNative : null;
 // Newest Android app version (android/version.properties versionCode). 2 = camera for the barcode scanner,
 // 3 = water & supplements widget, 4 = widget fixes (taps confirmed one by one, midnight refresh),
 // 5 = widget sizes (1x1 calories / weight, 2x2 water, 1x4 quick buttons) + 1x1 Food widget, 6 = weight widget "since last",
-// 7 = automatic weekly backup (saveAutoBackup).
-export const NATIVE_LATEST = 8; // 8 = widgets in the app's language (snapshot L + locale)
+// 7 = automatic weekly backup (saveAutoBackup), 8 = widgets in the app's language (snapshot L + locale).
+export const NATIVE_LATEST = 9; // 9 = app 1.8 (0.26.0): fibre on the Macros widget, tea + coffee on the Water & supplements widget
 export const nativeVersion = () => { try { return native && native.version ? native.version() : 0; } catch { return 0; } };
 // Opens in the phone's browser even from app version 1 (which can't download files itself).
 export const APK_URL = 'https://github.com/Why5XD/UltimateApp/raw/main/download/LifeStyle.apk';
 
 // The numbers the widgets show (read by android/src/.../Widgets.java — keep the field names in sync).
 // Every fixed text the Android widgets show (Widgets.java tr("...")); translated in data/i18n like the app's own texts.
-const WIDGET_TEXTS = ["Calories left", "open the app", "left", "kcal left", "over", "kcal over", "Macros today", "Protein", "Carbs", "Fat", "{cur} / {goal} g", "{eaten} of {goal} kcal", "Open the app once to start", "Workout", "Food", "Weigh in", "Last meal", "Start", "No routine yet", "Make one in the app and it shows up here", "Open Train", "Tap to weigh in", "4 weeks", "since last", "today ✓", "Weighed today", "Calories · avg {n}", "Calories / day", "Last 7 days", "Training", "{n} workout", "{n} workouts", "{kg} kg lifted", "Done", "Tap", "All done today ✨", "Water & supplements", "Tap to set up water & supplements", "Switch on water, creatine or vitamins in the app (Settings → Water & supplements)"];
+const WIDGET_TEXTS = ["Calories left", "open the app", "left", "kcal left", "over", "kcal over", "Macros today", "Protein", "Carbs", "Fat", "{cur} / {goal} g", "{eaten} of {goal} kcal", "Open the app once to start", "Workout", "Food", "Weigh in", "Last meal", "Start", "No routine yet", "Make one in the app and it shows up here", "Open Train", "Tap to weigh in", "4 weeks", "since last", "today ✓", "Weighed today", "Calories · avg {n}", "Calories / day", "Last 7 days", "Training", "{n} workout", "{n} workouts", "{kg} kg lifted", "Done", "Tap", "All done today ✨", "Water & supplements", "Tap to set up water & supplements", "Switch on water, creatine or vitamins in the app (Settings → Water & supplements)",
+  // app 1.8 (0.26.0); the older empty-widget text above stays for app 1.7
+  "Fibre", "Switch on water, creatine, vitamins, tea or coffee in the app (Settings → Water & supplements)"];
+// the items the Water & supplements widget can show, in its order (app 1.7 and older know only the first three and skip the rest)
+const WIDGET_HABITS = ['water', 'creatine', 'vitamins', 'tea', 'coffee'];
 export async function widgetSnapshot() {
   const td = today();
   const tot = sumNutrients(await db.by('foodLog', 'date', td));
@@ -55,10 +59,12 @@ export async function widgetSnapshot() {
   const finished = week.filter(d => d.date < td && d.kcal > 0);
   const weekW = done.filter(w => w.date >= days[0] && w.date <= td);
 
-  // water & supplements widget: only water, creatine and vitamins (when switched on); taps are logged by the widget itself
+  // water & supplements widget: water, creatine, vitamins, tea and coffee (when switched on); taps are logged by the widget
+  // itself. mode (app 1.8+): 'count' = +1 a tap, past the goal (water, cups of tea / coffee); 'tick' = ticked off like creatine
   const hc = await habitDay(td);
-  const habits = activeHabits().filter(x => ['water', 'creatine', 'vitamins'].includes(x.id))
-    .map(x => ({ id: x.id, name: habitName(x), n: hc[x.id] || 0, goal: x.goal, ml: x.ml || 0 }));
+  const habits = activeHabits().filter(x => WIDGET_HABITS.includes(x.id))
+    .sort((a, b) => WIDGET_HABITS.indexOf(a.id) - WIDGET_HABITS.indexOf(b.id))
+    .map(x => ({ id: x.id, name: habitName(x), n: hc[x.id] || 0, goal: x.goal, ml: x.ml || 0, mode: isCount(x) ? 'count' : 'tick' }));
 
   return {
     date: td,
@@ -66,7 +72,8 @@ export async function widgetSnapshot() {
     locale: locale(), L: Object.fromEntries(WIDGET_TEXTS.map(k => [k, t(k)])),
     habits,
     kcal: { eaten: r(tot.kcal), goal: settings.kcal + (await dayBonus(td)).bonus }, // + half of what activities burned
-    macros: { p: [r(tot.protein), settings.protein], c: [r(tot.carbs), settings.carbs], f: [r(tot.fat), settings.fat] },
+    // fb = fibre (app 1.8+: 4th row on the Macros widget; older apps ignore it)
+    macros: { p: [r(tot.protein), settings.protein], c: [r(tot.carbs), settings.carbs], f: [r(tot.fat), settings.fat], fb: [r(tot.fibre), settings.fibre || 30] },
     weight: last ? { kg: last.kg, change, changeLast, today: last.date === td, spark: (recent.length > 1 ? recent : weights.slice(-12)).map(w => w.kg) } : null,
     next: nextOut,
     week: {

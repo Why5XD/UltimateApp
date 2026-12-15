@@ -13,6 +13,7 @@
     <color name="w_p">#FF7A59</color>
     <color name="w_c">#5B5BF0</color>
     <color name="w_f">#F5B83D</color>
+    <color name="w_fb">#2FA36B</color>
     <color name="w_btn">#16181D</color>
     <color name="w_btn_ink">#FFFFFF</color>
 </resources>

@@ -577,8 +577,12 @@ export async function syncWidgetTaps() {
     if (!okDate(date) || !counts || typeof counts !== 'object') continue;
     for (const [id, d] of Object.entries(counts)) {
       if (!Number.isInteger(d) || !d) continue;
-      await bump(date, id, d);
+      // the same queue as a tap in the app (also tea / coffee, app 1.8). Confirmed to the widget as soon as the count is
+      // saved; only then a café-drink coffee logs its cups to Food (that can wait for the food list to load), so a widget
+      // update sent meanwhile never shows the tap twice
+      const hb = allHabits().find(x => x.id === id), r = await change(date, id, n => n + d);
       if (twoStep) { try { native.ackHabitTaps(date, id, d); } catch { /* older app */ } }
+      if (hb) await syncDrink(date, hb, r.before, r.after);
       any = true;
     }
   }

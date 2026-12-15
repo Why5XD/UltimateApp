@@ -1,7 +1,7 @@
 """Cute 16x16 pixel art for the water & supplements tracker (owner, 0.10.0): a water glass that fills up glass by
 glass, a creatine tub, a vitamin bottle and icons for your own items. Writes data/habit-icons.json (same row/palette
 format as sport-icons.json; the glass has "fill" = the character of the pixels that fill with water) and the PNGs the
-Android widget shows (android/res/drawable-nodpi/h_*.png). Run: python3 build.py"""
+Android widget shows (android/res/drawable-nodpi/h_*.png; tea + coffee since app 1.8). Run: python3 build.py"""
 import json, os
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..', '..')
@@ -249,7 +249,8 @@ def render(name, frac=1.0, grey=False):
 drw = os.path.join(ROOT, 'android', 'res', 'drawable-nodpi')
 big = lambda im: im.resize((192, 192), Image.NEAREST)  # sharp after the launcher scales it
 for i in range(9): big(render('glass', i / 8)).save(os.path.join(drw, f'h_glass_{i}.png'))
-for n in ('creatine', 'vitamins'):
+# tea + coffee (app 1.8, 0.26.0): the widget shows them too; grey = no cup yet / not ticked off yet
+for n in ('creatine', 'vitamins', 'tea', 'coffee'):
     big(render(n)).save(os.path.join(drw, f'h_{n}_on.png')); big(render(n, grey=True)).save(os.path.join(drw, f'h_{n}_off.png'))
 # the 1x1 "Food" widget (0.10.2): the app's own pixel apple from data/food-icons.json
 _fi = json.load(open(os.path.join(ROOT, 'data', 'food-icons.json')))['icons']['apple']

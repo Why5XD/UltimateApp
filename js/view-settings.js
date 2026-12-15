@@ -82,7 +82,9 @@ export async function settingsView(root) {
     card(t('About'), null,
       h('p', { class: 'muted small' }, t('LifeStyle version {v}', { v: APP_VERSION }) + (native ? ' · ' + t('Android app') : '')),
       native ? null : h('a', { class: 'link', href: 'download/LifeStyle.apk', download: 'LifeStyle.apk' }, t('Get the Android app (home-screen widgets) ›')),
-      native && nativeVersion() < NATIVE_LATEST ? h('p', { class: 'note' }, (nativeVersion() < 7 ? t('A new version of the Android app is ready (automatic weekly backup). Tap below, let it download, open the file and tap Update. Your data stays.') : t('A new version of the Android app is ready (widgets in your language). Tap below, let it download, open the file and tap Update. Your data stays.'))) : null,
+      native && nativeVersion() < NATIVE_LATEST ? h('p', { class: 'note' }, (nativeVersion() < 7 ? t('A new version of the Android app is ready (automatic weekly backup). Tap below, let it download, open the file and tap Update. Your data stays.')
+        : nativeVersion() < 8 ? t('A new version of the Android app is ready (widgets in your language). Tap below, let it download, open the file and tap Update. Your data stays.')
+        : t('A new version of the Android app is ready (fibre, tea and coffee on the widgets). Tap below, let it download, open the file and tap Update. Your data stays.'))) : null,
       native && nativeVersion() < NATIVE_LATEST ? h('a', { class: 'btn primary block', href: APK_URL }, t('Update the Android app')) : null,
       h('button', { class: 'link', onclick: checkUpdate }, t('Check for update ›')),
       h('button', { class: 'link', onclick: credits }, t('Credits & data sources ›'))));
