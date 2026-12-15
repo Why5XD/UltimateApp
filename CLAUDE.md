@@ -174,6 +174,10 @@ phone's data is tied to the web address and database name, so never rename those
     remembered in kv `programWords` {normName(written): exId} (in backups, max 500) and win at the next import.
     Scratchpad scorers (`prog/match/run.mjs`, `hold.mjs`, `prog/parse/score.mjs`) are NOT kept between sessions.
   - Tests t57prog (offline import, change, remember, replace, plan → workout, swap, 320 px), t58aiprog (fake API), t59versions.
+  Persian batch 12 (same release, `persian-research-12.json`, `persian-micros-H.json`, 142 dishes): kuku-ye gol-kalam, shishlik
+  (finally a source that opens), ghotab, ash-e mash, balal, sharbat-e beh limoo (less sure: syrup per glass). Rejected: sir torshi
+  (labels 5-160 kcal), halim bademjan (no oil amount), khoresh kangar, ash-e shalgham, pirashki, samanu (no usable recipe).
+  STILL TO DO: pashmak, lavashak, sweet ajil, halim bademjan, kaleh pacheh, keshmesh polo, kabab bakhtiari, ash-e doogh.
 - **Faster food logging, 0.13.0 (`js/meals.js`):** empty meal card → "⧉ Copy yesterday's lunch (2 foods · 325 kcal)"
   (one tap, Undo); meal with 2+ foods → "★ Save as my meal" (kv `savedMeals` [{id,name,items}], in backups); Add food →
   Recent: copy-yesterday row for the chosen meal (redraws when "Add to" changes), "⚡ Quick add calories", "My meals"

@@ -1,0 +1,379 @@
+[
+ {
+  "slug": "kuku-gol-kalam",
+  "en": "Kuku-ye gol-kalam (Persian cauliflower frittata)",
+  "fa_latin": "Kuku-ye gol-kalam",
+  "fa": "کوکو گل‌کلم",
+  "da": "Kuku-ye gol-kalam – persisk æggekage med blomkål",
+  "per100g": {
+   "kcal": 140,
+   "protein": 6.1,
+   "carbs": 5.3,
+   "fat": 10.9,
+   "fibre": 1.5
+  },
+  "portion": {
+   "g": 130,
+   "label_en": "1 wedge (1/6 of the pan)",
+   "label_da": "1 stykke (1/6 af panden)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.sbs.com.au/food/recipes/cauliflower-frittata-herb-salad-kuku-shirazi",
+    "what": "Recipe (SBS Food, \"Cauliflower frittata with herb salad (kuku with shirazi)\"), 4 servings, kuku part only: 2 tbsp olive oil, 1 onion, 600 g cauliflower finely chopped, 1 leek, 6 eggs, 2 tbsp plain flour, 1 tsp baking powder, 1 tsp paprika, 1 tsp cumin, 1/4 tsp turmeric, pinch of chilli; vegetables fried ~15 min, baked 15-20 min in a 20 cm pan (the herb salad served with it is not counted)",
+    "values": "105 kcal, P5.7 C7.5 F6.2 fibre 1.8 per 100 g calculated (993 kcal / ~944 g cooked)"
+   },
+   {
+    "url": "https://www.iranchamber.com/recipes/vegetarian/kookoo_golkalam.php",
+    "what": "Recipe (Iran Chamber Society, \"Kookoo Golkalam\"), 4 servings: 1 small cauliflower boiled and mashed with a fork, 4 large eggs, 1/2 tsp saffron, 1 tsp baking soda, 4 tbsp cooking oil, salt, pepper; fried covered ~10 min a side in a pan",
+    "values": "175 kcal, P6.4 C3.2 F15.5 fibre 1.2 per 100 g calculated (832 kcal / ~475 g cooked)"
+   },
+   {
+    "url": "https://healthy.kaiserpermanente.org/health-wellness/healthy-recipes/cauliflower-kuku",
+    "what": "Comparison only (not averaged): Kaiser Permanente cauliflower kuku with feta, 1 tbsp oil, 4 eggs, 1 medium cauliflower; page nutrition box",
+    "values": "140 kcal, P8 C9 F9 fibre 3 per side-dish serving (1/6 of the pan, weight not given)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): cauliflower raw 169986 (small head = 265 g), onion 170000, leek 169246 (1 leek = 89 g), whole egg 171287 (large egg counted 50 g), olive oil 171413, soybean oil 171411, wheat flour unenriched 169761, baking powder 172804, baking soda 175040, paprika 171329, cumin 170923, turmeric 172231, chili powder 171319, saffron 170934, black pepper 170931",
+    "values": "per-ingredient values used in calc12.py"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (105 and 175 kcal/100 g: 2 tbsp oil and lots of vegetables, baked, vs 4 tbsp oil and fewer vegetables, pan-fried). Atwater 4×6.1+4×5.3+9×10.9+2×1.5 = 147 vs 140 (5 %) OK. Cooked weight assumed: SBS loses ~18 % (vegetables fried 15 min, then baked), Iran Chamber ~12 % (boiled, drained cauliflower, fried covered); all the oil stays in the kuku. The Kaiser Permanente version (140 kcal a side serving) fits our average. The sodium comes from the baking soda and baking powder in the recipes, not from salt. Bread, yogurt and salad on the side are not included. Portion 1 wedge ≈ 130 g (1/6 of a pan, as for kuku loobia sabz).",
+  "note_short": "Eggs and soft cauliflower with turmeric (and often saffron) cooked into a thick egg cake in a pan or the oven. A pan-fried one with more oil is richer than a baked one.",
+  "search_words": [
+   "kuku gol kalam",
+   "kuku-ye gol-kalam",
+   "kookoo golkalam",
+   "kookoo gol kalam",
+   "kuku golkalam",
+   "kuku gol-kalam",
+   "cauliflower kuku",
+   "cauliflower frittata",
+   "cauliflower omelette",
+   "persian frittata",
+   "blomkål",
+   "æggekage",
+   "کوکو گل‌کلم",
+   "کوکو گل کلم",
+   "کوکوی گل‌کلم",
+   "کوکو گلکلم"
+  ]
+ },
+ {
+  "slug": "shishlik",
+  "en": "Shishlik (grilled saffron lamb rib chops, meat only)",
+  "fa_latin": "Shishlik",
+  "fa": "شیشلیک",
+  "da": "Shishlik – grillede lammekoteletter med safran (kun kødet)",
+  "per100g": {
+   "kcal": 336,
+   "protein": 23.4,
+   "carbs": 0.9,
+   "fat": 26.4,
+   "fibre": 0.1
+  },
+  "portion": {
+   "g": 160,
+   "label_en": "1 serving (3-4 chops, meat only)",
+   "label_da": "1 portion (3-4 koteletter, kun kødet)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.thedeliciouscrescent.com/grilled-lamb-chops/",
+    "what": "Recipe (The Delicious Crescent, \"Persian grilled lamb chops\"), 8 servings: 2 lb lamb rib chops marinated 12 h in 1/2 tsp saffron in 2 tbsp hot water, 1 large onion grated, 3 garlic cloves, 1/2 cup yogurt, 2 tbsp lemon juice, 1 tbsp olive oil, 2 tsp zest, pepper (the page says the marinade is thrown away); basted with 2 tbsp olive oil + saffron water + 1/2 tbsp lemon juice while grilling 4-5 min a side",
+    "values": "346 kcal, P21.5 C0.8 F28.0 fibre 0.1 per 100 g calculated (1660 kcal / ~479 g cooked meat). The page's own box says 212 kcal, P23, F12 per 4 oz serving (leaner lamb than USDA rib chops with their fat)"
+   },
+   {
+    "url": "https://www.foodrepublic.com/recipes/grill-scene-persian-saffron-lamb-chops",
+    "what": "Recipe (Food Republic, Steven Raichlen), 4 servings: 12 rib chops marinated 12-24 h in 2 cups whole-milk Greek yogurt, 2 onions, 2 garlic cloves, orange zest, 1/2 cup lemon juice, saffron; drained and grilled ~4 min a side, basted with 8 tbsp salted butter, 3 tbsp lemon juice, garlic and saffron",
+    "values": "326 kcal, P25.3 C1.0 F24.7 fibre 0.1 per 100 g calculated (2448 kcal / ~750 g cooked meat)"
+   },
+   {
+    "url": "https://palatablepastime.com/2013/06/05/persian-grilled-lamb-chops",
+    "what": "Comparison only (not calculated): Palatable Pastime, 2 lb loin chops in an onion-saffron-sumac marinade with 2 tbsp olive oil, excess shaken off before grilling",
+    "values": "not calculated (loin chops, no baste); confirms the drained-marinade method"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): lamb rib, lean and fat, 1/8\" trim, broiled 174378 (1 lb raw with bone yields 222 g cooked meat), Australian lamb rib chop, lean and fat, grilled 174415 (1 chop = 54 g cooked meat), onion 170000, garlic 169230, whole-milk yogurt 171284, whole-milk Greek yogurt 171304, lemon juice 167747, lemon peel 167749, orange peel 169103, olive oil 171413, salted butter 173410, black pepper 170931",
+    "values": "per-ingredient values used in calc12.py"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (346 and 326 kcal/100 g: US lamb with an oil baste vs Australian lamb with a butter baste). Atwater 4×23.4+4×0.9+9×26.4+2×0.1 = 335 vs 336 (0 %) OK. The meat is USDA's cooked lamb rib with its fat (as eaten off the bone; the grill losses are already in USDA's cooked values). Assumed: 10 % of the marinade clings to the meat (it is drained), half of the baste stays on the chops and half drips off. If you cut off the fat edge, the meat is much leaner (USDA lean-only rib, broiled: 235 kcal/100 g) - this is why The Delicious Crescent's own box is lower. Rice, bread and grilled tomato not included. Portion: 3-4 rib chops ≈ 160 g meat (Food Republic: 3 chops a person; USDA 54 g meat a chop).",
+  "note_short": "Lamb rib chops marinated in onion, saffron, yogurt and lemon, then grilled over coals. Rich, because rib chops have a lot of fat; cutting off the fat edge makes it much lighter.",
+  "search_words": [
+   "shishlik",
+   "shishleek",
+   "shishlick",
+   "shashlik",
+   "shashleek",
+   "kabab shishlik",
+   "kebab shishlik",
+   "lamb chops",
+   "lamb rib chops",
+   "saffron lamb chops",
+   "persian lamb chops",
+   "lammekoteletter",
+   "lammekotelet",
+   "شیشلیک",
+   "کباب شیشلیک",
+   "شیشلیک مشهدی",
+   "شیشلیک گوسفندی"
+  ]
+ },
+ {
+  "slug": "ghotab",
+  "en": "Ghotab (fried crescent pastry with walnut filling, from Yazd)",
+  "fa_latin": "Ghotab",
+  "fa": "قطاب",
+  "da": "Ghotab – friturestegte halvmåner med valnøddefyld og flormelis (Yazd)",
+  "per100g": {
+   "kcal": 464,
+   "protein": 7.8,
+   "carbs": 39.3,
+   "fat": 31.9,
+   "fibre": 2.4
+  },
+  "portion": {
+   "g": 50,
+   "label_en": "2 pieces",
+   "label_da": "2 stykker"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.foodnetwork.com/recipes/food-network-kitchen/qottab-18930569",
+    "what": "Recipe (Food Network Kitchen, \"Qottab\"), 24 pieces: dough of 1/2 cup plain yogurt, 1/2 tsp baking powder, 1 stick (113 g) butter, 1 egg yolk, 1 1/2 cups flour; filling of 1 heaping cup walnuts, 2 tbsp powdered sugar, 2 tbsp rosewater, 2 tsp cardamom; deep-fried 3-5 min at 350 °F; tossed in 1/2 cup powdered sugar and 2 tbsp ground pistachios",
+    "values": "467 kcal, P7.7 C35.2 F34.2 fibre 2.5 per 100 g calculated (2880 kcal / ~616 g, ~26 g a piece)"
+   },
+   {
+    "url": "https://cookingcounty.com/?p=6617",
+    "what": "Recipe (Cooking County, \"Ghotab\"), 20 servings: dough of 2 egg yolks, 1/2 cup (120 g) whole-milk yogurt, 7 tbsp (100 g) butter, 1 tsp baking powder, 250-280 g flour; filling of 110 g walnuts, 40 g powdered sugar, cardamom, cinnamon, 1 tbsp rosewater; deep-fried 2-3 min at 170 °C, dusted generously with powdered sugar (counted 30 g)",
+    "values": "462 kcal, P8.0 C43.4 F29.5 fibre 2.4 per 100 g calculated (3177 kcal / ~689 g)"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/0854960000033",
+    "what": "Comparison only: product label (Open Food Facts) \"Ghotab\", Shirin (US), serving 2 pieces = 57 g",
+    "values": "509 kcal, P10.5 C52.6 F31.6 fibre 3.5, sugars 28.1 per 100 g"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): whole-milk yogurt 171284, baking powder 172804, unsalted butter 173430, egg yolk 172184, wheat flour unenriched 169761 (1 cup = 125 g), walnuts 170187, powdered sugar 169656, cardamom 170919, cinnamon 171320, pistachios 170184, canola oil 172336 (frying oil taken up)",
+    "values": "per-ingredient values used in calc12.py"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (467 and 462 kcal/100 g). Atwater 4×7.8+4×39.3+9×31.9+2×2.4 = 480 vs 464 (4 %) OK. Assumed: frying takes up oil equal to 5 % of the raw dough and filling and drives off ~10 % as steam (the dough is already rich in butter); about half of Food Network's 1/2 cup coating sugar sticks (30 g), and Cooking County's \"generous\" dusting is counted as 30 g; rosewater counted as water. The Shirin shop label (509 kcal/100 g, with more sugar) is 10 % higher: shop ghotab is sweeter. Baked instead of fried is a little lower. Portion: 2 pieces ≈ 50 g (the recipes give 23-26 g a piece; the label 28.5 g).",
+  "note_short": "Small half-moon pastries from Yazd: a buttery yogurt dough filled with walnuts, sugar and cardamom, deep-fried and rolled in powdered sugar. Rich: about 230 kcal in 2 pieces.",
+  "search_words": [
+   "ghotab",
+   "qottab",
+   "gottab",
+   "ghottab",
+   "qotab",
+   "ghotab yazdi",
+   "yazdi ghotab",
+   "walnut pastry",
+   "fried pastry",
+   "persian pastry",
+   "nowruz sweets",
+   "valnød",
+   "småkage",
+   "kage",
+   "قطاب",
+   "قطاب یزدی",
+   "قطاب یزد",
+   "شیرینی قطاب"
+  ]
+ },
+ {
+  "slug": "ash-e-mash",
+  "en": "Ash-e mash (thick mung bean, rice and herb soup)",
+  "fa_latin": "Ash-e mash",
+  "fa": "آش ماش",
+  "da": "Ash-e mash – tyk persisk suppe med mungbønner, ris og krydderurter",
+  "per100g": {
+   "kcal": 89,
+   "protein": 2.6,
+   "carbs": 9.2,
+   "fat": 4.9,
+   "fibre": 1.7
+  },
+  "portion": {
+   "g": 300,
+   "label_en": "1 bowl",
+   "label_da": "1 skål"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://thecaspianchef.com/wprm_print/aash-e-mash",
+    "what": "Recipe (The Caspian Chef, \"Aash-e Mash\"), 6 servings: 1 large onion in 4 tbsp olive oil, turmeric, 2 medium turnips, 1 cup dried mung beans, 9 cups water, 1/2 cup white rice, pepper, 2 bunches dill (counted 30 g), 1 leek, tarragon and savory (counted as the 3 tbsp dried each the recipe allows); topped with kashk (2-4 tbsp, counted 3), fried onion (1 onion in 4 tbsp oil), fried garlic (6 cloves in 2 tbsp oil) and mint oil (1 tbsp dried mint in 4 tbsp oil); simmered ~1 h covered",
+    "values": "117 kcal, P2.7 C10.6 F7.4 fibre 2.0 per 100 g calculated with all toppings (3101 kcal / ~2647 g)"
+   },
+   {
+    "url": "https://www.thedeliciouscrescent.com/persian-mung-bean-soup/",
+    "what": "Recipe (The Delicious Crescent, \"Ash-e Mash\"), 10 servings: 6 tbsp olive oil, 2 large onions, 6 garlic cloves, 2 tbsp dried mint, turmeric, 1 cup mung beans, 12-15 cups low-sodium stock (counted 13.5 cups as water), 1/2 cup arborio rice, 2 cups pumpkin, 1 1/2 cups each cilantro and parsley, 1 cup green onions, 1/2 cup dill, 1 tbsp cornstarch, 2 tbsp lemon juice, 1 cup kashk; ~75 min covered",
+    "values": "61 kcal, P2.5 C7.7 F2.4 fibre 1.3 per 100 g calculated (2340 kcal / ~3848 g). The page's own box: 252 kcal, P12 C32 F9 fibre 6 per 2-cup serving (our numbers give ~290 kcal for 2 cups)"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/8720299935334",
+    "what": "Product labels (Open Food Facts): liquid kashk, Kambiz (86 kcal, P7.9 C5.8 F3.5) and Somayeh 6260142540305 (89 kcal, P13.8 C2.9 F2.5, salt 2.75) - mean used as an ingredient, as in earlier batches",
+    "values": "kashk counted 87.5 kcal, P10.9 C4.4 F3.0 per 100 g"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): mung beans raw 174256 (1 cup = 207 g), white rice long-grain unenriched 169756 (1/2 cup = 92.5 g), short-grain unenriched 168931 (arborio, gaps from 169756), onion 170000, olive oil 171413, turmeric 172231, turnips 170465 (medium = 122 g), dill 172233, leek 169246, dried tarragon 170937, savory 170936, garlic 169230, dried spearmint 172239, pumpkin 168448 (1 cup = 116 g), coriander 169997, parsley 170416, scallion 170005, cornstarch 169698, lemon juice 167747, black pepper 170931",
+    "values": "per-ingredient values used in calc12.py"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (117 and 61 kcal/100 g: the Caspian Chef's toppings use 10 tbsp oil vs a thinner pot with less oil). Atwater 4×2.6+4×9.2+9×4.9+2×1.7 = 95 vs 89 (6 %) OK. Cooked weight assumed: onions fried down to half; covered, a quarter (Caspian Chef, ~1 h) or a fifth (Delicious Crescent, ~75 min, more water) of the water boils off; mung beans and rice take up the rest. Both include their kashk and fried toppings as written. With less topping oil a bowl is lighter. Portion 1 bowl ≈ 300 g (the recipes give 385-440 g a serving).",
+  "note_short": "A thick winter soup of mung beans, rice, turnip or pumpkin and lots of herbs, topped with kashk, fried onion, garlic and mint oil. The oil on top makes the big difference.",
+  "search_words": [
+   "ash-e mash",
+   "ash e mash",
+   "aash-e mash",
+   "aash e maash",
+   "ash mash",
+   "ashe mash",
+   "sholeh mash",
+   "shole mash",
+   "sholeh maash",
+   "mung bean soup",
+   "mung bean stew",
+   "persian mung bean soup",
+   "mungbønner",
+   "mungbønnesuppe",
+   "suppe",
+   "ash",
+   "آش ماش",
+   "آش‌ماش",
+   "شله ماش",
+   "آش ماش و شلغم"
+  ]
+ },
+ {
+  "slug": "balal",
+  "en": "Balal (charcoal-grilled corn on the cob dipped in salt water, kernels only)",
+  "fa_latin": "Balal",
+  "fa": "بلال",
+  "da": "Balal – grillet majskolbe dyppet i saltvand (kun kernerne)",
+  "per100g": {
+   "kcal": 104,
+   "protein": 3.4,
+   "carbs": 20.3,
+   "fat": 1.5,
+   "fibre": 2.3
+  },
+  "portion": {
+   "g": 100,
+   "label_en": "1 cob (kernels only)",
+   "label_da": "1 majskolbe (kun kernerne)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.foodnetwork.com/recipes/balal-kababi-12078318",
+    "what": "Recipe (Food Network Kitchen, \"Balal Kababi\"), 4 servings: 4 ears of corn, husked, charred on a gas flame ~10 min, then dipped 2-3 min in 3 tbsp salt + 6 cups warm water; no butter or oil",
+    "values": "corn only; calculated two ways: raw corn with 5 % water lost on the flame (101 kcal, P3.4 C19.7 F1.4 fibre 2.1) and USDA boiled corn for the kernels after the dip (106 kcal, P3.4 C21.0 F1.5 fibre 2.4)"
+   },
+   {
+    "url": "https://www.thedailymeal.com/1503036/dunk-grilled-corn-cobs-salt-water/",
+    "what": "Method (The Daily Meal, Andy Baraghani's balal): grilled corn dunked 1-3 min in about 1/2 cup kosher salt to 10 cups hot water; nothing else added",
+    "values": "confirms the method: only corn, flame and salt water"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): sweet corn yellow raw 169998 (1 medium ear yields 102 g kernels), sweet corn yellow boiled without salt 169999 (1 medium ear = 103 g)",
+    "values": "per-ingredient values used in calc12.py"
+   }
+  ],
+  "notes": "Average of the 2 ways (101 and 106 kcal/100 g). The kcal shown uses the general factors 4 kcal/g protein, 4 kcal/g carbs without fibre, 9 kcal/g fat and 2 kcal/g fibre (USDA's own corn factors give ~93); Frida's raw corn on the cob is 91 kcal/100 g, so grilled corn at ~100 fits. Atwater 4×3.4+4×20.3+9×1.5+2×2.3 = 113 vs 104 (9 %) OK (USDA carbs include fibre, so the check counts it twice). The salt water dip is not counted (salt added while cooking is never counted in the app): real sodium is higher. Portion: 1 medium cob ≈ 100 g kernels.",
+  "note_short": "Street-food corn: grilled over charcoal until charred, then dipped in salty water. Nothing else is added, so it is a light snack (about 100 kcal a cob).",
+  "search_words": [
+   "balal",
+   "balal kababi",
+   "balal kabab",
+   "balaal",
+   "grilled corn",
+   "corn on the cob",
+   "roasted corn",
+   "charcoal corn",
+   "street corn",
+   "majs",
+   "majskolbe",
+   "grillet majs",
+   "بلال",
+   "بلال کبابی",
+   "ذرت کبابی",
+   "ذرت بلال"
+  ]
+ },
+ {
+  "slug": "sharbat-beh-limoo",
+  "en": "Sharbat-e beh limoo (quince-lime syrup drink, diluted as served)",
+  "fa_latin": "Sharbat-e beh limoo",
+  "fa": "شربت به‌لیمو",
+  "da": "Sharbat-e beh limoo – drik af kvæde-limesirup, fortyndet",
+  "per100g": {
+   "kcal": 74,
+   "protein": 0.1,
+   "carbs": 19.2,
+   "fat": 0.0,
+   "fibre": 0.2
+  },
+  "portion": {
+   "g": 275,
+   "label_en": "1 glass",
+   "label_da": "1 glas"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.gourmettraveller.com.au/recipe/chefs-recipes/sharbat-e-beh-limoo-quince-lime-sherbet-7504/",
+    "what": "Recipe (Gourmet Traveller, Greg and Lucy Malouf): 1 large quince (~500 g) macerated with 400 g sugar, simmered 20 min in 250 ml water, strained; 100 ml lime juice added and boiled 5-10 min; makes ~400 ml syrup; served \"1 part syrup with 3 parts chilled water\" (counted as a glass: 62.5 ml syrup + 187.5 ml water)",
+    "values": "97 kcal, P0.1 C25.3 F0.0 fibre 0.3 per 100 g of drink calculated (≈ 268 kcal a 276 g glass)"
+   },
+   {
+    "url": "https://www.food.com/recipe/sharbate-beh-quince-sherbet-drink-423481",
+    "what": "Recipe (Food.com, \"Sharbate Beh\"): 2 medium quinces grated into 2 cups water + 2 tbsp lemon juice and squeezed; 2 1/2 cups sugar + 1 1/2 cups water boiled to 220 °F; quince juice + 8 tbsp lemon juice simmered 5 min; served 1/2 cup syrup + 1/2 cup water, glass filled with crushed ice (counted 100 g)",
+    "values": "50 kcal, P0.0 C13.0 F0.0 fibre 0.1 per 100 g of drink calculated (≈ 177 kcal a 354 g glass)"
+   },
+   {
+    "url": "https://engineeringtoolbox.com/density-aqueous-solution-organic-sugar-alcohol-concentration-d_1954.html",
+    "what": "Sucrose solution density at 20 °C (Engineering ToolBox table, as in batch 11): 40 % 1.1765, 50 % 1.2295, 60 % 1.2855, 70 % 1.3472 g/cm3; read linearly in between, ~1.41 at 80 % (extrapolated)",
+    "values": "syrup A ~80 % solids ≈ 1.41 g/ml; syrup B ~34 % sugar ≈ 1.15 g/ml"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): sugar 169655, quinces raw 168163 (sugar, vitamin E gaps from Frida \"Quinces, raw\"; USDA 1 fruit = 92 g flesh), lime juice 168156, lemon juice 167747",
+    "values": "per-ingredient values used in calc12.py"
+   }
+  ],
+  "notes": "Average of the 2 serving ways (97 and 50 kcal/100 g of drink). The glass is what matters: a strong 1 : 3 glass is ~270 kcal, a lighter one with ice ~180 kcal; at our average a 275 g glass ≈ 200 kcal. Syrup weights: Gourmet Traveller gives ~400 ml (at ~80 % solids ≈ 563 g); Food.com's syrup is boiled to 220 °F (~60 % sugar) before the quince water and lemon go in, ending at ~34 % sugar. Assumed: half (Gourmet Traveller, diced and strained) or 80 % (Food.com, grated and squeezed) of the quince's sugars and minerals end up in the syrup. Atwater 4×0.1+4×19.2+9×0.0+2×0.2 = 78 vs 74 (5 %) OK. Many Iranians use less syrup per glass (2-3 tbsp): then a glass is ~100 kcal.",
+  "note_short": "Less sure: depends on how much syrup you pour. A golden quince and lime syrup mixed with cold water and ice; almost all the calories are sugar.",
+  "search_words": [
+   "sharbat beh limoo",
+   "sharbat-e beh limoo",
+   "sharbate beh limoo",
+   "sharbat beh limu",
+   "sharbat-e beh",
+   "sharbate beh",
+   "beh limoo",
+   "quince syrup",
+   "quince drink",
+   "quince sherbet",
+   "quince lime",
+   "kvæde",
+   "kvædesaft",
+   "saft",
+   "sirup",
+   "شربت به‌لیمو",
+   "شربت به لیمو",
+   "شربت به",
+   "به لیمو"
+  ]
+ }
+]

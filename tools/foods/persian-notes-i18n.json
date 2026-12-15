@@ -1354,5 +1354,65 @@
    "note": "کمتر مطمئنیم: فقط یک دستور پخت. نانی نرم و شیرین با شیر و کره که رویش زعفران و زرده تخم‌مرغ می‌مالند؛ برای صبحانه یا کنار چای خورده می‌شود.",
    "microNote": "از همان دستور پختی که کالری از آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن در فر ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ آرد سبوس‌دار فیبر، منیزیم، آهن، روی و ویتامین‌های B می‌دهد؛ شیر، کره و زرده تخم‌مرغ کلسیم، ویتامین A و B12 می‌دهند."
   }
+ },
+ "kuku-gol-kalam": {
+  "da": {
+   "note": "Æg og mør blomkål med gurkemeje (og ofte safran) stegt til en tyk æggekage på panden eller i ovnen. En pandestegt med mere olie er federe end en ovnbagt.",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; blomkålen giver C-vitamin, folat og K-vitamin; æggene giver B12, D-vitamin og selen; natriummet kommer fra natron og bagepulver i opskrifterne."
+  },
+  "fa": {
+   "note": "تخم‌مرغ و گل‌کلم پخته با زردچوبه (و اغلب زعفران) که در تابه یا فر به شکل کوکویی ضخیم پخته می‌شود. کوکوی تابه‌ای با روغن بیشتر از کوکوی فری چرب‌تر است.",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ گل‌کلم ویتامین C، فولات و ویتامین K می‌دهد؛ تخم‌مرغ ویتامین B12، ویتامین D و سلنیوم می‌دهد؛ سدیم از جوش‌شیرین و بکینگ‌پودرِ دستور پخت می‌آید."
+  }
+ },
+ "shishlik": {
+  "da": {
+   "note": "Lammekoteletter marineret i løg, safran, yoghurt og citron og grillet over trækul. Fed, fordi koteletterne har meget fedt; skærer man fedtkanten af, bliver den meget lettere.",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; lammekødet giver zink, jern, selen, niacin og B12-vitamin; K-vitamin er udeladt (USDA har ingen værdi for disse lammeudskæringer); det amerikanske lammekøds manglende E- og D-vitamin er taget fra den australske lammekotelet (FDC 174415)."
+  },
+  "fa": {
+   "note": "دنده‌ی گوسفندی که در پیاز، زعفران، ماست و آب‌لیمو خوابانده و روی زغال کباب می‌شود. چرب است، چون دنده چربی زیادی دارد؛ اگر چربی کناره‌اش را جدا کنید خیلی سبک‌تر می‌شود.",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ گوشت گوسفند روی، آهن، سلنیوم، نیاسین و ویتامین B12 می‌دهد؛ ویتامین K حساب نشده است (USDA برای این تکه‌های گوشت گوسفند مقداری ندارد)؛ ویتامین E و D که برای گوشت گوسفند آمریکایی نیست، از دنده‌ی گوسفند استرالیایی (FDC ۱۷۴۴۱۵) گرفته شده است."
+  }
+ },
+ "ghotab": {
+  "da": {
+   "note": "Små halvmåner fra Yazd: en smørrig yoghurtdej fyldt med valnødder, sukker og kardemomme, friturestegt og vendt i flormelis. Mægtige: ca. 230 kcal for 2 stykker.",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; valnødderne giver magnesium, fosfor og folat; smørret og æggeblommen giver A-vitamin; melet er regnet uberiget, som i Iran og Danmark."
+  },
+  "fa": {
+   "note": "شیرینی‌های کوچک هلالی یزد: خمیری کره‌ای با ماست که با گردو، شکر و هل پر می‌شود، در روغن سرخ و در پودر قند غلتانده می‌شود. پرکالری است: حدود ۲۳۰ kcal در ۲ عدد.",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ گردو منیزیم، فسفر و فولات می‌دهد؛ کره و زرده‌ی تخم‌مرغ ویتامین A می‌دهند؛ آرد بدون غنی‌سازی حساب شده، مثل ایران و دانمارک."
+  }
+ },
+ "ash-e-mash": {
+  "da": {
+   "note": "En tyk vintersuppe med mungbønner, ris, majroe eller græskar og masser af krydderurter, med kashk, stegte løg, hvidløg og mynteolie på toppen. Olien på toppen gør den store forskel.",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; mungbønnerne giver folat, magnesium og jern; krydderurterne giver K- og A-vitamin; kashk er regnet som fedtfattig græsk yoghurt med saltet fra en kashk-etiket (Somayeh), fordi der ikke findes vitamindata for kashk."
+  },
+  "fa": {
+   "note": "آشی غلیظ و زمستانی با ماش، برنج، شلغم یا کدو حلوایی و سبزی فراوان، با کشک، پیاز داغ، سیر داغ و نعناع داغ روی آن. روغنِ روی آش بیشترین فرق را می‌گذارد.",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ ماش فولات، منیزیم و آهن می‌دهد؛ سبزی‌ها ویتامین K و A می‌دهند؛ کشک مثل ماست یونانی کم‌چرب حساب شده، با نمکِ برچسب یک کشک (Somayeh)، چون داده‌ی ویتامین برای کشک وجود ندارد."
+  }
+ },
+ "balal": {
+  "da": {
+   "note": "Majs fra gadekøkkenet: grillet over trækul, til den er sort i kanterne, og dyppet i saltvand. Der kommer intet andet på, så det er en let snack (ca. 100 kcal pr. kolbe).",
+   "microNote": "Fra USDA-sukkermajs (rå med lidt vand tabt på grillen og kogt), det samme som kalorierne; saltvandsdyppet er ikke talt med, så det rigtige natriumindhold er højere; majs giver kalium, magnesium, folat og lidt C-vitamin."
+  },
+  "fa": {
+   "note": "بلالِ کنار خیابان: ذرت روی زغال کباب می‌شود تا کمی بسوزد و بعد در آب‌نمک فرو می‌رود. چیز دیگری اضافه نمی‌شود، پس میان‌وعده‌ای سبک است (حدود ۱۰۰ kcal هر بلال).",
+   "microNote": "از ذرت شیرین USDA (خام با کمی آب از دست‌رفته روی آتش، و آب‌پز)، همان که کالری با آن حساب شده؛ آب‌نمک حساب نشده، پس سدیم واقعی بیشتر است؛ ذرت پتاسیم، منیزیم، فولات و کمی ویتامین C می‌دهد."
+  }
+ },
+ "sharbat-beh-limoo": {
+  "da": {
+   "note": "Mindre sikkert: afhænger af, hvor meget sirup du hælder i. En gylden sirup af kvæde og lime blandet med koldt vand og is; næsten alle kalorierne er sukker.",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; kogning sænker C-vitamin, så det kan være lidt lavere; næsten det hele er sukker: kvæden og limen giver lidt C-vitamin og kalium; K-vitamin er udeladt (ingen værdi for kvæde)."
+  },
+  "fa": {
+   "note": "کمتر مطمئنیم: بستگی دارد چقدر شربت بریزید. شربت طلایی به و لیمو که با آب سرد و یخ مخلوط می‌شود؛ تقریباً همه‌ی کالری‌اش از شکر است.",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ جوشاندن ویتامین C را کم می‌کند، پس ممکن است کمی کمتر باشد؛ تقریباً همه‌اش شکر است: به و لیمو کمی ویتامین C و پتاسیم اضافه می‌کنند؛ ویتامین K حساب نشده است (برای به مقداری نیست)."
+  }
  }
 }
