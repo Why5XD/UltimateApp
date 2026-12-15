@@ -148,6 +148,32 @@ phone's data is tied to the web address and database name, so never rename those
   search all, "+ Create as my own exercise"), and corrections are remembered for the next import. After 0.24.0 (owner said
   yes): ChatGPT grid prompts for drawings of the new versions — first the 28 without any picture, then those whose borrowed
   drawing shows another attachment (EZ bar, V-bar, rope, one arm).
+- **Gym programs + exercise versions, 0.24.0 (built as planned above):**
+  - Versions: `tools/exercises/versions-research/fam-*.json` (6 researched body areas) + `versions-i18n-da/fa.json` →
+    `python3 tools/exercises/versions.py` → `data/exercises/versions.json` ({families: [{key, name, da, fa, members: [{id, v, da,
+    fa}]}], dup: {hidden id: kept id}}), `data/exercises/exercises-more.json` (198 added versions, ids `m:<slug>`, steps/tips/
+    muscles/equipment + `picFrom` = the closest exercise whose drawing it borrows; 28 have none → muscle picture) and their da/fa
+    names in exercises-da/fa.json. 160 families, 890 members, 41 duplicates hidden (`twin`). data.js: `data.versions`,
+    `data.famOf`, `versionsOf(id)` → {family, list:[{ex, label, id}]} (visible only), `familyName`, `versionLabel`.
+    UI: exercise info "Other versions" chips; routine editor rows "Other versions" + "Sets & reps"; running workout ⋯ →
+    "Swap for another version" (done sets stay on the old exercise, the rest move to a new item after it).
+  - Routines may carry `plan` aligned with exIds: [{exId, sets, reps (number | 'AMRAP' | '30 s'), top, per [reps per set], kg,
+    note}] (`withItems(r, items)` writes exIds + plan; `planAt(r, i)` reads it, ignoring a stale entry whose exId differs).
+    Old routines without `plan` work as before (sets from last time). `newItem(exId, plan)`: set count from the plan, kg from
+    last time else plan.kg, reps from last time when inside the range else the plan; Now card "Your program: 3 × 8–12 · last
+    time 40 kg" + note; Done refuses an empty kg on weighted equipment when a plan exists. `planSheet` edits sets/reps/note.
+  - Import (Train → "⤓ Import a program", `js/program-import.js`): text box (example in the app's language) → "Read it" =
+    offline `parseProgram` (js/program.js: day headings, 3x8, 3x8-12, "3 sets", pyramids 12/10/8, AMRAP, holds, kg/lbs,
+    Persian/Danish words + digits, tables, app exports; 402/412 sample lines) + `matchExercise` (js/program-words.js:
+    Danish/Persian/Finglish gym words → English tokens, IDF scoring, family defaults; 409/412 samples, 185/191 holdout; a name
+    with more than half unknown words gives no match, half unknown = "not sure") — or "🤖 Read with AI" / "📷 Photo of a program"
+    (js/ai-program.js, Sonnet, effort low, tools search_exercises + propose_program; owner's key). Check screen: editable day
+    names, per line picture + matched name + "You wrote: …" + plan link + "Change" (versionPicker → "Search all exercises" =
+    pickExercise with the written text) + "+ Create as my own exercise" when not found; unsure lines are tinted; Save refuses
+    while a line is not found; same routine name → "Replace" (keeps the routine id) or Cancel = keep both. Corrections are
+    remembered in kv `programWords` {normName(written): exId} (in backups, max 500) and win at the next import.
+    Scratchpad scorers (`prog/match/run.mjs`, `hold.mjs`, `prog/parse/score.mjs`) are NOT kept between sessions.
+  - Tests t57prog (offline import, change, remember, replace, plan → workout, swap, 320 px), t58aiprog (fake API), t59versions.
 - **Faster food logging, 0.13.0 (`js/meals.js`):** empty meal card → "⧉ Copy yesterday's lunch (2 foods · 325 kcal)"
   (one tap, Undo); meal with 2+ foods → "★ Save as my meal" (kv `savedMeals` [{id,name,items}], in backups); Add food →
   Recent: copy-yesterday row for the chosen meal (redraws when "Add to" changes), "⚡ Quick add calories", "My meals"
