@@ -94,11 +94,11 @@ final class Widgets {
             try {
                 switch (type) {
                     case CALORIES: v = calories(ctx, s, known && (w < 100 || hgt < 100)); break;
-                    case MACROS: v = macros(ctx, s); break;
+                    case MACROS: v = macros(ctx, s, known && hgt < 185); break; // 4 bars + the kcal line need about 180dp
                     case QUICK: v = quick(ctx, s, !known || hgt >= w); break;
                     case NEXT: v = next(ctx, s); break;
                     case WEIGHT: v = weight(ctx, s, known && (w < 100 || hgt < 100)); break;
-                    case HABITS: v = habits(ctx, s, known && (w < 170 || hgt < 100)); break;
+                    case HABITS: v = habits(ctx, s, known, w, hgt); break;
                     case FOOD: v = food(ctx); break;
                     default: v = week(ctx, s); break;
                 }
@@ -158,15 +158,19 @@ final class Widgets {
     }
 
     // ---------- 2 macros ----------
-    private static RemoteViews macros(Context ctx, JSONObject s) {
+    // App 1.8 (page 0.26.0): fibre is the 4th row ("fb": [eaten, goal]). A snapshot without it (older page) hides that row.
+    // On a low widget the kcal line under the bars is left out so the four bars fit.
+    private static RemoteViews macros(Context ctx, JSONObject s, boolean low) {
         RemoteViews v = new RemoteViews(ctx.getPackageName(), R.layout.w_macros);
         JSONObject mac = s.optJSONObject("macros");
         boolean f = fresh(s);
-        int[][] ids = { { R.id.v_p, R.id.b_p }, { R.id.v_c, R.id.b_c }, { R.id.v_f, R.id.b_f } };
+        int[][] ids = { { R.id.v_p, R.id.b_p }, { R.id.v_c, R.id.b_c }, { R.id.v_f, R.id.b_f }, { R.id.v_fb, R.id.b_fb } };
         v.setTextViewText(R.id.L_title, tr("Macros today")); v.setTextViewText(R.id.L_p, tr("Protein")); v.setTextViewText(R.id.L_c, tr("Carbs")); v.setTextViewText(R.id.L_f, tr("Fat"));
-        String[] keys = { "p", "c", "f" };
-        for (int i = 0; i < 3; i++) {
+        v.setTextViewText(R.id.L_fb, tr("Fibre"));
+        String[] keys = { "p", "c", "f", "fb" };
+        for (int i = 0; i < keys.length; i++) {
             JSONArray a = mac == null ? null : mac.optJSONArray(keys[i]);
+            if (i == 3) { v.setViewVisibility(R.id.r_fb, a == null && mac != null ? View.GONE : View.VISIBLE); if (a == null && mac != null) continue; }
             double cur = (a == null || !f) ? 0 : a.optDouble(0, 0), goal = a == null ? 0 : a.optDouble(1, 0);
             v.setTextViewText(ids[i][0], tr("{cur} / {goal} g", "cur", n(cur), "goal", n(goal)));
             v.setProgressBar(ids[i][1], 1000, per1000(cur, goal), false);
@@ -174,6 +178,7 @@ final class Widgets {
         JSONObject k = s.optJSONObject("kcal");
         if (k != null) v.setTextViewText(R.id.foot, tr("{eaten} of {goal} kcal", "eaten", n(f ? k.optDouble("eaten", 0) : 0), "goal", n(k.optDouble("goal", 0))));
         else v.setTextViewText(R.id.foot, tr("Open the app once to start"));
+        v.setViewVisibility(R.id.foot, low && k != null ? View.GONE : View.VISIBLE); // "open the app" always shows
         v.setOnClickPendingIntent(R.id.root, open(ctx, "food"));
         return v;
     }
@@ -331,7 +336,10 @@ final class Widgets {
     // The app reads them (peekHabitTaps), saves each one in its own data and confirms it (ackHabitTaps): only then is it
     // moved from "taps" to "taken", which still counts on the widget until the app's next snapshot includes it.
     private static final String TAPS = "taps", TAKEN = "taken";
-    private static final String[] HABIT_IDS = { "water", "creatine", "vitamins" };
+    // App 1.8 (page 0.26.0): tea and coffee too, always in this order. Each item the page sends (switched on in the app) gets a tile.
+    private static final String[] HABIT_IDS = { "water", "creatine", "vitamins", "tea", "coffee" };
+    /** Water, and tea / coffee in "count cups" mode: +1 on every tap, past the goal. Everything else is ticked off. */
+    private static boolean counts(JSONObject h) { return "water".equals(h.optString("id")) || "count".equals(h.optString("mode")); }
 
     private static JSONObject pref(Context ctx, String key) {
         try { return new JSONObject(ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(key, "{}")); } catch (Exception e) { return new JSONObject(); }
@@ -387,13 +395,14 @@ final class Widgets {
         return null;
     }
 
-    /** Water: one more glass. Creatine / vitamins: one more until the goal, a tap when done takes them back to 0. */
+    /** Water and counted cups (tea / coffee): one more. Creatine, vitamins and ticked-off tea / coffee: one more until
+     *  the goal, a tap when done takes them back to 0 (a once-a-day tick: on / off, as in the app). */
     static synchronized void habitTap(Context ctx, String id) {
         if (id == null) return;
         JSONObject s = load(ctx), h = habit(s, id);
         if (h == null) return;
         int n = habitCount(ctx, s, h), goal = Math.max(1, h.optInt("goal", 1));
-        int delta = "water".equals(id) ? (n < 99 ? 1 : 0) : (n < goal ? 1 : -n);
+        int delta = counts(h) ? (n < 99 ? 1 : 0) : (n < goal ? 1 : -n);
         if (delta == 0) return;
         try {
             JSONObject t = pref(ctx, TAPS);
@@ -408,41 +417,74 @@ final class Widgets {
         return PendingIntent.getBroadcast(ctx, ("habit" + id).hashCode(), i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
-    private static RemoteViews habits(Context ctx, JSONObject s, boolean small) {
+    private static final int[] SLOT = { R.id.s0, R.id.s1, R.id.s2, R.id.s3, R.id.s4, R.id.s5, R.id.s6, R.id.s7 },
+        SLOT_IMG = { R.id.i0, R.id.i1, R.id.i2, R.id.i3, R.id.i4, R.id.i5, R.id.i6, R.id.i7 },
+        SLOT_TXT = { R.id.t0, R.id.t1, R.id.t2, R.id.t3, R.id.t4, R.id.t5, R.id.t6, R.id.t7 };
+    private static final int ROW1 = 5; // slots s0-s4 are the first row, s5-s7 the second
+
+    private static int pic(String id, boolean on) {
+        if ("creatine".equals(id)) return on ? R.drawable.h_creatine_on : R.drawable.h_creatine_off;
+        if ("vitamins".equals(id)) return on ? R.drawable.h_vitamins_on : R.drawable.h_vitamins_off;
+        if ("tea".equals(id)) return on ? R.drawable.h_tea_on : R.drawable.h_tea_off;
+        return on ? R.drawable.h_coffee_on : R.drawable.h_coffee_off;
+    }
+
+    /**
+     * Up to 5 tiles (water, creatine, vitamins, tea, coffee: the ones switched on, always in that order).
+     * 1-3 tiles: one row. 4 tiles: 2 + 2. 5 tiles: 3 + 2. A narrow (2x2) widget has 2 tiles a row and shows at most 4:
+     * with all 5 on, coffee (the last) shows when the widget is made wider. A very low widget puts them all in one row.
+     * A short second row keeps the tiles the same width as the first (invisible spacer) so the grid stays even.
+     */
+    private static RemoteViews habits(Context ctx, JSONObject s, boolean known, int w, int hgt) {
+        java.util.List<JSONObject> on = new java.util.ArrayList<JSONObject>();
+        for (String id : HABIT_IDS) { JSONObject h = habit(s, id); if (h != null) on.add(h); }
+        boolean narrow = known && w < 170, low = known && hgt < 120; // two rows of small tiles need about 120dp
+        int cap = narrow ? (low ? 3 : 4) : 5;
+        while (on.size() > cap) on.remove(on.size() - 1);
+        int k = on.size();
+        int row1 = low || k <= (narrow ? 2 : 3) ? k : narrow ? 2 : (k + 1) / 2, row2 = k - row1;
+        boolean small = known && (w < 170 || hgt < 100 || (row2 > 0 && hgt < 180)); // two rows on a low widget: smaller pictures
         RemoteViews v = new RemoteViews(ctx.getPackageName(), small ? R.layout.w_habits_s : R.layout.w_habits);
-        int[][] ids = { { R.id.s_water, R.id.i_water, R.id.t_water }, { R.id.s_creatine, R.id.i_creatine, R.id.t_creatine }, { R.id.s_vitamins, R.id.i_vitamins, R.id.t_vitamins } };
-        int shown = 0, done = 0;
-        for (int k = 0; k < HABIT_IDS.length; k++) {
-            JSONObject h = habit(s, HABIT_IDS[k]);
-            if (h == null) { v.setViewVisibility(ids[k][0], View.GONE); continue; }
-            shown++;
-            v.setViewVisibility(ids[k][0], View.VISIBLE);
+        int done = 0;
+        for (int j = 0; j < SLOT.length; j++) {
+            int idx, vis;
+            if (j < ROW1) { idx = j < row1 ? j : -1; vis = idx >= 0 ? View.VISIBLE : View.GONE; }
+            else { int c = j - ROW1; idx = c < row2 ? row1 + c : -1; vis = idx >= 0 ? View.VISIBLE : (row2 > 0 && c < row1 ? View.INVISIBLE : View.GONE); }
+            v.setViewVisibility(SLOT[j], vis);
+            if (idx < 0) continue;
+            JSONObject h = on.get(idx);
+            String id = h.optString("id");
             int n = habitCount(ctx, s, h), goal = Math.max(1, h.optInt("goal", 1));
             boolean ok = n >= goal;
             if (ok) done++;
             int img;
             String label;
-            if (k == 0) {
+            if ("water".equals(id)) {
                 int lvl = (int) Math.round(Math.min(1.0, n / (double) goal) * 8);
                 if (n > 0 && lvl == 0) lvl = 1; // any water shows a little in the glass
                 int[] glass = { R.drawable.h_glass_0, R.drawable.h_glass_1, R.drawable.h_glass_2, R.drawable.h_glass_3, R.drawable.h_glass_4,
                     R.drawable.h_glass_5, R.drawable.h_glass_6, R.drawable.h_glass_7, R.drawable.h_glass_8 };
                 img = glass[lvl];
                 label = n(n) + " / " + n(goal);
+            } else if (counts(h)) {
+                // cups of tea / coffee, as in the app: grey until the first cup, counted past the goal, never a tick
+                img = pic(id, n > 0);
+                label = n(n) + " / " + n(goal);
             } else {
-                img = k == 1 ? (ok ? R.drawable.h_creatine_on : R.drawable.h_creatine_off) : (ok ? R.drawable.h_vitamins_on : R.drawable.h_vitamins_off);
+                img = pic(id, ok);
                 // the picture says which one it is; the label is short so it is never cut off on small widgets
                 label = ok ? "✓ " + tr("Done") : (goal > 1 ? n(n) + " / " + n(goal) : tr("Tap"));
             }
-            v.setImageViewResource(ids[k][1], img);
-            v.setContentDescription(ids[k][1], h.optString("name", HABIT_IDS[k]));
-            v.setTextViewText(ids[k][2], label);
-            v.setOnClickPendingIntent(ids[k][0], tap(ctx, HABIT_IDS[k]));
+            v.setImageViewResource(SLOT_IMG[j], img);
+            v.setContentDescription(SLOT_IMG[j], h.optString("name", id));
+            v.setTextViewText(SLOT_TXT[j], label);
+            v.setOnClickPendingIntent(SLOT[j], tap(ctx, id));
         }
-        v.setViewVisibility(R.id.slots, shown > 0 ? View.VISIBLE : View.GONE);
-        v.setViewVisibility(R.id.empty, shown > 0 ? View.GONE : View.VISIBLE);
-        v.setTextViewText(R.id.title, shown > 0 && done == shown ? tr("All done today ✨") : tr("Water & supplements"));
-        v.setTextViewText(R.id.empty, small ? tr("Tap to set up water & supplements") : tr("Switch on water, creatine or vitamins in the app (Settings → Water & supplements)"));
+        v.setViewVisibility(R.id.r2, row2 > 0 ? View.VISIBLE : View.GONE);
+        v.setViewVisibility(R.id.slots, k > 0 ? View.VISIBLE : View.GONE);
+        v.setViewVisibility(R.id.empty, k > 0 ? View.GONE : View.VISIBLE);
+        v.setTextViewText(R.id.title, k > 0 && done == k ? tr("All done today ✨") : tr("Water & supplements"));
+        v.setTextViewText(R.id.empty, small ? tr("Tap to set up water & supplements") : tr("Switch on water, creatine, vitamins, tea or coffee in the app (Settings → Water & supplements)"));
         v.setOnClickPendingIntent(R.id.root, open(ctx, "habits")); // title and empty space open the app
         return v;
     }
