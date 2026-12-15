@@ -795,6 +795,10 @@ About, hidden inside the app); data moved over once with Export/Import backup (W
   `pw`/`pr` (planned kg/reps).
 - **Every release:** bump `VERSION` in `sw.js` and `APP_VERSION` in `js/core.js` (same number), and add
   any new file to `CORE` in `sw.js`, otherwise phones keep the old version or miss files offline.
+  Then (0.25.0+) run `python3 tools/release/hashes.py` LAST, after every data change: it writes the fingerprints of the big
+  files (data, fonts, icons, js/lib) into `const HASH` in sw.js; an update copies a file from the phone's old copy when its
+  fingerprint is unchanged (code is always downloaded fresh). A stale fingerprint = phones keep the OLD data file.
+  `--check` fails when sw.js is out of date (the suite runs it).
 - **Changed exercise drawings:** drawings live in their own cache `ua-drawings-<DRAW_VERSION>` (cache-first). When a
   drawing file is replaced or changed under the same name, bump `DRAW_VERSION` in BOTH `sw.js` and `js/core.js`, or
   phones keep the old picture. `warmDrawings()` re-downloads when the set of drawing URLs or DRAW_VERSION changes.
