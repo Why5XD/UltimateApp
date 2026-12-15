@@ -2625,5 +2625,33 @@
  "m:turkish-get-up-dumbbell": [
   "gpt-m_turkish-get-up-dumbbell-1.svg",
   "gpt-m_turkish-get-up-dumbbell-2.svg"
+ ],
+ "m:cross-bench-dumbbell-pullover": [
+  "gpt-m_cross-bench-dumbbell-pullover-1.svg",
+  "gpt-m_cross-bench-dumbbell-pullover-2.svg"
+ ],
+ "m:assisted-pull-up-machine": [
+  "gpt-m_assisted-pull-up-machine-1.svg",
+  "gpt-m_assisted-pull-up-machine-2.svg"
+ ],
+ "m:assisted-chin-up-machine": [
+  "gpt-m_assisted-chin-up-machine-1.svg",
+  "gpt-m_assisted-chin-up-machine-2.svg"
+ ],
+ "m:lat-pulldown-machine": [
+  "gpt-m_lat-pulldown-machine-1.svg",
+  "gpt-m_lat-pulldown-machine-2.svg"
+ ],
+ "m:one-arm-row-smith-machine": [
+  "gpt-m_one-arm-row-smith-machine-1.svg",
+  "gpt-m_one-arm-row-smith-machine-2.svg"
+ ],
+ "m:chest-press-machine-one-arm": [
+  "gpt-m_chest-press-machine-one-arm-1.svg",
+  "gpt-m_chest-press-machine-one-arm-2.svg"
+ ],
+ "m:cable-lateral-raise-behind-the-back": [
+  "gpt-m_cable-lateral-raise-behind-the-back-1.svg",
+  "gpt-m_cable-lateral-raise-behind-the-back-2.svg"
  ]
 }

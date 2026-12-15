@@ -178,6 +178,30 @@ phone's data is tied to the web address and database name, so never rename those
   (finally a source that opens), ghotab, ash-e mash, balal, sharbat-e beh limoo (less sure: syrup per glass). Rejected: sir torshi
   (labels 5-160 kcal), halim bademjan (no oil amount), khoresh kangar, ash-e shalgham, pirashki, samanu (no usable recipe).
   STILL TO DO: pashmak, lavashak, sweet ajil, halim bademjan, kaleh pacheh, keshmesh polo, kabab bakhtiari, ash-e doogh.
+- **0.25.0 (owner picked 6 of the offered ideas, 15 Dec 2026):**
+  - Smaller updates: `tools/release/hashes.py` writes `const HASH` (fingerprints of data/fonts/icons/js/lib) into sw.js; install
+    copies unchanged files from the old cache (see "Every release"). Test t60swdiff.
+  - Faster start-up: `dataReady()` in js/data.js (memoized loadData, sets `data.loaded`); Progress draws BEFORE the big lists load
+    (Strength falls back to the workout item's name, `state.needData` redraws once loaded); every other tab, runAction, habitsSheet,
+    coffee syncDrink and the coach's tools await dataReady(). 10× slowed CPU, empty phone: English 1.5 s → 0.8 s, Persian 1.8 s → 0.7 s.
+  - Rest timer per exercise: kv `restByEx` {exId: s} (− / +15 s in the timer is remembered after 800 ms), routine `plan.rest` (program
+    import reads "rest 90 s / 2 min" via `restFromNote`; AI reader `rest_s`), Sets & reps sheet "Rest between sets" (10-900 s, "2:00"
+    works); `restFor(it)` = restByEx || plan.rest || settings.rest. Buzz 10 s before the end (only rests > 20 s) and at the end:
+    Settings `restWarn` / `restBuzz` (on unless false). localStorage `lifestyle.rest` {end,total,ex}.
+  - Progression helper (`progression()` in view-train.js; reps ranges without per-set lists only): all working sets at the top of
+    the range last time → new weight prefilled (+2.5 kg barbell/machine, +1 kg dumbbell/cable/kettlebell) with the bottom reps
+    ("↑ New weight" line on the Now card, "next time X kg ↑" in the Done toast); bodyweight → "↑ Ready for more"; 2 sessions in a row
+    under the range at the same kg → lighter suggestion (−8 %) with a "Use X kg" button (never automatic).
+  - Exercise history page (`historySheet`): records (heaviest, most reps in a set, best estimated 1RM, most kg in one workout),
+    chart 1RM / heaviest / total kg, every session (tap = that workout), other versions with history. Opened from the exercise info
+    ("History · records and every session ›") and the running workout's ⋯ menu.
+  - "What fits now?" (`js/fits.js`, Food → under the add row, today only): kcal / protein / fibre left; own saved meals + foods logged
+    ≥ 2× in 90 days first, then everyday foods and 2 Persian dishes, amounts cut to ⅔ / ½ portion when that fits; chips High protein /
+    Light / Snack / Meal; + logs with Undo. Under 80 kcal left: only very light foods + an honest note. Tests t61train, t62hist, t63fits.
+  - Drawings for 131 exercise versions (ChatGPT pictures 32-38 + fix-up 39; `versions: true` groups in chatgpt-grid-prompts.json).
+  Persian batch 13 (`persian-research-13.json`, `persian-micros-I.json`, 148 dishes): kuku kadoo, dal adas, mahi shekam por, khorak-e
+  loobia, jaghur baghur (less sure), dolmeh bademjan (less sure). STILL TO DO: pashmak, lavashak, sweet ajil, halim bademjan, kaleh
+  pacheh, keshmesh polo, kabab bakhtiari, ash-e doogh.
 - **Faster food logging, 0.13.0 (`js/meals.js`):** empty meal card → "⧉ Copy yesterday's lunch (2 foods · 325 kcal)"
   (one tap, Undo); meal with 2+ foods → "★ Save as my meal" (kv `savedMeals` [{id,name,items}], in backups); Add food →
   Recent: copy-yesterday row for the chosen meal (redraws when "Add to" changes), "⚡ Quick add calories", "My meals"
@@ -733,7 +757,7 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.24.0)
+## The app (version 0.25.0)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.
@@ -748,6 +772,7 @@ Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `js/habits.js` — water & supplements tracker (pixel art, Progress tiles, Food card, setup sheet, widget taps).
 - `js/target.js` — target weight planner + goal that lowers as the weight goes down (0.20.0).
 - `js/ai.js`, `js/ai-food.js`, `js/ai-coach.js`, `js/ai-skills.js` — AI helpers (Claude API with the owner's key), see "AI helpers, 0.19.0".
+- `js/fits.js` — "What fits now?" sheet (0.25.0).
 - `js/program.js` (offline program reader), `js/program-words.js` (exercise-name matcher), `js/program-import.js` (Import a program + check screen), `js/ai-program.js` (AI reader) — see "Gym programs + exercise versions, 0.24.0".
 
 ### Android app + home-screen widgets (since 0.7.0)
