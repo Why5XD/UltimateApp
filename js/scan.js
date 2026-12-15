@@ -307,6 +307,9 @@ export function suggestIcon(name, cats = []) {
     return Object.keys(ic.icons).find(n => words.includes(n) || words.includes(n + 's')) || '';
   };
   for (const c of [...cats].reverse()) { const hit = fromText(c.toLowerCase()); if (hit) return hit; }
+  // 0.23.0: a food word in the name wins over a flavour ("Arla skyr vanilje" is skyr, not vanilla ice cream)
+  const low = String(name).toLowerCase();
+  for (const [w, icon] of ic.keywords || []) if (w.length > 3 && new RegExp(`(^|[^a-zæøå])${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`).test(low) && ic.icons[icon]) return icon;
   const toks = String(name).toLowerCase().split(/[^a-z0-9æøåé]+/).filter(t => t.length > 3).sort((a, b) => b.length - a.length);
   for (const t of toks) { const f = searchFoods(t, 3, true).find(x => !x.custom); if (f) return iconNameFor(f); }
   return fromText(String(name).toLowerCase()) || ic.default;
@@ -382,6 +385,7 @@ export function foodForm({ rec = null, start = {}, barcode = '', note = '', onCa
       // were changed a lot (then it is another product, and its own similar food is picked)
       const sameFood = !rec && start.per100g && start.per100g.kcal >= 0 && Math.abs(per100g.kcal - start.per100g.kcal) <= Math.max(10, start.per100g.kcal * 0.25);
       if (sameFood) for (const [k, x] of Object.entries(start.per100g)) if (!LABEL.some(([key]) => key === k) && typeof x === 'number' && per100g[k] == null) per100g[k] = x;
+      if (sameFood && per100g.sodium != null && per100g.salt !== start.per100g.salt) delete per100g.sodium; // a corrected salt line: sodium follows it, not the old label
       busy = true;
       const out = { ...(rec || {}), name, brand: br.value.trim(), per100g, pack: Math.round(numK(pack.value)) || 0, barcode: v.barcode || '', icon, ...(v.portion ? { portion: v.portion } : {}) };
       const like = (sameFood && start.like && data.foodByKey.get(start.like)) || likeFor(name + ' ' + br.value.trim(), per100g); // 0.22.0: lends the fibre / vitamins & minerals a label doesn't list
