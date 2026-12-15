@@ -476,6 +476,47 @@ phone's data is tied to the web address and database name, so never rename those
   localStorage `lifestyle.autoReload`; the tab is kept via sessionStorage `reopen` 'tab:food' etc.); otherwise the toast.
   Settings → About → "Check for update" now loads a found version at once (`updateNow()`). Test t56update (fakes releases by
   changing sw.js VERSION in a copy of the app, page.clock for the waits).
+- **0.23.0 (owner: "start adding a bunch of food ... other fast food chains ... 7-Eleven and MAX ... Peruvian foods ...
+  supplements you can buy in Denmark that have a barcode ... train the AI as best and as hard as you can ... check for bugs"):**
+  - More chains (`tools/foods/chains-more-{max,7eleven,burgers,cafes,pizza}.json`, read by takeaway.py; every number with its
+    evidence): MAX 68 items (full menu), 7-Eleven 24 + Circle K 44 (`how: 'label'` = read from a package, 'estimate' = recipe
+    maths), Subway 41, Starbucks 34, Five Guys 33, Domino's 10, Carl's Jr. 44, Lagkagehuset 47, Emmerys 37 → takeaway.json 518
+    items. Items without published micros borrow them (TWIN = the same item at another chain / `like` Frida foods). `old: true`
+    items stay findable by search for old diary rows. Portions down to 0.1 (`portionNum`: ⅛ ⅙ ¼ ⅓ ½ ⅔ ¾), pizza chips
+    "1 slice (⅛)" / "2 slices (¼)" / "½ pizza" / "1 pizza".
+  - Search: brand words are never food words (`chainWords`, `isBrandOf`, BRAND_ALIAS, BRAND_STOP; Persian brand names FA_CHAIN /
+    FA_BRANDS); a chain item gets a 130 penalty unless a chain word is typed (plain "wrap", "burger", "latte", "cola" first);
+    words in parentheses only +10; ranks counted without chain items. Persian chain names: 373 in foods-fa.json.
+  - Sports nutrition with barcodes (`tools/foods/sport-dk-research.json` → `sport_dk.py`, run after off_dk.py and before
+    like_fill.py; label vitamins in `v`): 149 protein bars / shakes / powders / energy drinks sold in Denmark added to
+    off-dk.json (`x: 'sport'`, GS1 check digit, Atwater check) → the scanner finds them offline.
+  - Supplement catalogue (`tools/supplements/dk-supplements.json` → `tools/supplements/build.py` → `data/supplements.json`: 99
+    products, 104 barcodes, source per product; kinds multi / other): Water & supplements setup → "Ready-made supplements"
+    search (`searchPills`) + scan a supplement's barcode (`offerSupplement`: asks "Your Vitamins are X. Use Y instead?",
+    "Replace / Keep both" for a second item with the same name (`showBrand`), "already on your list" toast, a FOOD barcode is
+    refused). Past days keep their product (`keepPast` stamps `p` before a Replace). More than 2 ticked → "incl. N supplements".
+  - Peruvian food (owner's new cuisine): `tools/foods/peruvian-research-{a,b,c}.json` + micros + da/fa notes →
+    `tools/foods/peruvian.py` (Atwater check incl. 7 × alcohol) → `data/foods/peruvian.json`, keys `pu:<slug>`, Browse category
+    "Peruvian food" with headings per kind (main / soup / starter / street / side / bread / sweet / drink), sources sheet like
+    the Persian dishes, Persian names (`fa`) shown in the Persian app. 44 dishes: lomo saltado, ají de gallina, arroz con pollo,
+    arroz chaufa, tallarín saltado, tallarines verdes, seco de res, estofado de pollo, cau cau, tacu tacu, arroz tapado, rocoto
+    relleno, arroz con mariscos, sudado de pescado, pollo a la brasa, jalea mixta, sopa criolla, chupe de camarones, aguadito,
+    caldo de gallina, ceviche, causa limeña, papa a la huancaína, solterito, anticuchos, salchipapas, papa rellena, yuca frita,
+    cancha, salsa criolla, empanada, pan francés, picarones, suspiro a la limeña, mazamorra morada, arroz con leche, arroz
+    zambito, alfajores, King Kong, crema volteada, turrón de Doña Pepa, chicha morada, pisco sour, Inca Kola.
+  - Persian batch 11 (`persian-research-11.json`, `persian-micros-G.json`, 136 dishes): torsh-e tareh, kabab koobideh morgh,
+    kalleh gonjeshki, gheymeh nesar, khoresh gojeh sabz, kal kabab, naz khatoon (the eggplant type), ab havij bastani, sharbat
+    albaloo, nan-e komaj, nan-e shirmal. STILL TO DO: pashmak, lavashak, sweet ajil, halim bademjan, kaleh pacheh, keshmesh polo,
+    shishlik, kabab bakhtiari, ash-e doogh.
+  - Photo AI (packages): guide v5 + label rule (a readable label beats a shop entry unless kcal/protein/carbs/fat agree within
+    5 % or 1 g); `labelNutrients` refuses kcal that doesn't fit 4P + 4C + 9F + 2 fibre + 7 alcohol (max(30, 25 %)) and
+    non-number values. Package run b2 (20 products in scratchpad pk/, not kept): right product 20/20, labels fully right 15/18.
+  - Bug hunt (3 hunters: supplements / food data + search / shell; every bug reproduced, fixed, re-run by a separate checker;
+    tests t55food, t55supp en/da/fa): see the items above, plus: photo camera stops when the sheet closes during start-up
+    (also ask_photo's camera); a backup whose workouts lack items/sets lists is refused (it locked the app); a screen that
+    fails to draw shows "Something went wrong" + Settings and the tab bar stays; "1 workout" grammar via tn(); "Save my own
+    copy" keeps the label's extra vitamins (sodium dropped when salt changed); `suggestIcon` takes a food keyword in the name
+    before a flavour word (skyr vanilje = yogurt, not ice cream); Persian extra PDI after number+unit; Emmerys piece weights.
 - **Bug hunt 0.19.0 (2 hunters):** a tap inside a sheet in its first 350 ms is ignored (capture handler on the sheet wrap:
   the 2nd tap of a double tap logged Recent foods / copied yesterday / switched tool options); own recipes keep `recipe` in
   customFoodRow (½ recipe chips); Vitamins & minerals amounts `.num` (Persian order); food + shop search read Persian digits
@@ -662,7 +703,7 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.22.2)
+## The app (version 0.23.0)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.
