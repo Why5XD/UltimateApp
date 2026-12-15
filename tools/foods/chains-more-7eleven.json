@@ -1773,7 +1773,7 @@
     "fibre": null,
     "salt": null
    },
-   "how": "dk",
+   "how": "label",
    "country": "Denmark",
    "sources": [
     "https://world.openfoodfacts.org/product/7391605006560",
@@ -1810,7 +1810,7 @@
     "fibre": null,
     "salt": 3.25
    },
-   "how": "dk",
+   "how": "label",
    "country": "Denmark",
    "sources": [
     "https://world.openfoodfacts.org/product/5710925015724",
@@ -1847,7 +1847,7 @@
     "fibre": null,
     "salt": 3.25
    },
-   "how": "dk",
+   "how": "label",
    "country": "Denmark",
    "sources": [
     "https://world.openfoodfacts.org/product/5710925015731",
@@ -1884,7 +1884,7 @@
     "fibre": null,
     "salt": 3.85
    },
-   "how": "dk",
+   "how": "label",
    "country": "Denmark",
    "sources": [
     "https://world.openfoodfacts.org/product/5710925015755",
@@ -1921,7 +1921,7 @@
     "fibre": null,
     "salt": 2.55
    },
-   "how": "dk",
+   "how": "label",
    "country": "Denmark",
    "sources": [
     "https://world.openfoodfacts.org/product/7391605006508",
@@ -1958,7 +1958,7 @@
     "fibre": null,
     "salt": 3.3
    },
-   "how": "dk",
+   "how": "label",
    "country": "Denmark",
    "sources": [
     "https://world.openfoodfacts.org/product/7391605006522",
@@ -1995,7 +1995,7 @@
     "fibre": null,
     "salt": 2.46
    },
-   "how": "dk",
+   "how": "label",
    "country": "Denmark",
    "sources": [
     "https://world.openfoodfacts.org/product/7391605006577",
@@ -2032,7 +2032,7 @@
     "fibre": 9.0,
     "salt": 2.85
    },
-   "how": "dk",
+   "how": "label",
    "country": "Denmark",
    "sources": [
     "https://world.openfoodfacts.org/product/5713307002381",
@@ -2073,7 +2073,7 @@
     "fibre": 7.5,
     "salt": 2.25
    },
-   "how": "dk",
+   "how": "label",
    "country": "Denmark",
    "sources": [
     "https://world.openfoodfacts.org/product/5713307002374",
@@ -2114,7 +2114,7 @@
     "fibre": 5.9,
     "salt": 2.36
    },
-   "how": "dk",
+   "how": "label",
    "country": "Denmark",
    "sources": [
     "https://world.openfoodfacts.org/product/7391605006539",
@@ -2151,7 +2151,7 @@
     "fibre": 3.9,
     "salt": 1.98
    },
-   "how": "dk",
+   "how": "label",
    "country": "Denmark",
    "sources": [
     "https://world.openfoodfacts.org/product/5704177013546",
@@ -2192,7 +2192,7 @@
     "fibre": null,
     "salt": 3.25
    },
-   "how": "dk",
+   "how": "label",
    "country": "Denmark",
    "sources": [
     "https://world.openfoodfacts.org/product/5704177013539",
@@ -2233,7 +2233,7 @@
     "fibre": null,
     "salt": 4.28
    },
-   "how": "dk",
+   "how": "label",
    "country": "Denmark",
    "sources": [
     "https://world.openfoodfacts.org/product/5715775001378",
@@ -2274,7 +2274,7 @@
     "fibre": 7.5,
     "salt": null
    },
-   "how": "dk",
+   "how": "label",
    "country": "Denmark",
    "sources": [
     "https://world.openfoodfacts.org/product/5704177005497",
@@ -2315,7 +2315,7 @@
     "fibre": null,
     "salt": 2.31
    },
-   "how": "dk",
+   "how": "label",
    "country": "Denmark",
    "sources": [
     "https://world.openfoodfacts.org/product/5704177013553",
@@ -2352,7 +2352,7 @@
     "fibre": 5.6,
     "salt": 0.05
    },
-   "how": "dk",
+   "how": "label",
    "country": "Denmark",
    "sources": [
     "https://world.openfoodfacts.org/product/5713307000820",
@@ -2397,7 +2397,7 @@
     "fibre": 7.5,
     "salt": 0.0
    },
-   "how": "dk",
+   "how": "label",
    "country": "Denmark",
    "sources": [
     "https://world.openfoodfacts.org/product/5704177014710",

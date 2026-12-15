@@ -1621,5 +1621,14 @@
  "1 empanada": "۱ امپانادا",
  "1 plate (rings with syrup)": "۱ بشقاب (حلقه‌ها با شیره)",
  "1 alfajor": "۱ آلفاخور",
- "1 glass (200 ml)": "۱ لیوان (۲۰۰ میلی‌لیتر)"
+ "1 glass (200 ml)": "۱ لیوان (۲۰۰ میلی‌لیتر)",
+ "Keep both": "هر دو بماند",
+ "Replace": "جایگزین کن",
+ "Use it": "همین را بگذار",
+ "Vitamins & minerals · incl. {n} supplements ›": "ویتامین‌ها و مواد معدنی · شامل {n} مکمل ‹",
+ "You already have \"{old}\". Replace it with {name}?": "«{old}» را از قبل دارید. با {name} جایگزین شود؟",
+ "Your Creatine is {old}. Use {name} instead?": "کراتین شما {old} است. به‌جایش {name} گذاشته شود؟",
+ "Your Vitamins are {old}. Use {name} instead?": "ویتامین شما {old} است. به‌جایش {name} گذاشته شود؟",
+ "billion CFU": "میلیارد CFU",
+ "{name} is already in Water & supplements. Tick it off on Food or Progress.": "{name} از قبل در «آب و مکمل‌ها» هست. در «غذا» یا «پیشرفت» تیکش بزنید."
 }

@@ -5,10 +5,10 @@ import { sheet, bar, field, numInput, toast, header, ring, confirmBox } from './
 import { refresh, state, openSettings } from './app.js';
 import { scanFood, foodForm, editOwnFood } from './scan.js';
 import { dayBonus, loadSportIcons, sportIcon, activityLabel } from './activity.js';
-import { habitsCard, pillsOn, pillOf, activeHabits } from './habits.js';
+import { habitsCard, pillsOn, pillOf, pillOnDay, activeHabits } from './habits.js';
 import { wName } from './view-train.js';
 import { quickAddSheet, mealOn, copyEntries, undoToast, savedMeals, saveMealSheet, savedMealRow } from './meals.js';
-import { t, tn, tl, lang, sep, normDigits } from './i18n.js';
+import { t, tn, tl, lang, sep, normDigits, iso } from './i18n.js';
 
 const MEALS = ['Breakfast', 'Lunch', 'Dinner', 'Snacks'];
 // EU reference daily intakes for adults
@@ -57,7 +57,7 @@ export async function foodView(root) {
         h('button', { class: 'btn primary grow', onclick: () => searchSheet(startMeal, date) }, t('+ Add food')),
         h('button', { class: 'btn ghost', 'aria-label': t('Scan a barcode'), onclick: async () => { const f = await scanFood(); if (f) amountSheet({ food: f, meal: startMeal, date }); refresh(); } }, t('Scan')),
         h('button', { class: 'btn ghost', 'aria-label': t('Photo of your food (AI)'), onclick: () => import('./ai-food.js').then(m => m.photoFood({ date, meal: startMeal })) }, t('📷 Photo'))),
-      h('button', { class: 'link small', onclick: () => microSheet(tot, date) }, pills.taken.length ? t('Vitamins & minerals · incl. {names} ›', { names: pills.taken.map(p => p.short).join(sep()) }) : t('Vitamins & minerals ›'))),
+      h('button', { class: 'link small', onclick: () => microSheet(tot, date) }, pills.taken.length > 2 ? t('Vitamins & minerals · incl. {n} supplements ›', { n: pills.taken.length }) : pills.taken.length ? t('Vitamins & minerals · incl. {names} ›', { names: pills.taken.map(p => p.short).join(sep()) }) : t('Vitamins & minerals ›'))),
     habits,
     MEALS.map(meal => {
       const list = entries.filter(e => e.meal === meal);
@@ -401,11 +401,11 @@ async function microSheet(food, date, { dish } = {}) {
   const line = (label, v, unit, ref, cls = 'ok') => h('div', { class: 'micro' },
     h('div', { class: 'mrow' }, h('span', {}, label), h('b', { class: 'num' }, `${fmt(v, v < 10 ? 1 : 0)} ${unit}` + (ref ? ` · ${fmt(v / ref * 100)}%` : ''))),
     ref ? bar(v, ref, cls) : null);
-  const vit = dish ? null : activeHabits().find(x => x.id === 'vitamins' && pillOf(x));
+  const vitHb = dish ? null : activeHabits().find(x => x.id === 'vitamins' && pillOf(x)), vit = vitHb ? await pillOnDay(vitHb, date) : null; // the product of that day
   sheet(t('Vitamins & minerals'), b => {
     add(b, h('p', { class: 'muted' }, dish ? t('What "{name}" gives you, compared with the EU daily reference for adults. Foods with no data for a nutrient count as zero.', { name: dish }) : t('Totals for this day compared with the EU daily reference for adults. Foods with no data for a nutrient count as zero, so real intake can be higher.')),
       pills.taken.length ? h('p', { class: 'pill-note' }, t('💊 Includes {list}.', { list: pills.taken.map(p => `${p.count > 1 ? fmt(p.count) + ' × ' : ''}${p.name} (${p.dose})`).join(sep()) }))
-        : vit ? h('p', { class: 'muted small' }, date === today() ? t('{name} not ticked off today yet. Tick Vitamins and it is added here.', { name: pillOf(vit).name }) : t('{name} not ticked off this day yet. Tick Vitamins and it is added here.', { name: pillOf(vit).name })) : null,
+        : vit ? h('p', { class: 'muted small' }, date === today() ? t('{name} not ticked off today yet. Tick Vitamins and it is added here.', { name: iso(vit.name) }) : t('{name} not ticked off this day yet. Tick Vitamins and it is added here.', { name: iso(vit.name) })) : null,
       MICROS.map(([k, label, ref]) => line(t(label), tot[k] || 0, (data.units[k] || 'g').split(' ')[0], k === 'fibre' ? settings.fibre || DEFAULTS.fibre || 30 : ref, k === 'salt' ? 'f' : 'ok')), // fibre % of the user's goal, as in the Food summary
       pills.extra.length ? [h('h3', {}, t('Only from your supplements')), pills.extra.map(([label, v, unit, ref]) => line(label, v, unit, ref))] : null);
   }, { full: true });

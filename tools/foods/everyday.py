@@ -320,6 +320,7 @@ FOODS = [
     (1863, 'Appelsinjuice', 'Orange juice', 'drink', GLASS(200), 'juice'),
     (1866, 'Æblejuice', 'Apple juice', 'drink', GLASS(200), 'juice'),
     (1872, 'Smoothie', 'Smoothie', 'drink', GLASS(250), ''),
+    (1683, 'Milkshake', 'Milkshake', 'drink', GLASS(300), 'shake milkshake'),  # 0.23.0: "milkshake" listed only chain shakes
     (1893, 'Saftevand', 'Squash / cordial (diluted)', 'drink', GLASS(250), 'saft læskedrik'),
     (1884, 'Iste', 'Iced tea', 'drink', P('1 flaske', '1 bottle', 500), ''),
     (2384, 'Energidrik', 'Energy drink', 'drink', P('1 dåse', '1 can', 250), 'red bull monster'),
@@ -356,6 +357,10 @@ FOODS = [
     (419, 'Forårsruller', 'Spring rolls', 'meal', None, ''),
     (2391, 'Tomatsuppe', 'Tomato soup', 'meal', PORTION(300), 'suppe'),
 ]
+
+# extra search words added after the DTU entries are merged (ids from either list)
+EXTRA_KW = {59: 'havregrød grød porridge', 1863: 'آبمیوه', 1866: 'آبمیوه', 194: 'آبمیوه', 1867: 'آبمیوه juice', 1862: 'آبمیوه juice',
+            838: 'bagel'}
 
 
 def main():
@@ -398,6 +403,10 @@ def main():
         if e.get('portion'): item['portion'] = e['portion']
         if e.get('kw'): item['kw'] = e['kw']
         out.append(item)
+    # 0.23.0 (bug hunt): words people type that found nothing ("havregrød" = porridge made from oats, Persian «آبمیوه» = juice)
+    for item in out:
+        extra = EXTRA_KW.get(item['id'])
+        if extra: item['kw'] = (item.get('kw', '') + ' ' + extra).strip()
     if errors:
         print('\n'.join(errors)); sys.exit(1)
     doc = {

@@ -36,7 +36,7 @@ for i, it in enumerate(src['items']):
     slug = re.sub(r'[^a-z0-9]+', '-', (it['name_en'] or it['name_da']).lower()).strip('-')[:48]
     items.append({'id': slug, 'da': it['name_da'], 'en': it['name_en'], 'place': place, 'brand': brand, 'per': per,
                   'portion': {'da': it.get('portion_label_da') or '1 portion', 'en': it.get('portion_label_en') or '1 portion', 'g': g},
-                  'n': n, 'confidence': it.get('confidence', ''), 'sources': it.get('source_urls') or [], 'note': it.get('note', '')})
+                  'n': n, 'confidence': it.get('confidence', ''), 'sources': it.get('source_urls') or [], 'note': it.get('note', ''), **({'kw': it['kw']} if it.get('kw') else {})})
     fid = it.get('frida_id')
     if fid and fid not in KEEP and it.get('confidence') == 'measured': replaces.add(fid)
 # Vitamins & minerals (0.13.1): tools/foods/takeaway-micros.json {id: {n, frida, factor, note}} = the closest Frida dish,
@@ -49,6 +49,28 @@ for x in items:
     for k, v in (mi.get('n') or {}).items():
         if k not in ('kcal', 'protein', 'carbs', 'fat') and v is not None and v >= 0: x['n'].setdefault(k, round(float(v), 2))
     x['microNote'] = mi.get('note', '')
+# 0.23.0 (bug hunt): DTU weighed the sushi pieces but gives only kcal for them, so their protein / carbs / fat (and the sugar
+# and saturated fat already filled above, which were bigger than the missing carbs / fat) come from the Frida dish their
+# vitamins come from (takeaway sushi 1975), scaled to the piece's kcal; marked `estimated` and said in the note.
+FRIDA0 = {f['id']: f['per100g'] for f in json.load(open(os.path.join(ROOT, 'data', 'foods', 'foods.json')))['foods']}
+MACRO_FROM = {'deep-fried-sushi-roll-tempura-hot-roll-1-piece': 1975}  # no micros entry: the closest Frida dish is still takeaway sushi
+for x in items:
+    if x['per'] != '100g' or all(x['n'].get(k) is not None for k in ('protein', 'carbs', 'fat')): continue
+    mi = MICROS.get(x['id']) or {}
+    fid = int(re.match(r'\D*(\d*)', str(mi.get('frida') or MACRO_FROM.get(x['id']) or '')).group(1) or 0)  # 'f:1975 Sushi, takeaway'
+    ref = FRIDA0.get(fid)
+    if not ref or not ref.get('kcal'): continue
+    r = x['n']['kcal'] / ref['kcal']
+    est = [k for k in ('protein', 'carbs', 'fat') if x['n'].get(k) is None]
+    for k in est: x['n'][k] = round(ref[k] * r, 1)
+    x['estimated'] = est
+    x['note'] = (x.get('note', '') + ' Protein, carbs and fat: estimated from the Danish food database\'s takeaway sushi, scaled to these calories (DTU gives only kcal for single pieces).').strip()
+for x in items:  # never more sugar than carbs, saturated than all fat, fibre than carbs (0.23.0)
+    n = x['n']
+    if n.get('carbs') is not None:
+        for k in ('sugar', 'fibre'):
+            if n.get(k) is not None: n[k] = min(n[k], n['carbs'])
+    if n.get('fat') is not None and n.get('satFat') is not None: n['satFat'] = min(n['satFat'], n['fat'])
 # Chain items with FULL numbers per portion (0.21.0, owner: "it only added the kcals, no vitamins, no proteins"):
 # tools/foods/chains-dk.json {items: [{id, brand, section, en, da, portion_en, portion_da, n: {kcal, protein, carbs, sugar,
 # fat, satFat, fibre, salt}, weight, how, country, sources, like: [[frida id, energy share], ...], kw, old, oldG}]}.
@@ -93,6 +115,7 @@ for c in CH:
             if v is not None: n[k] = r3(v)
     if n.get('salt') is not None: n['sodium'] = round(n['salt'] * 400)
     if n.get('sugar') is not None and n.get('carbs') is not None: n['sugar'] = min(n['sugar'], n['carbs'])
+    if n.get('fibre') is not None and n.get('carbs') is not None: n['fibre'] = min(n['fibre'], n['carbs'])
     if n.get('satFat') is not None and n.get('fat') is not None: n['satFat'] = min(n['satFat'], n['fat'])
     x = {'id': c['id'], 'da': c['da'], 'en': c['en'], 'place': c['brand'], 'brand': c['brand'], 'per': 'portion',
          'portion': {'da': c.get('portion_da') or '1 portion', 'en': c.get('portion_en') or '1 portion', 'g': None},
@@ -131,8 +154,11 @@ for fn in sorted(glob.glob(os.path.join(ROOT, 'tools', 'foods', 'chains-more-*.j
                 v = like_value(like, k, kc)
                 if v is not None: n[k] = v
         if n.get('sugar') is not None and n.get('carbs') is not None: n['sugar'] = min(n['sugar'], n['carbs'])
+        if n.get('fibre') is not None and n.get('carbs') is not None: n['fibre'] = min(n['fibre'], n['carbs'])  # 0.23.0: a MAX dip printed 1.1 g fibre, 0.3 g carbs
         if n.get('satFat') is not None and n.get('fat') is not None: n['satFat'] = min(n['satFat'], n['fat'])
-        if w and w > 0:  # per 100 g
+        if c.get('n_per') == '100g':  # 0.23.0: numbers printed per 100 g (Emmerys) + a typical piece weight: already per 100 g
+            n = {k: (round(v) if k == 'kcal' else r3(v)) for k, v in n.items()}
+        elif w and w > 0:  # per 100 g
             n = {k: (round(v / w * 100) if k == 'kcal' else r3(v / w * 100)) for k, v in n.items()}
         else:
             n = {k: (round(v) if k == 'kcal' else r3(v)) for k, v in n.items()}

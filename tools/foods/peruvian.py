@@ -46,13 +46,13 @@ for it in src:
     meals = [m for m in it.get('meals') or [] if m in MEALS]
     if not meals: meals = ['main'] if kind in ('main', 'soup') else ['snack']
     icon = it.get('icon') if it.get('icon') in ICONS else 'plate'
-    words = ' '.join([it.get('es', ''), it.get('fa', '')] + list(it.get('search_words') or []) + ['peruvian peru peruansk peruviansk'])
+    words = ' '.join([it.get('es', ''), it.get('fa', '')] + list(it.get('search_words') or []) + ['peruvian peru peruansk peruviansk پرویی پرو غذای پرویی'])  # «غذای پرویی» = Peruvian food
     p = it['portion']
     x = {'id': s, 'kind': kind, 'en': it['en'], 'es': it.get('es', ''), 'da': it.get('da') or it['en'], 'fa': it.get('fa', ''), 'n': n,
          'icon': icon, 'kw': words, 'meals': meals,
          'portion': {'g': p['g'], 'en': p.get('label_en', '1 portion'), 'da': p.get('label_da', '1 portion')},
          'method': it.get('method', ''), 'note': it.get('note_short', ''), 'microNote': mi.get('note', ''),
-         'sources': [q['url'] for q in it.get('sources', []) if q.get('url')]}
+         'sources': list(dict.fromkeys(q['url'] for q in it.get('sources', []) if q.get('url')))}  # one link once (27 dishes listed a URL twice)
     for lg in ('da', 'fa'):
         tr = (NOTES.get(s) or {}).get(lg) or {}
         if tr.get('note') and x['note']: x['note_' + lg] = tr['note']

@@ -1621,5 +1621,14 @@
  "1 empanada": "1 empanada",
  "1 plate (rings with syrup)": "1 tallerken (ringe med sirup)",
  "1 alfajor": "1 alfajor",
- "1 glass (200 ml)": "1 glas (200 ml)"
+ "1 glass (200 ml)": "1 glas (200 ml)",
+ "Keep both": "Behold begge",
+ "Replace": "Erstat",
+ "Use it": "Brug den",
+ "Vitamins & minerals · incl. {n} supplements ›": "Vitaminer & mineraler · inkl. {n} kosttilskud ›",
+ "You already have \"{old}\". Replace it with {name}?": "Du har allerede \"{old}\". Vil du erstatte den med {name}?",
+ "Your Creatine is {old}. Use {name} instead?": "Dit kreatin er {old}. Vil du bruge {name} i stedet?",
+ "Your Vitamins are {old}. Use {name} instead?": "Dine vitaminer er {old}. Vil du bruge {name} i stedet?",
+ "billion CFU": "mia. CFU",
+ "{name} is already in Water & supplements. Tick it off on Food or Progress.": "{name} er allerede i Vand & kosttilskud. Sæt flueben under Mad eller Fremskridt."
 }

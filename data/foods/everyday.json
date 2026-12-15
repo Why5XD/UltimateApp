@@ -778,7 +778,7 @@
 "en": "1 portion",
 "g": 55
 },
-"kw": "oatmeal havre grød porridge"
+"kw": "oatmeal havre grød porridge havregrød grød porridge"
 },
 {
 "id": 396,
@@ -3060,7 +3060,7 @@
 "en": "1 glass",
 "g": 200
 },
-"kw": "juice"
+"kw": "juice آبمیوه"
 },
 {
 "id": 1866,
@@ -3072,7 +3072,7 @@
 "en": "1 glass",
 "g": 200
 },
-"kw": "juice"
+"kw": "juice آبمیوه"
 },
 {
 "id": 1872,
@@ -3084,6 +3084,18 @@
 "en": "1 glass",
 "g": 250
 }
+},
+{
+"id": 1683,
+"da": "Milkshake",
+"en": "Milkshake",
+"cat": "drink",
+"portion": {
+"da": "1 glas",
+"en": "1 glass",
+"g": 300
+},
+"kw": "shake milkshake"
 },
 {
 "id": 1893,
@@ -3524,7 +3536,7 @@
 "en": "1 piece",
 "g": 60
 },
-"kw": "bolle boller rundstykke"
+"kw": "bolle boller rundstykke bagel"
 },
 {
 "id": 1703,
@@ -4400,7 +4412,7 @@
 "en": "1 glass",
 "g": 200
 },
-"kw": "juice most"
+"kw": "juice most آبمیوه"
 }
 ]
 }
