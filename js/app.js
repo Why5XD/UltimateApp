@@ -136,20 +136,68 @@ function drawRest() {
 }
 
 /* ---------- Offline + updates ---------- */
+// 0.22.2 (the 0.22.1 flashlight fix never reached the owner's phone): the Android app and an installed web app can stay
+// open in the background for days, and the browser only looks for a new version when a page is OPENED. So the app now
+// looks again every time it comes back to the front (at most every 10 minutes), and a ready update loads by itself:
+// right away when the app was just opened / brought back and not touched yet, else the next time it comes back.
+// Only when nothing is open (no sheet, no typing): everything is saved in the phone's database, the tab is kept.
+let swReg = null, updateReady = false, lastCheck = Date.now(), returnedAt = Date.now(), touchedAt = 0;
+document.addEventListener('pointerdown', () => { touchedAt = Date.now(); }, true);
+const quiet = () => !document.querySelector('.sheet-wrap.open') && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement && document.activeElement.tagName) || '');
+function reloadForUpdate() {
+  // never more than once in 10 minutes (a web host that briefly serves two versions must not make the app reload again and again)
+  try {
+    if (Date.now() - Number(localStorage.getItem('lifestyle.autoReload') || 0) < 600000) return false;
+    localStorage.setItem('lifestyle.autoReload', String(Date.now()));
+    sessionStorage.setItem('reopen', state.tab === 'settings' ? 'settings' : 'tab:' + state.tab);
+  } catch { return false; }
+  location.reload(); return true;
+}
+function checkForUpdate() {
+  if (!swReg || Date.now() - lastCheck < 600000) return;
+  lastCheck = Date.now(); swReg.update().catch(() => {});
+}
 function registerSW() {
   if (!('serviceWorker' in navigator) || location.protocol === 'file:') return;
   navigator.serviceWorker.register('sw.js').then(reg => {
+    swReg = reg;
     reg.addEventListener('updatefound', () => {
       const nw = reg.installing;
       nw && nw.addEventListener('statechange', () => {
         if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+          updateReady = true;
+          if (forceReload) return location.reload(); // Settings → About → "Check for update" found it
+          if (document.hidden) return; // loads when the app comes back
+          if (Date.now() - returnedAt < 8000 && touchedAt < returnedAt && quiet() && reloadForUpdate()) return;
           const up = h('button', { class: 'toast update', onclick: () => location.reload() }, t('A new version is ready. Tap to reload.'));
           $('#toasts').append(up);
-          setTimeout(() => up.remove(), 9000); // gone after a while (it loads by itself next time the app opens)
+          setTimeout(() => up.remove(), 9000); // gone after a while (it loads by itself when the app comes back)
         }
       });
     });
   }).catch(() => {});
+}
+// Settings → About → "Check for update": 'found' (the app reloads by itself once it is installed), 'latest' or 'none'
+let forceReload = false;
+export async function updateNow() {
+  if (!('serviceWorker' in navigator)) return 'none';
+  const reg = swReg || await navigator.serviceWorker.getRegistration().catch(() => null);
+  if (!reg) return 'none';
+  if (updateReady) { location.reload(); return 'found'; }
+  lastCheck = Date.now();
+  await reg.update().catch(() => {});
+  if (updateReady) { location.reload(); return 'found'; }
+  if (!reg.installing && !reg.waiting) return 'latest';
+  forceReload = true;
+  if (reg.waiting) location.reload();
+  return 'found';
+}
+// called when the app comes back to the front
+function updateOnReturn() {
+  returnedAt = Date.now();
+  if (updateReady && quiet() && reloadForUpdate()) return true;
+  checkForUpdate();
+  return false;
 }
 
 /* ---------- Actions from the Android widgets (and #action=... links) ---------- */
@@ -206,6 +254,7 @@ async function boot() {
   // 0.20.2: a language change reloads the page; come back to Settings instead of Progress
   let back = null; try { back = sessionStorage.getItem('reopen'); sessionStorage.removeItem('reopen'); } catch {}
   if (back === 'settings' && !act) openSettings();
+  else if (back && back.startsWith('tab:') && !act && ['food', 'train', 'tools'].includes(back.slice(4))) await go(back.slice(4)); // after an update loaded by itself
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   setTimeout(warmDrawings, 4000);
   setTimeout(() => autoBackup().catch(() => {}), 6000); // Android app 1.6+: weekly backup file, quietly
@@ -213,6 +262,7 @@ async function boot() {
   setTimeout(() => loadShop(), 2500); // Danish shop products (barcode foods), ready before Add food is opened
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) return;
+    if (updateOnReturn()) return;
     if (today() !== lastDay) { if (state.foodDate === lastDay) state.foodDate = today(); lastDay = today(); }
     syncWidgetTaps().catch(() => {}).then(refresh);
     setTimeout(() => autoBackup().catch(() => {}), 3000);
@@ -221,5 +271,6 @@ async function boot() {
 const fullHeight = window.innerHeight;
 window.addEventListener('resize', () => document.body.classList.toggle('typing', window.innerHeight < fullHeight * 0.75));
 setInterval(() => { if (today() !== lastDay && !document.hidden) refresh(); }, 60000); // past midnight with the app open
+setInterval(() => { if (!document.hidden && Date.now() - lastCheck > 6 * 3600000) { lastCheck = 0; checkForUpdate(); } }, 600000); // open for hours
 console.info('LifeStyle', APP_VERSION);
 boot();

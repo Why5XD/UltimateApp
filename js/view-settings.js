@@ -3,7 +3,7 @@ import { coachSheet } from './coach.js';
 import { h, add, db, num, wholeNum, fmt, today, niceDate, settings, saveSettings, APP_VERSION, BACKUP_APPS } from './core.js';
 import { data } from './data.js';
 import { sheet, field, numInput, toast, confirmBox, header, card } from './ui.js';
-import { refresh, closeSettings, applyTheme } from './app.js';
+import { refresh, closeSettings, applyTheme, updateNow } from './app.js';
 import { onboarding } from './view-progress.js';
 import { native, saveFile, nativeVersion, NATIVE_LATEST, APK_URL, canAutoBackup, lastAutoBackup, autoBackup } from './native.js';
 import { habitsSheet, activeHabits, habitName } from './habits.js';
@@ -123,10 +123,9 @@ async function exportBackup() {
 
 async function checkUpdate() {
   if (!('serviceWorker' in navigator)) return toast(t('Updates need the installed app.'), 'warn');
-  const reg = await navigator.serviceWorker.getRegistration();
-  if (!reg) return toast(t('Not installed yet.'), 'warn');
-  await reg.update().catch(() => {});
-  toast(reg.waiting || reg.installing ? t('Update found. It installs in a moment.') : t('You have the latest version.'));
+  const r = await updateNow(); // 0.22.2: a found update loads by itself (it used to wait for the next start)
+  if (r === 'none') return toast(t('Not installed yet.'), 'warn');
+  toast(r === 'found' ? t('Update found. It installs in a moment.') : t('You have the latest version.'));
 }
 
 function credits() {
