@@ -145,6 +145,7 @@ for fn in sorted(glob.glob(os.path.join(ROOT, 'tools', 'foods', 'chains-more-*.j
              'country': c.get('country') or '', 'sources': c.get('sources') or [], 'section': c.get('section') or '', 'weight': w,
              'microFrom': ['f:%d' % fid for fid, _ in like], 'kw': c.get('kw') or '', 'estimated': est}
         if c.get('icon'): x['icon'] = c['icon']
+        if c.get('old'): x['old'] = True  # no longer sold: kept for old diary rows, not in the everyday list
         if c['id'] in chain_ids: sys.exit(f"{c['id']} is in two chain files")
         chain_ids.add(c['id'])
         items.append(x)

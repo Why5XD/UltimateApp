@@ -21,11 +21,11 @@
  },
  "arroz-con-pollo": {
   "da": {
-   "note": "Ris kogt grønne med koriander og øl, med et kyllingelår, ærter, gulerod og rød peber. Løgsalaten ovenpå er ikke regnet med; mængden af olie varierer meget fra kok til kok.",
+   "note": "Ris kogt grønne med koriander (ofte med øl), med et kyllingelår, ærter, gulerod og rød peber. Løgsalaten ovenpå er ikke regnet med; mængden af olie varierer meget fra kok til kok.",
    "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; gulerod og rød peber giver A- og C-vitamin; kyllingelåret giver zink, B12 og niacin; koriander og spinat giver K-vitamin; risene er regnet uberigede."
   },
   "fa": {
-   "note": "برنجی که با گشنیز و آبجو سبز پخته می‌شود، با ران مرغ، نخودفرنگی، هویج و فلفل دلمه‌ای قرمز. سالاد پیازِ رویش حساب نشده است؛ مقدار روغن از آشپزی به آشپز دیگر خیلی فرق می‌کند.",
+   "note": "برنجی که با گشنیز (اغلب با آبجو) سبز پخته می‌شود، با ران مرغ، نخودفرنگی، هویج و فلفل دلمه‌ای قرمز. سالاد پیازِ رویش حساب نشده است؛ مقدار روغن از آشپزی به آشپز دیگر خیلی فرق می‌کند.",
    "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ هویج و فلفل دلمه‌ای قرمز ویتامین A و C می‌دهند؛ ران مرغ روی، B12 و نیاسین می‌دهد؛ گشنیز و اسفناج ویتامین K اضافه می‌کنند؛ برنج بدون ویتامین افزوده حساب شده است."
   }
  },
@@ -95,7 +95,7 @@
    "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; bønnerne giver fibre, folat, jern, magnesium og kalium; stegeolien giver E- og K-vitamin; risene er regnet uberigede."
   },
   "fa": {
-   "note": "برنج و لوبیای مانده که له و با پیاز، سیر و فلفل به شکل کیکی ترد سرخ می‌شود. استیک، تخم‌مرغ نیمرو یا موز سرخ‌شدهٔ رویش حساب نشده است.",
+   "note": "برنج و لوبیای مانده که له و با پیاز، سیر و فلفل به شکل کتلتی ترد سرخ می‌شود. استیک، تخم‌مرغ نیمرو یا موز سرخ‌شدهٔ رویش حساب نشده است.",
    "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ لوبیا فیبر، فولات، آهن، منیزیم و پتاسیم می‌دهد؛ روغن سرخ‌کردن ویتامین E و K می‌دهد؛ برنج بدون ویتامین افزوده حساب شده است."
   }
  },
@@ -111,11 +111,11 @@
  },
  "rocoto-relleno": {
   "da": {
-   "note": "En stærk rocoto-peber, blancheret så den bliver mildere, fyldt med oksekød, løg, rosiner, oliven, æg og jordnødder og bagt med æg, mælk og ost. Kartoffelgratinen ved siden af er ikke regnet med.",
+   "note": "En stærk rocoto-peber, blancheret så den bliver mildere, fyldt med oksekød, løg, rosiner, oliven, æg og jordnødder og bagt med æg, mælk og ost. Perus egen fødevaretabel giver næsten det samme (136 kcal pr. 100 g). Kartoffelgratinen ved siden af er ikke regnet med.",
    "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; peberen giver A- og K-vitamin (rocoto er regnet med C-vitamin fra Perus egen fødevaretabel, langt lavere end for andre chilier); kondenseret mælk og ost giver calcium; oksekødet giver jern, zink og B12."
   },
   "fa": {
-   "note": "فلفل تند روکوتو که چند بار آب‌پز می‌شود تا تندی‌اش کم شود، با گوشت، پیاز، کشمش، زیتون، تخم‌مرغ و بادام‌زمینی پر می‌شود و با تخم‌مرغ، شیر و پنیر در فر می‌پزد. خوراک سیب‌زمینی کنارش حساب نشده است.",
+   "note": "فلفل تند روکوتو که چند بار آب‌پز می‌شود تا تندی‌اش کم شود، با گوشت، پیاز، کشمش، زیتون، تخم‌مرغ و بادام‌زمینی پر می‌شود و با تخم‌مرغ، شیر و پنیر در فر می‌پزد. جدول مواد غذایی خود پرو تقریباً همین را می‌دهد (۱۳۶ kcal در هر ۱۰۰ g). خوراک سیب‌زمینی کنارش حساب نشده است.",
    "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ فلفل ویتامین A و K می‌دهد (ویتامین C روکوتو از جدول مواد غذایی خود پرو آمده و خیلی کمتر از فلفل‌های دیگر است)؛ شیر تغلیظ‌شده و پنیر کلسیم می‌دهند؛ گوشت گاو آهن، روی و B12 می‌دهد."
   }
  },
@@ -141,12 +141,12 @@
  },
  "pollo-a-la-brasa": {
   "da": {
-   "note": "Mindre sikkert: regnet ud fra målt amerikansk grillkylling, da der ikke fandtes peruvianske tal. Kylling marineret i sojasauce, hvidløg, spidskommen og øl og grillet på spyd; kød og skind, uden ben. Pommes frites og salat er separate fødevarer.",
-   "microNote": "Værdierne er USDA's målte grillkylling (kød og skind), ikke en opskrift; kylling giver niacin, B6, B12, selen, zink og fosfor; natriummet kommer fra krydderiet, og peruvianske marinader med sojasauce kan være saltere.."
+   "note": "Fra Perus egen fødevaretabel: gennemsnittet af en kvart kylling med bryst og vinge (magrere, 170 kcal pr. 100 g) og en kvart med lår (213). Kylling marineret i sojasauce, hvidløg, spidskommen og øl og grillet på spyd; kød og skind, uden ben. Pommes frites og salat er separate fødevarer.",
+   "microNote": "Kalorier, protein, fedt, natrium, kalium, calcium, fosfor, jern, zink, thiamin, riboflavin og niacin er Perus målte værdier for pollo a la brasa; de øvrige vitaminer og mineraler kommer fra amerikansk grillkylling af de samme stykker, omregnet til den peruvianske protein- og fedtmængde; kylling giver niacin, B6, B12, selen, zink og fosfor, og natriummet kommer fra marinaden."
   },
   "fa": {
-   "note": "کمتر مطمئنیم: از مرغ کبابی آمریکاییِ اندازه‌گیری‌شده حساب شده، چون عدد پرویی پیدا نشد. مرغی که در سس سویا، سیر، زیره و آبجو خوابانده و روی سیخ گردان کباب می‌شود؛ گوشت و پوست، بدون استخوان. سیب‌زمینی سرخ‌کرده و سالاد جدا حساب می‌شوند.",
-   "microNote": "این مقادیر از مرغ کبابیِ اندازه‌گیری‌شدهٔ USDA (گوشت و پوست) است، نه از دستور پخت؛ مرغ نیاسین، ویتامین B6، B12، سلنیوم، روی و فسفر می‌دهد؛ سدیم از چاشنی است و مرینیت پرویی با سس سویا می‌تواند شورتر باشد.."
+   "note": "از جدول مواد غذایی خود پرو: میانگین یک چهارم مرغِ سینه و بال (کم‌چرب‌تر، ۱۷۰ kcal در هر ۱۰۰ g) و یک چهارم مرغِ ران (۲۱۳). مرغی که در سس سویا، سیر، زیره و آبجو خوابانده و روی سیخ گردان کباب می‌شود؛ گوشت و پوست، بدون استخوان. سیب‌زمینی سرخ‌کرده و سالاد را جدا ثبت کنید.",
+   "microNote": "کالری، پروتئین، چربی، سدیم، پتاسیم، کلسیم، فسفر، آهن، روی، تیامین، ریبوفلاوین و نیاسین مقادیر اندازه‌گیری‌شدهٔ خود پرو برای پویو آ لا براسا است؛ بقیهٔ ویتامین‌ها و مواد معدنی از مرغ کبابی آمریکاییِ همان تکه‌ها آمده و به اندازهٔ پروتئین و چربی پرویی تبدیل شده است؛ مرغ نیاسین، ویتامین B6، B12، سلنیوم، روی و فسفر می‌دهد و سدیم از مرینیت است."
   }
  }
 }

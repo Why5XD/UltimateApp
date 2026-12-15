@@ -39,7 +39,7 @@ for it in src:
     if n.get('salt') is not None and n.get('sodium') is None: n['sodium'] = round(n['salt'] * 400)
     for sub, main in (('sugar', 'carbs'), ('satFat', 'fat'), ('fibre', 'carbs')):
         if n.get(sub) is not None and n.get(main) is not None and n[sub] > n[main] and sub != 'fibre': n[sub] = n[main]
-    calc = 4 * n.get('protein', 0) + 4 * n.get('carbs', 0) + 9 * n.get('fat', 0) + 2 * n.get('fibre', 0)
+    calc = 4 * n.get('protein', 0) + 4 * n.get('carbs', 0) + 9 * n.get('fat', 0) + 2 * n.get('fibre', 0) + 7 * n.get('alcohol', 0)
     if n['kcal'] > 5 and abs(calc - n['kcal']) > max(12, 0.15 * n['kcal']): bad.append(f"{s}: {n['kcal']} kcal vs {round(calc)} from the macros")
     kind = it.get('kind') if it.get('kind') in KINDS else None
     if not kind: bad.append(f"{s}: kind {it.get('kind')!r} is not one of {KINDS}")

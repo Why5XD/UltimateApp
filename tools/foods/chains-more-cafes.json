@@ -2,17 +2,17 @@
  "chains": {
   "Lagkagehuset": {
    "in_denmark": "Danish bakery chain (Ole & Steen abroad) with shops across Denmark; shop list at https://lagkagehuset.dk/butikker and full Danish menu at https://lagkagehuset.dk/menu (seen 14 Dec 2026).",
-   "nutrition_source": "Lagkagehuset's own Danish 'Varedeklaration' PDF per product (linked from every product page on lagkagehuset.dk): net weight of one piece + full Danish nutrition table per 100 g (energy, fat, saturates, carbs, sugars, fibre, protein, salt). Complete for every item used; 2 checked items had no PDF (kanelstangstykke, brunsvigerstykke) and were left out, the whole kanelstang (525 g, to share) was skipped.",
+   "nutrition_source": "Lagkagehuset's own Danish 'Varedeklaration' PDF per product (linked from every product page on lagkagehuset.dk): net weight of one piece + full Danish nutrition table per 100 g (energy, fat, saturates, carbs, sugars, fibre, protein, salt). Complete for every item used; 2 checked items had no PDF (kanelstangstykke, brunsvigerstykke) and were left out, the whole kanelstang (525 g, to share) was skipped. Checker 2 (15 Dec 2026): 34 of 47 Varedeklaration PDFs re-read (all numbers and net weights match); every product id is on lagkagehuset.dk/menu.",
    "count": 47
   },
   "Starbucks": {
    "in_denmark": "Starbucks coffee houses in Denmark, e.g. in Salling department stores and Fisketorvet. Salling Group publishes the Danish Starbucks allergen guides that list every item used here: food https://viewer.ipaper.io/salling-group/salling/starbucks/ and drinks https://viewer.ipaper.io/salling-group/salling/starbucks-drikke/ (\"Holiday FY27\"), seen 14 Dec 2026; Danish menu also on Wolt: https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling. (A 2024 trade article, https://www.worldcoffeeportal.com/news/malaysias-berjaya-food-to-open-licensed-starbucks-stores-in-three-nordic-markets/, names Berjaya Food as a new licensed operator in Denmark.) The Danish food allergen guide names the Danish shops it covers (Salling Aarhus, Salling Aalborg, Waves KBH, Næstved Storcenter, Skalborg, Fisketorvet KBH, Frederiksbergcenteret, Vejle, Rosengårdscentret Odense, Rådhuspladsen, Nørreport, Borgporten Aarhus, Odense, Industriens Hus KBH, Fiolstræde KBH), re-checked 14 Dec 2026.",
-   "nutrition_source": "No Danish table: starbucks.dk did not answer (connection reset). Used Starbucks Norway's official PDFs from starbucks.no/nutrition: the core beverage book 2026 (every drink by size and milk: kcal, fat, saturates, carbs, sugar, fibre, protein, salt) and the food/pastry table (2026-11). Bakery items only where the Danish menu has the same product AND the Swedish and Norwegian tables agree exactly (shared Nordic product). Danish sandwiches and Danish pastries (kardemommesnurre, skovbærsnurre, honninghjerte, norske klejner) are local and have no published numbers, so they were left out. Drinks: Grande with semi-skimmed milk, only drinks listed in the Danish allergen guide. Checker (14 Dec 2026): every drink and cake number re-read from the Norwegian PDFs; the semi-skimmed Chai / Matcha latte rows print saturated fat almost equal to total fat (typo), so saturated fat is left empty there.",
+   "nutrition_source": "No Danish table: starbucks.dk did not answer (connection reset). Used Starbucks Norway's official PDFs from starbucks.no/nutrition: the core beverage book 2026 (every drink by size and milk: kcal, fat, saturates, carbs, sugar, fibre, protein, salt) and the food/pastry table (2026-11). Bakery items only where the Danish menu has the same product AND the Swedish and Norwegian tables agree exactly (shared Nordic product). Danish sandwiches and Danish pastries (kardemommesnurre, skovbærsnurre, honninghjerte, norske klejner) are local and have no published numbers, so they were left out. Drinks: Grande with semi-skimmed milk, only drinks listed in the Danish allergen guide. Checker (14 Dec 2026): every drink and cake number re-read from the Norwegian PDFs; the semi-skimmed Chai / Matcha latte rows print saturated fat almost equal to total fat (typo), so saturated fat is left empty there. Checker 2 (15 Dec 2026): all 28 drink rows and 6 cake rows re-read from the same Norwegian (and Swedish) PDFs and the Danish drinks/food allergen guides (flipbook.salling.dk), all match.",
    "count": 34
   },
   "Emmerys": {
    "in_denmark": "Danish organic bakery and coffee chain; shop finder https://emmerys.dk/find-din-emmerys/ (seen 14 Dec 2026).",
-   "nutrition_source": "Emmerys' own Danish 'Produktoversigt - for oplysninger om allergener' PDF (dated 08-04-2026, linked from the FAQ on emmerys.dk): per 100 g energy (kJ), protein, carbohydrate, fat, fibre and salt. No sugar, no saturated fat and no piece weights, so items are per 100 g (sugar and saturated fat are left empty for the app to borrow from the like food). Left out: Easter/seasonal items (påskebolle, påskekage, påskemuffin, påskeæg, svensk cremebolle, rabarbersnitte), the sandwich bun (it repeats the rugsigtebrød row), duplicate sliced loaves, 6 items whose printed energy is 14-20 % below what their own protein/carbs/fat give, so it is unclear which number is wrong (tebolle 232 vs 291 kcal, tebolle med rosiner 239 vs 295, pølsehorn 233 vs 271, kanelbrud 290 vs 338, kanelstang 314 vs 354, kardemomme-snurre 293 vs 342), and 3 cakes whose printed numbers fail the energy check (Gateau Marcel: 1710 kJ but 5.1 g protein, 11.4 g carbs, 28.7 g fat = 328 kcal vs 409 kcal; Tropisk kage: 6.6 g carbs, 241 vs 281 kcal; Emmerys kage: 3.0 g carbs, 218 vs 321 kcal; the carbohydrate column looks wrong). Checker (14 Dec 2026): all 37 rows re-read from the same PDF; the Spandauer row prints salt 0,0 g, which is left empty (estimated).",
+   "nutrition_source": "Emmerys' own Danish 'Produktoversigt - for oplysninger om allergener' PDF (dated 08-04-2026, linked from the FAQ on emmerys.dk): per 100 g energy (kJ), protein, carbohydrate, fat, fibre and salt. No sugar, no saturated fat and no piece weights, so items are per 100 g (sugar and saturated fat are left empty for the app to borrow from the like food). Left out: Easter/seasonal items (påskebolle, påskekage, påskemuffin, påskeæg, svensk cremebolle, rabarbersnitte), the sandwich bun (it repeats the rugsigtebrød row), duplicate sliced loaves, 6 items whose printed energy is 14-20 % below what their own protein/carbs/fat give, so it is unclear which number is wrong (tebolle 232 vs 291 kcal, tebolle med rosiner 239 vs 295, pølsehorn 233 vs 271, kanelbrud 290 vs 338, kanelstang 314 vs 354, kardemomme-snurre 293 vs 342), and 3 cakes whose printed numbers fail the energy check (Gateau Marcel: 1710 kJ but 5.1 g protein, 11.4 g carbs, 28.7 g fat = 328 kcal vs 409 kcal; Tropisk kage: 6.6 g carbs, 241 vs 281 kcal; Emmerys kage: 3.0 g carbs, 218 vs 321 kcal; the carbohydrate column looks wrong). Checker (14 Dec 2026): all 37 rows re-read from the same PDF; the Spandauer row prints salt 0,0 g, which is left empty (estimated). Checker 2 (15 Dec 2026): all 37 rows re-read from the PDF (still the file linked as the latest product list in the FAQ, ofte-stillede-sporgsmaal); emmerys.dk lists 35 shops in Copenhagen/Zealand and Aarhus.",
    "count": 37
   }
  },
@@ -23,7 +23,7 @@
   },
   {
    "chain": "Joe & The Juice",
-   "why": "joejuice.com's robots.txt forbids automated access without written permission, so the site was not read. No full nutrition table found anywhere: UK menus show kcal only (a station menu PDF on prod.highspeed1.co.uk for St Pancras: Tunacado 340 kcal, Joe's Club 430 kcal; Deliveroo UK listings seen only in search-result text: Tunacado 506, Joe's Club 529, Avocado 542, Serrano 535, Steak 524, Trust Your Gut 310, Muscle Up 327, The Nutty 527, Acai bowl 543 kcal; the two sources disagree). Macros only exist in user-made databases (FatSecret, fddb), so items would be kcal-only; rejected under the owner's 'not only kcal' rule."
+   "why": "joejuice.com's robots.txt forbids automated access without written permission, so nothing from the site is used here. No full nutrition table found anywhere: UK menus show kcal only (a station menu PDF on prod.highspeed1.co.uk for St Pancras: Tunacado 340 kcal, Joe's Club 430 kcal; Deliveroo UK listings seen only in search-result text: Tunacado 506, Joe's Club 529, Avocado 542, Serrano 535, Steak 524, Trust Your Gut 310, Muscle Up 327, The Nutty 527, Acai bowl 543 kcal; the two sources disagree). Macros only exist in user-made databases (FatSecret, fddb), so items would be kcal-only; rejected under the owner's 'not only kcal' rule."
   },
   {
    "chain": "IKEA restaurant & bistro",
@@ -1647,17 +1647,21 @@
    "evidence": "Lagkagehuset \"Varedeklaration\" PDF for item 107204 \"Passionssnitte\" (dated 21. august 2026), \"Næringsindhold pr. 100 g\": 1.514 kJ / 362.0 kcal, fat 24.0, sat. 13.0, carbs 34.0, sugars 27.0, fibre 2.3, protein 2.0, salt 0.3; \"Nettovægt: 115 g\" = one piece. Linked from the Danish product page, seen 14 Dec 2026. Per-portion = per 100 g x net weight / 100.",
    "like": [
     [
-     830,
-     0.7
+     1932,
+     0.45
     ],
     [
      1022,
-     0.3
+     0.35
+    ],
+    [
+     1580,
+     0.2
     ]
    ],
    "icon": "cake",
    "kw": "lagkagehuset ole steen bageri bakery passionssnitte passionsfrugt snitte vegansk vegan cake",
-   "notes": "Description on lagkagehuset.dk: En vegansk kage med en sprød chokoladebund bagt med puffede ris og kokos. Den har en mousse af plantebaseret fløde-alternativ, passionspuré og citron, og på toppen er der passionsgelé og hakket pistacie."
+   "notes": "Description on lagkagehuset.dk: En vegansk kage med en sprød chokoladebund bagt med puffede ris og kokos. Den har en mousse af plantebaseret fløde-alternativ, passionspuré og citron, og på toppen er der passionsgelé og hakket pistacie. Vegan (plant-based whip with coconut and rapeseed oil, 17 % passion fruit, cocoa mass, coconut, puffed rice), so vitamins and minerals are borrowed from vegan vanilla ice cream, dark chocolate and coconut cookies, not from a dairy cream cake."
   },
   {
    "id": "lagkagehuset-gaasebryst",
@@ -2442,7 +2446,7 @@
    "brand": "Starbucks",
    "section": "drink",
    "en": "Starbucks Caffè Mocha (with whipped cream)",
-   "da": "Starbucks Caffé Mocha",
+   "da": "Starbucks Caffè Mocha",
    "portion_en": "1 grande (473 ml)",
    "portion_da": "1 grande (473 ml)",
    "weight": 0,
@@ -2487,7 +2491,7 @@
    "brand": "Starbucks",
    "section": "drink",
    "en": "Starbucks Iced Caffè Mocha",
-   "da": "Starbucks Iced Caffé Mocha",
+   "da": "Starbucks Iced Caffè Mocha",
    "portion_en": "1 grande (473 ml)",
    "portion_da": "1 grande (473 ml)",
    "weight": 0,
@@ -3248,7 +3252,7 @@
    "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Peach Iced Tea (p. 87)\", size Grande: 74 kcal, fat 0.1, sat. 0.0, carbs 17.9, sugar 17.5, fibre 0.1, protein 0.1, salt 0.0. Drink listed in the Danish Starbucks allergen guide for drinks (\"Holiday FY27 Allergeninformation for drikkevarer\", Salling Group ipaper), seen 14 Dec 2026.",
    "like": [
     [
-     1889,
+     1884,
      1
     ]
    ],
@@ -4230,7 +4234,7 @@
    "brand": "Emmerys",
    "section": "bakery",
    "en": "Emmerys Chocolate croissant (marzipan, hazelnut)",
-   "da": "Emmerys Croissant chokolade",
+   "da": "Emmerys Chokoladecroissant",
    "portion_en": "100 g",
    "portion_da": "100 g",
    "weight": 100,
@@ -4342,7 +4346,7 @@
    "brand": "Emmerys",
    "section": "bakery",
    "en": "Emmerys Danish with custard and rhubarb-plum compote (spandauer)",
-   "da": "Emmerys Spandauer m. rabarber/blomme kompot",
+   "da": "Emmerys Spandauer m. rabarber-/blommekompot",
    "portion_en": "100 g",
    "portion_da": "100 g",
    "weight": 100,
@@ -4370,7 +4374,7 @@
     ]
    ],
    "icon": "danish",
-   "kw": "emmerys økologisk bageri bakery organic spandauer rabarber blomme kompot creme wienerbrød custard danish",
+   "kw": "emmerys økologisk bageri bakery organic spandauer rabarber blomme kompot creme wienerbrød custard danish rabarberkompot blommekompot",
    "notes": "Emmerys publishes numbers per 100 g only (no piece weight, no sugar or saturated fat): one portion here = 100 g, so weigh it or log grams. Organic. The table prints salt 0,0 g, which cannot be right for a wienerbrød (Emmerys' own tebirkes 0.59 g, croissant 0.84 g per 100 g), so salt is left empty and estimated from the like food (Frida spandauer)."
   },
   {
@@ -4378,7 +4382,7 @@
    "brand": "Emmerys",
    "section": "sweet",
    "en": "Emmerys Chocolate cream cake (no wheat flour)",
-   "da": "Emmerys Chokoladecreme kage",
+   "da": "Emmerys Chokoladecremekage",
    "portion_en": "100 g",
    "portion_da": "100 g",
    "weight": 100,
@@ -4410,7 +4414,7 @@
     ]
    ],
    "icon": "cake",
-   "kw": "emmerys økologisk bageri bakery organic chokoladecremekage chokoladekage chocolate cake glutenfri uden hvedemel",
+   "kw": "emmerys økologisk bageri bakery organic chokoladecremekage chokoladekage chocolate cake glutenfri uden hvedemel chokoladecreme kage",
    "notes": "Emmerys publishes numbers per 100 g only (no piece weight, no sugar or saturated fat): one portion here = 100 g, so weigh it or log grams. Organic."
   },
   {
@@ -4454,7 +4458,7 @@
    "brand": "Emmerys",
    "section": "sweet",
    "en": "Emmerys Chocolate pound cake",
-   "da": "Emmerys Choko sandkage",
+   "da": "Emmerys Chokosandkage",
    "portion_en": "100 g",
    "portion_da": "100 g",
    "weight": 100,
@@ -4486,7 +4490,7 @@
     ]
    ],
    "icon": "cake",
-   "kw": "emmerys økologisk bageri bakery organic chokosandkage sandkage chokolade pound cake chocolate",
+   "kw": "emmerys økologisk bageri bakery organic chokosandkage sandkage chokolade pound cake chocolate choko sandkage",
    "notes": "Emmerys publishes numbers per 100 g only (no piece weight, no sugar or saturated fat): one portion here = 100 g, so weigh it or log grams. Organic."
   },
   {
@@ -4570,7 +4574,7 @@
    "brand": "Emmerys",
    "section": "sweet",
    "en": "Emmerys Tosca slice (almond caramel)",
-   "da": "Emmerys Tosca snitte",
+   "da": "Emmerys Toscasnitte",
    "portion_en": "100 g",
    "portion_da": "100 g",
    "weight": 100,

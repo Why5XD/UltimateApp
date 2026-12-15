@@ -374,14 +374,14 @@
   ],
   "icon": "fries",
   "per100g": {
-   "kcal": 249,
-   "protein": 6.0,
-   "carbs": 11.7,
-   "fat": 19.8,
-   "fibre": 0.9
+   "kcal": 290,
+   "protein": 8.1,
+   "carbs": 15.2,
+   "fat": 22.0,
+   "fibre": 1.6
   },
   "portion": {
-   "g": 260,
+   "g": 190,
    "label_en": "1 plate, without sauces",
    "label_da": "1 tallerken, uden saucer"
   },
@@ -389,21 +389,21 @@
   "sources": [
    {
     "url": "https://perudelights.com/salchipapas-peruvian-fast-food/",
-    "what": "Recipe (Peru Delights (serves 2)): amounts used in grams (raw unless said; cups and spoons converted): 181 g French fries (fried), 196 g beef frankfurter, 4.5 g vegetable oil, 1 g parsley. Cooked weight about 383 g, 191 g a serving",
-    "values": "266 kcal, P6.9 C10.3 F21.8 fibre 0.8 per 100 g calculated (1016 kcal / 383 g cooked)"
+    "what": "Recipe (Peru Delights (serves 2)): amounts used in grams (raw unless said; cups and spoons converted): 181 g peeled potato deep-fried = 96 g French fries, 196 g beef frankfurter, 4.5 g vegetable oil, 1 g parsley. Cooked weight about 297 g, 149 g a serving",
+    "values": "305 kcal, P9.0 C12.6 F24.3 fibre 1.3 per 100 g calculated (908 kcal / 297 g cooked)"
    },
    {
     "url": "https://www.eatperu.com/salchipapas/",
-    "what": "Recipe (Eat Peru (serves 2)): amounts used in grams (raw unless said; cups and spoons converted): 425 g French fries (fried), 250 g meat frankfurter (Wiener), 2 g coriander. Cooked weight about 677 g, 338 g a serving",
-    "values": "231 kcal, P5.0 C13.2 F17.7 fibre 1.0 per 100 g calculated (1567 kcal / 677 g cooked)"
+    "what": "Recipe (Eat Peru (serves 2)): amounts used in grams (raw unless said; cups and spoons converted): 425 g peeled potato deep-fried = 225 g French fries, 250 g meat frankfurter (Wiener), 2 g coriander. Cooked weight about 477 g, 238 g a serving",
+    "values": "275 kcal, P7.2 C17.8 F19.8 fibre 1.9 per 100 g calculated (1313 kcal / 477 g cooked)"
    },
    {
     "url": "https://fdc.nal.usda.gov/",
-    "what": "USDA FoodData Central ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): SR Legacy beef frankfurter 173862, vegetable oil 171411, parsley 170416, meat frankfurter (Wiener) 172968, coriander 169997; FNDDS 2021-2023 French fries (fried) 2709458",
+    "what": "USDA FoodData Central ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): SR Legacy potato 170026, beef frankfurter 173862, vegetable oil 171411, parsley 170416, meat frankfurter (Wiener) 172968, coriander 169997; FNDDS 2021-2023 2709458 \"Potato, french fries, from fresh, fried\" used only for the frying yield (its portion table: \"1 oz, raw, yields\" 15 g fries) and the oil in the fries (its fat, 13.1 g per 100 g)",
     "values": "per-ingredient values used in calc_b.py"
    }
   ],
-  "notes": "Average of 2 recipe calculations (266 and 231 kcal/100 g). Atwater 4×6.0+4×11.7+9×19.8+2×0.9 = 251 vs 249 (+1 %) OK. All oil in the recipes counted as eaten unless said; salt added while cooking not counted. Fries: USDA FNDDS 2709458 \"Potato, french fries, from fresh, fried\", counted at the weight of the peeled raw potato (its protein and carbs match about the same weight of raw potato: the oil taken up replaces the water lost). Peru Delights: 1 russet potato = 213 g (USDA medium), peeled = 181 g (85 %, assumption); 4 beef sausages = 196 g (USDA beef frankfurter, 49 g each), browned in 1 tsp oil. Eat Peru: 500 g potatoes, peeled = 425 g; 250 g Wiener sausages (USDA meat frankfurter; its missing vitamin D, K and sugar from the beef frankfurter). Included: fries and sausage pieces. Not included: ketchup, mustard, mayonnaise and aji sauce (log them separately; Eat Peru's own 928 kcal a serving includes 1/2 cup mayonnaise for two). Portion 260 g = 1 plate, without sauces: average serving weight of the recipes (191 and 338 g), rounded.",
+  "notes": "Average of 2 recipe calculations (305 and 275 kcal/100 g). Atwater 4×8.1+4×15.2+9×22.0+2×1.6 = 294 vs 290 (+2 %) OK. All oil in the recipes counted as eaten unless said; salt added while cooking not counted. Fries: fresh potato sticks deep-fried; USDA FNDDS 2709458 \"Potato, french fries, from fresh, fried\" says 1 oz (28.35 g) raw potato yields 15 g fries, so fries weigh 0.53 × the peeled raw potato, and 13.1 g of every 100 g fries is frying oil (that food's own fat); the potato keeps all its nutrients (USDA raw potato 170026) and only loses water. That gives fries of 261 kcal/100 g (P3.9 C33 F13.3), just under USDA's measured restaurant fries (SR 169836: 289 kcal). (Checker's correction: the first version counted the fries at the raw potato weight with FNDDS 2709458's own 198 kcal values, which FNDDS builds as baked potato plus oil at 65 % water; that made the dish 249 kcal/100 g with only 11.7 g carbs.) Peru Delights: 1 russet potato = 213 g (USDA medium), peeled = 181 g (85 %, assumption) = 96 g fries; 4 beef sausages = 196 g (USDA beef frankfurter, 49 g each), browned in 1 tsp oil. Eat Peru: 3 large potatoes = 500 g, peeled = 425 g = 225 g fries; 250 g Wiener sausages (USDA meat frankfurter; its missing vitamin D, K and sugar from the beef frankfurter). Included: fries and sausage pieces. Not included: ketchup, mustard, mayonnaise and aji sauce (log them separately; Eat Peru's own 928 kcal a serving includes 1/2 cup mayonnaise for two). Portion 190 g = 1 plate, without sauces: average serving weight of the recipes (149 and 238 g), rounded. Cross-check: DTU's measured Danish \"pølsemix\" (sausage pieces with fries, Frida 1642) has 323 kcal, P8.0 C26.9 F19.9 per 100 g.",
   "note_short": "Peruvian street food: French fries mixed with fried slices of hot-dog sausage. Ketchup, mustard, mayonnaise and ají sauce are not included.",
   "search_words": [
    "salchipapas",
@@ -487,8 +487,7 @@
    "پاپا رینا",
    "پاپا رِینا",
    "پاپا رلنا",
-   "سیب زمینی شکم پر",
-   "کوکوی سیب زمینی"
+   "سیب زمینی شکم پر"
   ]
  },
  {
@@ -538,7 +537,7 @@
    }
   ],
   "notes": "Average of 2 recipe calculations (132 and 96 kcal/100 g). Atwater 4×7.4+4×6.6+9×6.3+2×0.5 = 114 vs 114 (-0 %) OK. Cooked weight = grams × yield (USDA raw/cooked energy ratios for meat and fish; sautéed vegetables ×0.9 = 10 % water lost, assumption; stock or water in soups × the share left after boiling); used here: onion ×0.90; beef stock ×0.90; tomato ×0.90. All oil in the recipes counted as eaten unless said; salt added while cooking not counted. Peru Delights: 3 tbsp oil, 1/2 onion = 55 g, 2 garlic, 2 tsp aji panca paste = 10.7 g, 1 tsp oregano, 2 tbsp tomato paste = 32 g, 1 lb minced beef = 454 g, 4 cups beef stock = 960 g (USDA home-made beef stock), 4 oz angel hair = 113 g dry, 1/2 cup evaporated milk = 126 g, 4 fried eggs = 184 g (USDA fried egg, 46 g). La Republica: 1 onion = 110 g, 1 tbsp garlic = 8.4 g, 600 g beef (counted as 85 % lean mince), 2 tbsp aji panca paste, 3 tbsp tomato paste, 1 tbsp oregano, 4 tomatoes = 492 g, 5 cups beef stock = 1,200 g, 125 g angel hair, 1 fried egg (as written: one egg); not given, so assumed: 1 tbsp oil for the onion, 1/2 cup evaporated milk (\"to taste\"). Soup: all solids stay in the pot (pasta counted dry, it takes up the broth); 10 % of the stock boils off (assumption); sauteed onion and tomato x0.9. Included: soup with beef, noodles, milk and the fried egg. Not included: fried or toasted bread (Peru Delights puts a slice under the egg; La Republica serves toasted baguette) - log it separately. Portion 560 g = 1 big bowl with the egg (no bread): average serving weight of the recipes (471 and 656 g), rounded. Cross-check: Peru's food table (TPCA 2023 SE 98 \"Sopa criolla con res\", restaurant bowl, stratum C (mostly broth)) gives 41 kcal/100 g.",
-  "note_short": "A Lima soup of minced beef, tomato and ají panca with angel-hair noodles, finished with evaporated milk and a fried egg. Bread is not included.",
+  "note_short": "Less sure: the two recipes differ (96 and 132 kcal per 100 g) and Lima restaurant bowls are much thinner (about 40). A Lima soup of minced beef, tomato and ají panca with angel-hair noodles, finished with evaporated milk and a fried egg. Bread is not included.",
   "search_words": [
    "sopa criolla",
    "sopa a la criolla",
@@ -674,7 +673,7 @@
    }
   ],
   "notes": "Average of 2 recipe calculations (121 and 103 kcal/100 g). Atwater 4×6.4+4×8.2+9×5.9+2×1.0 = 114 vs 112 (+1 %) OK. Cooked weight = grams × yield (USDA raw/cooked energy ratios for meat and fish; sautéed vegetables ×0.9 = 10 % water lost, assumption; stock or water in soups × the share left after boiling); used here: onion ×0.90; chicken stock ×0.90; green bell pepper ×0.90. Plain water carries no nutrients; its share left in the pot: ×0.8, ×0.9. All oil in the recipes counted as eaten unless said; salt added while cooking not counted. Peru Delights: 4 chicken legs = 880 g meat and skin without bone (220 g each, assumption as in the arroz con pollo), 1/4 cup oil, 1/2 cup onion = 80 g, 2 garlic, 2 fresh aji amarillo = 90 g, 2 cups coriander = 32 g, 1/4 cup water, 4 cups chicken stock = 960 g (USDA home-made), 1/2 red pepper = 60 g, 1 cup carrot = 128 g, 1 cup corn = 154 g, 1/2 cup rice = 92.5 g dry, 4 yellow potatoes = 680 g (170 g each), 1/2 cup peas = 72.5 g; the optional black beer left out. Eat Peru: 6 cups water = 1,420 g, 1 medium chicken = 1.5 kg (assumption) = 912 g meat and skin (USDA: 276 g per lb ready-to-cook); the peppers, onion and chive boiled in the broth are strained out (not counted); 3 tbsp olive oil, 1 onion, 3 garlic, 1 green pepper = 119 g, 2 tbsp aji amarillo paste = 32 g, 1 large carrot = 72 g, 1 cup coriander = 16 g, 2 corn ears = 180 g, 3 yellow potatoes = 510 g, 1/2 cup rice, 1/2 cup chicken livers = 70 g and 1/2 cup gizzards = 70 g (assumption: like USDA diced chicken, 140 g a cup), 1 cup peas = 145 g. Soup: Peru Delights' covered pot loses 10 % of the liquid, Eat Peru's longer, partly open boiling 20 % (assumptions); rice counted dry. Included: the green soup with chicken (no bones), rice, potato, corn, carrot and peas. Not included: lime and chili served on the side. Portion 840 g = 1 big bowl with a chicken piece: average serving weight of the recipes (810 and 873 g), rounded. Cross-check: Peru's food table (TPCA 2023 SE 1 \"Aguadito de pollo\", restaurant bowl, stratum C; strata A-E 38-45 kcal (mostly broth)) gives 45 kcal/100 g.",
-  "note_short": "A green soup of chicken, rice, potato, corn, carrot and peas, coloured and flavoured with lots of blended coriander and ají amarillo.",
+  "note_short": "Less sure: home recipes with a whole chicken leg in every bowl give over twice the calories of Lima restaurant bowls, which are mostly broth. A green soup of chicken, rice, potato, corn, carrot and peas, coloured and flavoured with lots of blended coriander and ají amarillo.",
   "search_words": [
    "aguadito",
    "aguadito de pollo",
@@ -750,8 +749,7 @@
    "kyllingesuppe",
    "کالدو د گایینا",
    "کالدو گایینا",
-   "سوپ مرغ",
-   "آبگوشت مرغ"
+   "سوپ مرغ"
   ]
  },
  {
@@ -866,7 +864,7 @@
     "values": "per-ingredient values used in calc_b.py"
    }
   ],
-  "notes": "Average of the Peru Delights recipe calculation (275 kcal/100 g) and USDA FNDDS 'Yuca fries' (269). Atwater 4×1.3+4×36.4+9×13.6+2×1.7 = 277 vs 272 (+2 %) OK. Peru Delights: 1/2 kg yuca, boiled then deep-fried; the boiled yuca counted at its raw weight (USDA raw cassava 169985). Frying as for chips: USDA FNDDS 2709458 fries from fresh potato have 13.1 g fat per 100 g and about the protein and carbs of the same weight of raw potato, so the fried weight is taken as the raw weight and 13 g of every 100 g is oil. Second source: USDA FNDDS 2709565 \"Yuca fries\" (USDA's own recipe calculation). Peru's food table measures Peruvian white yuca with more water than USDA's cassava (TPCA 2023 U 36 fresh 115 and U 37 boiled 136 kcal/100 g vs USDA raw 160); made with boiled Peruvian yuca the same fries would be about 251 instead of 275 kcal/100 g (-9 %). Included: the fried yuca sticks. Not included: the rocoto-cheese sauce (Peru Delights) or any other dip. Portion 85 g = 1 side: Peru Delights uses 1/2 kg yuca for 6.",
+  "notes": "Average of the Peru Delights recipe calculation (275 kcal/100 g) and USDA FNDDS 'Yuca fries' (269). Atwater 4×1.3+4×36.4+9×13.6+2×1.7 = 277 vs 272 (+2 %) OK. Peru Delights: 1/2 kg yuca, boiled then deep-fried; the boiled yuca counted at its raw weight (USDA raw cassava 169985). Frying: the fried weight is taken as the raw weight and 13 g of every 100 g is oil. This matches how USDA builds FNDDS 2709565 \"Yuca fries\": 100 g raw cassava + 15 g oil, water set at 49 %, which also weighs about 110 g, i.e. about the raw weight (cassava starts with only 60 % water; for potato fries this does not hold, see salchipapas). Second source: USDA FNDDS 2709565 \"Yuca fries\" (USDA's own recipe calculation). Peru's food table measures Peruvian white yuca with more water than USDA's cassava (TPCA 2023 U 36 fresh 115 and U 37 boiled 136 kcal/100 g vs USDA raw 160); made with boiled Peruvian yuca the same fries would be about 251 instead of 275 kcal/100 g (-9 %). Included: the fried yuca sticks. Not included: the rocoto-cheese sauce (Peru Delights) or any other dip. Portion 85 g = 1 side: Peru Delights uses 1/2 kg yuca for 6.",
   "note_short": "Cassava boiled until soft, cut in sticks and deep-fried, a side for fried fish and ceviche. Dips are not included.",
   "search_words": [
    "yuca frita",

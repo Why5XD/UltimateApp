@@ -2,16 +2,20 @@
  "chains": {
   "7-Eleven": {
    "in_denmark": "180 stores in Denmark (7-Eleven Danmark press release 22 Oct 2026, \"Jesper Østergaard stopper som CEO for 7-Eleven i Danmark efter 20 år\": \"vokset fra 44 til 180 butikker\"): https://via.ritzau.dk/pressemeddelelse/15240007/jesper-ostergaard-stopper-som-ceo-for-7-eleven-i-danmark-efter-20-ar ; store finder https://7-eleven.dk/find-butik ; current range in 7-Eleven's own Wolt shop https://wolt.com/da/dnk/hilleroed/venue/7-eleven-kbenhavnsvej (read 14 Dec 2026).",
-   "nutrition_source": "7-Eleven Denmark publishes NO nutrition values: https://7-eleven.dk/produktinformation lists ingredients and allergens only (bakery, hot dogs, sandwiches, toasts, hot snacks), read 14 Dec 2026. Used: (a) the Danish package labels of 7-Eleven own-brand wraps, sandwiches, salads and breakfast cups as entered in Open Food Facts (barcode per item; every one is in 7-Eleven's current Wolt range with the same barcode and its weight) - 17 items, \"dk\"; (b) ESTIMATES for the fransk hotdog (DTU 2024 weighed petrol-station hotdog parts + bun/dressing labels + Frida sausage) - 3 items; (c) ESTIMATES for 4 bakery items (Frida per 100 g x 7-Eleven's own weight on Wolt). Not covered: hot snacks (pølsehorn, pizza slices, taquitos, chicken tenders, panini, börek), croissants, muffins, coffee/cocoa/chai drinks, slush - no numbers and no reliable weight.",
+   "nutrition_source": "7-Eleven Denmark publishes NO nutrition values: https://7-eleven.dk/produktinformation lists ingredients and allergens only (bakery, hot dogs, sandwiches, toasts, hot snacks), read 14 Dec 2026. Used: (a) the Danish package labels of 7-Eleven own-brand wraps, sandwiches, salads and breakfast cups as entered in Open Food Facts (barcode per item; every one is in 7-Eleven's current Wolt range with the same barcode and its weight) - 17 items, \"dk\"; (b) ESTIMATES for the fransk hotdog (DTU 2024 weighed petrol-station hotdog parts + bun/dressing labels + Frida sausage) - 3 items; (c) ESTIMATES for 4 bakery items (Frida per 100 g x 7-Eleven's own weight on Wolt). Not covered: hot snacks (pølsehorn, pizza slices, taquitos, chicken tenders, panini, börek), croissants, muffins, coffee/cocoa/chai drinks, slush - no numbers and no reliable weight. Checker (15 Dec 2026): Wolt weights + barcodes and the Open Food Facts labels re-read for all 17 label items; hotdog estimates re-built with DTU's measured 7-Eleven hotdog (sample E).",
    "count": 24
   },
   "Circle K": {
    "in_denmark": "Circle K Danmark runs 432 locations in Denmark incl. 205 full-service stations and \"mere end 200 danske butikker\" (press release \"Circle K lander rekordresultat\", Via Ritzau 9 Sep 2026): https://via.ritzau.dk/pressemeddelelse/15148372/circle-k-lander-rekordresultat ; Danish food range https://www.circlek.dk/mad (read 14 Dec 2026).",
-   "nutrition_source": "Circle K's own Danish product information site https://foodinfo.circlekeurope.com/dk/products (linked as \"Ingredienser og allergener i vores produkter\"; 113 products): every product page has a \"Næringsindhold\" table per 100 g and per portion with the portion weight (energy kJ/kcal, fat, sat fat, carbs, sugars, fibre (often missing or 0.0), protein, salt). The page is rendered in the browser and recomputes the table from the chosen components (dressing, milk, bread, topping); the ticked choice is named in each item. Read 14 Dec 2026 with a normal browser render (no hidden API). Complete for food apart from fibre; drinks need the milk ticked (without it the page shows only the syrup).",
-   "count": 45
+   "nutrition_source": "Circle K's own Danish product information site https://foodinfo.circlekeurope.com/dk/products (linked as \"Ingredienser og allergener i vores produkter\"; 113 products): every product page has a \"Næringsindhold\" table per 100 g and per portion with the portion weight (energy kJ/kcal, fat, sat fat, carbs, sugars, fibre (often missing or 0.0), protein, salt). The page is rendered in the browser and recomputes the table from the chosen components (dressing, milk, bread, topping); the ticked choice is named in each item. Read 14 Dec 2026 with a normal browser render (no hidden API). Complete for food apart from fibre; drinks need the milk ticked (without it the page shows only the syrup). Checker (15 Dec 2026): all 45 pages re-rendered with the same ticks, numbers identical. Two gaps in Circle K's data were fixed: 'Kostfibre 0.0 g' on bread/dough items = missing (left empty, filled from the like food), and the 'Kyllingfilet velfærd' chicken part is missing from the protein row of 3 sandwiches (protein calculated from Circle K's energy, said per item). Grillet panini kylling/pesto removed (no chicken in its components).",
+   "count": 44
   }
  },
  "rejected": [
+  {
+   "chain": "Circle K",
+   "why": "Grillet panini kylling/pesto (foodinfo.circlekeurope.com/dk/products/1862, 181 g, 496 kcal, protein 13.9 g): the page lists bread, basil pesto, semi-dried tomatoes, mayo and spinach but NO chicken, so its totals leave the chicken out (kcal and protein too low). Removed by the checker, 15 Dec 2026."
+  },
   {
    "chain": "Circle K",
    "why": "K-Freeze slush (30 cl / 50 cl): the page gives 30 kcal/100 g for Frozen Coca-Cola but a portion of only 63 g / 94.5 g, which cannot be a 30/50 cl cup; left out rather than guess the cup weight."
@@ -392,7 +396,7 @@
     "https://foodinfo.circlekeurope.com/dk/products",
     "https://www.circlek.dk/mad/burger"
    ],
-   "evidence": "Circle K Europe food info, Denmark (https://foodinfo.circlekeurope.com/dk/products/2617), product \"CLASSIC BEEF BURGER\": table \"Næringsindhold\", column \"Portion (302.143g)\" (per portion; per-100 g column also read: 231 kcal), seen 14 Dec 2026. Product listed under foodinfo.circlekeurope.com/dk/products (Danish range).",
+   "evidence": "Circle K Europe food info, Denmark (https://foodinfo.circlekeurope.com/dk/products/2617), product \"CLASSIC BEEF BURGER\": table \"Næringsindhold\", column \"Portion (302.143g)\" (per portion; per-100 g column also read: 231 kcal), seen 14 Dec 2026. Product listed under foodinfo.circlekeurope.com/dk/products (Danish range). Checker: re-checked 15 Dec 2026 (page rendered in a normal browser, same component ticked: numbers identical).",
    "like": [
     [
      1616,
@@ -401,7 +405,7 @@
    ],
    "icon": "burger",
    "kw": "classic beef burger okseburger burger oksekød brioche",
-   "notes": "100 % beef patty (sous vide), brioche bun, pickles, tomato, crisp lettuce, red onion, ketchup, mayonnaise and burger dressing (circlek.dk/mad/burger). Fibre not given by Circle K."
+   "notes": "100 % beef patty (sous vide), brioche bun, pickles, tomato, crisp lettuce, red onion, ketchup, mayonnaise and burger dressing (circlek.dk/mad/burger). Fibre not given by Circle K. Circle K's protein/carbs/fat add up to ~754 kcal, a bit more than its energy figure 697 kcal (+8 %, inside the 12 % check; the same gap is in all three beef burgers). Kept as published."
   },
   {
    "id": "circlek-classic-beef-burger-ost",
@@ -429,7 +433,7 @@
     "https://foodinfo.circlekeurope.com/dk/products",
     "https://www.circlek.dk/mad/burger"
    ],
-   "evidence": "Circle K Europe food info, Denmark (https://foodinfo.circlekeurope.com/dk/products/2618), product \"CLASSIC BEEF BURGER M/OST\": table \"Næringsindhold\", column \"Portion (325.22g)\" (per portion; per-100 g column also read: 243 kcal), seen 14 Dec 2026. Product listed under foodinfo.circlekeurope.com/dk/products (Danish range).",
+   "evidence": "Circle K Europe food info, Denmark (https://foodinfo.circlekeurope.com/dk/products/2618), product \"CLASSIC BEEF BURGER M/OST\": table \"Næringsindhold\", column \"Portion (325.22g)\" (per portion; per-100 g column also read: 243 kcal), seen 14 Dec 2026. Product listed under foodinfo.circlekeurope.com/dk/products (Danish range). Checker: re-checked 15 Dec 2026 (page rendered in a normal browser, same component ticked: numbers identical).",
    "like": [
     [
      1619,
@@ -438,7 +442,7 @@
    ],
    "icon": "burger",
    "kw": "classic beef burger ost cheese cheeseburger okseburger",
-   "notes": "Classic Beef Burger + cheese. Fibre not given by Circle K."
+   "notes": "Classic Beef Burger + cheese. Fibre not given by Circle K. Circle K's protein/carbs/fat add up to ~847 kcal, a bit more than its energy figure 791 kcal (+7 %, inside the 12 % check; the same gap is in all three beef burgers). Kept as published."
   },
   {
    "id": "circlek-classic-beef-burger-ost-bacon",
@@ -466,7 +470,7 @@
     "https://foodinfo.circlekeurope.com/dk/products",
     "https://www.circlek.dk/mad/burger"
    ],
-   "evidence": "Circle K Europe food info, Denmark (https://foodinfo.circlekeurope.com/dk/products/2620), product \"CLASSIC BEEF OST & BACON\": table \"Næringsindhold\", column \"Portion (332.363g)\" (per portion; per-100 g column also read: 248 kcal), seen 14 Dec 2026. Product listed under foodinfo.circlekeurope.com/dk/products (Danish range).",
+   "evidence": "Circle K Europe food info, Denmark (https://foodinfo.circlekeurope.com/dk/products/2620), product \"CLASSIC BEEF OST & BACON\": table \"Næringsindhold\", column \"Portion (332.363g)\" (per portion; per-100 g column also read: 248 kcal), seen 14 Dec 2026. Product listed under foodinfo.circlekeurope.com/dk/products (Danish range). Checker: re-checked 15 Dec 2026 (page rendered in a normal browser, same component ticked: numbers identical).",
    "like": [
     [
      1620,
@@ -475,7 +479,7 @@
    ],
    "icon": "burger",
    "kw": "classic beef burger ost bacon cheese bacon burger",
-   "notes": "Classic Beef Burger + cheese + bacon. Fibre not given by Circle K."
+   "notes": "Classic Beef Burger + cheese + bacon. Fibre not given by Circle K. Circle K's protein/carbs/fat add up to ~879 kcal, a bit more than its energy figure 823 kcal (+7 %, inside the 12 % check; the same gap is in all three beef burgers). Kept as published."
   },
   {
    "id": "circlek-cheeseburger",
@@ -552,43 +556,6 @@
    "notes": "Two breaded Sødam welfare-chicken inner fillets, brioche bun, tomato, lettuce, Hellmann's mayo and lime dressing (circlek.dk/mad/burger)."
   },
   {
-   "id": "circlek-panini-kylling-pesto",
-   "brand": "Circle K",
-   "section": "sandwich",
-   "en": "Circle K Grilled panini chicken & pesto",
-   "da": "Circle K Grillet panini m. kylling & pesto",
-   "portion_en": "1 panini",
-   "portion_da": "1 panini",
-   "weight": 181,
-   "n": {
-    "kcal": 496,
-    "protein": 13.9,
-    "carbs": 60.9,
-    "sugar": 4.1,
-    "fat": 21.7,
-    "satFat": 2.7,
-    "fibre": null,
-    "salt": 3.1
-   },
-   "how": "dk",
-   "country": "Denmark",
-   "sources": [
-    "https://foodinfo.circlekeurope.com/dk/products/1862",
-    "https://foodinfo.circlekeurope.com/dk/products",
-    "https://www.circlek.dk/mad/sandwich"
-   ],
-   "evidence": "Circle K Europe food info, Denmark (https://foodinfo.circlekeurope.com/dk/products/1862), product \"GRILLET PANINI KYLLING/PESTO\": table \"Næringsindhold\", column \"Portion (181g)\" (per portion; per-100 g column also read: 274 kcal), seen 14 Dec 2026. Product listed under foodinfo.circlekeurope.com/dk/products (Danish range).",
-   "like": [
-    [
-     1623,
-     1
-    ]
-   ],
-   "icon": "sandwich",
-   "kw": "panini kylling pesto chicken grillet sandwich",
-   "notes": "Fibre not given by Circle K."
-  },
-  {
    "id": "circlek-panini-skinke-ost",
    "brand": "Circle K",
    "section": "sandwich",
@@ -636,12 +603,12 @@
    "weight": 282,
    "n": {
     "kcal": 719,
-    "protein": 19.7,
+    "protein": 32.1,
     "carbs": 77.3,
     "sugar": 12.9,
     "fat": 30.0,
     "satFat": 3.2,
-    "fibre": 0.0,
+    "fibre": null,
     "salt": 3.68
    },
    "how": "dk",
@@ -651,7 +618,7 @@
     "https://foodinfo.circlekeurope.com/dk/products",
     "https://www.circlek.dk/mad/sandwich"
    ],
-   "evidence": "Circle K Europe food info, Denmark (https://foodinfo.circlekeurope.com/dk/products/2128), product \"MØRK GRILLET KYLLING & BBQ\": table \"Næringsindhold\", column \"Portion (281.583g)\" (per portion; per-100 g column also read: 255 kcal), seen 14 Dec 2026. Product listed under foodinfo.circlekeurope.com/dk/products (Danish range).",
+   "evidence": "Circle K Europe food info, Denmark (https://foodinfo.circlekeurope.com/dk/products/2128), product \"MØRK GRILLET KYLLING & BBQ\": table \"Næringsindhold\", column \"Portion (281.583g)\" (per portion; per-100 g column also read: 255 kcal), seen 14 Dec 2026. Product listed under foodinfo.circlekeurope.com/dk/products (Danish range). Checker, 15 Dec 2026 (page re-rendered in a normal browser, same component ticked: numbers identical): Circle K's protein row says 19.7 g, but its own energy is 719 kcal while 4 x protein + 4 x carbs + 9 x fat + 2 x fibre gives only 669 kcal. The 'Kyllingfilet velfærd' (chicken breast) part is counted in the energy but not in the protein: the same 12-15 g gap shows in all three Circle K items with this part, and Circle K's sourdough sandwich with spicy tuna instead of chicken (same bread, tomato, avocado, pesto) has more protein (17.6 g) than the chicken one (11.3 g). Protein here = (energy - 4 x carbs - 9 x fat - 2 x fibre) / 4 = (719 - 309.2 - 270.0 - 11.4) / 4 = 32.1 g (fibre 5.7 g = the like food's fibre per kcal x 719 kcal, because Circle K's 'Kostfibre 0.0 g' is a gap: the bread has fibre).",
    "like": [
     [
      1623,
@@ -660,7 +627,7 @@
    ],
    "icon": "sandwich",
    "kw": "mørk panini kylling bbq chicken barbecue grillet sandwich",
-   "notes": "Dark panini bread, welfare chicken fillet, tomato, mayo, BBQ dressing, spinach. Circle K lists fibre 0.0 g (unlikely for dark bread); kept as published."
+   "notes": "Dark panini bread, welfare chicken fillet, tomato, mayo, BBQ dressing, spinach. Protein 32.1 g is CALCULATED from Circle K's energy (their table says 19.7 g, which leaves out the chicken); all other numbers are Circle K's own. Fibre left empty (Circle K shows 0.0 g, a gap in their data): the app fills it from the like food."
   },
   {
    "id": "circlek-mork-panini-mozzarella",
@@ -678,7 +645,7 @@
     "sugar": 6.7,
     "fat": 45.2,
     "satFat": 10.2,
-    "fibre": 0.5,
+    "fibre": null,
     "salt": 3.39
    },
    "how": "dk",
@@ -688,7 +655,7 @@
     "https://foodinfo.circlekeurope.com/dk/products",
     "https://www.circlek.dk/mad/sandwich"
    ],
-   "evidence": "Circle K Europe food info, Denmark (https://foodinfo.circlekeurope.com/dk/products/2127), product \"MØRK GRILLET MOZZARELLA\": table \"Næringsindhold\", column \"Portion (289.628g)\" (per portion; per-100 g column also read: 281 kcal), seen 14 Dec 2026. Product listed under foodinfo.circlekeurope.com/dk/products (Danish range).",
+   "evidence": "Circle K Europe food info, Denmark (https://foodinfo.circlekeurope.com/dk/products/2127), product \"MØRK GRILLET MOZZARELLA\": table \"Næringsindhold\", column \"Portion (289.628g)\" (per portion; per-100 g column also read: 281 kcal), seen 14 Dec 2026. Product listed under foodinfo.circlekeurope.com/dk/products (Danish range). Checker: re-checked 15 Dec 2026 (page rendered in a normal browser, same component ticked: numbers identical).",
    "like": [
     [
      1646,
@@ -697,7 +664,7 @@
    ],
    "icon": "sandwich",
    "kw": "mørk panini mozzarella pesto tomat vegetar grillet sandwich",
-   "notes": "Dark panini bread, mozzarella, tomato, semi-dried tomatoes, mayo, basil pesto, spinach."
+   "notes": "Dark panini bread, mozzarella, tomato, semi-dried tomatoes, mayo, basil pesto, spinach. Fibre left empty: Circle K's table says 0.5 g, which is a gap in its data (the bread/dough has fibre; Circle K's own kanelsnurre and croissant pages do give fibre), so the app fills it from the like food."
   },
   {
    "id": "circlek-sandwich-kylling-avocado",
@@ -710,7 +677,7 @@
    "weight": 239,
    "n": {
     "kcal": 581,
-    "protein": 11.3,
+    "protein": 26.1,
     "carbs": 62.0,
     "sugar": 6.1,
     "fat": 24.4,
@@ -725,7 +692,7 @@
     "https://foodinfo.circlekeurope.com/dk/products",
     "https://www.circlek.dk/mad/sandwich"
    ],
-   "evidence": "Circle K Europe food info, Denmark (https://foodinfo.circlekeurope.com/dk/products/2428), product \"KYLLING & AVOCADO\": table \"Næringsindhold\", column \"Portion (239.381g)\" (per portion; per-100 g column also read: 243 kcal), seen 14 Dec 2026. Product listed under foodinfo.circlekeurope.com/dk/products (Danish range).",
+   "evidence": "Circle K Europe food info, Denmark (https://foodinfo.circlekeurope.com/dk/products/2428), product \"KYLLING & AVOCADO\": table \"Næringsindhold\", column \"Portion (239.381g)\" (per portion; per-100 g column also read: 243 kcal), seen 14 Dec 2026. Product listed under foodinfo.circlekeurope.com/dk/products (Danish range). Checker, 15 Dec 2026 (page re-rendered in a normal browser, same component ticked: numbers identical): Circle K's protein row says 11.3 g, but its own energy is 581 kcal while 4 x protein + 4 x carbs + 9 x fat + 2 x fibre gives only 522 kcal. The 'Kyllingfilet velfærd' (chicken breast) part is counted in the energy but not in the protein: the same 12-15 g gap shows in all three Circle K items with this part, and Circle K's sourdough sandwich with spicy tuna instead of chicken (same bread, tomato, avocado, pesto) has more protein (17.6 g) than the chicken one (11.3 g). Protein here = (energy - 4 x carbs - 9 x fat - 2 x fibre) / 4 = (581 - 248.0 - 219.6 - 9.0) / 4 = 26.1 g.",
    "like": [
     [
      1623,
@@ -738,7 +705,7 @@
    ],
    "icon": "sandwich",
    "kw": "sandwich kylling avocado chicken surdej pesto",
-   "notes": "Flat sourdough bread, welfare chicken fillet, tomato, avocado, basil pesto, Hellmann's mayo; grilled in the shop."
+   "notes": "Flat sourdough bread, welfare chicken fillet, tomato, avocado, basil pesto, Hellmann's mayo; grilled in the shop. Protein 26.1 g is CALCULATED from Circle K's energy (their table says 11.3 g, which leaves out the chicken); all other numbers are Circle K's own."
   },
   {
    "id": "circlek-sandwich-spicy-tun-avocado",
@@ -790,7 +757,7 @@
    "brand": "Circle K",
    "section": "sandwich",
    "en": "Circle K Ham & cheese toast",
-   "da": "Circle K Skinke & ost toast",
+   "da": "Circle K Toast m. skinke & ost",
    "portion_en": "1 toast",
    "portion_da": "1 toast",
    "weight": 182,
@@ -801,7 +768,7 @@
     "sugar": 6.0,
     "fat": 16.4,
     "satFat": 8.7,
-    "fibre": 0.0,
+    "fibre": null,
     "salt": 2.37
    },
    "how": "dk",
@@ -811,7 +778,7 @@
     "https://foodinfo.circlekeurope.com/dk/products",
     "https://www.circlek.dk/mad/sandwich"
    ],
-   "evidence": "Circle K Europe food info, Denmark (https://foodinfo.circlekeurope.com/dk/products/1812), product \"SKINKE/OST TOAST\": table \"Næringsindhold\", column \"Portion (182g)\" (per portion; per-100 g column also read: 252 kcal), seen 14 Dec 2026. Product listed under foodinfo.circlekeurope.com/dk/products (Danish range).",
+   "evidence": "Circle K Europe food info, Denmark (https://foodinfo.circlekeurope.com/dk/products/1812), product \"SKINKE/OST TOAST\": table \"Næringsindhold\", column \"Portion (182g)\" (per portion; per-100 g column also read: 252 kcal), seen 14 Dec 2026. Product listed under foodinfo.circlekeurope.com/dk/products (Danish range). Checker: re-checked 15 Dec 2026 (page rendered in a normal browser, same component ticked: numbers identical).",
    "like": [
     [
      1138,
@@ -820,7 +787,7 @@
    ],
    "icon": "toast",
    "kw": "toast skinke ost ham cheese parisertoast",
-   "notes": "Ready-made ham & cheese toast (Delilite) heated in the shop."
+   "notes": "Ready-made ham & cheese toast (Delilite) heated in the shop. Fibre left empty: Circle K's table says 0.0 g, which is a gap in its data (the bread/dough has fibre; Circle K's own kanelsnurre and croissant pages do give fibre), so the app fills it from the like food."
   },
   {
    "id": "circlek-brioche-baguette-kylling",
@@ -833,12 +800,12 @@
    "weight": 291,
    "n": {
     "kcal": 769,
-    "protein": 18.5,
+    "protein": 31.1,
     "carbs": 70.8,
     "sugar": 12.6,
     "fat": 38.8,
     "satFat": 6.6,
-    "fibre": 0.0,
+    "fibre": null,
     "salt": 3.23
    },
    "how": "dk",
@@ -848,7 +815,7 @@
     "https://foodinfo.circlekeurope.com/dk/products",
     "https://www.circlek.dk/mad/sandwich"
    ],
-   "evidence": "Circle K Europe food info, Denmark (https://foodinfo.circlekeurope.com/dk/products/1852), product \"BRIOCHE BAGUETTE KYLLING\" with \"Brioche baguette\" ticked: table \"Næringsindhold\", column \"Portion (291.036g)\" (per portion; per-100 g column also read: 264 kcal), seen 14 Dec 2026. Product listed under foodinfo.circlekeurope.com/dk/products (Danish range).",
+   "evidence": "Circle K Europe food info, Denmark (https://foodinfo.circlekeurope.com/dk/products/1852), product \"BRIOCHE BAGUETTE KYLLING\" with \"Brioche baguette\" ticked: table \"Næringsindhold\", column \"Portion (291.036g)\" (per portion; per-100 g column also read: 264 kcal), seen 14 Dec 2026. Product listed under foodinfo.circlekeurope.com/dk/products (Danish range). Checker, 15 Dec 2026 (page re-rendered in a normal browser, same component ticked: numbers identical): Circle K's protein row says 18.5 g, but its own energy is 769 kcal while 4 x protein + 4 x carbs + 9 x fat + 2 x fibre gives only 719 kcal. The 'Kyllingfilet velfærd' (chicken breast) part is counted in the energy but not in the protein: the same 12-15 g gap shows in all three Circle K items with this part, and Circle K's sourdough sandwich with spicy tuna instead of chicken (same bread, tomato, avocado, pesto) has more protein (17.6 g) than the chicken one (11.3 g). Protein here = (energy - 4 x carbs - 9 x fat - 2 x fibre) / 4 = (769 - 283.2 - 349.2 - 12.2) / 4 = 31.1 g (fibre 6.1 g = the like food's fibre per kcal x 769 kcal, because Circle K's 'Kostfibre 0.0 g' is a gap: the bread has fibre).",
    "like": [
     [
      1623,
@@ -857,7 +824,7 @@
    ],
    "icon": "baguette",
    "kw": "brioche baguette kylling chicken bacon karry sandwich",
-   "notes": "Brioche baguette, welfare chicken fillet, tomato, mayo, Bähncke curry dressing, lettuce, bacon. Circle K lists fibre 0.0 g; kept as published."
+   "notes": "Brioche baguette, welfare chicken fillet, tomato, mayo, Bähncke curry dressing, lettuce, bacon. Protein 31.1 g is CALCULATED from Circle K's energy (their table says 18.5 g, which leaves out the chicken); all other numbers are Circle K's own. Fibre left empty (Circle K shows 0.0 g, a gap in their data): the app fills it from the like food."
   },
   {
    "id": "circlek-kebab-wrap",
@@ -990,7 +957,7 @@
     "sugar": 5.7,
     "fat": 26.1,
     "satFat": 12.4,
-    "fibre": 0.0,
+    "fibre": null,
     "salt": 3.87
    },
    "how": "dk",
@@ -1000,7 +967,7 @@
     "https://foodinfo.circlekeurope.com/dk/products",
     "https://www.circlek.dk/mad"
    ],
-   "evidence": "Circle K Europe food info, Denmark (https://foodinfo.circlekeurope.com/dk/products/1875), product \"PIZZA SLICE M/OKSEKØDPEPPERONI\": table \"Næringsindhold\", column \"Portion (237.5g)\" (per portion; per-100 g column also read: 272 kcal), seen 14 Dec 2026. Product listed under foodinfo.circlekeurope.com/dk/products (Danish range).",
+   "evidence": "Circle K Europe food info, Denmark (https://foodinfo.circlekeurope.com/dk/products/1875), product \"PIZZA SLICE M/OKSEKØDPEPPERONI\": table \"Næringsindhold\", column \"Portion (237.5g)\" (per portion; per-100 g column also read: 272 kcal), seen 14 Dec 2026. Product listed under foodinfo.circlekeurope.com/dk/products (Danish range). Checker: re-checked 15 Dec 2026 (page rendered in a normal browser, same component ticked: numbers identical).",
    "like": [
     [
      1648,
@@ -1009,7 +976,7 @@
    ],
    "icon": "pizza",
    "kw": "pizza slice pizzaslice pepperoni oksekød beef",
-   "notes": "One big slice (237.5 g as published). Circle K lists fibre 0.0 g; kept as published."
+   "notes": "One big slice (237.5 g as published). Fibre left empty: Circle K's table says 0.0 g, which is a gap in its data (the bread/dough has fibre; Circle K's own kanelsnurre and croissant pages do give fibre), so the app fills it from the like food."
   },
   {
    "id": "circlek-pizza-slice-skinke",
@@ -1064,7 +1031,7 @@
     "sugar": 1.4,
     "fat": 6.1,
     "satFat": 2.9,
-    "fibre": 0.0,
+    "fibre": null,
     "salt": 2.08
    },
    "how": "dk",
@@ -1074,7 +1041,7 @@
     "https://foodinfo.circlekeurope.com/dk/products",
     "https://www.circlek.dk/mad"
    ],
-   "evidence": "Circle K Europe food info, Denmark (https://foodinfo.circlekeurope.com/dk/products/1804), product \"FOCACCIA SKINKE/OST\": table \"Næringsindhold\", column \"Portion (130g)\" (per portion; per-100 g column also read: 192 kcal), seen 14 Dec 2026. Product listed under foodinfo.circlekeurope.com/dk/products (Danish range).",
+   "evidence": "Circle K Europe food info, Denmark (https://foodinfo.circlekeurope.com/dk/products/1804), product \"FOCACCIA SKINKE/OST\": table \"Næringsindhold\", column \"Portion (130g)\" (per portion; per-100 g column also read: 192 kcal), seen 14 Dec 2026. Product listed under foodinfo.circlekeurope.com/dk/products (Danish range). Checker: re-checked 15 Dec 2026 (page rendered in a normal browser, same component ticked: numbers identical).",
    "like": [
     [
      1646,
@@ -1083,7 +1050,7 @@
    ],
    "icon": "pizza",
    "kw": "focaccia skinke ost ham cheese pizza",
-   "notes": "Circle K lists fibre 0.0 g; kept as published."
+   "notes": "Fibre left empty: Circle K's table says 0.0 g, which is a gap in its data (the bread/dough has fibre; Circle K's own kanelsnurre and croissant pages do give fibre), so the app fills it from the like food."
   },
   {
    "id": "circlek-frikadelle",
@@ -1253,7 +1220,7 @@
     "sugar": 3.6,
     "fat": 23.0,
     "satFat": 11.7,
-    "fibre": 0.0,
+    "fibre": null,
     "salt": 1.96
    },
    "how": "dk",
@@ -1263,7 +1230,7 @@
     "https://foodinfo.circlekeurope.com/dk/products",
     "https://www.circlek.dk/mad"
    ],
-   "evidence": "Circle K Europe food info, Denmark (https://foodinfo.circlekeurope.com/dk/products/2635), product \"CROISSANT PØLSEHORN M/KETCHUP\": table \"Næringsindhold\", column \"Portion (135g)\" (per portion; per-100 g column also read: 296 kcal), seen 14 Dec 2026. Product listed under foodinfo.circlekeurope.com/dk/products (Danish range).",
+   "evidence": "Circle K Europe food info, Denmark (https://foodinfo.circlekeurope.com/dk/products/2635), product \"CROISSANT PØLSEHORN M/KETCHUP\": table \"Næringsindhold\", column \"Portion (135g)\" (per portion; per-100 g column also read: 296 kcal), seen 14 Dec 2026. Product listed under foodinfo.circlekeurope.com/dk/products (Danish range). Checker: re-checked 15 Dec 2026 (page rendered in a normal browser, same component ticked: numbers identical).",
    "like": [
     [
      223,
@@ -1276,7 +1243,7 @@
    ],
    "icon": "croissant",
    "kw": "croissant pølsehorn ketchup sausage roll",
-   "notes": "Circle K lists fibre 0.0 g."
+   "notes": "Fibre left empty: Circle K's table says 0.0 g, which is a gap in its data (the bread/dough has fibre; Circle K's own kanelsnurre and croissant pages do give fibre), so the app fills it from the like food."
   },
   {
    "id": "circlek-kanelsnegl",
@@ -1294,7 +1261,7 @@
     "sugar": 29.9,
     "fat": 31.1,
     "satFat": 11.5,
-    "fibre": 0.0,
+    "fibre": null,
     "salt": 0.84
    },
    "how": "dk",
@@ -1304,7 +1271,7 @@
     "https://foodinfo.circlekeurope.com/dk/products",
     "https://www.circlek.dk/mad/brodogkager"
    ],
-   "evidence": "Circle K Europe food info, Denmark (https://foodinfo.circlekeurope.com/dk/products/1785), product \"KANELSNEGL M/GLASUR\": table \"Næringsindhold\", column \"Portion (127g)\" (per portion; per-100 g column also read: 414 kcal), seen 14 Dec 2026. Product listed under foodinfo.circlekeurope.com/dk/products (Danish range).",
+   "evidence": "Circle K Europe food info, Denmark (https://foodinfo.circlekeurope.com/dk/products/1785), product \"KANELSNEGL M/GLASUR\": table \"Næringsindhold\", column \"Portion (127g)\" (per portion; per-100 g column also read: 414 kcal), seen 14 Dec 2026. Product listed under foodinfo.circlekeurope.com/dk/products (Danish range). Checker: re-checked 15 Dec 2026 (page rendered in a normal browser, same component ticked: numbers identical).",
    "like": [
     [
      279,
@@ -1313,7 +1280,7 @@
    ],
    "icon": "danish",
    "kw": "kanelsnegl cinnamon roll snegl wienerbrød glasur",
-   "notes": "Circle K lists fibre 0.0 g."
+   "notes": "Fibre left empty: Circle K's table says 0.0 g, which is a gap in its data (the bread/dough has fibre; Circle K's own kanelsnurre and croissant pages do give fibre), so the app fills it from the like food."
   },
   {
    "id": "circlek-tebirkes",
@@ -1331,7 +1298,7 @@
     "sugar": 12.6,
     "fat": 19.8,
     "satFat": 7.6,
-    "fibre": 0.0,
+    "fibre": null,
     "salt": 0.55
    },
    "how": "dk",
@@ -1341,7 +1308,7 @@
     "https://foodinfo.circlekeurope.com/dk/products",
     "https://www.circlek.dk/mad/brodogkager"
    ],
-   "evidence": "Circle K Europe food info, Denmark (https://foodinfo.circlekeurope.com/dk/products/1786), product \"TEBIRKES\": table \"Næringsindhold\", column \"Portion (90g)\" (per portion; per-100 g column also read: 399 kcal), seen 14 Dec 2026. Product listed under foodinfo.circlekeurope.com/dk/products (Danish range).",
+   "evidence": "Circle K Europe food info, Denmark (https://foodinfo.circlekeurope.com/dk/products/1786), product \"TEBIRKES\": table \"Næringsindhold\", column \"Portion (90g)\" (per portion; per-100 g column also read: 399 kcal), seen 14 Dec 2026. Product listed under foodinfo.circlekeurope.com/dk/products (Danish range). Checker: re-checked 15 Dec 2026 (page rendered in a normal browser, same component ticked: numbers identical).",
    "like": [
     [
      230,
@@ -1350,7 +1317,7 @@
    ],
    "icon": "danish",
    "kw": "tebirkes birkes poppy seed pastry wienerbrød",
-   "notes": "Circle K lists fibre 0.0 g."
+   "notes": "Fibre left empty: Circle K's table says 0.0 g, which is a gap in its data (the bread/dough has fibre; Circle K's own kanelsnurre and croissant pages do give fibre), so the app fills it from the like food."
   },
   {
    "id": "circlek-smorcroissant",
@@ -1468,7 +1435,7 @@
    "brand": "Circle K",
    "section": "bakery",
    "en": "Circle K Dark chocolate cookie, vegan",
-   "da": "Circle K Cookie mørk vegansk",
+   "da": "Circle K Vegansk cookie m. mørk chokolade",
    "portion_en": "1 cookie",
    "portion_da": "1 cookie",
    "weight": 105,
@@ -1505,7 +1472,7 @@
    "brand": "Circle K",
    "section": "breakfast",
    "en": "Circle K Bread roll (håndværker) with butter",
-   "da": "Circle K Smurt rundstykke (håndværker) m. smør",
+   "da": "Circle K Håndværker m. smør (smurt rundstykke)",
    "portion_en": "1 roll",
    "portion_da": "1 rundstykke",
    "weight": 110,
@@ -1546,7 +1513,7 @@
    "brand": "Circle K",
    "section": "breakfast",
    "en": "Circle K Bread roll (håndværker) with butter & cheese",
-   "da": "Circle K Rundstykke (håndværker) m. smør & ost",
+   "da": "Circle K Håndværker m. smør & ost",
    "portion_en": "1 roll",
    "portion_da": "1 rundstykke",
    "weight": 146,
@@ -2116,13 +2083,17 @@
    "evidence": "Danish package label of the 7-Eleven own-brand product, barcode 5713307002374, as entered in Open Food Facts (name \"Salmon & Potato\"; values per 100 g read via the app shop list data/foods/off-dk.json (built from the Open Food Facts export)): kcal 104, protein 7, carbs 7.6, sugar 1, fat 5, satFat 1.4, fibre 2.5, salt 0.75 per 100 g, x 300 g. Weight and the same barcode from 7-Eleven's own Wolt shop (https://wolt.com/da/dnk/hilleroed/venue/7-eleven-kbenhavnsvej, item list read 14 Dec 2026).",
    "like": [
     [
+     1655,
+     0.5
+    ],
+    [
      1978,
-     1
+     0.5
     ]
    ],
    "icon": "salmon",
    "kw": "salat laks salmon kartofler potato edamame the protein kitchen tpk",
-   "notes": "Baked salmon, new potatoes, edamame, peas, sun-dried tomatoes, cottage-cheese dressing. like = chicken salad (no Frida salmon salad with full vitamins); vitamin D will be too low. Same product as the scannable shop item with barcode 5713307002374 (in data/foods/off-dk.json)."
+   "notes": "Baked salmon, new potatoes, edamame, peas, sun-dried tomatoes, cottage-cheese dressing. like = farmed salmon (Frida 1655, full data) + chicken salad (checker: was chicken salad only, which gave almost no vitamin D). Same product as the scannable shop item with barcode 5713307002374 (in data/foods/off-dk.json)."
   },
   {
    "id": "7eleven-salat-asian-chicken",
@@ -2231,13 +2202,17 @@
    "evidence": "Danish package label of the 7-Eleven own-brand product, barcode 5704177013539, as entered in Open Food Facts (name \"Pasta Pesto\"; values per 100 g read via the app shop list data/foods/off-dk.json (built from the Open Food Facts export)): kcal 199, protein 4.6, carbs 20, sugar 1.4, fat 11, satFat 1.9, salt 1.18 per 100 g, x 275 g. Weight and the same barcode from 7-Eleven's own Wolt shop (https://wolt.com/da/dnk/hilleroed/venue/7-eleven-kbenhavnsvej, item list read 14 Dec 2026).",
    "like": [
     [
-     1623,
-     1
+     1296,
+     0.55
+    ],
+    [
+     1958,
+     0.45
     ]
    ],
    "icon": "pasta",
    "kw": "pastasalat pesto pasta salad vegetar",
-   "notes": "Pasta, green pesto, red pepper, sunflower seeds. Fibre not on the label. Same product as the scannable shop item with barcode 5704177013539 (in data/foods/off-dk.json)."
+   "notes": "Pasta, green pesto, red pepper, sunflower seeds. Fibre not on the label. Same product as the scannable shop item with barcode 5704177013539 (in data/foods/off-dk.json). like = boiled pasta + basil pesto (checker: was a chicken-bacon sandwich for this vegetarian salad); Frida has no B12 for pesto, so B12 stays empty."
   },
   {
    "id": "7eleven-pastasalat-protein-chili-boost",
@@ -2387,21 +2362,21 @@
    "evidence": "Danish package label of the 7-Eleven own-brand product, barcode 5713307000820, as entered in Open Food Facts (name \"Chiagrød\"; values per 100 g read via the app shop list data/foods/off-dk.json (built from the Open Food Facts export)): kcal 158, protein 2.7, carbs 9.4, sugar 2.4, fat 12, satFat 8.9, fibre 3.2, salt 0.03 per 100 g, x 175 g. Weight and the same barcode from 7-Eleven's own Wolt shop (https://wolt.com/da/dnk/hilleroed/venue/7-eleven-kbenhavnsvej, item list read 14 Dec 2026).",
    "like": [
     [
+     88,
+     0.5
+    ],
+    [
      1728,
      0.3
     ],
     [
      1872,
-     0.3
-    ],
-    [
-     1797,
-     0.4
+     0.2
     ]
    ],
    "icon": "pudding",
    "kw": "chiagrød chia pudding mango kokos coconut vegansk morgenmad",
-   "notes": "Coconut/oat base with chia seeds and fruit purée. Same product as the scannable shop item with barcode 5713307000820 (in data/foods/off-dk.json)."
+   "notes": "Coconut/oat base with chia seeds and fruit purée. Same product as the scannable shop item with barcode 5713307000820 (in data/foods/off-dk.json). like = coconut + chia seeds + fruit smoothie (checker: was 40 % fortified oat drink, which would add calcium, B12 and vitamin D the product does not state)."
   },
   {
    "id": "7eleven-overnight-oats-rodgrod",
@@ -2458,14 +2433,14 @@
    "portion_da": "1 hotdog",
    "weight": 0,
    "n": {
-    "kcal": 434,
-    "protein": 15.1,
-    "carbs": 34.8,
+    "kcal": 442,
+    "protein": 15.7,
+    "carbs": 35.3,
     "sugar": 5.8,
-    "fat": 25.4,
-    "satFat": 6.7,
+    "fat": 25.9,
+    "satFat": 6.9,
     "fibre": 2.3,
-    "salt": 2.83
+    "salt": 2.9
    },
    "how": "estimate",
    "country": "Denmark",
@@ -2477,7 +2452,7 @@
     "https://world.openfoodfacts.org/product/5700382759583",
     "https://frida.fooddata.dk/"
    ],
-   "evidence": "7-Eleven Denmark publishes no nutrition for its hot dogs (7-eleven.dk/produktinformation lists only ingredients for \"Fransk Hotdog Brød\" and the Friland sausages, read 14 Dec 2026). Weights: DTU Fødevareinstituttet 2024 \"Sammensætningen af takeaway-måltider i Danmark\", Bilag 4.4 (8 French hotdogs, mostly bought at petrol stations): bread 55.7-63.1 g in 6 of 8 (mean 60 g; two outliers 108.5/121.5 g), sausage 57.3-81.0 g (mean 65.7 g); dressing = 170 g average total (section 5.4.1) - 139.6 g parts = ~30 g. Nutrients: bun 60 g (Hatting French hotdog bun label) + sausage 66 g (Frida 1192 \"Wienerpølse, ristet, fastfood\") + fransk hotdog dressing 30 g (Coop label). Hatting French Hotdog Bun per 100 g: 251 kcal, protein 9.1, carbs 49, sugar 1.7, fat 1.3, sat fat 0.3, fibre 3.6, salt 0.94 (OFF 5701205010164). Coop Fransk Hotdog Dressing per 100 g: 302 kcal, protein 1.5, carbs 13, sugar 9.8, fat 27, sat fat 1.9, salt 1.67 (OFF 5700382759583, in off-dk.json).",
+   "evidence": "7-Eleven Denmark publishes no nutrition for its hot dogs (7-eleven.dk/produktinformation lists only ingredients for \"Fransk Hotdog Brød\" and the Friland sausages, read 14 Dec 2026, re-read 15 Dec 2026). Weights: DTU Fødevareinstituttet 2024 \"Sammensætningen af takeaway-måltider i Danmark\" measured 7-ELEVEN's own hotdog: Bilag 1.4 sample E = \"Fransk Hotdog, alm.\", 7-eleven, Kgs. Lyngby, 25-04-22; Bilag 4.4 sample E: bread 61.4 g, sausage 69.0 g (130.4 g without dressing); Bilag 3.4 sample E: 6 hotdogs with dressing, average 159.1 g, so dressing = 159.1 - 130.4 = 28.7 g (Bilag 2.3 E: 28.7 g). (The 8-shop averages are bread 73.9 g, sausage 65.7 g, 170.2 g with dressing; checker re-read the PDF 15 Dec 2026.) Nutrients: bun 61.4 g (Hatting French hotdog bun label, stand-in for 7-Eleven's 'Fransk Hotdog Brød') + grill sausage 69.0 g (Frida 1192 \"Wienerpølse, ristet, fastfood\": 292 kcal, protein 14.0, carbs 2.2, sugar 2.8, fat 25.1, sat fat 9.0, fibre 0.2, salt 2.67) + fransk hotdog dressing 28.7 g (Coop label). Hatting French Hotdog Bun per 100 g: 251 kcal, protein 9.1, carbs 49, sugar 1.7, fat 1.3, sat fat 0.3, fibre 3.6, salt 0.94 (OFF 5701205010164). Coop Fransk Hotdog Dressing per 100 g: 302 kcal, protein 1.5, carbs 13, sugar 9.8, fat 27, sat fat 1.9, salt 1.67 (OFF 5700382759583, in off-dk.json).",
    "like": [
     [
      1640,
@@ -2486,7 +2461,7 @@
    ],
    "icon": "hotdog",
    "kw": "fransk hotdog french hot dog grillpølse friland pølse i brød hotdog",
-   "notes": "ESTIMATE built from parts (7-Eleven's Wolt shop gives \"102 g\" for both the normal and the big Fransk Hotdog, which cannot be a whole hot dog with sausage and dressing, so it was not used). 7-Eleven sells it as \"Fransk Hotdog\" with a choice of dressing (fransk dressing, hotdog ketchup, chili ketchup, mustard or garlic; Wolt). Friland grillpølse (76 % pork). Check: DTU measured French hotdogs at 494 kcal for 170 g; Circle K's official fransk hotdog m. ristet pølse is 424 kcal for 150 g (15 g dressing). With ketchup instead of dressing subtract ~60 kcal. \"Fransk Hotdog - Stor\" (big sausage) is bigger."
+   "notes": "ESTIMATE built from parts (7-Eleven's Wolt shop gives \"102 g\" for both the normal and the big Fransk Hotdog, which cannot be a whole hot dog with sausage and dressing, so it was not used). 7-Eleven sells it as \"Fransk Hotdog\" with a choice of dressing (fransk dressing, hotdog ketchup, chili ketchup, mustard or garlic; Wolt). Friland grillpølse (76 % pork). Check: Circle K's official fransk hotdog m. ristet pølse is 424 kcal for 150 g (15 g dressing). With ketchup instead of dressing subtract ~60 kcal. On Wolt the normal \"Fransk Hotdog\" comes with Grillpølse or Ostepølse; \"Fransk Hotdog - Stor\" (big sausage) is bigger. Checker 15 Dec 2026: re-built with DTU's weights for 7-Eleven's own hotdog (was 434 kcal with the 8-shop average weights). DTU bought it in April 2022."
   },
   {
    "id": "7eleven-fransk-hotdog-baconpolse",
@@ -2498,14 +2473,14 @@
    "portion_da": "1 hotdog",
    "weight": 0,
    "n": {
-    "kcal": 524,
-    "protein": 20.4,
-    "carbs": 36.9,
-    "sugar": 4.0,
-    "fat": 32.2,
-    "satFat": 9.1,
-    "fibre": 2.3,
-    "salt": 4.0
+    "kcal": 537,
+    "protein": 21.2,
+    "carbs": 37.5,
+    "sugar": 3.9,
+    "fat": 33.0,
+    "satFat": 9.5,
+    "fibre": 2.4,
+    "salt": 4.13
    },
    "how": "estimate",
    "country": "Denmark",
@@ -2517,7 +2492,7 @@
     "https://world.openfoodfacts.org/product/5700382759583",
     "https://frida.fooddata.dk/"
    ],
-   "evidence": "7-Eleven Denmark publishes no nutrition for its hot dogs (7-eleven.dk/produktinformation lists only ingredients for \"Fransk Hotdog Brød\" and the Friland sausages, read 14 Dec 2026). Weights: DTU Fødevareinstituttet 2024 \"Sammensætningen af takeaway-måltider i Danmark\", Bilag 4.4 (8 French hotdogs, mostly bought at petrol stations): bread 55.7-63.1 g in 6 of 8 (mean 60 g; two outliers 108.5/121.5 g), sausage 57.3-81.0 g (mean 65.7 g); dressing = 170 g average total (section 5.4.1) - 139.6 g parts = ~30 g. Nutrients: bun 60 g + bacon-wrapped sausage 89 g (Frida 1639 \"Pølse med bacon, ristet, fastfood\"; 66 g sausage / 0.74, because 7-Eleven's ingredient list says grillpølse 74 % + bacon 26 %) + dressing 30 g. Hatting French Hotdog Bun per 100 g: 251 kcal, protein 9.1, carbs 49, sugar 1.7, fat 1.3, sat fat 0.3, fibre 3.6, salt 0.94 (OFF 5701205010164). Coop Fransk Hotdog Dressing per 100 g: 302 kcal, protein 1.5, carbs 13, sugar 9.8, fat 27, sat fat 1.9, salt 1.67 (OFF 5700382759583, in off-dk.json).",
+   "evidence": "7-Eleven Denmark publishes no nutrition for its hot dogs (7-eleven.dk/produktinformation lists only ingredients for \"Fransk Hotdog Brød\" and the Friland sausages, read 14 Dec 2026, re-read 15 Dec 2026). Weights: DTU Fødevareinstituttet 2024 \"Sammensætningen af takeaway-måltider i Danmark\" measured 7-ELEVEN's own hotdog: Bilag 1.4 sample E = \"Fransk Hotdog, alm.\", 7-eleven, Kgs. Lyngby, 25-04-22; Bilag 4.4 sample E: bread 61.4 g, sausage 69.0 g (130.4 g without dressing); Bilag 3.4 sample E: 6 hotdogs with dressing, average 159.1 g, so dressing = 159.1 - 130.4 = 28.7 g (Bilag 2.3 E: 28.7 g). (The 8-shop averages are bread 73.9 g, sausage 65.7 g, 170.2 g with dressing; checker re-read the PDF 15 Dec 2026.) Nutrients: bun 61.4 g + bacon-wrapped sausage 93.2 g (= 69.0 g sausage / 0.74, because 7-Eleven's ingredient list says \"Kogt og røget grillpølse (74%) ... røget bacon (26%)\"; Frida 1639 \"Pølse med bacon, ristet, fastfood\": 318 kcal, protein 16.3, carbs 4.0, sugar 0, fat 26.2, sat fat 9.4, fibre 0.2, salt 3.3) + dressing 28.7 g. Hatting French Hotdog Bun per 100 g: 251 kcal, protein 9.1, carbs 49, sugar 1.7, fat 1.3, sat fat 0.3, fibre 3.6, salt 0.94 (OFF 5701205010164). Coop Fransk Hotdog Dressing per 100 g: 302 kcal, protein 1.5, carbs 13, sugar 9.8, fat 27, sat fat 1.9, salt 1.67 (OFF 5700382759583, in off-dk.json).",
    "like": [
     [
      1640,
@@ -2530,7 +2505,7 @@
    ],
    "icon": "hotdog",
    "kw": "fransk hotdog baconsvøbt pølse bacon friland hot dog",
-   "notes": "ESTIMATE built from parts (7-Eleven's Wolt shop gives \"102 g\" for both the normal and the big Fransk Hotdog, which cannot be a whole hot dog with sausage and dressing, so it was not used). 7-Eleven sells it as \"Fransk Hotdog\" with a choice of dressing (fransk dressing, hotdog ketchup, chili ketchup, mustard or garlic; Wolt). Friland grillpølse med baconsvøb. Check: DTU measured French hotdogs at 494 kcal for 170 g; Circle K's official fransk hotdog m. ristet pølse is 424 kcal for 150 g (15 g dressing). With ketchup instead of dressing subtract ~60 kcal. \"Fransk Hotdog - Stor\" (big sausage) is bigger."
+   "notes": "ESTIMATE built from parts (7-Eleven's Wolt shop gives \"102 g\" for both the normal and the big Fransk Hotdog, which cannot be a whole hot dog with sausage and dressing, so it was not used). 7-Eleven sells it as \"Fransk Hotdog\" with a choice of dressing (fransk dressing, hotdog ketchup, chili ketchup, mustard or garlic; Wolt). Friland grillpølse med baconsvøb. Check: Circle K's official fransk hotdog m. ristet pølse is 424 kcal for 150 g (15 g dressing). With ketchup instead of dressing subtract ~60 kcal. On Wolt the bacon-wrapped sausage (\"Pølse i svøb\") is a choice for \"Fransk Hotdog - Stor\" (big sausages: Frankfurter, Pølse i svøb, Chili Cheddarpølse, Bacon Ostepølse); its weight is not published, so this assumes the normal grill sausage wrapped in bacon. Checker 15 Dec 2026: re-built with DTU's weights for 7-Eleven's own hotdog (was 524 kcal with the 8-shop average weights). DTU bought it in April 2022."
   },
   {
    "id": "7eleven-fransk-hotdog-ostepolse",
@@ -2542,14 +2517,14 @@
    "portion_da": "1 hotdog",
    "weight": 0,
    "n": {
-    "kcal": 428,
-    "protein": 15.8,
-    "carbs": 35.7,
-    "sugar": 4.4,
-    "fat": 24.1,
-    "satFat": 6.5,
+    "kcal": 436,
+    "protein": 16.4,
+    "carbs": 36.3,
+    "sugar": 4.3,
+    "fat": 24.4,
+    "satFat": 6.7,
     "fibre": 2.2,
-    "salt": 2.69
+    "salt": 2.75
    },
    "how": "estimate",
    "country": "Denmark",
@@ -2562,7 +2537,7 @@
     "https://frida.fooddata.dk/",
     "https://world.openfoodfacts.org/product/5707196307863"
    ],
-   "evidence": "7-Eleven Denmark publishes no nutrition for its hot dogs (7-eleven.dk/produktinformation lists only ingredients for \"Fransk Hotdog Brød\" and the Friland sausages, read 14 Dec 2026). Weights: DTU Fødevareinstituttet 2024 \"Sammensætningen af takeaway-måltider i Danmark\", Bilag 4.4 (8 French hotdogs, mostly bought at petrol stations): bread 55.7-63.1 g in 6 of 8 (mean 60 g; two outliers 108.5/121.5 g), sausage 57.3-81.0 g (mean 65.7 g); dressing = 170 g average total (section 5.4.1) - 139.6 g parts = ~30 g. Nutrients: bun 60 g + cheese sausage 66 g (stand-in: Gøl Cheddar & Chili Frankfurter label, a Danish pork frankfurter with cheddar like 7-Eleven's \"Ostepølse med cheddar Friland\" / \"Chili Cheddar Frankfurter Friland\" with 8 % cheddar) + dressing 30 g. Hatting French Hotdog Bun per 100 g: 251 kcal, protein 9.1, carbs 49, sugar 1.7, fat 1.3, sat fat 0.3, fibre 3.6, salt 0.94 (OFF 5701205010164). Coop Fransk Hotdog Dressing per 100 g: 302 kcal, protein 1.5, carbs 13, sugar 9.8, fat 27, sat fat 1.9, salt 1.67 (OFF 5700382759583, in off-dk.json). Gøl Cheddar & Chili Frankfurter per 100 g: 283 kcal, protein 15, carbs 3.6, sugar 0.6, fat 23, sat fat 8.7, salt 2.46 (OFF 5707196307863).",
+   "evidence": "7-Eleven Denmark publishes no nutrition for its hot dogs (7-eleven.dk/produktinformation lists only ingredients for \"Fransk Hotdog Brød\" and the Friland sausages, read 14 Dec 2026, re-read 15 Dec 2026). Weights: DTU Fødevareinstituttet 2024 \"Sammensætningen af takeaway-måltider i Danmark\" measured 7-ELEVEN's own hotdog: Bilag 1.4 sample E = \"Fransk Hotdog, alm.\", 7-eleven, Kgs. Lyngby, 25-04-22; Bilag 4.4 sample E: bread 61.4 g, sausage 69.0 g (130.4 g without dressing); Bilag 3.4 sample E: 6 hotdogs with dressing, average 159.1 g, so dressing = 159.1 - 130.4 = 28.7 g (Bilag 2.3 E: 28.7 g). (The 8-shop averages are bread 73.9 g, sausage 65.7 g, 170.2 g with dressing; checker re-read the PDF 15 Dec 2026.) Nutrients: bun 61.4 g + cheese sausage 69.0 g (stand-in: Gøl Cheddar & Chili Frankfurter label, OFF 5707196307863, per 100 g 283 kcal, protein 15, carbs 3.6, sugar 0.6, fat 23, sat fat 8.7, salt 2.46; 7-Eleven's \"Ostepølse med cheddar Friland\" has 8 % cheddar) + dressing 28.7 g. Hatting French Hotdog Bun per 100 g: 251 kcal, protein 9.1, carbs 49, sugar 1.7, fat 1.3, sat fat 0.3, fibre 3.6, salt 0.94 (OFF 5701205010164). Coop Fransk Hotdog Dressing per 100 g: 302 kcal, protein 1.5, carbs 13, sugar 9.8, fat 27, sat fat 1.9, salt 1.67 (OFF 5700382759583, in off-dk.json).",
    "like": [
     [
      1640,
@@ -2571,7 +2546,7 @@
    ],
    "icon": "hotdog",
    "kw": "fransk hotdog ostepølse cheese sausage cheddar chili cheddar friland hot dog",
-   "notes": "ESTIMATE built from parts (7-Eleven's Wolt shop gives \"102 g\" for both the normal and the big Fransk Hotdog, which cannot be a whole hot dog with sausage and dressing, so it was not used). 7-Eleven sells it as \"Fransk Hotdog\" with a choice of dressing (fransk dressing, hotdog ketchup, chili ketchup, mustard or garlic; Wolt). Friland ostepølse med cheddar. Check: DTU measured French hotdogs at 494 kcal for 170 g; Circle K's official fransk hotdog m. ristet pølse is 424 kcal for 150 g (15 g dressing). With ketchup instead of dressing subtract ~60 kcal. \"Fransk Hotdog - Stor\" (big sausage) is bigger."
+   "notes": "ESTIMATE built from parts (7-Eleven's Wolt shop gives \"102 g\" for both the normal and the big Fransk Hotdog, which cannot be a whole hot dog with sausage and dressing, so it was not used). 7-Eleven sells it as \"Fransk Hotdog\" with a choice of dressing (fransk dressing, hotdog ketchup, chili ketchup, mustard or garlic; Wolt). Friland ostepølse med cheddar. Check: Circle K's official fransk hotdog m. ristet pølse is 424 kcal for 150 g (15 g dressing). With ketchup instead of dressing subtract ~60 kcal. On Wolt the normal \"Fransk Hotdog\" comes with Grillpølse or Ostepølse; \"Fransk Hotdog - Stor\" (big sausage) is bigger. Checker 15 Dec 2026: re-built with DTU's weights for 7-Eleven's own hotdog (was 428 kcal with the 8-shop average weights). DTU bought it in April 2022."
   },
   {
    "id": "7eleven-kanelsnegl",

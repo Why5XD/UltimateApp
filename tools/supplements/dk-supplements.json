@@ -1,6 +1,6 @@
 {
  "source": "Labels and barcodes read from Danish shop product pages (med24.dk, matas.dk, webapoteket.dk, apopro.dk) and Open Food Facts product pages, 14 Dec 2026. Nutrient amounts are per ONE tick (see \"dose\"). EU reference amounts (NRV, Regulation 1169/2011 Annex XIII) for the extra lines.",
- "checked": "14 Dec 2026",
+ "checked": "14 Dec 2026; second check 15 Dec 2026: every product's label numbers, dose, goal, pack and barcode re-read from the live source pages (all 100 products), amounts cross-checked against the printed % RI, all barcodes pass the GS1 check digit.",
  "units": {
   "n": "vitA µg, vitD µg, vitE mg, vitK µg, vitC mg, vitB1 mg, vitB2 mg, niacin mg, vitB6 mg, folate µg, vitB12 µg, calcium/magnesium/iron/zinc/potassium/phosphorus mg, selenium µg, iodine µg",
   "extra": "[label, amount, unit, EU NRV or 0]"
@@ -85,7 +85,7 @@
     "https://www.med24.dk/kosttilskud/vitaminer/multivitaminer/livol-multivitamin-voksen-150-tabl"
    ],
    "evidence": "med24.dk product page, nutrient table ('Daglig dosis / Mængde / Enhed / RI') + 'Dosering og anvendelse'; EAN = gtin13 in the page's product data; read 14 Dec 2026.",
-   "notes": "5702071500667 is the 165-tablet pack listed on Open Food Facts (brand Livol, \"Multivitamin Voksen\", 165 tabletter); its label may be an older version. Adults and children over 11."
+   "notes": "5702071500667 is the 165-tablet pack on Open Food Facts (brand Livol, \"Multivitamin Voksen\", 165 tabletter). Second check 15 Dec 2026: its nutrition photo on Open Food Facts (images.openfoodfacts.org/images/products/570/207/150/0667/nutrition_en.9.full.jpg, \"Indhold pr. 1 stk\") shows exactly the same amounts as the med24 table (incl. magnesium 56,25 mg, calcium 120 mg, iodine 150 µg), so both barcodes are the same recipe. Adults and children over 11."
   },
   {
    "key": "livol-multivitamin-50-plus",
@@ -2041,18 +2041,20 @@
    ],
    "barcodes": [
     "0076280501254",
-    "076280501254"
+    "076280501254",
+    "0076280846270"
    ],
    "barcode_sources": [
-    "https://www.webapoteket.dk/solaray-spektro-multi-vita-min-200-stk"
+    "https://www.webapoteket.dk/solaray-spektro-multi-vita-min-200-stk",
+    "https://www.webapoteket.dk/solaray-spektro-multi-vita-min-urter-og-sporstoffer-300-stk"
    ],
-   "pack": "100 or 200 capsules",
+   "pack": "100, 200 or 300 capsules",
    "sources": [
     "https://www.med24.dk/kosttilskud/vitaminer/multivitaminer/solaray-spektro-multi-vita-min-100-kaps",
     "https://www.webapoteket.dk/solaray-spektro-multi-vita-min-200-stk"
    ],
-   "evidence": "med24.dk product page, nutrient table ('Daglig dosis / Mængde / Enhed / RI') + 'Dosering og anvendelse'; EAN = gtin13 in the page's product data; read 14 Dec 2026. Barcode: webapoteket.dk 200-capsule page (gtin13 0076280501254), same label there.",
-   "notes": "Same product and numbers as PILLS.spektro in js/habits.js (the owner's first vitamin). 0076280501254 and 076280501254 are the same code (EAN-13 / UPC-A form). The 100-capsule pack barcode was NOT verified: med24 shows none, and webapoteket's \"100 stk\" page shows gtin 0076280784145 but describes the variant WITHOUT iron and vitamin K, so it was left out."
+   "evidence": "med24.dk product page, nutrient table ('Daglig dosis / Mængde / Enhed / RI') + 'Dosering og anvendelse'; EAN = gtin13 in the page's product data; read 14 Dec 2026. Barcode: webapoteket.dk 200-capsule page (gtin13 0076280501254), same label there. Second check 15 Dec 2026: webapoteket.dk 300-capsule page \"Solaray Spektro Multi-vita-min kapsler med urter - 300 stk\" (gtin13 0076280846270, varenummer 219666) shows the same 1-capsule table WITH iron 5 mg and vitamin K1/K2 25 µg; the iron-free twins have their own codes (200 stk 0076280990331, 300 stk 0076280874860, 100 stk 0076280784145: tables without iron and K).",
+   "notes": "Same product and numbers as PILLS.spektro in js/habits.js (the owner's first vitamin). 0076280501254 and 076280501254 are the same code (EAN-13 / UPC-A form); 0076280846270 = 300-capsule pack (added by the second check). The 100-capsule pack barcode is still NOT verified: med24 shows none; webapoteket's \"100 stk\" page (0076280784145) is the variant WITHOUT iron and vitamin K; webapoteket's \"urter-og-sporstoffer-100-stk\" page shows 0076280328424 with an iron + K table but a title saying \"uden jern & K-vitamin\" (Open Food Facts calls it \"Spektro Multivitamin m. urter\"), so it was left out."
   },
   {
    "key": "solaray-spektro-50-plus",

@@ -1,0 +1,142 @@
+{
+ "picarones": {
+  "da": {
+   "note": "Ringe af gærdej med græskar og sød kartoffel, friturestegt og serveret med sirup af chancaca (rå rørsukker). Tallene gælder ringene med deres sirup.",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; friturestegning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; græskar og sød kartoffel giver A-vitamin; chancaca-siruppen giver lidt calcium og jern (værdier fra Perus egen fødevaretabel); friturefedtet giver E- og K-vitamin; melet er regnet uberiget."
+  },
+  "fa": {
+   "note": "حلقه‌هایی از خمیر مایه‌دار با کدوحلوایی و سیب‌زمینی شیرین که در روغن سرخ می‌شوند و با شیرهٔ چانکاکا (شکر خام نیشکر) سرو می‌شوند. اعداد برای حلقه‌ها همراه شیره‌شان است.",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ سرخ کردن ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ کدو و سیب‌زمینی شیرین ویتامین A می‌دهند؛ شیرهٔ چانکاکا کمی کلسیم و آهن اضافه می‌کند (مقادیر از جدول مواد غذایی خود پرو)؛ روغن سرخ‌کردنی ویتامین E و K می‌دهد؛ آرد بدون ویتامین افزوده حساب شده است."
+  }
+ },
+ "suspiro-a-la-limena": {
+  "da": {
+   "note": "Limas klassiske dessert: en tyk karamelcreme af kondenseret og evaporeret mælk med æggeblommer, toppet med marengs med portvin og kanel. Meget sød.",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; den kondenserede og evaporerede mælk giver calcium, fosfor og B2-vitamin; æggeblommerne giver A-vitamin, B12 og lidt D-vitamin (amerikansk evaporeret mælk, som tallene bygger på, er også tilsat D-vitamin); portvinen er regnet uden alkohol, som koger væk."
+  },
+  "fa": {
+   "note": "دسر معروف لیما: کرم کاراملی غلیظ از شیر عسلی و شیر تبخیرشده با زردهٔ تخم‌مرغ، با مرنگی که با شراب پورت درست می‌شود و دارچین روی آن. خیلی شیرین است.",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ شیر عسلی و شیر تبخیرشده کلسیم، فسفر و ویتامین B2 می‌دهند؛ زردهٔ تخم‌مرغ ویتامین A، B12 و کمی ویتامین D می‌دهد (شیر تبخیرشدهٔ آمریکایی که اعداد از آن آمده، ویتامین D افزوده هم دارد)؛ الکل شراب پورت در جوشیدن می‌پرد و حساب نشده است."
+  }
+ },
+ "mazamorra-morada": {
+  "da": {
+   "note": "Mindre sikkert: hjemmeopskrifter er sødere end Perus fødevaretabel (47-80 kcal pr. 100 g). En tyk, lilla budding af vand kogt på lilla majs, tørret og frisk frugt, sukker og stivelse, med kanel.",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; vandet fra den lilla majs er regnet med de mineraler, Perus fødevaretabel har målt i det (lidt kalium og fosfor); ananas, æble og lime giver C-vitamin; svesker og abrikoser giver kalium, A- og K-vitamin; den lilla farve er ikke et vitamin og er ikke talt med; magnesium, selen, B2-, B6-vitamin og folat er udeladt, fordi der ikke findes brugbare værdier for majsvandet."
+  },
+  "fa": {
+   "note": "کمتر مطمئنیم: دستورهای خانگی از جدول مواد غذایی پرو (۴۷ تا ۸۰ کیلوکالری در ۱۰۰ گرم) شیرین‌ترند. پودینگ غلیظ و بنفش از آب جوشاندهٔ ذرت بنفش، میوهٔ خشک و تازه، شکر و نشاسته، با دارچین.",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ آب ذرت بنفش با مواد معدنی‌ای حساب شده که جدول مواد غذایی پرو در آن اندازه گرفته است (کمی پتاسیم و فسفر)؛ آناناس، سیب و لیموترش ویتامین C می‌دهند؛ آلو و زردآلو خشک پتاسیم و ویتامین A و K می‌دهند؛ رنگ بنفش ویتامین نیست و حساب نشده است؛ منیزیم، سلنیوم، ویتامین B2، B6 و فولات حساب نشده‌اند چون برای آب ذرت مقدار قابل اعتمادی در دست نیست."
+  }
+ },
+ "arroz-con-leche": {
+  "da": {
+   "note": "Peruviansk risbudding kogt i mælk og evaporeret mælk med sukker, kanel og vanilje (nogle udgaver har kondenseret mælk og rosiner).",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; mælken giver calcium, fosfor, B2-vitamin og B12 (amerikansk evaporeret mælk, som tallene bygger på, er tilsat D-vitamin); risene er regnet uberigede."
+  },
+  "fa": {
+   "note": "شیربرنج پرویی که در شیر و شیر تبخیرشده با شکر، دارچین و وانیل پخته می‌شود (بعضی دستورها شیر عسلی و کشمش هم دارند).",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ شیر کلسیم، فسفر، ویتامین B2 و B12 می‌دهد (شیر تبخیرشدهٔ آمریکایی که اعداد از آن آمده ویتامین D افزوده دارد)؛ برنج بدون ویتامین افزوده حساب شده است."
+  }
+ },
+ "arroz-zambito": {
+  "da": {
+   "note": "Risbudding sødet med chancaca (rå rørsukker), med kokos, rosiner og ofte nødder; mørkere og fyldigere end arroz con leche.",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; mælken giver calcium, fosfor og B12; chancacaen giver lidt jern (Perus fødevaretabel) og rosinerne kalium; kokosen giver det meste af det mættede fedt; risene er regnet uberigede."
+  },
+  "fa": {
+   "note": "شیربرنجی که با چانکاکا (شکر خام نیشکر) شیرین می‌شود، با نارگیل، کشمش و اغلب مغزهایی مثل پکان یا گردو؛ تیره‌تر و پرمایه‌تر از آروس کون لچه.",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ شیر کلسیم، فسفر و B12 می‌دهد؛ چانکاکا کمی آهن (جدول مواد غذایی پرو) و کشمش پتاسیم اضافه می‌کند؛ بیشتر چربی اشباع از نارگیل است؛ برنج بدون ویتامین افزوده حساب شده است."
+  }
+ },
+ "alfajores": {
+  "da": {
+   "note": "Bløde småkager af majsstivelse og smør, lagt sammen med dulce de leche (manjar blanco) og drysset med flormelis. Størrelsen varierer meget: 25-80 g stykket.",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; bagning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; smørret og æggeblommerne giver A-vitamin; dulce de leche giver calcium og fosfor; bagepulveret giver natrium."
+  },
+  "fa": {
+   "note": "شیرینی‌های نرم از نشاستهٔ ذرت و کره که دو تا روی هم با دولسه د لچه (مانخار بلانکو) چسبانده و رویشان پودر قند پاشیده می‌شود. اندازه‌شان خیلی فرق می‌کند: هر عدد ۲۵ تا ۸۰ گرم.",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن در فر ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ کره و زردهٔ تخم‌مرغ ویتامین A می‌دهند؛ دولسه د لچه کلسیم و فسفر می‌دهد؛ بکینگ پودر سدیم اضافه می‌کند."
+  }
+ },
+ "king-kong": {
+  "da": {
+   "note": "Mindre sikkert: kun én opskrift med mængder. En stor plade af tynde kagelag fyldt med dulce de leche og frugtsyltetøj (ananas, kvæde, sød kartoffel), en specialitet fra Lambayeque.",
+   "microNote": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens; bagning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; dulce de leche giver calcium; æggeblommerne giver A-vitamin og B12; syltetøjet er regnet som USDA-syltetøj; melet er regnet uberiget."
+  },
+  "fa": {
+   "note": "کمتر مطمئنیم: فقط یک دستور پخت با مقدار مواد پیدا شد. ورقهٔ بزرگی از لایه‌های نازک بیسکویت با دولسه د لچه و مربای میوه (آناناس، به، سیب‌زمینی شیرین) بینشان؛ سوغات منطقهٔ لامبایکه.",
+   "microNote": "از همان دستور پختی که کالری از آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن در فر ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ دولسه د لچه کلسیم می‌دهد؛ زردهٔ تخم‌مرغ ویتامین A و B12 می‌دهد؛ مرباها با مقادیر مربای معمولی USDA حساب شده‌اند؛ آرد بدون ویتامین افزوده حساب شده است."
+  }
+ },
+ "crema-volteada": {
+  "da": {
+   "note": "Peruviansk karamelbudding af kondenseret mælk, evaporeret mælk og æg, bagt i karamel og vendt ud af formen; tættere og sødere end almindelig flan.",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; bagning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; mælken giver calcium, fosfor og B2-vitamin; æggene giver A-vitamin, B12, selen og lidt D-vitamin (amerikansk evaporeret mælk, som tallene bygger på, er tilsat D-vitamin)."
+  },
+  "fa": {
+   "note": "کرم کارامل پرویی از شیر عسلی، شیر تبخیرشده و تخم‌مرغ که در کارامل پخته و از قالب برگردانده می‌شود؛ سفت‌تر و شیرین‌تر از کرم کارامل معمولی.",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن در فر ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ شیرها کلسیم، فسفر و ویتامین B2 می‌دهند؛ تخم‌مرغ ویتامین A، B12، سلنیوم و کمی ویتامین D می‌دهد (شیر تبخیرشدهٔ آمریکایی که اعداد از آن آمده ویتامین D افزوده دارد)."
+  }
+ },
+ "turron-de-dona-pepa": {
+  "da": {
+   "note": "Pakket turrón som målt i Perus fødevaretabel: pinde af anissmåkage lagt i lag med sirup af frugt og chancaca og pyntet med slik; spises i oktober til Señor de los Milagros.",
+   "microNote": "Calcium, fosfor, zink, jern, natrium, kalium, A-vitamin, B1, B2, niacin og C-vitamin er værdierne målt i Perus fødevaretabel (TPCA 2023 A171, pakket turrón; peruviansk mel er ved lov tilsat jern og B-vitaminer, derfor er jern, B1 og niacin høje); D-, E-, K-, B6-vitamin, B12, magnesium, selen, sukker og mættet fedt er regnet ud fra en turrón-opskrift med USDA-værdier (kiksenes andel sat efter det målte fedt, resten regnet som sukker fra siruppen); folat er udeladt, fordi tabellens 0 ikke kan passe med beriget mel; D-vitamin og B12 kommer fra æggeblommerne i opskriften, men tabellen fandt intet A-vitamin, så de kan være lavere i den pakkede turrón; USDA-planteshortening står i stedet for peruviansk manteca vegetal, så det mættede fedt er højere, hvis der bruges palmefedt."
+  },
+  "fa": {
+   "note": "تورون بسته‌بندی، همان‌طور که در جدول مواد غذایی پرو اندازه گرفته شده: چوب‌های بیسکویت بادیانی که لایه‌لایه با شیرهٔ میوه و چانکاکا روی هم چیده و با آب‌نبات تزیین می‌شوند؛ در ماه اکتبر برای جشن «سنیور د لوس میلاگروس» خورده می‌شود.",
+   "microNote": "کلسیم، فسفر، روی، آهن، سدیم، پتاسیم، ویتامین A، B1، B2، نیاسین و ویتامین C همان مقادیری است که جدول مواد غذایی پرو اندازه گرفته (TPCA 2023 A171، تورون بسته‌بندی؛ در پرو به حکم قانون به آرد آهن و ویتامین‌های B اضافه می‌شود، برای همین آهن، B1 و نیاسین بالاست)؛ ویتامین D، E، K، B6، B12، منیزیم، سلنیوم، قند و چربی اشباع از یک دستور پخت تورون با مقادیر USDA حساب شده است (سهم بیسکویت از روی چربی اندازه‌گیری‌شده تعیین شده و بقیه شکرِ شیره حساب شده)؛ فولات حساب نشده چون صفرِ جدول با آرد غنی‌شده جور درنمی‌آید؛ ویتامین D و B12 از زردهٔ تخم‌مرغِ دستور پخت می‌آید، ولی جدول هیچ ویتامین A پیدا نکرده، پس شاید در تورون بسته‌بندی کمتر باشند؛ به جای روغن جامد پرویی (مانتکا وخِتال) روغن نباتی جامد USDA به کار رفته، پس اگر چربی پالم استفاده شود چربی اشباع بیشتر است."
+  }
+ },
+ "empanada-de-carne": {
+  "da": {
+   "note": "Bagt halvmåne af tærtedej fyldt med hakket oksekød, løg, ají amarillo-chili, hårdkogt æg og oliven, som de sælges i peruvianske bagerier.",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; bagning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; oksekødet giver zink, jern og B12; æggene og smørret giver A-vitamin; ají amarillo giver C-vitamin (værdi fra Perus fødevaretabel); melet er regnet uberiget."
+  },
+  "fa": {
+   "note": "خمیر نیم‌دایره‌ای که در فر پخته می‌شود و داخلش گوشت چرخ‌کردهٔ گاو، پیاز، فلفل آخی آماریو، تخم‌مرغ آب‌پز و زیتون است؛ همان که در نانوایی‌های پرو فروخته می‌شود.",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن در فر ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ گوشت گاو روی، آهن و ویتامین B12 می‌دهد؛ تخم‌مرغ و کره ویتامین A می‌دهند؛ آخی آماریو ویتامین C می‌دهد (مقدار از جدول مواد غذایی پرو)؛ آرد بدون ویتامین افزوده حساب شده است."
+  }
+ },
+ "pan-frances": {
+  "da": {
+   "note": "Perus almindelige, sprøde hvide rundstykke, som spises til morgenmad og i sandwich. Tallene er målt i Perus fødevaretabel; bagt af mel beriget med jern og næsten uden fedt.",
+   "microNote": "Calcium, fosfor, zink, jern, A-vitamin, B1, B2, niacin og C-vitamin er målt i Perus fødevaretabel (TPCA 2023 A49); peruviansk hvedemel er ved lov tilsat jern, B1, B2, niacin og folinsyre, derfor er jern og B-vitaminerne høje. Natrium er regnet ud fra et bageri i Limas opskrift på pan francés (20 g salt og 10 g bagepulver pr. kg mel; bagerier i Lima bruger 16-25 g salt, så det varierer); kalium, magnesium, selen, folat, B6-vitamin og sukker er fra USDA's berigede franske rundstykke i stedet; E- og K-vitamin er fra melet."
+  },
+  "fa": {
+   "note": "نان گرد و سفید و ترد روزانهٔ پرو که سر صبحانه و برای ساندویچ خورده می‌شود. اعداد در جدول مواد غذایی پرو اندازه گرفته شده‌اند؛ با آرد غنی‌شده با آهن و تقریباً بدون چربی پخته می‌شود.",
+   "microNote": "کلسیم، فسفر، روی، آهن، ویتامین A، B1، B2، نیاسین و ویتامین C در جدول مواد غذایی پرو اندازه گرفته شده‌اند (TPCA 2023 A49)؛ در پرو به حکم قانون به آرد گندم آهن، B1، B2، نیاسین و اسید فولیک اضافه می‌شود، برای همین آهن و ویتامین‌های B بالاست. سدیم از دستور پخت پان فرانسسِ یک نانوایی در لیما حساب شده است (۲۰ گرم نمک و ۱۰ گرم بکینگ پودر برای هر کیلو آرد؛ نانوایی‌های لیما ۱۶ تا ۲۵ گرم نمک می‌زنند، پس فرق می‌کند)؛ پتاسیم، منیزیم، سلنیوم، فولات، ویتامین B6 و قند از نان فرانسوی غنی‌شدهٔ USDA به جای آن آمده است؛ ویتامین E و K از خود آرد است."
+  }
+ },
+ "chicha-morada": {
+  "da": {
+   "note": "Mindre sikkert: sukkermængden varierer meget. En alkoholfri drik af lilla majs kogt med ananasskræl, kanel og nellike, sødet og smagt til med lime.",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; det er næsten kun sukkervand: vandet fra den lilla majs har lidt kalium og fosfor (Perus fødevaretabel); limen giver lidt C-vitamin; magnesium, selen, B2-, B6-vitamin og folat er udeladt, fordi der ikke findes brugbare værdier for majsvandet."
+  },
+  "fa": {
+   "note": "کمتر مطمئنیم: مقدار شکر از سازنده‌ای به سازندهٔ دیگر خیلی فرق می‌کند. نوشیدنی بدون الکل از ذرت بنفش که با پوست آناناس، دارچین و میخک جوشانده و با شکر و لیموترش آماده می‌شود.",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ تقریباً فقط آب و شکر است: آب ذرت بنفش کمی پتاسیم و فسفر دارد (جدول مواد غذایی پرو)؛ لیموترش کمی ویتامین C اضافه می‌کند؛ منیزیم، سلنیوم، ویتامین B2، B6 و فولات حساب نشده‌اند چون برای آب ذرت مقدار قابل اعتمادی در دست نیست."
+  }
+ },
+ "pisco-sour": {
+  "da": {
+   "note": "Perus nationalcocktail: pisco (druebrændevin), limesaft, sukkersirup og æggehvide, rystet med is. Indeholder alkohol (ca. 11 g pr. 100 g).",
+   "microNote": "Regnet ud fra de samme tre opskrifter som kalorierne med USDA-værdier for hver ingrediens; limesaften giver C-vitamin; æggehviden giver lidt B2-vitamin og selen; piscoen giver alkohol, men ingen vitaminer eller mineraler."
+  },
+  "fa": {
+   "note": "کوکتل ملی پرو: پیسکو (عرق انگور)، آب لیموترش، شربت شکر و سفیدهٔ تخم‌مرغ که با یخ تکان داده می‌شود. الکل دارد (حدود ۱۱ گرم در ۱۰۰ گرم).",
+   "microNote": "از همان سه دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ آب لیموترش ویتامین C می‌دهد؛ سفیدهٔ تخم‌مرغ کمی ویتامین B2 و سلنیوم می‌دهد؛ پیسکو الکل دارد ولی ویتامین و مادهٔ معدنی ندارد."
+  }
+ },
+ "inca-kola": {
+  "da": {
+   "note": "Perus søde, gule sodavand, udgaven med sukker. Tallene er fra den peruvianske varedeklaration (ikke den sukkerfri udgave).",
+   "microNote": "Sukker og natrium fra den peruvianske varedeklaration; calcium, fosfor, jern, A-vitamin, B1, B2, niacin og C-vitamin er 0 i Perus fødevaretabel (TPCA H11); de meget små mængder kalium, magnesium og zink (og folat, B6 og B12 = 0) er fra USDA's citronsodavand (lemon-lime soda) i stedet. En sodavand giver ingen vitaminer."
+  },
+  "fa": {
+   "note": "نوشابهٔ زرد و شیرین پرو، نوع شکردار. اعداد از برچسب پرویی آن است (نه نوع بدون شکر).",
+   "microNote": "قند و سدیم از برچسب پرویی است؛ کلسیم، فسفر، آهن، ویتامین A، B1، B2، نیاسین و ویتامین C در جدول مواد غذایی پرو (TPCA H11) صفر است؛ مقدار خیلی کم پتاسیم، منیزیم و روی (و فولات، B6 و B12 که صفرند) از نوشابهٔ لیمویی USDA به جای آن آمده است. نوشابه ویتامینی ندارد."
+  }
+ }
+}

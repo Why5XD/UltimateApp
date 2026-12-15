@@ -2306,8 +2306,8 @@
 "kw": "Torsh-e tareh ترش تره torsh-e tareh torsh tareh torshe tareh torshi tareh torsh e tareh gilani herb stew sour herb stew herb stew with eggs urtegryde krydderurter ترش تره ترشه تره خورش ترش تره ترش‌تره persian iransk persisk",
 "portion": {
 "g": 250,
-"en": "1 serving (stew only, no rice)",
-"da": "1 portion (kun gryden, uden ris)"
+"en": "1 serving (stew only)",
+"da": "1 portion (kun gryderet)"
 },
 "method": "calculated from recipe",
 "note": "A green, sour stew from Gilan: lots of herbs, spinach and garlic cooked down with lime or sour grape juice, with eggs cooked in it. Eaten with rice.",
@@ -2365,8 +2365,8 @@
 "kw": "Kalleh gonjeshki کله گنجشکی kalleh gonjeshki kaleh gonjeshki kalle gonjeshki kal-leh gonjishki kalleh gonjishki khoresh kalleh gonjeshki sparrow head meatballs persian meatballs mini meatballs meatball stew kødboller کله گنجشکی خورش کله گنجشکی کله‌گنجشکی کوفته ریزه persian iransk persisk",
 "portion": {
 "g": 300,
-"en": "1 serving (no rice)",
-"da": "1 portion (uden ris)"
+"en": "1 serving (stew only)",
+"da": "1 portion (kun gryderet)"
 },
 "method": "calculated from recipe",
 "note": "Meatballs as small as a sparrow's head (\"kalleh gonjeshki\") in a sour tomato sauce, with potatoes. A homely Tehran dish eaten with rice or bread.",
@@ -2423,8 +2423,8 @@
 "kw": "Khoresh-e gojeh sabz خورش گوجه سبز khoresh gojeh sabz khoresht gojeh sabz khoresh-e goje sabz khoresh goje sabz khoresh aloocheh gojeh sabz green plum stew unripe plum stew sour plum stew blommer gryde med lam خورش گوجه سبز خورش آلوچه خورش گوجه‌سبز خورشت گوجه سبز persian iransk persisk",
 "portion": {
 "g": 250,
-"en": "1 serving (stew only, no rice)",
-"da": "1 portion (kun gryden, uden ris)"
+"en": "1 serving (stew only)",
+"da": "1 portion (kun gryderet)"
 },
 "method": "calculated from recipe",
 "note": "Less sure: one recipe. A spring stew of lamb with lots of parsley and mint and small, sour green plums (gojeh sabz / aloocheh). Eaten with rice.",
@@ -3616,40 +3616,40 @@
 "da": "Gheymeh nesar – ris fra Qazvin med lam, mandler, pistacienødder, berberis og appelsinskal",
 "fa": "قیمه نثار",
 "n": {
-"kcal": 254,
-"protein": 7.1,
-"carbs": 27.5,
-"fat": 12.9,
-"fibre": 1.6,
-"vitA": 13.0,
+"kcal": 210,
+"protein": 5.9,
+"carbs": 22.6,
+"fat": 10.7,
+"fibre": 1.5,
+"vitA": 11.0,
 "vitD": 0.02,
-"vitE": 1.3,
-"vitK": 9.1,
-"vitC": 4.0,
-"vitB1": 0.08,
-"vitB2": 0.11,
-"niacin": 2.0,
-"vitB6": 0.15,
-"folate": 12.0,
-"vitB12": 0.6,
-"sodium": 19.0,
-"potassium": 201.0,
-"calcium": 32.0,
-"magnesium": 25.0,
-"iron": 1.1,
-"zinc": 1.4,
-"selenium": 8.9,
-"phosphorus": 100.0,
-"sugar": 4.6,
-"satFat": 3.9,
-"salt": 0.05
+"vitE": 1.1,
+"vitK": 7.6,
+"vitC": 3.3,
+"vitB1": 0.07,
+"vitB2": 0.09,
+"niacin": 1.7,
+"vitB6": 0.12,
+"folate": 9.5,
+"vitB12": 0.49,
+"sodium": 16.0,
+"potassium": 166.0,
+"calcium": 26.0,
+"magnesium": 21.0,
+"iron": 0.87,
+"zinc": 1.2,
+"selenium": 7.3,
+"phosphorus": 82.0,
+"sugar": 3.3,
+"satFat": 3.2,
+"salt": 0.04
 },
 "icon": "rice",
 "kw": "Gheymeh nesar قیمه نثار gheymeh nesar gheimeh nesar geymeh nesar qeymeh nesar gheymeh nessar gheime nesar qazvin rice jewelled rice with lamb persian jewelled rice ris med lam قیمه نثار قیمه‌نثار قیمه نثار قزوین persian iransk persisk",
 "portion": {
 "g": 440,
-"en": "1 plate (rice with the meat and nut topping)",
-"da": "1 tallerken (ris med kød og nøddetopping)"
+"en": "1 plate",
+"da": "1 tallerken"
 },
 "method": "calculated from recipe",
 "note": "A festive rice from Qazvin: saffron rice layered with a lamb stew and a sweet topping of almonds, pistachios, barberries and orange peel.",
@@ -4873,7 +4873,7 @@
 "kw": "Naz khatoon نازخاتون naz khatoon naaz khatoon naz khatun nazkhatoon nazkhatun naz khatoun eggplant tomato pomegranate verjuice aubergine granatæble ناز خاتون نازخاتون ناز خاتون مازندرانی persian iransk persisk",
 "portion": {
 "g": 150,
-"en": "1 small bowl (side)",
+"en": "1 small bowl (side dish)",
 "da": "1 lille skål (tilbehør)"
 },
 "method": "calculated from recipe",
@@ -6023,8 +6023,8 @@
 "kw": "Nan-e shirmal نان شیرمال shirmal nan-e shirmal nan e shirmal naan shirmal sheermal shirmal bread sweet milk bread saffron bread mælkebrød sødt brød شیرمال نان شیرمال نون شیرمال persian iransk persisk",
 "portion": {
 "g": 75,
-"en": "1 piece (¼ of a bread)",
-"da": "1 stykke (¼ brød)"
+"en": "1 piece (about ¼ loaf)",
+"da": "1 stykke (ca. ¼ brød)"
 },
 "method": "calculated from recipe",
 "note": "Less sure: one recipe. A soft, sweet bread made with milk and butter, brushed with saffron and egg yolk; eaten for breakfast or with tea.",
@@ -6907,8 +6907,8 @@
 "kw": "Ab havij bastani آب هویج بستنی ab havij bastani ab haveej bastani abhavij bastani ab havij havij bastani carrot juice ice cream carrot juice float persian carrot float gulerodssaft gulerodsjuice is آب هویج بستنی آب‌هویج بستنی آبهویج بستنی هویج بستنی persian iransk persisk",
 "portion": {
 "g": 364,
-"en": "1 glass (juice + 2 scoops ice cream)",
-"da": "1 glas (saft + 2 kugler is)"
+"en": "1 glass",
+"da": "1 glas"
 },
 "method": "calculated from recipe",
 "note": "Fresh carrot juice poured over scoops of ice cream, topped with pistachios: a classic Iranian juice-bar treat. About 60 % juice, 40 % ice cream.",

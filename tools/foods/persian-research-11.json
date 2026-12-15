@@ -14,8 +14,8 @@
   },
   "portion": {
    "g": 250,
-   "label_en": "1 serving (stew only, no rice)",
-   "label_da": "1 portion (kun gryden, uden ris)"
+   "label_en": "1 serving (stew only)",
+   "label_da": "1 portion (kun gryderet)"
   },
   "method": "calculated from recipe",
   "sources": [
@@ -95,7 +95,7 @@
     "values": "per-ingredient values used in calc11.py"
    }
   ],
-  "notes": "Average of 2 recipe calculations (204 and 194 kcal/100 g). Atwater 4×20.4+4×2.0+9×12.3+2×0.3 = 201 vs 199 (1 %) OK. Cooked weight: ground chicken keeps 75 % of its weight on the grill (USDA protein raw 17.4 g vs cooked 23.3 g per 100 g); the grated onion is counted the same; lime juice and saffron water are counted for nutrients but dry off. All the fat is counted as staying in the kebab (a little drips off). USDA ground chicken is a mix of light and dark meat; pure thigh mince is a little fattier, breast mince leaner. Rice, bread and grilled tomato not included. Skewer ≈ 110 g cooked (the recipes give ~100-130 g).",
+  "notes": "Average of 2 recipe calculations (204 and 194 kcal/100 g). Atwater 4×20.4+4×2.0+9×12.3+2×0.3 = 201 vs 199 (1 %) OK. Cooked weight: ground chicken keeps 75 % of its weight on the grill (USDA protein raw 17.4 g vs cooked 23.3 g per 100 g); the grated onion is counted the same (Turmeric & Saffron's 1 large onion, USDA 150 g, counted as 100 g after grating and draining; Proportional Plate's 1/3 cup squeezed = 53 g); lime juice and saffron water are counted for nutrients but dry off. All the fat is counted as staying in the kebab (a little drips off). USDA ground chicken is a mix of light and dark meat; pure thigh mince is a little fattier, breast mince leaner. Rice, bread and grilled tomato not included. Skewer ≈ 110 g cooked (the recipes give ~100-130 g).",
   "note_short": "Koobideh made with minced chicken instead of lamb or beef: chicken, grated onion, saffron and turmeric pressed on a skewer and grilled. Lighter than the red-meat version.",
   "search_words": [
    "chicken koobideh",
@@ -129,8 +129,8 @@
   },
   "portion": {
    "g": 300,
-   "label_en": "1 serving (no rice)",
-   "label_da": "1 portion (uden ris)"
+   "label_en": "1 serving (stew only)",
+   "label_da": "1 portion (kun gryderet)"
   },
   "method": "calculated from recipe",
   "sources": [
@@ -177,33 +177,33 @@
   "fa": "قیمه نثار",
   "da": "Gheymeh nesar – ris fra Qazvin med lam, mandler, pistacienødder, berberis og appelsinskal",
   "per100g": {
-   "kcal": 254,
-   "protein": 7.1,
-   "carbs": 27.5,
-   "fat": 12.9,
-   "fibre": 1.6
+   "kcal": 210,
+   "protein": 5.9,
+   "carbs": 22.6,
+   "fat": 10.7,
+   "fibre": 1.5
   },
   "portion": {
    "g": 440,
-   "label_en": "1 plate (rice with the meat and nut topping)",
-   "label_da": "1 tallerken (ris med kød og nøddetopping)"
+   "label_en": "1 plate",
+   "label_da": "1 tallerken"
   },
   "method": "calculated from recipe",
   "sources": [
    {
     "url": "https://www.hamisharafi.com/free-recipes/gheymeh-nesar-recipe",
     "what": "Recipe (Hami Sharafi), 4 servings: 500 g lamb leg or shoulder, 1 onion, 5 garlic cloves, 5 tbsp oil, 4 tbsp tomato paste, 6 tbsp dried barberries, 5 tbsp slivered pistachios, 4 tbsp slivered almonds, 4 tbsp julienned orange peel (soaked), 6 tbsp rose water, 3 tbsp butter, 2 tbsp sugar, spices, 2 cups water; rice: 400 g basmati, 4 tbsp oil (tahdig), saffron. The page says the dish is \"often prepared on special occasions\"",
-    "values": "271 kcal, P7.3 C23.6 F16.4 fibre 1.4 per 100 g calculated (4923 kcal / ~1816 g cooked)"
+    "values": "229 kcal, P6.2 C20.0 F13.9 fibre 1.2 per 100 g calculated (4923 kcal / ~2152 g cooked)"
    },
    {
     "url": "https://www.tilda.com/recipes/geymeh-nesar/",
-    "what": "Recipe (Tilda), 6 servings: 4 cups basmati, 500 g lamb cubes, 2 tbsp oil, 3-4 tsp butter, 2 tbsp sugar, 100 g slivered almonds, 50 g slivered pistachios, 1 1/2 cups barberries, 1/2 cup sliced orange peel (boiled and rinsed 3 times), 1 large onion, 2 tbsp tomato paste, 1/2 cup fried onions, turmeric, cinnamon, saffron, rose water",
-    "values": "237 kcal, P6.9 C31.4 F9.3 fibre 1.8 per 100 g calculated (6103 kcal / ~2576 g cooked)"
+    "what": "Recipe (Tilda), 6 servings: 4 cups basmati, 500 g lamb cubes, 2 tbsp oil, 3-4 tsp butter, 2 tbsp sugar, 100 g slivered almonds, 50 g slivered pistachios, 1 1/2 cups barberries, 1/2 cup sliced orange peel (boiled and rinsed 3 times), 1 large onion, 2 tbsp tomato paste (as in its method; its ingredient list says 2 tsp), 1/2 cup fried onions, turmeric, cinnamon, saffron, rose water",
+    "values": "191 kcal, P5.5 C25.3 F7.5 fibre 1.7 per 100 g calculated (6103 kcal / ~3197 g cooked)"
    },
    {
     "url": "https://world.openfoodfacts.org/product/0746646537035",
-    "what": "Dried barberries label (Golchin), as used in batch 1: kcal and macros; fibre, sugar, vitamins and minerals from USDA dried zante currants 171724 (stand-in, as in batch 8)",
-    "values": "300 kcal, P3.3, C73.3, F0 per 100 g"
+    "what": "Dried barberries label (Golchin), as used in batch 1: kcal, protein, carbs, fat, fibre and sugar from the label; vitamins and minerals from USDA dried zante currants 171724 (stand-in, as in batch 8)",
+    "values": "300 kcal, P3.3, C73.3 (fibre 10, sugar 46.7), F0 per 100 g (Open Food Facts, re-read 15 Dec 2026)"
    },
    {
     "url": "https://fdc.nal.usda.gov/",
@@ -211,7 +211,7 @@
     "values": "per-ingredient values used in calc11.py"
    }
   ],
-  "notes": "Average of 2 recipe calculations (271 and 237 kcal/100 g: more oil and butter vs more rice, nuts and barberries). Atwater 4×7.1+4×27.5+9×12.9+2×1.6 = 258 vs 254 (1 %) OK. Amounts: 1 cup basmati = 185 g, 1 tbsp slivered pistachios ≈ 7.7 g and almonds ≈ 6.8 g (USDA cup weights / 16), 1 tbsp barberries ≈ 6 g and 1 cup ≈ 100 g (as in earlier batches: 1/2 cup ≈ 50 g), Hami's soaked dried peel counted as 30 g fresh orange peel (as in havij polo), Tilda's 1/2 cup boiled fresh peel = 48 g (USDA 6 g a tbsp), 1/2 cup fried onions = 115 g raw onion fried in 1 tbsp oil. Cooked weight assumed: rice ×2, lamb ×0.7, onion fried ×0.5, a third of Hami's 2 cups water left as sauce, about 100 g broth left in Tilda's. Portion 440 g (the recipes give ~430-450 g a serving).",
+  "notes": "Average of 2 recipe calculations (229 and 191 kcal/100 g: more oil and butter vs more rice, nuts and barberries). Atwater 4×5.9+4×22.6+9×10.7+2×1.5 = 213 vs 210 (2 %) OK. Amounts: 1 cup basmati = 185 g, 1 tbsp slivered pistachios ≈ 7.7 g and almonds ≈ 6.8 g (USDA cup weights / 16), 1 tbsp barberries ≈ 6 g and 1 cup ≈ 100 g (as in earlier batches: 1/2 cup ≈ 50 g), Hami's soaked dried peel counted as 30 g fresh orange peel (as in havij polo), Tilda's 1/2 cup boiled fresh peel = 48 g (USDA 6 g a tbsp), 1/2 cup fried onions = 115 g raw onion fried in 1 tbsp oil; Tilda's tomato paste counted as 2 tbsp (its method; its ingredient list says 2 tsp, which would be ~0.5 kcal/100 g less). Barberries: the Golchin label's own kcal, macros, fibre (10 g) and sugar (46.7 g); only vitamins and minerals come from USDA dried currants. Cooked weight assumed: rice ×2.84 (the factor of chelo and every other polo dish in the app; USDA long-grain rice is 11.6 % water raw and 68.4 % cooked), lamb ×0.7, onion fried ×0.5, a third of Hami's 2 cups water left as sauce, about 100 g broth left in Tilda's. (Checked 15 Dec 2026: the first version used rice ×2.0, which gave 254 kcal/100 g: too dense, plain rice alone would then be 182 kcal/100 g while chelo with butter in the app is 164.) Portion 440 g, a plate like the other rice-with-meat plates in the app (400-450 g); the recipes' own servings are bigger (~538 and ~533 g, about 1,231 and 1,017 kcal).",
   "note_short": "A festive rice from Qazvin: saffron rice layered with a lamb stew and a sweet topping of almonds, pistachios, barberries and orange peel.",
   "search_words": [
    "gheymeh nesar",
@@ -244,8 +244,8 @@
   },
   "portion": {
    "g": 250,
-   "label_en": "1 serving (stew only, no rice)",
-   "label_da": "1 portion (kun gryden, uden ris)"
+   "label_en": "1 serving (stew only)",
+   "label_da": "1 portion (kun gryderet)"
   },
   "method": "calculated from recipe",
   "sources": [
@@ -360,7 +360,7 @@
   },
   "portion": {
    "g": 150,
-   "label_en": "1 small bowl (side)",
+   "label_en": "1 small bowl (side dish)",
    "label_da": "1 lille skål (tilbehør)"
   },
   "method": "calculated from recipe",
@@ -424,8 +424,8 @@
   },
   "portion": {
    "g": 364,
-   "label_en": "1 glass (juice + 2 scoops ice cream)",
-   "label_da": "1 glas (saft + 2 kugler is)"
+   "label_en": "1 glass",
+   "label_da": "1 glas"
   },
   "method": "calculated from recipe",
   "sources": [
@@ -450,7 +450,7 @@
     "values": "per-ingredient values used in calc11.py"
    }
   ],
-  "notes": "One recipe (less sure: the juice amount is not given). 10 large carrots = 720 g (USDA 72 g each) → 396 g juice at 55 % yield; 16 oz of ice cream read as a US pint = 2 cups = 264 g (USDA 1/2 cup = 66 g), which matches the recipe's 2 scoops a glass; saffron water and rose water counted as water. Atwater 4×2.0+4×13.9+9×4.6+2×0.8 = 107 vs 103 (3 %) OK. A glass ≈ 364 g ≈ 375 kcal. Iranian juice bars often use bastani sonnati (saffron ice cream, richer: 246 vs 207 kcal/100 g) and fill the glass more: then a glass can be 400-500 kcal.",
+  "notes": "One recipe (less sure: the juice amount is not given). 10 large carrots = 720 g (USDA 72 g each) → 396 g juice at 55 % yield; 16 oz of ice cream read as a US pint = 2 cups = 264 g (USDA 1/2 cup = 66 g), which matches the recipe's 2 scoops a glass; saffron water and rose water counted as water. Atwater 4×2.0+4×13.9+9×4.6+2×0.8 = 107 vs 103 (3 %) OK. A glass (juice + 2 scoops of ice cream) ≈ 364 g ≈ 375 kcal. Iranian juice bars often use bastani sonnati (saffron ice cream, richer: 246 vs 207 kcal/100 g) and fill the glass more: then a glass can be 400-500 kcal.",
   "note_short": "Fresh carrot juice poured over scoops of ice cream, topped with pistachios: a classic Iranian juice-bar treat. About 60 % juice, 40 % ice cream.",
   "search_words": [
    "ab havij bastani",
@@ -602,8 +602,8 @@
   },
   "portion": {
    "g": 75,
-   "label_en": "1 piece (¼ of a bread)",
-   "label_da": "1 stykke (¼ brød)"
+   "label_en": "1 piece (about ¼ loaf)",
+   "label_da": "1 stykke (ca. ¼ brød)"
   },
   "method": "calculated from recipe",
   "sources": [

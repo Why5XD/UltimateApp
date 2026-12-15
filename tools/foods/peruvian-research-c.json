@@ -1,0 +1,976 @@
+[
+ {
+  "slug": "picarones",
+  "en": "Picarones (Peruvian squash and sweet potato doughnuts with syrup)",
+  "es": "Picarones",
+  "da": "Picarones – friturestegte ringe af græskar og sød kartoffel med sirup",
+  "fa": "پیکارونِس (دونات پرویی با شیره)",
+  "kind": "sweet",
+  "meals": [
+   "dessert",
+   "snack"
+  ],
+  "icon": "danish",
+  "per100g": {
+   "kcal": 264,
+   "protein": 2.5,
+   "carbs": 40.9,
+   "fat": 10.6,
+   "fibre": 1.3
+  },
+  "portion": {
+   "g": 250,
+   "label_en": "1 plate (rings with syrup)",
+   "label_da": "1 tallerken (ringe med sirup)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.perudelights.com/easyrecipe-print/6030-0/",
+    "what": "Recipe (Peru Delights (serves 12)): amounts used in grams (raw unless said; cups, spoons and ml converted): 454 g sweet potato, 454 g squash/pumpkin (macre), 4.2 g anise seed, 12 g sugar, 16 g dry yeast, 454 g wheat flour (unenriched), 356 g water, 263 g vegetable oil, 1062 g chancaca (raw cane sugar block). Fried rings about 1751 g from 2014 g of dough + oil, plus 1278 g syrup = 3029 g, 252 g a serving (12 servings). Assumptions: rings 263 kcal and syrup 269 kcal per 100 g; 1751 g fried rings + 1278 g syrup (42 % syrup)",
+    "values": "265 kcal, P2.2 C45.6 F8.9 fibre 1.1 per 100 g calculated (8040 kcal / 3029 g)"
+   },
+   {
+    "url": "https://trome.com/mas-mujer/aprende-preparar-deliciosos-tradicionales-picarones-nndc-119714/",
+    "what": "Recipe (Trome / A comer (big batch)): amounts used in grams (raw unless said; cups, spoons and ml converted): 1000 g squash/pumpkin (macre), 750 g sweet potato, 10 g dry yeast, 650 g wheat flour (unenriched), 60 g sugar, 13 g anise seed, 800 g water, 418 g vegetable oil, 250 g brown sugar, 250 g chancaca (raw cane sugar block), 248 g orange juice. Fried rings about 2783 g from 3201 g of dough + oil, plus 695 g syrup = 3479 g. Assumptions: rings 261 kcal and syrup 269 kcal per 100 g; 2783 g fried rings + 695 g syrup (20 % syrup)",
+    "values": "263 kcal, P2.8 C36.3 F12.3 fibre 1.4 per 100 g calculated (9143 kcal / 3479 g)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): SR Legacy sweet potato raw 168482, pumpkin raw 168448, anise seed 171316, granulated sugar 169655, active dry yeast 175043, wheat flour all-purpose unenriched 169761, soybean oil 171411, brown sugar 168833, orange juice 169098",
+    "values": "per-ingredient values used in calc_c.py"
+   },
+   {
+    "url": "https://repositorio.ins.gob.pe/bitstreams/6cc030c5-daf4-4f19-9357-6910343796d9/download",
+    "what": "Tablas Peruanas de Composicion de Alimentos 2023 (INS/CENAN): K3 \"Chancaca\": energy, carbs, calcium, phosphorus, iron, zinc, vitamin A, B1, B2, niacin, vitamin C (sodium, potassium, magnesium, selenium, folate, B6 from USDA brown sugar 168833 scaled by carbs 83.9 / 98.09). Read with all 22 table columns (beta-carotene column included)",
+    "values": "324 kcal, carbs 83.9 g, calcium 46, phosphorus 2, iron 3.2, zinc 0.29 mg, vitamin A 0, B1 0.00, B2 0.11, niacin 0.08, vitamin C 0.00 mg per 100 g"
+   },
+   {
+    "url": "https://www.ams.usda.gov/sites/default/files/media/SucroseConversionTableXV.pdf",
+    "what": "Syrup density for \"4 cups chancaca syrup\": USDA AMS Sucrose Conversion Table",
+    "values": "70.0 Brix = specific gravity 1.34997"
+   },
+   {
+    "url": "https://www.perudelights.com/easyrecipe-print/6030-0/",
+    "what": "Cross-check only: nutrition box printed under the Peru Delights recipe (their own estimate)",
+    "values": "serving 40 g: 112 kcal, fat 4 g, carbs 18 g, protein 2 g, fibre 1 g = 280 kcal, F10 per 100 g"
+   },
+   {
+    "url": "https://en.comida-peruana.com/recetas/desserts/picarones",
+    "what": "Cross-check only: Comida Peruana recipe uses 1/2 litre chancaca honey for 8 servings of rings (500 g flour, 250 g squash, 250 g sweet potato)",
+    "values": "syrup amount only (not used in the maths)"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (265 and 263 kcal/100 g). Atwater 4x2.5+4x40.9+9x10.6+2x1.3 = 272 vs 264 (+3 %) OK. Rings: the dough loses 15 % of its weight as steam in the fryer and the fried ring is 15 % absorbed oil (assumption, at the low end of fried yeast doughs: USDA yeast doughnut 175062 has 22.8 g fat and Latino bunuelos 168071 26.2 g, both with fat in the dough; picarones dough has none). Syrup (\"miel de chancaca\") boiled to 70 % solids; each recipe is counted with its OWN amount of syrup: Peru Delights \"4 cups chancaca syrup\" for 12 servings = 4 x 236.6 ml x 1.350 g/ml (70 Brix, USDA AMS Sucrose Conversion Table) = 1278 g on 1751 g of rings (42 % syrup); Trome 250 g brown sugar + 250 g chancaca + 1 cup orange juice boiled down = 695 g on 2783 g of rings (20 % syrup). Spices in the syrup (cinnamon, cloves, fig leaf, pineapple peel) not counted. Chancaca = TPCA 2023 K3 (324 kcal, 83.9 g carbs, calcium 46, iron 3.2 mg) with USDA brown sugar 168833 scaled by carbs for the nutrients TPCA lacks. Salt added while cooking not counted; carbs are USDA total carbohydrate (fibre included), as for the other recipe dishes. Included: the fried rings and the syrup poured over them. Portion 250 g = Peru Delights: (1751 g rings + 1278 g syrup) / 12 servings = 252 g.",
+  "note_short": "Rings of yeast dough made with squash and sweet potato, deep-fried and served with chancaca (raw cane sugar) syrup. Values are for the rings with their syrup.",
+  "search_words": [
+   "picarones",
+   "picaron",
+   "picarón",
+   "picarones con miel",
+   "miel de chancaca",
+   "peruvian doughnuts",
+   "sweet potato doughnut",
+   "pumpkin doughnut",
+   "squash fritters",
+   "donuts",
+   "æbleskiver",
+   "friturestegte ringe",
+   "græskar",
+   "pikarones",
+   "پیکارونس",
+   "پیکارون",
+   "دونات پرویی"
+  ]
+ },
+ {
+  "slug": "suspiro-a-la-limena",
+  "en": "Suspiro a la limeña (caramel milk cream with port meringue)",
+  "es": "Suspiro a la limeña",
+  "da": "Suspiro a la limeña – karamelcreme med marengs",
+  "fa": "سوسپیرو آ لا لیمِنیا (دسر شیر و مرنگ)",
+  "kind": "sweet",
+  "meals": [
+   "dessert",
+   "festive"
+  ],
+  "icon": "cream",
+  "per100g": {
+   "kcal": 275,
+   "protein": 7.3,
+   "carbs": 46.7,
+   "fat": 7.2,
+   "fibre": 0.1
+  },
+  "portion": {
+   "g": 160,
+   "label_en": "1 glass",
+   "label_da": "1 glas"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.directoalpaladar.com/postres/suspiro-limeno-receta-facil-postre-peruano-dulce",
+    "what": "Recipe (Directo al Paladar (4 small glasses)): amounts used in grams (raw unless said; cups, spoons and ml converted): 200 g evaporated milk, 200 g sweetened condensed milk, 34 g egg yolk, 2.6 g vanilla extract, 150 g sugar, 82 g port wine (alcohol boiled off), 66 g egg white, 1.0 g cinnamon. Finished weight about 631 g from 736 g, 158 g a serving (4 small glasses). Assumptions: milks lose 20 %, port syrup loses 30 % of the wine",
+    "values": "267 kcal, P6.7 C46.4 F6.6 fibre 0.1 per 100 g calculated (1684 kcal / 631 g; vanilla extract counted without its alcohol)"
+   },
+   {
+    "url": "https://elgourmet.com/recetas/suspiro-limeno-peruano/pdf",
+    "what": "Recipe (El Gourmet): amounts used in grams (raw unless said; cups, spoons and ml converted): 321 g evaporated milk, 387 g sweetened condensed milk, 68 g egg yolk, 200 g sugar, 125 g port wine (alcohol boiled off), 132 g egg white, 1.0 g cinnamon. Finished weight about 987 g from 1234 g. Assumptions: milks lose 25 %, syrup to 115 C = 85 % sugar",
+    "values": "284 kcal, P7.9 C47.0 F7.7 fibre 0.1 per 100 g calculated (2806 kcal / 987 g)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): SR Legacy evaporated milk 171276, sweetened condensed milk 171275, egg yolk raw 172184, vanilla extract 173471, granulated sugar 169655, sweet dessert wine (for port) 173176, egg white raw 172183, cinnamon ground 171320",
+    "values": "per-ingredient values used in calc_c.py"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (267 and 284 kcal/100 g). Atwater 4x7.3+4x46.7+9x7.2+2x0.1 = 281 vs 275 (+2 %) OK. Vanilla extract counted without its alcohol (it cooks off). The evaporated + condensed milk is cooked down to \"manjar blanco\": Directo al Paladar 30 min to a light cream = 20 % of the milk weight boiled off; El Gourmet 40 min \"until caramelised\" = 25 % (assumptions). Meringue syrup: Directo al Paladar heats sugar + port only until dissolved (30 % of the wine boils off), El Gourmet boils it to 115 C = about 85 % sugar (soft ball). The port's alcohol is counted as boiled off (USDA sweet dessert wine 173176 without its alcohol energy). El Gourmet: 4 eggs = 68 g yolks + 132 g whites (USDA large egg); 300 ml evaporated milk = 321 g, 300 ml condensed milk = 387 g (USDA cup weights 252 and 306 g). Salt added while cooking not counted; carbs are USDA total carbohydrate (fibre included), as for the other recipe dishes. Included: the milk cream, the meringue and a dusting of cinnamon. Portion 160 g = Directo al Paladar: 631 g for 4 glasses = 158 g a glass.",
+  "note_short": "Lima's classic dessert: a thick caramel cream of condensed and evaporated milk with egg yolks, topped with a port-wine meringue and cinnamon. Very sweet.",
+  "search_words": [
+   "suspiro a la limena",
+   "suspiro a la limeña",
+   "suspiro limeño",
+   "suspiro limeno",
+   "suspiro de limena",
+   "suspiro de limeña",
+   "manjar blanco",
+   "dulce de leche dessert",
+   "caramel cream meringue",
+   "karamelcreme",
+   "marengs",
+   "سوسپیرو",
+   "سوسپیرو لیمنیا",
+   "دسر پرویی"
+  ]
+ },
+ {
+  "slug": "mazamorra-morada",
+  "en": "Mazamorra morada (purple corn pudding with fruit)",
+  "es": "Mazamorra morada",
+  "da": "Mazamorra morada – lilla majsbudding med frugt",
+  "fa": "ماسامورا مورادا (پودینگ ذرت بنفش)",
+  "kind": "sweet",
+  "meals": [
+   "dessert",
+   "snack"
+  ],
+  "icon": "pudding",
+  "per100g": {
+   "kcal": 98,
+   "protein": 0.4,
+   "carbs": 24.9,
+   "fat": 0.2,
+   "fibre": 1.0
+  },
+  "portion": {
+   "g": 260,
+   "label_en": "1 cup",
+   "label_da": "1 kop"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.perudelights.com/easyrecipe-print/8079-0",
+    "what": "Recipe (Peru Delights (serves 6)): amounts used in grams (raw unless said; cups, spoons and ml converted): 1420 g purple-corn water (strained), 100 g quince, 330 g pineapple, 180 g apple (peeled), 87 g prunes, 65 g dried apricots, 300 g sugar, 64 g cornstarch, 44 g lime juice, 2.0 g cinnamon. Finished weight about 2400 g from 2592 g, 400 g a serving (6 servings). Assumptions: 6 cups corn water, -10 % in the boil",
+    "values": "88 kcal, P0.4 C22.7 F0.2 fibre 0.9 per 100 g calculated (2123 kcal / 2400 g)"
+   },
+   {
+    "url": "https://www.foodnetwork.com/recipes/mazamorra-morada-purple-pudding-recipe-1970584",
+    "what": "Recipe (Food Network (Milliken & Feniger, 6-8)): amounts used in grams (raw unless said; cups, spoons and ml converted): 1600 g purple-corn water (strained), 300 g sugar, 450 g pineapple, 200 g quince, 48 g lemon juice, 87 g prunes, 80 g dried sour cherries (sweetened), 65 g dried apricots, 96 g cornstarch, 2.0 g cinnamon. Finished weight about 2376 g from 2928 g, 339 g a serving (7 servings (6-8)). Assumptions: 8 cups strained liquid (= corn water + sugar + half of the fruit), -10 % in the 25 min boil",
+    "values": "107 kcal, P0.4 C27.2 F0.2 fibre 1.1 per 100 g calculated (2545 kcal / 2376 g)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): SR Legacy quince 168163, pineapple 169124, apple without skin 171689, prunes 168162, dried apricots 173941, granulated sugar 169655, cornstarch 169698, lime juice 168156, cinnamon ground 171320, lemon juice 167747, tart cherries dried sweetened 171708",
+    "values": "per-ingredient values used in calc_c.py"
+   },
+   {
+    "url": "https://repositorio.ins.gob.pe/bitstreams/6cc030c5-daf4-4f19-9357-6910343796d9/download",
+    "what": "Tablas Peruanas de Composicion de Alimentos 2023 (INS/CENAN): H27 \"Maíz morado, chicha de, natural, sin azúcar, sin limón\" for the strained purple-corn water (its vitamin C 17.57 mg not used, see notes)",
+    "values": "2 kcal, P0.1 F0.2 C0.2, phosphorus 10, potassium 25, sodium 3, zinc 0.05, iron 0.02 mg per 100 g"
+   },
+   {
+    "url": "https://repositorio.ins.gob.pe/bitstreams/6cc030c5-daf4-4f19-9357-6910343796d9/download",
+    "what": "Tablas Peruanas de Composicion de Alimentos 2023 (INS/CENAN): H5 \"Chicha de maíz morado con azúcar\": calcium, vitamin B1, niacin and vitamin C of the corn water (divided by 0.951 for its 4.9 % sugar)",
+    "values": "20 kcal, carbs 4.9 g, calcium 24, B1 0.00, niacin 0.04, vitamin C 1.90 mg per 100 g (its B2 0.10 mg not used: the recipes boil 11-38 g dried corn with cob per 100 g water and USDA corn grain 170288 has 0.201 mg B2 per 100 g, so the water can get at most 0.02-0.08 mg)"
+   },
+   {
+    "url": "https://repositorio.ins.gob.pe/bitstreams/6cc030c5-daf4-4f19-9357-6910343796d9/download",
+    "what": "Cross-check only (not averaged): Tablas Peruanas de Composicion de Alimentos 2023 (INS/CENAN), group SP \"Mazamorra morada\", strata A-E. Composition CALCULATED by CENAN from the INEI survey of food eaten outside the home (not lab-measured).",
+    "values": "58, 64, 59, 80, 47 kcal per 100 g (strata A-E)"
+   },
+   {
+    "url": "https://www.perudelights.com/easyrecipe-print/8079-0",
+    "what": "Cross-check only: nutrition box printed under the Peru Delights recipe (their own estimate)",
+    "values": "serving 100 g: 58 kcal, carbs 12 g, fat 1 g, protein 1 g, fibre 4 g"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (88 and 107 kcal/100 g). Atwater 4x0.4+4x24.9+9x0.2+2x1.0 = 105 vs 98 (+7 %) OK. Purple-corn water (the cobs boiled in water and strained, no sugar) = TPCA 2023 H27 \"Maíz morado, chicha de, natural, sin azúcar\" (2 kcal, phosphorus 10, potassium 25 mg; its vitamin C 17.6 mg is not used: the table's sweetened chicha morada H5 has 1.9 mg, USDA corn grain 170288 has vitamin C 0, and a long-boiled water extract of dried corn cannot keep that much); calcium, vitamin B1, niacin and vitamin C come from H5 \"Chicha de maíz morado con azúcar\", divided by 0.951 for its 4.9 % sugar. Fruit boiled with the corn and thrown away (Peru Delights: quince; Food Network: pineapple and quince, pressed): half of it counted as gone into the liquid (assumption); pineapple and apple peels not counted. The thickening boil loses 10 % of the liquid (assumption). Peru Delights thickens with sweet potato starch: USDA cornstarch 169698 stands in (both pure starch). Food Network: 8 cups of strained liquid = 1600 g corn water + 300 g sugar + half of the fruit. Salt added while cooking not counted; carbs are USDA total carbohydrate (fibre included), as for the other recipe dishes. Included: the pudding with its dried and fresh fruit. Portion 260 g = 1 cup (USDA FNDDS: rice pudding, flan and tapioca pudding 1 cup = 260 g); the recipes serve more (400 and 340 g).",
+  "note_short": "Less sure: home recipes are sweeter than Peru's food table (47-80 kcal per 100 g). A thick purple pudding of purple-corn water, dried and fresh fruit, sugar and starch, with cinnamon.",
+  "search_words": [
+   "mazamorra morada",
+   "mazamorra",
+   "purple corn pudding",
+   "maiz morado",
+   "maíz morado",
+   "purple pudding",
+   "lilla majs",
+   "budding",
+   "majsbudding",
+   "ماسامورا",
+   "ماسامورا مورادا",
+   "پودینگ ذرت بنفش"
+  ]
+ },
+ {
+  "slug": "arroz-con-leche",
+  "en": "Arroz con leche (Peruvian rice pudding)",
+  "es": "Arroz con leche",
+  "da": "Arroz con leche – peruviansk risbudding med kanel",
+  "fa": "آروس کون لچه (شیربرنج پرویی)",
+  "kind": "sweet",
+  "meals": [
+   "dessert",
+   "snack"
+  ],
+  "icon": "rice",
+  "per100g": {
+   "kcal": 156,
+   "protein": 4.1,
+   "carbs": 27.0,
+   "fat": 3.7,
+   "fibre": 0.5
+  },
+  "portion": {
+   "g": 260,
+   "label_en": "1 cup",
+   "label_da": "1 kop"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.perudelights.com/easyrecipe-print/458-0/",
+    "what": "Recipe (Peru Delights / Morena Cuadra (serves 8)): amounts used in grams (raw unless said; cups, spoons and ml converted): 976 g whole milk, 185 g white rice (raw), 504 g evaporated milk, 237 g water, 200 g sugar, 4.2 g vanilla extract, 5.2 g cinnamon. Finished weight about 1682 g from 2111 g, 210 g a serving (8 servings). Assumptions: 55 min uncovered: 25 % of the liquids boil off",
+    "values": "163 kcal, P4.7 C26.7 F4.2 fibre 0.3 per 100 g calculated (2745 kcal / 1682 g)"
+   },
+   {
+    "url": "https://www.eatperu.com/arroz-con-leche/",
+    "what": "Recipe (Eat Peru (serves 4)): amounts used in grams (raw unless said; cups, spoons and ml converted): 185 g white rice (raw), 711 g water, 252 g evaporated milk, 153 g sweetened condensed milk, 55 g brown sugar, 36 g raisins, 7.8 g cinnamon, 10 g desiccated coconut. Finished weight about 1278 g from 1410 g, 319 g a serving (4 servings). Assumptions: 15 % of the rice water and 10 % of the evaporated milk boil off",
+    "values": "149 kcal, P3.5 C27.2 F3.1 fibre 0.8 per 100 g calculated (1906 kcal / 1278 g)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): SR Legacy whole milk 3.25 % 172217, white long-grain rice raw unenriched 169756, evaporated milk 171276, granulated sugar 169655, vanilla extract 173471, cinnamon ground 171320, sweetened condensed milk 171275, brown sugar 168833, raisins dark 168165, coconut dried unsweetened 170170",
+    "values": "per-ingredient values used in calc_c.py"
+   },
+   {
+    "url": "https://repositorio.ins.gob.pe/bitstreams/6cc030c5-daf4-4f19-9357-6910343796d9/download",
+    "what": "Cross-check only (not averaged): TPCA 2023 group SP \"Arroz con leche\", strata A-E, CALCULATED by CENAN from the INEI eating-out survey (not lab-measured; fat looks low)",
+    "values": "149, 149, 131, 224, 125 kcal per 100 g (strata A-E)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "Cross-check only: USDA FNDDS 2705685 \"Pudding, rice\"",
+    "values": "108 kcal, P3.2 C18.4 F2.2 per 100 g"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (163 and 149 kcal/100 g). Atwater 4x4.1+4x27.0+9x3.7+2x0.5 = 159 vs 156 (+2 %) OK. Peru Delights simmers 55 minutes uncovered: 25 % of the liquids (milk, evaporated milk, water) boil off; Eat Peru: 15 % of the rice water and 10 % of the evaporated milk boil off (assumptions). Rice counted raw (USDA long-grain unenriched), so the water it soaks up stays in the finished weight. Salt added while cooking not counted; carbs are USDA total carbohydrate (fibre included), as for the other recipe dishes. Included: the pudding with raisins and coconut where the recipe has them. Portion 260 g = 1 cup (USDA FNDDS \"Pudding, rice\" 1 cup = 260 g); the recipes give 210 and 320 g a serving.",
+  "note_short": "Peruvian rice pudding cooked in milk and evaporated milk with sugar, cinnamon and vanilla (some versions add condensed milk and raisins).",
+  "search_words": [
+   "arroz con leche",
+   "arroz con leche peruano",
+   "rice pudding",
+   "risbudding",
+   "risengrød",
+   "sød ris",
+   "آروس کون لچه",
+   "شیربرنج",
+   "شیر برنج پرویی"
+  ]
+ },
+ {
+  "slug": "arroz-zambito",
+  "en": "Arroz zambito (rice pudding with raw cane sugar and coconut)",
+  "es": "Arroz zambito",
+  "da": "Arroz zambito – risbudding med rørsukker, kokos og rosiner",
+  "fa": "آروس سامبیتو (شیربرنج با شکر خام)",
+  "kind": "sweet",
+  "meals": [
+   "dessert",
+   "snack"
+  ],
+  "icon": "rice",
+  "per100g": {
+   "kcal": 200,
+   "protein": 3.8,
+   "carbs": 30.2,
+   "fat": 7.8,
+   "fibre": 1.3
+  },
+  "portion": {
+   "g": 260,
+   "label_en": "1 cup",
+   "label_da": "1 kop"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.perudelights.com/easyrecipe-print/7209-0/",
+    "what": "Recipe (Peru Delights (serves 4)): amounts used in grams (raw unless said; cups, spoons and ml converted): 488 g whole milk, 92 g white rice (raw), 377 g evaporated milk, 237 g water, 200 g chancaca (raw cane sugar block), 40 g desiccated coconut, 72 g raisins, 4.7 g butter, 4.2 g vanilla extract, 55 g pecans. Finished weight about 1252 g from 1570 g, 313 g a serving (4 servings). Assumptions: milk \"almost evaporated\": 40 % lost; then 20 % of the evaporated milk + water",
+    "values": "215 kcal, P4.6 C30.2 F9.1 fibre 1.3 per 100 g calculated (2694 kcal / 1252 g)"
+   },
+   {
+    "url": "https://en.comida-peruana.com/recetas/desserts/zambito-rice",
+    "what": "Recipe (Comida Peruana / Peru Recipes (serves 4)): amounts used in grams (raw unless said; cups, spoons and ml converted): 185 g white rice (raw), 1014 g water, 400 g evaporated milk, 264 g chancaca (raw cane sugar block), 100 g golden raisins, 100 g desiccated coconut, 14 g butter. Finished weight about 1693 g from 2077 g, 423 g a serving (4 servings). Assumptions: 30 % of the rice water boils off, then 100 g while thickening",
+    "values": "185 kcal, P3.0 C30.3 F6.4 fibre 1.3 per 100 g calculated (3129 kcal / 1693 g)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): SR Legacy whole milk 3.25 % 172217, white long-grain rice raw unenriched 169756, evaporated milk 171276, brown sugar 168833, coconut dried unsweetened 170170, raisins dark 168165, butter without salt 173430, vanilla extract 173471, pecans 170182, raisins golden 168164",
+    "values": "per-ingredient values used in calc_c.py"
+   },
+   {
+    "url": "https://repositorio.ins.gob.pe/bitstreams/6cc030c5-daf4-4f19-9357-6910343796d9/download",
+    "what": "Tablas Peruanas de Composicion de Alimentos 2023 (INS/CENAN): K3 \"Chancaca\": energy, carbs, calcium, phosphorus, iron, zinc, vitamin A, B1, B2, niacin, vitamin C (sodium, potassium, magnesium, selenium, folate, B6 from USDA brown sugar 168833 scaled by carbs 83.9 / 98.09). Read with all 22 table columns (beta-carotene column included)",
+    "values": "324 kcal, carbs 83.9 g, calcium 46, phosphorus 2, iron 3.2, zinc 0.29 mg, vitamin A 0, B1 0.00, B2 0.11, niacin 0.08, vitamin C 0.00 mg per 100 g"
+   },
+   {
+    "url": "https://repositorio.ins.gob.pe/bitstreams/6cc030c5-daf4-4f19-9357-6910343796d9/download",
+    "what": "Cross-check only (not averaged): TPCA 2023 group SP \"Arroz zambito\", strata B and E, CALCULATED by CENAN from the INEI eating-out survey (not lab-measured)",
+    "values": "124 and 304 kcal per 100 g (strata B, E)"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (215 and 185 kcal/100 g). Atwater 4x3.8+4x30.2+9x7.8+2x1.3 = 209 vs 200 (+4 %) OK. Peru Delights: the milk is \"almost evaporated\" (40 % of it boils off), then 20 % of the evaporated milk + water; Comida Peruana: 30 % of the rice water boils off, then 100 g more while thickening (assumptions). \"Miel de chancaca\" (1 cup = 330 g) counted as 80 % chancaca + 20 % water (assumption). Chancaca = TPCA 2023 K3 + USDA brown sugar 168833 (scaled by carbs) for what TPCA lacks. Salt added while cooking not counted; carbs are USDA total carbohydrate (fibre included), as for the other recipe dishes. Included: the pudding with coconut, raisins, butter and (Peru Delights) pecans. Portion 260 g = 1 cup (USDA FNDDS \"Pudding, rice\" 1 cup = 260 g); the recipes serve 313 and 423 g.",
+  "note_short": "Rice pudding sweetened with chancaca (raw cane sugar), with coconut, raisins and often nuts; darker and richer than arroz con leche.",
+  "search_words": [
+   "arroz zambito",
+   "zambito",
+   "arroz sambito",
+   "arroz zambo",
+   "chancaca rice pudding",
+   "brown sugar rice pudding",
+   "risbudding",
+   "rørsukker",
+   "آروس سامبیتو",
+   "سامبیتو",
+   "شیربرنج"
+  ]
+ },
+ {
+  "slug": "alfajores",
+  "en": "Alfajores (cornstarch cookies with dulce de leche)",
+  "es": "Alfajores",
+  "da": "Alfajores – småkager med karamelcreme (manjar blanco)",
+  "fa": "آلفاخورِس (شیرینی دولایه با کارامل)",
+  "kind": "sweet",
+  "meals": [
+   "snack",
+   "dessert"
+  ],
+  "icon": "cookie",
+  "per100g": {
+   "kcal": 451,
+   "protein": 4.1,
+   "carbs": 59.0,
+   "fat": 22.3,
+   "fibre": 0.4
+  },
+  "portion": {
+   "g": 50,
+   "label_en": "1 alfajor",
+   "label_da": "1 alfajor"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://perudelights.com/corn-starch-alfajores-bite-sized-perfection/",
+    "what": "Recipe (Peru Delights / Antonella Delfino (35 alfajores)): amounts used in grams (raw unless said; cups, spoons and ml converted): 256 g cornstarch, 151 g butter, 50 g sugar, 18 g baking powder, 68 g egg yolk, 30 g whole milk, 350 g dulce de leche (manjar blanco), 35 g icing sugar. Finished weight about 901 g from 958 g, 26 g a serving (35 alfajores). Assumptions: cookies -10 %; 10 g dulce de leche + 1 g icing sugar each",
+    "values": "415 kcal, P4.2 C57.8 F18.6 fibre 0.3 per 100 g calculated (3737 kcal / 901 g)"
+   },
+   {
+    "url": "https://www.eatperu.com/peruvian-alfajores/",
+    "what": "Recipe (Eat Peru (10)): amounts used in grams (raw unless said; cups, spoons and ml converted): 118 g wheat flour (unenriched), 7.0 g baking powder, 128 g cornstarch, 227 g butter, 150 g sugar, 34 g egg yolk, 2.1 g vanilla extract, 1.0 g anise seed, 170 g dulce de leche (manjar blanco), 22 g icing sugar. Finished weight about 792 g from 859 g, 79 g a serving (10 alfajores). Assumptions: cookies -10 %; half of the 45 g dusting sugar stays on",
+    "values": "488 kcal, P4.0 C60.2 F26.1 fibre 0.6 per 100 g calculated (3869 kcal / 792 g)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): SR Legacy cornstarch 169698, butter without salt 173430, granulated sugar 169655, baking powder 172804, egg yolk raw 172184, whole milk 3.25 % 172217, dulce de leche 173461, powdered sugar 169656, wheat flour all-purpose unenriched 169761, vanilla extract 173471, anise seed 171316",
+    "values": "per-ingredient values used in calc_c.py"
+   },
+   {
+    "url": "https://repositorio.ins.gob.pe/bitstreams/6cc030c5-daf4-4f19-9357-6910343796d9/download",
+    "what": "Cross-check only (different product): TPCA 2023 A161 \"Alfajor con relleno de leche y maní\" (packaged, with peanut)",
+    "values": "502 kcal, P8.1 C61.8 F26.5 fibre 4.2 per 100 g"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (415 and 488 kcal/100 g). Atwater 4x4.1+4x59.0+9x22.3+2x0.4 = 454 vs 451 (+1 %) OK. The cookies lose 10 % of their weight in the oven (assumption: water from the butter, yolks and milk). Peru Delights: 10 g dulce de leche and 1 g icing sugar per alfajor (350 g and 35 g for 35); Eat Peru: half of the 45 g dusting sugar stays on. Eat Peru's self-rising flour = 118 g flour + 7 g baking powder. Manjar blanco = USDA \"Dulce de Leche\" 173461. Salt added while cooking not counted; carbs are USDA total carbohydrate (fibre included), as for the other recipe dishes. Included: two cookies, the filling and the sugar on top. Portion 50 g = 1 alfajor, the average of the two recipes (Peru Delights 26 g bite-size, Eat Peru 79 g large).",
+  "note_short": "Soft cornstarch shortbread cookies sandwiched with dulce de leche (manjar blanco) and dusted with icing sugar. Sizes vary a lot: 25-80 g each.",
+  "search_words": [
+   "alfajores",
+   "alfajor",
+   "alfajores de maicena",
+   "alfajor peruano",
+   "manjar blanco",
+   "dulce de leche cookies",
+   "shortbread",
+   "småkager",
+   "karamel",
+   "آلفاخور",
+   "آلفاخورس",
+   "شیرینی کاراملی"
+  ]
+ },
+ {
+  "slug": "king-kong",
+  "en": "King Kong (layered cookie cake with dulce de leche and fruit jams)",
+  "es": "King Kong",
+  "da": "King Kong – lagkage af småkagebunde med karamelcreme og frugtsyltetøj",
+  "fa": "کینگ کونگ (کیک لایه‌ای با کارامل و مربا)",
+  "kind": "sweet",
+  "meals": [
+   "snack",
+   "dessert"
+  ],
+  "icon": "cake",
+  "per100g": {
+   "kcal": 373,
+   "protein": 5.8,
+   "carbs": 60.2,
+   "fat": 11.9,
+   "fibre": 1.3
+  },
+  "portion": {
+   "g": 75,
+   "label_en": "1 piece",
+   "label_da": "1 stykke"
+  },
+  "method": "calculated from recipe (one recipe)",
+  "sources": [
+   {
+    "url": "https://larepublica.pe/recetas/536877-como-preparar-king-kong-conoce-la-receta-para-hacer-este-postre-en-casa-video-atmp",
+    "what": "Recipe (La Republica (whole King Kong)): amounts used in grams (raw unless said; cups, spoons and ml converted): 1000 g wheat flour (unenriched), 178 g water, 60 g whole milk, 136 g egg yolk, 250 g vegetable shortening, 456 g dulce de leche (manjar blanco), 960 g jam. Finished weight about 2796 g from 3040 g. Assumptions: cookie layers lose 15 % in the oven",
+    "values": "373 kcal, P5.8 C60.2 F11.9 fibre 1.3 per 100 g calculated (10430 kcal / 2796 g)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): SR Legacy wheat flour all-purpose unenriched 169761, whole milk 3.25 % 172217, egg yolk raw 172184, vegetable shortening household composite 173584, dulce de leche 173461, jams and preserves 169641",
+    "values": "per-ingredient values used in calc_c.py"
+   },
+   {
+    "url": "https://fitia.app/calories-nutritional-information/amor-king-kong-de-manjar-blanco-2016931/",
+    "what": "Cross-check only: Fitia entry \"Amor King Kong de Manjar Blanco\" (San Roque), serving 75 g",
+    "values": "270 kcal per 75 g = 360 kcal per 100 g (no macros shown)"
+   }
+  ],
+  "notes": "One recipe calculation (373 kcal/100 g). Atwater 4x5.8+4x60.2+9x11.9+2x1.3 = 374 vs 373 (+0 %) OK. Only one recipe with amounts could be read. The biscuit layers lose 15 % of their weight in the oven (assumption). Fillings: 1 1/2 cups manjar blanco (456 g, USDA dulce de leche: 1 cup = 304 g) and 1 cup each of sweet potato, pineapple and quince jam (960 g; USDA \"Jams and preserves\" 169641 for all three, no Peruvian jams in USDA). Salt added while cooking not counted; carbs are USDA total carbohydrate (fibre included), as for the other recipe dishes. Included: three biscuit layers with the manjar blanco and jam fillings. Portion 75 g = 1 piece, the size of San Roque's individual \"Amor King Kong\" (Fitia).",
+  "note_short": "Less sure: one recipe with amounts. A big slab of thin biscuit layers filled with dulce de leche and fruit jams (pineapple, quince, sweet potato), a speciality of Lambayeque.",
+  "search_words": [
+   "king kong",
+   "kingkong",
+   "king kong de manjar blanco",
+   "king kong lambayeque",
+   "alfajor gigante",
+   "manjar blanco",
+   "layer cake",
+   "lagkage",
+   "karamel",
+   "syltetøj",
+   "کینگ کونگ",
+   "کیک لایه‌ای"
+  ]
+ },
+ {
+  "slug": "crema-volteada",
+  "en": "Crema volteada (Peruvian caramel custard)",
+  "es": "Crema volteada",
+  "da": "Crema volteada – peruviansk karamelbudding (flan)",
+  "fa": "کرما ولتئادا (کرم کارامل پرویی)",
+  "kind": "sweet",
+  "meals": [
+   "dessert",
+   "festive"
+  ],
+  "icon": "pudding",
+  "per100g": {
+   "kcal": 247,
+   "protein": 7.7,
+   "carbs": 37.5,
+   "fat": 7.8,
+   "fibre": 0.0
+  },
+  "portion": {
+   "g": 130,
+   "label_en": "1 slice",
+   "label_da": "1 skive"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.directoalpaladar.com/postres/receta-crema-volteada-peruana-postre-similar-al-flan-al-quesillo-que-nos-ha-conquistado",
+    "what": "Recipe (Directo al Paladar (6)): amounts used in grams (raw unless said; cups, spoons and ml converted): 400 g sweetened condensed milk, 400 g evaporated milk, 150 g egg, 34 g egg yolk, 100 g sugar. Finished weight about 1035 g from 1084 g, 172 g a serving (6 servings). Assumptions: custard -5 %, 100 g sugar caramel",
+    "values": "245 kcal, P8.0 C34.8 F8.5 fibre 0.0 per 100 g calculated (2531 kcal / 1035 g)"
+   },
+   {
+    "url": "https://www.eatperu.com/crema-volteada/",
+    "what": "Recipe (Eat Peru (12 slices)): amounts used in grams (raw unless said; cups, spoons and ml converted): 225 g sugar, 59 g water, 30 g vanilla extract, 300 g egg, 350 g sweetened condensed milk, 252 g evaporated milk. Finished weight about 1111 g from 1216 g, 93 g a serving (12 slices). Assumptions: custard -5 %, caramel water boils off",
+    "values": "250 kcal, P7.4 C40.2 F7.0 fibre 0.0 per 100 g calculated (2776 kcal / 1111 g; vanilla extract counted without its alcohol)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): SR Legacy sweetened condensed milk 171275, evaporated milk 171276, whole egg raw 171287, egg yolk raw 172184, granulated sugar 169655, vanilla extract 173471",
+    "values": "per-ingredient values used in calc_c.py"
+   },
+   {
+    "url": "https://repositorio.ins.gob.pe/bitstreams/6cc030c5-daf4-4f19-9357-6910343796d9/download",
+    "what": "Cross-check only (not averaged): TPCA 2023 SP \"Crema volteada\" stratum B and SP11 \"Leche asada\" (baked milk custard) stratum A, CALCULATED by CENAN from the INEI eating-out survey",
+    "values": "crema volteada 198 kcal, P8.7 C21.7 F8.7; leche asada 152 kcal per 100 g"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "Cross-check only: USDA FNDDS 2705683 \"Flan\"",
+    "values": "178 kcal, P5.2 C28.2 F4.9 per 100 g"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (245 and 250 kcal/100 g). Atwater 4x7.7+4x37.5+9x7.8+2x0.0 = 251 vs 247 (+1.5 %) OK. Baked in a water bath: 5 % of the custard weight lost (assumption); all the caramel counted as eaten (the caramel water boils off). Eat Peru: 1 tsp + 2 tbsp vanilla = 30.2 g vanilla extract, counted without its alcohol (USDA 173471 is about 34 % alcohol by weight; it bakes off), so only its sugar counts. Salt added while cooking not counted; carbs are USDA total carbohydrate (fibre included), as for the other recipe dishes. Included: the custard and its caramel. Portion 130 g = 1 slice, the average of the recipes (173 g for 6, 93 g for 12 slices); USDA FNDDS \"Flan\" has the same 130 g as its usual amount.",
+  "note_short": "Peruvian caramel custard of condensed milk, evaporated milk and eggs, baked in caramel and turned out of the mould; denser and sweeter than a plain flan.",
+  "search_words": [
+   "crema volteada",
+   "flan peruano",
+   "flan",
+   "leche asada",
+   "caramel custard",
+   "creme caramel",
+   "karamelbudding",
+   "budding",
+   "کرما ولتئادا",
+   "کرم کارامل",
+   "فلان"
+  ]
+ },
+ {
+  "slug": "turron-de-dona-pepa",
+  "en": "Turrón de Doña Pepa (anise biscuit sticks with syrup)",
+  "es": "Turrón de Doña Pepa",
+  "da": "Turrón de Doña Pepa – anissmåkager med sirup og krymmel",
+  "fa": "تورون دونیا پِپا (شیرینی لایه‌ای با شیره)",
+  "kind": "sweet",
+  "meals": [
+   "dessert",
+   "snack",
+   "festive"
+  ],
+  "icon": "honey",
+  "per100g": {
+   "kcal": 473.0,
+   "protein": 5.7,
+   "carbs": 59.9,
+   "fat": 23.4,
+   "fibre": 5.5
+  },
+  "portion": {
+   "g": 50,
+   "label_en": "1 piece",
+   "label_da": "1 stykke"
+  },
+  "method": "measured (Tablas Peruanas de Composicion de Alimentos 2023, INS/CENAN, A171 Turrón de Doña Pepa, envasado); vitamins the table lacks from a recipe",
+  "sources": [
+   {
+    "url": "https://repositorio.ins.gob.pe/bitstreams/6cc030c5-daf4-4f19-9357-6910343796d9/download",
+    "what": "MEASURED: Tablas Peruanas de Composicion de Alimentos 2023 (INS/CENAN, 11th ed.), A171 \"Galleta cubierta con higo, confites, grageas y miel (Turrón de Doña Pepa), envasado\" (packaged; analysed values, not a calculation; read with all 22 table columns, beta-carotene included). Carbs = the table's available carbohydrate (59.9 g; total incl. fibre 65.4 g), which is also what its 473 kcal is built on (4 x 5.7 + 4 x 59.9 + 9 x 23.4 = 473).",
+    "values": "473 kcal, water 4.4, P5.7 C59.9 (total 65.4) F23.4 fibre 5.5; calcium 32, phosphorus 63, zinc 0.65, iron 4.3, sodium 337, potassium 98 mg, vitamin A 0 ug, B1 0.27, B2 0.13, niacin 2.28, vitamin C 5.13 mg, folic acid 0 ug per 100 g (beta-carotene: no data)"
+   },
+   {
+    "url": "https://larepublica.pe/recetas/529737-receta-turron-de-dona-pepa",
+    "what": "Recipe used ONLY for the nutrients the table lacks (Buenazo / La Republica): biscuit sticks of 750 g wheat flour (unenriched), 338 g vegetable shortening, 136 g egg yolk, 35 g sesame seeds (toasted), 10 g anise seed, 10 g baking powder, 4.0 g baking soda, 6.3 g vanilla extract, 180 ml water and 15 g salt (salt not counted); syrup of fruit water, 1 1/2 \"tapas\" chancaca, 500 g sugar and 60 g glucose; sprinkles. The syrup amount on the turron is not given, so the biscuit share is fixed by the measured fat: all 23.4 g fat comes from the biscuit (its dough has 400 g fat), the syrup and sprinkles are the available carbs the biscuit does not explain, counted as white sugar.",
+    "values": "per 100 g turron: biscuit part 375 kcal + 26.7 g syrup sugar (103 kcal) = 478 kcal (measured 473); protein from the recipe 6.2 g (measured 5.7)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy (https://fdc.nal.usda.gov/food-details/<id>/nutrients) for the recipe part: wheat flour all-purpose unenriched 169761, vegetable shortening household composite 173584, egg yolk raw 172184, sesame seeds toasted 170151, anise seed 171316, baking powder 172804, baking soda 175040, vanilla extract 173471, granulated sugar 169655",
+    "values": "per-ingredient values used in calc_c.py"
+   },
+   {
+    "url": "https://fitia.app/calories-nutritional-information/turron-de-dona-pepa-F656kh7muk/",
+    "what": "Portion size only: Fitia entry \"Turrón de Doña Pepa\", 1 porción = 50 g (crowd-sourced database; its 266 kcal per 50 g = 532 kcal per 100 g is a cross-check only)",
+    "values": "1 portion 50 g, 266 kcal"
+   },
+   {
+    "url": "https://repositorio.ins.gob.pe/server/api/core/bitstreams/d868fd43-25e2-46ab-9d44-425338c9330d/content",
+    "what": "Peruvian wheat flour fortification: INS/CENAN report (2020) on flour fortification in Peruvian mills, Tabla 1 quoting the Reglamento of Ley 28314 (DS 012-2006-SA): minimum amounts added to all wheat flour for human use in Peru, including flour used for bread, pastry and biscuits",
+    "values": "iron 55, thiamine (B1) 5, riboflavin (B2) 4, niacin 48, folic acid 1.2 mg per kg flour"
+   }
+  ],
+  "notes": "Measured values (TPCA 2023 A171, packaged turron), not a recipe calculation. Atwater 4x5.7+4x59.9+9x23.4+2x5.5 = 484 vs 473 (+2.3 %) OK. The packaged product has figs and sweets on top; homemade turron with more syrup can differ. The table's folic acid = 0 cannot be the total folate of a biscuit made with Peruvian wheat flour (folic acid added by law: 1.2 mg/kg, DS 012-2006-SA; the measured iron 4.3 mg, B1 0.27 and niacin 2.28 mg show the fortified flour), so folate is left out. Portion 50 g = 1 piece (Fitia: 1 porción = 50 g).",
+  "note_short": "Packaged turrón as measured in Peru's food table: anise biscuit sticks layered with fruit-and-chancaca syrup and topped with sweets; eaten in October for the Señor de los Milagros.",
+  "search_words": [
+   "turron de dona pepa",
+   "turrón de doña pepa",
+   "turron",
+   "turrón",
+   "dona pepa",
+   "doña pepa",
+   "turron limeño",
+   "turron limeno",
+   "anise biscuit",
+   "nougat",
+   "kiks",
+   "sirup",
+   "تورون",
+   "تورون دونیا پپا",
+   "شیرینی عسلی"
+  ]
+ },
+ {
+  "slug": "empanada-de-carne",
+  "en": "Empanada de carne (Peruvian beef empanada)",
+  "es": "Empanada de carne",
+  "da": "Empanada de carne – peruviansk bagt pirog med oksekød",
+  "fa": "امپانادا (پیراشکی گوشت پرویی)",
+  "kind": "bread",
+  "meals": [
+   "snack",
+   "breakfast"
+  ],
+  "icon": "croissant",
+  "per100g": {
+   "kcal": 290,
+   "protein": 10.0,
+   "carbs": 22.2,
+   "fat": 17.7,
+   "fibre": 1.1
+  },
+  "portion": {
+   "g": 170,
+   "label_en": "1 empanada",
+   "label_da": "1 empanada"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.eatperu.com/peruvian-empanadas/",
+    "what": "Recipe (Eat Peru (8 big empanadas)): amounts used in grams (raw unless said; cups, spoons and ml converted): 500 g wheat flour (unenriched), 200 g butter, 118 g water, 4.6 g baking powder, 25 g egg, 41 g vegetable oil, 12 g garlic, 100 g onion, 24 g spring onion (USDA chives), 90 g aji amarillo (fresh), 600 g minced beef 85 % lean (raw), 2.0 g cumin, 8.0 g coriander, 100 g hard-boiled egg, 32 g green olives. Finished weight about 1725 g from 1856 g, 216 g a serving (8 empanadas). Assumptions: dough -8 %, beef x0.93, veg x0.9; half the glazing egg",
+    "values": "305 kcal, P10.8 C23.7 F18.4 fibre 1.1 per 100 g calculated (5255 kcal / 1725 g)"
+   },
+   {
+    "url": "https://www.guiainfantil.com/recetas/pizzas-y-panes/empanadas-rellenas-receta-peruana-para-los-ninos/",
+    "what": "Recipe (Guiainfantil, Peruvian recipe): amounts used in grams (raw unless said; cups, spoons and ml converted): 500 g wheat flour (unenriched), 250 g butter, 183 g whole milk, 50 g egg, 27 g vegetable oil, 150 g onion, 6.0 g garlic, 246 g tomato, 40 g aji amarillo (fresh), 500 g minced beef 85 % lean (raw), 5.0 g parsley, 200 g hard-boiled egg, 40 g green olives. Finished weight about 2042 g from 2197 g. Assumptions: dough -8 %, beef x0.93, veg x0.9; oil 2 tbsp, olives 40 g, aji 40 g assumed",
+    "values": "275 kcal, P9.3 C20.8 F17.1 fibre 1.0 per 100 g calculated (5610 kcal / 2042 g)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): SR Legacy wheat flour all-purpose unenriched 169761, butter without salt 173430, baking powder 172804, whole egg raw 171287, soybean oil 171411, garlic 169230, onion 170000, chives 169994, red hot chili (for aji amarillo) 170106, ground beef 85 % lean raw 171796, cumin seed 170923, coriander leaves 169997, egg hard-boiled 173424, green olives 169096, whole milk 3.25 % 172217, tomato 170457, parsley 170416, ground beef 85 % patty pan-broiled (cooking yield only) 174033",
+    "values": "per-ingredient values used in calc_c.py"
+   },
+   {
+    "url": "https://repositorio.ins.gob.pe/bitstreams/6cc030c5-daf4-4f19-9357-6910343796d9/download",
+    "what": "Tablas Peruanas de Composicion de Alimentos 2023 (INS/CENAN): B3 \"Ají amarillo fresco\": vitamin C only, used instead of USDA red chili (144 mg)",
+    "values": "vitamin C 60.0 mg per 100 g"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "Cross-check only: USDA FNDDS 2708711 \"Empanada, beef\"",
+    "values": "333 kcal, P12.1 C27.5 F19.2 fibre 1.6 per 100 g"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (305 and 275 kcal/100 g). Atwater 4x10.0+4x22.2+9x17.7+2x1.1 = 290 vs 290 (+0 %) OK. The dough loses 8 % of its weight in the oven (assumption); minced beef x 0.93 (USDA 85 % lean raw 215 kcal / pan-broiled 232 kcal per 100 g), onion, spring onion, tomato and chili x 0.9 (10 % water lost, assumption); all frying oil counted. Guiainfantil gives no amounts for the oil, chili and olives: 2 tbsp oil (27.2 g), 40 g aji amarillo and 40 g olives assumed; its 5 eggs = 1 for the dough + 4 hard-boiled. Fresh aji amarillo = USDA red chili 170106 with vitamin C 60 mg from TPCA 2023 B3. Flour counted unenriched. Salt added while cooking not counted; carbs are USDA total carbohydrate (fibre included), as for the other recipe dishes. Included: pastry and the whole filling (beef, onion, chili, hard-boiled egg, olives). Portion 170 g = 1 empanada, between Eat Peru's large ones (216 g) and USDA FNDDS \"Empanada, beef\" regular/large (130 g).",
+  "note_short": "Baked pastry half-moon filled with minced beef, onion, ají amarillo chili, hard-boiled egg and olives, as sold in Peruvian bakeries.",
+  "search_words": [
+   "empanada",
+   "empanadas",
+   "empanada de carne",
+   "empanada peruana",
+   "beef empanada",
+   "meat pie",
+   "pirog",
+   "kødtærte",
+   "امپانادا",
+   "پیراشکی گوشت"
+  ]
+ },
+ {
+  "slug": "pan-frances",
+  "en": "Pan francés (Peruvian white bread roll)",
+  "es": "Pan francés",
+  "da": "Pan francés – peruviansk hvidt rundstykke",
+  "fa": "پان فرانسِس (نان گرد صبحانهٔ پرو)",
+  "kind": "bread",
+  "meals": [
+   "breakfast",
+   "side",
+   "snack"
+  ],
+  "icon": "roll",
+  "per100g": {
+   "kcal": 277.0,
+   "protein": 8.4,
+   "carbs": 60.5,
+   "fat": 0.2,
+   "fibre": 2.4
+  },
+  "portion": {
+   "g": 32,
+   "label_en": "1 roll",
+   "label_da": "1 rundstykke"
+  },
+  "method": "measured (Tablas Peruanas de Composicion de Alimentos 2023, INS/CENAN, A49 Pan francés fortificado con hierro); missing nutrients from USDA French roll + flour, sodium from a Lima bakery recipe",
+  "sources": [
+   {
+    "url": "https://repositorio.ins.gob.pe/bitstreams/6cc030c5-daf4-4f19-9357-6910343796d9/download",
+    "what": "MEASURED: Tablas Peruanas de Composicion de Alimentos 2023 (INS/CENAN), A49 \"Pan francés fortificado con hierro\" (analysed values; read with all 22 table columns, beta-carotene included). Carbs = the table's available carbohydrate (60.5 g; total incl. fibre 62.9 g), which is what its energy is built on.",
+    "values": "277 kcal, water 27.0, P8.4 C60.5 (total 62.9) F0.2 fibre 2.4; calcium 35, phosphorus 101, zinc 0.74, iron 3.14 mg, vitamin A 0 ug, B1 0.33, B2 0.26, niacin 3.14, vitamin C 1.0 mg per 100 g; sodium, potassium, beta-carotene, folic acid no data"
+   },
+   {
+    "url": "https://repositorio.ins.gob.pe/bitstreams/33be1254-c9f0-4c19-8f92-b618ebfb9a40/download",
+    "what": "Portion: INS/CENAN \"Tablas auxiliares para la formulación y evaluación de regímenes alimentarios\" (2014), 1. Cereales y derivados, code 1-55 \"Pan francés\", unidad mediana",
+    "values": "1 medium roll = 32.0 g (net weight)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy for the nutrients the table lacks: 172795 \"Rolls, french\" (enriched US roll; https://fdc.nal.usda.gov/food-details/172795/nutrients) for potassium, magnesium, selenium, folate, vitamin B6, D, B12 and sugar (its sodium 574 mg is a cross-check only), and its saturated-fat share of fat (0.962 of 4.3 g) applied to the measured 0.2 g fat; 169761 \"Wheat flour, white, all-purpose, unenriched\" for vitamin E and K: 81 g flour per 100 g bread, worked out from the protein (8.4 / 10.33 g protein per 100 g flour)",
+    "values": "roll 172795: sodium 574, potassium 114, magnesium 20 mg, selenium 27.9 ug, folate 113 ug, B6 0.039 mg, sugar 0.31 g, satFat 0.962 of fat 4.3 g; flour 169761: vitamin E 0.06 mg, K 0.3 ug per 100 g"
+   },
+   {
+    "url": "https://doi.org/10.1017/S1368980015001597",
+    "what": "Sodium: Saavedra-Garcia et al., \"Reducing salt in bread: a quasi-experimental feasibility study in a bakery in Lima, Peru\", Public Health Nutrition 2016. The municipal bakery's pan francés recipe (verified by a nutritionist): 1 kg flour, 10 g baking powder, 20 g salt, 15 g sugar, 10 g yeast for 40 units; \"1.25 g of salt per 100 g of bread\"; Lima bakeries use 16-25 g salt per kg flour. Sodium = (20 g salt x 393.4 mg/g + 10 g baking powder x 78.93 mg/g (USDA 172804) + 1000 g flour x 0.02 mg/g) / 1600 g bread",
+    "values": "sodium 542 mg per 100 g (salt 1.36 g); with 16-25 g salt per kg flour about 440-670 mg"
+   },
+   {
+    "url": "https://repositorio.ins.gob.pe/server/api/core/bitstreams/d868fd43-25e2-46ab-9d44-425338c9330d/content",
+    "what": "Peruvian wheat flour fortification: INS/CENAN report (2020) on flour fortification in Peruvian mills, Tabla 1 quoting the Reglamento of Ley 28314 (DS 012-2006-SA): minimum amounts added to all wheat flour for human use in Peru, including flour used for bread, pastry and biscuits",
+    "values": "iron 55, thiamine (B1) 5, riboflavin (B2) 4, niacin 48, folic acid 1.2 mg per kg flour"
+   }
+  ],
+  "notes": "Measured values (TPCA 2023 A49), not a recipe calculation. Atwater 4x8.4+4x60.5+9x0.2+2x2.4 = 282 vs 277 (+1.9 %) OK. The table has no sodium, potassium, magnesium, selenium, folate, B6, D, E, K, B12, sugar or saturated fat: sodium is worked out from a Lima bakery's recipe (Saavedra-Garcia 2016: 20 g salt + 10 g baking powder per kg flour, 1.25 g salt per 100 g bread -> 542 mg; USDA French roll 574 mg), the rest come from USDA's enriched French roll (saturated fat scaled to the measured 0.2 g fat) and, for vitamin E and K, from the flour alone. Folate check: Peruvian flour has 1.2 mg folic acid per kg added by law, so 81 g flour gives about 98 ug + 21 ug natural folate = 119 ug, close to the USDA roll's 113 ug (used). Sodium depends on the bakery's salt: Lima bakeries use 16-25 g per kg flour, about 440-670 mg sodium per 100 g. Portion 32 g = 1 medium roll (INS/CENAN household measures table 2014, code 1-55).",
+  "note_short": "Peru's everyday crusty white bread roll, eaten at breakfast and for sandwiches. Values measured in Peru's food table; made with iron-fortified flour and almost no fat.",
+  "search_words": [
+   "pan frances",
+   "pan francés",
+   "pan",
+   "pancito",
+   "pan del desayuno",
+   "bread roll",
+   "white roll",
+   "french roll",
+   "rundstykke",
+   "bolle",
+   "hvidt brød",
+   "brød",
+   "پان فرانسس",
+   "نان پرویی",
+   "نان صبحانه"
+  ]
+ },
+ {
+  "slug": "chicha-morada",
+  "en": "Chicha morada (purple corn drink)",
+  "es": "Chicha morada",
+  "da": "Chicha morada – sød drik af lilla majs",
+  "fa": "چیچا مورادا (نوشیدنی ذرت بنفش)",
+  "kind": "drink",
+  "meals": [
+   "drink"
+  ],
+  "icon": "berryjuice",
+  "per100g": {
+   "kcal": 30,
+   "protein": 0.1,
+   "carbs": 7.4,
+   "fat": 0.2,
+   "fibre": 0.0
+  },
+  "portion": {
+   "g": 250,
+   "label_en": "1 glass",
+   "label_da": "1 glas"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.acozykitchen.com/wprm_print/peruvian-chicha-morada",
+    "what": "Recipe (A Cozy Kitchen (Adrianna Adarme, 8)): amounts used in grams (raw unless said; cups, spoons and ml converted): 3029 g purple-corn water (strained), 300 g sugar, 122 g lime juice. Finished weight about 3451 g from 3451 g, 431 g a serving (8 servings). Assumptions: 16 cups water, 80 % recovered; diced fruit for serving not counted",
+    "values": "36 kcal, P0.1 C9.2 F0.2 fibre 0.0 per 100 g calculated (1252 kcal / 3451 g)"
+   },
+   {
+    "url": "https://www.foodnetwork.com/recipes/purple-corn-drink-chicha-morada-recipe-2014377",
+    "what": "Recipe (Food Network): amounts used in grams (raw unless said; cups, spoons and ml converted): 3028 g purple-corn water (strained), 165 g brown sugar, 122 g lemon juice, 248 g orange juice. Finished weight about 3563 g from 3563 g. Assumptions: 4 quarts water, 80 % recovered",
+    "values": "23 kcal, P0.2 C5.7 F0.2 fibre 0.0 per 100 g calculated (826 kcal / 3563 g)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): SR Legacy granulated sugar 169655, lime juice 168156, brown sugar 168833, lemon juice 167747, orange juice 169098",
+    "values": "per-ingredient values used in calc_c.py"
+   },
+   {
+    "url": "https://repositorio.ins.gob.pe/bitstreams/6cc030c5-daf4-4f19-9357-6910343796d9/download",
+    "what": "Tablas Peruanas de Composicion de Alimentos 2023 (INS/CENAN): H27 \"Maíz morado, chicha de, natural, sin azúcar, sin limón\" for the strained purple-corn water (its vitamin C 17.57 mg not used, see notes)",
+    "values": "2 kcal, P0.1 F0.2 C0.2, phosphorus 10, potassium 25, sodium 3, zinc 0.05, iron 0.02 mg per 100 g"
+   },
+   {
+    "url": "https://repositorio.ins.gob.pe/bitstreams/6cc030c5-daf4-4f19-9357-6910343796d9/download",
+    "what": "Tablas Peruanas de Composicion de Alimentos 2023 (INS/CENAN): H5 \"Chicha de maíz morado con azúcar\": calcium, vitamin B1, niacin and vitamin C of the corn water (divided by 0.951 for its 4.9 % sugar)",
+    "values": "20 kcal, carbs 4.9 g, calcium 24, B1 0.00, niacin 0.04, vitamin C 1.90 mg per 100 g (its B2 0.10 mg not used: the recipes boil 11-38 g dried corn with cob per 100 g water and USDA corn grain 170288 has 0.201 mg B2 per 100 g, so the water can get at most 0.02-0.08 mg)"
+   },
+   {
+    "url": "https://repositorio.ins.gob.pe/bitstreams/6cc030c5-daf4-4f19-9357-6910343796d9/download",
+    "what": "Cross-check only (not averaged): TPCA 2023 SR19 \"Chicha morada\" strata A-E (CALCULATED by CENAN from the INEI eating-out survey) and H5 \"Chicha de maíz morado con azúcar\"",
+    "values": "SR19: 50, 36, 45, 40, 49 kcal; H5: 20 kcal per 100 g"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (36 and 23 kcal/100 g). Atwater 4x0.1+4x7.4+9x0.2+2x0.0 = 32 vs 30 (+6 %) OK. Purple corn boiled with pineapple peel, apple, cinnamon and cloves, then strained: 80 % of the water put in comes back as purple-corn water (the rest soaked up or boiled off; assumption), counted with TPCA 2023 H27 values (natural chicha de maíz morado without sugar: 2 kcal); calcium, vitamin B1, niacin and vitamin C from H5 (sweetened chicha morada, divided by 0.951 for its 4.9 % sugar) instead of H27's 17.6 mg vitamin C. Then sugar and lime (Food Network: brown sugar, lemon and orange juice). Diced fruit for serving not counted. Salt added while cooking not counted; carbs are USDA total carbohydrate (fibre included), as for the other recipe dishes. Included: the sweetened drink. Portion 250 g = 1 glass (USDA FNDDS fruit punch: usual amount 248 g = 8 fl oz).",
+  "note_short": "Less sure: the sugar differs a lot between makers. A non-alcoholic drink of purple corn boiled with pineapple peel, cinnamon and cloves, sweetened and finished with lime.",
+  "search_words": [
+   "chicha morada",
+   "chicha",
+   "purple corn drink",
+   "maiz morado",
+   "maíz morado",
+   "refresco de maiz morado",
+   "lilla majs",
+   "saft",
+   "چیچا",
+   "چیچا مورادا",
+   "نوشیدنی ذرت بنفش"
+  ]
+ },
+ {
+  "slug": "pisco-sour",
+  "en": "Pisco sour (cocktail)",
+  "es": "Pisco sour",
+  "da": "Pisco sour – cocktail med pisco, lime og æggehvide",
+  "fa": "پیسکو ساوِر (کوکتل الکلی)",
+  "kind": "drink",
+  "meals": [
+   "drink",
+   "festive"
+  ],
+  "icon": "clearspirit",
+  "per100g": {
+   "kcal": 114,
+   "protein": 1.6,
+   "carbs": 8.7,
+   "fat": 0.0,
+   "fibre": 0.1,
+   "alcohol": 10.6
+  },
+  "portion": {
+   "g": 200,
+   "label_en": "1 glass",
+   "label_da": "1 glas"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://rpp.pe/cultura/mas-cultura/receta-de-pisco-sour-ingredientes-y-preparacion-de-nuestro-coctel-bandera-video-noticia-1530901",
+    "what": "Recipe (RPP (Peru) 3-1-1 + 1 egg white, 1 drink): amounts used in grams (raw unless said; cups, spoons and ml converted): 83 g pisco (42 %), 30 g lime juice, 39 g rich syrup 2:1 (jarabe de goma), 33 g egg white, 76 g water. Finished weight about 262 g from 262 g, 262 g a serving (1 drink). Assumptions: 3 oz pisco 42 %, 1 oz lime, 1 oz jarabe de goma (2:1 syrup), 1 egg white; +41 % melt water",
+    "values": "125 kcal, P1.4 C11.1 F0.0 fibre 0.0 alcohol 11.1 per 100 g calculated (328 kcal / 262 g)"
+   },
+   {
+    "url": "https://www.diffordsguide.com/cocktails/recipe/1563/pisco-sour",
+    "what": "Recipe (Difford's Guide, 1 drink): amounts used in grams (raw unless said; cups, spoons and ml converted): 56 g pisco (42 %), 15 g lime juice, 20 g rich syrup 2:1 (jarabe de goma), 20 g egg white, 7.6 g lemon juice, 49 g water. Finished weight about 167 g from 167 g, 167 g a serving (1 drink). Assumptions: 2 fl oz pisco 42 %, 1/2 lime, 1/4 lemon, 1/2 rich 2:1 syrup, 2/3 fl oz egg white; +41 % melt water",
+    "values": "121 kcal, P1.4 C9.0 F0.0 fibre 0.0 alcohol 11.7 per 100 g calculated (202 kcal / 167 g)"
+   },
+   {
+    "url": "https://www.directoalpaladar.com/recetas-de-cocteles-y-bebidas/como-hacer-pisco-sour-receta-coctel-peruano-que-esta-conquistando-mundo",
+    "what": "Recipe (Directo al Paladar, 1 drink): amounts used in grams (raw unless said; cups, spoons and ml converted): 47 g pisco (42 %), 31 g lime juice, 18 g simple syrup 1:1, 33 g egg white, 53 g water. Finished weight about 182 g from 182 g, 182 g a serving (1 drink). Assumptions: 50 ml pisco 42 %, 30 ml lime, 15 ml sugar syrup (1:1), 1 egg white; +41 % melt water",
+    "values": "95 kcal, P2.1 C6.1 F0.1 fibre 0.1 alcohol 9.1 per 100 g calculated (172 kcal / 182 g)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): SR Legacy distilled spirit 80 proof (for pisco) 174815, lime juice 168156, granulated sugar 169655, egg white raw 172183, lemon juice 167747; FNDDS 2021-2023 simple syrup 2710278",
+    "values": "per-ingredient values used in calc_c.py"
+   },
+   {
+    "url": "https://www.ams.usda.gov/sites/default/files/media/SucroseConversionTableXV.pdf",
+    "what": "Syrup densities: USDA AMS Sucrose Conversion Table (apparent specific gravity 20/20 C)",
+    "values": "66.7 Brix 1.32945; 45.0 Brix 1.20491; 50.0 Brix 1.23202"
+   },
+   {
+    "url": "https://www.diffordsguide.com/cocktails/recipe/1563/pisco-sour",
+    "what": "Cross-check only: Difford's own nutrition line for its recipe",
+    "values": "155 calories per serving, 19.8 g alcohol, 15.36 % alc./vol."
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "Cross-check only: USDA FNDDS 2710654 \"Whiskey sour\" (similar sour cocktail, no egg white)",
+    "values": "123 kcal, C16.1, alcohol 8.3 g per 100 g"
+   }
+  ],
+  "notes": "Average of 3 recipe calculations (125 and 121 and 95 kcal/100 g). Atwater 4x1.6+4x8.7+9x0.0+2x0.1+7x10.6 alcohol = 115 vs 114 (+1 %) OK. Pisco counted as 42 % alcohol: Difford's gives 19.8 g pure alcohol for its 2 fl oz pisco = 42.5 % (USDA spirit 174815, 231 kcal = 33.3 g alcohol per 100 g at 40 %, scaled to 42 %). Melt water from shaking with ice: Difford's states 15.36 % alc./vol., so its drink is 19.8 / 0.789 / 0.1536 = 163 ml from 116 ml of ingredients = +41 % water; the same +41 % is used for all three recipes. Densities: pisco 0.94 g/ml (USDA 1 fl oz = 27.8 g), lime juice 1.02, lemon juice 1.03, egg white 1.03 (USDA cup weights), 2:1 syrup 1.33 and 1:1 syrup 1.21 g/ml (USDA AMS Sucrose Conversion Table). RPP's jarabe de goma and Difford's rich syrup = 2 sugar : 1 water; Directo al Paladar's sugar syrup = 1:1 (USDA FNDDS 2710278 simple syrup). Directo al Paladar's text says 15 ml lime but its ingredient list says 30 ml: 30 ml used. Alcohol energy counted at 6.93 kcal per g. Salt added while cooking not counted; carbs are USDA total carbohydrate (fibre included), as for the other recipe dishes. Included: the whole shaken drink with its foam (optional Angostura drops not counted). Portion 200 g = 1 glass, the average of the three drinks (262, 167 and 182 g). The kcal includes the alcohol (6.93 kcal per g x 10.6 g = 73 kcal); protein, carbs and fat alone give only 41 kcal.",
+  "note_short": "Peru's national cocktail: pisco (grape brandy), lime juice, sugar syrup and egg white, shaken with ice. Contains alcohol (about 11 g per 100 g).",
+  "search_words": [
+   "pisco sour",
+   "pisco",
+   "pisco sauer",
+   "cocktail",
+   "coctel",
+   "cóctel",
+   "drink",
+   "alkohol",
+   "پیسکو",
+   "پیسکو سور",
+   "پیسکو ساور",
+   "کوکتل"
+  ]
+ },
+ {
+  "slug": "inca-kola",
+  "en": "Inca Kola (soft drink)",
+  "es": "Inca Kola",
+  "da": "Inca Kola – gul peruviansk sodavand",
+  "fa": "اینکا کولا (نوشابهٔ زرد پرویی)",
+  "kind": "drink",
+  "meals": [
+   "drink"
+  ],
+  "icon": "soda",
+  "per100g": {
+   "kcal": 40.3,
+   "protein": 0.0,
+   "carbs": 10.1,
+   "fat": 0.0,
+   "fibre": 0.0
+  },
+  "portion": {
+   "g": 208,
+   "label_en": "1 glass (200 ml)",
+   "label_da": "1 glas (200 ml)"
+  },
+  "method": "label (Coca-Cola Peru Inca Kola product page, per 200 ml, with sugar)",
+  "sources": [
+   {
+    "url": "https://www.coca-cola.com/pe/es/brands/inca-kola/productos",
+    "what": "LABEL: Coca-Cola Peru product page for Inca Kola (with sugar), nutrition per 200 ml serving. Sodium is printed \"18 g\" (a typo: the Inca Kola Sin Azucar label on the same page says 18 mg). \"No es fuente significativa de Proteinas, Grasas Saturadas, Grasas Trans ni Fibra.\" Ingredients: carbonated water, sugar, acidity regulator (INS 330), preservative (INS 211), caffeine, flavourings, colour (INS 102).",
+    "values": "per 200 ml: 84 kcal, fat 0 g, carbohydrates 21 g, sugars 21 g, sodium 18 mg = per 100 g (/ 1.0421 g/ml): 40.3 kcal, carbs and sugar 10.08 g, sodium 8.6 mg"
+   },
+   {
+    "url": "https://www.ams.usda.gov/sites/default/files/media/SucroseConversionTableXV.pdf",
+    "what": "Density for ml -> g: USDA AMS Sucrose Conversion Table, 10.5 Brix (10.5 g sugar per 100 ml drink) = specific gravity 1.04210; USDA SR 173205 lemon-lime soda (1 can 12 fl oz = 368 g = 1.037 g/ml) agrees",
+    "values": "1.0421 g/ml; 200 ml = 208 g"
+   },
+   {
+    "url": "https://repositorio.ins.gob.pe/bitstreams/6cc030c5-daf4-4f19-9357-6910343796d9/download",
+    "what": "TPCA 2023 H11 \"Inca Kola\": used for calcium, phosphorus, iron, vitamin A, B1, B2, niacin and vitamin C (all 0; read with all 22 table columns); its energy is a cross-check",
+    "values": "41 kcal, carbs 11.0 g, protein 0, fat 0 per 100 g; calcium, phosphorus, iron, vitamin A, B1, B2, niacin, vitamin C 0; zinc, sodium, potassium, folic acid no data"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy 173205 \"Beverages, carbonated, lemon-lime soda, no caffeine\" (https://fdc.nal.usda.gov/food-details/173205/nutrients): stand-in for the minerals and vitamins the label and TPCA lack",
+    "values": "potassium 1, magnesium 1, zinc 0.01 mg; selenium, folate, vitamins D, E, K, B6, B12 0 per 100 g"
+   }
+  ],
+  "notes": "From the Peruvian label (per 200 ml), turned into per 100 g with the density of a 10.5 % sugar drink (1.0421 g/ml). Atwater 4x10.1 = 40.4 vs 40.3 OK. Protein, fat and fibre 0 (the label says it is no significant source). Peru's food table (TPCA H11) gives 41 kcal and 11 g carbs per 100 g, the same within rounding. Portion 208 g = 1 glass of 200 ml, the label's serving.",
+  "note_short": "Peru's sweet yellow soft drink, the version with sugar. Values from the Peruvian label (not the sugar-free version).",
+  "search_words": [
+   "inca kola",
+   "incakola",
+   "inka kola",
+   "gaseosa",
+   "soda",
+   "soft drink",
+   "sodavand",
+   "اینکا کولا",
+   "نوشابه"
+  ]
+ }
+]
