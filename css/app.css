@@ -170,7 +170,7 @@ input.bad, input.bad:focus { border-color: var(--warn); } /* a typed amount the 
 
 /* ----- charts (exercise sheet) ----- */
 .chart svg { width: 100%; height: auto; display: block; }
-.chart text { fill: var(--dim); font-size: 11px; }
+.chart text { fill: var(--dim); font-size: 17px; } /* SVG units: the chart is drawn 320 wide and shrinks with the screen */
 .chart .grid { stroke: var(--line); }
 .chart .line { fill: none; stroke: var(--acc); stroke-width: 2.2; stroke-linejoin: round; }
 .chart .area { fill: var(--acc); opacity: .1; }
@@ -440,7 +440,7 @@ body.has-running #view { padding-bottom: calc(150px + env(safe-area-inset-bottom
 .addq { width: 46px; height: 46px; border-radius: 50%; background: var(--acc-soft); color: var(--acc); font-size: 26px; flex: none; display: grid; place-items: center; }
 .addq.added { background: var(--good); color: #06140d; font-size: 20px; }
 .toast.has-action { display: flex; align-items: center; gap: 14px; }
-.toast-act { font-weight: 800; text-decoration: underline; color: inherit; padding: 4px 2px; }
+.toast-act { font-weight: 800; text-decoration: underline; color: inherit; padding: 12px 8px; margin-block: -11px; min-height: 44px; min-width: 44px; }
 /* Food summary */
 .summary-card .summary { margin-bottom: 4px; }
 .kcal-line { display: flex; justify-content: space-between; gap: 8px; margin: 12px 0 2px; font-size: 14.5px; color: var(--dim); flex-wrap: wrap; }
@@ -464,7 +464,7 @@ body.has-running #view { padding-bottom: calc(150px + env(safe-area-inset-bottom
 .burst .count { display: block; font-size: 70px; font-weight: 900; letter-spacing: -2px; line-height: 1; margin-top: 6px; font-variant-numeric: tabular-nums; }
 .burst .unit { font-size: 19px; font-weight: 700; }
 .burst .what { margin-top: 10px; font-size: 15px; opacity: .95; overflow-wrap: anywhere; } .burst { max-width: 100%; min-width: 0; }
-.burst .bonus { margin: 10px 0 16px; font-size: 15.5px; font-weight: 750; background: #ffffff2e; border-radius: 12px; padding: 9px; }
+.burst .bonus { margin: 10px 0 16px; font-size: 15.5px; font-weight: 750; background: #0000002e; box-shadow: inset 0 0 0 1px #ffffff40; /* a dark tint keeps white text ≥ 4.5:1 */ border-radius: 12px; padding: 9px; }
 .burst .btn { background: #fff; color: #be123c; border: 0; } /* darker orange → red: white text was 2.3:1 on the old orange (0.25.1) */
 .confetti-box { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
 .confetti { position: absolute; top: -20px; border-radius: 2px; animation: fall 1.9s cubic-bezier(.2, .6, .4, 1) forwards; }
@@ -654,3 +654,6 @@ table.pct td { padding: 7px 4px; border-top: 1px solid var(--line); }
 /* 0.25.0 What fits now? */
 .addto-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
 .fits-ok { color: var(--good); font-weight: 600; }
+
+/* Placeholder text readable in every style (the browser grey was under 4.5:1) */
+::placeholder { color: var(--dim); opacity: 1; }
