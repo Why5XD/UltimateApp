@@ -250,16 +250,16 @@ html[data-style="halloween"] { background-color: var(--bg); background-image: va
   [data-style="halloween"] #fx i, [data-style="halloween"] #fx i::before, [data-style="halloween"] .add-tile::before, [data-style="halloween"] .add-tile::after { animation: none !important; }
 }
 @keyframes hwN-bat1 {
-  0% { transform: translate3d(calc(100% - 26px), 12px, 0) rotate(3deg); opacity: 0; }
-  1.76% { transform: translate3d(calc(100% - 29.4px), 11px, 0) rotate(12.7deg); opacity: 0.35; }
-  3.53% { transform: translate3d(calc(100% - 34.5px), 8.1px, 0) rotate(14deg); opacity: 0.71; }
-  4.71% { transform: translate3d(calc(100% - 38.4px), 6.1px, 0) rotate(11.5deg); opacity: 0.84; }
-  6.47% { transform: translate3d(calc(100% - 45.2px), 4.1px, 0) rotate(5deg); opacity: 0.92; }
-  8.24% { transform: translate3d(calc(100% - 52.9px), 3.7px, 0) rotate(-2.3deg); opacity: 1; }
-  10% { transform: translate3d(calc(100% - 60px), 4.9px, 0) rotate(-5.5deg); opacity: 1; }
-  12.94% { transform: translate3d(calc(100% - 73.7px), 6.8px, 0) rotate(-1.3deg); opacity: 1; }
-  15.88% { transform: translate3d(calc(101.89% - 92.5px), 6px, 0) rotate(4deg); opacity: 1; }
-  18.82% { transform: translate3d(calc(102.21% - 106.7px), 4.3px, 0) rotate(1.9deg); opacity: 1; }
+  0% { transform: translate3d(calc(100% - 25px), 11px, 0) rotate(4.6deg); opacity: 0; }
+  1.76% { transform: translate3d(calc(100% - 28.8px), 9.7px, 0) rotate(13.2deg); opacity: 0.35; }
+  3.53% { transform: translate3d(calc(100% - 34.4px), 6.5px, 0) rotate(14deg); opacity: 0.71; }
+  4.71% { transform: translate3d(calc(100% - 38.4px), 4.8px, 0) rotate(9.1deg); opacity: 0.84; }
+  6.47% { transform: translate3d(calc(100% - 45.2px), 3.5px, 0) rotate(1.8deg); opacity: 0.92; }
+  8.82% { transform: translate3d(calc(100% - 55.2px), 4.1px, 0) rotate(-4.7deg); opacity: 1; }
+  11.18% { transform: translate3d(calc(100% - 65.1px), 5.9px, 0) rotate(-4.4deg); opacity: 1; }
+  13.53% { transform: translate3d(calc(100.1% - 76.4px), 6.8px, 0) rotate(0.1deg); opacity: 1; }
+  16.47% { transform: translate3d(calc(102.35% - 96.7px), 5.6px, 0) rotate(4.2deg); opacity: 1; }
+  19.41% { transform: translate3d(calc(101.34% - 106.2px), 4.2px, 0) rotate(0.7deg); opacity: 1; }
   20% { transform: translate3d(calc(100% - 104px), 4.2px, 0) rotate(-0.6deg); opacity: 1; }
   22.35% { transform: translate3d(calc(94.01% - 88.7px), 5.3px, 0) rotate(-8.3deg); opacity: 1; }
   24.12% { transform: translate3d(calc(87.64% - 70.3px), 6.7px, 0) rotate(-8.5deg); opacity: 1; }
