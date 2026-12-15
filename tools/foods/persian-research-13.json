@@ -1,0 +1,367 @@
+[
+ {
+  "slug": "kuku-kadoo",
+  "en": "Kuku-ye kadoo (Persian zucchini frittata)",
+  "fa_latin": "Kuku-ye kadoo",
+  "fa": "کوکو کدو",
+  "da": "Kuku-ye kadoo – persisk æggekage med squash",
+  "per100g": {
+   "kcal": 134,
+   "protein": 5.5,
+   "carbs": 6.9,
+   "fat": 9.8,
+   "fibre": 1.5
+  },
+  "portion": {
+   "g": 130,
+   "label_en": "1 wedge (1/6 of the pan)",
+   "label_da": "1 stykke (1/6 af panden)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.thedeliciouscrescent.com/baked-zucchini-kuku/",
+    "what": "Recipe (The Delicious Crescent, \"Zucchini frittata (kuku kadoo)\", print page wprm_print/1793), 8 wedges, 10-inch skillet: 1 1/2 lb zucchini, 1 large red onion, 2 large garlic cloves, 2 1/2 tbsp olive oil, 1/2 tbsp butter, 6 large eggs, 1/2 tsp pepper, 1 1/2 tsp advieh, 1/3 tsp saffron in 1 tbsp water, 1/2 tsp turmeric, 1 1/2 tbsp rice flour, 1 1/2 tsp baking powder, 3 tbsp green onions; zucchini cooked soft and squeezed, baked 25-30 min at 350 °F",
+    "values": "122 kcal, P5.8 C7.0 F8.2 fibre 1.4 per 100 g calculated (1052 kcal / ~863 g cooked). The page's own box: 116 kcal, P6 C7 F8 fibre 1 per wedge (our numbers give ~132 kcal for a 108 g wedge)"
+   },
+   {
+    "url": "https://www.hamisharafi.com/free-recipes/kookoo-kadoo",
+    "what": "Recipe (Hamisha Rafi, \"Kookoo Kadoo\"), 4 portions: 3 medium zucchini (500 g) grated, salted and squeezed, 1 1/2 cups (50 g) dill, 4 spring onions, 3 eggs, 2 garlic cloves, 4 tbsp ghee or vegetable oil, 2 tbsp flour, 1/2 tsp pepper, 1/2 tsp turmeric, 1/8 tsp nutmeg; fried covered 10 min, open 10 min, turned, 15 min",
+    "values": "146 kcal, P5.1 C6.8 F11.5 fibre 1.5 per 100 g calculated (862 kcal / ~590 g cooked)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): zucchini raw 169291, onion 170000, garlic 169230, olive oil 171413, butter unsalted 173430, butter oil (ghee) 173412, whole egg 171287 (large egg counted 50 g), white rice flour unenriched 169714, wheat flour unenriched 169761, baking powder 172804, scallions 170005, dill 172233, turmeric 172231, saffron 170934, cinnamon 171320 + cardamom 170919 (advieh), nutmeg 171326, black pepper 170931",
+    "values": "per-ingredient values used in calc13.py"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (122 and 146 kcal/100 g: baked with 3 tbsp oil and butter for 8 wedges vs pan-fried in 4 tbsp ghee for 4 portions). Atwater 4×5.5+4×6.9+9×9.8+2×1.5 = 141 vs 134 (5 %) OK. Cooked weight assumed: the zucchini loses ~35 % (cooked and squeezed) or ~30 % (salted and squeezed), the onion ~30 %, and the kuku ~10-15 % more in the oven or pan; all the fat stays in the kuku. The Delicious Crescent's own box (116 kcal a wedge) fits ours (~132 kcal for 108 g). The sodium comes from the baking powder in one recipe, not from salt. Bread, yogurt and salad on the side are not included. Portion 1 wedge ≈ 130 g (1/6 of a pan, as for the other kukus).",
+  "note_short": "Grated zucchini, eggs, onion and turmeric cooked into a thick egg cake in the oven or a pan. A pan-fried one with more fat is richer than a baked one.",
+  "search_words": [
+   "kuku kadoo",
+   "kuku-ye kadoo",
+   "kookoo kadoo",
+   "kuku kadu",
+   "kuku-ye kadoo sabz",
+   "kuku kadoo sabz",
+   "kookoo kadoo sabz",
+   "zucchini kuku",
+   "zucchini frittata",
+   "courgette frittata",
+   "squash frittata",
+   "zucchini omelette",
+   "persian frittata",
+   "squash",
+   "æggekage",
+   "squashæggekage",
+   "کوکو کدو",
+   "کوکو کدو سبز",
+   "کوکوی کدو",
+   "کوکوی کدو سبز"
+  ]
+ },
+ {
+  "slug": "dal-adas",
+  "en": "Dal adas (spicy red lentil and potato stew with tamarind, from Bushehr)",
+  "fa_latin": "Dal adas",
+  "fa": "دال عدس",
+  "da": "Dal adas – krydret gryde med røde linser, kartoffel og tamarind (Bushehr)",
+  "per100g": {
+   "kcal": 112,
+   "protein": 4.5,
+   "carbs": 17.3,
+   "fat": 3.2,
+   "fibre": 2.8
+  },
+  "portion": {
+   "g": 300,
+   "label_en": "1 bowl",
+   "label_da": "1 skål"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://getrecipecart.com/recipe/dal-adas-/63a83de5dd00522456ee7827",
+    "what": "Recipe (Persian Mama, Homa, \"Dal Adas\", persianmama.com, read via this recipe card), 3.5 servings: 4 oz seedless tamarind soaked in 1/2 cup boiling water and strained to ~1/3 cup thick sauce, 1 cup red lentils, 1 medium potato, 5 medium shallots, 3 tbsp ghee or butter, 3-4 inch fresh turmeric + 1/2 tsp ground, 1/4 tsp curry powder, a pinch of cinnamon and cardamom, 1/4 tsp cayenne, 1 tsp tomato paste, 3-4 garlic cloves, 2 1/2 cups hot water; covered 15-20 min, then ~15 min more with the tamarind",
+    "values": "122 kcal, P5.0 C19.0 F3.4 fibre 3.0 per 100 g calculated (1405 kcal / ~1153 g cooked)"
+   },
+   {
+    "url": "https://www.thestaffcanteen.com/chefs-recipes/Persian-Dal",
+    "what": "Recipe (Atoosa Sepehr, The Staff Canteen, \"Persian Dal\"), 4 servings: 3 tbsp vegetable oil, 3 large onions, 1 large garlic bulb, 1/2 tbsp turmeric, 1/2 tsp cinnamon, 200 g red lentils, 750 ml vegetable stock (counted as water), 250 g potato, 30 g tomato purée, 2 tbsp lime juice, 1/4-1 tsp chilli powder (cumin is in the method without an amount: not counted); covered 15 + 20-25 min",
+    "values": "102 kcal, P4.1 C15.6 F3.0 fibre 2.5 per 100 g calculated (1571 kcal / ~1534 g cooked)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): red lentils raw 174284 (1 cup = 192 g; gaps from lentils raw 172420), potato raw 170026 (medium peeled ~180 g), shallots 170499 (medium ~35 g), onion 170000 (large 150 g), garlic 169230, butter unsalted 173430, soybean oil 171411, tamarind raw 167763, tomato paste 170459, lime juice 168156, turmeric 172231, curry powder 170924, cinnamon 171320, cardamom 170919, cayenne 170932, chili powder 171319",
+    "values": "per-ingredient values used in calc13.py"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (122 and 102 kcal/100 g: butter and a thick tamarind finish vs oil and more liquid). Atwater 4×4.5+4×17.3+9×3.2+2×2.8 = 122 vs 112 (9 %) OK. Cooked weight assumed: shallots fried deep golden lose half their weight, onions fried soft ~40 %; with the lid on, ~60 g (Persian Mama) and ~90 g (Atoosa Sepehr) of the water boils off; the lentils and potato take up the rest. Assumed: the strained 1/3 cup of tamarind sauce holds ~45 g tamarind pulp; 3-4 inch fresh turmeric (~15 g) is counted as 3 g ground turmeric for its dry part. Rice or bread on the side not included. Portion 1 bowl ≈ 300 g (the recipes give 330-380 g a serving).",
+  "note_short": "A thick, spicy stew of red lentils and potato with turmeric, garlic and sour tamarind, from the south of Iran. Eaten with rice or bread.",
+  "search_words": [
+   "dal adas",
+   "daal adas",
+   "dal-e adas",
+   "dal adasi",
+   "dahl adas",
+   "dal adas bushehri",
+   "bushehri dal",
+   "persian dal",
+   "persian dahl",
+   "red lentil stew",
+   "red lentil potato stew",
+   "lentil tamarind stew",
+   "tamarind lentils",
+   "dal",
+   "røde linser",
+   "linsegryde",
+   "دال عدس",
+   "دال عدس بوشهری",
+   "دال‌عدس",
+   "دال"
+  ]
+ },
+ {
+  "slug": "mahi-shekam-por",
+  "en": "Mahi shekam por (whole fish stuffed with herbs and walnuts, eaten with the stuffing)",
+  "fa_latin": "Mahi shekam por",
+  "fa": "ماهی شکم‌پر",
+  "da": "Mahi shekam por – hel fisk fyldt med krydderurter og valnødder (med fyld)",
+  "per100g": {
+   "kcal": 219,
+   "protein": 12.7,
+   "carbs": 15.5,
+   "fat": 12.9,
+   "fibre": 2.2
+  },
+  "portion": {
+   "g": 220,
+   "label_en": "1 serving (fish with stuffing)",
+   "label_da": "1 portion (fisk med fyld)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://thecaspianchef.com/wprm_print/mahi-shekam-por",
+    "what": "Recipe (The Caspian Chef, Omid Roustaei, \"Mahi shekam por\"), 4 servings: 1 whole white fish ~1.5 lb butterflied and deboned; stuffing of 1/2 cup each parsley and cilantro, 1/4 cup each mint and basil, 1 cup ground walnuts, 1 small grated onion (juice squeezed out), 4 garlic cloves, pepper, 1 tsp ghooreh powder, 1/2 cup dried apricots, 1/2 cup dried barberries, 4 tbsp fish roe; glaze of 1/4 tsp saffron, 2 tbsp hot water, 2 tbsp olive oil; baked 20-30 min at 400 °F",
+    "values": "253 kcal, P14.6 C15.9 F16.0 fibre 2.6 per 100 g calculated (1726 kcal / ~683 g cooked: ~272 g fish + ~389 g stuffing)"
+   },
+   {
+    "url": "https://www.foodnetwork.com/recipes/food-network-kitchen/stuffed-branzino-with-walnuts-and-pomegranate-13176098",
+    "what": "Recipe (Food Network Kitchen, \"Stuffed branzino with walnuts and pomegranate\", \"a nod to the Persian dish mahi shekam por\"), 4 servings: 2 whole branzino 1-1.5 lb each rubbed with 2 tbsp olive oil, onion powder, turmeric, 3 garlic cloves, 1 lemon's juice; filling of 2 tbsp olive oil, 1 large onion, 6 garlic cloves, 1 red and 1 yellow bell pepper, 3/4 cup walnuts, 1/2 cup barberries, oregano, sumac, cayenne, 3 scallions, 1/4 cup pomegranate molasses; topped with 1/2 cup pomegranate seeds and 1/2 cup parsley; roasted ~30 min at 400 °F",
+    "values": "186 kcal, P10.9 C15.0 F9.9 fibre 1.9 per 100 g calculated (2226 kcal / ~1199 g)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): sea bass raw 175142 (whole gutted fish: flesh + skin counted as 50 % of the weight; USDA lists 60 % refuse incl. skin for a whole sea bass), fish roe raw 175132 (1 tbsp = 14 g), walnuts 170187 (1 cup = 117 g), dried apricots 173941 (1/2 cup = 65 g), dried zante currants 171724 for barberries (1/2 cup counted 50 g, as earlier batches), pomegranate seeds 169134 (1/2 cup = 87 g), pomegranate juice 167787 × 6.0 for pomegranate molasses (sugar ratio to a label with 76 g sugar, as batch 2), parsley 170416, cilantro 169997, spearmint 173475, basil 172232, scallions 170005, onion 170000, garlic 169230, red pepper 170108 (medium 119 g), yellow pepper 169383, olive oil 171413, lemon juice 167747, onion powder 171327, oregano 171328, cayenne 170932, turmeric 172231, saffron 170934, black pepper 170931",
+    "values": "per-ingredient values used in calc13.py"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (253 and 186 kcal/100 g: a small fish with a big walnut, apricot and roe stuffing vs two bigger fish with a pepper and walnut filling). Atwater 4×12.7+4×15.5+9×12.9+2×2.2 = 233 vs 219 (7 %) OK. Assumed: the edible fish (flesh and skin) is half of the whole gutted fish; the fish loses 20 % in the oven and the stuffing ~8 %; 80 % of the glaze oil and 70 % of the marinade oil stay on the fish; the Food Network filling vegetables cook down by a quarter. The fish itself is lean (~120 kcal/100 g cooked): the walnuts in the stuffing give most of the fat. Sumac and ghooreh powder (a teaspoon each) are not counted. Rice (sabzi polo) on the side is not included. Portion 1 serving ≈ 220 g (a quarter: 171 g and 300 g in the two recipes).",
+  "note_short": "A whole fish stuffed with herbs, walnuts, barberries and sometimes dried fruit or pomegranate molasses, then baked. The fish is lean; the walnut stuffing gives most of the calories.",
+  "search_words": [
+   "mahi shekam por",
+   "mahi shekampor",
+   "mahi-e shekam por",
+   "mahi shekam-por",
+   "mahi tu por",
+   "mahi too por",
+   "mahi shekam pour",
+   "stuffed fish",
+   "persian stuffed fish",
+   "stuffed sea bass",
+   "stuffed branzino",
+   "stuffed sea bream",
+   "baked stuffed fish",
+   "fyldt fisk",
+   "havbars",
+   "ماهی شکم‌پر",
+   "ماهی شکم پر",
+   "ماهی توپر",
+   "ماهی تو پر"
+  ]
+ },
+ {
+  "slug": "khorak-e-loobia",
+  "en": "Khorak-e loobia (pinto bean and mushroom stew)",
+  "fa_latin": "Khorak-e loobia",
+  "fa": "خوراک لوبیا",
+  "da": "Khorak-e loobia – gryde med pintobønner og champignoner",
+  "per100g": {
+   "kcal": 93,
+   "protein": 4.6,
+   "carbs": 14.0,
+   "fat": 2.5,
+   "fibre": 3.3
+  },
+  "portion": {
+   "g": 300,
+   "label_en": "1 bowl",
+   "label_da": "1 skål"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.hamisharafi.com/free-recipes/khorake-loobia-chiti",
+    "what": "Recipe (Hamisha Rafi, \"Khorak-e Loobia - Persian pinto bean stew\"), 4 servings: 180 g (1 cup) pinto beans soaked overnight, 1.2 L boiled water, 1 potato, 1 onion, 350 g mushrooms, 500 g tomato passata, 2 tbsp butter or olive oil, 1 tsp turmeric, 1/2 tsp pepper; simmered covered 1 h 30 min until the beans are cooked and the stew is thick",
+    "values": "65 kcal, P3.2 C10.7 F1.4 fibre 2.4 per 100 g calculated (1290 kcal / ~1998 g cooked)"
+   },
+   {
+    "url": "https://labsalliebe.com/en/wprm_print/khorak-e-loobia-chiti-persian-pinto-bean-stew-%d9%84%d9%88%d8%a8%db%8c%d8%a7-%da%86%db%8c%d8%aa%db%8c",
+    "what": "Recipe (Lab Sal Liebe, \"Khorak-e loobia chiti\"), 4 people: 300 g pinto beans soaked and simmered ~30 min until soft, 1 large onion, 1 tsp turmeric, 3 tbsp tomato paste, 50 g butter, 250 g mushrooms, 1 tbsp golpar, 1/2 tsp chili powder; all simmered 1 h more until creamy",
+    "values": "122 kcal, P6.0 C17.3 F3.6 fibre 4.3 per 100 g calculated (1567 kcal / ~1283 g)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): pinto beans raw 175199 and boiled 175200 (dry matter used for the cooked weight: 300 g dry = ~718 g cooked), mushrooms white raw 169251, tomato purée canned no salt 170460 (passata), tomato paste 170459, potato raw 170026 (1 peeled ~180 g), onion 170000, butter unsalted 173430, turmeric 172231, chili powder 171319, black pepper 170931",
+    "values": "per-ingredient values used in calc13.py"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (65 and 122 kcal/100 g: a big pot with passata and lots of water vs a thick, creamy one with more beans and 50 g butter). Atwater 4×4.6+4×14.0+9×2.5+2×3.3 = 104 vs 93 (11 %) OK (USDA carbs include fibre, so the check counts it twice). Cooked weight assumed: the onion fried golden loses half; Hamisha Rafi's pot loses ~500 g of its 1.2 L water in 1.5 h (\"until thick\"); in Lab Sal Liebe's the beans take up water to USDA's cooked bean weight plus ~200 g creamy liquid, and the mushrooms lose a quarter. Golpar (1 tbsp) is not counted (no data). Bread on the side not included. Portion 1 bowl ≈ 300 g.",
+  "note_short": "Pinto beans slowly cooked with onion, tomato, mushrooms and turmeric until thick. A thin, soupy pot is much lighter than a thick, buttery one.",
+  "search_words": [
+   "khorak loobia",
+   "khorak-e loobia",
+   "khorake loobia",
+   "khorak lubia",
+   "khorak-e lubia",
+   "khorak-e loobia chiti",
+   "khorak loobia chiti",
+   "loobia chiti",
+   "lubia chiti",
+   "pinto bean stew",
+   "bean stew",
+   "bean and mushroom stew",
+   "persian bean stew",
+   "pinto beans",
+   "bønnegryde",
+   "pintobønner",
+   "خوراک لوبیا",
+   "خوراک لوبیا چیتی",
+   "لوبیا چیتی",
+   "خوراک لوبیا با قارچ"
+  ]
+ },
+ {
+  "slug": "jaghur-baghur",
+  "en": "Jaghur baghur (fried lamb heart, kidney and liver with onion and fried potato)",
+  "fa_latin": "Jaghur baghur",
+  "fa": "جغور بغور",
+  "da": "Jaghur baghur – stegt lammehjerte, -nyre og -lever med løg og stegte kartofler",
+  "per100g": {
+   "kcal": 247,
+   "protein": 8.4,
+   "carbs": 7.4,
+   "fat": 20.6,
+   "fibre": 1.3
+  },
+  "portion": {
+   "g": 250,
+   "label_en": "1 plate (without bread)",
+   "label_da": "1 tallerken (uden brød)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.hamisharafi.com/free-recipes/jaghoor-baghoor",
+    "what": "Recipe (Hamisha Rafi, \"Jaghoor Baghoor / Vavishka\"), 4 servings: 500 g lamb offal (heart, kidney, liver), 150 g sheep tail fat (dombeh), 2 onions, 2 garlic cloves, 250 g potato (deep-fried cubes), 15 cherry tomatoes, 100 g sweet peppers, 1 chilli, 120 ml vegetable oil, 1 tbsp tomato paste, 1 tsp turmeric, 1/2 tsp pepper; tail fat browned and melted, onions fried in it, heart 20 min covered, kidney 5 min, tomatoes and peppers 5 min, liver and fat cubes 5 min uncovered",
+    "values": "247 kcal, P8.4 C7.4 F20.6 fibre 1.3 per 100 g calculated (3236 kcal / ~1311 g cooked)"
+   },
+   {
+    "url": "https://www.beytoote.com/cookery/ghazaha/jaghoor-baghoor.html",
+    "what": "Comparison only (no oil amount, not calculated): Beytoote, jaghur baghur for 6-8 people: 1 sheep liver, 1 lung, 2 hearts, 2 kidneys, 4 onions, 1/2 glass lemon juice, saffron, parsley; fried with onion and cooked slowly \"until the oil separates\", served with fried potatoes",
+    "values": "confirms the dish: lamb heart, kidney and liver fried with lots of onion and fat, with fried potato"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): lamb heart raw 172527, lamb kidneys raw 174354, lamb liver raw 172531 (their missing vitamin D/E/sugar from the New Zealand lamb entries 174444, 174442, 172615 and vitamin K from beef heart 168625, kidneys 169449, liver 169451), lamb separable fat raw 174309 (for the tail fat), onion 170000, garlic 169230, tomatoes 170457 (cherry tomato ~17 g), red sweet pepper 170108, red chili 170106 (1 = 45 g), soybean oil 171411 (120 ml = 109 g), tomato paste 170459, turmeric 172231, black pepper 170931, potato raw 170026; oil taken up by the fried potato from USDA FNDDS 2709458 \"Potato, french fries, from fresh, fried\" (13.1 % fat: 250 g raw gives ~238 g with ~31 g oil)",
+    "values": "per-ingredient values used in calc13.py"
+   }
+  ],
+  "notes": "Less sure: one recipe with amounts (the Iranian recipe pages with amounts could not be opened; Beytoote gives no oil amount). Atwater 4×8.4+4×7.4+9×20.6+2×1.3 = 251 vs 247 (2 %) OK. Cooking losses assumed: heart 30 %, kidney 25 %, liver 20 %, tail fat 20 % (its melted fat stays in the pan and is eaten), onions 35 %, tomatoes and peppers 25 %; all 120 ml oil stays in the dish (it is served with its pan juices and mopped up with bread). With less oil and no tail fat it is much lighter: the organs themselves are only ~100-140 kcal/100 g raw. The recipe's quarter is ~330 g; portion here 1 plate ≈ 250 g without bread.",
+  "note_short": "Less sure: only one recipe with amounts. Lamb heart, kidney and liver fried with onion, sheep tail fat, tomato and pepper, with fried potato. Rich: much of the fat is in the pan juices.",
+  "search_words": [
+   "jaghur baghur",
+   "jaghoor baghoor",
+   "jaghool baghool",
+   "jaghor baghor",
+   "jagur bagur",
+   "jaghur-baghur",
+   "jaghol baghol",
+   "hasratol molook",
+   "hasrat ol molook",
+   "vavishka",
+   "lamb offal",
+   "lamb offal fry-up",
+   "liver heart kidney",
+   "sauteed liver",
+   "lammeindmad",
+   "lammelever",
+   "lammehjerte",
+   "lammenyre",
+   "جغور بغور",
+   "جغول بغول",
+   "جغور‌بغور",
+   "حسرت الملوک",
+   "دل و جگر و قلوه"
+  ]
+ },
+ {
+  "slug": "dolmeh-bademjan",
+  "en": "Dolmeh bademjan (aubergine stuffed with meat, rice and split peas)",
+  "fa_latin": "Dolmeh bademjan",
+  "fa": "دلمه بادمجان",
+  "da": "Dolmeh bademjan – aubergine fyldt med kød, ris og flækærter",
+  "per100g": {
+   "kcal": 120,
+   "protein": 3.9,
+   "carbs": 10.3,
+   "fat": 7.4,
+   "fibre": 2.6
+  },
+  "portion": {
+   "g": 450,
+   "label_en": "1 stuffed aubergine with sauce",
+   "label_da": "1 fyldt aubergine med sovs"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.hamisharafi.com/free-recipes/dolmeh-bademjan-stuffed-aubergines",
+    "what": "Recipe (Hamisha Rafi, \"Dolmeh Bademjan - Persian stuffed aubergines\"), 4 servings: 100 g basmati rice steamed in 180 ml water, 1.2 kg aubergines (4 regular) hollowed, the flesh chopped and fried into the filling, 250 g minced beef or lamb, 3 tbsp yellow split peas boiled, 1 onion, 4 garlic cloves, 10 sprigs each parsley, basil and tarragon, 5 tbsp vegetable oil, 2 tbsp tomato paste, 1 tbsp butter, turmeric, 1 tsp smoked paprika, 1 tsp pepper, 240 ml water for the sauce; cooked covered 45 min on low",
+    "values": "120 kcal, P3.9 C10.3 F7.4 fibre 2.6 per 100 g calculated (2269 kcal / ~1888 g cooked)"
+   },
+   {
+    "url": "https://irandoostan.com/?p=22674",
+    "what": "Comparison only (not calculated: no eggplant weight and no amount for the oil the eggplants are fried in): Irandoostan \"Persian Dolmeh Bademjan\": 8 large eggplants, 1 cup rice, 1/2 cup split peas, 500 g dolmeh herbs, 300 g ground meat, 2 onions, pomegranate molasses, tomato paste, saffron, lemon juice",
+    "values": "confirms the filling: meat, rice, split peas and herbs in a tomato sauce"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): eggplant raw 169228 (stems ~8 % not eaten), ground beef 80 % lean raw 174036 + ground lamb raw 174370 (half each), white rice long-grain unenriched 169756, split peas raw 172428 (1 tbsp = 12.3 g), onion 170000, garlic 169230, parsley 170416 (sprig 1 g), basil 172232 (sprig ~2 g; also for fresh tarragon, which USDA does not have), soybean oil 171411, tomato paste 170459, butter unsalted 173430, turmeric 172231, paprika 171329, black pepper 170931",
+    "values": "per-ingredient values used in calc13.py"
+   }
+  ],
+  "notes": "Less sure: one recipe with amounts. Atwater 4×3.9+4×10.3+9×7.4+2×2.6 = 129 vs 120 (7 %) OK. Cooked weight assumed: the rice takes up its water (~270 g cooked), split peas are boiled to USDA's cooked weight (~108 g), the meat loses 25 % when browned (its fat stays), the aubergines ~15 % in 45 min covered, the onion 30 %, and ~40 % of the sauce water boils off; all the oil stays. The recipe's quarter is ~470 g (one big aubergine with sauce). Portion 1 stuffed aubergine with sauce ≈ 450 g.",
+  "note_short": "Less sure: only one recipe with amounts. Hollowed aubergines filled with minced meat, rice, yellow split peas and herbs, cooked slowly in a tomato sauce.",
+  "search_words": [
+   "dolmeh bademjan",
+   "dolme bademjan",
+   "dolmeh-ye bademjan",
+   "dolmeye bademjan",
+   "dolmeh badenjan",
+   "badimjan dolmasi",
+   "dolma bademjan",
+   "stuffed eggplant",
+   "stuffed aubergine",
+   "persian stuffed eggplant",
+   "eggplant dolma",
+   "fyldt aubergine",
+   "aubergine",
+   "دلمه بادمجان",
+   "دلمه‌ی بادمجان",
+   "دلمه بادنجان",
+   "دلمه بادمجون"
+  ]
+ }
+]
