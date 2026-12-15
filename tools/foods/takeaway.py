@@ -62,10 +62,21 @@ MICRO = ['vitA', 'vitD', 'vitE', 'vitK', 'vitB1', 'vitB2', 'niacin', 'vitB6', 'f
          'magnesium', 'iron', 'zinc', 'selenium', 'iodine', 'phosphorus']
 MAIN = ['protein', 'carbs', 'sugar', 'fat', 'satFat', 'fibre', 'salt']
 def r3(v): return round(v, 3) if v < 1 else round(v, 2) if v < 100 else round(v, 1)
+# 0.23.0: Frida's own fast-food dishes 1622-1649 (and a few breads) have only 8 of the 19 vitamins/minerals. A like food
+# that lacks a value takes it from its TWIN (a close Frida dish with full data), per kcal, so a Subway sub or a bakery
+# sandwich still gets every vitamin; the value the like food HAS is always used first.
+TWIN = {1622: [1623], 1624: [1138, 1623], 1626: [1465, 1623], 1628: [1138, 1623], 1632: [1616], 847: [1616], 1637: [1636],
+        1649: [1646], 1650: [1648], 1647: [1646], 1625: [1623], 1627: [1633], 1629: [1623], 1630: [1138, 1623], 1631: [1623],
+        1634: [1623], 1635: [1636], 1617: [1616], 1618: [1620], 1639: [1192], 1641: [1093], 1642: [1192], 1643: [1638],
+        1334: [1063], 1014: [1063], 1676: [646], 1674: [646], 1675: [646], 367: [1955], 1465: [1623]}
+def density(fid, key):
+    for f in [fid] + TWIN.get(fid, []):
+        if FRIDA[f].get(key) is not None and FRIDA[f].get('kcal'): return FRIDA[f][key] / FRIDA[f]['kcal']
+    return None
 def like_value(like, key, kcal):
     tot = sum(sh for _, sh in like)
-    if any(sh / tot >= 0.1 and FRIDA[fid].get(key) is None for fid, sh in like): return None
-    return kcal * sum(sh / tot * FRIDA[fid][key] / FRIDA[fid]['kcal'] for fid, sh in like if FRIDA[fid].get(key) is not None)
+    if any(sh / tot >= 0.1 and density(fid, key) is None for fid, sh in like): return None
+    return kcal * sum(sh / tot * density(fid, key) for fid, sh in like if density(fid, key) is not None)
 chain_ids = set()
 for c in CH:
     n = {'kcal': round(c['n']['kcal'])}

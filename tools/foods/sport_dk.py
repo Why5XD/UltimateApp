@@ -41,6 +41,12 @@ def like_for(p, k):
     return None
 
 
+# label vitamins/minerals that may be copied, with a sanity limit per 100 g (a bigger number is a typo or per-day value)
+MICRO_CAP = {'vitA': 5000, 'vitD': 100, 'vitE': 200, 'vitK': 1000, 'vitB1': 50, 'vitB2': 50, 'niacin': 200, 'vitB6': 50,
+             'folate': 2000, 'vitB12': 100, 'vitC': 3000, 'potassium': 5000, 'calcium': 5000, 'magnesium': 2000, 'iron': 100,
+             'zinc': 100, 'selenium': 500, 'iodine': 1000, 'phosphorus': 5000}
+
+
 def gs1_ok(code):
     if not re.fullmatch(r'\d{8}|\d{12,14}', code): return False
     d = [int(c) for c in code]
@@ -87,6 +93,13 @@ def main():
             if v is not None and 0 <= v <= 100: row[key] = round(v, d)
         if row.get('su', 0) > cb + 0.5: row.pop('su')
         if row.get('sf', 0) > ft + 0.5: row.pop('sf')
+        # vitamins & minerals printed on the label (NOCCO, Celsius, BLOOM, gainers...): per 100 g / 100 ml, same units as
+        # Frida (µg for A, D, K, folate, B12, selenium, iodine; mg for the rest). The app takes them before borrowing.
+        v = {}
+        for key, cap in MICRO_CAP.items():
+            x = num(g.get(key))
+            if x is not None and 0 <= x <= cap: v[key] = round(x, 3)
+        if v: row['v'] = v
         pq, sq = num(p.get('pack_g')), num(p.get('serving_g'))
         if pq and 5 <= pq <= 5000: row['pq'] = round(pq)
         if sq and 5 <= sq < 400 and (not pq or sq <= pq): row['sq'] = round(sq)

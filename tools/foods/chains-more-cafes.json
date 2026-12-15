@@ -6,13 +6,13 @@
    "count": 47
   },
   "Starbucks": {
-   "in_denmark": "Starbucks coffee houses in Denmark, e.g. in Salling department stores and Fisketorvet. Salling Group publishes the Danish Starbucks allergen guides that list every item used here: food https://viewer.ipaper.io/salling-group/salling/starbucks/ and drinks https://viewer.ipaper.io/salling-group/salling/starbucks-drikke/ (\"Holiday FY27\"), seen 14 Dec 2026; Danish menu also on Wolt: https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling. (A 2024 trade article, https://www.worldcoffeeportal.com/news/malaysias-berjaya-food-to-open-licensed-starbucks-stores-in-three-nordic-markets/, names Berjaya Food as a new licensed operator in Denmark.)",
-   "nutrition_source": "No Danish table: starbucks.dk did not answer (connection reset). Used Starbucks Norway's official PDFs from starbucks.no/nutrition: the core beverage book 2026 (every drink by size and milk: kcal, fat, saturates, carbs, sugar, fibre, protein, salt) and the food/pastry table (2026-11). Bakery items only where the Danish menu has the same product AND the Swedish and Norwegian tables agree exactly (shared Nordic product). Danish sandwiches and Danish pastries (kardemommesnurre, skovbærsnurre, honninghjerte, norske klejner) are local and have no published numbers, so they were left out. Drinks: Grande with semi-skimmed milk, only drinks listed in the Danish allergen guide.",
+   "in_denmark": "Starbucks coffee houses in Denmark, e.g. in Salling department stores and Fisketorvet. Salling Group publishes the Danish Starbucks allergen guides that list every item used here: food https://viewer.ipaper.io/salling-group/salling/starbucks/ and drinks https://viewer.ipaper.io/salling-group/salling/starbucks-drikke/ (\"Holiday FY27\"), seen 14 Dec 2026; Danish menu also on Wolt: https://wolt.com/en/dnk/aalborg/restaurant/starbucks-salling. (A 2024 trade article, https://www.worldcoffeeportal.com/news/malaysias-berjaya-food-to-open-licensed-starbucks-stores-in-three-nordic-markets/, names Berjaya Food as a new licensed operator in Denmark.) The Danish food allergen guide names the Danish shops it covers (Salling Aarhus, Salling Aalborg, Waves KBH, Næstved Storcenter, Skalborg, Fisketorvet KBH, Frederiksbergcenteret, Vejle, Rosengårdscentret Odense, Rådhuspladsen, Nørreport, Borgporten Aarhus, Odense, Industriens Hus KBH, Fiolstræde KBH), re-checked 14 Dec 2026.",
+   "nutrition_source": "No Danish table: starbucks.dk did not answer (connection reset). Used Starbucks Norway's official PDFs from starbucks.no/nutrition: the core beverage book 2026 (every drink by size and milk: kcal, fat, saturates, carbs, sugar, fibre, protein, salt) and the food/pastry table (2026-11). Bakery items only where the Danish menu has the same product AND the Swedish and Norwegian tables agree exactly (shared Nordic product). Danish sandwiches and Danish pastries (kardemommesnurre, skovbærsnurre, honninghjerte, norske klejner) are local and have no published numbers, so they were left out. Drinks: Grande with semi-skimmed milk, only drinks listed in the Danish allergen guide. Checker (14 Dec 2026): every drink and cake number re-read from the Norwegian PDFs; the semi-skimmed Chai / Matcha latte rows print saturated fat almost equal to total fat (typo), so saturated fat is left empty there.",
    "count": 34
   },
   "Emmerys": {
    "in_denmark": "Danish organic bakery and coffee chain; shop finder https://emmerys.dk/find-din-emmerys/ (seen 14 Dec 2026).",
-   "nutrition_source": "Emmerys' own Danish 'Produktoversigt - for oplysninger om allergener' PDF (dated 08-04-2026, linked from the FAQ on emmerys.dk): per 100 g energy (kJ), protein, carbohydrate, fat, fibre and salt. No sugar, no saturated fat and no piece weights, so items are per 100 g (sugar and saturated fat are left empty for the app to borrow from the like food). Left out: Easter/seasonal items (påskebolle, påskekage, påskemuffin, påskeæg, svensk cremebolle, rabarbersnitte), the sandwich bun (it repeats the rugsigtebrød row), duplicate sliced loaves, 6 items whose printed energy is 14-20 % below what their own protein/carbs/fat give, so it is unclear which number is wrong (tebolle 232 vs 291 kcal, tebolle med rosiner 239 vs 295, pølsehorn 233 vs 271, kanelbrud 290 vs 338, kanelstang 314 vs 354, kardemomme-snurre 293 vs 342), and 3 cakes whose printed numbers fail the energy check (Gateau Marcel: 1710 kJ but 5.1 g protein, 11.4 g carbs, 28.7 g fat = 328 kcal vs 409 kcal; Tropisk kage: 6.6 g carbs, 241 vs 281 kcal; Emmerys kage: 3.0 g carbs, 218 vs 321 kcal; the carbohydrate column looks wrong).",
+   "nutrition_source": "Emmerys' own Danish 'Produktoversigt - for oplysninger om allergener' PDF (dated 08-04-2026, linked from the FAQ on emmerys.dk): per 100 g energy (kJ), protein, carbohydrate, fat, fibre and salt. No sugar, no saturated fat and no piece weights, so items are per 100 g (sugar and saturated fat are left empty for the app to borrow from the like food). Left out: Easter/seasonal items (påskebolle, påskekage, påskemuffin, påskeæg, svensk cremebolle, rabarbersnitte), the sandwich bun (it repeats the rugsigtebrød row), duplicate sliced loaves, 6 items whose printed energy is 14-20 % below what their own protein/carbs/fat give, so it is unclear which number is wrong (tebolle 232 vs 291 kcal, tebolle med rosiner 239 vs 295, pølsehorn 233 vs 271, kanelbrud 290 vs 338, kanelstang 314 vs 354, kardemomme-snurre 293 vs 342), and 3 cakes whose printed numbers fail the energy check (Gateau Marcel: 1710 kJ but 5.1 g protein, 11.4 g carbs, 28.7 g fat = 328 kcal vs 409 kcal; Tropisk kage: 6.6 g carbs, 241 vs 281 kcal; Emmerys kage: 3.0 g carbs, 218 vs 321 kcal; the carbohydrate column looks wrong). Checker (14 Dec 2026): all 37 rows re-read from the same PDF; the Spandauer row prints salt 0,0 g, which is left empty (estimated).",
    "count": 37
   }
  },
@@ -920,15 +920,15 @@
    "like": [
     [
      223,
-     0.6
+     0.77
     ],
     [
      148,
-     0.25
+     0.15
     ],
     [
      693,
-     0.15
+     0.08
     ]
    ],
    "icon": "croissant",
@@ -964,11 +964,15 @@
    "like": [
     [
      1693,
-     0.7
+     0.5
     ],
     [
      997,
-     0.3
+     0.25
+    ],
+    [
+     1676,
+     0.25
     ]
    ],
    "icon": "yogurt",
@@ -1260,15 +1264,15 @@
    "like": [
     [
      786,
-     0.5
-    ],
-    [
-     616,
-     0.25
+     0.65
     ],
     [
      1813,
-     0.25
+     0.23
+    ],
+    [
+     616,
+     0.12
     ]
    ],
    "icon": "sandwich",
@@ -1304,15 +1308,15 @@
    "like": [
     [
      1626,
-     0.6
+     0.72
     ],
     [
      1552,
-     0.2
+     0.14
     ],
     [
      1773,
-     0.2
+     0.14
     ]
    ],
    "icon": "sandwich",
@@ -1348,11 +1352,11 @@
    "like": [
     [
      838,
-     0.55
+     0.75
     ],
     [
      900,
-     0.45
+     0.25
     ]
    ],
    "icon": "sausage",
@@ -2110,8 +2114,16 @@
    "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Caramel Frappuccino® - semi skimmed milk (p. 40)\", size Grande: 346 kcal, fat 15.8, sat. 11, carbs 45.6, sugar 43.9, fibre 0.2, protein 5.0, salt 0.6. Drink listed in the Danish Starbucks allergen guide for drinks (\"Holiday FY27 Allergeninformation for drikkevarer\", Salling Group ipaper), seen 14 Dec 2026.",
    "like": [
     [
-     1683,
-     1
+     33,
+     0.2
+    ],
+    [
+     1174,
+     0.37
+    ],
+    [
+     77,
+     0.43
     ]
    ],
    "icon": "coffee",
@@ -2147,8 +2159,16 @@
    "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Mocha Frappuccino® - semi skimmed milk (p. 44)\", size Grande: 314 kcal, fat 14.6, sat. 10.2, carbs 39.1, sugar 37.7, fibre 1.3, protein 5.5, salt 0.53. Drink listed in the Danish Starbucks allergen guide for drinks (\"Holiday FY27 Allergeninformation for drikkevarer\", Salling Group ipaper), seen 14 Dec 2026.",
    "like": [
     [
-     1683,
-     1
+     33,
+     0.19
+    ],
+    [
+     1174,
+     0.35
+    ],
+    [
+     1206,
+     0.46
     ]
    ],
    "icon": "coffee",
@@ -2184,8 +2204,16 @@
    "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Coffee Frappuccino® - semi skimmed milk (p. 37)\", size Grande: 283 kcal, fat 14, sat. 9.9, carbs 34.1, sugar 33, fibre 0.2, protein 4.9, salt 0.55. Drink listed in the Danish Starbucks allergen guide for drinks (\"Holiday FY27 Allergeninformation for drikkevarer\", Salling Group ipaper), seen 14 Dec 2026.",
    "like": [
     [
-     1683,
-     1
+     33,
+     0.24
+    ],
+    [
+     1174,
+     0.39
+    ],
+    [
+     77,
+     0.37
     ]
    ],
    "icon": "coffee",
@@ -2221,8 +2249,16 @@
    "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Caramel Cream Frappuccino® - semi skimmed milk (p. 56)\", size Grande: 336 kcal, fat 16.3, sat. 11.4, carbs 41.5, sugar 40.3, fibre 0.0, protein 5.8, salt 0.61. Drink listed in the Danish Starbucks allergen guide for drinks (\"Holiday FY27 Allergeninformation for drikkevarer\", Salling Group ipaper), seen 14 Dec 2026.",
    "like": [
     [
-     1683,
-     1
+     33,
+     0.24
+    ],
+    [
+     1174,
+     0.38
+    ],
+    [
+     77,
+     0.38
     ]
    ],
    "icon": "smoothie",
@@ -2258,8 +2294,16 @@
    "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Chocolate Cream Frappuccino® - semi skimmed milk (p. 51)\", size Grande: 322 kcal, fat 15.4, sat. 10.8, carbs 38.3, sugar 37.1, fibre 1.5, protein 6.8, salt 0.57. Drink listed in the Danish Starbucks allergen guide for drinks (\"Holiday FY27 Allergeninformation for drikkevarer\", Salling Group ipaper), seen 14 Dec 2026.",
    "like": [
     [
-     1683,
-     1
+     33,
+     0.23
+    ],
+    [
+     1174,
+     0.34
+    ],
+    [
+     1206,
+     0.43
     ]
    ],
    "icon": "smoothie",
@@ -2295,13 +2339,21 @@
    "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Strawberries & Cream Frappuccino® - semi skimmed milk (p. 60)\", size Grande: 310 kcal, fat 14.4, sat. 10.2, carbs 39.2, sugar 37.8, fibre 0.3, protein 5.6, salt 0.54. Drink listed in the Danish Starbucks allergen guide for drinks (\"Holiday FY27 Allergeninformation for drikkevarer\", Salling Group ipaper), seen 14 Dec 2026.",
    "like": [
     [
-     1683,
-     1
+     33,
+     0.24
+    ],
+    [
+     1174,
+     0.36
+    ],
+    [
+     997,
+     0.4
     ]
    ],
    "icon": "smoothie",
    "kw": "starbucks frappuccino jordbær strawberry cream creme uden kaffe milkshake",
-   "notes": "Grande (16 oz) made the standard way: with semi-skimmed milk (close to Danish letmælk) and the standard toppings in the recipe (whipped cream where the drink has it). Starbucks drink recipes are the same across Europe; Denmark publishes no numbers of its own. Tall is about 3/4 of this, Venti about 1.3x."
+   "notes": "Grande (16 oz) made the standard way: with semi-skimmed milk (close to Danish letmælk) and the standard toppings in the recipe (whipped cream where the drink has it). Starbucks drink recipes are the same across Europe; Denmark publishes no numbers of its own. Tall is about 3/4 of this, Venti about 1.3x. The same book has a second Strawberries & Cream listing further back (p. 72, a recipe with 37 % whipped cream, next to the White Chocolate Cream Frappuccino): Grande with semi-skimmed milk 353 kcal, fat 14.8, sat. 11.2, carbs 49.6, sugar 47.2, fibre 0.6, protein 5.2, salt 0.55. Which recipe Danish shops use is not stated; the first (core) listing is used here, so a Danish cup may be up to ~45 kcal more."
   },
   {
    "id": "starbucks-caramel-macchiato",
@@ -2580,7 +2632,7 @@
     "carbs": 45.2,
     "sugar": 45.1,
     "fat": 4.5,
-    "satFat": 4.4,
+    "satFat": null,
     "fibre": 2.4,
     "salt": 0.3
    },
@@ -2604,7 +2656,7 @@
    ],
    "icon": "tea",
    "kw": "starbucks chai latte chai te tea latte krydret",
-   "notes": "Grande (16 oz) made the standard way: with semi-skimmed milk (close to Danish letmælk) and the standard toppings in the recipe (whipped cream where the drink has it). Starbucks drink recipes are the same across Europe; Denmark publishes no numbers of its own. Tall is about 3/4 of this, Venti about 1.3x."
+   "notes": "Grande (16 oz) made the standard way: with semi-skimmed milk (close to Danish letmælk) and the standard toppings in the recipe (whipped cream where the drink has it). Starbucks drink recipes are the same across Europe; Denmark publishes no numbers of its own. Tall is about 3/4 of this, Venti about 1.3x. The book prints saturated fat 4,4 g of 4,5 g fat for this semi-skimmed-milk row (the whole-milk row has about 64 % saturated, as milk does), so that value looks like a typo: saturated fat is left empty and estimated from the like foods (milk + sugar)."
   },
   {
    "id": "starbucks-iced-chai-tea-latte",
@@ -2621,7 +2673,7 @@
     "carbs": 40.9,
     "sugar": 40.8,
     "fat": 3.0,
-    "satFat": 2.9,
+    "satFat": null,
     "fibre": 2.4,
     "salt": 0.2
    },
@@ -2645,7 +2697,7 @@
    ],
    "icon": "icetea",
    "kw": "starbucks iced chai latte ischai kold chai te",
-   "notes": "Grande (16 oz) made the standard way: with semi-skimmed milk (close to Danish letmælk) and the standard toppings in the recipe (whipped cream where the drink has it). Starbucks drink recipes are the same across Europe; Denmark publishes no numbers of its own. Tall is about 3/4 of this, Venti about 1.3x."
+   "notes": "Grande (16 oz) made the standard way: with semi-skimmed milk (close to Danish letmælk) and the standard toppings in the recipe (whipped cream where the drink has it). Starbucks drink recipes are the same across Europe; Denmark publishes no numbers of its own. Tall is about 3/4 of this, Venti about 1.3x. The book prints saturated fat 2,9 g of 3,0 g fat for this semi-skimmed-milk row (the whole-milk row has about 64 % saturated, as milk does), so that value looks like a typo: saturated fat is left empty and estimated from the like foods (milk + sugar)."
   },
   {
    "id": "starbucks-matcha-tea-latte",
@@ -2662,7 +2714,7 @@
     "carbs": 15.0,
     "sugar": 13.6,
     "fat": 5.0,
-    "satFat": 4.9,
+    "satFat": null,
     "fibre": 1.4,
     "salt": 0.31
    },
@@ -2686,7 +2738,7 @@
    ],
    "icon": "tea",
    "kw": "starbucks matcha latte grøn te green tea",
-   "notes": "Grande (16 oz) made the standard way: with semi-skimmed milk (close to Danish letmælk) and the standard toppings in the recipe (whipped cream where the drink has it). Starbucks drink recipes are the same across Europe; Denmark publishes no numbers of its own. Tall is about 3/4 of this, Venti about 1.3x."
+   "notes": "Grande (16 oz) made the standard way: with semi-skimmed milk (close to Danish letmælk) and the standard toppings in the recipe (whipped cream where the drink has it). Starbucks drink recipes are the same across Europe; Denmark publishes no numbers of its own. Tall is about 3/4 of this, Venti about 1.3x. The book prints saturated fat 4,9 g of 5,0 g fat for this semi-skimmed-milk row (the whole-milk row has about 64 % saturated, as milk does), so that value looks like a typo: saturated fat is left empty and estimated from the like foods (milk + sugar)."
   },
   {
    "id": "starbucks-iced-matcha-tea-latte",
@@ -2703,7 +2755,7 @@
     "carbs": 12.7,
     "sugar": 11.0,
     "fat": 4.1,
-    "satFat": 3.9,
+    "satFat": null,
     "fibre": 1.7,
     "salt": 0.25
    },
@@ -2727,7 +2779,7 @@
    ],
    "icon": "icetea",
    "kw": "starbucks iced matcha latte ismatcha grøn te kold",
-   "notes": "Grande (16 oz) made the standard way: with semi-skimmed milk (close to Danish letmælk) and the standard toppings in the recipe (whipped cream where the drink has it). Starbucks drink recipes are the same across Europe; Denmark publishes no numbers of its own. Tall is about 3/4 of this, Venti about 1.3x."
+   "notes": "Grande (16 oz) made the standard way: with semi-skimmed milk (close to Danish letmælk) and the standard toppings in the recipe (whipped cream where the drink has it). Starbucks drink recipes are the same across Europe; Denmark publishes no numbers of its own. Tall is about 3/4 of this, Venti about 1.3x. The book prints saturated fat 3,9 g of 4,1 g fat for this semi-skimmed-milk row (the whole-milk row has about 64 % saturated, as milk does), so that value looks like a typo: saturated fat is left empty and estimated from the like foods (milk + sugar)."
   },
   {
    "id": "starbucks-classic-hot-chocolate",
@@ -2809,7 +2861,7 @@
    ],
    "icon": "berryjuice",
    "kw": "starbucks refresha refresher jordbær acai strawberry iced drink",
-   "notes": "Grande (16 oz) made the standard way: with semi-skimmed milk (close to Danish letmælk) and the standard toppings in the recipe (whipped cream where the drink has it). Starbucks drink recipes are the same across Europe; Denmark publishes no numbers of its own. Tall is about 3/4 of this, Venti about 1.3x."
+   "notes": "Grande (16 oz) as sold (no milk in this drink). Starbucks drink recipes are the same across Europe; Denmark publishes no numbers of its own. Tall is about 3/4 of this, Venti about 1.3x."
   },
   {
    "id": "starbucks-refresha-cool-lime",
@@ -2850,7 +2902,7 @@
    ],
    "icon": "juice",
    "kw": "starbucks refresha refresher lime cool lime iced drink",
-   "notes": "Grande (16 oz) made the standard way: with semi-skimmed milk (close to Danish letmælk) and the standard toppings in the recipe (whipped cream where the drink has it). Starbucks drink recipes are the same across Europe; Denmark publishes no numbers of its own. Tall is about 3/4 of this, Venti about 1.3x."
+   "notes": "Grande (16 oz) as sold (no milk in this drink). Starbucks drink recipes are the same across Europe; Denmark publishes no numbers of its own. Tall is about 3/4 of this, Venti about 1.3x."
   },
   {
    "id": "starbucks-java-chip-frappuccino",
@@ -2881,12 +2933,16 @@
    "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Java Chip Frappuccino® - semi skimmed milk (p. 46)\", size Grande: 378 kcal, fat 17.9, sat. 13.0, carbs 46.4, sugar 43.2, fibre 2.3, protein 6.3, salt 0.6. Drink listed in the Danish Starbucks allergen guide for drinks (\"Holiday FY27 Allergeninformation for drikkevarer\", Salling Group ipaper), seen 14 Dec 2026.",
    "like": [
     [
-     1683,
-     0.8
+     33,
+     0.15
     ],
     [
-     1022,
-     0.2
+     1174,
+     0.35
+    ],
+    [
+     1206,
+     0.5
     ]
    ],
    "icon": "coffee",
@@ -2922,8 +2978,16 @@
    "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Vanilla Cream Frappuccino® - semi skimmed milk (p. 54)\", size Grande: 290 kcal, fat 14.5, sat. 10.2, carbs 34.4, sugar 33.7, fibre 0.0, protein 5.6, salt 0.56. Drink listed in the Danish Starbucks allergen guide for drinks (\"Holiday FY27 Allergeninformation for drikkevarer\", Salling Group ipaper), seen 14 Dec 2026.",
    "like": [
     [
-     1683,
-     1
+     33,
+     0.26
+    ],
+    [
+     1174,
+     0.39
+    ],
+    [
+     77,
+     0.35
     ]
    ],
    "icon": "smoothie",
@@ -2959,12 +3023,16 @@
    "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Cookies & Cream Frappuccino® - semi skimmed milk (p. 63)\", size Grande: 365 kcal, fat 18.4, sat. 12.7, carbs 42.7, sugar 36.6, fibre 0.3, protein 7.1, salt 0.77. Drink listed in the Danish Starbucks allergen guide for drinks (\"Holiday FY27 Allergeninformation for drikkevarer\", Salling Group ipaper), seen 14 Dec 2026.",
    "like": [
     [
-     1683,
-     0.85
+     33,
+     0.24
     ],
     [
-     1574,
-     0.15
+     1174,
+     0.3
+    ],
+    [
+     1206,
+     0.46
     ]
    ],
    "icon": "smoothie",
@@ -3000,12 +3068,16 @@
    "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Chocolate Chip Cream Frappuccino® - semi skimmed milk (p. 78)\", size Grande: 395 kcal, fat 19.9, sat. 15.2, carbs 45.4, sugar 43.1, fibre 2.0, protein 7.7, salt 0.66. Drink listed in the Danish Starbucks allergen guide for drinks (\"Holiday FY27 Allergeninformation for drikkevarer\", Salling Group ipaper), seen 14 Dec 2026.",
    "like": [
     [
-     1683,
-     0.75
+     33,
+     0.2
     ],
     [
-     1022,
-     0.25
+     1174,
+     0.37
+    ],
+    [
+     1206,
+     0.43
     ]
    ],
    "icon": "smoothie",
@@ -3041,8 +3113,16 @@
    "evidence": "Starbucks Norway beverage book \"Beverage Nutritional and Allergens core 2026\" (PDF linked on starbucks.no/nutrition, file dated 2026-08), row \"Matcha Cream Frappuccino® - semi skimmed milk (p. 82)\", size Grande: 308 kcal, fat 15.1, sat. 11.5, carbs 36.3, sugar 34.4, fibre 1.1, protein 6.3, salt 0.56. Drink listed in the Danish Starbucks allergen guide for drinks (\"Holiday FY27 Allergeninformation for drikkevarer\", Salling Group ipaper), seen 14 Dec 2026.",
    "like": [
     [
-     1683,
-     1
+     33,
+     0.28
+    ],
+    [
+     1174,
+     0.38
+    ],
+    [
+     77,
+     0.34
     ]
    ],
    "icon": "smoothie",
@@ -3174,7 +3254,7 @@
    ],
    "icon": "icetea",
    "kw": "starbucks peach iced tea iste fersken ferskenis te",
-   "notes": "Grande (16 oz) made the standard way: with semi-skimmed milk (close to Danish letmælk) and the standard toppings in the recipe (whipped cream where the drink has it). Starbucks drink recipes are the same across Europe; Denmark publishes no numbers of its own. Tall is about 3/4 of this, Venti about 1.3x."
+   "notes": "Grande (16 oz) as sold (no milk in this drink). Starbucks drink recipes are the same across Europe; Denmark publishes no numbers of its own. Tall is about 3/4 of this, Venti about 1.3x."
   },
   {
    "id": "starbucks-iced-brown-sugar-oat-shaken-espresso",
@@ -4058,11 +4138,15 @@
    "like": [
     [
      280,
-     0.6
+     0.86
+    ],
+    [
+     73,
+     0.12
     ],
     [
      1741,
-     0.4
+     0.02
     ]
    ],
    "icon": "spinach",
@@ -4270,7 +4354,7 @@
     "fat": 20.4,
     "satFat": null,
     "fibre": 1.5,
-    "salt": 0.0
+    "salt": null
    },
    "how": "dk",
    "country": "Denmark",
@@ -4287,7 +4371,7 @@
    ],
    "icon": "danish",
    "kw": "emmerys økologisk bageri bakery organic spandauer rabarber blomme kompot creme wienerbrød custard danish",
-   "notes": "Emmerys publishes numbers per 100 g only (no piece weight, no sugar or saturated fat): one portion here = 100 g, so weigh it or log grams. Organic."
+   "notes": "Emmerys publishes numbers per 100 g only (no piece weight, no sugar or saturated fat): one portion here = 100 g, so weigh it or log grams. Organic. The table prints salt 0,0 g, which cannot be right for a wienerbrød (Emmerys' own tebirkes 0.59 g, croissant 0.84 g per 100 g), so salt is left empty and estimated from the like food (Frida spandauer)."
   },
   {
    "id": "emmerys-chokoladecreme-kage",

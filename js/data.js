@@ -285,7 +285,7 @@ async function loadLangData() {
     for (const f of data.foods) {
       if (!f.takeaway) continue;
       const en = f.en.toLowerCase(), add = FA_CHAIN.filter(([k]) => (k === 'max' ? f.key.startsWith('tk:max-') : en.includes(k))).map(x => x[1]).join(' ');
-      if (add) { f.s += ' | ' + add; f.kw = (f.kw || '') + ' ' + add; f.w = null; f.sf = null; }
+      if (add) { f.s += ' | ' + add; f.kw = (f.kw || '') + ' ' + add; f.faChain = add; f.w = null; f.sf = null; f.brandW = null; }
     }
   }
 }
@@ -348,7 +348,14 @@ export const portionLabel = f => (!f.portion ? '' : f.perPortion ? portionText(f
 const stem = w => (w.length > 5 && w.endsWith('oes') ? w.slice(0, -2) : w.length > 3 && w.endsWith('s') ? w.slice(0, -1) : w); // potatoes → potato
 // ZWNJ (Persian half-space) joins one word: «سیب‌زمینی» (potato) is one word, not «سیب» (apple) + «زمینی»
 const FA_CHAIN = [['mcdonald', 'مک‌دونالد مک‌دونالدز مکدونالد'], ['big mac', 'بیگ‌مک بیگ مک'], ['mcchicken', 'مک‌چیکن مک چیکن'], ['mcnugget', 'ناگت'],
-  ['filet-o-fish', 'فیله فیش'], ['mcwrap', 'مک‌رپ رپ'], ['burger king', 'برگرکینگ برگر کینگ'], ['whopper', 'واپر ووپر'], ['max', 'مکس'], ['mcflurry', 'مک‌فلوری'], ['quarter pounder', 'کوارتر پوندر']];
+  ['filet-o-fish', 'فیله فیش'], ['mcwrap', 'مک‌رپ رپ'], ['burger king', 'برگرکینگ برگر کینگ'], ['whopper', 'واپر ووپر'], ['max', 'مکس'], ['mcflurry', 'مک‌فلوری'], ['quarter pounder', 'کوارتر پوندر'],
+  // 0.23.0 chains
+  ['subway', 'ساب‌وی سابوی ساب وی'], ['starbucks', 'استارباکس'], ['five guys', 'فایو گایز فایوگایز'], ["domino's", 'دومینوز دومینو'],
+  ["carl's jr", 'کارلز جونیور کارلز'], ['circle k', 'سیرکل کی سیرکل‌کی'], ['7-eleven', 'سون الون سون‌الون سون ایلون'],
+  ['lagkagehuset', 'لاگکاگه‌هوست لاگکاگه هوست'], ['emmerys', 'امریز']];
+// words in a chain's name that say nothing about the chain ("burger" in MAX Burgers / Burger King): typing them is not
+// asking for that chain (searchFoods)
+const BRAND_STOP = new Set(['burger', 'burgers', 's', 'jr', 'k', 'the', 'برگر', 'کی']);
 const wordsOf = s => s.toLowerCase().replace(/\u200c/g, '').split(/[^\p{L}\p{N}%]+/u).filter(Boolean).map(stem);
 // 0.23.0: Latin letters without their accents, so "pagen" finds Pågen, "smor" finds smør, "creme" finds crème
 // (the photo AI and people on a non-Danish keyboard type them that way). Persian letters are left alone.
@@ -393,7 +400,7 @@ export function searchFoods(q, limit = 60, everydayOnly = false, list = null) {
         else if (t.length > 2 && daHead.endsWith(t) && daHead.length - t.length >= 3) score += 45;
         if (f.w[0].includes(t) || f.w[1].includes(t) || f.faw.includes(t)) score += 20;
         // the extra search words say what the food is, so they count a lot
-        if (f.kww.includes(t)) score += 45;
+        if (f.kww.includes(t) && !(f.chain && BRAND_STOP.has(t))) score += 45; // «برگر» from «برگر کینگ» says nothing about a Whopper
       } else if (i === 0 && f.w.some(ws => ws[0] === t)) score += 60;
       else if (i === 0 && t.length > 2 && f.w.some(ws => ws[0] && ws[0].endsWith(t))) score += 30;
       else if (i === 0 && f.w.some(ws => ws[0] && ws[0].startsWith(t))) score += 20;
@@ -407,6 +414,12 @@ export function searchFoods(q, limit = 60, everydayOnly = false, list = null) {
     if (f.custom) score += 30;
     if (f.everyday) score += 25;
     if (f.measured) score += 2; // weighed by DTU beats an estimate with a similar name (kebab dürüm before chicken dürüm)
+    // 0.23.0: a chain's item comes after the plain food unless the chain is typed too ("latte" → Caffe latte, then
+    // Starbucks/MAX lattes; "starbucks latte" → Starbucks first). 500+ chain items used to push the plain ones down.
+    if (f.chain) {
+      const bw = (f.brandW ||= [...wordsOf(f.brand || '').filter(w => !BRAND_STOP.has(w)), ...wordsOf(f.faChain || '').filter(w => !BRAND_STOP.has(w))].map(fold));
+      if (!ftoks.some(t => bw.some(w => w === t || (t.length >= 3 && (w.startsWith(t) || t.startsWith(w)))))) score -= 40;
+    }
     // shorter names first; among everyday foods the list order (most common first) breaks ties
     score -= Math.min((nice ? f.niceEn : f.en).length, 60) / (nice ? 30 : 4);
     if (nice && !(f.cat === 'persian' && lang() === 'fa')) score -= f.rank * 0.1; // Persian UI: Persian dishes are not "last in the list"

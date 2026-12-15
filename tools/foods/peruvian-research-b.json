@@ -1,0 +1,1011 @@
+[
+ {
+  "slug": "cebiche-de-pescado",
+  "en": "Ceviche (Peruvian lime-marinated raw fish)",
+  "es": "Cebiche de pescado",
+  "da": "Ceviche – rå fisk marineret i limesaft",
+  "fa": "سِویچه (ماهی خام در آب‌لیمو)",
+  "kind": "starter",
+  "meals": [
+   "main",
+   "side"
+  ],
+  "icon": "fish",
+  "per100g": {
+   "kcal": 77,
+   "protein": 14.2,
+   "carbs": 2.1,
+   "fat": 1.0,
+   "fibre": 0.2
+  },
+  "portion": {
+   "g": 220,
+   "label_en": "1 plate, fish and onion (without sweet potato and corn)",
+   "label_da": "1 tallerken, fisk og løg (uden sød kartoffel og majs)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://perudelights.com/cebiche-clasico/",
+    "what": "Recipe (Peru Delights (serves 4)): amounts used in grams (raw unless said; cups and spoons converted): 680 g sea bass, 110 g onion, 5 g fresh Peruvian chili (aji amarillo/limo), 1.5 g garlic, 132 g lime juice, 2 g coriander. Cooked weight about 930 g, 233 g a serving",
+    "values": "80 kcal, P13.7 C2.4 F1.5 fibre 0.3 per 100 g calculated (741 kcal / 930 g cooked)"
+   },
+   {
+    "url": "https://www.eatperu.com/ceviche-recipe/",
+    "what": "Recipe (Eat Peru (serves 6)): amounts used in grams (raw unless said; cups and spoons converted): 1000 g mahi-mahi, 71 g lemon juice, 82 g lime juice, 70 g onion, 30 g red hot chili, 8 g coriander, 2 g ginger. Cooked weight about 1264 g, 211 g a serving",
+    "values": "74 kcal, P14.8 C1.7 F0.6 fibre 0.2 per 100 g calculated (930 kcal / 1264 g cooked)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): SR Legacy sea bass 175142, onion 170000, red hot chili (for aji amarillo/limo/rocoto) 170106, garlic 169230, lime juice 168156, coriander 169997, mahi-mahi 171959, lemon juice 167747, ginger 169231. Aji amarillo paste counted as the same weight of fresh aji amarillo (blanched, blended chili)",
+    "values": "per-ingredient values used in calc_b.py"
+   },
+   {
+    "url": "https://repositorio.ins.gob.pe/bitstreams/6cc030c5-daf4-4f19-9357-6910343796d9/download",
+    "what": "Tablas Peruanas de Composicion de Alimentos 2023 (INS/CENAN): vitamin C of the fresh Peruvian chili, used instead of USDA red chili (144 mg) for that one nutrient: B3 \"Ají amarillo fresco\" 60.0 mg per 100 g",
+    "values": "vitamin C only (all other chili values from USDA 170106)"
+   },
+   {
+    "url": "https://repositorio.ins.gob.pe/bitstreams/6cc030c5-daf4-4f19-9357-6910343796d9/download",
+    "what": "Cross-check only (not averaged): Tablas Peruanas de Composicion de Alimentos 2023 (INS/CENAN, 11th ed.), group S \"Alimentos preparados\", SE 25 \"Cebiche de pescado\". These are Lima restaurant servings from the INEI survey of food eaten outside the home, with composition CALCULATED by CENAN (not lab-measured); their water column does not add up to 100 g and the fat often looks low, so they are only a rough check. It holds: restaurant plate, sides not listed (usually sweet potato and corn); strata A-E 82-99 kcal.",
+    "values": "91 kcal, P7.0 C10.5 F2.2 fibre 1.0 per 100 g (restaurant plate, sides not listed (usually sweet potato and corn); strata A-E 82-99 kcal)"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (80 and 74 kcal/100 g). Atwater 4×14.2+4×2.1+9×1.0+2×0.2 = 75 vs 77 (-3 %) OK. Salt added while cooking not counted. Peru Delights: 1.5 lb fish = 680 g sea bass; 1 red onion = 110 g (USDA medium onion); 1/2 aji limo = 5 g (small chilies counted 10 g each, assumption); 1/2 garlic clove = 1.5 g; juice of 12 limes = 528 g (USDA: one lime yields 44 g); 2 tbsp coriander = 2 g. Eat Peru: 1 kg mahi-mahi (USDA; its missing vitamin D, E, K and sugar borrowed from sea bass); 1/2 kg lemons and 1/2 kg limes squeezed = 286 g + 328 g juice (USDA juice per fruit: lemon 48 g of 84 g, lime 44 g of 67 g); 1 small onion = 70 g; 3 habanero = 30 g (assumption); 1/2 cup coriander = 8 g; 1 tsp ginger = 2 g. The fish is not heated, so no weight is lost. A quarter of the citrus juice is counted as eaten with the fish (assumption): the rest stays in the plate as \"leche de tigre\". Included: fish, onion, chili, coriander and the juice that clings to them. Not included: sweet potato, corn, lettuce and plantain chips served on the side (log them separately). Portion 220 g = 1 plate, fish and onion (without sweet potato and corn): average serving weight of the recipes (233 and 211 g), rounded. Cross-check: Peru's food table (TPCA 2023 SE 25 \"Cebiche de pescado\", restaurant plate, sides not listed (usually sweet potato and corn); strata A-E 82-99 kcal) gives 91 kcal/100 g.",
+  "note_short": "Raw white fish \"cooked\" for a few minutes in lime juice with red onion, chili and coriander. Counted with a quarter of the juice; sweet potato and corn on the side are not included.",
+  "search_words": [
+   "ceviche",
+   "cebiche",
+   "seviche",
+   "sebiche",
+   "ceviche de pescado",
+   "cebiche de pescado",
+   "cebiche clasico",
+   "cebiche clásico",
+   "raw fish",
+   "lime fish",
+   "leche de tigre",
+   "rå fisk",
+   "fisk",
+   "limemarineret",
+   "سویچه",
+   "سوویچه",
+   "سبیچه",
+   "ماهی خام"
+  ]
+ },
+ {
+  "slug": "causa-limena",
+  "en": "Causa limeña (layered yellow-potato terrine with chicken or tuna)",
+  "es": "Causa limeña",
+  "da": "Causa limeña – lagdelt kold kartoffelret med kylling eller tun",
+  "fa": "کاوسا لیمِنیا (لایه‌های پورهٔ سیب‌زمینی با مرغ یا تن)",
+  "kind": "starter",
+  "meals": [
+   "side",
+   "main"
+  ],
+  "icon": "potato",
+  "per100g": {
+   "kcal": 171,
+   "protein": 6.0,
+   "carbs": 10.0,
+   "fat": 12.1,
+   "fibre": 1.9
+  },
+  "portion": {
+   "g": 320,
+   "label_en": "1 serving (a slice)",
+   "label_da": "1 portion (en skive)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.eatperu.com/causa-limena-de-pollo/",
+    "what": "Recipe (Eat Peru, causa with chicken (serves 6)): amounts used in grams (raw unless said; cups and spoons converted): 700 g potato, 300 g cooked chicken breast, 150 g mayonnaise, 17 g black olives, 75 g green peas, 50 g hard-boiled egg, 60 g onion, 40 g fresh Peruvian chili (aji amarillo/limo), 54 g olive oil, 200 g avocado, 40 g lime juice. Cooked weight about 1686 g, 281 g a serving",
+    "values": "179 kcal, P7.0 C9.8 F12.6 fibre 2.0 per 100 g calculated (3017 kcal / 1686 g cooked)"
+   },
+   {
+    "url": "https://perudelights.com/peruvian-causa-homemade-recipe/",
+    "what": "Recipe (Peru Delights, causa with tuna (serves 6)): amounts used in grams (raw unless said; cups and spoons converted): 1020 g potato, 32 g fresh Peruvian chili (aji amarillo/limo), 54 g vegetable oil, 132 g lime juice, 200 g hard-boiled egg, 171 g tuna in oil (drained), 165 g mayonnaise, 201 g avocado, 26 g black olives, 123 g tomato, 7.6 g parsley. Cooked weight about 2132 g, 355 g a serving",
+    "values": "162 kcal, P4.9 C10.3 F11.6 fibre 1.8 per 100 g calculated (3461 kcal / 2132 g cooked)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): SR Legacy potato 170026, cooked chicken breast 171478, mayonnaise 171009, black olives 169094, green peas 170419, hard-boiled egg 173424, onion 170000, red hot chili (for aji amarillo/limo/rocoto) 170106, olive oil 171413, avocado 171705, lime juice 168156, vegetable oil 171411, tuna in oil (drained) 173708, tomato 170457, parsley 170416. Aji amarillo paste counted as the same weight of fresh aji amarillo (blanched, blended chili)",
+    "values": "per-ingredient values used in calc_b.py"
+   },
+   {
+    "url": "https://repositorio.ins.gob.pe/bitstreams/6cc030c5-daf4-4f19-9357-6910343796d9/download",
+    "what": "Tablas Peruanas de Composicion de Alimentos 2023 (INS/CENAN): vitamin C of the fresh Peruvian chili, used instead of USDA red chili (144 mg) for that one nutrient: B3 \"Ají amarillo fresco\" 60.0 mg per 100 g",
+    "values": "vitamin C only (all other chili values from USDA 170106)"
+   },
+   {
+    "url": "https://repositorio.ins.gob.pe/bitstreams/6cc030c5-daf4-4f19-9357-6910343796d9/download",
+    "what": "Cross-check only (not averaged): Tablas Peruanas de Composicion de Alimentos 2023 (INS/CENAN, 11th ed.), group S \"Alimentos preparados\", SE 18 \"Causa de pollo\". These are Lima restaurant servings from the INEI survey of food eaten outside the home, with composition CALCULATED by CENAN (not lab-measured); their water column does not add up to 100 g and the fat often looks low, so they are only a rough check. It holds: restaurant serving; strata A-E 106-169 kcal (\"Causa de pescado\" 109-126).",
+    "values": "129 kcal, P4.5 C13.3 F5.8 fibre 1.3 per 100 g (restaurant serving; strata A-E 106-169 kcal (\"Causa de pescado\" 109-126))"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (179 and 162 kcal/100 g). Atwater 4×6.0+4×10.0+9×12.1+2×1.9 = 177 vs 171 (+3 %) OK. All oil in the recipes counted as eaten unless said; salt added while cooking not counted. Eat Peru gives grams for most things: 700 g yellow potatoes, 300 g cooked chicken (USDA stewed chicken breast), 150 g mayonnaise, 75 g peas, 40 g aji amarillo, 200 g avocado, 40 g lime juice; 2 tbsp olives = 16.8 g, 1/4 cup olive oil = 54 g, 1 egg = 50 g hard-boiled, 60 g onion. Peru Delights (tuna): 6 yellow potatoes = 1,020 g (USDA small potato 170 g each), 2 tbsp aji amarillo paste = 32 g fresh chili, 1/4 cup oil, juice of 3 limes = 132 g, 4 hard-boiled eggs = 200 g, 1 can tuna in oil = 171 g drained (USDA can), 3/4 cup mayonnaise = 165 g, 1 avocado = 201 g, 6 olives = 26 g, 1 tomato = 123 g, parsley 7.6 g. Potatoes boiled whole: weight counted unchanged; nothing is cooked after mixing. Included: the potato layers (with chili, oil and lime) and the filling (chicken or tuna with mayonnaise, avocado, egg, olives). Not included: the corn Peru Delights lists as an optional decoration. Portion 320 g = 1 serving (a slice): average serving weight of the recipes (281 and 355 g), rounded. Cross-check: Peru's food table (TPCA 2023 SE 18 \"Causa de pollo\", restaurant serving; strata A-E 106-169 kcal (\"Causa de pescado\" 109-126)) gives 129 kcal/100 g.",
+  "note_short": "Cold mashed yellow potato seasoned with ají amarillo chili, lime and oil, layered with chicken or tuna in mayonnaise, avocado and egg.",
+  "search_words": [
+   "causa",
+   "causa limena",
+   "causa limeña",
+   "causa de pollo",
+   "causa de atun",
+   "causa de atún",
+   "causa rellena",
+   "potato terrine",
+   "potato layers",
+   "kartoffelret",
+   "kold kartoffel",
+   "tun",
+   "kylling",
+   "کاوسا",
+   "کائوسا",
+   "کاوسا لیمنیا",
+   "پوره سیب زمینی"
+  ]
+ },
+ {
+  "slug": "papa-a-la-huancaina",
+  "en": "Papa a la huancaína (potatoes in yellow-chili cheese sauce)",
+  "es": "Papa a la huancaína",
+  "da": "Papa a la huancaína – kartofler i cremet ost- og chilisauce",
+  "fa": "پاپا آ لا وانکاینا (سیب‌زمینی با سس پنیر و فلفل زرد)",
+  "kind": "starter",
+  "meals": [
+   "side",
+   "main"
+  ],
+  "icon": "potato",
+  "per100g": {
+   "kcal": 121,
+   "protein": 5.1,
+   "carbs": 12.3,
+   "fat": 5.9,
+   "fibre": 1.3
+  },
+  "portion": {
+   "g": 440,
+   "label_en": "1 plate (potatoes, sauce, egg and olives)",
+   "label_da": "1 tallerken (kartofler, sauce, æg og oliven)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://perudelights.com/classic-papa-a-la-huancaina-revisited/",
+    "what": "Recipe (Peru Delights (serves 4)): amounts used in grams (raw unless said; cups and spoons converted): 128 g fresh Peruvian chili (aji amarillo/limo), 27 g vegetable oil, 252 g evaporated milk, 12 g soda crackers, 227 g queso fresco, 1020 g potato, 60 g iceberg lettuce, 35 g black olives, 150 g hard-boiled egg, 4 g parsley. Cooked weight about 1915 g, 479 g a serving",
+    "values": "127 kcal, P5.4 C12.3 F6.4 fibre 1.3 per 100 g calculated (2427 kcal / 1915 g cooked)"
+   },
+   {
+    "url": "https://www.aarp.org/espanol/cocina/recetas/info-08-2007/ocopa_papa_huancaina.html",
+    "what": "Recipe (Tony Custer via AARP en Espanol (6 potatoes, counted as 6 servings)): amounts used in grams (raw unless said; cups and spoons converted): 80 g onion, 2.8 g garlic, 27 g vegetable oil, 225 g fresh Peruvian chili (aji amarillo/limo), 10 g soda crackers, 227 g queso fresco, 252 g evaporated milk, 22 g lime juice, 1278 g potato, 90 g iceberg lettuce, 53 g black olives, 225 g hard-boiled egg. Cooked weight about 2462 g, 410 g a serving",
+    "values": "115 kcal, P4.9 C12.3 F5.4 fibre 1.4 per 100 g calculated (2839 kcal / 2462 g cooked)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): SR Legacy red hot chili (for aji amarillo/limo/rocoto) 170106, vegetable oil 171411, evaporated milk 171276, soda crackers 172746, queso fresco 172223, potato 170026, iceberg lettuce 169248, black olives 169094, hard-boiled egg 173424, parsley 170416, onion 170000, garlic 169230, lime juice 168156. Aji amarillo paste counted as the same weight of fresh aji amarillo (blanched, blended chili)",
+    "values": "per-ingredient values used in calc_b.py"
+   },
+   {
+    "url": "https://repositorio.ins.gob.pe/bitstreams/6cc030c5-daf4-4f19-9357-6910343796d9/download",
+    "what": "Tablas Peruanas de Composicion de Alimentos 2023 (INS/CENAN): vitamin C of the fresh Peruvian chili, used instead of USDA red chili (144 mg) for that one nutrient: B3 \"Ají amarillo fresco\" 60.0 mg per 100 g",
+    "values": "vitamin C only (all other chili values from USDA 170106)"
+   },
+   {
+    "url": "https://repositorio.ins.gob.pe/bitstreams/6cc030c5-daf4-4f19-9357-6910343796d9/download",
+    "what": "Cross-check only (not averaged): Tablas Peruanas de Composicion de Alimentos 2023 (INS/CENAN, 11th ed.), group S \"Alimentos preparados\", SE 74 \"Papa a la huancaína\". These are Lima restaurant servings from the INEI survey of food eaten outside the home, with composition CALCULATED by CENAN (not lab-measured); their water column does not add up to 100 g and the fat often looks low, so they are only a rough check. It holds: restaurant serving; strata A-E 114-121 kcal.",
+    "values": "118 kcal, P3.4 C13.6 F3.7 fibre 1.3 per 100 g (restaurant serving; strata A-E 114-121 kcal)"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (127 and 115 kcal/100 g). Atwater 4×5.1+4×12.3+9×5.9+2×1.3 = 125 vs 121 (+4 %) OK. Cooked weight = grams × yield (USDA raw/cooked energy ratios for meat and fish; sautéed vegetables ×0.9 = 10 % water lost, assumption; stock or water in soups × the share left after boiling); used here: onion ×0.90; fresh Peruvian chili (aji amarillo/limo) ×0.90. All oil in the recipes counted as eaten unless said; salt added while cooking not counted. Peru Delights: 1/2 cup aji amarillo paste = 128 g fresh chili (16 g a tablespoon), 2 tbsp oil, 1 cup evaporated milk = 252 g, 4 soda crackers = 12 g, 8 oz queso fresco = 227 g, 6 yellow potatoes = 1,020 g (USDA small potato 170 g), 4 lettuce leaves = 60 g, black olives (no amount) = 2 a plate = 35 g (assumption), 3 eggs = 150 g, parsley 4 g. Tony Custer (AARP): 1/2 cup red onion = 80 g, 1 tsp garlic, 2 tbsp oil, 5 aji amarillo = 225 g (USDA 45 g a chili; onion and chili sauteed x0.9), 3-4 crackers = 10.5 g, 1/2 lb queso fresco = 227 g, 1 cup evaporated milk, juice of 1/2 lime = 22 g, 6 white potatoes = 1,278 g (USDA medium potato 213 g); his garnish has no amounts, so the Peru Delights plate was used (3/4 egg, 2 olives, 1 lettuce leaf a plate); his extra \"oil\" line without an amount is not counted. Included: boiled potatoes, the cheese-chili sauce, hard-boiled egg, olives and a lettuce leaf. Not included: boiled corn (choclo), which Tony Custer adds as a garnish. Portion 440 g = 1 plate (potatoes, sauce, egg and olives): average serving weight of the recipes (479 and 410 g), rounded. Cross-check: Peru's food table (TPCA 2023 SE 74 \"Papa a la huancaína\", restaurant serving; strata A-E 114-121 kcal) gives 118 kcal/100 g.",
+  "note_short": "Boiled yellow potatoes covered in a smooth sauce of ají amarillo chili, fresh cheese, evaporated milk and crackers, with egg and olives.",
+  "search_words": [
+   "papa a la huancaina",
+   "papa a la huancaína",
+   "papas a la huancaina",
+   "huancaina",
+   "huancaína",
+   "salsa huancaina",
+   "potatoes cheese sauce",
+   "kartofler",
+   "ostesauce",
+   "پاپا آ لا وانکاینا",
+   "پاپا آلا وانکاینا",
+   "وانکاینا",
+   "هوانکاینا"
+  ]
+ },
+ {
+  "slug": "solterito",
+  "en": "Solterito (Arequipa salad of fava beans, corn, cheese and tomato)",
+  "es": "Solterito arequipeño",
+  "da": "Solterito – salat med favabønner, majs, ost og tomat",
+  "fa": "سولتِریتو (سالاد باقلا، ذرت، پنیر و گوجه)",
+  "kind": "starter",
+  "meals": [
+   "side",
+   "main"
+  ],
+  "icon": "salad",
+  "per100g": {
+   "kcal": 125,
+   "protein": 4.9,
+   "carbs": 8.1,
+   "fat": 8.6,
+   "fibre": 1.6
+  },
+  "portion": {
+   "g": 280,
+   "label_en": "1 bowl",
+   "label_da": "1 skål"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://perudelights.com/solterito/",
+    "what": "Recipe (Peru Delights (serves 3)): amounts used in grams (raw unless said; cups and spoons converted): 170 g fava beans (young, boiled), 80 g onion, 180 g tomato, 154 g white sweet corn (for choclo), 122 g queso fresco, 11 g rocoto, 45 g red wine vinegar, 40 g olive oil, 34 g black olives, 7.6 g parsley. Cooked weight about 844 g, 281 g a serving",
+    "values": "128 kcal, P4.5 C8.1 F9.1 fibre 1.7 per 100 g calculated (1080 kcal / 844 g cooked)"
+   },
+   {
+    "url": "https://www.eatperu.com/solterito/",
+    "what": "Recipe (Eat Peru (serves 4)): amounts used in grams (raw unless said; cups and spoons converted): 250 g white sweet corn (for choclo), 250 g queso fresco, 250 g tomato, 100 g onion, 30 g green hot chili, 100 g carrot, 30 g coriander, 30 g vinegar, 27 g corn oil, 22 g black olives, 44 g lime juice. Cooked weight about 1133 g, 283 g a serving",
+    "values": "123 kcal, P5.2 C8.2 F8.2 fibre 1.4 per 100 g calculated (1394 kcal / 1133 g cooked)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): SR Legacy fava beans (young, boiled) 170378, onion 170000, tomato 170457, white sweet corn (for choclo) 168538, queso fresco 172223, red hot chili (for aji amarillo/limo/rocoto) 170106, red wine vinegar 172240, olive oil 171413, black olives 169094, parsley 170416, green hot chili 170497, carrot 170393, coriander 169997, distilled vinegar 172237, corn oil 171029, lime juice 168156; missing nutrients borrowed from mature fava, boiled (vitamin E, K, sugar) 173753",
+    "values": "per-ingredient values used in calc_b.py"
+   },
+   {
+    "url": "https://repositorio.ins.gob.pe/bitstreams/6cc030c5-daf4-4f19-9357-6910343796d9/download",
+    "what": "Tablas Peruanas de Composicion de Alimentos 2023 (INS/CENAN): vitamin C of the fresh Peruvian chili, used instead of USDA red chili (144 mg) for that one nutrient: B76 \"Rocoto fresco\" 14.9 mg per 100 g",
+    "values": "vitamin C only (all other chili values from USDA 170106)"
+   },
+   {
+    "url": "https://repositorio.ins.gob.pe/bitstreams/6cc030c5-daf4-4f19-9357-6910343796d9/download",
+    "what": "Cross-check only (not averaged): Tablas Peruanas de Composicion de Alimentos 2023 (INS/CENAN, 11th ed.), group S \"Alimentos preparados\", SE 92 \"Solterito\". These are Lima restaurant servings from the INEI survey of food eaten outside the home, with composition CALCULATED by CENAN (not lab-measured); their water column does not add up to 100 g and the fat often looks low, so they are only a rough check. It holds: restaurant serving, stratum C only.",
+    "values": "85 kcal, P5.0 C10.3 F2.6 fibre 2.7 per 100 g (restaurant serving, stratum C only)"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (128 and 123 kcal/100 g). Atwater 4×4.9+4×8.1+9×8.6+2×1.6 = 133 vs 125 (+6 %) OK. All oil in the recipes counted as eaten unless said; salt added while cooking not counted. Peru Delights: 1 cup cooked peeled fava beans = 170 g (USDA young fava, boiled; its missing vitamin E, K and sugar from mature fava; cup weight of USDA boiled fava), 1/2 cup onion = 80 g, 1 cup tomato = 180 g, 1 cup corn = 154 g (USDA white sweet corn as a stand-in for Peruvian giant corn), 1 cup queso fresco = 122 g, 1/4 rocoto = 11 g, 3 tbsp red wine vinegar = 45 g, 3 tbsp olive oil = 40.5 g, 1/4 cup olives = 33.6 g, 2 tbsp parsley = 7.6 g. Eat Peru: 250 g corn, 250 g cheese, 250 g tomatoes, 100 g onion, 100 g carrot, 3 padron peppers = 30 g (assumption), 1 bunch coriander = 30 g (assumption), 1/8 cup vinegar = 30 g, 1/8 cup corn oil = 27.2 g, 5 olives = 22 g, juice of 1 lime = 44 g; the sugar and anise in the corn's cooking water are left out. Raw salad: no weight change. Peru's food table gives giant corn (choclo) 104 kcal/100 g (TPCA A 34) vs USDA sweet corn 86, so the real salad may be a few kcal higher. Included: everything in the bowl with its dressing. Not included: lettuce leaves served under it (optional). Portion 280 g = 1 bowl: average serving weight of the recipes (281 and 283 g), rounded. Cross-check: Peru's food table (TPCA 2023 SE 92 \"Solterito\", restaurant serving, stratum C only) gives 85 kcal/100 g.",
+  "note_short": "A fresh salad from Arequipa: fava beans, corn, fresh cheese, tomato, red onion, olives and a little rocoto chili in oil and vinegar.",
+  "search_words": [
+   "solterito",
+   "solterito arequipeno",
+   "solterito arequipeño",
+   "solterito de queso",
+   "fava salad",
+   "bean salad",
+   "corn salad",
+   "salat",
+   "favabønner",
+   "hestebønner",
+   "سولتریتو",
+   "سولتِریتو",
+   "سالاد باقلا"
+  ]
+ },
+ {
+  "slug": "anticuchos-de-corazon",
+  "en": "Anticuchos (grilled beef-heart skewers)",
+  "es": "Anticuchos de corazón",
+  "da": "Anticuchos – grillspyd af oksehjerte",
+  "fa": "آنتیکوچو (سیخ دل گاو کبابی)",
+  "kind": "street",
+  "meals": [
+   "snack",
+   "main"
+  ],
+  "icon": "skewer",
+  "per100g": {
+   "kcal": 182,
+   "protein": 24.4,
+   "carbs": 1.1,
+   "fat": 8.1,
+   "fibre": 0.3
+  },
+  "portion": {
+   "g": 190,
+   "label_en": "1 serving of skewers, without potato and corn",
+   "label_da": "1 portion spyd, uden kartoffel og majs"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://perudelights.com/anticuchos-cows-heart-kebabs-flavor-on-a-stick/",
+    "what": "Recipe (Peru Delights (serves 4)): amounts used in grams (raw unless said; cups and spoons converted): 1350 g beef heart, 64 g aji panca/mirasol paste, 4.2 g garlic, 30 g red wine vinegar, 1.5 g oregano, 54 g vegetable oil, 1.1 g cumin. Cooked weight about 1025 g, 256 g a serving",
+    "values": "202 kcal, P23.6 C1.6 F10.6 fibre 0.5 per 100 g calculated (2065 kcal / 1025 g cooked)"
+   },
+   {
+    "url": "https://www.eatperu.com/anticuchos/",
+    "what": "Recipe (Eat Peru (serves 8)): amounts used in grams (raw unless said; cups and spoons converted): 1350 g beef heart, 32 g fresh Peruvian chili (aji amarillo/limo), 4.5 g garlic, 1.1 g cumin, 30 g vinegar. Cooked weight about 953 g, 119 g a serving",
+    "values": "162 kcal, P25.2 C0.7 F5.6 fibre 0.1 per 100 g calculated (1541 kcal / 953 g cooked)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): SR Legacy beef heart 168625, sun-dried chili (for aji panca paste) 168570, garlic 169230, red wine vinegar 172240, oregano 171328, vegetable oil 171411, cumin 170923, red hot chili (for aji amarillo/limo/rocoto) 170106, distilled vinegar 172237; missing nutrients borrowed from beef chuck (vitamin D for heart) 171206. Aji panca paste counted as 25 % sun-dried chili + 75 % water (assumption: soaked and blended dried chili). Aji amarillo paste counted as the same weight of fresh aji amarillo (blanched, blended chili)",
+    "values": "per-ingredient values used in calc_b.py"
+   },
+   {
+    "url": "https://repositorio.ins.gob.pe/bitstreams/6cc030c5-daf4-4f19-9357-6910343796d9/download",
+    "what": "Tablas Peruanas de Composicion de Alimentos 2023 (INS/CENAN): vitamin C of the fresh Peruvian chili, used instead of USDA red chili (144 mg) for that one nutrient: B3 \"Ají amarillo fresco\" 60.0 mg per 100 g",
+    "values": "vitamin C only (all other chili values from USDA 170106)"
+   },
+   {
+    "url": "https://repositorio.ins.gob.pe/bitstreams/6cc030c5-daf4-4f19-9357-6910343796d9/download",
+    "what": "Cross-check only (not averaged): Tablas Peruanas de Composicion de Alimentos 2023 (INS/CENAN, 11th ed.), group S \"Alimentos preparados\", row \"Anticucho con papa y arroz\". These are Lima restaurant servings from the INEI survey of food eaten outside the home, with composition CALCULATED by CENAN (not lab-measured); their water column does not add up to 100 g and the fat often looks low, so they are only a rough check. It holds: plate with potato and rice, stratum A (E: 109 kcal).",
+    "values": "114 kcal, P9.3 C5.7 F3.2 fibre 0.4 per 100 g (plate with potato and rice, stratum A (E: 109 kcal))"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (202 and 162 kcal/100 g). Atwater 4×24.4+4×1.1+9×8.1+2×0.3 = 175 vs 182 (-4 %) OK. Cooked weight = grams × yield (USDA raw/cooked energy ratios for meat and fish; sautéed vegetables ×0.9 = 10 % water lost, assumption; stock or water in soups × the share left after boiling); used here: beef heart ×0.68; aji panca/mirasol paste ×0.50; red wine vinegar ×0.50; fresh Peruvian chili (aji amarillo/limo) ×0.50; vinegar ×0.50. All oil in the recipes counted as eaten unless said; salt added while cooking not counted. Peru Delights says \"1 heart\"; Eat Peru gives 1 beef heart = 1.5 kg; both counted as 1.35 kg after trimming (10 % veins and fat pads removed, assumption). Grilled heart x0.68 (USDA beef heart raw 112 / simmered 165 kcal; its missing vitamin D from beef chuck). About half of the marinade ends up on the skewers (assumption; the rest stays in the bowl or drips off on the grill) and half of its water (paste, vinegar) cooks off. Peru Delights' marinade: 1/2 cup aji panca paste = 128 g, 1 tbsp garlic = 8.4 g, 1/4 cup red wine vinegar = 60 g, 1 tbsp oregano = 3 g, 1/2 cup oil = 109 g, 1 tsp cumin = 2.1 g. Eat Peru's: 1/4 cup aji amarillo paste = 64 g, 3 garlic cloves = 9 g, 1 tsp cumin, 1/4 cup vinegar = 60 g, no oil. The two differ mainly in the oil (202 vs 162 kcal/100 g). Included: the grilled heart pieces with the marinade on them. Not included: the boiled potato, corn and aji sauce served with them. Portion 190 g = 1 serving of skewers, without potato and corn: average serving weight of the recipes (256 and 119 g), rounded. Cross-check: Peru's food table (TPCA 2023 \"Anticucho con papa y arroz\" (row without its own code), plate with potato and rice, stratum A (E: 109 kcal)) gives 114 kcal/100 g.",
+  "note_short": "Cubes of beef heart marinated in ají chili paste, vinegar, garlic and cumin, grilled on skewers. Potato and corn on the side are not included.",
+  "search_words": [
+   "anticuchos",
+   "anticucho",
+   "anticuchos de corazon",
+   "anticuchos de corazón",
+   "anticucho de corazon",
+   "beef heart",
+   "heart skewers",
+   "skewer",
+   "oksehjerte",
+   "hjerte",
+   "grillspyd",
+   "spyd",
+   "آنتیکوچو",
+   "آنتی کوچو",
+   "دل گاو",
+   "سیخ دل"
+  ]
+ },
+ {
+  "slug": "salchipapas",
+  "en": "Salchipapas (fries with sliced hot dogs)",
+  "es": "Salchipapas",
+  "da": "Salchipapas – pommes frites med pølsestykker",
+  "fa": "سالچی‌پاپا (سیب‌زمینی سرخ‌کرده با سوسیس)",
+  "kind": "street",
+  "meals": [
+   "snack",
+   "main"
+  ],
+  "icon": "fries",
+  "per100g": {
+   "kcal": 249,
+   "protein": 6.0,
+   "carbs": 11.7,
+   "fat": 19.8,
+   "fibre": 0.9
+  },
+  "portion": {
+   "g": 260,
+   "label_en": "1 plate, without sauces",
+   "label_da": "1 tallerken, uden saucer"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://perudelights.com/salchipapas-peruvian-fast-food/",
+    "what": "Recipe (Peru Delights (serves 2)): amounts used in grams (raw unless said; cups and spoons converted): 181 g French fries (fried), 196 g beef frankfurter, 4.5 g vegetable oil, 1 g parsley. Cooked weight about 383 g, 191 g a serving",
+    "values": "266 kcal, P6.9 C10.3 F21.8 fibre 0.8 per 100 g calculated (1016 kcal / 383 g cooked)"
+   },
+   {
+    "url": "https://www.eatperu.com/salchipapas/",
+    "what": "Recipe (Eat Peru (serves 2)): amounts used in grams (raw unless said; cups and spoons converted): 425 g French fries (fried), 250 g meat frankfurter (Wiener), 2 g coriander. Cooked weight about 677 g, 338 g a serving",
+    "values": "231 kcal, P5.0 C13.2 F17.7 fibre 1.0 per 100 g calculated (1567 kcal / 677 g cooked)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): SR Legacy beef frankfurter 173862, vegetable oil 171411, parsley 170416, meat frankfurter (Wiener) 172968, coriander 169997; FNDDS 2021-2023 French fries (fried) 2709458",
+    "values": "per-ingredient values used in calc_b.py"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (266 and 231 kcal/100 g). Atwater 4×6.0+4×11.7+9×19.8+2×0.9 = 251 vs 249 (+1 %) OK. All oil in the recipes counted as eaten unless said; salt added while cooking not counted. Fries: USDA FNDDS 2709458 \"Potato, french fries, from fresh, fried\", counted at the weight of the peeled raw potato (its protein and carbs match about the same weight of raw potato: the oil taken up replaces the water lost). Peru Delights: 1 russet potato = 213 g (USDA medium), peeled = 181 g (85 %, assumption); 4 beef sausages = 196 g (USDA beef frankfurter, 49 g each), browned in 1 tsp oil. Eat Peru: 500 g potatoes, peeled = 425 g; 250 g Wiener sausages (USDA meat frankfurter; its missing vitamin D, K and sugar from the beef frankfurter). Included: fries and sausage pieces. Not included: ketchup, mustard, mayonnaise and aji sauce (log them separately; Eat Peru's own 928 kcal a serving includes 1/2 cup mayonnaise for two). Portion 260 g = 1 plate, without sauces: average serving weight of the recipes (191 and 338 g), rounded.",
+  "note_short": "Peruvian street food: French fries mixed with fried slices of hot-dog sausage. Ketchup, mustard, mayonnaise and ají sauce are not included.",
+  "search_words": [
+   "salchipapas",
+   "salchipapa",
+   "salchi papas",
+   "salchicha con papas",
+   "fries and hot dog",
+   "hot dog fries",
+   "pommes frites",
+   "pølser",
+   "pølse",
+   "سالچی پاپا",
+   "سالچی‌پاپا",
+   "سالچیپاپا",
+   "سوسیس سیب زمینی"
+  ]
+ },
+ {
+  "slug": "papa-rellena",
+  "en": "Papa rellena (fried potato ball filled with beef)",
+  "es": "Papa rellena",
+  "da": "Papa rellena – friturestegt kartoffelbolle fyldt med oksekød",
+  "fa": "پاپا رِیِنا (سیب‌زمینی سرخ‌کردهٔ پُر از گوشت)",
+  "kind": "street",
+  "meals": [
+   "snack",
+   "main"
+  ],
+  "icon": "potato",
+  "per100g": {
+   "kcal": 202,
+   "protein": 7.2,
+   "carbs": 14.1,
+   "fat": 13.2,
+   "fibre": 1.5
+  },
+  "portion": {
+   "g": 240,
+   "label_en": "1 papa rellena (1 piece)",
+   "label_da": "1 papa rellena (1 stk.)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.infobae.com/peru/2026/08/28/receta-de-papa-rellena/",
+    "what": "Recipe (Infobae Peru (6 papas rellenas)): amounts used in grams (raw unless said; cups and spoons converted): 1000 g potato, 100 g egg, 47 g white flour (unenriched), 21 g fresh Peruvian chili (aji amarillo/limo), 400 g minced beef 15 % fat, 110 g onion, 6 g garlic, 16 g aji panca/mirasol paste, 100 g hard-boiled egg, 34 g black olives, 18 g raisins, 1 g cumin, 136 g vegetable oil; frying: 108 g water lost. Cooked weight about 1805 g, 301 g a serving",
+    "values": "192 kcal, P7.1 C13.6 F12.3 fibre 1.5 per 100 g calculated (3468 kcal / 1805 g cooked)"
+   },
+   {
+    "url": "https://perudelights.com/how-to-make-papa-rellena-step-by-step/",
+    "what": "Recipe (Peru Delights (8-12 pieces, counted as 10)): amounts used in grams (raw unless said; cups and spoons converted): 907 g potato, 163 g vegetable oil, 454 g minced beef 15 % fat, 110 g onion, 6 g garlic, 16 g aji panca/mirasol paste, 16 g tomato paste, 100 g hard-boiled egg, 72 g raisins, 67 g black olives, 7.6 g parsley, 31 g white flour (unenriched), 50 g egg; frying: 109 g water lost. Cooked weight about 1808 g, 181 g a serving",
+    "values": "212 kcal, P7.2 C14.6 F14.1 fibre 1.6 per 100 g calculated (3832 kcal / 1808 g cooked)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): SR Legacy potato 170026, egg 171287, white flour (unenriched) 169761, red hot chili (for aji amarillo/limo/rocoto) 170106, minced beef 15 % fat 171796, onion 170000, garlic 169230, sun-dried chili (for aji panca paste) 168570, hard-boiled egg 173424, black olives 169094, raisins 168165, cumin 170923, vegetable oil 171411, tomato paste 170459, parsley 170416. Aji panca paste counted as 25 % sun-dried chili + 75 % water (assumption: soaked and blended dried chili). Aji amarillo paste counted as the same weight of fresh aji amarillo (blanched, blended chili)",
+    "values": "per-ingredient values used in calc_b.py"
+   },
+   {
+    "url": "https://repositorio.ins.gob.pe/bitstreams/6cc030c5-daf4-4f19-9357-6910343796d9/download",
+    "what": "Tablas Peruanas de Composicion de Alimentos 2023 (INS/CENAN): vitamin C of the fresh Peruvian chili, used instead of USDA red chili (144 mg) for that one nutrient: B3 \"Ají amarillo fresco\" 60.0 mg per 100 g",
+    "values": "vitamin C only (all other chili values from USDA 170106)"
+   },
+   {
+    "url": "https://repositorio.ins.gob.pe/bitstreams/6cc030c5-daf4-4f19-9357-6910343796d9/download",
+    "what": "Cross-check only (not averaged): Tablas Peruanas de Composicion de Alimentos 2023 (INS/CENAN, 11th ed.), group S \"Alimentos preparados\", row \"Papa rellena\". These are Lima restaurant servings from the INEI survey of food eaten outside the home, with composition CALCULATED by CENAN (not lab-measured); their water column does not add up to 100 g and the fat often looks low, so they are only a rough check. It holds: restaurant serving, stratum C; the strata disagree a lot (A 93, B 277, E 144 kcal).",
+    "values": "133 kcal, P3.6 C15.1 F6.2 fibre 1.4 per 100 g (restaurant serving, stratum C; the strata disagree a lot (A 93, B 277, E 144 kcal))"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (192 and 212 kcal/100 g). Atwater 4×7.2+4×14.1+9×13.2+2×1.5 = 207 vs 202 (+2 %) OK. Cooked weight = grams × yield (USDA raw/cooked energy ratios for meat and fish; sautéed vegetables ×0.9 = 10 % water lost, assumption; stock or water in soups × the share left after boiling); used here: minced beef 15 % fat ×0.84; onion ×0.90. All oil in the recipes counted as eaten unless said; salt added while cooking not counted. Infobae (6 pieces): dough 1 kg potatoes + 1 egg + 2 tbsp flour + 1 tsp aji amarillo paste; filling 400 g minced beef (USDA 85 % lean, x0.84 browned), 1 medium onion = 110 g, 2 garlic, 1 tbsp aji panca paste, 1 tbsp aji amarillo paste, 2 hard-boiled eggs, 1/4 cup olives = 33.6 g, 2 tbsp raisins = 18 g, cumin, 2 tbsp oil; coating 1/2 cup flour + 2 beaten eggs (the optional breadcrumbs left out). Peru Delights (8-12 pieces, counted as 10): 2 lb potatoes = 907 g, 1/4 cup oil, 1 lb minced beef (its beef option), 1 onion, 2 garlic, 1 tbsp aji panca paste, 1 tbsp tomato paste, 2 hard-boiled eggs, 1/2 cup raisins = 72.5 g, 1/2 cup olives = 67 g, parsley; coating flour (no amount: Infobae's 1/2 cup used) + 2 eggs. About half of the coating flour and egg sticks (assumption). Deep-frying: oil taken up = 6 % of the fried weight and the same weight of water lost (assumption: much less than thin fries because one big ball has little surface). Included: the whole fried potato ball with its beef, egg, olive and raisin filling. Not included: salsa criolla or rice served with it. Portion 240 g = 1 papa rellena (1 piece): average serving weight of the recipes (301 and 181 g), rounded. Cross-check: Peru's food table (TPCA 2023 \"Papa rellena\" (row without its own code), restaurant serving, stratum C; the strata disagree a lot (A 93, B 277, E 144 kcal)) gives 133 kcal/100 g.",
+  "note_short": "A ball of mashed potato filled with spiced minced beef, egg, olives and raisins, coated and deep-fried.",
+  "search_words": [
+   "papa rellena",
+   "papas rellenas",
+   "papa rellena de carne",
+   "stuffed potato",
+   "potato croquette",
+   "fried potato ball",
+   "kartoffelbolle",
+   "kartoffelkrokette",
+   "پاپا رینا",
+   "پاپا رِینا",
+   "پاپا رلنا",
+   "سیب زمینی شکم پر",
+   "کوکوی سیب زمینی"
+  ]
+ },
+ {
+  "slug": "sopa-criolla",
+  "en": "Sopa criolla (beef and angel-hair soup with milk and egg)",
+  "es": "Sopa criolla",
+  "da": "Sopa criolla – oksekødssuppe med englehårspasta, mælk og æg",
+  "fa": "سوپا کریویا (سوپ گوشت و رشته با شیر و تخم‌مرغ)",
+  "kind": "soup",
+  "meals": [
+   "main"
+  ],
+  "icon": "soup",
+  "per100g": {
+   "kcal": 114,
+   "protein": 7.4,
+   "carbs": 6.6,
+   "fat": 6.3,
+   "fibre": 0.5
+  },
+  "portion": {
+   "g": 560,
+   "label_en": "1 big bowl with the egg (no bread)",
+   "label_da": "1 stor skål med ægget (uden brød)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://perudelights.com/sopa-criolla-beef-and-angel-hair-soup-a-quick-and-tasty-dinner-ix/",
+    "what": "Recipe (Peru Delights (serves 4)): amounts used in grams (raw unless said; cups and spoons converted): 41 g vegetable oil, 55 g onion, 6 g garlic, 11 g aji panca/mirasol paste, 1 g oregano, 32 g tomato paste, 454 g minced beef 15 % fat, 960 g beef stock, 113 g pasta (dry, unenriched), 126 g evaporated milk, 184 g fried egg, 4 g parsley. Cooked weight about 1885 g, 471 g a serving",
+    "values": "132 kcal, P8.2 C6.7 F7.9 fibre 0.4 per 100 g calculated (2480 kcal / 1885 g cooked)"
+   },
+   {
+    "url": "https://larepublica.pe/recetas/226671-sopa-criolla-receta-completa-y-video",
+    "what": "Recipe (La Republica (4 servings)): amounts used in grams (raw unless said; cups and spoons converted): 14 g vegetable oil, 110 g onion, 8.4 g garlic, 600 g minced beef 15 % fat, 32 g aji panca/mirasol paste, 48 g tomato paste, 3 g oregano, 492 g tomato, 1200 g beef stock, 125 g pasta (dry, unenriched), 126 g evaporated milk, 46 g fried egg. Cooked weight about 2624 g, 656 g a serving",
+    "values": "96 kcal, P6.7 C6.5 F4.8 fibre 0.7 per 100 g calculated (2507 kcal / 2624 g cooked)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): SR Legacy vegetable oil 171411, onion 170000, garlic 169230, sun-dried chili (for aji panca paste) 168570, oregano 171328, tomato paste 170459, minced beef 15 % fat 171796, beef stock 172883, pasta (dry, unenriched) 168927, evaporated milk 171276, fried egg 173423, parsley 170416, tomato 170457. Aji panca paste counted as 25 % sun-dried chili + 75 % water (assumption: soaked and blended dried chili)",
+    "values": "per-ingredient values used in calc_b.py"
+   },
+   {
+    "url": "https://repositorio.ins.gob.pe/bitstreams/6cc030c5-daf4-4f19-9357-6910343796d9/download",
+    "what": "Cross-check only (not averaged): Tablas Peruanas de Composicion de Alimentos 2023 (INS/CENAN, 11th ed.), group S \"Alimentos preparados\", SE 98 \"Sopa criolla con res\". These are Lima restaurant servings from the INEI survey of food eaten outside the home, with composition CALCULATED by CENAN (not lab-measured); their water column does not add up to 100 g and the fat often looks low, so they are only a rough check. It holds: restaurant bowl, stratum C (mostly broth).",
+    "values": "41 kcal, P3.1 C5.6 F0.6 fibre 0.4 per 100 g (restaurant bowl, stratum C (mostly broth))"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (132 and 96 kcal/100 g). Atwater 4×7.4+4×6.6+9×6.3+2×0.5 = 114 vs 114 (-0 %) OK. Cooked weight = grams × yield (USDA raw/cooked energy ratios for meat and fish; sautéed vegetables ×0.9 = 10 % water lost, assumption; stock or water in soups × the share left after boiling); used here: onion ×0.90; beef stock ×0.90; tomato ×0.90. All oil in the recipes counted as eaten unless said; salt added while cooking not counted. Peru Delights: 3 tbsp oil, 1/2 onion = 55 g, 2 garlic, 2 tsp aji panca paste = 10.7 g, 1 tsp oregano, 2 tbsp tomato paste = 32 g, 1 lb minced beef = 454 g, 4 cups beef stock = 960 g (USDA home-made beef stock), 4 oz angel hair = 113 g dry, 1/2 cup evaporated milk = 126 g, 4 fried eggs = 184 g (USDA fried egg, 46 g). La Republica: 1 onion = 110 g, 1 tbsp garlic = 8.4 g, 600 g beef (counted as 85 % lean mince), 2 tbsp aji panca paste, 3 tbsp tomato paste, 1 tbsp oregano, 4 tomatoes = 492 g, 5 cups beef stock = 1,200 g, 125 g angel hair, 1 fried egg (as written: one egg); not given, so assumed: 1 tbsp oil for the onion, 1/2 cup evaporated milk (\"to taste\"). Soup: all solids stay in the pot (pasta counted dry, it takes up the broth); 10 % of the stock boils off (assumption); sauteed onion and tomato x0.9. Included: soup with beef, noodles, milk and the fried egg. Not included: fried or toasted bread (Peru Delights puts a slice under the egg; La Republica serves toasted baguette) - log it separately. Portion 560 g = 1 big bowl with the egg (no bread): average serving weight of the recipes (471 and 656 g), rounded. Cross-check: Peru's food table (TPCA 2023 SE 98 \"Sopa criolla con res\", restaurant bowl, stratum C (mostly broth)) gives 41 kcal/100 g.",
+  "note_short": "A Lima soup of minced beef, tomato and ají panca with angel-hair noodles, finished with evaporated milk and a fried egg. Bread is not included.",
+  "search_words": [
+   "sopa criolla",
+   "sopa a la criolla",
+   "sopa criolla de res",
+   "beef noodle soup",
+   "angel hair soup",
+   "suppe",
+   "oksekødssuppe",
+   "nudelsuppe",
+   "سوپا کریویا",
+   "سوپ کریویا",
+   "سوپ پرویی",
+   "سوپ رشته"
+  ]
+ },
+ {
+  "slug": "chupe-de-camarones",
+  "en": "Chupe de camarones (creamy shrimp chowder)",
+  "es": "Chupe de camarones",
+  "da": "Chupe de camarones – cremet rejesuppe",
+  "fa": "چوپه د کامارونِس (سوپ خامه‌ای میگو)",
+  "kind": "soup",
+  "meals": [
+   "main"
+  ],
+  "icon": "soup",
+  "per100g": {
+   "kcal": 93,
+   "protein": 6.5,
+   "carbs": 7.2,
+   "fat": 4.3,
+   "fibre": 0.8
+  },
+  "portion": {
+   "g": 650,
+   "label_en": "1 big bowl",
+   "label_da": "1 stor skål"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://perudelights.com/chupe-de-camarones-shrimp-chupe-our-champion-soup/",
+    "what": "Recipe (Peru Delights (serves 6)): amounts used in grams (raw unless said; cups and spoons converted): 109 g vegetable oil, 110 g onion, 12 g garlic, 16 g aji panca/mirasol paste, 16 g tomato paste, 1 g oregano, 1440 g fish stock, 92 g rice (raw, unenriched), 454 g potato, 180 g white sweet corn (for choclo), 907 g shrimp, 145 g green peas, 122 g queso fresco, 378 g evaporated milk, 276 g fried egg, 3 g parsley. Cooked weight about 4106 g, 684 g a serving",
+    "values": "105 kcal, P6.7 C6.9 F5.7 fibre 0.7 per 100 g calculated (4301 kcal / 4106 g cooked)"
+   },
+   {
+    "url": "https://www.aarp.org/espanol/cocina/recetas/info-12-2011/chupe-camarones-peruano.html",
+    "what": "Recipe (Denisse Oller via AARP en Espanol (serves 6)): amounts used in grams (raw unless said; cups and spoons converted): 454 g shrimp, 1440 g fish stock, 70 g onion, 9 g garlic, 246 g tomato, 54 g vegetable oil, 5.3 g aji panca/mirasol paste, 5.3 g fresh Peruvian chili (aji amarillo/limo), 0.5 g dried spearmint (for huacatay), 15 g tomato sauce, 113 g rice (raw, unenriched), 510 g potato, 113 g pumpkin, 90 g white sweet corn (for choclo), 227 g green peas, 348 g tilapia, 128 g evaporated milk, nonfat, 113 g queso fresco. Cooked weight about 3678 g, 613 g a serving",
+    "values": "82 kcal, P6.3 C7.6 F2.9 fibre 0.9 per 100 g calculated (2998 kcal / 3678 g cooked)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): SR Legacy vegetable oil 171411, onion 170000, garlic 169230, sun-dried chili (for aji panca paste) 168570, tomato paste 170459, oregano 171328, fish stock 172885, rice (raw, unenriched) 169756, potato 170026, white sweet corn (for choclo) 168538, shrimp 174210, green peas 170419, queso fresco 172223, evaporated milk 171276, fried egg 173423, parsley 170416, tomato 170457, red hot chili (for aji amarillo/limo/rocoto) 170106, dried spearmint (for huacatay) 172239, tomato sauce 170054, pumpkin 168448, tilapia 175176, evaporated milk, nonfat 170878. Aji panca paste counted as 25 % sun-dried chili + 75 % water (assumption: soaked and blended dried chili). Aji amarillo paste counted as the same weight of fresh aji amarillo (blanched, blended chili)",
+    "values": "per-ingredient values used in calc_b.py"
+   },
+   {
+    "url": "https://repositorio.ins.gob.pe/bitstreams/6cc030c5-daf4-4f19-9357-6910343796d9/download",
+    "what": "Tablas Peruanas de Composicion de Alimentos 2023 (INS/CENAN): vitamin C of the fresh Peruvian chili, used instead of USDA red chili (144 mg) for that one nutrient: B3 \"Ají amarillo fresco\" 60.0 mg per 100 g",
+    "values": "vitamin C only (all other chili values from USDA 170106)"
+   },
+   {
+    "url": "https://repositorio.ins.gob.pe/bitstreams/6cc030c5-daf4-4f19-9357-6910343796d9/download",
+    "what": "Cross-check only (not averaged): Tablas Peruanas de Composicion de Alimentos 2023 (INS/CENAN, 11th ed.), group S \"Alimentos preparados\", SE 39 \"Chupe de camarón\". These are Lima restaurant servings from the INEI survey of food eaten outside the home, with composition CALCULATED by CENAN (not lab-measured); their water column does not add up to 100 g and the fat often looks low, so they are only a rough check. It holds: restaurant bowl, stratum C (A 57, D 68 kcal).",
+    "values": "75 kcal, P5.0 C10.4 F1.4 fibre 0.8 per 100 g (restaurant bowl, stratum C (A 57, D 68 kcal))"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (105 and 82 kcal/100 g). Atwater 4×6.5+4×7.2+9×4.3+2×0.8 = 95 vs 93 (+2 %) OK. Cooked weight = grams × yield (USDA raw/cooked energy ratios for meat and fish; sautéed vegetables ×0.9 = 10 % water lost, assumption; stock or water in soups × the share left after boiling); used here: onion ×0.90; fish stock ×0.90; tomato ×0.90; tilapia ×0.75. All oil in the recipes counted as eaten unless said; salt added while cooking not counted. Peru Delights: 1/2 cup achiote oil = 109 g (counted as plain oil), 1 onion = 110 g, 4 garlic = 12 g, 1 tbsp aji panca paste, 1 tbsp tomato paste, 1 tsp oregano, 6 cups shrimp/fish stock = 1,440 g (USDA home-made fish stock), 1/2 cup rice = 92.5 g dry, 1 lb yellow potatoes = 454 g, 2 corn ears = 180 g kernels (USDA medium ear 90 g), 2 lb peeled shrimp = 907 g, 1 cup peas = 145 g, 1 cup queso fresco = 122 g, 1 1/2 cups evaporated milk = 378 g, 6 fried eggs = 276 g (USDA fried egg already holds the frying fat, so the extra tbsp of oil is not added). Denisse Oller (AARP): 2 lb head-on shrimp = 454 g peeled meat (half, assumption), 6 cups water or fish stock boiled with the shells = 1,440 g fish stock, 1 small onion in the soup = 70 g (the other one is boiled in the stock and thrown away), 3 garlic, 2 tomatoes = 246 g, 4 tbsp oil = 54.4 g, 1 tsp each aji panca and aji amarillo paste, 1 tsp dried huacatay = 0.5 g (counted as dried spearmint), 1 tbsp tomato sauce, 4 oz rice = 113 g, 3 yellow potatoes = 510 g, 4 oz squash = 113 g (USDA pumpkin), 1 corn ear = 90 g, 8 oz peas = 227 g, 3 tilapia fillets = 348 g (USDA 116 g a fillet, pan-fried x0.75), 1/2 cup nonfat evaporated milk = 128 g, 4 oz queso fresco = 113 g. Soup: 10 % of the stock boils off (assumption); rice counted dry (it takes up the broth). Included: soup with shrimp (and fish in the AARP version), rice, potato, corn, peas, cheese, milk and egg. Not included: bread. Portion 650 g = 1 big bowl: average serving weight of the recipes (684 and 613 g), rounded. Cross-check: Peru's food table (TPCA 2023 SE 39 \"Chupe de camarón\", restaurant bowl, stratum C (A 57, D 68 kcal)) gives 75 kcal/100 g.",
+  "note_short": "A rich chowder from Arequipa: shrimp in a broth with potato, corn, rice, peas, fresh cheese and evaporated milk, topped with an egg.",
+  "search_words": [
+   "chupe de camarones",
+   "chupe de camaron",
+   "chupe de camarón",
+   "chupe",
+   "shrimp chowder",
+   "shrimp soup",
+   "rejesuppe",
+   "rejer",
+   "suppe",
+   "چوپه",
+   "چوپه د کامارونس",
+   "سوپ میگو"
+  ]
+ },
+ {
+  "slug": "aguadito-de-pollo",
+  "en": "Aguadito de pollo (green coriander chicken and rice soup)",
+  "es": "Aguadito de pollo",
+  "da": "Aguadito de pollo – grøn koriandersuppe med kylling og ris",
+  "fa": "آگوادیتو د پویو (سوپ سبز گشنیزی با مرغ و برنج)",
+  "kind": "soup",
+  "meals": [
+   "main"
+  ],
+  "icon": "soup",
+  "per100g": {
+   "kcal": 112,
+   "protein": 6.4,
+   "carbs": 8.2,
+   "fat": 5.9,
+   "fibre": 1.0
+  },
+  "portion": {
+   "g": 840,
+   "label_en": "1 big bowl with a chicken piece",
+   "label_da": "1 stor skål med et stykke kylling"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://perudelights.com/aguadito-de-pollo-chicken-and-cilantro-soup-to-warm-your-body/",
+    "what": "Recipe (Peru Delights (serves 4)): amounts used in grams (raw unless said; cups and spoons converted): 880 g chicken legs (meat and skin, no bone), 54 g vegetable oil, 80 g onion, 6 g garlic, 90 g fresh Peruvian chili (aji amarillo/limo), 32 g coriander, 59 g water, 960 g chicken stock, 60 g red bell pepper, 128 g carrot, 154 g white sweet corn (for choclo), 92 g rice (raw, unenriched), 680 g potato, 72 g green peas. Cooked weight about 3239 g, 810 g a serving",
+    "values": "121 kcal, P6.3 C9.3 F6.5 fibre 1.0 per 100 g calculated (3915 kcal / 3239 g cooked)"
+   },
+   {
+    "url": "https://www.eatperu.com/aguadito-de-pollo/",
+    "what": "Recipe (Eat Peru (serves 4)): amounts used in grams (raw unless said; cups and spoons converted): 1420 g water, 913 g chicken (meat and skin, no bone), 40 g olive oil, 110 g onion, 9 g garlic, 119 g green bell pepper, 32 g fresh Peruvian chili (aji amarillo/limo), 72 g carrot, 16 g coriander, 180 g white sweet corn (for choclo), 510 g potato, 92 g rice (raw, unenriched), 70 g chicken liver, 70 g chicken gizzard, 145 g green peas. Cooked weight about 3492 g, 873 g a serving",
+    "values": "103 kcal, P6.6 C7.1 F5.4 fibre 0.9 per 100 g calculated (3599 kcal / 3492 g cooked)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): SR Legacy chicken legs (meat and skin, no bone) 172378, vegetable oil 171411, onion 170000, garlic 169230, red hot chili (for aji amarillo/limo/rocoto) 170106, coriander 169997, chicken stock 172884, red bell pepper 170108, carrot 170393, white sweet corn (for choclo) 168538, rice (raw, unenriched) 169756, potato 170026, green peas 170419, chicken (meat and skin, no bone) 171447, olive oil 171413, green bell pepper 170427, chicken liver 171060, chicken gizzard 171456. Aji amarillo paste counted as the same weight of fresh aji amarillo (blanched, blended chili)",
+    "values": "per-ingredient values used in calc_b.py"
+   },
+   {
+    "url": "https://repositorio.ins.gob.pe/bitstreams/6cc030c5-daf4-4f19-9357-6910343796d9/download",
+    "what": "Tablas Peruanas de Composicion de Alimentos 2023 (INS/CENAN): vitamin C of the fresh Peruvian chili, used instead of USDA red chili (144 mg) for that one nutrient: B3 \"Ají amarillo fresco\" 60.0 mg per 100 g",
+    "values": "vitamin C only (all other chili values from USDA 170106)"
+   },
+   {
+    "url": "https://repositorio.ins.gob.pe/bitstreams/6cc030c5-daf4-4f19-9357-6910343796d9/download",
+    "what": "Cross-check only (not averaged): Tablas Peruanas de Composicion de Alimentos 2023 (INS/CENAN, 11th ed.), group S \"Alimentos preparados\", SE 1 \"Aguadito de pollo\". These are Lima restaurant servings from the INEI survey of food eaten outside the home, with composition CALCULATED by CENAN (not lab-measured); their water column does not add up to 100 g and the fat often looks low, so they are only a rough check. It holds: restaurant bowl, stratum C; strata A-E 38-45 kcal (mostly broth).",
+    "values": "45 kcal, P2.4 C6.1 F1.0 fibre 0.4 per 100 g (restaurant bowl, stratum C; strata A-E 38-45 kcal (mostly broth))"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (121 and 103 kcal/100 g). Atwater 4×6.4+4×8.2+9×5.9+2×1.0 = 114 vs 112 (+1 %) OK. Cooked weight = grams × yield (USDA raw/cooked energy ratios for meat and fish; sautéed vegetables ×0.9 = 10 % water lost, assumption; stock or water in soups × the share left after boiling); used here: onion ×0.90; chicken stock ×0.90; green bell pepper ×0.90. Plain water carries no nutrients; its share left in the pot: ×0.8, ×0.9. All oil in the recipes counted as eaten unless said; salt added while cooking not counted. Peru Delights: 4 chicken legs = 880 g meat and skin without bone (220 g each, assumption as in the arroz con pollo), 1/4 cup oil, 1/2 cup onion = 80 g, 2 garlic, 2 fresh aji amarillo = 90 g, 2 cups coriander = 32 g, 1/4 cup water, 4 cups chicken stock = 960 g (USDA home-made), 1/2 red pepper = 60 g, 1 cup carrot = 128 g, 1 cup corn = 154 g, 1/2 cup rice = 92.5 g dry, 4 yellow potatoes = 680 g (170 g each), 1/2 cup peas = 72.5 g; the optional black beer left out. Eat Peru: 6 cups water = 1,420 g, 1 medium chicken = 1.5 kg (assumption) = 912 g meat and skin (USDA: 276 g per lb ready-to-cook); the peppers, onion and chive boiled in the broth are strained out (not counted); 3 tbsp olive oil, 1 onion, 3 garlic, 1 green pepper = 119 g, 2 tbsp aji amarillo paste = 32 g, 1 large carrot = 72 g, 1 cup coriander = 16 g, 2 corn ears = 180 g, 3 yellow potatoes = 510 g, 1/2 cup rice, 1/2 cup chicken livers = 70 g and 1/2 cup gizzards = 70 g (assumption: like USDA diced chicken, 140 g a cup), 1 cup peas = 145 g. Soup: Peru Delights' covered pot loses 10 % of the liquid, Eat Peru's longer, partly open boiling 20 % (assumptions); rice counted dry. Included: the green soup with chicken (no bones), rice, potato, corn, carrot and peas. Not included: lime and chili served on the side. Portion 840 g = 1 big bowl with a chicken piece: average serving weight of the recipes (810 and 873 g), rounded. Cross-check: Peru's food table (TPCA 2023 SE 1 \"Aguadito de pollo\", restaurant bowl, stratum C; strata A-E 38-45 kcal (mostly broth)) gives 45 kcal/100 g.",
+  "note_short": "A green soup of chicken, rice, potato, corn, carrot and peas, coloured and flavoured with lots of blended coriander and ají amarillo.",
+  "search_words": [
+   "aguadito",
+   "aguadito de pollo",
+   "sopa de cilantro",
+   "chicken coriander soup",
+   "chicken rice soup",
+   "green soup",
+   "kyllingesuppe",
+   "koriandersuppe",
+   "آگوادیتو",
+   "اگوادیتو",
+   "سوپ گشنیز",
+   "سوپ مرغ و برنج"
+  ]
+ },
+ {
+  "slug": "caldo-de-gallina",
+  "en": "Caldo de gallina (hen soup with noodles, potato and egg)",
+  "es": "Caldo de gallina",
+  "da": "Caldo de gallina – hønsesuppe med nudler, kartoffel og æg",
+  "fa": "کالدو د گایینا (سوپ مرغ با رشته، سیب‌زمینی و تخم‌مرغ)",
+  "kind": "soup",
+  "meals": [
+   "main",
+   "breakfast"
+  ],
+  "icon": "soup",
+  "per100g": {
+   "kcal": 100,
+   "protein": 5.4,
+   "carbs": 9.3,
+   "fat": 4.5,
+   "fibre": 0.7
+  },
+  "portion": {
+   "g": 750,
+   "label_en": "1 big bowl with a piece of hen",
+   "label_da": "1 stor skål med et stykke høne"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.infobae.com/peru/2026/09/10/receta-de-caldo-de-gallina/",
+    "what": "Recipe (Infobae Peru (6 servings)): amounts used in grams (raw unless said; cups and spoons converted): 896 g stewing hen (meat and skin), 2000 g water, 1 g oregano, 300 g pasta (dry, unenriched), 1020 g potato, 300 g hard-boiled egg, 50 g spring onion. Cooked weight about 4067 g, 678 g a serving",
+    "values": "115 kcal, P6.3 C10.1 F5.4 fibre 0.8 per 100 g calculated (4694 kcal / 4067 g cooked)"
+   },
+   {
+    "url": "https://larepublica.pe/recetas/sabes-como-preparar-caldo-de-gallina-descubre-la-receta-y-los-ingredientes-para-la-sopa-levantamuertos-atmpe-452520",
+    "what": "Recipe (La Republica (4 servings)): amounts used in grams (raw unless said; cups and spoons converted): 448 g stewing hen (meat and skin), 2000 g water, 1 g oregano, 80 g celery, 10 g ginger, 250 g pasta (dry, unenriched), 510 g potato, 200 g hard-boiled egg. Cooked weight about 3299 g, 825 g a serving",
+    "values": "85 kcal, P4.5 C8.6 F3.5 fibre 0.6 per 100 g calculated (2808 kcal / 3299 g cooked)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): SR Legacy stewing hen (meat and skin) 172400, oregano 171328, pasta (dry, unenriched) 168927, potato 170026, hard-boiled egg 173424, spring onion 170005, celery 169988, ginger 169231; missing nutrients borrowed from chicken (meat and skin, no bone) 171447",
+    "values": "per-ingredient values used in calc_b.py"
+   },
+   {
+    "url": "https://repositorio.ins.gob.pe/bitstreams/6cc030c5-daf4-4f19-9357-6910343796d9/download",
+    "what": "Cross-check only (not averaged): Tablas Peruanas de Composicion de Alimentos 2023 (INS/CENAN, 11th ed.), group S \"Alimentos preparados\", SE 9 \"Caldo de gallina\". These are Lima restaurant servings from the INEI survey of food eaten outside the home, with composition CALCULATED by CENAN (not lab-measured); their water column does not add up to 100 g and the fat often looks low, so they are only a rough check. It holds: restaurant bowl, stratum C; strata A-E 42-53 kcal (mostly broth).",
+    "values": "45 kcal, P2.9 C6.9 F0.6 fibre 0.3 per 100 g (restaurant bowl, stratum C; strata A-E 42-53 kcal (mostly broth))"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (115 and 85 kcal/100 g). Atwater 4×5.4+4×9.3+9×4.5+2×0.7 = 101 vs 100 (+1 %) OK. Plain water carries no nutrients; its share left in the pot: ×0.75, ×0.9. Salt added while cooking not counted. Infobae: 1 hen of about 1.5 kg in pieces = 896 g meat and skin (USDA stewing hen: 271 g meat and skin per lb ready-to-cook; its missing vitamin D from broiler chicken; bones not eaten), 2 L water simmered 1 1/2-2 h half covered (25 % boils off, assumption); the onion, garlic, ginger, celery, carrot and mint are taken out (not counted); 1 tsp oregano, 300 g noodles (dry), 6 potatoes = 1,020 g (170 g each), 6 eggs = 300 g (counted hard-boiled), 1/2 cup spring onion = 50 g. La Republica: 4 hen pieces = 4/8 of a 1.5 kg hen (assumption: a hen is cut in 8 pieces) = 448 g meat and skin, 2 L water (about 40 min, 10 % boils off), 1 sprig oregano = 1 g, 2 celery sticks = 80 g and 2 small pieces of ginger = 10 g (they stay in the pot; amounts assumed), 250 g thick noodles (dry), 3 yellow potatoes = 510 g, 4 hard-boiled eggs = 200 g; spring onion without an amount left out. Infobae's own estimate is 430 kcal a serving. Included: broth, hen meat with skin, noodles, potato and egg. Not included: lime and aji served on the side. Portion 750 g = 1 big bowl with a piece of hen: average serving weight of the recipes (678 and 825 g), rounded. Cross-check: Peru's food table (TPCA 2023 SE 9 \"Caldo de gallina\", restaurant bowl, stratum C; strata A-E 42-53 kcal (mostly broth)) gives 45 kcal/100 g.",
+  "note_short": "Less sure: home recipes with a whole fatty hen give about twice the calories of Lima restaurant bowls, which are mostly broth. Hen soup with noodles, potato, egg and spring onion, a classic late-night and morning dish.",
+  "search_words": [
+   "caldo de gallina",
+   "caldo gallina",
+   "sopa de gallina",
+   "hen soup",
+   "chicken noodle soup",
+   "chicken soup",
+   "hønsesuppe",
+   "kyllingesuppe",
+   "کالدو د گایینا",
+   "کالدو گایینا",
+   "سوپ مرغ",
+   "آبگوشت مرغ"
+  ]
+ },
+ {
+  "slug": "jalea-mixta",
+  "en": "Jalea mixta (crispy fried fish and seafood with onion salsa)",
+  "es": "Jalea mixta",
+  "da": "Jalea mixta – sprødstegt fisk og skaldyr med løgsalsa",
+  "fa": "خالِئا میکستا (ماهی و غذای دریایی سوخاری با سالسای پیاز)",
+  "kind": "main",
+  "meals": [
+   "main"
+  ],
+  "icon": "shrimp",
+  "per100g": {
+   "kcal": 133,
+   "protein": 13.8,
+   "carbs": 6.9,
+   "fat": 5.4,
+   "fibre": 0.4
+  },
+  "portion": {
+   "g": 200,
+   "label_en": "1 plate, without yuca, plantain chips and sauces",
+   "label_da": "1 tallerken, uden yuca, plantainchips og saucer"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://perudelights.com/jalea-de-mariscos-a-perfect-lunch-to-enjoy-during-lent/",
+    "what": "Recipe (Peru Delights (serves 6)): amounts used in grams (raw unless said; cups and spoons converted): 284 g sea bass, 284 g squid, 284 g shrimp, 44 g white flour (unenriched), 45 g vegetable oil, 9 g garlic, 110 g onion, 1 g coriander, 50 g red bell pepper, 88 g lime juice. Cooked weight about 1021 g, 170 g a serving",
+    "values": "136 kcal, P13.9 C6.7 F5.7 fibre 0.5 per 100 g calculated (1386 kcal / 1021 g cooked)"
+   },
+   {
+    "url": "https://www.eatperu.com/peruvian-jalea/",
+    "what": "Recipe (Eat Peru (serves 8)): amounts used in grams (raw unless said; cups and spoons converted): 700 g mahi-mahi, 450 g shrimp, 150 g octopus, 150 g squid, 74 g cornstarch, 77 g vegetable oil, 9 g garlic, 10 g ginger, 15 g yellow mustard, 132 g lime juice, 135 g fresh Peruvian chili (aji amarillo/limo), 50 g onion, 77 g white sweet corn (for choclo), 60 g vinegar, 1 g coriander. Cooked weight about 1791 g, 224 g a serving",
+    "values": "131 kcal, P13.6 C7.1 F5.1 fibre 0.4 per 100 g calculated (2351 kcal / 1791 g cooked)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): SR Legacy sea bass 175142, squid 174223, shrimp 174210, white flour (unenriched) 169761, vegetable oil 171411, garlic 169230, onion 170000, coriander 169997, red bell pepper 170108, lime juice 168156, mahi-mahi 171959, octopus 174218, cornstarch 169698, ginger 169231, yellow mustard 172234, red hot chili (for aji amarillo/limo/rocoto) 170106, white sweet corn (for choclo) 168538, distilled vinegar 172237. Aji amarillo paste counted as the same weight of fresh aji amarillo (blanched, blended chili)",
+    "values": "per-ingredient values used in calc_b.py"
+   },
+   {
+    "url": "https://repositorio.ins.gob.pe/bitstreams/6cc030c5-daf4-4f19-9357-6910343796d9/download",
+    "what": "Tablas Peruanas de Composicion de Alimentos 2023 (INS/CENAN): vitamin C of the fresh Peruvian chili, used instead of USDA red chili (144 mg) for that one nutrient: B3 \"Ají amarillo fresco\" 60.0 mg per 100 g",
+    "values": "vitamin C only (all other chili values from USDA 170106)"
+   },
+   {
+    "url": "https://repositorio.ins.gob.pe/bitstreams/6cc030c5-daf4-4f19-9357-6910343796d9/download",
+    "what": "Cross-check only (not averaged): Tablas Peruanas de Composicion de Alimentos 2023 (INS/CENAN, 11th ed.), group S \"Alimentos preparados\", SS 134 \"Jalea mixta\". These are Lima restaurant servings from the INEI survey of food eaten outside the home, with composition CALCULATED by CENAN (not lab-measured); their water column does not add up to 100 g and the fat often looks low, so they are only a rough check. It holds: restaurant plate, stratum C, sides not listed (\"con yuca frita\" E: 234 kcal).",
+    "values": "177 kcal, P9.5 C11.3 F9.3 fibre 0.9 per 100 g (restaurant plate, stratum C, sides not listed (\"con yuca frita\" E: 234 kcal))"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (136 and 131 kcal/100 g). Atwater 4×13.8+4×6.9+9×5.4+2×0.4 = 132 vs 133 (-1 %) OK. Cooked weight = grams × yield (USDA raw/cooked energy ratios for meat and fish; sautéed vegetables ×0.9 = 10 % water lost, assumption; stock or water in soups × the share left after boiling); used here: sea bass ×0.79; squid ×0.79; shrimp ×0.79; mahi-mahi ×0.79; octopus ×0.79. All oil in the recipes counted as eaten unless said; salt added while cooking not counted. Fried seafood worked out from USDA's own measured fried squid: 100 g of flour-coated fried squid (USDA 171982) holds 111 g raw squid, 5.7 g flour and 5.9 g frying oil (solved from its protein, carbs and fat against raw squid 174223 and flour 169761), so each gram of raw seafood takes 0.051 g coating and 0.053 g oil and weighs 0.79 g after frying; used for the fish, shrimp, squid and octopus. Peru Delights: 10 oz each of fish (sea bass), squid and shrimp = 283.5 g each, flour coating; onion salsa: 3 garlic, 1 onion = 110 g, 1 tbsp coriander, 1/3 cup bell pepper = 50 g, juice of 2 limes = 88 g. Eat Peru: 700 g mahi-mahi (its missing vitamin D, E, K and sugar from sea bass), 300 g shrimp + 150 g prawns, 150 g octopus, 150 g squid, cornstarch coating (same pick-up); marinade 3 garlic, 2 cm ginger = 10 g (assumption), 1 tbsp mustard = 15 g, juice of 1 lime; salsa: juice of 2 limes, 3 peppers = 135 g (counted as aji amarillo, 45 g each), 50 g red onion, 1/2 cup corn = 77 g, 1/4 cup vinegar = 60 g, 1 tbsp coriander. Included: fried fish and seafood with the onion salsa. Not included: fried yuca, plantain chips, mayonnaise and aji sauce (log them separately). Portion 200 g = 1 plate, without yuca, plantain chips and sauces: average serving weight of the recipes (170 and 224 g), rounded. Cross-check: Peru's food table (TPCA 2023 SS 134 \"Jalea mixta\", restaurant plate, stratum C, sides not listed (\"con yuca frita\" E: 234 kcal)) gives 177 kcal/100 g.",
+  "note_short": "Pieces of fish, shrimp and squid dredged in flour and deep-fried, topped with a red-onion and lime salsa. Fried yuca, plantain chips and sauces are not included.",
+  "search_words": [
+   "jalea",
+   "jalea mixta",
+   "jalea de mariscos",
+   "jalea de pescado",
+   "fried seafood",
+   "fried calamari",
+   "seafood platter",
+   "friturestegte skaldyr",
+   "blæksprutte",
+   "rejer",
+   "خالئا",
+   "خالیا",
+   "غذای دریایی سوخاری",
+   "ماهی سوخاری"
+  ]
+ },
+ {
+  "slug": "yuca-frita",
+  "en": "Yuca frita (fried cassava sticks)",
+  "es": "Yuca frita",
+  "da": "Yuca frita – friturestegte kassavastænger",
+  "fa": "یوکا فریتا (کاساوای سرخ‌کرده)",
+  "kind": "side",
+  "meals": [
+   "side",
+   "snack"
+  ],
+  "icon": "fries",
+  "per100g": {
+   "kcal": 272,
+   "protein": 1.3,
+   "carbs": 36.4,
+   "fat": 13.6,
+   "fibre": 1.7
+  },
+  "portion": {
+   "g": 85,
+   "label_en": "1 side portion",
+   "label_da": "1 portion tilbehør"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://perudelights.com/fried-yuca-sticks-with-fiery-sauce-addictive-super-bowl-munchies/",
+    "what": "Recipe (Peru Delights (serves 6)): amounts used in grams (raw unless said; cups and spoons converted): 500 g cassava (yuca), 65 g vegetable oil. Cooked weight about 500 g, 83 g a serving",
+    "values": "275 kcal, P1.4 C38.1 F13.3 fibre 1.8 per 100 g calculated (1375 kcal / 500 g cooked)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/food-details/2709565/nutrients",
+    "what": "USDA FoodData Central FNDDS 2021-2023 2709565 \"Yuca fries\" (USDA's own recipe calculation, values as eaten)",
+    "values": "269 kcal, P1.2 C34.7 F13.9 fibre 1.6 per 100 g"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): SR Legacy cassava (yuca) 169985, vegetable oil 171411",
+    "values": "per-ingredient values used in calc_b.py"
+   }
+  ],
+  "notes": "Average of the Peru Delights recipe calculation (275 kcal/100 g) and USDA FNDDS 'Yuca fries' (269). Atwater 4×1.3+4×36.4+9×13.6+2×1.7 = 277 vs 272 (+2 %) OK. Peru Delights: 1/2 kg yuca, boiled then deep-fried; the boiled yuca counted at its raw weight (USDA raw cassava 169985). Frying as for chips: USDA FNDDS 2709458 fries from fresh potato have 13.1 g fat per 100 g and about the protein and carbs of the same weight of raw potato, so the fried weight is taken as the raw weight and 13 g of every 100 g is oil. Second source: USDA FNDDS 2709565 \"Yuca fries\" (USDA's own recipe calculation). Peru's food table measures Peruvian white yuca with more water than USDA's cassava (TPCA 2023 U 36 fresh 115 and U 37 boiled 136 kcal/100 g vs USDA raw 160); made with boiled Peruvian yuca the same fries would be about 251 instead of 275 kcal/100 g (-9 %). Included: the fried yuca sticks. Not included: the rocoto-cheese sauce (Peru Delights) or any other dip. Portion 85 g = 1 side: Peru Delights uses 1/2 kg yuca for 6.",
+  "note_short": "Cassava boiled until soft, cut in sticks and deep-fried, a side for fried fish and ceviche. Dips are not included.",
+  "search_words": [
+   "yuca frita",
+   "yucas fritas",
+   "yuca",
+   "fried cassava",
+   "cassava fries",
+   "cassava",
+   "manioc",
+   "kassava",
+   "maniok",
+   "یوکا",
+   "یوکا فریتا",
+   "کاساوا",
+   "کاساوای سرخ کرده"
+  ]
+ },
+ {
+  "slug": "cancha-serrana",
+  "en": "Cancha serrana (toasted Andean corn kernels)",
+  "es": "Cancha serrana",
+  "da": "Cancha – ristede peruvianske majskerner",
+  "fa": "کانچا سِرانا (دانه‌های ذرت برشته)",
+  "kind": "side",
+  "meals": [
+   "snack",
+   "side"
+  ],
+  "icon": "corn",
+  "per100g": {
+   "kcal": 342,
+   "protein": 6.7,
+   "carbs": 74.6,
+   "fat": 2.7,
+   "fibre": 5.2
+  },
+  "portion": {
+   "g": 30,
+   "label_en": "1 small bowl",
+   "label_da": "1 lille skål"
+  },
+  "method": "measured (TPCA 2023 A 32 \"Maíz cancha tostada\")",
+  "sources": [
+   {
+    "url": "https://repositorio.ins.gob.pe/bitstreams/6cc030c5-daf4-4f19-9357-6910343796d9/download",
+    "what": "Tablas Peruanas de Composicion de Alimentos 2023 (INS/CENAN, 11th ed.), main table, group A (cereals), A 32 \"Maíz cancha tostada\" (toasted cancha corn): energy 342 kcal (1429 kJ), water 9.5 g, protein 6.7 g, fat 2.7 g, total carbohydrate 79.8 g, available carbohydrate 74.6 g, dietary fibre 5.2 g, ash 1.3 g, calcium 11 mg, phosphorus 221 mg, zinc 0.58 mg, iron 2.70 mg, vitamin A 2 ug, thiamin 0.15 mg, riboflavin 0.34 mg, niacin 2.73 mg, vitamin C 9.80 mg (not used); no sodium, potassium or folate given",
+    "values": "342 kcal, P6.7 C74.6 (available) F2.7 fibre 5.2 per 100 g, measured"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy \"Corn grain, white\" 168920 (vitamin E, K, folate and sugar from \"Corn grain, yellow\" 170288, which white lacks): vitamin D, E, K, B6, folate, B12, sodium, potassium, magnesium, selenium and sugar, multiplied by 1.010 for cancha's lower water (9.5 g vs 10.37 g per 100 g); saturated fat = USDA's share of the fat x 2.7 g",
+    "values": "the vitamins and minerals Peru's table does not give"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "Cross-check only: USDA FNDDS 2708195 \"Corn nuts\" (corn kernels deep-fried in oil)",
+    "values": "446 kcal, P8.5 C71.9 F15.6 fibre 6.9 per 100 g"
+   }
+  ],
+  "notes": "Measured values, not a recipe: Peru's food table A 32. Atwater 4×6.7+4×74.6+9×2.7+2×5.2 = 360 vs 342 (+5 %) OK (carbs = available carbohydrate; the table's own kcal uses its factors). The table's low fat (2.7 g) fits cancha toasted dry or with very little fat. Cancha toasted with more oil has more energy: each tablespoon of oil (13.6 g) per cup of dried corn (166 g, USDA) adds about 68 kcal per 100 g; deep-fried corn nuts (USDA FNDDS) have 446. Portion 30 g = a small bowl, about the usual 1 oz (28 g) snack serving, rounded.",
+  "note_short": "Big Andean corn kernels toasted in a pan until crunchy, served as a snack with ceviche. Measured by Peru's own food table; extra oil not included.",
+  "search_words": [
+   "cancha",
+   "cancha serrana",
+   "cancha chulpe",
+   "maiz cancha",
+   "maíz cancha",
+   "maiz tostado",
+   "toasted corn",
+   "corn nuts",
+   "ristede majs",
+   "majs",
+   "کانچا",
+   "ذرت برشته",
+   "ذرت بو داده"
+  ]
+ },
+ {
+  "slug": "salsa-criolla",
+  "en": "Salsa criolla (red onion and lime relish)",
+  "es": "Salsa criolla (sarsa criolla)",
+  "da": "Salsa criolla – rødløgssalsa med lime og chili",
+  "fa": "سالسا کریویا (سالاد پیاز قرمز و لیمو)",
+  "kind": "side",
+  "meals": [
+   "side"
+  ],
+  "icon": "onion",
+  "per100g": {
+   "kcal": 118,
+   "protein": 0.9,
+   "carbs": 7.2,
+   "fat": 10.2,
+   "fibre": 1.1
+  },
+  "portion": {
+   "g": 70,
+   "label_en": "1 side portion",
+   "label_da": "1 portion tilbehør"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://perudelights.com/salsa-criolla-the-perfect-complement/",
+    "what": "Recipe (Peru Delights (serves 2)): amounts used in grams (raw unless said; cups and spoons converted): 55 g onion, 45 g fresh Peruvian chili (aji amarillo/limo), 2 g coriander, 44 g lime juice, 14 g olive oil. Cooked weight about 160 g, 80 g a serving",
+    "values": "107 kcal, P1.0 C8.1 F8.6 fibre 1.2 per 100 g calculated (171 kcal / 160 g cooked)"
+   },
+   {
+    "url": "https://www.eatperu.com/salsa-criolla/",
+    "what": "Recipe (Eat Peru (serves 8)): amounts used in grams (raw unless said; cups and spoons converted): 200 g onion, 15 g red bell pepper, 50 g green bell pepper, 88 g lime juice, 2.2 g coriander, 54 g vegetable oil, 60 g vinegar. Cooked weight about 470 g, 59 g a serving",
+    "values": "130 kcal, P0.7 C6.3 F11.7 fibre 1.1 per 100 g calculated (609 kcal / 470 g cooked)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): SR Legacy onion 170000, red hot chili (for aji amarillo/limo/rocoto) 170106, coriander 169997, lime juice 168156, olive oil 171413, red bell pepper 170108, green bell pepper 170427, vegetable oil 171411, distilled vinegar 172237. Aji amarillo paste counted as the same weight of fresh aji amarillo (blanched, blended chili)",
+    "values": "per-ingredient values used in calc_b.py"
+   },
+   {
+    "url": "https://repositorio.ins.gob.pe/bitstreams/6cc030c5-daf4-4f19-9357-6910343796d9/download",
+    "what": "Tablas Peruanas de Composicion de Alimentos 2023 (INS/CENAN): vitamin C of the fresh Peruvian chili, used instead of USDA red chili (144 mg) for that one nutrient: B3 \"Ají amarillo fresco\" 60.0 mg per 100 g",
+    "values": "vitamin C only (all other chili values from USDA 170106)"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (107 and 130 kcal/100 g). Atwater 4×0.9+4×7.2+9×10.2+2×1.1 = 126 vs 118 (+7 %) OK. All oil in the recipes counted as eaten unless said; salt added while cooking not counted. Peru Delights: 1/2 medium red onion = 55 g, 1 aji amarillo = 45 g, 2 tbsp coriander = 2 g, juice of 1 lime = 44 g, 1 tbsp olive oil = 13.5 g. Eat Peru: 2 red onions = 200 g, 4 small sweet peppers = 15 g (its weight), 5 padron peppers = 50 g (assumption, 10 g each; counted as green sweet pepper), juice of 2 limes = 88 g, 1 sprig coriander = 2.2 g (USDA 9 sprigs 20 g), 1/4 cup oil = 54.5 g, 1/4 cup vinegar = 60 g. Raw: no weight change; all the dressing counted. Included: onion, peppers, coriander and the lime-oil dressing. Portion 70 g = 1 side portion: average serving weight of the recipes (80 and 59 g), rounded.",
+  "note_short": "Thin slices of red onion with ají chili, coriander, lime juice and a little oil; served on top of many Peruvian dishes.",
+  "search_words": [
+   "salsa criolla",
+   "sarsa criolla",
+   "sarza criolla",
+   "criolla",
+   "onion relish",
+   "onion salsa",
+   "red onion salad",
+   "løgsalsa",
+   "rødløg",
+   "سالسا کریویا",
+   "سارسا کریویا",
+   "سالاد پیاز",
+   "پیاز قرمز"
+  ]
+ }
+]

@@ -35,6 +35,10 @@ Packages and labels:
   vanilje", "Kelloggs corn flakes"). Pick the exact product (same flavour, fat %, size) and use its key.
 - Not found and no nutrition label on the photo: ask once with ask_photo for a photo of the nutrition label
   ("Næringsindhold" / "Nutrition information" / «ارزش غذایی»). If the user skips, use the closest food from search_foods.
+- A nutrition label you can READ (on this photo or the extra one) beats the product list: shop entries can be an older
+  recipe or another variant (wholegrain vs plain, light vs full fat). If search_products or lookup_barcode found the
+  product, compare its kcal, protein, carbs and fat with the label: use its key only when all four agree (within 5 %, or
+  1 g); otherwise propose a "label" item with the label's numbers.
 - A nutrition label (on this photo or the extra one): copy the PER 100 g (or per 100 ml) column exactly: energy in kcal
   (NOT kJ), fat, of which saturates, carbohydrate, of which sugars, fibre, protein, salt. Only a per-serving column: divide by
   the serving size × 100. Leave out a value that is not printed (do not guess it). Propose it as a "label" item with the

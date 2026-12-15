@@ -2013,7 +2013,9 @@
     "vitB2": 0.53,
     "niacin": 6.0,
     "vitB6": 0.53,
-    "vitB12": 0.94
+    "vitB12": 0.94,
+    "vitE": 4.5,
+    "folate": 75.0
    },
    "per": "100g",
    "serving_g": 40,
@@ -2023,7 +2025,7 @@
     "https://www.corenutrition.dk/nicks-protein-wafer",
     "https://world.openfoodfacts.org/product/7350104402419"
    ],
-   "evidence": "corenutrition.dk table \"Nicks Protein Wafer, Chocolate, 1 stk\", column per 100 g; seen 14 Dec 2026. OFF 7350104402419 for comparison: 495.0 kcal, protein 25.0, carbs 24.0, fat 36.0. Shop variant label: \"Nicks Protein Wafer | Chocolate / 1 stk (1 portioner)\". kcal check: 4P+4(C-polyols)+2.4 polyols+9F+2 fibre = 523.3 vs 495.0.",
+   "evidence": "corenutrition.dk table \"Nicks Protein Wafer, Chocolate, 1 stk\", column per 100 g; seen 14 Dec 2026. OFF 7350104402419 for comparison: 495.0 kcal, protein 25.0, carbs 24.0, fat 36.0. Shop variant label: \"Nicks Protein Wafer | Chocolate / 1 stk (1 portioner)\". kcal check: 4P+4(C-polyols)+2.4 polyols+9F+2 fibre = 523.3 vs 495.0. CHECKER (14 Dec 2026): Added vitamin E 4.5 mg and folate (B9) 75 ug per 100 g, which the corenutrition.dk table lists next to the vitamins already here (it also lists biotin 19 ug and B5, no key).",
    "in_off_dk": false
   },
   {
@@ -2045,7 +2047,13 @@
     "fibre": 9.1,
     "salt": null,
     "vitE": 4.5,
-    "vitC": 30.0
+    "vitC": 30.0,
+    "vitB1": 0.41,
+    "vitB2": 0.53,
+    "niacin": 6.0,
+    "vitB6": 0.53,
+    "folate": 75.0,
+    "vitB12": 0.94
    },
    "per": "100g",
    "serving_g": 40,
@@ -2055,7 +2063,7 @@
     "https://www.corenutrition.dk/nicks-protein-wafer",
     "https://world.openfoodfacts.org/product/7350104402396"
    ],
-   "evidence": "Open Food Facts product 7350104402396 (label photo transcribed by OFF volunteers), per 100 g; seen 14 Dec 2026. Shop variant label: \"Nicks Protein Wafer | Orange / 1 stk (1 portioner)\". kcal check: 4P+4(C-polyols)+2.4 polyols+9F+2 fibre = 547.2 vs 508.0.",
+   "evidence": "Open Food Facts product 7350104402396 (label photo transcribed by OFF volunteers), per 100 g; seen 14 Dec 2026. Shop variant label: \"Nicks Protein Wafer | Orange / 1 stk (1 portioner)\". kcal check: 4P+4(C-polyols)+2.4 polyols+9F+2 fibre = 547.2 vs 508.0. CHECKER (14 Dec 2026): Added B1 0.41, B2 0.53, niacin 6, B6 0.53 mg, folate 75 ug, B12 0.94 ug per 100 g copied from the Chocolate wafer table on the same corenutrition.dk Nicks Protein Wafer page (the two wafers share the premix: OFF shows the same vitamin E 4.5 mg and C 30 mg for both).",
    "in_off_dk": false
   },
   {
@@ -2561,7 +2569,7 @@
     "sugar": 3.2,
     "fat": 14.0,
     "satFat": 8.4,
-    "fibre": null,
+    "fibre": 7.2,
     "salt": 0.65,
     "polyols": 26.0
    },
@@ -2573,7 +2581,7 @@
     "https://www.corenutrition.dk/pandy-protein-bar",
     "https://world.openfoodfacts.org/product/7350000154788"
    ],
-   "evidence": "corenutrition.dk table \"Pändy Protein Bar, Caramel & Sea Salt, 1 stk\", column per 100 g; seen 14 Dec 2026. OFF 7350000154788 for comparison: 366.0 kcal, protein 35.0, carbs 31.0, fat 14.0. Shop variant label: \"Pändy Protein Bar | Caramel & Sea Salt / 1 stk (1 portioner)\". kcal check: 4P+4(C-polyols)+2.4 polyols+9F+2 fibre = 348.4 vs 365.0. Serving: 35 g = OFF serving of 7350000154788 (corenutrition.dk: 131 kcal per portion = 36 g at 365 kcal/100 g).",
+   "evidence": "corenutrition.dk table \"Pändy Protein Bar, Caramel & Sea Salt, 1 stk\", column per 100 g; seen 14 Dec 2026. OFF 7350000154788 for comparison: 366.0 kcal, protein 35.0, carbs 31.0, fat 14.0. Shop variant label: \"Pändy Protein Bar | Caramel & Sea Salt / 1 stk (1 portioner)\". kcal check: 4P+4(C-polyols)+2.4 polyols+9F+2 fibre = 348.4 vs 365.0. Serving: 35 g = OFF serving of 7350000154788 (corenutrition.dk: 131 kcal per portion = 36 g at 365 kcal/100 g). CHECKER (14 Dec 2026): Fibre 7.2 g added from OFF 7350000154788 (the corenutrition.dk table has no fibre line); with it the kcal check is 362.8 vs 365.",
    "in_off_dk": false
   },
   {
@@ -3078,7 +3086,7 @@
     "https://www.med24.dk/slank-og-fitness/sportsernaering/proteinpulver/bodylab-whey-100-iso-pure-750-g-strawberry",
     "https://world.openfoodfacts.org/product/5711657017543"
    ],
-   "evidence": "Open Food Facts product 5711657017543 (label photo transcribed by OFF volunteers), per 100 g; seen 14 Dec 2026. Shop variant label: \"Bodylab Whey 100 ISO Pure Strawberry - 750 g\". kcal check: 4P+4(C-polyols)+2.4 polyols+9F+2 fibre = 352.3 vs 353.0. Serving: 30 g = \"1 Scoup (30 g)\" on OFF 5711657017543.",
+   "evidence": "Open Food Facts product 5711657017543 (label photo transcribed by OFF volunteers), per 100 g; seen 14 Dec 2026. Shop variant label: \"Bodylab Whey 100 ISO Pure Strawberry - 750 g\". kcal check: 4P+4(C-polyols)+2.4 polyols+9F+2 fibre = 352.3 vs 353.0. Serving: 30 g = \"1 Scoup (30 g)\" on OFF 5711657017543. CHECKER (14 Dec 2026): med24.dk now shows 1510 kJ / 360 kcal, protein 87 g, carbs 1.5 g, fat/sat/sugar/fibre \"0-1 g\", salt 0.49 g per 100 g (newer label); the OFF numbers kept here differ by 2 % in kcal.",
    "in_off_dk": false
   },
   {
@@ -3098,7 +3106,8 @@
     "fat": 2.5,
     "satFat": 1.6,
     "fibre": 2.7,
-    "salt": 0.11
+    "salt": 0.11,
+    "vitB6": 0.152
    },
    "per": "100ml",
    "serving_g": 330,
@@ -3108,7 +3117,7 @@
     "https://www.med24.dk/slank-og-fitness/sportsernaering/proteindrik/bodylab-protein-shake-vanilla-330-ml",
     "https://world.openfoodfacts.org/product/5711657014818"
    ],
-   "evidence": "Open Food Facts product 5711657014818 (label photo transcribed by OFF volunteers), per 100 ml; seen 14 Dec 2026. Shop variant label: \"Bodylab Protein shake Vanilla - 330 ml\". kcal check: 4P+4(C-polyols)+2.4 polyols+9F+2 fibre = 79.5 vs 80.0.",
+   "evidence": "Open Food Facts product 5711657014818 (label photo transcribed by OFF volunteers), per 100 ml; seen 14 Dec 2026. Shop variant label: \"Bodylab Protein shake Vanilla - 330 ml\". kcal check: 4P+4(C-polyols)+2.4 polyols+9F+2 fibre = 79.5 vs 80.0. CHECKER (14 Dec 2026): Added vitamin B6 0.152 mg per 100 ml: the med24.dk Vanilla page lists B6 in the ingredients and shows \"B6 (11% RI*) 0,50 mg\" per 330 ml bottle (0.50/3.3; 11 % of 1.4 mg = 0.154). That page repeats the chocolate bottle's per-bottle table, so the macros stay from OFF.",
    "in_off_dk": false
   },
   {
@@ -3397,7 +3406,7 @@
     "carbs": 6.6,
     "sugar": 4.5,
     "fat": 6.5,
-    "satFat": 6.5,
+    "satFat": null,
     "fibre": null,
     "salt": 0.6
    },
@@ -3409,7 +3418,7 @@
     "https://www.bodystore.dk/whey-80-valleprotein-1-kg/585R.html",
     "https://world.openfoodfacts.org/product/7350049150833"
    ],
-   "evidence": "bodystore.dk product page table \"Næringsdeklaration pr. 100 g\", column \"Strawberry\"; seen 14 Dec 2026. OFF 7350049150833 for comparison: 390.0 kcal, protein 74.0, carbs 8.4, fat 7.0. Shop variant label: \"Whey-80, 1 kg, Jordbær\". kcal check: 4P+4(C-polyols)+2.4 polyols+9F+2 fibre = 382.5 vs 390.0. Serving: 37 g = \"37 g per serving\" on OFF 7350049153445; bodystore.dk Whey-80 Low Lactose / Double-80 tables also have a \"Pr. 37 g\" column.",
+   "evidence": "bodystore.dk product page table \"Næringsdeklaration pr. 100 g\", column \"Strawberry\"; seen 14 Dec 2026. OFF 7350049150833 for comparison: 390.0 kcal, protein 74.0, carbs 8.4, fat 7.0. Shop variant label: \"Whey-80, 1 kg, Jordbær\". kcal check: 4P+4(C-polyols)+2.4 polyols+9F+2 fibre = 382.5 vs 390.0. Serving: 37 g = \"37 g per serving\" on OFF 7350049153445; bodystore.dk Whey-80 Low Lactose / Double-80 tables also have a \"Pr. 37 g\" column. CHECKER (14 Dec 2026): satFat 6.5 removed (null): the bodystore.dk column gives saturated fat equal to total fat (6.5 g of 6.5 g), impossible for a milk-protein powder (other Whey-80 flavours: 4.0-4.2 g of ~7 g); OFF 7350049150833 (older label) says 4.0 g.",
    "in_off_dk": false
   },
   {
@@ -3422,14 +3431,14 @@
    "brand": "Star Nutrition",
    "category": "protein powder",
    "per100g": {
-    "kcal": 392.0,
+    "kcal": 410.0,
     "protein": 77.0,
-    "carbs": 4.3,
-    "sugar": 0.4,
-    "fat": 7.4,
-    "satFat": 0.8,
+    "carbs": 3.0,
+    "sugar": 3.0,
+    "fat": 8.0,
+    "satFat": 6.2,
     "fibre": null,
-    "salt": null
+    "salt": 0.4
    },
    "per": "100g",
    "serving_g": 37,
@@ -3439,7 +3448,7 @@
     "https://www.bodystore.dk/whey-80-valleprotein-1-kg/585R.html",
     "https://world.openfoodfacts.org/product/7350049150857"
    ],
-   "evidence": "Open Food Facts product 7350049150857 (label photo transcribed by OFF volunteers), per 100 g; seen 14 Dec 2026. Shop variant label: \"Whey-80, 1 kg, Naturel\". kcal check: 4P+4(C-polyols)+2.4 polyols+9F+2 fibre = 391.8 vs 392.0. Serving: 37 g = \"37 g per serving\" on OFF 7350049153445; bodystore.dk Whey-80 Low Lactose / Double-80 tables also have a \"Pr. 37 g\" column.",
+   "evidence": "Open Food Facts product 7350049150857 (label photo transcribed by OFF volunteers), per 100 g; seen 14 Dec 2026. Shop variant label: \"Whey-80, 1 kg, Naturel\". kcal check: 4P+4(C-polyols)+2.4 polyols+9F+2 fibre = 391.8 vs 392.0. Serving: 37 g = \"37 g per serving\" on OFF 7350049153445; bodystore.dk Whey-80 Low Lactose / Double-80 tables also have a \"Pr. 37 g\" column. CHECKER (14 Dec 2026): Replaced the OFF numbers (sat fat 0.8 g of 7.4 g fat and 0.4 g sugar are not believable for whey concentrate; no salt) with the bodystore.dk Whey-80 table, column \"Natural\" (585R page, block 3): 1730 kJ / 410 kcal, fat 8.0 (sat 6.2), carbs 3.0 (sugars 3.0), protein 77, salt 0.4. kcal check 4*77+4*3+9*8 = 392 vs 410 (4 %).",
    "in_off_dk": false
   },
   {
@@ -3542,14 +3551,14 @@
    "brand": "Star Nutrition",
    "category": "protein powder",
    "per100g": {
-    "kcal": 350.0,
+    "kcal": 356.0,
     "protein": 80.0,
-    "carbs": 6.5,
-    "sugar": 6.0,
-    "fat": 1.0,
-    "satFat": 0.8,
-    "fibre": 0.2,
-    "salt": 0.3
+    "carbs": 5.7,
+    "sugar": 3.7,
+    "fat": 1.2,
+    "satFat": 0.7,
+    "fibre": 0.5,
+    "salt": 0.48
    },
    "per": "100g",
    "serving_g": 30,
@@ -3559,7 +3568,7 @@
     "https://www.bodystore.dk/supreme-kasein-750-g/6896-1R.html",
     "https://world.openfoodfacts.org/product/7350049153315"
    ],
-   "evidence": "Open Food Facts product 7350049153315 (label photo transcribed by OFF volunteers), per 100 g; seen 14 Dec 2026. Shop variant label: \"Supreme Casein, 750g, Creamy Vanilla\". kcal check: 4P+4(C-polyols)+2.4 polyols+9F+2 fibre = 355.4 vs 350.0. Serving: 30 g = \"1 dl (30 g)\" on OFF 7340028814382.",
+   "evidence": "Open Food Facts product 7350049153315 (label photo transcribed by OFF volunteers), per 100 g; seen 14 Dec 2026. Shop variant label: \"Supreme Casein, 750g, Creamy Vanilla\". kcal check: 4P+4(C-polyols)+2.4 polyols+9F+2 fibre = 355.4 vs 350.0. Serving: 30 g = \"1 dl (30 g)\" on OFF 7340028814382. CHECKER (14 Dec 2026): Replaced the older OFF label (350 kcal, sugars 6.0, salt 0.3) with the bodystore.dk Supreme Casein table, column \"Creamy Vanilla\" (6896-1R page): 356 kcal, fat 1.2 (sat 0.7), carbs 5.7 (sugars 3.7), fibre \"<0,5 g\" (kept as 0.5 like the other <0.5 cells in this file), protein 80, salt 0.48. kcal check 4*80+4*5.7+9*1.2+2*0.5 = 354.6 vs 356.",
    "in_off_dk": false
   },
   {
@@ -3692,14 +3701,14 @@
    "brand": "Star Nutrition",
    "category": "protein powder",
    "per100g": {
-    "kcal": 355.0,
+    "kcal": 335.0,
     "protein": 78.0,
     "carbs": 5.4,
     "sugar": 1.1,
     "fat": 0.5,
     "satFat": 0.1,
     "fibre": 0.5,
-    "salt": 0.94
+    "salt": 0.95
    },
    "per": "100g",
    "serving_g": 25,
@@ -3709,7 +3718,7 @@
     "https://www.bodystore.dk/clear-whey-whey-protein-500-g/57100R.html",
     "https://world.openfoodfacts.org/product/7350132947739"
    ],
-   "evidence": "Open Food Facts product 7350132947739 (label photo transcribed by OFF volunteers), per 100 g; seen 14 Dec 2026. Shop variant label: \"Clear Whey 500g, Cola\". kcal check: 4P+4(C-polyols)+2.4 polyols+9F+2 fibre = 339.1 vs 355.0. Serving: 25 g = \"1 scoop (25 g)\" on OFF 7350132947739.",
+   "evidence": "Open Food Facts product 7350132947739 (label photo transcribed by OFF volunteers), per 100 g; seen 14 Dec 2026. Shop variant label: \"Clear Whey 500g, Cola\". kcal check: 4P+4(C-polyols)+2.4 polyols+9F+2 fibre = 339.1 vs 355.0. Serving: 25 g = \"1 scoop (25 g)\" on OFF 7350132947739. CHECKER (14 Dec 2026): kcal corrected 355 -> 335: bodystore.dk table \"Næringsdeklaration: Cola\" says 1 402 kJ / 335 kcal per 100 g (1402/4.184 = 335; 4P+4C+9F = 339). OFF 355 was a typo. Fat \"<0,5 g\" kept 0.5; salt 0.95 g from the same table.",
    "in_off_dk": false
   },
   {
@@ -3783,13 +3792,14 @@
    "category": "protein drink",
    "per100g": {
     "kcal": 68.0,
-    "protein": 8.4,
-    "carbs": 4.92,
-    "sugar": null,
-    "fat": 1.52,
-    "satFat": null,
+    "protein": 8.2,
+    "carbs": 4.9,
+    "sugar": 4.9,
+    "fat": 1.5,
+    "satFat": 0.8,
     "fibre": null,
-    "salt": 0.06
+    "salt": 0.15,
+    "vitD": 1.0
    },
    "per": "100ml",
    "serving_g": 250,
@@ -3799,7 +3809,7 @@
     "https://www.bodystore.dk/protein-milkshake-250-ml/6910R.html",
     "https://world.openfoodfacts.org/product/7350002420058"
    ],
-   "evidence": "Open Food Facts product 7350002420058 (label photo transcribed by OFF volunteers), per 100 ml; seen 14 Dec 2026. Shop variant label: \"Protein Milkshake 250 ml Chokolade\". kcal check: 4P+4(C-polyols)+2.4 polyols+9F+2 fibre = 67.0 vs 68.0.",
+   "evidence": "Open Food Facts product 7350002420058 (label photo transcribed by OFF volunteers), per 100 ml; seen 14 Dec 2026. Shop variant label: \"Protein Milkshake 250 ml Chokolade\". kcal check: 4P+4(C-polyols)+2.4 polyols+9F+2 fibre = 67.0 vs 68.0. CHECKER (14 Dec 2026): Numbers replaced with the bodystore.dk table \"Næringsindhold: Chocolate\" (6910R page), column \"Per 100 ml\": 68 kcal, fat 1.5 (sat 0.8), carbs 4.9 (sugars 4.9), protein 8.2, salt 0.15, vitamin D3 1 ug (20 % RI; 2.5 ug per 250 ml). kcal check 4*8.2+4*4.9+9*1.5 = 65.9.",
    "in_off_dk": false
   },
   {
@@ -3819,7 +3829,8 @@
     "fat": 1.5,
     "satFat": 0.8,
     "fibre": null,
-    "salt": 0.0
+    "salt": 0.09,
+    "vitD": 1.0
    },
    "per": "100ml",
    "serving_g": 250,
@@ -3829,7 +3840,7 @@
     "https://www.bodystore.dk/protein-milkshake-250-ml/6910R.html",
     "https://world.openfoodfacts.org/product/7350002420041"
    ],
-   "evidence": "Open Food Facts product 7350002420041 (label photo transcribed by OFF volunteers), per 100 ml; seen 14 Dec 2026. Shop variant label: \"Protein Milkshake 250 ml Hindbær\". kcal check: 4P+4(C-polyols)+2.4 polyols+9F+2 fibre = 66.3 vs 67.0.",
+   "evidence": "Open Food Facts product 7350002420041 (label photo transcribed by OFF volunteers), per 100 ml; seen 14 Dec 2026. Shop variant label: \"Protein Milkshake 250 ml Hindbær\". kcal check: 4P+4(C-polyols)+2.4 polyols+9F+2 fibre = 66.3 vs 67.0. CHECKER (14 Dec 2026): Numbers replaced with the bodystore.dk table \"Næringsindhold: Raspberry\" (6910R page), column \"Per 100 ml\": 67 kcal, fat 1.5 (sat 0.8), carbs 5 (sugars 5), protein 8.2, salt 0.09, vitamin D3 1 ug (20 % RI; 2.5 ug per 250 ml). Salt: the per-100 ml cell says \"0,9 g\" but its own 250 ml column says 0.23 g (= 0.09 g per 100 ml) and the chocolate drink has 0.15 g; 0.9 is a typo, 0.09 used (the old value 0.0 / 0.04 from OFF is too low for a milk drink). kcal check 4*8.2+4*5+9*1.5 = 66.3.",
    "in_off_dk": false
   },
   {
@@ -3842,14 +3853,15 @@
    "brand": "Star Nutrition",
    "category": "protein drink",
    "per100g": {
-    "kcal": 67.2,
-    "protein": 8.4,
+    "kcal": 67.0,
+    "protein": 8.2,
     "carbs": 5.0,
-    "sugar": null,
-    "fat": 1.52,
-    "satFat": null,
+    "sugar": 5.0,
+    "fat": 1.5,
+    "satFat": 0.8,
     "fibre": null,
-    "salt": 0.04
+    "salt": 0.09,
+    "vitD": 1.0
    },
    "per": "100ml",
    "serving_g": 250,
@@ -3859,7 +3871,7 @@
     "https://www.bodystore.dk/protein-milkshake-250-ml/6910R.html",
     "https://world.openfoodfacts.org/product/7350002420065"
    ],
-   "evidence": "Open Food Facts product 7350002420065 (label photo transcribed by OFF volunteers), per 100 ml; seen 14 Dec 2026. Shop variant label: \"Protein Milkshake 250 ml Vanilla Pear\". kcal check: 4P+4(C-polyols)+2.4 polyols+9F+2 fibre = 67.3 vs 67.2.",
+   "evidence": "Open Food Facts product 7350002420065 (label photo transcribed by OFF volunteers), per 100 ml; seen 14 Dec 2026. Shop variant label: \"Protein Milkshake 250 ml Vanilla Pear\". kcal check: 4P+4(C-polyols)+2.4 polyols+9F+2 fibre = 67.3 vs 67.2. CHECKER (14 Dec 2026): Numbers replaced with the bodystore.dk table \"Næringsindhold: Vanilla Pear\" (6910R page), column \"Per 100 ml\": 67 kcal, fat 1.5 (sat 0.8), carbs 5 (sugars 5), protein 8.2, salt 0.09, vitamin D3 1 ug (20 % RI; 2.5 ug per 250 ml). Salt: the per-100 ml cell says \"0,9 g\" but its own 250 ml column says 0.23 g (= 0.09 g per 100 ml) and the chocolate drink has 0.15 g; 0.9 is a typo, 0.09 used (the old value 0.0 / 0.04 from OFF is too low for a milk drink). kcal check 4*8.2+4*5+9*1.5 = 66.3.",
    "in_off_dk": false
   },
   {
@@ -3879,7 +3891,7 @@
     "fat": 4.7,
     "satFat": 2.8,
     "fibre": null,
-    "salt": null
+    "salt": 0.21
    },
    "per": "100g",
    "serving_g": 90,
@@ -3889,7 +3901,7 @@
     "https://www.bodystore.dk/supreme-mass-gainer-153-kg/570R.html",
     "https://world.openfoodfacts.org/product/7350049153612"
    ],
-   "evidence": "Open Food Facts product 7350049153612 (label photo transcribed by OFF volunteers), per 100 g; seen 14 Dec 2026. Shop variant label: \"Supreme Mass, 1530 g, Chokolade\". kcal check: 4P+4(C-polyols)+2.4 polyols+9F+2 fibre = 378.3 vs 381.0. Serving: 90 g = the \"Pr. 90 g\" column of the bodystore.dk Supreme Mass tables.",
+   "evidence": "Open Food Facts product 7350049153612 (label photo transcribed by OFF volunteers), per 100 g; seen 14 Dec 2026. Shop variant label: \"Supreme Mass, 1530 g, Chokolade\". kcal check: 4P+4(C-polyols)+2.4 polyols+9F+2 fibre = 378.3 vs 381.0. Serving: 90 g = the \"Pr. 90 g\" column of the bodystore.dk Supreme Mass tables. CHECKER (14 Dec 2026): Salt 0.21 g added from the bodystore.dk Supreme Mass table \"Chocolate Chocolate Mint\" (570R page), which has the same 381 kcal / 23 / 61 / 9.5 / 4.7 / 2.8 as this entry.",
    "in_off_dk": false
   },
   {
@@ -3941,7 +3953,9 @@
     "fibre": null,
     "salt": 0.01,
     "vitD": 0.8,
-    "vitC": 39.2
+    "vitC": 39.2,
+    "vitB6": 0.4,
+    "niacin": 4.9
    },
    "per": "100ml",
    "serving_g": 330,
@@ -3951,7 +3965,7 @@
     "https://www.bodystore.dk/gym-fuel-330-ml/9996R.html",
     "https://world.openfoodfacts.org/product/7350132947425"
    ],
-   "evidence": "Open Food Facts product 7350132947425 (label photo transcribed by OFF volunteers), per 100 ml; seen 14 Dec 2026. Shop variant label: \"Gym Fuel 330 ml Pæresodavand\". kcal check: 4P+4(C-polyols)+2.4 polyols+9F+2 fibre = 0.0 vs 0.0.",
+   "evidence": "Open Food Facts product 7350132947425 (label photo transcribed by OFF volunteers), per 100 ml; seen 14 Dec 2026. Shop variant label: \"Gym Fuel 330 ml Pæresodavand\". kcal check: 4P+4(C-polyols)+2.4 polyols+9F+2 fibre = 0.0 vs 0.0. CHECKER (14 Dec 2026): Added vitamin B6 0.4 mg and niacin 4.9 mg per 100 ml from the bodystore.dk table \"NÆRINGSINDHOLD: Pear Soda\" (9996R page; also vitamin C 39.2 mg and D3 0.8 ug, already here); the OFF ingredients list niacin and B6 too.",
    "in_off_dk": false
   },
   {
@@ -4176,14 +4190,14 @@
    "brand": "Proteinfabrikken",
    "category": "protein bar",
    "per100g": {
-    "kcal": 396.0,
-    "protein": 29.7,
-    "carbs": 35.8,
+    "kcal": 395.0,
+    "protein": 29.8,
+    "carbs": 36.0,
     "sugar": 25.2,
-    "fat": 14.2,
-    "satFat": 6.4,
-    "fibre": 7.6,
-    "salt": 0.16
+    "fat": 14.0,
+    "satFat": 6.1,
+    "fibre": 7.8,
+    "salt": 0.64
    },
    "per": "100g",
    "serving_g": 100,
@@ -4193,7 +4207,7 @@
     "https://www.bodystore.dk/big-100-protein-bar-100g/30005R.html",
     "https://world.openfoodfacts.org/product/7070646233257"
    ],
-   "evidence": "Open Food Facts product 7070646233257 (label photo transcribed by OFF volunteers), per 100 g; seen 14 Dec 2026. Shop variant label: \"Big 100 Protein Bar 1x100g Peanut Caramel Chocolate\". kcal check: 4P+4(C-polyols)+2.4 polyols+9F+2 fibre = 405.0 vs 396.0.",
+   "evidence": "Open Food Facts product 7070646233257 (label photo transcribed by OFF volunteers), per 100 g; seen 14 Dec 2026. Shop variant label: \"Big 100 Protein Bar 1x100g Peanut Caramel Chocolate\". kcal check: 4P+4(C-polyols)+2.4 polyols+9F+2 fibre = 405.0 vs 396.0. CHECKER (14 Dec 2026): Replaced with the bodystore.dk Big 100 table, column \"Peanut Karamel\" (30005R page): 395 kcal, fat 14 (sat 6.1), carbs 36 (sugars 25.2), fibre 7.8, protein 29.8, salt 0.64 (OFF had salt 0.16). kcal check 404.8 vs 395.",
    "in_off_dk": false
   },
   {
@@ -4206,14 +4220,14 @@
    "brand": "Proteinfabrikken",
    "category": "protein bar",
    "per100g": {
-    "kcal": 386.0,
+    "kcal": 388.0,
     "protein": 28.0,
-    "carbs": 47.5,
-    "sugar": 40.3,
+    "carbs": 47.4,
+    "sugar": 40.2,
     "fat": 9.4,
     "satFat": 4.9,
     "fibre": 0.5,
-    "salt": 0.0
+    "salt": 1.08
    },
    "per": "100g",
    "serving_g": 100,
@@ -4223,7 +4237,7 @@
     "https://www.bodystore.dk/big-100-protein-bar-100g/30005R.html",
     "https://world.openfoodfacts.org/product/7070646287403"
    ],
-   "evidence": "Open Food Facts product 7070646287403 (label photo transcribed by OFF volunteers), per 100 g; seen 14 Dec 2026. Shop variant label: \"Big 100 Protein Bar 1x100g Salt Caramel Chocolate\". kcal check: 4P+4(C-polyols)+2.4 polyols+9F+2 fibre = 387.6 vs 386.0.",
+   "evidence": "Open Food Facts product 7070646287403 (label photo transcribed by OFF volunteers), per 100 g; seen 14 Dec 2026. Shop variant label: \"Big 100 Protein Bar 1x100g Salt Caramel Chocolate\". kcal check: 4P+4(C-polyols)+2.4 polyols+9F+2 fibre = 387.6 vs 386.0. CHECKER (14 Dec 2026): OFF salt 0.0 g is wrong for a salted-caramel bar: replaced with the bodystore.dk Big 100 table, column \"Saltkaramel\" (30005R page): 388 kcal, fat 9.4 (sat 4.9), carbs 47.4 (sugars 40.2), fibre 0.5, protein 28, salt 1.08. kcal check 387.2 vs 388.",
    "in_off_dk": false
   },
   {
@@ -4534,14 +4548,32 @@
    "brand": "Optimum Nutrition",
    "category": "gainer",
    "per100g": {
-    "kcal": 375.6,
-    "protein": 14.88,
-    "carbs": 73.81,
-    "sugar": 3.27,
-    "fat": 2.08,
-    "satFat": null,
-    "fibre": null,
-    "salt": 0.34
+    "kcal": 378.0,
+    "protein": 15.0,
+    "carbs": 75.0,
+    "sugar": 7.7,
+    "fat": 1.7,
+    "satFat": 0.7,
+    "fibre": 1.0,
+    "salt": 0.47,
+    "vitA": 192.0,
+    "vitD": 1.2,
+    "vitE": 2.7,
+    "vitK": 22.0,
+    "vitC": 19.0,
+    "vitB1": 0.27,
+    "vitB2": 0.34,
+    "niacin": 3.9,
+    "vitB6": 0.33,
+    "folate": 45.1,
+    "vitB12": 2.2,
+    "calcium": 180.0,
+    "phosphorus": 159.0,
+    "magnesium": 85.8,
+    "iron": 5.4,
+    "zinc": 3.2,
+    "selenium": 17.0,
+    "iodine": 44.9
    },
    "per": "100g",
    "serving_g": 167.5,
@@ -4551,7 +4583,7 @@
     "https://www.bodystore.dk/serious-mass-gainer-27-kg/6947-182R.html",
     "https://world.openfoodfacts.org/product/5060469985206"
    ],
-   "evidence": "Open Food Facts product 5060469985206 (label photo transcribed by OFF volunteers), per 100 g; seen 14 Dec 2026. Shop variant label: \"Serious Mass, 2727 g, Chocolate\". kcal check: 4P+4(C-polyols)+2.4 polyols+9F+2 fibre = 373.5 vs 375.6. Serving: 167.5 g = \"1 scoop (167.5 g)\" on OFF 5060469985213 (5060469985206 says \"2 serving (336 g)\").",
+   "evidence": "Open Food Facts product 5060469985206 (label photo transcribed by OFF volunteers), per 100 g; seen 14 Dec 2026. Shop variant label: \"Serious Mass, 2727 g, Chocolate\". kcal check: 4P+4(C-polyols)+2.4 polyols+9F+2 fibre = 373.5 vs 375.6. Serving: 167.5 g = \"1 scoop (167.5 g)\" on OFF 5060469985213 (5060469985206 says \"2 serving (336 g)\"). CHECKER (14 Dec 2026): Replaced the OFF (France/Germany label) numbers with the Danish shop label: bodystore.dk/serious-mass-gainer-27-kg/6947-182R.html table \"Næringsdeklaration/Chocolate\", column \"Pr. 100 g\" (portion 334 g = 1263 kcal): 378 kcal, fat 1.7 (sat 0.7), carbs 75 (sugars 7.7), fibre 1, protein 15, salt 0.47; vitamins/minerals per 100 g: A 192 ug, D 1.2 ug, E 2.7 mg, K 22 ug, C 19 mg, thiamin 0.27 mg, riboflavin 0.34 mg, niacin 3.9 mg, B6 0.33 mg, folic acid 45.1 ug, B12 2.2 ug, calcium 180 mg, phosphorus 159 mg, magnesium 85.8 mg, iron 5.4 mg, zinc 3.2 mg, selenium 17 ug, iodine 44.9 ug (each matches its %DRI column). kcal check 4*15+4*75+9*1.7+2*1 = 377.3 vs 378.",
    "in_off_dk": false
   },
   {
@@ -4567,11 +4599,29 @@
     "kcal": 375.82,
     "protein": 14.93,
     "carbs": 74.63,
-    "sugar": 0.0,
+    "sugar": null,
     "fat": 1.85,
     "satFat": 1.01,
-    "fibre": 0.0,
-    "salt": 0.0
+    "fibre": null,
+    "salt": null,
+    "vitA": 192.0,
+    "vitD": 1.2,
+    "vitE": 2.7,
+    "vitK": 22.0,
+    "vitC": 19.0,
+    "vitB1": 0.27,
+    "vitB2": 0.34,
+    "niacin": 3.9,
+    "vitB6": 0.33,
+    "folate": 45.1,
+    "vitB12": 2.2,
+    "calcium": 180.0,
+    "phosphorus": 159.0,
+    "magnesium": 85.8,
+    "iron": 5.4,
+    "zinc": 3.2,
+    "selenium": 17.0,
+    "iodine": 44.9
    },
    "per": "100g",
    "serving_g": 167.5,
@@ -4581,7 +4631,7 @@
     "https://www.bodystore.dk/serious-mass-gainer-27-kg/6947-182R.html",
     "https://world.openfoodfacts.org/product/5060469985213"
    ],
-   "evidence": "Open Food Facts product 5060469985213 (label photo transcribed by OFF volunteers), per 100 g; seen 14 Dec 2026. OFF gives sugar 0 g for a 74.63 g-carb gainer: treated as not filled in (null). Shop variant label: \"Serious Mass, 2727 g, Vanilla\". kcal check: 4P+4(C-polyols)+2.4 polyols+9F+2 fibre = 374.9 vs 375.82. Serving: 167.5 g = \"1 scoop (167.5 g)\" on OFF 5060469985213 (5060469985206 says \"2 serving (336 g)\").",
+   "evidence": "Open Food Facts product 5060469985213 (label photo transcribed by OFF volunteers), per 100 g; seen 14 Dec 2026. OFF gives sugar 0 g for a 74.63 g-carb gainer: treated as not filled in (null). Shop variant label: \"Serious Mass, 2727 g, Vanilla\". kcal check: 4P+4(C-polyols)+2.4 polyols+9F+2 fibre = 374.9 vs 375.82. Serving: 167.5 g = \"1 scoop (167.5 g)\" on OFF 5060469985213 (5060469985206 says \"2 serving (336 g)\"). CHECKER (14 Dec 2026): The file had sugar 0, fibre 0 and salt 0 although the evidence said they were treated as not filled in: set to null (a 75 g-carb gainer with milk protein is never 0 g sugar / 0 g salt). Vitamins and minerals copied from the Chocolate label on the same bodystore.dk Serious Mass page (6947-182R, column \"Pr. 100 g\"): the vitamin premix is the same for every flavour; the OFF vitamin fields for this barcode are shifted by one row and were not used.",
    "in_off_dk": false
   },
   {
@@ -4597,9 +4647,9 @@
     "kcal": 376.12,
     "protein": 14.93,
     "carbs": 74.63,
-    "sugar": 0.0,
+    "sugar": null,
     "fat": 1.88,
-    "satFat": 0.0,
+    "satFat": null,
     "fibre": null,
     "salt": 0.13,
     "vitA": 198.209,
@@ -4627,7 +4677,7 @@
     "https://www.bodystore.dk/serious-mass-gainer-27-kg/6947-182R.html",
     "https://world.openfoodfacts.org/product/5060245600552"
    ],
-   "evidence": "Open Food Facts product 5060245600552 (label photo transcribed by OFF volunteers), per 100 g; seen 14 Dec 2026. OFF gives sugar 0 g for a 74.63 g-carb gainer: treated as not filled in (null). OFF gives satFat 0 g for a 74.63 g-carb gainer: treated as not filled in (null). Shop variant label: \"Serious Mass, 2727 g, Banan\". kcal check: 4P+4(C-polyols)+2.4 polyols+9F+2 fibre = 375.2 vs 376.12. Serving: 167.5 g = \"1 scoop (167.5 g)\" on OFF 5060469985213 (5060469985206 says \"2 serving (336 g)\").",
+   "evidence": "Open Food Facts product 5060245600552 (label photo transcribed by OFF volunteers), per 100 g; seen 14 Dec 2026. OFF gives sugar 0 g for a 74.63 g-carb gainer: treated as not filled in (null). OFF gives satFat 0 g for a 74.63 g-carb gainer: treated as not filled in (null). Shop variant label: \"Serious Mass, 2727 g, Banan\". kcal check: 4P+4(C-polyols)+2.4 polyols+9F+2 fibre = 375.2 vs 376.12. Serving: 167.5 g = \"1 scoop (167.5 g)\" on OFF 5060469985213 (5060469985206 says \"2 serving (336 g)\"). CHECKER (14 Dec 2026): The file had sugar 0 and satFat 0 although the evidence said they were set to null: now null. Vitamins kept from this barcode's own OFF label (per 335 g serving / 3.35); the Danish Chocolate label on bodystore.dk has the same premix except B12 (2.2 vs 0.57 ug), calcium (180 vs 230 mg) and iron (5.4 vs 4.2 mg) per 100 g.",
    "in_off_dk": false
   }
  ],

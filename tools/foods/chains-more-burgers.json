@@ -1,7 +1,7 @@
 {
  "chains": {
   "Carl's Jr.": {
-   "in_denmark": "12 restaurants listed on https://carlsjr.dk/om-carls-jr/find-os/ on 14 Dec 2026 (Vejle, Kolding Storcenter, Skalborg/Aalborg, Tilst, Odense, Storcenter Nord Aarhus, Sønderborg, Viborg, Næstved Storcenter, Slagelse, Randers Storcenter, Nyborg); Danish franchise held by Salling Group (the site's images are served from digitalassets.sallinggroup.com).",
+   "in_denmark": "15 restaurants listed on https://carlsjr.dk/om-carls-jr/find-os/ on 14 Dec 2026 (Vejle, Kolding Storcenter, Skalborg/Aalborg SV, Tilst, Odense, Storcenter Nord Aarhus N, Sønderborg, Viborg, Næstved Storcenter, Slagelse, Randers Storcenter, Nyborg, Holbæk, Skejby Aarhus N, Recharge Horsens); Danish franchise held by Salling Group (the site's images are served from digitalassets.sallinggroup.com).",
    "nutrition_source": "Carl's Jr. Denmark's own 'GUIDE TIL NÆRINGSINDHOLD' PDF (updated 28/07/2026, linked as 'Næringsindhold' on carlsjr.dk): per portion kJ, kcal, fat, saturated fat, salt, sugar, protein for every product - NO carbohydrate, NO fibre, NO weights. Carbs were calculated by difference from the published kcal, protein and fat (shown in each item's notes); fibre is left empty for the 'like' food. Same kJ/kcal also on carlsjr.dk/menu/. Salt left out for the potato sides (the printed 4.0-8.9 g look like a column error). Desserts and drinks rejected (see rejected).",
    "count": 44
   },
@@ -551,20 +551,20 @@
    "like": [
     [
      1739,
-     0.65
+     0.72
     ],
     [
      321,
-     0.2
+     0.24
     ],
     [
-     1964,
-     0.15
+     600,
+     0.04
     ]
    ],
    "icon": "burger",
    "kw": "lettuce wrap salatblade uden brød low carb carls jr carlsjr carl's carl junior",
-   "notes": "150 g Angus patty in lettuce leaves (no bun), cheddar, ketchup, mustard, mayonnaise, tomato, red onion, pickles. Carbs are not in the Danish table: carbs = (kcal - 4 x protein - 9 x fat) / 4 = (563 - 4 x 39 - 9 x 41) / 4 = 9.5 g (includes the small energy share of fibre, which Carl's Jr. does not publish)."
+   "notes": "150 g Angus patty in lettuce leaves (no bun), cheddar, ketchup, mustard, mayonnaise, tomato, red onion, pickles. Carbs are not in the Danish table: carbs = (kcal - 4 x protein - 9 x fat) / 4 = (563 - 4 x 39 - 9 x 41) / 4 = 9.5 g (includes the small energy share of fibre, which Carl's Jr. does not publish). Like foods = beef + cheddar + romaine lettuce (so the lettuce, tomato and onion give some fibre and vitamin C)."
   },
   {
    "id": "carlsjr-monster-big-angus",
@@ -1170,13 +1170,13 @@
      0.3
     ],
     [
-     1964,
+     1483,
      0.5
     ]
    ],
    "icon": "onion",
    "kw": "onion rings løgringe carls jr carlsjr carl's carl junior",
-   "notes": "Like foods = fried onion + wheat bread + mayonnaise (onion, batter, frying fat) for vitamins and a believable fibre. Carbs are not in the Danish table: carbs = (kcal - 4 x protein - 9 x fat) / 4 = (549 - 4 x 8.2 - 9 x 34) / 4 = 52.6 g (includes the small energy share of fibre, which Carl's Jr. does not publish)."
+   "notes": "Like foods = fried onion + wheat bread + rapeseed oil (onion, batter, frying fat) for vitamins and a believable fibre (about 4.6 g). Carbs are not in the Danish table: carbs = (kcal - 4 x protein - 9 x fat) / 4 = (549 - 4 x 8.2 - 9 x 34) / 4 = 52.6 g (includes the small energy share of fibre, which Carl's Jr. does not publish)."
   },
   {
    "id": "carlsjr-chili-cheese-poppers-3",
@@ -1207,20 +1207,20 @@
    "like": [
     [
      98,
-     0.5
+     0.55
     ],
     [
-     1229,
-     0.47
+     838,
+     0.43
     ],
     [
-     37,
-     0.03
+     808,
+     0.02
     ]
    ],
    "icon": "chili",
    "kw": "chili cheese poppers jalapeno ost carls jr carlsjr carl's carl junior",
-   "notes": "Breaded jalapeño + cheese bites. Carbs are not in the Danish table: carbs = (kcal - 4 x protein - 9 x fat) / 4 = (209 - 4 x 5.4 - 9 x 12) / 4 = 19.9 g (includes the small energy share of fibre, which Carl's Jr. does not publish)."
+   "notes": "Breaded jalapeño + cheese bites. Carbs are not in the Danish table: carbs = (kcal - 4 x protein - 9 x fat) / 4 = (209 - 4 x 5.4 - 9 x 12) / 4 = 19.9 g (includes the small energy share of fibre, which Carl's Jr. does not publish). Like foods = cheese + wheat bread (breading) + hot chili (no chicken in these)."
   },
   {
    "id": "carlsjr-chili-cheese-poppers-8",
@@ -1251,20 +1251,20 @@
    "like": [
     [
      98,
-     0.5
+     0.55
     ],
     [
-     1229,
-     0.47
+     838,
+     0.43
     ],
     [
-     37,
-     0.03
+     808,
+     0.02
     ]
    ],
    "icon": "chili",
    "kw": "chili cheese poppers jalapeno ost carls jr carlsjr carl's carl junior",
-   "notes": "Breaded jalapeño + cheese bites. Carbs are not in the Danish table: carbs = (kcal - 4 x protein - 9 x fat) / 4 = (574 - 4 x 15 - 9 x 32) / 4 = 56.5 g (includes the small energy share of fibre, which Carl's Jr. does not publish)."
+   "notes": "Breaded jalapeño + cheese bites. Carbs are not in the Danish table: carbs = (kcal - 4 x protein - 9 x fat) / 4 = (574 - 4 x 15 - 9 x 32) / 4 = 56.5 g (includes the small energy share of fibre, which Carl's Jr. does not publish). Like foods = cheese + wheat bread (breading) + hot chili (no chicken in these)."
   },
   {
    "id": "carlsjr-shake-vanilla",
@@ -2144,20 +2144,20 @@
    "like": [
     [
      1739,
-     0.51
+     0.42
     ],
     [
      838,
-     0.31
+     0.43
     ],
     [
      98,
-     0.18
+     0.15
     ]
    ],
    "icon": "burger",
    "kw": "cheeseburger all the way alt fyld mayo",
-   "notes": "\"All the Way\" = grilled onions, grilled mushrooms, lettuce, pickles, tomatoes, ketchup, mustard and mayonnaise (fiveguys.dk burger menu, \"Populære valg\"), one listed serving of each."
+   "notes": "\"All the Way\" = grilled onions, grilled mushrooms, lettuce, pickles, tomatoes, ketchup, mustard and mayonnaise (fiveguys.dk burger menu, \"Populære valg\"), one listed serving of each. Like foods by energy share = beef patties 0.42, processed cheese 0.15, bun 0.43 (the toppings' 164 kcal are counted with the bun)."
   },
   {
    "id": "fiveguys-little-cheeseburger-all-the-way",
@@ -2190,20 +2190,20 @@
    "like": [
     [
      838,
-     0.43
+     0.6
     ],
     [
      1739,
-     0.36
+     0.29
     ],
     [
-     1964,
-     0.21
+     98,
+     0.11
     ]
    ],
    "icon": "burger",
    "kw": "little cheeseburger lille all the way alt fyld",
-   "notes": "\"All the Way\" = grilled onions, grilled mushrooms, lettuce, pickles, tomatoes, ketchup, mustard and mayonnaise (fiveguys.dk burger menu, \"Populære valg\"), one listed serving of each."
+   "notes": "\"All the Way\" = grilled onions, grilled mushrooms, lettuce, pickles, tomatoes, ketchup, mustard and mayonnaise (fiveguys.dk burger menu, \"Populære valg\"), one listed serving of each. Like foods by energy share = bun 0.6 (the toppings' 164 kcal are counted with the bun), beef patty 0.29, processed cheese 0.11 (the old pick had no cheese)."
   },
   {
    "id": "fiveguys-hotdog",
@@ -2649,20 +2649,20 @@
    "like": [
     [
      1929,
-     0.7
+     0.72
     ],
     [
      1683,
-     0.18
+     0.19
     ],
     [
-     1,
-     0.12
+     482,
+     0.09
     ]
    ],
    "icon": "milk",
    "kw": "milkshake jordbær strawberry shake",
-   "notes": "Five Guys shakes = vanilla shake base + mix-in + whipped cream on top (fiveguys.dk milkshake menu); one listed serving of each."
+   "notes": "Five Guys shakes = vanilla shake base + mix-in + whipped cream on top (fiveguys.dk milkshake menu); one listed serving of each. Like strawberries = sweetened strawberries at about the mix-in's energy share (the mix-in is strawberries in sugar syrup, 0.7 g fibre)."
   },
   {
    "id": "fiveguys-shake-banana",
@@ -2694,20 +2694,20 @@
    "like": [
     [
      1929,
-     0.65
-    ],
-    [
-     3,
-     0.19
+     0.75
     ],
     [
      1683,
-     0.16
+     0.19
+    ],
+    [
+     3,
+     0.06
     ]
    ],
    "icon": "milk",
    "kw": "milkshake banan banana shake",
-   "notes": "Five Guys shakes = vanilla shake base + mix-in + whipped cream on top (fiveguys.dk milkshake menu); one listed serving of each."
+   "notes": "Five Guys shakes = vanilla shake base + mix-in + whipped cream on top (fiveguys.dk milkshake menu); one listed serving of each. Like banana share kept small (about 60 g banana): the 80 g mix-in has only 0.5 g fibre, so it is mostly syrup."
   },
   {
    "id": "fiveguys-shake-oreo",
@@ -3054,20 +3054,20 @@
    "like": [
     [
      1964,
-     0.82
-    ],
-    [
-     1262,
-     0.1
+     0.69
     ],
     [
      716,
-     0.08
+     0.19
+    ],
+    [
+     1262,
+     0.12
     ]
    ],
    "icon": "salad",
    "kw": "all the way toppings fyld grillede løg svampe salat pickles tomat ketchup sennep mayonnaise",
-   "notes": "\"All the Way\" = grilled onions, grilled mushrooms, lettuce, pickles, tomatoes, ketchup, mustard and mayonnaise (fiveguys.dk burger menu, \"Populære valg\"); one listed serving of each. Add it to a plain burger, hot dog or sandwich."
+   "notes": "\"All the Way\" = grilled onions, grilled mushrooms, lettuce, pickles, tomatoes, ketchup, mustard and mayonnaise (fiveguys.dk burger menu, \"Populære valg\"); one listed serving of each. Add it to a plain burger, hot dog or sandwich. Like shares follow the energy: mayonnaise 113 of 164 kcal, vegetables about 32, ketchup + mustard about 19."
   },
   {
    "id": "fiveguys-mayonnaise",
