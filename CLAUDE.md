@@ -138,6 +138,12 @@ phone's data is tied to the web address and database name, so never rename those
 - **Huge update plan (owner picked, 1 Dec 2026):** 0.13 faster food logging → 0.14 smart calorie coach + weekly report →
   0.15 automatic backup (Android app 1.6) → 0.16 whole app in Persian (RTL). Not picked: gym progression, recipes,
   body measurements (offered; may come later). Plus the standing Persian-food to-do with every release.
+- **NEXT big update after 0.23.0 (owner, 15 Dec 2026), planned as 0.24.0:** (1) **Import gym programs**: the owner pastes a
+  program as text (a day name + colon, e.g. "Push:", then the exercises with sets / reps, e.g. "Bench press 3x8", "2 sets") or
+  a photo of one; an AI helper (owner's key; or the coach) and an offline parser turn it into built-in routines that keep the
+  planned sets and reps; every match is shown for checking before saving. (2) **More versions of every gym exercise** (owner:
+  "flat bar pushdown ... there's also a V-bar pushdown, and so on"): versions by attachment / grip / equipment / angle /
+  one arm, shown together ("Other versions") and swappable in a workout; add the common ones that are missing.
 - **Faster food logging, 0.13.0 (`js/meals.js`):** empty meal card → "⧉ Copy yesterday's lunch (2 foods · 325 kcal)"
   (one tap, Undo); meal with 2+ foods → "★ Save as my meal" (kv `savedMeals` [{id,name,items}], in backups); Add food →
   Recent: copy-yesterday row for the chosen meal (redraws when "Add to" changes), "⚡ Quick add calories", "My meals"
