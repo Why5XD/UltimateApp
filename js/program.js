@@ -159,6 +159,15 @@ function isHeading(raw, l, hasNums) {
   return false;
 }
 
+// 0.25.0: "rest 90 s" / "rest 2 min" / "rest 60-90 s" in an item's note → seconds for its rest timer (the longer end of a range)
+export function restFromNote(note) {
+  const m = /(?:^|;\s*)rest (\d+)(?:-(\d+))? (s|min)(?=;|$)/.exec(note || '');
+  if (!m) return null;
+  const v = Math.max(+m[1], +(m[2] || 0)) * (m[3] === 'min' ? 60 : 1);
+  return v >= 10 && v <= 900 ? v : null;
+}
+export const noteWithoutRest = note => (note || '').split(/;\s*/).filter(x => !/^rest \d+(-\d+)? (s|min)$/.test(x)).join('; ');
+
 export function parseProgram(text) {
   const lines = normText(text).split('\n');
   const days = [];

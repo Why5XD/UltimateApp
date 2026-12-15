@@ -60,6 +60,9 @@ export async function settingsView(root) {
     card(t('Preferences'), null,
       h('div', { class: 'field' }, h('span', {}, t('Language')), uiSeg),
       field(t('Rest timer between sets (seconds)'), mk('rest')),
+      h('p', { class: 'muted small' }, t('Exercises can have their own rest: from your program, Sets & reps, or − / + in the timer.')),
+      ...[['restWarn', t('Buzz 10 seconds before the rest is over')], ['restBuzz', t('Buzz when the rest is over')]].map(([k, label]) =>
+        h('label', { class: 'check-row' }, h('input', { type: 'checkbox', checked: settings[k] !== false, onchange: e => saveSettings({ [k]: e.target.checked }) }), h('span', {}, label))),
       h('label', { class: 'check-row' }, rare, h('span', {}, t('Also show unusual foods (offal, game, baby food…)')))),
     card(t('Your data'), null,
       h('p', { class: 'muted' }, t('Everything you log is stored only on this phone. App updates never touch it. Save a backup file now and then in case the phone is lost or the browser data is cleared.')),

@@ -3,7 +3,7 @@
 // skills. Answers in the app's language. The chat lives only while the sheet is open: closing it (or "New chat") forgets it.
 import { h, add, db, fmt, num, today, addDays, settings, sumNutrients, workoutVolume } from './core.js';
 import { sheet, toast } from './ui.js';
-import { data, entryName } from './data.js';
+import { data, dataReady, entryName } from './data.js';
 import { estimateBurn, coachSettings, fitLine } from './coach.js';
 import { activityLabel, dayBonus } from './activity.js';
 import { t, lang } from './i18n.js';
@@ -46,6 +46,7 @@ function span(input) {
 const r1 = v => Math.round((v || 0) * 10) / 10;
 
 async function tool(name, input) {
+  await dataReady(); // 0.25.0: food + exercise names (loaded right after start)
   if (name === 'read_skill') return (COACH_SKILLS[input.name] || {}).text || { error: 'Unknown skill' };
   if (name === 'get_food_days') {
     const [from, to] = span(input), log = (await db.all('foodLog')).filter(e => e.date >= from && e.date <= to), out = [];

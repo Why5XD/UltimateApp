@@ -632,3 +632,13 @@ table.pct td { padding: 7px 4px; border-top: 1px solid var(--line); }
 .btn.small { min-height: 44px; padding: 0 14px; font-size: 15px; }
 @media (max-width: 360px) { .prog-line .row.gap { padding-inline-start: 0; } }
 .prog-line .nm { -webkit-line-clamp: 3; }
+/* 0.25.0 progression helper line on the Now card */
+.prog-tip { margin: 8px 0 4px; padding: 10px 12px; border-radius: 12px; background: var(--warn-soft); font-size: 14px; line-height: 1.4; display: grid; gap: 8px; justify-items: start; }
+.prog-tip.up { background: var(--good-soft); }
+.prog-tip.up b { color: var(--good); }
+/* 0.25.0 exercise history */
+.recs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 10px 0 14px; }
+.rec { display: grid; gap: 2px; padding: 10px 12px; border-radius: 12px; background: var(--card2); }
+.rec b { font-size: 18px; overflow-wrap: anywhere; }
+.hist-row { text-align: start; width: 100%; min-height: 44px; border-top: 1px solid var(--line); }
+.hist-row .star { color: var(--gold); }

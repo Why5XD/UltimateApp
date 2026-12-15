@@ -25,7 +25,8 @@ How to work:
    pyramids "12-10-8-6" = sets 4, per [12,10,8,6]; ranges written big-first in Persian ("15-8") = 8-15; set ranges "3-4 sets"
    = sets 3 + a note. Warm-up sets are left out (say "warm-up sets" in the note). Persian / Arabic digits are normal digits.
    A global line like "all exercises 3 sets of 12-15" applies to every exercise without its own numbers.
-4. Keep extra advice short in "note" (RPE, RIR, tempo, rest, drop set, superset with X, each side). Keep it in the user's language.
+4. Keep extra advice short in "note" (RPE, RIR, tempo, drop set, superset with X, each side). Keep it in the user's language.
+   Rest between sets goes in rest_s (seconds; "rest 2 min" = 120, a range like 60-90 s = the longer end), also when it is said once for the whole program.
 5. Call propose_program once with everything. If something is unclear, still propose your best reading: the user checks every
    line on the next screen.
 
@@ -45,6 +46,7 @@ const ITEM = {
     per: { type: 'array', items: { type: 'integer' }, description: 'pyramid: reps of each set' },
     kg: { type: ['number', 'null'] },
     note: { type: 'string' },
+    rest_s: { type: ['integer', 'null'], description: 'rest between sets in seconds' },
   },
   required: ['written', 'id', 'sets', 'reps'],
 };
@@ -90,7 +92,7 @@ export async function aiReadProgram({ text = '', image = null, signal, onStatus 
           top: Number.isInteger(it.top) && it.top > 0 && it.top <= 100 ? it.top : null,
           per: Array.isArray(it.per) && it.per.length && it.per.every(n => Number.isInteger(n) && n > 0 && n <= 100) ? it.per.slice(0, 20) : null,
           kg: typeof it.kg === 'number' && it.kg > 0 && it.kg <= 500 ? it.kg : null,
-          note: String(it.note || '').slice(0, 120),
+          note: [String(it.note || '').slice(0, 120), Number.isInteger(it.rest_s) && it.rest_s >= 10 && it.rest_s <= 900 ? `rest ${it.rest_s} s` : ''].filter(Boolean).join('; '), // read by restFromNote
         })).filter(it => it.name || it.id),
       })).filter(d => d.items.length);
       if (!days.length) return { error: 'No exercises in the proposal.' };

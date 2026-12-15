@@ -2,7 +2,7 @@
 import { h, add, db, fmt, num, today, addDays, niceDate, settings, setScore, workoutVolume, exerciseHistory } from './core.js';
 import { data, searchExercises, BODY_PARTS, MUSCLE_LABEL, muscleSvg, customExRow, versionsOf } from './data.js';
 import { sheet, field, numInput, toast, confirmBox, lineChart, popup, header, card } from './ui.js';
-import { refresh, startRest, openSettings } from './app.js';
+import { refresh, startRest, openSettings, mmss } from './app.js';
 import { activitySheet, activityDetail, celebrate, sportIcon, sportById, loadSportIcons, workoutBurn, bonusOf, currentWeight } from './activity.js';
 import { t, tn, normDigits, sep } from './i18n.js';
 
@@ -38,12 +38,36 @@ export const wName = w => (w.name === 'Workout' ? t('Workout') : w.name);
 const repsShown = r => (/^\d+$/.test(String(r)) ? fmt(Number(r)) : r);
 const save = w => db.put('workouts', w);
 
-async function lastSets(exId) { const hist = await exerciseHistory(exId); return hist.length ? hist[hist.length - 1].sets : null; }
 // plan (0.24.0, from an imported program): { sets, reps, top, per, kg, note }. Set count from the program; kg from last time
 // (else the program's kg); reps = last time's when they are inside the program's range, else the program's (no automatic
 // progression: the owner did not pick that). Without a plan: last time's sets, or 3 empty ones (count = n when given).
+/* ---------- progression helper (0.25.0) ---------- */
+// Only for exercises with a planned rep RANGE (8-12). Last time every working set (the sets at the heaviest weight, at least
+// the planned number) reached the top of the range → next time a bit heavier (+2.5 kg barbell / machine, +1 kg dumbbell /
+// cable / kettlebell) and reps back to the bottom. Bodyweight: says it's time for more (no number). Two times in a row a
+// working set under the bottom of the range at the same weight → suggests ~8 % lighter. Always only a suggestion.
+const STEP = { Barbell: 2.5, Machine: 2.5, Other: 2.5, Dumbbell: 1, Cable: 1, Kettlebell: 1 };
+export function progression(hist, plan, equipment) {
+  const lo = plan && /^\d+$/.test(String(plan.reps)) ? Number(plan.reps) : null, hi = plan && plan.top;
+  if (!lo || !hi || hi <= lo || (plan.per && plan.per.length) || !hist || !hist.length) return null;
+  const work = h0 => { const w = Math.max(...h0.sets.map(s => num(s.w))); return { w, sets: h0.sets.filter(s => num(s.w) === w) }; };
+  const last = work(hist[hist.length - 1]), step = STEP[equipment];
+  if (last.sets.length >= (plan.sets || 1) && last.sets.every(s => num(s.r) >= hi)) {
+    if (last.w > 0 && step) return { kind: 'up', from: last.w, kg: Math.round((last.w + step) * 10) / 10, lo, hi };
+    if (last.w === 0) return { kind: 'more', lo, hi };
+    return null;
+  }
+  if (hist.length >= 2 && last.w > 0) {
+    const prev = work(hist[hist.length - 2]), low = x => x.sets.some(s => num(s.r) < lo);
+    if (prev.w === last.w && low(last) && low(prev)) {
+      const st = step || 2.5, kg = Math.min(last.w - st, Math.round((last.w * 0.92) / st) * st);
+      if (kg > 0) return { kind: 'down', from: last.w, kg: Math.round(kg * 10) / 10, lo, hi };
+    }
+  }
+  return null;
+}
 async function newItem(exId, plan = null, n = 3) {
-  const ex = data.exById.get(exId), last = await lastSets(exId);
+  const ex = data.exById.get(exId), hist = await exerciseHistory(exId), last = hist.length ? hist[hist.length - 1].sets : null;
   let sets;
   if (plan && plan.sets > 0) {
     const lo = /^\d+$/.test(String(plan.reps)) ? Number(plan.reps) : null, hi = plan.top || lo;
@@ -54,18 +78,36 @@ async function newItem(exId, plan = null, n = 3) {
       const r = l && pr !== '' && !plan.per && num(l.r) >= lo && num(l.r) <= hi ? l.r : pr !== '' ? pr : l ? l.r : '';
       return { w, r, pw: w, pr: r, done: false };
     });
+    var prog = progression(hist, plan, ex && ex.equipment);
+    // heavier this time: every set starts at the new weight with the bottom of the range (the user can still change it)
+    if (prog && prog.kind === 'up') for (const s of sets) { s.w = s.pw = String(prog.kg); s.r = s.pr = String(prog.lo); }
   } else {
     sets = last ? last.map(s => ({ w: s.w, r: s.r, pw: s.w, pr: s.r, done: false })) : Array.from({ length: Math.max(1, Math.min(20, n)) }, () => ({ w: '', r: '', pw: '', pr: '', done: false }));
   }
   const it = { exId, name: ex ? ex.name : 'Exercise', sets };
-  if (plan) it.plan = { sets: plan.sets || null, reps: plan.reps ?? null, top: plan.top || null, per: plan.per || null, note: plan.note || '' };
+  if (plan) it.plan = { sets: plan.sets || null, reps: plan.reps ?? null, top: plan.top || null, per: plan.per || null, note: plan.note || '', ...(plan.rest ? { rest: plan.rest } : {}) };
+  if (prog) it.prog = prog;
   return it;
 }
+/* ---------- rest time per exercise (0.25.0) ---------- */
+// The time an exercise rests between sets: the time set with − / + in its timer last time (kv restByEx {exId: s}), else its
+// program's (plan.rest: "rest 90 s" on import, or Sets & reps), else Settings → Rest timer.
+let restByEx = {};
+export async function loadRestTimes() { restByEx = await db.kv('restByEx', {}); }
+export const restFor = it => (it && (restByEx[it.exId] || (it.plan && it.plan.rest))) || settings.rest;
+export async function rememberRest(exId, s) {
+  if (!exId) return;
+  restByEx = { ...(await db.kv('restByEx', {})), [exId]: Math.max(10, Math.min(900, Math.round(s / 5) * 5)) };
+  await db.setKv('restByEx', restByEx);
+}
+// a rest typed in Sets & reps is the new choice: the one remembered from the timer gives way
+export async function forgetRest(exId) { const m = await db.kv('restByEx', {}); if (exId in m) { delete m[exId]; restByEx = m; await db.setKv('restByEx', m); } }
 // A routine's plan for its i-th exercise (plan[] is kept aligned with exIds; older routines have none)
 export const planAt = (r, i) => (r && r.plan && r.plan[i] && r.plan[i].exId === r.exIds[i] ? r.plan[i] : null);
 // "3 × 8–12", "4 × 12/10/8/6", "3 × AMRAP", "2 sets"
 export function planText(p) {
   if (!p) return '';
+  if (p.rest) { const base = planText({ ...p, rest: null }), r = t('rest {time}', { time: mmss(p.rest) }); return base ? base + ' · ' + r : r; }
   const reps = p.per && p.per.length ? p.per.map(x => fmt(x)).join('/') : p.reps == null || p.reps === '' ? '' : /^\d+$/.test(String(p.reps)) ? fmt(Number(p.reps)) + (p.top ? '–' + fmt(p.top) : '') : t(String(p.reps));
   if (!p.sets) return reps ? t('{reps} reps', { reps }) : '';
   return reps ? `${fmt(p.sets)} × ${reps}` : tn(p.sets, '{n} set', '{n} sets');
@@ -102,7 +144,7 @@ export async function startNext() {
 }
 
 export async function trainView(root) {
-  await loadSportIcons();
+  await loadSportIcons(); await loadRestTimes();
   const all = await db.all('workouts');
   const active = all.find(w => !w.finished);
   if (active) return activeView(root, active);
@@ -166,6 +208,20 @@ const setText = s => `${s.w === '' || s.w == null ? '–' : fmt(num(s.w), 1)} ×
 const openIdx = w => w.items.map((it, i) => (it.sets.some(s => !s.done) ? i : -1)).filter(i => i >= 0);
 // plan = true: the plan (= last time) even after a set was changed today ("From last time: …")
 // the line under the exercise name on the Now card: the program and/or last time
+// the progression helper's line on the Now card (only before the exercise's first set is done)
+function progLine(w, it) {
+  const g = it.prog;
+  if (!g || it.sets.some(s => s.done)) return null;
+  const range = `${fmt(g.lo)}–${fmt(g.hi)}`;
+  if (g.kind === 'up') return h('div', { class: 'prog-tip up' }, h('b', {}, t('↑ New weight')), ' ', t('Last time all sets reached {reps} reps (the top of {range}), so today: {kg} kg × {lo}.', { reps: fmt(g.hi), range, kg: fmt(g.kg, 1), lo: fmt(g.lo) }));
+  if (g.kind === 'more') return h('div', { class: 'prog-tip up' }, h('b', {}, t('↑ Ready for more')), ' ', t('Last time all sets reached {reps} reps (the top of {range}). Add a little weight or try a harder version.', { reps: fmt(g.hi), range }));
+  if (g.kind === 'down') {
+    const use = async () => { for (const s of it.sets) if (!s.done) s.w = String(g.kg); it.prog = { ...g, used: true }; await save(w); refresh(); };
+    return h('div', { class: 'prog-tip' }, t('The last 2 times some sets stayed under {lo} reps at {kg} kg. A little lighter can help you get all the reps.', { lo: fmt(g.lo), kg: fmt(g.from, 1) }),
+      g.used ? null : h('button', { class: 'btn soft small', onclick: use }, t('Use {kg} kg', { kg: fmt(g.kg, 1) })));
+  }
+  return null;
+}
 function nowText(it) {
   const p0 = planOf(it.sets[0] || {}), had = p0.r !== '' && p0.r != null;
   if (it.plan && planText(it.plan)) return had && it.sets.some(x => x.pw !== '' && x.pw != null) ? t('Your program: {plan} · last time {kg} kg', { plan: planText(it.plan), kg: fmt(num(p0.w), 1) }) : t('Your program: {plan}', { plan: planText(it.plan) });
@@ -237,8 +293,12 @@ function activeView(root, w) {
       const finishedEx = it.sets.every(x => x.done);
       if (finishedEx) { const rest = openIdx(w); w.cur = rest.length ? rest[0] : -1; }
       await save(w);
-      if (finishedEx) toast(w.cur >= 0 ? t('{name} done ✓ · next: {next}', { name: ex.name, next: exOf(w.items[w.cur]).name }) : t('All exercises done! Tap Finish to save.'));
-      startRest(settings.rest); refresh();
+      // 0.25.0: all sets at the top of the range → say what next time brings
+      const nx2 = finishedEx && it.plan && progression([{ sets: it.sets.filter(x => x.done) }], it.plan, ex.equipment);
+      const up = nx2 && nx2.kind === 'up' ? ' · ' + t('next time {kg} kg ↑', { kg: fmt(nx2.kg, 1) }) : '';
+      if (finishedEx) toast((w.cur >= 0 ? t('{name} done ✓ · next: {next}', { name: ex.name, next: exOf(w.items[w.cur]).name }) : t('All exercises done! Tap Finish to save.')) + up);
+      const ri = finishedEx && w.cur >= 0 ? w.items[w.cur] : it; // after the last set: the next exercise's rest
+      startRest(restFor(ri), 0, ri.exId); refresh();
     };
     const pills = h('div', { class: 'setpills' }, it.sets.map((x, i) => h('button', { class: 'setpill' + (x.done ? ' d' : i === si ? ' c' : ''), onclick: () => setSheet(w, it, i) },
       h('b', {}, setText(x.done ? x : i === si ? { w: kg.value, r: reps.value } : x)), h('span', {}, x.done ? t('set {n} ✓', { n: i + 1 }) : i === si ? t('set {n} · now', { n: i + 1 }) : t('set {n}', { n: i + 1 })))));
@@ -249,6 +309,7 @@ function activeView(root, w) {
       h('div', { class: 'ex-head' },
         h('button', { class: 'thumb-btn', 'aria-label': t('How to do {name}: muscles, animation and steps', { name: ex.name }), onclick: () => exerciseSheet(ex) }, animation(ex, { small: true }) || thumb(ex)),
         h('button', { class: 'grow left', onclick: () => exerciseSheet(ex) }, h('div', { class: 'nm big2' }, ex.name), h('div', { class: 'muted small' }, nowText(it)), it.plan && it.plan.note ? h('div', { class: 'muted small' }, it.plan.note) : null)),
+      progLine(w, it),
       h('div', { id: 'rest-slot' }),
       stepper(kg, kgStep(ex), t('kg')), stepper(reps, 1, t('reps')),
       doneBtn,
@@ -296,6 +357,7 @@ function exMenu(w, i) {
     add(b, h('p', { class: 'muted' }, planLine(it)),
       h('div', { class: 'setpills' }, it.sets.map((x, k) => h('button', { class: 'setpill' + (x.done ? ' d' : ''), onclick: () => { close(); setSheet(w, it, k); } }, h('b', {}, setText(x)), h('span', {}, x.done ? t('set {n} ✓', { n: k + 1 }) : t('set {n}', { n: k + 1 }))))),
       act(t('How to do it · muscles · animation'), () => exerciseSheet(ex)),
+      act(t('History · what you did before'), () => historySheet(ex)),
       it.sets.some(s => !s.done) && (versionsOf(it.exId) || { list: [] }).list.length > 1 ? act(t('Swap for another version'), () => swapSheet(w, i)) : null,
       i !== w.cur && it.sets.some(s => !s.done) ? act(t('Do this exercise now'), async () => { tapLock = Date.now() + 450; w.cur = i; await save(w); refresh(); }) : null,
       act(t('+ Add a set'), async () => { const l = it.sets[it.sets.length - 1] || { w: '', r: '' }; const p = planOf(l); it.sets.push({ w: l.w, r: l.r, pw: p.w, pr: p.r, done: false }); await save(w); refresh(); }),
@@ -419,7 +481,7 @@ function routineSheet(r) {
       return h('div', { class: 'row' }, h('button', { class: 'thumb-btn', 'aria-label': t('How to do {name}', { name: ex.name }), onclick: () => exerciseSheet(ex) }, thumb(ex)),
         h('div', { class: 'grow' }, h('div', { class: 'nm' }, ex.name),
           h('div', { class: 'row gap wrap' },
-            h('button', { class: 'link', onclick: () => planSheet(x.plan, p => { x.plan = p; draw(); }) }, x.plan && planText(x.plan) ? planText(x.plan) : t('Sets & reps: from last time')),
+            h('button', { class: 'link', onclick: () => planSheet(x.plan, p => { x.plan = p; draw(); }, x.exId) }, x.plan && planText(x.plan) ? planText(x.plan) : t('Sets & reps: from last time')),
             vs && vs.list.length > 1 ? h('button', { class: 'link', onclick: () => versionPicker(ex.id, e => { x.exId = e.id; if (x.plan) x.plan = { ...x.plan, exId: e.id }; draw(); }) }, t('Other versions')) : null)),
         del);
     }));
@@ -447,15 +509,17 @@ export function withItems(r, items) {
   return out;
 }
 // Sets / reps of one exercise in a routine (from an imported program, or typed here). Empty = "from last time".
-export function planSheet(plan, done) {
+export function planSheet(plan, done, exId = null) {
   sheet(t('Sets & reps'), (b, close) => {
     const p = plan || {};
     const sets = numInput(p.sets ? String(p.sets) : '', { 'aria-label': t('Sets'), inputMode: 'numeric', placeholder: '–' });
     const repsTxt = p.per && p.per.length ? p.per.join('/') : p.reps == null ? '' : String(p.reps) + (p.top ? '-' + p.top : '');
     const reps = h('input', { type: 'text', value: repsTxt, placeholder: t('e.g. 8-12'), maxLength: 20, 'aria-label': t('Reps') });
     const note = h('input', { type: 'text', value: p.note || '', placeholder: t('Note (optional)'), maxLength: 120 });
+    // 0.25.0: rest between sets for this exercise (seconds or m:ss); empty = Settings → Rest timer
+    const rest = h('input', { type: 'text', inputMode: 'numeric', value: p.rest ? (p.rest % 60 ? String(p.rest) : `${p.rest / 60}:00`) : '', placeholder: t('{s} s (your normal rest)', { s: settings.rest }), maxLength: 6, 'aria-label': t('Rest between sets') });
     add(b, h('p', { class: 'muted' }, t('Leave both empty to use your numbers from last time.')),
-      field(t('Sets'), sets), field(t('Reps (8, 8-12, 12/10/8 or AMRAP)'), reps), field(t('Note'), note),
+      field(t('Sets'), sets), field(t('Reps (8, 8-12, 12/10/8 or AMRAP)'), reps), field(t('Rest between sets (seconds, or 2:00)'), rest), field(t('Note'), note),
       h('button', { class: 'btn primary block', onclick: () => {
         const sv = normDigits(sets.value).trim(), n = sv === '' ? null : /^\d{1,2}$/.test(sv) ? +sv : NaN, rt = normDigits(reps.value).trim().replace(/[–—]/g, '-');
         if (n != null && !(Number.isInteger(n) && n >= 1 && n <= 20)) return toast(t('Sets: a whole number from 1 to 20.'), 'warn');
@@ -469,8 +533,18 @@ export function planSheet(plan, done) {
           else return toast(t('Reps: like 8, 8-12, 12/10/8 or AMRAP.'), 'warn');
           if ([r, top, ...(per || [])].some(x => typeof x === 'number' && !(x >= 1 && x <= 100))) return toast(t('Reps must be 100 or fewer.'), 'warn');
         }
+        const rv = normDigits(rest.value).trim().replace(/[.,]/g, ':'); let rs = null, mr;
+        if (rv) {
+          if ((mr = /^(\d{1,3})\s*(s|sek|sec)?$/i.exec(rv))) rs = +mr[1];
+          else if ((mr = /^(\d{1,2}):(\d{2})$/.exec(rv))) rs = +mr[1] * 60 + +mr[2];
+          else if ((mr = /^(\d{1,2})\s*min$/i.exec(rv))) rs = +mr[1] * 60;
+          if (!(rs >= 10 && rs <= 900)) return toast(t('Rest: 10 seconds to 15 minutes (like 90 or 2:00).'), 'warn');
+        }
         const sOut = per ? (n || per.length) : n;
-        close(); done(sOut == null && r == null && !note.value.trim() ? null : { ...(plan || {}), sets: sOut, reps: r, top, per, note: note.value.trim() });
+        if (exId && rs && rs !== p.rest) forgetRest(exId);
+        const out = { ...(plan || {}), sets: sOut, reps: r, top, per, note: note.value.trim() };
+        if (rs) out.rest = rs; else delete out.rest;
+        close(); done(sOut == null && r == null && !out.note && !rs ? null : out);
       } }, t('Save')));
   });
 }
@@ -559,6 +633,57 @@ function versionChips(ex, close, changed) {
     h('div', { class: 'chips wrap' }, vs.list.map(v => h('button', { class: 'chip' + (v.id === ex.id ? ' on' : ''), 'aria-pressed': String(v.id === ex.id),
       onclick: () => { if (v.id === ex.id) return; close(); setTimeout(() => exerciseSheet(v.ex, changed), 60); } }, v.label))));
 }
+/* ---------- history of one exercise (0.25.0) ---------- */
+// Records with their dates, a chart (1-rep max / heaviest / total kg), every session newest first (★ = a record that day,
+// tap = that workout), and the other versions of the exercise that have their own history.
+export function historySheet(ex) {
+  sheet(t('History'), async b => {
+    const hist = await exerciseHistory(ex.id), all = await db.all('workouts');
+    add(b, h('h2', { class: 'ex-title' }, ex.name));
+    if (!hist.length) add(b, h('p', { class: 'muted' }, t('You haven\'t done this exercise yet. Your sets show up here after a workout.')));
+    else {
+      const weighted = hist.some(x => x.top > 0);
+      const vol = x => x.sets.reduce((a, s) => a + num(s.w) * num(s.r), 0), totReps = x => x.sets.reduce((a, s) => a + num(s.r), 0);
+      const best = f => hist.reduce((a, x) => (f(x) > f(a) ? x : a), hist[0]); // the FIRST time a record was reached
+      const heavy = best(x => x.top), many = best(x => x.reps), e1 = best(x => x.best), big = best(weighted ? vol : totReps);
+      const heavySet = heavy.sets.filter(s => num(s.w) === heavy.top).reduce((a, s) => (num(s.r) > num(a.r) ? s : a));
+      const rec = (label, value, x) => h('div', { class: 'rec' }, h('span', { class: 'muted small' }, label), h('b', {}, value), h('span', { class: 'muted small' }, niceDate(x.date)));
+      add(b, h('div', { class: 'recs' },
+        weighted ? rec(t('Heaviest'), t('{kg} kg × {reps}', { kg: fmt(heavy.top, 1), reps: repsShown(heavySet.r) }), heavy) : null,
+        rec(t('Most reps in a set'), fmt(many.reps), many),
+        weighted && e1.best > 0 ? rec(t('Best 1-rep max (estimated)'), t('{kg} kg', { kg: fmt(e1.best, 1) }), e1) : null,
+        rec(weighted ? t('Most kg in one workout') : t('Most reps in one workout'), weighted ? t('{kg} kg', { kg: fmt(vol(big)) }) : fmt(totReps(big)), big)));
+      // chart
+      const kinds = weighted ? [['e1', t('1-rep max')], ['top', t('Heaviest')], ['vol', t('Total kg')]] : [['reps', t('Most reps')], ['tot', t('Total reps')]];
+      let kind = kinds[0][0];
+      const val = { e1: x => x.best, top: x => x.top, vol, reps: x => x.reps, tot: totReps };
+      const seg = h('div', { class: 'seg' }), chart = h('div');
+      const drawChart = () => {
+        seg.replaceChildren(...kinds.map(([k, l]) => h('button', { class: kind === k ? 'on' : '', onclick: () => { kind = k; drawChart(); } }, l)));
+        const pts = hist.filter(x => !weighted || x.top > 0).slice(-30).map(x => ({ label: niceDate(x.date), y: Math.round(val[kind](x) * 10) / 10 }));
+        chart.replaceChildren(lineChart(pts, { unit: kind === 'reps' || kind === 'tot' ? t('reps') : t('kg') }));
+      };
+      drawChart();
+      add(b, seg, chart);
+      // sessions, newest first
+      const recIds = new Set([heavy, many, e1, big].map(x => x.workoutId + '|' + x.date));
+      add(b, h('h3', {}, tn(hist.length, '{n} time', '{n} times')), h('div', { class: 'hist-list' }, hist.slice().reverse().map(x => {
+        const wk = all.find(z => z.id === x.workoutId);
+        return h('button', { class: 'row tap hist-row', onclick: () => wk && workoutSheet(wk) },
+          h('div', { class: 'grow' }, h('div', { class: 'nm' }, niceDate(x.date), recIds.has(x.workoutId + '|' + x.date) ? h('span', { class: 'star', 'aria-label': t('record') }, ' ★') : null),
+            h('div', { class: 'muted small' }, x.sets.map(setText).join(sep()))));
+      })));
+    }
+    // the other versions with their own history ("Rope pushdown · 6 times ›")
+    const vs = versionsOf(ex.id);
+    if (vs) {
+      const others = [];
+      for (const v of vs.list) if (v.id !== ex.id) { const n = (await exerciseHistory(v.id)).length; if (n) others.push([v, n]); }
+      if (others.length) add(b, h('h3', {}, t('Other versions')), others.map(([v, n]) => h('button', { class: 'link block', onclick: () => historySheet(v.ex) }, tn(n, '{name} · {n} time ›', '{name} · {n} times ›', { name: v.ex.name }))));
+    }
+  }, { full: true });
+}
+
 export function exerciseSheet(ex, changed) {
   sheet(t('Exercise'), async (b, close) => {
     const hist = await exerciseHistory(ex.id);
@@ -575,6 +700,7 @@ export function exerciseSheet(ex, changed) {
         : h('div', {}, h('h3', {}, t('Your progress · most reps in a set')),
           lineChart(hist.map(x => ({ label: niceDate(x.date), y: x.reps })), { unit: t('reps') }),
           h('div', { class: 'muted small' }, tn(hist.length, 'Best set: {reps} reps · logged {n} time', 'Best set: {reps} reps · logged {n} times', { reps: Math.max(...hist.map(x => x.reps)) })))) : null,
+      hist.length ? h('button', { class: 'btn soft block', onclick: () => historySheet(ex) }, t('History · records and every session ›')) : null,
       ex.steps.length ? h('div', {}, h('h3', {}, t('How to do it')), h('ol', { class: 'steps' }, ex.steps.map(s => String(s).replace(/<[^>]*>|&nbsp;/g, ' ').trim()).filter(s => s && !/^(steps|tips?|trin|tip|مراحل|نکته):?$/i.test(s)).map(s => h('li', {}, s)))) : null,
       ex.tips && ex.tips.length ? h('div', {}, h('h3', {}, t('Tips')), h('ul', { class: 'steps' }, ex.tips.map(s => h('li', {}, s)))) : null,
       ex.custom ? h('div', {}, h('h3', {}, t('Your own exercise')), await customExButtons(ex, close, changed)) : null);

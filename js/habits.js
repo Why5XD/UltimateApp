@@ -7,7 +7,7 @@ import { sheet, toast, numInput, confirmBox } from './ui.js';
 import { refresh } from './app.js';
 import { native, pushWidgets } from './native.js';
 import { t, iso, normDigits } from './i18n.js';
-import { data, foodName } from './data.js';
+import { data, dataReady, foodName } from './data.js';
 
 /* ---------- pixel art ---------- */
 let icons = null;
@@ -301,6 +301,7 @@ export const drinkOf = hb => {
 const cupKcal = f => Math.round((f.n.kcal || 0) * f.portion.g / 100);
 const mealAt = date => { if (date !== today()) return 'Snacks'; const m = new Date().getHours() * 60 + new Date().getMinutes(); return m < 630 ? 'Breakfast' : m < 900 ? 'Lunch' : m < 1260 ? 'Dinner' : 'Snacks'; };
 async function syncDrink(date, hb, before, after) {
+  if (hb.id === 'coffee') await dataReady(); // 0.25.0: the café drinks are in the food list
   const f = drinkOf(hb);
   if (hb.id !== 'coffee' || after === before) return;
   if (after > before) { if (!f || f.black) return; } else {
@@ -403,6 +404,7 @@ function shortName(brand, nm) {
   return out || full.slice(0, 24);
 }
 export async function habitsSheet() {
+  await dataReady(); // coffee drink list
   await loadHabitIcons();
   let list = allHabits().map(x => ({ ...x }));
   const save = async () => { await saveSettings({ habits: list.map(x => ({ ...x })), habitsSetUp: true }); pushWidgets(); };

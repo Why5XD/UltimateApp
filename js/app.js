@@ -2,7 +2,7 @@
 import { autoBackup } from './native.js';
 import { setLang, t, tn, locale } from './i18n.js';
 import { h, $, db, today, loadSettings, saveSettings, settings, APP_VERSION } from './core.js';
-import { loadData, warmDrawings, upgradeChainRows } from './data.js';
+import { data, dataReady, warmDrawings, upgradeChainRows } from './data.js';
 import { toast, closeAllSheets, backable } from './ui.js';
 import { progressView, onboarding, weighSheet } from './view-progress.js';
 import { foodView, openAddFood, openScan, relogSheet } from './view-food.js';
@@ -49,6 +49,7 @@ async function render() {
   root.fab = null; // a view can set a floating action button
   // the tab bar is drawn first: a screen that fails to draw must never take away the way to the other tabs (and Settings)
   drawNav();
+  if (state.tab !== 'progress' || data.loaded) await dataReady(); // 0.25.0: Progress first, the big lists right after
   await VIEWS[state.tab](root);
   $('#view').replaceChildren(root);
   $('#fab').replaceChildren(...(root.fab ? [root.fab] : []));
@@ -99,16 +100,26 @@ export function applyTheme() {
 darkQuery && darkQuery.addEventListener && darkQuery.addEventListener('change', applyTheme);
 
 /* ---------- Rest timer ---------- */
-let restEnd = 0, restTotal = 0, restTick;
+let restEnd = 0, restTotal = 0, restTick, restEx = null, warned = false;
 // 0.20.2: the countdown survives a reload (Android often reloads the app in the background mid-rest)
-const keepRest = () => { try { if (restEnd) localStorage.setItem('lifestyle.rest', JSON.stringify({ end: restEnd, total: restTotal })); else localStorage.removeItem('lifestyle.rest'); } catch {} };
-export function startRest(seconds, end) {
-  restTotal = seconds; restEnd = end || Date.now() + seconds * 1000; keepRest();
+const keepRest = () => { try { if (restEnd) localStorage.setItem('lifestyle.rest', JSON.stringify({ end: restEnd, total: restTotal, ex: restEx })); else localStorage.removeItem('lifestyle.rest'); } catch {} };
+// 0.25.0: each exercise has its own rest time (view-train restFor); − / + in the timer changes it for next time too
+export function startRest(seconds, end, exId = null) {
+  restTotal = seconds; restEnd = end || Date.now() + seconds * 1000; restEx = exId; warned = Date.now() > restEnd - 10500; keepRest();
   clearInterval(restTick); restTick = setInterval(drawRest, 250); drawRest();
 }
 function resumeRest() {
   let r = null; try { r = JSON.parse(localStorage.getItem('lifestyle.rest') || 'null'); } catch {}
-  if (r && r.end > Date.now() && r.total > 0) startRest(r.total, r.end); else { restEnd = 0; keepRest(); }
+  if (r && r.end > Date.now() && r.total > 0) startRest(r.total, r.end, r.ex || null); else { restEnd = 0; keepRest(); }
+}
+let rememberT;
+function changeRest(sec) {
+  const left = (restEnd - Date.now()) / 1000;
+  if (sec < 0 && left + sec < 1) return stopRest();
+  restEnd += sec * 1000; restTotal = Math.max(10, restTotal + sec); if (sec > 0 && left + sec > 10.5) warned = false; keepRest(); drawRest();
+  // remembered for this exercise once the taps stop (5 × +15 s = one save)
+  clearTimeout(rememberT); const ex = restEx, tot = restTotal;
+  if (ex) rememberT = setTimeout(() => import('./view-train.js').then(m => m.rememberRest(ex, tot)).catch(() => {}), 800);
 }
 function stopRest() {
   clearInterval(restTick); restEnd = 0; keepRest();
@@ -118,11 +129,13 @@ function stopRest() {
 }
 // During a workout the rest countdown sits inside the "Now" card on Train (#rest-slot), and inside the
 // running-workout bar on the other screens. It never floats over the page.
-const mmss = s => `${Math.floor(s / 60).toLocaleString(locale())}:${(s % 60).toLocaleString(locale(), { minimumIntegerDigits: 2 })}`; // 1:05 (Persian digits in Persian)
+export const mmss = s => `${Math.floor(s / 60).toLocaleString(locale())}:${(s % 60).toLocaleString(locale(), { minimumIntegerDigits: 2 })}`; // 1:05 (Persian digits in Persian)
 function drawRest() {
   if (!restEnd) return;
   const left = Math.ceil((restEnd - Date.now()) / 1000);
-  if (left <= 0) { stopRest(); if (navigator.vibrate) navigator.vibrate([200, 100, 200]); toast(t('Rest is over. Next set!')); return; }
+  if (left <= 0) { stopRest(); if (navigator.vibrate && settings.restBuzz !== false) navigator.vibrate([200, 100, 200]); toast(t('Rest is over. Next set!')); return; }
+  // a short buzz 10 s before the end, so the next set can be ready (Settings → Preferences can switch both buzzes off)
+  if (left <= 10 && !warned) { warned = true; if (navigator.vibrate && settings.restWarn !== false && restTotal > 20) navigator.vibrate(120); }
   const slot = $('#rest-slot');
   if (slot) {
     let box = slot.querySelector('.restbox');
@@ -130,7 +143,8 @@ function drawRest() {
       box = h('div', { class: 'restbox' },
         h('div', { class: 'rest-bar' }, h('i')),
         h('div', { class: 'rest-row' }, h('span', {}, t('Rest')), h('b', { class: 'rest-time' }),
-          h('button', { class: 'chip', onclick: () => { restEnd += 15000; restTotal += 15; keepRest(); drawRest(); } }, t('+15 s')),
+          h('button', { class: 'chip', 'aria-label': t('15 seconds less rest'), onclick: () => changeRest(-15) }, t('−15 s')),
+          h('button', { class: 'chip', 'aria-label': t('15 seconds more rest'), onclick: () => changeRest(15) }, t('+15 s')),
           h('button', { class: 'chip', onclick: stopRest }, t('Skip'))));
       slot.replaceChildren(box);
     }
@@ -210,6 +224,7 @@ function updateOnReturn() {
 /* ---------- Actions from the Android widgets (and #action=... links) ---------- */
 export async function runAction(a) {
   closeAllSheets();
+  await dataReady(); // 0.25.0: a widget can open the app straight into Add food
   switch (a) {
     case 'progress': case 'food': case 'train': return go(a);
     case 'add-food': state.foodDate = today(); await go('food'); return openAddFood();
@@ -240,17 +255,20 @@ async function boot() {
     await loadSettings();
     await setLang(settings.ui); // English / Dansk / فارسی (right-to-left)
     applyTheme();
-    await loadData();
   } catch (e) {
     console.error(e);
     $('#view').replaceChildren(h('div', { class: 'empty' }, t('The app could not open its storage. If you are in a private/incognito tab, open it in a normal tab.')));
     return;
   }
-  $('#boot').remove();
-  await upgradeChainRows().catch(e => console.warn('chain fix', e)); // 0.21.0: old McDonald's / Burger King rows get their full numbers once
   await loadSupplements(); // 0.23.0: supplements sold in Denmark (names + what is in them) before anything is drawn
   await syncWidgetTaps().catch(() => {}); // glasses / supplements ticked off on the home-screen widget
   await refresh();
+  $('#boot').remove();
+  // 0.25.0: the food and exercise lists load after Progress is on the screen (a slow phone showed nothing for ~1.5 s)
+  dataReady().then(async () => {
+    await upgradeChainRows().catch(e => console.warn('chain fix', e)); // 0.21.0: old McDonald's / Burger King rows get their full numbers once
+    if (state.tab === 'progress' && state.needData && !document.querySelector('.sheet-wrap')) { state.needData = false; await refresh(); }
+  }).catch(e => console.error(e));
   if ((await db.all('workouts')).some(w => !w.finished)) resumeRest(); else keepRest(); // restEnd is 0 here: clears a stale one
   registerSW();
   const updated = settings.onboarded && settings.seenVersion !== APP_VERSION;

@@ -1,7 +1,7 @@
 // Progress screen (the app opens here): body weight, this week's calories and training, strength trends.
 // Also: weigh-in sheet, weigh-in history, and the first-launch goal setup.
 import { h, add, db, fmt, signed, num, today, addDays, parseIso, niceDate, dayInText, settings, saveSettings, sumNutrients, exerciseHistory, workoutVolume } from './core.js';
-import { data } from './data.js';
+import { data, dataReady } from './data.js';
 import { sheet, field, numInput, toast, header, card, spark, confirmBox } from './ui.js';
 import { refresh, openSettings, go, state } from './app.js';
 import { sportIcon, activityLabel, loadSportIcons, dayBonus } from './activity.js';
@@ -86,7 +86,11 @@ export async function progressView(root) {
   for (const w of workouts) for (const it of w.items) counts.set(it.exId, (counts.get(it.exId) || 0) + 1);
   const lifts = [];
   for (const [id] of [...counts].sort((a, b) => b[1] - a[1]).slice(0, 6)) {
-    const hist = await exerciseHistory(id), ex = data.exById.get(id);
+    // 0.25.0: the exercise list may still be loading at start: the name saved in the workout is used, and Progress is
+    // drawn again once the list is there (app.js boot)
+    let ex = data.exById.get(id);
+    if (!ex && !data.loaded) { const it = workouts.flatMap(w => w.items).find(x => x.exId === id); if (it) { ex = { id, name: it.name, wait: true }; state.needData = true; } }
+    const hist = await exerciseHistory(id);
     if (!hist.length || !ex) continue;
     const weighted = hist.some(x => x.top > 0);
     // a bodyweight-only day of a weighted lift (dips without the belt) is not "can lift 0 kg"
@@ -95,7 +99,7 @@ export async function progressView(root) {
     lifts.push({ ex, weighted, now: all[all.length - 1], best: Math.max(...all), first: all[0], vals });
   }
   add(root, card(t('Strength'), t('latest · change since you started'),
-    lifts.length ? lifts.map(l => h('button', { class: 'row tap', onclick: () => exerciseSheet(l.ex) },
+    lifts.length ? lifts.map(l => h('button', { class: 'row tap', onclick: async () => { await dataReady(); const ex = data.exById.get(l.ex.id); if (ex) exerciseSheet(ex); } },
       h('div', { class: 'grow' }, h('div', { class: 'nm' }, l.ex.name), h('div', { class: 'muted small' }, (l.weighted ? t('can lift about {kg} kg once', { kg: fmt(l.now, 1) }) : t('latest: {n} reps', { n: fmt(l.now) })) + (l.best > l.now ? ' · ' + t('best {v}', { v: fmt(l.best, l.weighted ? 1 : 0) }) : ''))),
       spark(l.vals, { w: 90, hgt: 30, fill: false, cls: 'mini' }),
       (() => { const dl = l.now - l.first, dp = l.weighted ? 1 : 0, ud = v => (l.weighted ? t('{v} kg', { v: signed(v, dp) }) : t('{v} reps', { v: signed(v, dp) }));

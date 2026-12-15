@@ -43,6 +43,10 @@ function equipmentClass(s) {
 const normName = s => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
 let more = [], versions = { families: [], dup: {} };
+// 0.25.0 faster start-up: Progress is drawn from the user's own data first; the big food and exercise lists (~4 MB of JSON)
+// are read right after (dataReady()). Every other screen, sheet and widget action waits for them (app.js render / runAction).
+let readyP = null;
+export function dataReady() { return readyP || (readyP = loadData().then(() => { data.loaded = true; })); }
 export async function loadData() {
   const [foods, everyday, takeaway, persian, coffee, peruvian, drawn, extra, mm, icons, customFoods, customEx, extraDrawings, aliases] = await Promise.all([
     getJson('data/foods/foods.json', { foods: [], units: {}, source: '' }),

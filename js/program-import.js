@@ -9,9 +9,9 @@ import { data } from './data.js';
 import { sheet, field, toast, confirmBox } from './ui.js';
 import { refresh } from './app.js';
 import { t, tn, lang } from './i18n.js';
-import { parseProgram } from './program.js';
+import { parseProgram, restFromNote, noteWithoutRest } from './program.js';
 import { matchExercise, normName } from './program-words.js';
-import { thumb, planText, planSheet, versionPicker, pickExercise, customExSheet, exerciseSheet, withItems } from './view-train.js';
+import { forgetRest, thumb, planText, planSheet, versionPicker, pickExercise, customExSheet, exerciseSheet, withItems } from './view-train.js';
 
 // example in the text box (placeholder), in the app's language
 const SAMPLE = {
@@ -23,9 +23,10 @@ const MAX_ROUTINES = 14;
 
 // parsed / AI item → { written, id, score, remembered, plan }
 const planOf = it => {
-  const p = { sets: it.sets ?? null, reps: it.reps ?? null, top: it.top ?? null, per: it.per && it.per.length ? it.per : null, kg: it.kg ?? null, note: it.note || '' };
+  const rest = restFromNote(it.note), p = { sets: it.sets ?? null, reps: it.reps ?? null, top: it.top ?? null, per: it.per && it.per.length ? it.per : null, kg: it.kg ?? null,
+    note: rest ? noteWithoutRest(it.note) : it.note || '', ...(rest ? { rest } : {}) }; // 0.25.0: "rest 90 s" sets the exercise's rest timer
   if (p.per && !p.sets) p.sets = p.per.length;
-  return p.sets == null && p.reps == null && !p.note && p.kg == null ? null : p;
+  return p.sets == null && p.reps == null && !p.note && p.kg == null && !p.rest ? null : p;
 };
 
 export async function readOffline(text) {
@@ -176,6 +177,7 @@ export function checkSheet(days, text = '', { ai = false } = {}) {
           const old = replace && have.find(r => r.name.trim().toLowerCase() === d.name.trim().toLowerCase());
           const rec = withItems(old ? { id: old.id, name: d.name.trim() } : { name: d.name.trim() }, d.items.map(x => ({ exId: x.id, plan: x.plan })));
           await db.put('routines', rec);
+          for (const x of d.items) if (x.plan && x.plan.rest) await forgetRest(x.id); // the program's rest wins over the one kept from the timer
         }
         // remember corrections for the next import
         const mem = await db.kv('programWords', {});
