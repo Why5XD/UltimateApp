@@ -44,7 +44,7 @@ export async function settingsView(root) {
     header(t('Settings'), null, { back: closeSettings }),
     card(t('Appearance'), null,
       h('div', { class: 'field' }, h('span', {}, t('Style')),
-        h('div', { class: 'seg', role: 'group', 'aria-label': t('Style') }, pick('style', 'clean', t('Clean')), pick('style', 'logbook', t('Logbook')))),
+        h('div', { class: 'seg wrap2', role: 'group', 'aria-label': t('Style') }, pick('style', 'clean', t('Clean')), pick('style', 'logbook', t('Logbook')), pick('style', 'christmas', t('Christmas')), pick('style', 'halloween', t('Halloween')))),
       h('div', { class: 'field' }, h('span', {}, t('Light or dark')),
         h('div', { class: 'seg', role: 'group', 'aria-label': t('Light or dark') }, pick('theme', 'light', t('Light|theme')), pick('theme', 'dark', t('Dark')), pick('theme', 'auto', t('Follow phone')))),
       h('p', { class: 'muted small' }, t('The phone\'s own button bar at the very bottom follows your phone\'s dark mode setting, not this one.'))),
