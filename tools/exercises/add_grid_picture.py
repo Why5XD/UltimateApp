@@ -15,7 +15,7 @@ Usage: python3 add_grid_picture.py <image> <picture number from chatgpt-grid-pro
          side by side.
 A review sheet (all rows, both positions, problems in red) is written next to the image as <image>-review.png:
 LOOK AT IT before publishing: the checks catch broken cuts, not a wrong exercise."""
-import json, os, sys
+import json, os, re, sys
 from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import add_picture as ap
@@ -118,7 +118,7 @@ def main(args):
             names = []
             for n, part in enumerate(parts, 1):
                 svg, _ = tr.trace(part, 640)          # both parts share one canvas size, so they stay lined up
-                name = f"gpt-{ex_id.replace('/', '_')}-{n}.svg"
+                name = f"gpt-{re.sub(r'[/:]', '_', ex_id)}-{n}.svg"  # m: ids (0.24.0 versions) -> gpt-m_<slug>
                 open(os.path.join(root, 'drawings', name), 'w').write(svg)
                 names.append(name)
             extra[ex_id] = names

@@ -158,8 +158,9 @@ export async function loadData() {
   // 0.24.0 versions: added exercises borrow the drawing of the closest one (`from`), or show the muscle picture
   for (const e of more) {
     const from = e.from && byId.get(e.from) || list.find(x => x.id === e.from);
+    const own = (extraDrawings[e.id] || []).map(d => 'data/exercises/drawings/' + d); // its own ChatGPT drawing (tools/exercises/make_version_prompts.py)
     list.push({ id: e.id, name: e.name, primary: e.primary || [], secondary: e.secondary || [], equipment: e.equipment || 'Other', steps: e.steps || [], tips: e.tips || [],
-      drawings: from ? from.drawings : [], added: true, ...(from ? { picFrom: from.id } : {}) });
+      ...(own.length ? { drawings: own } : { drawings: from ? from.drawings : [], ...(from ? { picFrom: from.id } : {}) }), added: true });
   }
   // the same exercise twice under two names: the dropped one is hidden from lists (kept for old routines, like the alias twins)
   for (const x of list) { const keep = versions.dup && versions.dup[x.id]; if (keep && !x.hidden) { x.hidden = true; x.twin = keep; } }
