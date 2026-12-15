@@ -9,7 +9,8 @@ const getJson = async (url, fallback) => { try { const r = await fetch(url); if 
 /* ---------- Muscles ---------- */
 export const BODY_PARTS = {
   Chest: ['chest'], Back: ['upper_back', 'lower_back', 'trapezius'], Shoulders: ['front_deltoids', 'back_deltoids'],
-  Arms: ['biceps', 'triceps', 'forearm'], Legs: ['quadriceps', 'hamstring', 'gluteal', 'calves', 'adductor', 'abductors'], Core: ['abs', 'obliques'],
+  // 0.25.0 (owner): Arms split into Biceps / Triceps / Forearms so the muscle is quicker to find
+  Biceps: ['biceps'], Triceps: ['triceps'], Forearms: ['forearm'], Legs: ['quadriceps', 'hamstring', 'gluteal', 'calves', 'adductor', 'abductors'], Core: ['abs', 'obliques'],
 };
 const MUSCLE_WORDS = [
   [/rear delt|posterior delt/, ['back_deltoids']], [/delt|shoulder/, ['front_deltoids', 'back_deltoids']],
@@ -577,6 +578,7 @@ export function muscleSvg(primary = [], secondary = [], height = 150) {
 // Quietly download all exercise drawings once so they work offline later.
 export async function warmDrawings() {
   if (!('caches' in window) || !navigator.onLine) return;
+  await dataReady(); // 0.25.0: the exercise list may still be loading (an empty list must never be marked "all downloaded")
   const urls = [...new Set(data.exercises.flatMap(e => e.drawings))];
   // "already downloaded?" key: changes when a drawing is added, renamed or replaced (DRAW_VERSION), not only the count
   let sum = 0; for (const u of urls) for (let i = 0; i < u.length; i++) sum = (sum * 31 + u.charCodeAt(i)) | 0;
@@ -588,8 +590,9 @@ export async function warmDrawings() {
   if (!cache) return;
   if (mark === key && (await cache.keys()).length >= urls.length) return;
   try {
-    for (let i = 0; i < urls.length; i += 8) {
-      await Promise.all(urls.slice(i, i + 8).map(async u => { if (!(await cache.match(u))) await cache.add(u); }));
+    // 4 at a time: leaves free connections for the update check and the user's own taps (0.25.0; was 8)
+    for (let i = 0; i < urls.length; i += 4) {
+      await Promise.all(urls.slice(i, i + 4).map(async u => { if (!(await cache.match(u))) await cache.add(u); }));
     }
     try { localStorage.setItem('drawingsCached', key); } catch { /* fine: the cache check above still works */ }
   } catch { /* try again next launch */ }

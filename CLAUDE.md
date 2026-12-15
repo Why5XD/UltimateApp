@@ -199,6 +199,11 @@ phone's data is tied to the web address and database name, so never rename those
     ≥ 2× in 90 days first, then everyday foods and 2 Persian dishes, amounts cut to ⅔ / ½ portion when that fits; chips High protein /
     Light / Snack / Meal; + logs with Undo. Under 80 kcal left: only very light foods + an honest note. Tests t61train, t62hist, t63fits.
   - Drawings for 131 exercise versions (ChatGPT pictures 32-38 + fix-up 39; `versions: true` groups in chatgpt-grid-prompts.json).
+  - Body-part chips (owner): Arms split into Biceps / Triceps / Forearms (`BODY_PARTS` in data.js). Own exercises saved as "Arms"
+    (primary biceps+triceps+forearm) show under all three and open as Biceps in "Change". Test t64arms.
+  - warmDrawings waits for dataReady() (an empty list was marked "all downloaded") and fetches 4 at a time (was 8): on an HTTP/1.1
+    server the 8 parallel picture downloads took every connection and the update check waited behind ~1,700 files (t56update).
+  - Tests run 3 at a time: scratchpad `psuite.sh` (t56update, t58aiprog, t60swdiff one by one at the end; they start servers).
   Persian batch 13 (`persian-research-13.json`, `persian-micros-I.json`, 148 dishes): kuku kadoo, dal adas, mahi shekam por, khorak-e
   loobia, jaghur baghur (less sure), dolmeh bademjan (less sure). STILL TO DO: pashmak, lavashak, sweet ajil, halim bademjan, kaleh
   pacheh, keshmesh polo, kabab bakhtiari, ash-e doogh.

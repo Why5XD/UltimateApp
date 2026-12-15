@@ -575,7 +575,7 @@ export function pickExercise(onPick, { browse = false, query = '' } = {}) {
 export function customExSheet(name, done, old) {
   sheet(old ? t('Change my exercise') : t('My own exercise'), (b, close) => {
     const nm = h('input', { type: 'text', value: old ? old.name : name || '', placeholder: t('Exercise name'), maxLength: 50 });
-    const partNow = old ? Object.keys(BODY_PARTS).find(p => BODY_PARTS[p].join() === (old.primary || []).join()) : null;
+    const partNow = old ? Object.keys(BODY_PARTS).find(p => BODY_PARTS[p].join() === (old.primary || []).join()) || Object.keys(BODY_PARTS).find(p => BODY_PARTS[p].includes((old.primary || [])[0])) : null; // own exercises saved as "Arms" (before 0.25.0) open as Biceps
     const part = h('select', {}, Object.keys(BODY_PARTS).map(p => h('option', { value: p, selected: p === partNow }, t(p))));
     const eqs = ['Barbell', 'Dumbbell', 'Cable', 'Machine', 'Bodyweight', 'Other'];
     const eq = h('select', {}, eqs.map(p => h('option', { value: p, selected: old && old.equipment === p }, t(p))));
