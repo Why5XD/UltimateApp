@@ -26,6 +26,7 @@
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html { background: var(--bg); }
+#fx { display: none; } /* empty layer for the seasonal styles' moving decorations (css/christmas.css, css/halloween.css); never shown in Clean / Logbook */
 body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 Inter, Roboto, system-ui, -apple-system, "Segoe UI", sans-serif; min-height: 100dvh; overscroll-behavior-y: none; touch-action: manipulation; }
 button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; background: none; border: 0; padding: 0; text-align: inherit; }
