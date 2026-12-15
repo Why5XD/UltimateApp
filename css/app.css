@@ -505,6 +505,8 @@ body.has-running #view { padding-bottom: calc(150px + env(safe-area-inset-bottom
 [data-style="logbook"] .barbox i, [data-style="logbook"] .sqbox i { border-radius: 1px; }
 /* Logbook light: drawings are white; blend them into the cream paper instead of showing a whiter box (0.9.9) */
 [data-style="logbook"]:not([data-theme="dark"]) img.draw { mix-blend-mode: multiply; }
+[data-style="logbook"]:not([data-theme="dark"]) .anim img.draw { mix-blend-mode: normal; } /* the 2 stacked animation frames: the top one must hide the other (both showed at once) */
+[data-style="logbook"]:not([data-theme="dark"]) .anim { mix-blend-mode: multiply; } /* ...so the whole box is blended once instead (0.25.1) */
 
 /* ---------- Water & supplements (0.10.0) ---------- */
 .hpic { position: relative; display: inline-grid; place-items: center; flex: none; }

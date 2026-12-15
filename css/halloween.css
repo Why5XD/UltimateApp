@@ -1,1 +1,189 @@
-/* Halloween style: being finished (placeholder so the offline copy is complete) */
+/* ==================== Halloween style (final = candidate A "Halloween night" + grafts from B and C) ====================
+   Sibling of the Christmas look from the owner's reference pictures: night sky with faint stars, a big moon and
+   small bats in the top corners (page background only), purple -> dark hero cards with a thin glowing edge, heavy
+   tight headings, small uppercase letter-spaced kickers, pumpkin-orange main buttons and tags, tilted NEXT / NOW
+   stickers, faint cobwebs in empty card corners. Light = "harvest afternoon" (parchment + pale orange sky).
+   Every decoration sits BEHIND the content (z-index -1 / background layers, pointer-events: none).
+   Archivo Black is declared in app.css (shared with Christmas). Loaded by index.html after app.css. */
+
+/* ---------- light: "harvest afternoon" ---------- */
+[data-style="halloween"] {
+  --bg: #f6ead8; --card: #fffaf3; --card2: #faf0e3; --ink: #24162b; --dim: #6b586e; --faint: #76616f;
+  --line: #ecdbc4; --chip: #f2e3cf; --acc: #6a2fc4; --acc-ink: #ffffff; --acc-soft: #efe3fc;
+  --good: #17733d; --good-soft: #e2f3e4; --warn: #c0143c; --warn-soft: #fce1e6; --gold: #b06a00;
+  --p: #e8650c; --c: #7a3fd6; --f: #e0a800; --fb: #2a9150;
+  --primary: #f47c16; --primary-ink: #1c0d03;
+  --shadow: 0 0 0 1px #ebd9c1, 0 6px 18px -12px #7a4a2040; --fab-shadow: 0 8px 22px #b4561a40;
+  --nav: #fff8eef2; --scrim: #2a14208c; --sheet: #fffaf3;
+  --draw-filter: none; --draw-bg: #ffffff;
+  --mm-cold: #eadbc8; --mm-warm: #f2a69c; --mm-hot: #d22c46;
+  --kick: #7434d0; --tag: #f47c16; --tag-ink: #1c0d03; --nav-on: #b4470a;
+  --hero: radial-gradient(130% 90% at 100% 0%, #ffbf7a55 0%, #ffbf7a00 58%), linear-gradient(155deg, #efe1ff 0%, #f8efff 42%, #fff6ec 100%);
+  --hero-edge: 0 0 0 1px #c19cf0, 0 8px 24px -10px #8a4fd955;
+  --hero-trk: #6a2fc41a;
+  --event: linear-gradient(180deg, #ffd9b8 0%, #fae3ec 70px, #fffaf3 180px); --event-edge: inset 0 0 0 1px #efb98e, 0 8px 22px -12px #c2561e40;
+  --soft-bg: #6b3fe0; --soft-ink: #ffffff; --soft-edge: inset 0 1px 0 #ffffff33, 0 4px 12px -6px #6b3fe099;
+  --hw-sheetbat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='38' height='13' viewBox='1 2.8 38 13'%3E%3Cpath fill='%237a5a8c' d='M20 6.2L21.3 3.6L21.8 6.4C23 6 24.5 6.4 25.5 7.6C28 4.8 32.5 3.6 38 4.8C35.8 6.4 35 8.4 35.2 10.6C33.4 9.6 31.4 9.8 30 11.4C28.6 10.2 26.4 10.4 25 12.4C23.4 11.6 21.6 12.4 20 15C18.4 12.4 16.6 11.6 15 12.4C13.6 10.4 11.4 10.2 10 11.4C8.6 9.8 6.6 9.6 4.8 10.6C5 8.4 4.2 6.4 2 4.8C7.5 3.6 12 4.8 14.5 7.6C15.5 6.4 17 6 18.2 6.4L18.7 3.6Z'/%3E%3Ccircle cx='19.1' cy='7.6' r='.75' fill='%23f47c16'/%3E%3Ccircle cx='20.9' cy='7.6' r='.75' fill='%23f47c16'/%3E%3C/svg%3E"); --hw-face: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='10' viewBox='0 0 18 10'%3E%3Cpath fill='%233a1405' d='M2.4 4.2L5 .6L7.6 4.2ZM10.4 4.2L13 .6L15.6 4.2ZM9 5.4L10 6.9L8 6.9Z M1.2 6.4Q9 12.4 16.8 6.4L14.6 6.9L13.4 8.3L11.9 7.3L10.4 8.8L9 7.6L7.6 8.8L6.1 7.3L4.6 8.3L3.4 6.9Z'/%3E%3C/svg%3E");
+  /* decorations (data-URI SVGs), swapped per theme */
+  --hw-haze: linear-gradient(180deg, #f6ead8 0px, #fde1bf 44px, #ffd9ad 92px, #fbe3c4 200px, #f6ead8 350px); --hw-l2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='340'%3E%3Cg transform='translate(155 189) rotate(333) scale(1.13)' opacity='0.42'%3E%3Cpath fill='%23e0873a' d='M0 -5C3 -4 4 -1 3 2C2 4 0 5 0 5C0 5 -2 4 -3 2C-4 -1 -3 -4 0 -5Z'/%3E%3Cpath d='M0 -4V6' stroke='%23e0873a' stroke-width='.6' opacity='.8'/%3E%3C/g%3E%3Cg transform='translate(173 198) rotate(66) scale(1.16)' opacity='0.38'%3E%3Cpath fill='%23c8602a' d='M0 -5C3 -4 4 -1 3 2C2 4 0 5 0 5C0 5 -2 4 -3 2C-4 -1 -3 -4 0 -5Z'/%3E%3Cpath d='M0 -4V6' stroke='%23c8602a' stroke-width='.6' opacity='.8'/%3E%3C/g%3E%3Cg transform='translate(212 264) rotate(34) scale(1.05)' opacity='0.4'%3E%3Cpath fill='%23b8892a' d='M0 -5C3 -4 4 -1 3 2C2 4 0 5 0 5C0 5 -2 4 -3 2C-4 -1 -3 -4 0 -5Z'/%3E%3Cpath d='M0 -4V6' stroke='%23b8892a' stroke-width='.6' opacity='.8'/%3E%3C/g%3E%3Cg transform='translate(39 269) rotate(250) scale(0.92)' opacity='0.36'%3E%3Cpath fill='%23d8743a' d='M0 -5C3 -4 4 -1 3 2C2 4 0 5 0 5C0 5 -2 4 -3 2C-4 -1 -3 -4 0 -5Z'/%3E%3Cpath d='M0 -4V6' stroke='%23d8743a' stroke-width='.6' opacity='.8'/%3E%3C/g%3E%3Cg transform='translate(324 319) rotate(235) scale(1.21)' opacity='0.34'%3E%3Cpath fill='%23a8662a' d='M0 -5C3 -4 4 -1 3 2C2 4 0 5 0 5C0 5 -2 4 -3 2C-4 -1 -3 -4 0 -5Z'/%3E%3Cpath d='M0 -4V6' stroke='%23a8662a' stroke-width='.6' opacity='.8'/%3E%3C/g%3E%3C/svg%3E"); --hw-l3: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cg fill='%23c98a4a'%3E%3Ccircle cx='62.9' cy='141.3' r='0.78' opacity='0.28'/%3E%3Ccircle cx='162.2' cy='18.8' r='0.61' opacity='0.32'/%3E%3Ccircle cx='68.4' cy='62.0' r='1.10' opacity='0.26'/%3E%3Ccircle cx='216.1' cy='123.9' r='0.92' opacity='0.21'/%3E%3Ccircle cx='164.5' cy='224.2' r='0.86' opacity='0.31'/%3E%3Ccircle cx='173.9' cy='18.4' r='0.98' opacity='0.28'/%3E%3Ccircle cx='79.1' cy='9.9' r='1.03' opacity='0.26'/%3E%3Ccircle cx='186.0' cy='227.0' r='0.96' opacity='0.34'/%3E%3Ccircle cx='103.1' cy='207.0' r='0.82' opacity='0.34'/%3E%3Ccircle cx='227.0' cy='26.9' r='0.67' opacity='0.22'/%3E%3Ccircle cx='249.2' cy='113.7' r='0.91' opacity='0.23'/%3E%3Ccircle cx='131.9' cy='100.8' r='0.78' opacity='0.28'/%3E%3C/g%3E%3C/svg%3E");
+  --hw-sizes: 100% 350px, 340px 340px, 260px 260px; --hw-twinkle: none;
+  --hw-bats-s: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='22' viewBox='0 0 96 22'%3E%3Cdefs%3E%3Cpath id='b' d='M20 6.2L21.3 3.6L21.8 6.4C23 6 24.5 6.4 25.5 7.6C28 4.8 32.5 3.6 38 4.8C35.8 6.4 35 8.4 35.2 10.6C33.4 9.6 31.4 9.8 30 11.4C28.6 10.2 26.4 10.4 25 12.4C23.4 11.6 21.6 12.4 20 15C18.4 12.4 16.6 11.6 15 12.4C13.6 10.4 11.4 10.2 10 11.4C8.6 9.8 6.6 9.6 4.8 10.6C5 8.4 4.2 6.4 2 4.8C7.5 3.6 12 4.8 14.5 7.6C15.5 6.4 17 6 18.2 6.4L18.7 3.6Z'/%3E%3C/defs%3E%3Cg fill='%235a3a6c' opacity='0.55'%3E%3Cuse href='%23b' transform='translate(20 10) rotate(12) scale(0.600) translate(-20 -9)'/%3E%3Cuse href='%23b' transform='translate(56 6) rotate(-10) scale(0.350) translate(-20 -9)'/%3E%3Cuse href='%23b' transform='translate(82 14) rotate(6) scale(0.250) translate(-20 -9)'/%3E%3C/g%3E%3C/svg%3E"); --hw-bats-e: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='30' viewBox='0 0 150 30'%3E%3Cdefs%3E%3Cpath id='b' d='M20 6.2L21.3 3.6L21.8 6.4C23 6 24.5 6.4 25.5 7.6C28 4.8 32.5 3.6 38 4.8C35.8 6.4 35 8.4 35.2 10.6C33.4 9.6 31.4 9.8 30 11.4C28.6 10.2 26.4 10.4 25 12.4C23.4 11.6 21.6 12.4 20 15C18.4 12.4 16.6 11.6 15 12.4C13.6 10.4 11.4 10.2 10 11.4C8.6 9.8 6.6 9.6 4.8 10.6C5 8.4 4.2 6.4 2 4.8C7.5 3.6 12 4.8 14.5 7.6C15.5 6.4 17 6 18.2 6.4L18.7 3.6Z'/%3E%3C/defs%3E%3Cg fill='%235a3a6c' opacity='0.55'%3E%3Cuse href='%23b' transform='translate(118 12) rotate(-8) scale(0.550) translate(-20 -9)'/%3E%3Cuse href='%23b' transform='translate(82 7) rotate(10) scale(0.350) translate(-20 -9)'/%3E%3Cuse href='%23b' transform='translate(140 23) rotate(-18) scale(0.275) translate(-20 -9)'/%3E%3C/g%3E%3C/svg%3E"); --hw-moon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='110' viewBox='0 0 110 110'%3E%3Cdefs%3E%3CradialGradient id='h'%3E%3Cstop offset='0' stop-color='%23ff9f3d' stop-opacity='.34'/%3E%3Cstop offset='.6' stop-color='%23ffb35c' stop-opacity='.12'/%3E%3Cstop offset='1' stop-color='%23ffb35c' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='m' cx='.38' cy='.36' r='.75'%3E%3Cstop offset='0' stop-color='%23ffe9c4'/%3E%3Cstop offset='.65' stop-color='%23ffc27a'/%3E%3Cstop offset='1' stop-color='%23f39a3e'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='80' cy='34' r='29.5' fill='url(%23h)' transform='translate(80 34) scale(1.75) translate(-80 -34)'/%3E%3Ccircle cx='80' cy='34' r='29' fill='url(%23m)'/%3E%3Cg fill='%23e98a35' opacity='0.5'%3E%3Ccircle cx='70' cy='26' r='5'/%3E%3Ccircle cx='88' cy='44' r='6.5'/%3E%3Ccircle cx='86' cy='22' r='3'/%3E%3Ccircle cx='72' cy='45' r='2.6'/%3E%3Ccircle cx='96' cy='31' r='2.2'/%3E%3C/g%3E%3C/svg%3E");
+  --hw-web: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M40 0L13.1 4.1M40 0L22.5 9.9M40 0L30.1 17.5M40 0L35.9 26.9M27.1 0.0Q30.7 0.6 30.9 1.4M30.9 1.4Q33.7 2.0 34.0 3.4M34.0 3.4Q36.1 3.9 36.6 6.0M36.6 6.0Q38.0 6.3 38.6 9.1M38.6 9.1Q39.4 9.3 40.0 12.9M18.0 0.0Q24.2 1.0 24.4 2.4M24.4 2.4Q29.2 3.4 29.8 5.8M29.8 5.8Q33.3 6.7 34.2 10.2M34.2 10.2Q36.6 10.8 37.6 15.6M37.6 15.6Q39.0 15.8 40.0 22.0M9.6 0.0Q18.2 1.4 18.5 3.3M18.5 3.3Q25.1 4.7 26.0 7.9M26.0 7.9Q30.8 9.2 32.1 14.0M32.1 14.0Q35.3 14.9 36.7 21.5M36.7 21.5Q38.6 21.8 40.0 30.4M2.0 0.0Q12.8 1.7 13.1 4.1M13.1 4.1Q21.4 5.9 22.5 9.9M22.5 9.9Q28.5 11.5 30.1 17.5M30.1 17.5Q34.1 18.6 35.9 26.9M35.9 26.9Q38.3 27.2 40.0 38.0' fill='none' stroke='%236b4a7a' stroke-width='.8' stroke-linecap='round' opacity='0.3'/%3E%3C/svg%3E"); --hw-web-r: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg transform='translate(40 0) scale(-1 1)'%3E%3Cpath d='M40 0L13.1 4.1M40 0L22.5 9.9M40 0L30.1 17.5M40 0L35.9 26.9M27.1 0.0Q30.7 0.6 30.9 1.4M30.9 1.4Q33.7 2.0 34.0 3.4M34.0 3.4Q36.1 3.9 36.6 6.0M36.6 6.0Q38.0 6.3 38.6 9.1M38.6 9.1Q39.4 9.3 40.0 12.9M18.0 0.0Q24.2 1.0 24.4 2.4M24.4 2.4Q29.2 3.4 29.8 5.8M29.8 5.8Q33.3 6.7 34.2 10.2M34.2 10.2Q36.6 10.8 37.6 15.6M37.6 15.6Q39.0 15.8 40.0 22.0M9.6 0.0Q18.2 1.4 18.5 3.3M18.5 3.3Q25.1 4.7 26.0 7.9M26.0 7.9Q30.8 9.2 32.1 14.0M32.1 14.0Q35.3 14.9 36.7 21.5M36.7 21.5Q38.6 21.8 40.0 30.4M2.0 0.0Q12.8 1.7 13.1 4.1M13.1 4.1Q21.4 5.9 22.5 9.9M22.5 9.9Q28.5 11.5 30.1 17.5M30.1 17.5Q34.1 18.6 35.9 26.9M35.9 26.9Q38.3 27.2 40.0 38.0' fill='none' stroke='%236b4a7a' stroke-width='.8' stroke-linecap='round' opacity='0.3'/%3E%3C/g%3E%3C/svg%3E"); --hw-spider: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='62' viewBox='0 0 24 62'%3E%3Cpath d='M12 0V40' stroke='%234b2f5a99' stroke-width='.8'/%3E%3Cpath d='M9 44Q4 41.0 0.5 46.0M9 46Q4 44.2 0.5 49.6M9 48Q4 47.4 0.5 53.2M9 50Q4 50.6 0.5 56.8M15 44Q20 41.0 23.5 46.0M15 46Q20 44.2 23.5 49.6M15 48Q20 47.4 23.5 53.2M15 50Q20 50.6 23.5 56.8' fill='none' stroke='%234b2f5a' stroke-width='1.3' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='42.5' r='3.4' fill='%234b2f5a'/%3E%3Cellipse cx='12' cy='49.5' rx='5' ry='5.8' fill='%234b2f5a'/%3E%3Ccircle cx='10.6' cy='42' r='1' fill='%23ffe2b0'/%3E%3Ccircle cx='13.4' cy='42' r='1' fill='%23ffe2b0'/%3E%3C/svg%3E");
+  color-scheme: light;
+}
+/* ---------- dark: "Halloween night" ---------- */
+[data-style="halloween"][data-theme="dark"] {
+  --bg: #120d16; --card: #1b1421; --card2: #231a2b; --ink: #f5eefb; --dim: #b9aac8; --faint: #9384a6;
+  --line: #33283e; --chip: #2a2033; --acc: #c4a1ff; --acc-ink: #120d16; --acc-soft: #2f2448;
+  --good: #8be07a; --good-soft: #1c2e1e; --warn: #ff7088; --warn-soft: #3a1a25; --gold: #ffc94d;
+  --p: #ff9a4a; --c: #b48cff; --f: #ffd65c; --fb: #5fd49a;
+  --primary: #ff8c1a; --primary-ink: #160b02;
+  --shadow: 0 0 0 1px #2e2339; --fab-shadow: 0 8px 24px #00000099;
+  --nav: #140e19f2; --scrim: #07040acc; --sheet: #1b1421;
+  --draw-filter: invert(1); --draw-bg: #000000;
+  --mm-cold: #3a2e46; --mm-warm: #9a4a5e; --mm-hot: #ff6170;
+  --kick: #c9a8ff; --tag: #ff8c1a; --tag-ink: #160b02; --nav-on: #ff9a3d;
+  --hero: radial-gradient(130% 90% at 100% 0%, #ff8a1a26 0%, #ff8a1a00 55%), linear-gradient(155deg, #3b1f63 0%, #27163f 46%, #1b1421 100%);
+  --hero-edge: 0 0 0 1px #9d6bff99, 0 0 22px -6px #9d6bffaa, inset 0 1px 0 #ffffff12;
+  --hero-trk: #ffffff17;
+  --event: linear-gradient(180deg, #4a2414 0%, #381a35 70px, #1b1421 180px); --event-edge: inset 0 0 0 1px #ff8c1a59, 0 0 20px -8px #ff8c1a66;
+  --soft-bg: #7444ee; --soft-ink: #ffffff; --soft-edge: inset 0 1px 0 #ffffff2e, 0 0 16px -6px #7444eeaa;
+  --hw-sheetbat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='38' height='13' viewBox='1 2.8 38 13'%3E%3Cpath fill='%238f7bb8' d='M20 6.2L21.3 3.6L21.8 6.4C23 6 24.5 6.4 25.5 7.6C28 4.8 32.5 3.6 38 4.8C35.8 6.4 35 8.4 35.2 10.6C33.4 9.6 31.4 9.8 30 11.4C28.6 10.2 26.4 10.4 25 12.4C23.4 11.6 21.6 12.4 20 15C18.4 12.4 16.6 11.6 15 12.4C13.6 10.4 11.4 10.2 10 11.4C8.6 9.8 6.6 9.6 4.8 10.6C5 8.4 4.2 6.4 2 4.8C7.5 3.6 12 4.8 14.5 7.6C15.5 6.4 17 6 18.2 6.4L18.7 3.6Z'/%3E%3Ccircle cx='19.1' cy='7.6' r='.75' fill='%23ffa53d'/%3E%3Ccircle cx='20.9' cy='7.6' r='.75' fill='%23ffa53d'/%3E%3C/svg%3E"); --hw-face: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='10' viewBox='0 0 18 10'%3E%3Cpath fill='%232a0f04' d='M2.4 4.2L5 .6L7.6 4.2ZM10.4 4.2L13 .6L15.6 4.2ZM9 5.4L10 6.9L8 6.9Z M1.2 6.4Q9 12.4 16.8 6.4L14.6 6.9L13.4 8.3L11.9 7.3L10.4 8.8L9 7.6L7.6 8.8L6.1 7.3L4.6 8.3L3.4 6.9Z'/%3E%3C/svg%3E");
+  --hw-haze: radial-gradient(260px 220px at 100% 0%, #7a3fd633, #7a3fd600); --hw-l2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280'%3E%3Cg fill='%23e9dfff'%3E%3Ccircle cx='91.4' cy='43.6' r='1.02' opacity='0.28'/%3E%3Ccircle cx='149.9' cy='102.9' r='0.64' opacity='0.43'/%3E%3Ccircle cx='12.3' cy='121.7' r='0.65' opacity='0.28'/%3E%3Ccircle cx='119.2' cy='230.2' r='0.68' opacity='0.33'/%3E%3Ccircle cx='175.2' cy='263.6' r='0.98' opacity='0.39'/%3E%3Ccircle cx='271.4' cy='14.9' r='1.16' opacity='0.35'/%3E%3Ccircle cx='41.8' cy='34.5' r='0.80' opacity='0.54'/%3E%3Ccircle cx='51.9' cy='162.5' r='1.02' opacity='0.38'/%3E%3Ccircle cx='153.2' cy='19.3' r='0.64' opacity='0.32'/%3E%3Ccircle cx='189.8' cy='120.0' r='0.80' opacity='0.45'/%3E%3Ccircle cx='127.1' cy='84.7' r='1.12' opacity='0.49'/%3E%3Ccircle cx='69.4' cy='160.5' r='0.94' opacity='0.56'/%3E%3Ccircle cx='203.3' cy='81.5' r='1.24' opacity='0.29'/%3E%3Ccircle cx='117.4' cy='211.0' r='0.70' opacity='0.42'/%3E%3Ccircle cx='12.8' cy='186.4' r='1.10' opacity='0.45'/%3E%3Ccircle cx='243.6' cy='88.6' r='1.05' opacity='0.46'/%3E%3Ccircle cx='162.1' cy='127.9' r='1.15' opacity='0.58'/%3E%3Ccircle cx='132.9' cy='185.3' r='0.64' opacity='0.50'/%3E%3C/g%3E%3C/svg%3E"); --hw-l3: none;
+  --hw-sizes: auto, 280px 280px, auto; --hw-twinkle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='410' height='410'%3E%3Cg fill='%23fff3d6'%3E%3Cpath opacity='0.9' d='M60 86Q60 90 64 90Q60 90 60 94Q60 90 56 90Q60 90 60 86Z'/%3E%3Ccircle cx='60' cy='90' r='0.88' opacity='0.9'/%3E%3Cpath opacity='0.8' d='M250 37Q250 40 253 40Q250 40 250 43Q250 40 247 40Q250 40 250 37Z'/%3E%3Ccircle cx='250' cy='40' r='0.66' opacity='0.8'/%3E%3Cpath opacity='0.9' d='M330 255.5Q330 260 334.5 260Q330 260 330 264.5Q330 260 325.5 260Q330 260 330 255.5Z'/%3E%3Ccircle cx='330' cy='260' r='0.99' opacity='0.9'/%3E%3Cpath opacity='0.7' d='M130 327Q130 330 133 330Q130 330 130 333Q130 330 127 330Q130 330 130 327Z'/%3E%3Ccircle cx='130' cy='330' r='0.66' opacity='0.7'/%3E%3Cpath opacity='0.7' d='M205 187.5Q205 190 207.5 190Q205 190 205 192.5Q205 190 202.5 190Q205 190 205 187.5Z'/%3E%3Ccircle cx='205' cy='190' r='0.55' opacity='0.7'/%3E%3Cpath opacity='0.6' d='M380 137.5Q380 140 382.5 140Q380 140 380 142.5Q380 140 377.5 140Q380 140 380 137.5Z'/%3E%3Ccircle cx='380' cy='140' r='0.55' opacity='0.6'/%3E%3C/g%3E%3C/svg%3E");
+  --hw-bats-s: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='22' viewBox='0 0 96 22'%3E%3Cdefs%3E%3Cpath id='b' d='M20 6.2L21.3 3.6L21.8 6.4C23 6 24.5 6.4 25.5 7.6C28 4.8 32.5 3.6 38 4.8C35.8 6.4 35 8.4 35.2 10.6C33.4 9.6 31.4 9.8 30 11.4C28.6 10.2 26.4 10.4 25 12.4C23.4 11.6 21.6 12.4 20 15C18.4 12.4 16.6 11.6 15 12.4C13.6 10.4 11.4 10.2 10 11.4C8.6 9.8 6.6 9.6 4.8 10.6C5 8.4 4.2 6.4 2 4.8C7.5 3.6 12 4.8 14.5 7.6C15.5 6.4 17 6 18.2 6.4L18.7 3.6Z'/%3E%3C/defs%3E%3Cg fill='%235b4777' opacity='1'%3E%3Cuse href='%23b' transform='translate(20 10) rotate(12) scale(0.600) translate(-20 -9)'/%3E%3Cuse href='%23b' transform='translate(56 6) rotate(-10) scale(0.350) translate(-20 -9)'/%3E%3Cuse href='%23b' transform='translate(82 14) rotate(6) scale(0.250) translate(-20 -9)'/%3E%3C/g%3E%3C/svg%3E"); --hw-bats-e: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='30' viewBox='0 0 150 30'%3E%3Cdefs%3E%3Cpath id='b' d='M20 6.2L21.3 3.6L21.8 6.4C23 6 24.5 6.4 25.5 7.6C28 4.8 32.5 3.6 38 4.8C35.8 6.4 35 8.4 35.2 10.6C33.4 9.6 31.4 9.8 30 11.4C28.6 10.2 26.4 10.4 25 12.4C23.4 11.6 21.6 12.4 20 15C18.4 12.4 16.6 11.6 15 12.4C13.6 10.4 11.4 10.2 10 11.4C8.6 9.8 6.6 9.6 4.8 10.6C5 8.4 4.2 6.4 2 4.8C7.5 3.6 12 4.8 14.5 7.6C15.5 6.4 17 6 18.2 6.4L18.7 3.6Z'/%3E%3C/defs%3E%3Cg fill='%235b4777' opacity='1'%3E%3Cuse href='%23b' transform='translate(118 12) rotate(-8) scale(0.550) translate(-20 -9)'/%3E%3Cuse href='%23b' transform='translate(82 7) rotate(10) scale(0.350) translate(-20 -9)'/%3E%3Cuse href='%23b' transform='translate(140 23) rotate(-18) scale(0.275) translate(-20 -9)'/%3E%3C/g%3E%3C/svg%3E"); --hw-moon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='110' viewBox='0 0 110 110'%3E%3Cdefs%3E%3CradialGradient id='h'%3E%3Cstop offset='0' stop-color='%23ffcf8a' stop-opacity='.20'/%3E%3Cstop offset='.55' stop-color='%23a774ff' stop-opacity='.10'/%3E%3Cstop offset='1' stop-color='%23a774ff' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='m' cx='.38' cy='.36' r='.75'%3E%3Cstop offset='0' stop-color='%23fff6de'/%3E%3Cstop offset='.7' stop-color='%23f4dcaa'/%3E%3Cstop offset='1' stop-color='%23e2bd7e'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='80' cy='34' r='29.5' fill='url(%23h)' transform='translate(80 34) scale(1.75) translate(-80 -34)'/%3E%3Ccircle cx='80' cy='34' r='29' fill='url(%23m)'/%3E%3Cg fill='%23d9b47a' opacity='0.55'%3E%3Ccircle cx='70' cy='26' r='5'/%3E%3Ccircle cx='88' cy='44' r='6.5'/%3E%3Ccircle cx='86' cy='22' r='3'/%3E%3Ccircle cx='72' cy='45' r='2.6'/%3E%3Ccircle cx='96' cy='31' r='2.2'/%3E%3C/g%3E%3C/svg%3E");
+  --hw-web: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M40 0L13.1 4.1M40 0L22.5 9.9M40 0L30.1 17.5M40 0L35.9 26.9M27.1 0.0Q30.7 0.6 30.9 1.4M30.9 1.4Q33.7 2.0 34.0 3.4M34.0 3.4Q36.1 3.9 36.6 6.0M36.6 6.0Q38.0 6.3 38.6 9.1M38.6 9.1Q39.4 9.3 40.0 12.9M18.0 0.0Q24.2 1.0 24.4 2.4M24.4 2.4Q29.2 3.4 29.8 5.8M29.8 5.8Q33.3 6.7 34.2 10.2M34.2 10.2Q36.6 10.8 37.6 15.6M37.6 15.6Q39.0 15.8 40.0 22.0M9.6 0.0Q18.2 1.4 18.5 3.3M18.5 3.3Q25.1 4.7 26.0 7.9M26.0 7.9Q30.8 9.2 32.1 14.0M32.1 14.0Q35.3 14.9 36.7 21.5M36.7 21.5Q38.6 21.8 40.0 30.4M2.0 0.0Q12.8 1.7 13.1 4.1M13.1 4.1Q21.4 5.9 22.5 9.9M22.5 9.9Q28.5 11.5 30.1 17.5M30.1 17.5Q34.1 18.6 35.9 26.9M35.9 26.9Q38.3 27.2 40.0 38.0' fill='none' stroke='%23cbb6ff' stroke-width='.8' stroke-linecap='round' opacity='0.3'/%3E%3C/svg%3E"); --hw-web-r: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg transform='translate(40 0) scale(-1 1)'%3E%3Cpath d='M40 0L13.1 4.1M40 0L22.5 9.9M40 0L30.1 17.5M40 0L35.9 26.9M27.1 0.0Q30.7 0.6 30.9 1.4M30.9 1.4Q33.7 2.0 34.0 3.4M34.0 3.4Q36.1 3.9 36.6 6.0M36.6 6.0Q38.0 6.3 38.6 9.1M38.6 9.1Q39.4 9.3 40.0 12.9M18.0 0.0Q24.2 1.0 24.4 2.4M24.4 2.4Q29.2 3.4 29.8 5.8M29.8 5.8Q33.3 6.7 34.2 10.2M34.2 10.2Q36.6 10.8 37.6 15.6M37.6 15.6Q39.0 15.8 40.0 22.0M9.6 0.0Q18.2 1.4 18.5 3.3M18.5 3.3Q25.1 4.7 26.0 7.9M26.0 7.9Q30.8 9.2 32.1 14.0M32.1 14.0Q35.3 14.9 36.7 21.5M36.7 21.5Q38.6 21.8 40.0 30.4M2.0 0.0Q12.8 1.7 13.1 4.1M13.1 4.1Q21.4 5.9 22.5 9.9M22.5 9.9Q28.5 11.5 30.1 17.5M30.1 17.5Q34.1 18.6 35.9 26.9M35.9 26.9Q38.3 27.2 40.0 38.0' fill='none' stroke='%23cbb6ff' stroke-width='.8' stroke-linecap='round' opacity='0.3'/%3E%3C/g%3E%3C/svg%3E"); --hw-spider: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='62' viewBox='0 0 24 62'%3E%3Cpath d='M12 0V40' stroke='%239a86b880' stroke-width='.8'/%3E%3Cpath d='M9 44Q4 41.0 0.5 46.0M9 46Q4 44.2 0.5 49.6M9 48Q4 47.4 0.5 53.2M9 50Q4 50.6 0.5 56.8M15 44Q20 41.0 23.5 46.0M15 46Q20 44.2 23.5 49.6M15 48Q20 47.4 23.5 53.2M15 50Q20 50.6 23.5 56.8' fill='none' stroke='%239a86b8' stroke-width='1.3' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='42.5' r='3.4' fill='%239a86b8'/%3E%3Cellipse cx='12' cy='49.5' rx='5' ry='5.8' fill='%239a86b8'/%3E%3Ccircle cx='10.6' cy='42' r='1' fill='%232a1d38'/%3E%3Ccircle cx='13.4' cy='42' r='1' fill='%232a1d38'/%3E%3C/svg%3E");
+  color-scheme: dark;
+}
+
+/* ---------- page background: sky, stars, moon, bats ---------- */
+html[data-style="halloween"] { background-color: var(--bg); background-image: var(--hw-haze), var(--hw-l2), var(--hw-l3);
+  background-repeat: no-repeat, repeat, repeat; background-size: var(--hw-sizes); }
+[dir="rtl"][data-style="halloween"][data-theme="dark"] { --hw-haze: radial-gradient(260px 220px at 0% 0%, #7a3fd633, #7a3fd600); }
+[data-style="halloween"] body { background: transparent; }
+/* twinkling brighter stars (dark only): one layer over the first screen only (it scrolls away), only its opacity moves, slowly;
+   paused while a sheet or pop-up is open */
+[data-style="halloween"] body::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 800px; z-index: -1; pointer-events: none; }
+[data-style="halloween"][data-theme="dark"] body::before { background: var(--hw-twinkle) 0 0 / 410px 410px repeat; opacity: .45; animation: hwA-twinkle 10s ease-in-out infinite alternate; }
+[data-style="halloween"][data-theme="dark"] body:has(#sheets > .sheet-wrap.open, #sheets > .popup-wrap)::before { animation-play-state: paused; }
+@keyframes hwA-twinkle { from { opacity: .25; } to { opacity: .8; } }
+/* bats in both top corners, in the strip above the first line of text; they scroll away with the page */
+[data-style="halloween"] body::after { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 32px; z-index: -1; pointer-events: none;
+  background: var(--hw-bats-s) left 2px top 1px / 96px 22px no-repeat, var(--hw-bats-e) right 0 top 0 / 150px 30px no-repeat; }
+[data-style="halloween"][dir="rtl"] body::after { transform: scaleX(-1); }
+/* the moon rises behind the settings gear (only on screens whose header ends with the gear button) */
+[data-style="halloween"] .hd { position: relative; }
+[data-style="halloween"] .hd:has(> .round:last-child)::after { content: ""; position: absolute; z-index: -1; pointer-events: none; top: -14px; inset-inline-end: -16px; width: 110px; height: 110px;
+  background: var(--hw-moon) 0 0 / 110px 110px no-repeat; }
+[data-style="halloween"][dir="rtl"] .hd::after { transform: scaleX(-1); }
+@media (prefers-reduced-motion: reduce) { [data-style="halloween"] body::before { animation: none !important; } [data-style="halloween"][data-theme="dark"] body::before { opacity: .55; } }
+
+/* ---------- type: very heavy tight headings, uppercase letter-spaced kickers ---------- */
+[data-style="halloween"] .hd h1 { font-family: 'Archivo Black', Inter, Roboto, system-ui, sans-serif; font-weight: 900; font-size: 34px; letter-spacing: -.8px; line-height: 1.05; } /* Clean's size; measured: Danish "Indstillinger" / "Værktøjer" stay on one line at 320 px */
+[data-style="halloween"] .eyebrow { color: var(--kick); font-weight: 500; } /* kicker colour only: uppercase, letter-spacing or weight 600 made long eyebrows wrap at 320 px */
+[data-style="halloween"] h3 { color: var(--kick); font-weight: 800; text-transform: uppercase; letter-spacing: .14em; }
+[data-style="halloween"] .lbl { font-weight: 800; letter-spacing: -.1px; }
+[data-style="halloween"] .tile-name { font-weight: 850; letter-spacing: -.3px; }
+[data-style="halloween"] .big, [data-style="halloween"] .mid, [data-style="halloween"] .tool-big b, [data-style="halloween"] .chart-now,
+[data-style="halloween"] .numbox input.big-in, [data-style="halloween"] .burst .count { font-family: 'Archivo Black', Inter, Roboto, system-ui, sans-serif; font-weight: 900; letter-spacing: -1.2px; }
+[data-style="halloween"] .mid, [data-style="halloween"] .chart-now { letter-spacing: -.6px; }
+[data-style="halloween"] .rc b { font-weight: 850; letter-spacing: -.8px; }
+[data-style="halloween"] .tag, [data-style="halloween"] .popup h2, [data-style="halloween"] .ex-title, [data-style="halloween"] .coach-due .lead { font-family: 'Archivo Black', Inter, Roboto, system-ui, sans-serif; font-weight: 900; letter-spacing: -.3px; }
+[data-style="halloween"] .coach-due .lead small { font-family: Inter, Roboto, system-ui, sans-serif; font-weight: 500; letter-spacing: 0; }
+/* Persian: Latin display fonts have no Persian letters; Vazirmatn black first, no uppercase / letter spacing */
+[lang="fa"][data-style="halloween"] .hd h1, [lang="fa"][data-style="halloween"] .big, [lang="fa"][data-style="halloween"] .mid, [lang="fa"][data-style="halloween"] .tool-big b,
+[lang="fa"][data-style="halloween"] .chart-now, [lang="fa"][data-style="halloween"] .numbox input.big-in, [lang="fa"][data-style="halloween"] .burst .count,
+[lang="fa"][data-style="halloween"] .tag, [lang="fa"][data-style="halloween"] .popup h2, [lang="fa"][data-style="halloween"] .ex-title, [lang="fa"][data-style="halloween"] .coach-due .lead { font-family: Vazirmatn, 'Archivo Black', Tahoma, sans-serif; font-weight: 900; letter-spacing: 0; }
+[lang="fa"][data-style="halloween"] .eyebrow, [lang="fa"][data-style="halloween"] h3, [lang="fa"][data-style="halloween"] .badge, [lang="fa"][data-style="halloween"] .coach-due .lbl small { letter-spacing: 0; text-transform: none; }
+[lang="fa"][data-style="halloween"] .coach-due .lead small { font-family: Vazirmatn, Tahoma, sans-serif; }
+
+/* ---------- cards: thin borders, cobwebs in empty corners, glowing hero cards ---------- */
+[data-style="halloween"] .card, [data-style="halloween"] .tile { box-shadow: var(--shadow); }
+/* faint cobwebs: on a few FIXED cards (water & supplements, the first Tools card, Settings' first card, the workout's Next list) */
+[data-style="halloween"] .card.habits, [data-style="halloween"] .view > .card:has(> .htiles), [data-style="halloween"] .view > .hd:has(> .round:first-child) + .card, [data-style="halloween"] .view > section.card:not(:has(.tool-row)) + section.card:has(.tool-row), [data-style="halloween"] .view > .card:has(> .next-row) { background: var(--hw-web) right 0 top 0 / 46px 46px no-repeat var(--card); }
+[dir="rtl"][data-style="halloween"] .card.habits, [dir="rtl"][data-style="halloween"] .view > .card:has(> .htiles), [dir="rtl"][data-style="halloween"] .view > .hd:has(> .round:first-child) + .card, [dir="rtl"][data-style="halloween"] .view > section.card:not(:has(.tool-row)) + section.card:has(.tool-row), [dir="rtl"][data-style="halloween"] .view > .card:has(> .next-row) { background: var(--hw-web-r) left 0 top 0 / 46px 46px no-repeat var(--card); }
+/* the empty "New routine" tile: a bigger web and a small friendly spider hanging in its empty top end */
+[data-style="halloween"] .add-tile { background: var(--hw-spider) right 34px top 0 / 24px 62px no-repeat, var(--hw-web) right 0 top 0 / 64px 64px no-repeat; border-color: var(--line); }
+[dir="rtl"][data-style="halloween"] .add-tile { background: var(--hw-spider) left 34px top 0 / 24px 62px no-repeat, var(--hw-web-r) left 0 top 0 / 64px 64px no-repeat; }
+
+[data-style="halloween"] .coach-due, [data-style="halloween"] .summary-card, [data-style="halloween"] .card.now, [data-style="halloween"] .tile.next {
+  background: var(--hero); box-shadow: var(--hero-edge); outline: none; }
+/* the weekly report = the reference's "event" card: a pumpkin -> plum top fading into the card, thin warm edge */
+[data-style="halloween"] .week-report { background: var(--event); box-shadow: var(--event-edge); outline: none; }
+[dir="rtl"][data-style="halloween"] { --hero: radial-gradient(130% 90% at 0% 0%, #ffbf7a55 0%, #ffbf7a00 58%), linear-gradient(205deg, #efe1ff 0%, #f8efff 42%, #fff6ec 100%); }
+[dir="rtl"][data-style="halloween"][data-theme="dark"] { --hero: radial-gradient(130% 90% at 0% 0%, #ff8a1a26 0%, #ff8a1a00 55%), linear-gradient(205deg, #3b1f63 0%, #27163f 46%, #1b1421 100%); }
+[data-style="halloween"] .summary-card .ring .trk, [data-style="halloween"] .card.now .ring .trk { stroke: var(--hero-trk); }
+[data-style="halloween"] .summary-card .bar, [data-style="halloween"] .week-report .bar { background: var(--hero-trk); }
+[data-style="halloween"] .week-report .wr-row { border-top-color: var(--hero-trk); }
+[data-style="halloween"] .week-report .tip { background: var(--acc-soft); }
+[data-style="halloween"] .card.now .numbox, [data-style="halloween"] .card.now .setpill:not(.d) { background: var(--card2); }
+[data-style="halloween"][data-theme="dark"] .card.now .numbox, [data-style="halloween"][data-theme="dark"] .card.now .setpill:not(.d),
+[data-style="halloween"][data-theme="dark"] .card.now .pm { background: #120d1699; }
+[data-style="halloween"][data-theme="dark"] .card.now .numbox { border-color: #ffffff1c; }
+[data-style="halloween"] .setpill.c { outline-color: var(--tag); }
+
+/* ---------- tags + stickers ---------- */
+/* NEXT / NOW: a slightly tilted pumpkin sticker (rotation only: it keeps its place in the layout) */
+[data-style="halloween"] .badge { background: var(--tag); color: var(--tag-ink); font-weight: 900; letter-spacing: .1em; border-radius: 7px; padding: 4px 10px;
+  transform: rotate(-4deg); box-shadow: 0 0 0 2px #fff4e2, 0 3px 8px -2px #b4561a88; }
+[data-style="halloween"][data-theme="dark"] .badge { box-shadow: 0 0 0 2px #1b1421, 0 0 14px -2px #ff8c1a99; }
+[dir="rtl"][data-style="halloween"] .badge { transform: rotate(4deg); }
+/* "calorie coach" on the weekly check-in = the orange pill tag of the reference */
+[data-style="halloween"] .coach-due .lbl small { background: var(--tag); color: var(--tag-ink); font-weight: 800; font-size: 13.5px; text-transform: uppercase; letter-spacing: .06em; padding: 2px 10px; border-radius: 999px; flex: none; }
+@media (max-width: 359px) { [lang="en"][data-style="halloween"] .coach-due .lbl small { text-transform: none; letter-spacing: 0; padding: 2px 8px; } } /* 320 px English: the uppercase pill pushed the title onto 2 lines */
+[data-style="halloween"] .daylabel { background: transparent; box-shadow: inset 0 0 0 1.5px var(--tag); border-radius: 999px; font-weight: 750; }
+[data-style="halloween"] .delta { border-radius: 999px; }
+
+/* ---------- buttons, chips, inputs ---------- */
+[data-style="halloween"] .btn { font-weight: 750; }
+[data-style="halloween"] .btn.primary, [data-style="halloween"] .fab { background: linear-gradient(180deg, #ffa53d 0%, #f47c16 100%); color: var(--primary-ink); font-weight: 850;
+  box-shadow: inset 0 1px 0 #ffffff66, 0 4px 14px -6px #d4600f99; }
+[data-style="halloween"][data-theme="dark"] .btn.primary, [data-style="halloween"][data-theme="dark"] .fab { background: linear-gradient(180deg, #ffa53d 0%, #ff7f12 100%); box-shadow: inset 0 1px 0 #ffffff55, 0 0 18px -6px #ff8c1aaa; }
+[data-style="halloween"] .btn.soft { background: var(--soft-bg); color: var(--soft-ink); box-shadow: var(--soft-edge); } /* the reference's filled blurple second button */
+/* a soft button that shows a DONE state ("✓ Taken") stays quiet, so "Take" (orange) is the only loud one */
+[data-style="halloween"] .btn.soft[aria-pressed="true"] { background: var(--acc-soft); color: var(--acc); box-shadow: inset 0 0 0 1px #6a2fc426; }
+[data-style="halloween"][data-theme="dark"] .btn.soft[aria-pressed="true"] { background: #34245a; color: #d9c4ff; box-shadow: inset 0 0 0 1px #9d6bff59; }
+[data-style="halloween"] .btn.ghost { box-shadow: inset 0 0 0 1px var(--line); }
+[data-style="halloween"][data-theme="dark"] .btn.ghost { box-shadow: inset 0 0 0 1px #ffffff12; }
+[data-style="halloween"] .chip.on { background: var(--primary); color: var(--primary-ink); font-weight: 750; }
+[data-style="halloween"] .seg button.on { box-shadow: 0 1px 3px #00000022, inset 0 -2px 0 var(--tag); }
+[data-style="halloween"][data-theme="dark"] .seg button.on { background: #3a2a52; }
+[data-style="halloween"] .tabs button.on { border-color: var(--tag); }
+[data-style="halloween"] .addq, [data-style="halloween"] .round.add-meal { box-shadow: inset 0 0 0 1px #6a2fc41f; }
+[data-style="halloween"] .scanbtn { background: linear-gradient(180deg, #ffa53d 0%, #f47c16 100%); }
+[data-style="halloween"][data-theme="dark"] input[type=text]:not(.big-in), [data-style="halloween"][data-theme="dark"] input[type=search], [data-style="halloween"][data-theme="dark"] input[type=password],
+[data-style="halloween"][data-theme="dark"] select { background: #150f1a; border-color: #3a2e47; }
+
+/* ---------- tab bar, sheets, pop-ups ---------- */
+[data-style="halloween"] #nav { border-top: 1px solid #e9d4b8; }
+[data-style="halloween"][data-theme="dark"] #nav { border-top: 1px solid #9d6bff40; box-shadow: 0 -10px 30px -18px #9d6bff66; }
+[data-style="halloween"] #nav button { color: var(--faint); }
+[data-style="halloween"] #nav button.on { color: var(--nav-on); font-weight: 800; }
+[data-style="halloween"] .sheet { box-shadow: 0 -1px 0 #c19cf0, 0 -14px 40px -18px #8a4fd955; }
+[data-style="halloween"][data-theme="dark"] .sheet { box-shadow: 0 -1px 0 #9d6bff80, 0 -16px 44px -16px #9d6bff66; }
+[data-style="halloween"] .popup { box-shadow: var(--hero-edge); background: var(--hero), var(--card); }
+[data-style="halloween"][data-theme="dark"] .toast:not(.warn) { box-shadow: 0 0 22px -4px #ff8c1a88; }
+
+/* ---------- small bits ---------- */
+/* light: --good is a deep green for readable text, so things filled with it get white text */
+[data-style="halloween"]:not([data-theme="dark"]) .btn.good, [data-style="halloween"]:not([data-theme="dark"]) .addq.added,
+[data-style="halloween"]:not([data-theme="dark"]) .ok-badge, [data-style="halloween"]:not([data-theme="dark"]) .set.done .check { color: #ffffff; }
+[data-style="halloween"] .tile.next .tile-ex, [data-style="halloween"] .tile.next .tile-when { color: var(--dim); }
+/* light: the base orange "burned kcal" texts were too pale on parchment (2.6:1) */
+[data-style="halloween"]:not([data-theme="dark"]) .burnt, [data-style="halloween"]:not([data-theme="dark"]) .earned, [data-style="halloween"]:not([data-theme="dark"]) .btn.burn-soft { color: #a8460c; }
+[data-style="halloween"][data-theme="dark"] #nav button.on svg { filter: drop-shadow(0 0 6px #ff8c1a99); }
+[data-style="halloween"]:not([data-theme="dark"]) img.draw { mix-blend-mode: multiply; } /* white drawing paper blends into the parchment */
+[data-style="halloween"]:not([data-theme="dark"]) .anim img.draw { mix-blend-mode: normal; } /* the 2 stacked frames: the top one must hide the other */
+[data-style="halloween"]:not([data-theme="dark"]) .anim { mix-blend-mode: multiply; } /* ...so the whole box is blended once instead */
+[data-style="halloween"] .running { background: linear-gradient(90deg, var(--good-soft), var(--card)); }
+/* dark: light rose / slime green fills need dark text (white was 2.65:1 / 1.61:1) */
+[data-style="halloween"][data-theme="dark"] .toast.warn { color: #1b0510; }
+[data-style="halloween"][data-theme="dark"] .hcheck, [data-style="halloween"][data-theme="dark"] .set.done .check { color: #06140d; }
+/* dark: the kcal ring glows like the hero edges; over goal glows rose (different from the orange buttons) */
+[data-style="halloween"] .ring svg { overflow: visible; }
+[data-style="halloween"][data-theme="dark"] .ring .val { filter: drop-shadow(0 0 4px #b48cff8c); }
+[data-style="halloween"][data-theme="dark"] .ring.over .val { filter: drop-shadow(0 0 4px #ff658480); }
+/* bottom sheets: a small bat is the grab handle (same spot, empty strip above the sheet title) */
+[data-style="halloween"] .sheet-head::before { width: 32px; height: 11px; margin-left: -16px; top: 3px; border-radius: 0; background: var(--hw-sheetbat) center / contain no-repeat; }
+/* Progress training days: a done day is a little jack-o'-lantern */
+[data-style="halloween"] .sqbox i.done { background: var(--hw-face) center / 18px 10px no-repeat, var(--tag); }
