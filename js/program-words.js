@@ -28,7 +28,7 @@ export function normName(s) {
 // A key ending in '*' also matches the rest of the word (Danish endings: udfaldsskridt, tåhævninger).
 const DA = {
   // presses
-  'bænkpres*': 'bench press', 'bænk': 'bench', 'skrå bænkpres*': 'incline bench press', 'skråbænk*': 'incline bench press',
+  'bænkpres*': 'bench press', 'bænk': 'bench', 'skrå bænkpres*': 'incline bench press', 'skråbænkpres*': 'incline bench press', 'skråbænk*': 'incline bench',
   'negativ bænkpres*': 'decline bench press', 'skrå': 'incline', 'negativ': 'decline', 'flad': 'flat',
   'håndvægtspres*': 'dumbbell press', 'skrå håndvægtspres*': 'incline dumbbell press', 'brystpres*': 'chest press',
   'skulderpres*': 'shoulder press', 'militærpres*': 'military press', 'military press': 'military press',
@@ -53,6 +53,18 @@ const DA = {
   // core
   'planke*': 'plank', 'sideplanke*': 'side plank', 'knæløft*': 'knee raise', 'benløft*': 'leg raise', 'mavebøjning*': 'crunch',
   'mavebøj*': 'crunch', 'hængende*': 'hanging', 'russisk twist': 'russian twist', 'elastik*': 'band',
+  'skrå crunch*': 'oblique crunch', 'mavehjul*': 'ab roller', 'sidebøjning*': 'side bend', 'hofteløft*': 'hip raise',
+  'bagskulderløft*': 'reardelt fly', 'bagskulder*': 'reardelt', 'nakke*': 'neck', 'kropsroning*': 'inverted row',
+  'bagudfald*': 'reverse lunge', 'hofteadduktion*': 'hip adduction', 'hofteabduktion*': 'hip abduction', 'stolesquat*': 'chair squat',
+  'omvendt rygekstension*': 'reverse hyper', 'udadrotation*': 'external rotation', 'indadrotation*': 'internal rotation',
+  'armstrækning* på forhøjning': 'incline push up', 'hævede fødder': 'feet elevated', 'plyometrisk*': 'plyo', 'saksehop*': 'scissors jump',
+  'skiftevis': 'alternating', 'kæde*': 'chain', 'kasse*': 'box', 'spring': 'jump', 'hop': 'jump', 'motionscykel*': 'bike',
+  'liggecykel*': 'recumbent bike', 'kropsvægt*': 'bodyweight', 'stropper': 'straps', 'medicinbold*': 'medicine ball',
+  'træningsbold*': 'exercise ball', 'pilatesbold*': 'exercise ball', 'bold*': 'ball', 'håndfladerne opad': 'palm up',
+  'håndfladen opad': 'palm up', 'håndfladerne nedad': 'palm down', 'håndfladen nedad': 'palm down', 'smal fodstilling': 'narrow stance',
+  'bred fodstilling': 'wide stance', 'knælende': 'kneeling', 'høj trisse': 'high cable', 'lav trisse': 'low cable',
+  'pladebelastet*': 'leverage', 'håndled*': 'wrist', 'koncentration*': 'concentration', 'læg': 'calf', 'lår': 'leg', 'baglår': 'leg',
+  'gulv': 'floor', 'vippe': 'seesaw', 'militær': 'military', 'indre': 'inner', 'negativt': 'decline', 'skråt': 'incline', 'bagud': 'reverse',
   // positions / equipment / grips
   'håndvægt*': 'dumbbell', 'stang': 'barbell', 'stangen': 'barbell', 'vægtstang*': 'barbell', 'ez stang*': 'ez bar',
   'lige stang*': 'straight bar', 'reb': 'rope', 'rebet': 'rope', 'v greb*': 'v bar', 'v stang*': 'v bar', 'v håndtag*': 'v bar',
@@ -63,7 +75,7 @@ const DA = {
   'en arm': 'one arm', 'én arm': 'one arm', 'et ben': 'one leg', 'ét ben': 'one leg', 'etbens*': 'one leg', 'strakt knæ': 'standing',
   'strakt': 'straight', 'på gulvet': 'floor', 'gulv': 'floor', 'bænken': 'bench', 'løbebånd*': 'treadmill', 'romaskine*': 'rower',
   'kondicykel': 'bike', 'cykel': 'bike', 'cykling': 'bike', 'med': '', 'm': '', 'i': '', 'på': '', 'til': '', 'og': '', 'eller': '',
-  'pr': '', 'ben': 'leg', 'bryst': 'chest', 'ryg': 'back', 'skulder': 'shoulder', 'skuldre': 'shoulder', 'mave': 'abs',
+  'pr': '', 'pres': 'press', 'ben': 'leg', 'bryst': 'chest', 'ryg': 'back', 'skulder': 'shoulder', 'skuldre': 'shoulder', 'mave': 'abs',
 };
 const FA = {
   // chest
@@ -74,7 +86,7 @@ const FA = {
   'دیپ': 'dip', 'پارالل': 'parallel bar', 'پول اور': 'pullover', 'پلاور': 'pullover', 'سینه': 'chest',
   // back
   'زیربغل سیم کش': 'lat pulldown', 'زیر بغل سیم کش': 'lat pulldown', 'زیربغل': 'row', 'زیر بغل': 'row', 'قایقی': 'seated cable row',
-  'پارویی': 'bent over row', 'بارفیکس': 'pull up', 'بارفیکس دست برعکس': 'chin up', 'تی بار': 't bar', 'سیم کش نشسته': 'seated cable row',
+  'پارویی': 'bent over row', 'بارفیکس': 'pull up', 'بارفیکس دست برعکس': 'chin up', 'تی بار': 't bar', 
   'پول داون': 'pulldown', 'پولداون': 'pulldown', 'دست صاف': 'straight arm', 'کشش': 'pulldown', 'فیس پول': 'face pull',
   'ددلیفت': 'deadlift', 'ددلیف': 'deadlift', 'لیفت مرده': 'deadlift', 'رومانیایی': 'romanian', 'رومانی': 'romanian', 'پا صاف': 'stiff leg',
   'سومو': 'sumo', 'فیله کمر': 'back extension', 'هایپراکستنشن': 'back extension', 'هایپر اکستنشن': 'back extension', 'هایپر': 'back extension',
@@ -105,7 +117,19 @@ const FA = {
   'دست باز': 'wide grip', 'دست جمع': 'close grip', 'دست برعکس': 'reverse grip', 'برعکس': 'reverse grip', 'معکوس': 'reverse',
   'تک دست': 'one arm', 'یک دست': 'one arm', 'تک': 'one arm', 'تک پا': 'one leg', 'یک پا': 'one leg', 'خم': 'bent over',
   'نشسته': 'seated', 'ایستاده': 'standing', 'شیب دار': 'incline', 'از پشت سر': 'overhead', 'پشت سر': 'overhead',
-  'از پشت': 'behind neck', 'پشت گردن': 'behind neck', 'از جلو': '', 'با': '', 'روی': '', 'و': '', 'یا': '', 'حرکت': '',
+  'از پشت': 'behind neck', 'از پایین': 'low to high', 'از بالا': 'high to low', 'اسکوات از جلو': 'front squat',
+  'اسکوات جلو': 'front squat', 'اسکات از جلو': 'front squat', 'راه رفتن': 'walking', 'پهلو': 'side', 'جانبی': 'side',
+  'نشر جانبی': 'lateral raise', 'شیب منفی': 'decline', 'شیب مثبت': 'incline', 'آبدومینال': 'crunch',
+  'نیمکت': 'bench', 'صاف': 'flat', 'زانو زده': 'kneeling', 'زانو': 'knee', 'جعبه': 'box', 'پرش': 'jump', 'پرشی': 'jump',
+  'کلین': 'clean', 'جرک': 'jerk', 'یک ضرب': 'snatch', 'دوضرب': 'clean and jerk', 'دو ضرب': 'clean and jerk', 'هنگ': 'hang',
+  'پوش پرس': 'push press', 'تراستر': 'thruster', 'ویندمیل': 'windmill', 'یک درمیان': 'alternating', 'یکدرمیان': 'alternating',
+  'زنجیر': 'chain', 'پرس زمین': 'floor press', 'زمین': 'floor', 'چرخش روسی': 'russian twist', 'چرخش خارجی': 'external rotation',
+  'چرخش داخلی': 'internal rotation', 'چرخش': 'twist', 'ساعد': 'wrist curl', 'گود مورنینگ': 'good morning', 'هالو': 'halo',
+  'لندماین': 'landmine', 'ماسل آپ': 'muscle up', 'سورتمه': 'sled', 'فارمر واک': 'farmer walk', 'راه رفتن کشاورز': 'farmer walk',
+  'کشاورز': 'farmer', 'توپ طبی': 'medicine ball', 'توپ': 'ball', 'رول شکم': 'ab rollout', 'چرخ شکم': 'ab roller', 'دیوار': 'wall',
+  'گردن': 'neck', 'لگن': 'hip', 'داخل ران': 'hip adduction', 'خارج ران': 'hip abduction', 'دمر': 'prone', 'طاق باز': 'supine',
+  'آرنج': 'elbow', 'اهرمی': 'leverage', 'فلای': 'fly', 'دست چکشی': 'neutral grip', 'کرانچ پهلو': 'oblique crunch',
+  'کرانچ دوچرخه': 'air bike', 'شنای': 'push up', 'بالانس': 'handstand', 'دو': 'two', 'صندلی': 'chair', 'اسکات جلو': 'front squat', 'پشت گردن': 'behind neck', 'از جلو': '', 'با': '', 'روی': '', 'و': '', 'یا': '', 'حرکت': '',
 };
 const FINGLISH = {
   'press sine': 'bench press', 'press balasine': 'incline bench press', 'press bala sine': 'incline bench press',
@@ -158,7 +182,10 @@ const EN = {
   'bent arm': 'bentarm', 'bent knee': 'bentknee', 'flat': '', 'inc': 'incline', 'dec': 'decline', 'ext': 'extension',
   'oh': 'overhead', 'low bar': 'lowbar', 'high bar': 'highbar',
   // movements
-  'ohp': 'ohp', 'overhead press': 'ohp', 'military press': 'military ohp', 'shoulder press': 'shoulder ohp', 'standing press': 'ohp',
+  'ohp': 'ohp press', 'overhead press': 'ohp press', 'military press': 'military ohp press', 'shoulder press': 'shoulder ohp press',
+  'standing press': 'ohp press', 'hammer strength': 'leverage machine', 'high to low': 'hightolow', 'low to high': 'lowtohigh',
+  'paused': 'pause', 'ghr': 'glute ham raise', 'wood chop': 'woodchop', 'woodchopper': 'woodchop', 'wood chopper': 'woodchop',
+  'get up': 'getup', 'battle rope': 'battlingrope', 'battling rope': 'battlingrope', 'v': 'vbar', 'v up': 'vup', 'v sit': 'vsit',
   'rdl': 'romanian deadlift', 'sldl': 'romanian stiffleg deadlift', 'stiff leg': 'romanian stiffleg', 'stiff legged': 'romanian stiffleg',
   'straight leg deadlift': 'romanian stiffleg deadlift', 'bss': 'bulgarian split squat', 'rfess': 'bulgarian split squat',
   'bulgarian': 'bulgarian split squat', 'bulgarian split squat': 'bulgarian split squat', 'cgbp': 'close bench press',
@@ -175,12 +202,12 @@ const EN = {
   'back extension': 'backextension', 'back raise': 'backextension', 'reverse hyperextension': 'reversehyper',
   'reverse hyper': 'reversehyper', 'back squat': 'squat', 'farmer carry': 'farmer walk', 'farmers carry': 'farmer walk',
   'farmers walk': 'farmer walk', 'rower': 'rowing stationary', 'rowing machine': 'rowing stationary', 'indoor row': 'rowing stationary',
-  'erg': 'rowing stationary', 'air bike': 'airbike', 'bike': 'bicycling stationary', 'stationary bike': 'bicycling stationary',
+  'erg': 'rowing stationary', 'air bike': 'airbike', 'bicycle crunch': 'airbike', 'bicycle': 'airbike', 'bike': 'bicycling stationary', 'stationary bike': 'bicycling stationary',
   'exercise bike': 'bicycling stationary', 'spin bike': 'bicycling stationary', 'cycling': 'bicycling stationary', 'walk': 'walking',
   'jump rope': 'ropejump', 'rope jumping': 'ropejump', 'skipping rope': 'ropejump', 'glute bridge': 'glutebridge',
   'hip bridge': 'glutebridge', 'bridging': 'glutebridge', 'bridge': 'glutebridge', 'captain chair': 'captainchair',
-  'captains chair': 'captainchair', 'body row': 'inverted row', 'australian pullup': 'inverted row', 'cable row': 'seated cable row',
-  'low row': 'seated cable row', 'seated row': 'seated cable row', 'scapula': 'scapular', 'lateral lunge': 'side lunge',
+  'captains chair': 'captainchair', 'body row': 'inverted row', 'australian pullup': 'inverted row',
+  'low row': 'seated cable row', 'scapula': 'scapular', 'lateral lunge': 'side lunge',
   'pistol': 'pistol squat', 'pistol squat': 'pistol squat', 'scott curl': 'preacher curl', 'scott': 'preacher', 'leg ext': 'leg extension',
 };
 
@@ -201,8 +228,8 @@ const MOVE = new Set(['press', 'curl', 'row', 'squat', 'deadlift', 'pulldown', '
 // Usual version of a bare name (sorted canonical words -> id), on top of "first member of its family".
 const DEFAULTS = {
   'curl': 'd:biceps-curls-with-barbell', 'row': 'x:Bent_Over_Barbell_Row', 'bentover row': 'x:Bent_Over_Barbell_Row',
-  'dumbbell row': 'x:One-Arm_Dumbbell_Row', 'ohp': 'x:Standing_Military_Press', 'military ohp': 'x:Standing_Military_Press',
-  'ohp shoulder': 'd:dumbbell-shoulder-press', 'dip': 'x:Parallel_Bar_Dip', 'fly': 'd:dumbbell-flys', 'cable fly': 'd:cable-crossover',
+  'dumbbell row': 'x:One-Arm_Dumbbell_Row', 'ohp press': 'x:Standing_Military_Press', 'military ohp press': 'x:Standing_Military_Press',
+  'ohp press shoulder': 'd:dumbbell-shoulder-press', 'dip weighted': 'm:triceps-dip-weighted', 'dip': 'x:Parallel_Bar_Dip', 'fly': 'd:dumbbell-flys', 'cable fly': 'd:cable-crossover',
   'calf raise': 'd:standing-calf-raises-using-machine', 'goblet squat': 'm:goblet-squat-dumbbell', 'lunge': 'd:dumbbell-lunges',
   'chest press': 'd:machine-bench-press', 'leg curl': 'd:lying-leg-curl-machine', 'kettlebell swing': 'm:kettlebell-swing-two-hands',
   'swing': 'm:kettlebell-swing-two-hands', 'dumbbell press': 'd:bench-press-dumbbell', 'bench press': 'd:bench-press',
@@ -239,7 +266,7 @@ const foreign = compile({ ...FINGLISH, ...DA, ...FA }, true);
 const english1 = compile(EN, false);
 const english = s => english1(english1(s));
 
-const KEEP_S = new Set(['biceps', 'triceps', 'abs', 'press', 'pres', 'plus', 'series', 'chess', 'swiss', 'cross', 'ups', 'downs', 'ins']);
+const KEEP_S = new Set(['pres', 'biceps', 'triceps', 'abs', 'press', 'pres', 'plus', 'series', 'chess', 'swiss', 'cross', 'ups', 'downs', 'ins']);
 function singular(w) {
   if (!/^[a-z]+$/.test(w)) return w;
   if (w === 'ups') return 'up';
@@ -254,8 +281,10 @@ function singular(w) {
 }
 
 // Text -> canonical English token list.
+const daSplit = s => s.replace(/(?<![\p{L}])kabel(?=\p{L}{3,})/gu, 'kabel ')
+  .replace(/(?<=[a-zæøå]{3,})(maskinen?|pres|roning)(?![\p{L}])/gu, ' $1');
 export function words(s, { query = false } = {}) {
-  let t = foreign(' ' + normName(s) + ' ');
+  let t = foreign(' ' + daSplit(normName(s)) + ' ');
   t = t.split(/\s+/).filter(Boolean).map(singular).join(' ');
   t = english(' ' + t + ' ');
   let w = t.split(/\s+/).filter(x => x && !STOP.has(x) && !/^\d+$/.test(x)).map(singular);
@@ -268,7 +297,12 @@ const ROWKIND = ['upright', 'high', 'onearm', 'reardelt', 'kneeling', 'standing'
   'machine', 'smith', 'renegade', 'pendlay'];
 function inferMove(q) {
   const has = x => q.includes(x), add = (...a) => { for (const x of a) if (!q.includes(x)) q.push(x); };
-  if (has('row') && has('cable') && !ROWKIND.some(has)) add('seated');
+  if (has('row') && (has('cable') || has('seated')) && !ROWKIND.some(has)) add('seated', 'cable');
+  if (has('fly') && has('machine') && !has('reardelt')) add('pecdeck');
+  const drop = x => { const i = q.indexOf(x); if (i >= 0) q.splice(i, 1); };
+  if (has('pushdown') && ['overhead', 'lying', 'incline', 'kneeling'].some(has)) { drop('pushdown'); add('extension'); }
+  if (has('dip')) drop('extension');
+  if (has('curl') && has('underhand')) { drop('underhand'); add('reverse'); }
   if (has('pulldown') && !has('straightarm')) add('lat');
   if (has('extension') && !['leg', 'backextension', 'hip', 'wrist', 'neck', 'back'].some(has)) add('triceps');
   if (q.some(x => MOVE.has(x))) return q;
@@ -277,6 +311,7 @@ function inferMove(q) {
   else if (has('tbar')) add('row');
   else if (has('biceps')) add('curl');
   else if (has('triceps')) add('extension');
+  else if (has('cable') && has('seated')) add('row');
   else if (has('cable') || has('lat')) add('lat', 'pulldown');
   return q;
 }
@@ -386,8 +421,23 @@ function alternatives(name) {
 // Top n candidates with scores (for tests and tuning).
 export function explain(name, ex, opts = {}, n = 6) {
   matchExercise(name, ex, opts);
-  const c = cache.get(ex); const q = words(alternatives(name)[0] || name, { query: true });
+  const c = cache.get(ex); const q = unglue(words(alternatives(name)[0] || name, { query: true }), c.idx.weight);
   return { q, top: rank(q, c.idx).slice(0, n).map(x => ({ id: x.d.id, s: Math.round(x.s * 100) / 100, cov: Math.round(x.cov * 100) / 100 })) };
+}
+
+function unglue(q, W) {
+  const out = [];
+  for (const w of q) {
+    let done = false;
+    if (!W(w) && /^\p{L}{6,}$/u.test(w)) {
+      for (let i = 3; i <= w.length - 3 && !done; i++) {
+        const a = words(w.slice(0, i)), b = words(w.slice(i));
+        if (a.length === 1 && b.length === 1 && W(a[0]) && W(b[0])) { out.push(a[0], b[0]); done = true; }
+      }
+    }
+    if (!done) out.push(w);
+  }
+  return [...new Set(out)];
 }
 
 export function matchExercise(name, ex, { families, lang, extraNames } = {}) {
@@ -399,7 +449,7 @@ export function matchExercise(name, ex, { families, lang, extraNames } = {}) {
   }
   const idx = c.idx;
   const [first, ...others] = alternatives(name);
-  const q = words(first || name, { query: true });
+  const q = unglue(words(first || name, { query: true }), idx.weight);
   const known = q.filter(w => idx.weight(w) > 0);
   if (!known.length) return null;
   const r = rank(q, idx);
