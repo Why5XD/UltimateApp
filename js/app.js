@@ -88,7 +88,7 @@ async function drawRunning() {
 const darkQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 // Looks ("style"), each in light and dark: clean, logbook, and the seasonal christmas + halloween (0.25.1)
 const BAR_COLOURS = { clean: { light: '#f2f3f7', dark: '#111214' }, logbook: { light: '#f3ecdc', dark: '#1d1b17' },
-  christmas: { light: '#eef3f8', dark: '#0c1020' }, halloween: { light: '#f6ead8', dark: '#120d16' } };
+  christmas: { light: '#e8eff7', dark: '#0c1020' }, halloween: { light: '#f6ead8', dark: '#120d16' } };
 export function applyTheme() {
   const dark = settings.theme === 'dark' || (settings.theme === 'auto' && darkQuery && darkQuery.matches);
   const style = BAR_COLOURS[settings.style] ? settings.style : 'clean';

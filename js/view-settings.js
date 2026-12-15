@@ -44,7 +44,7 @@ export async function settingsView(root) {
     header(t('Settings'), null, { back: closeSettings }),
     card(t('Appearance'), null,
       h('div', { class: 'field' }, h('span', {}, t('Style')),
-        h('div', { class: 'seg wrap2', role: 'group', 'aria-label': t('Style') }, pick('style', 'clean', t('Clean')), pick('style', 'logbook', t('Logbook')), pick('style', 'christmas', t('Christmas')), pick('style', 'halloween', t('Halloween')))),
+        h('div', { class: 'seg grid2', role: 'group', 'aria-label': t('Style') }, pick('style', 'clean', t('Clean')), pick('style', 'logbook', t('Logbook')), pick('style', 'christmas', t('Christmas')), pick('style', 'halloween', t('Halloween')))),
       h('div', { class: 'field' }, h('span', {}, t('Light or dark')),
         h('div', { class: 'seg', role: 'group', 'aria-label': t('Light or dark') }, pick('theme', 'light', t('Light|theme')), pick('theme', 'dark', t('Dark')), pick('theme', 'auto', t('Follow phone')))),
       h('p', { class: 'muted small' }, t('The phone\'s own button bar at the very bottom follows your phone\'s dark mode setting, not this one.'))),
@@ -144,6 +144,7 @@ function credits() {
       h('h3', {}, t('AI helpers')), h('p', { class: 'muted' }, t('Food photo and coach chat: Claude by Anthropic, through the official Anthropic TypeScript SDK (github.com/anthropics/anthropic-sdk-typescript), Apache License 2.0.')),
       h('h3', {}, t('Barcode reader')), h('p', { class: 'muted' }, t('ZXing for JavaScript (github.com/zxing-js/library), Apache License 2.0, used on phones without a built-in barcode reader.')),
       h('h3', {}, t('Fonts (Logbook style)')), h('p', { class: 'muted' }, t('Caveat and Courier Prime, SIL Open Font License 1.1.')),
+      h('h3', {}, t('Fonts (Christmas and Halloween styles)')), h('p', { class: 'muted' }, t('Archivo Black by Omnibus-Type, SIL Open Font License 1.1.')),
       h('h3', {}, t('Persian font')), h('p', { class: 'muted' }, t('Vazirmatn by Saber Rastikerdar, SIL Open Font License 1.1.')),
       h('h3', {}, t('Note')), h('p', { class: 'muted' }, t('Nutrition values are for general information and are not medical advice.')));
   }, { full: true });
