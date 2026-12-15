@@ -457,7 +457,7 @@ export function planSheet(plan, done) {
     add(b, h('p', { class: 'muted' }, t('Leave both empty to use your numbers from last time.')),
       field(t('Sets'), sets), field(t('Reps (8, 8-12, 12/10/8 or AMRAP)'), reps), field(t('Note'), note),
       h('button', { class: 'btn primary block', onclick: () => {
-        const n = sets.value.trim() === '' ? null : num(sets.value), rt = normDigits(reps.value).trim().replace(/[–—]/g, '-');
+        const sv = normDigits(sets.value).trim(), n = sv === '' ? null : /^\d{1,2}$/.test(sv) ? +sv : NaN, rt = normDigits(reps.value).trim().replace(/[–—]/g, '-');
         if (n != null && !(Number.isInteger(n) && n >= 1 && n <= 20)) return toast(t('Sets: a whole number from 1 to 20.'), 'warn');
         let r = null, top = null, per = null;
         if (rt) {

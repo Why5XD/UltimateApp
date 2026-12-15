@@ -8,12 +8,17 @@ import { h, add, db } from './core.js';
 import { data } from './data.js';
 import { sheet, field, toast, confirmBox } from './ui.js';
 import { refresh } from './app.js';
-import { t, tn } from './i18n.js';
+import { t, tn, lang } from './i18n.js';
 import { parseProgram } from './program.js';
 import { matchExercise, normName } from './program-words.js';
 import { thumb, planText, planSheet, versionPicker, pickExercise, customExSheet, exerciseSheet, withItems } from './view-train.js';
 
-const SAMPLE = 'Push:\nBench press 3x8\nIncline dumbbell press 3x10-12\nV-bar pushdown 3 sets\n\nPull:\nLat pulldown 4x10\nCable row 3x12';
+// example in the text box (placeholder), in the app's language
+const SAMPLE = {
+  en: 'Push:\nBench press 3x8\nIncline dumbbell press 3x10-12\nV-bar pushdown 3 sets\n\nPull:\nLat pulldown 4x10\nCable row 3x12',
+  da: 'Push:\nBænkpres 3x8\nSkråbænkpres med håndvægte 3x10-12\nTriceps pushdown med V-stang 3 sæt\n\nPull:\nLat pulldown 4x10\nRoning i kabel 3x12',
+  fa: 'روز اول: سینه\nپرس سینه هالتر ۳×۸\nپرس بالا سینه دمبل ۳×۱۰-۱۲\nپشت بازو سیم‌کش طناب ۳ ست\n\nروز دوم: پشت\nزیربغل سیم‌کش ۴×۱۰\nقایقی سیم‌کش ۳×۱۲',
+};
 const MAX_ROUTINES = 14;
 
 // parsed / AI item → { written, id, score, remembered, plan }
@@ -43,7 +48,7 @@ function lineOf(written, aiId, plan, mem) {
 /* ---------- step 1: paste text or a photo ---------- */
 export function importSheet(text0 = '') {
   sheet(t('Import a program'), (b, close) => {
-    const ta = h('textarea', { rows: 10, placeholder: SAMPLE, 'aria-label': t('Your program'), spellcheck: false, class: 'prog-text' });
+    const ta = h('textarea', { rows: 10, placeholder: SAMPLE[lang()] || SAMPLE.en, 'aria-label': t('Your program'), spellcheck: false, class: 'prog-text' });
     ta.value = text0;
     let busy = false;
     const read = async () => {

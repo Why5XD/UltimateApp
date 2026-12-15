@@ -232,7 +232,7 @@ const DEFAULTS = {
   'ohp press shoulder': 'd:dumbbell-shoulder-press', 'dip weighted': 'm:triceps-dip-weighted', 'dip': 'x:Parallel_Bar_Dip', 'fly': 'd:dumbbell-flys', 'cable fly': 'd:cable-crossover',
   'calf raise': 'd:standing-calf-raises-using-machine', 'goblet squat': 'm:goblet-squat-dumbbell', 'lunge': 'd:dumbbell-lunges',
   'chest press': 'd:machine-bench-press', 'leg curl': 'd:lying-leg-curl-machine', 'kettlebell swing': 'm:kettlebell-swing-two-hands',
-  'swing': 'm:kettlebell-swing-two-hands', 'dumbbell press': 'd:bench-press-dumbbell', 'bench press': 'd:bench-press',
+  'swing': 'm:kettlebell-swing-two-hands', 'dumbbell press': 'd:bench-press-dumbbell', 'bench press': 'd:bench-press', 'barbell bench press': 'd:bench-press',
   'pushdown': 'd:triceps-pushdown-with-cable', 'pushdown triceps': 'd:triceps-pushdown-with-cable', 'lat pulldown': 'x:Wide-Grip_Lat_Pulldown',
   'pulldown': 'x:Wide-Grip_Lat_Pulldown', 'squat': 'd:barbell-squat', 'barbell row': 'x:Bent_Over_Barbell_Row',
   'fly reardelt': 'm:reverse-fly-dumbbells-bent-over', 'cable curl': 'd:standing-biceps-curl-with-cable',
@@ -452,10 +452,14 @@ export function matchExercise(name, ex, { families, lang, extraNames } = {}) {
   const q = unglue(words(first || name, { query: true }), idx.weight);
   const known = q.filter(w => idx.weight(w) > 0);
   if (!known.length) return null;
+  // most words unknown ("made up thing" only knows "up") → no match; half unknown → a low score (shown as "not sure")
+  const plain = q.filter(w => w.length >= 3 && !/^\d/.test(w)), unknown = plain.filter(w => !(idx.weight(w) > 0)).length;
+  if (plain.length && unknown * 2 > plain.length) return null;
+  const sure = unknown && unknown * 2 === plain.length ? 0.5 : 1;
   const r = rank(q, idx);
   const top = r[0];
   const total = known.reduce((a, w) => a + idx.weight(w), 0);
-  const score = Math.max(0, Math.min(1, top.s / total));
+  const score = Math.max(0, Math.min(1, top.s / total)) * sure;
   if (top.cov < 0.45 * total || top.s <= 0) return null;
   const alts = [];
   for (const o of others) {
