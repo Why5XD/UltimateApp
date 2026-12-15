@@ -18,6 +18,7 @@ const MICROS = [
   ['vitB1', 'Thiamin (B1)', 1.1], ['vitB2', 'Riboflavin (B2)', 1.4], ['niacin', 'Niacin (B3)', 16], ['vitB6', 'Vitamin B6', 1.4], ['folate', 'Folate', 200], ['vitB12', 'Vitamin B12', 2.5],
   ['calcium', 'Calcium', 800], ['iron', 'Iron', 14], ['magnesium', 'Magnesium', 375], ['zinc', 'Zinc', 10], ['potassium', 'Potassium', 2000], ['phosphorus', 'Phosphorus', 700], ['selenium', 'Selenium', 55], ['iodine', 'Iodine', 150],
 ];
+export const foodIcon = f => icon(f);
 const icon = f => { const u = f && foodIconUrl(f); return u ? h('img', { class: 'px', src: u, alt: '' }) : h('span', { class: 'px ph' }); };
 
 // The meal that fits the time of day, so "Add food" usually needs no meal choice.
@@ -57,6 +58,7 @@ export async function foodView(root) {
         h('button', { class: 'btn primary grow', onclick: () => searchSheet(startMeal, date) }, t('+ Add food')),
         h('button', { class: 'btn ghost', 'aria-label': t('Scan a barcode'), onclick: async () => { const f = await scanFood(); if (f) amountSheet({ food: f, meal: startMeal, date }); refresh(); } }, t('Scan')),
         h('button', { class: 'btn ghost', 'aria-label': t('Photo of your food (AI)'), onclick: () => import('./ai-food.js').then(m => m.photoFood({ date, meal: startMeal })) }, t('📷 Photo'))),
+      date === today() ? h('button', { class: 'link small fits-link', onclick: () => import('./fits.js').then(m => m.fitsSheet(date, startMeal)) }, t('🍽 What fits now? ›')) : null,
       h('button', { class: 'link small', onclick: () => microSheet(tot, date) }, pills.taken.length > 2 ? t('Vitamins & minerals · incl. {n} supplements ›', { n: pills.taken.length }) : pills.taken.length ? t('Vitamins & minerals · incl. {names} ›', { names: pills.taken.map(p => p.short).join(sep()) }) : t('Vitamins & minerals ›'))),
     habits,
     MEALS.map(meal => {
@@ -346,7 +348,7 @@ function copyBtn(list, date, meal, cls = 'menu-row', after) {
 // "P 8.2 · C 14 · F 1.1"; a missing value is "–" (no data, not zero); all missing (chain items with only kcal) = ''
 const pcf = n => ['protein', 'carbs', 'fat'].every(k => n[k] == null) ? '' : t('P {p} · C {c} · F {f}', { p: n.protein == null ? '–' : fmt(n.protein, 1), c: n.carbs == null ? '–' : fmt(n.carbs, 1), f: n.fat == null ? '–' : fmt(n.fat, 1) });
 
-function amountSheet({ food, entry, meal, date, grams, after, redraw }) {
+export function amountSheet({ food, entry, meal, date, grams, after, redraw }) {
   const f = food || data.foodByKey.get(entry.foodKey) || { en: entry.name, da: entry.name, n: entry.n, group: '', custom: /^c:/.test(entry.foodKey) }; // a deleted own food: no "Data:" line
   const per = entry ? entry.n : f.n;
   // chain items without a published weight are counted in portions (stored as grams = portions × 100)

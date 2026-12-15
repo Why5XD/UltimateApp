@@ -2129,5 +2129,501 @@
  "Squat_with_Plate_Movers": [
   "gpt-Squat_with_Plate_Movers-1.svg",
   "gpt-Squat_with_Plate_Movers-2.svg"
+ ],
+ "m:cable-triceps-extension-cross-body-two-cables": [
+  "gpt-m_cable-triceps-extension-cross-body-two-cables-1.svg",
+  "gpt-m_cable-triceps-extension-cross-body-two-cables-2.svg"
+ ],
+ "m:overhead-cable-triceps-extension-rope-high-pulley": [
+  "gpt-m_overhead-cable-triceps-extension-rope-high-pulley-1.svg",
+  "gpt-m_overhead-cable-triceps-extension-rope-high-pulley-2.svg"
+ ],
+ "m:overhead-cable-triceps-extension-straight-bar": [
+  "gpt-m_overhead-cable-triceps-extension-straight-bar-1.svg",
+  "gpt-m_overhead-cable-triceps-extension-straight-bar-2.svg"
+ ],
+ "m:cable-curl-behind-the-body-one-arm": [
+  "gpt-m_cable-curl-behind-the-body-one-arm-1.svg",
+  "gpt-m_cable-curl-behind-the-body-one-arm-2.svg"
+ ],
+ "m:dead-hang": [
+  "gpt-m_dead-hang-1.svg",
+  "gpt-m_dead-hang-2.svg"
+ ],
+ "m:hand-gripper": [
+  "gpt-m_hand-gripper-1.svg",
+  "gpt-m_hand-gripper-2.svg"
+ ],
+ "m:barbell-hold": [
+  "gpt-m_barbell-hold-1.svg",
+  "gpt-m_barbell-hold-2.svg"
+ ],
+ "m:suitcase-carry": [
+  "gpt-m_suitcase-carry-1.svg",
+  "gpt-m_suitcase-carry-2.svg"
+ ],
+ "m:back-extension-machine": [
+  "gpt-m_back-extension-machine-1.svg",
+  "gpt-m_back-extension-machine-2.svg"
+ ],
+ "m:knee-push-up": [
+  "gpt-m_knee-push-up-1.svg",
+  "gpt-m_knee-push-up-2.svg"
+ ],
+ "m:wall-push-up": [
+  "gpt-m_wall-push-up-1.svg",
+  "gpt-m_wall-push-up-2.svg"
+ ],
+ "m:bird-dog": [
+  "gpt-m_bird-dog-1.svg",
+  "gpt-m_bird-dog-2.svg"
+ ],
+ "m:cable-woodchop-half-kneeling": [
+  "gpt-m_cable-woodchop-half-kneeling-1.svg",
+  "gpt-m_cable-woodchop-half-kneeling-2.svg"
+ ],
+ "m:torso-rotation-machine": [
+  "gpt-m_torso-rotation-machine-1.svg",
+  "gpt-m_torso-rotation-machine-2.svg"
+ ],
+ "m:pallof-press-half-kneeling": [
+  "gpt-m_pallof-press-half-kneeling-1.svg",
+  "gpt-m_pallof-press-half-kneeling-2.svg"
+ ],
+ "m:reverse-hack-squat-machine": [
+  "gpt-m_reverse-hack-squat-machine-1.svg",
+  "gpt-m_reverse-hack-squat-machine-2.svg"
+ ],
+ "m:hip-abduction-cable": [
+  "gpt-m_hip-abduction-cable-1.svg",
+  "gpt-m_hip-abduction-cable-2.svg"
+ ],
+ "m:clamshell": [
+  "gpt-m_clamshell-1.svg",
+  "gpt-m_clamshell-2.svg"
+ ],
+ "m:copenhagen-plank": [
+  "gpt-m_copenhagen-plank-1.svg",
+  "gpt-m_copenhagen-plank-2.svg"
+ ],
+ "m:half-kneeling-dumbbell-press-one-arm": [
+  "gpt-m_half-kneeling-dumbbell-press-one-arm-1.svg",
+  "gpt-m_half-kneeling-dumbbell-press-one-arm-2.svg"
+ ],
+ "m:arnold-press-standing": [
+  "gpt-m_arnold-press-standing-1.svg",
+  "gpt-m_arnold-press-standing-2.svg"
+ ],
+ "m:landmine-press-half-kneeling": [
+  "gpt-m_landmine-press-half-kneeling-1.svg",
+  "gpt-m_landmine-press-half-kneeling-2.svg"
+ ],
+ "m:pike-push-up": [
+  "gpt-m_pike-push-up-1.svg",
+  "gpt-m_pike-push-up-2.svg"
+ ],
+ "m:pike-push-up-feet-on-bench": [
+  "gpt-m_pike-push-up-feet-on-bench-1.svg",
+  "gpt-m_pike-push-up-feet-on-bench-2.svg"
+ ],
+ "m:incline-y-raise-dumbbells": [
+  "gpt-m_incline-y-raise-dumbbells-1.svg",
+  "gpt-m_incline-y-raise-dumbbells-2.svg"
+ ],
+ "m:cable-y-raise": [
+  "gpt-m_cable-y-raise-1.svg",
+  "gpt-m_cable-y-raise-2.svg"
+ ],
+ "m:external-rotation-cable-at-90-degrees": [
+  "gpt-m_external-rotation-cable-at-90-degrees-1.svg",
+  "gpt-m_external-rotation-cable-at-90-degrees-2.svg"
+ ],
+ "m:triceps-pushdown-ez-bar": [
+  "gpt-m_triceps-pushdown-ez-bar-1.svg",
+  "gpt-m_triceps-pushdown-ez-bar-2.svg"
+ ],
+ "m:triceps-pushdown-band": [
+  "gpt-m_triceps-pushdown-band-1.svg",
+  "gpt-m_triceps-pushdown-band-2.svg"
+ ],
+ "m:overhead-triceps-extension-machine": [
+  "gpt-m_overhead-triceps-extension-machine-1.svg",
+  "gpt-m_overhead-triceps-extension-machine-2.svg"
+ ],
+ "m:skull-crusher-smith-machine": [
+  "gpt-m_skull-crusher-smith-machine-1.svg",
+  "gpt-m_skull-crusher-smith-machine-2.svg"
+ ],
+ "m:incline-skull-crusher-ez-bar": [
+  "gpt-m_incline-skull-crusher-ez-bar-1.svg",
+  "gpt-m_incline-skull-crusher-ez-bar-2.svg"
+ ],
+ "m:cable-triceps-kickback-one-arm": [
+  "gpt-m_cable-triceps-kickback-one-arm-1.svg",
+  "gpt-m_cable-triceps-kickback-one-arm-2.svg"
+ ],
+ "m:triceps-kickback-band": [
+  "gpt-m_triceps-kickback-band-1.svg",
+  "gpt-m_triceps-kickback-band-2.svg"
+ ],
+ "m:triceps-dip-weighted": [
+  "gpt-m_triceps-dip-weighted-1.svg",
+  "gpt-m_triceps-dip-weighted-2.svg"
+ ],
+ "m:triceps-dip-band-assisted": [
+  "gpt-m_triceps-dip-band-assisted-1.svg",
+  "gpt-m_triceps-dip-band-assisted-2.svg"
+ ],
+ "m:bodyweight-triceps-extension-suspension-trainer": [
+  "gpt-m_bodyweight-triceps-extension-suspension-trainer-1.svg",
+  "gpt-m_bodyweight-triceps-extension-suspension-trainer-2.svg"
+ ],
+ "m:ez-bar-curl-wide-grip": [
+  "gpt-m_ez-bar-curl-wide-grip-1.svg",
+  "gpt-m_ez-bar-curl-wide-grip-2.svg"
+ ],
+ "m:kettlebell-curl": [
+  "gpt-m_kettlebell-curl-1.svg",
+  "gpt-m_kettlebell-curl-2.svg"
+ ],
+ "m:cable-curl-ez-bar": [
+  "gpt-m_cable-curl-ez-bar-1.svg",
+  "gpt-m_cable-curl-ez-bar-2.svg"
+ ],
+ "m:overhead-cable-curl-one-arm": [
+  "gpt-m_overhead-cable-curl-one-arm-1.svg",
+  "gpt-m_overhead-cable-curl-one-arm-2.svg"
+ ],
+ "m:preacher-curl-ez-bar": [
+  "gpt-m_preacher-curl-ez-bar-1.svg",
+  "gpt-m_preacher-curl-ez-bar-2.svg"
+ ],
+ "m:preacher-curl-cable-one-arm": [
+  "gpt-m_preacher-curl-cable-one-arm-1.svg",
+  "gpt-m_preacher-curl-cable-one-arm-2.svg"
+ ],
+ "m:preacher-curl-machine-one-arm": [
+  "gpt-m_preacher-curl-machine-one-arm-1.svg",
+  "gpt-m_preacher-curl-machine-one-arm-2.svg"
+ ],
+ "m:spider-curl-ez-bar": [
+  "gpt-m_spider-curl-ez-bar-1.svg",
+  "gpt-m_spider-curl-ez-bar-2.svg"
+ ],
+ "m:cable-concentration-curl": [
+  "gpt-m_cable-concentration-curl-1.svg",
+  "gpt-m_cable-concentration-curl-2.svg"
+ ],
+ "m:hammer-curl-neutral-grip-bar": [
+  "gpt-m_hammer-curl-neutral-grip-bar-1.svg",
+  "gpt-m_hammer-curl-neutral-grip-bar-2.svg"
+ ],
+ "m:reverse-curl-ez-bar": [
+  "gpt-m_reverse-curl-ez-bar-1.svg",
+  "gpt-m_reverse-curl-ez-bar-2.svg"
+ ],
+ "m:drag-curl-dumbbells": [
+  "gpt-m_drag-curl-dumbbells-1.svg",
+  "gpt-m_drag-curl-dumbbells-2.svg"
+ ],
+ "m:reverse-wrist-curl-cable": [
+  "gpt-m_reverse-wrist-curl-cable-1.svg",
+  "gpt-m_reverse-wrist-curl-cable-2.svg"
+ ],
+ "m:farmer-s-walk-kettlebells": [
+  "gpt-m_farmer-s-walk-kettlebells-1.svg",
+  "gpt-m_farmer-s-walk-kettlebells-2.svg"
+ ],
+ "m:farmer-s-walk-trap-bar": [
+  "gpt-m_farmer-s-walk-trap-bar-1.svg",
+  "gpt-m_farmer-s-walk-trap-bar-2.svg"
+ ],
+ "m:chin-up-weighted": [
+  "gpt-m_chin-up-weighted-1.svg",
+  "gpt-m_chin-up-weighted-2.svg"
+ ],
+ "m:lat-pulldown-neutral-grip": [
+  "gpt-m_lat-pulldown-neutral-grip-1.svg",
+  "gpt-m_lat-pulldown-neutral-grip-2.svg"
+ ],
+ "m:seated-cable-row-wide-grip": [
+  "gpt-m_seated-cable-row-wide-grip-1.svg",
+  "gpt-m_seated-cable-row-wide-grip-2.svg"
+ ],
+ "m:seated-row-machine": [
+  "gpt-m_seated-row-machine-1.svg",
+  "gpt-m_seated-row-machine-2.svg"
+ ],
+ "m:renegade-row-dumbbell": [
+  "gpt-m_renegade-row-dumbbell-1.svg",
+  "gpt-m_renegade-row-dumbbell-2.svg"
+ ],
+ "m:back-extension-weighted": [
+  "gpt-m_back-extension-weighted-1.svg",
+  "gpt-m_back-extension-weighted-2.svg"
+ ],
+ "m:trap-bar-shrug": [
+  "gpt-m_trap-bar-shrug-1.svg",
+  "gpt-m_trap-bar-shrug-2.svg"
+ ],
+ "m:cable-chest-press-one-arm": [
+  "gpt-m_cable-chest-press-one-arm-1.svg",
+  "gpt-m_cable-chest-press-one-arm-2.svg"
+ ],
+ "m:band-chest-press-standing": [
+  "gpt-m_band-chest-press-standing-1.svg",
+  "gpt-m_band-chest-press-standing-2.svg"
+ ],
+ "m:seated-cable-fly": [
+  "gpt-m_seated-cable-fly-1.svg",
+  "gpt-m_seated-cable-fly-2.svg"
+ ],
+ "m:weighted-push-up": [
+  "gpt-m_weighted-push-up-1.svg",
+  "gpt-m_weighted-push-up-2.svg"
+ ],
+ "m:chest-dip-weighted": [
+  "gpt-m_chest-dip-weighted-1.svg",
+  "gpt-m_chest-dip-weighted-2.svg"
+ ],
+ "m:chest-dip-assisted-machine": [
+  "gpt-m_chest-dip-assisted-machine-1.svg",
+  "gpt-m_chest-dip-assisted-machine-2.svg"
+ ],
+ "m:kettlebell-floor-press-two-kettlebells": [
+  "gpt-m_kettlebell-floor-press-two-kettlebells-1.svg",
+  "gpt-m_kettlebell-floor-press-two-kettlebells-2.svg"
+ ],
+ "m:exercise-ball-crunch-weighted": [
+  "gpt-m_exercise-ball-crunch-weighted-1.svg",
+  "gpt-m_exercise-ball-crunch-weighted-2.svg"
+ ],
+ "m:decline-crunch-weighted": [
+  "gpt-m_decline-crunch-weighted-1.svg",
+  "gpt-m_decline-crunch-weighted-2.svg"
+ ],
+ "m:decline-sit-up-weighted": [
+  "gpt-m_decline-sit-up-weighted-1.svg",
+  "gpt-m_decline-sit-up-weighted-2.svg"
+ ],
+ "m:sit-up-weighted": [
+  "gpt-m_sit-up-weighted-1.svg",
+  "gpt-m_sit-up-weighted-2.svg"
+ ],
+ "m:band-crunch-kneeling": [
+  "gpt-m_band-crunch-kneeling-1.svg",
+  "gpt-m_band-crunch-kneeling-2.svg"
+ ],
+ "m:plank-weighted": [
+  "gpt-m_plank-weighted-1.svg",
+  "gpt-m_plank-weighted-2.svg"
+ ],
+ "m:suspension-pike": [
+  "gpt-m_suspension-pike-1.svg",
+  "gpt-m_suspension-pike-2.svg"
+ ],
+ "m:russian-twist-dumbbell": [
+  "gpt-m_russian-twist-dumbbell-1.svg",
+  "gpt-m_russian-twist-dumbbell-2.svg"
+ ],
+ "m:woodchop-dumbbell": [
+  "gpt-m_woodchop-dumbbell-1.svg",
+  "gpt-m_woodchop-dumbbell-2.svg"
+ ],
+ "m:woodchop-band": [
+  "gpt-m_woodchop-band-1.svg",
+  "gpt-m_woodchop-band-2.svg"
+ ],
+ "m:pallof-press-band": [
+  "gpt-m_pallof-press-band-1.svg",
+  "gpt-m_pallof-press-band-2.svg"
+ ],
+ "m:cable-side-bend-low-pulley": [
+  "gpt-m_cable-side-bend-low-pulley-1.svg",
+  "gpt-m_cable-side-bend-low-pulley-2.svg"
+ ],
+ "m:side-bend-kettlebell": [
+  "gpt-m_side-bend-kettlebell-1.svg",
+  "gpt-m_side-bend-kettlebell-2.svg"
+ ],
+ "m:windmill-dumbbell": [
+  "gpt-m_windmill-dumbbell-1.svg",
+  "gpt-m_windmill-dumbbell-2.svg"
+ ],
+ "m:front-squat-smith-machine": [
+  "gpt-m_front-squat-smith-machine-1.svg",
+  "gpt-m_front-squat-smith-machine-2.svg"
+ ],
+ "m:goblet-squat-dumbbell": [
+  "gpt-m_goblet-squat-dumbbell-1.svg",
+  "gpt-m_goblet-squat-dumbbell-2.svg"
+ ],
+ "m:landmine-squat": [
+  "gpt-m_landmine-squat-1.svg",
+  "gpt-m_landmine-squat-2.svg"
+ ],
+ "m:sumo-squat-kettlebell": [
+  "gpt-m_sumo-squat-kettlebell-1.svg",
+  "gpt-m_sumo-squat-kettlebell-2.svg"
+ ],
+ "m:belt-squat-machine": [
+  "gpt-m_belt-squat-machine-1.svg",
+  "gpt-m_belt-squat-machine-2.svg"
+ ],
+ "m:leg-press-wide-stance": [
+  "gpt-m_leg-press-wide-stance-1.svg",
+  "gpt-m_leg-press-wide-stance-2.svg"
+ ],
+ "m:leg-press-one-leg": [
+  "gpt-m_leg-press-one-leg-1.svg",
+  "gpt-m_leg-press-one-leg-2.svg"
+ ],
+ "m:leg-press-seated-machine": [
+  "gpt-m_leg-press-seated-machine-1.svg",
+  "gpt-m_leg-press-seated-machine-2.svg"
+ ],
+ "m:reverse-lunge-smith-machine": [
+  "gpt-m_reverse-lunge-smith-machine-1.svg",
+  "gpt-m_reverse-lunge-smith-machine-2.svg"
+ ],
+ "m:reverse-lunge-bodyweight": [
+  "gpt-m_reverse-lunge-bodyweight-1.svg",
+  "gpt-m_reverse-lunge-bodyweight-2.svg"
+ ],
+ "m:jump-squat-dumbbells": [
+  "gpt-m_jump-squat-dumbbells-1.svg",
+  "gpt-m_jump-squat-dumbbells-2.svg"
+ ],
+ "m:lying-leg-curl-one-leg": [
+  "gpt-m_lying-leg-curl-one-leg-1.svg",
+  "gpt-m_lying-leg-curl-one-leg-2.svg"
+ ],
+ "m:seated-leg-curl-one-leg": [
+  "gpt-m_seated-leg-curl-one-leg-1.svg",
+  "gpt-m_seated-leg-curl-one-leg-2.svg"
+ ],
+ "m:lying-leg-curl-dumbbell": [
+  "gpt-m_lying-leg-curl-dumbbell-1.svg",
+  "gpt-m_lying-leg-curl-dumbbell-2.svg"
+ ],
+ "m:standing-leg-curl-cable": [
+  "gpt-m_standing-leg-curl-cable-1.svg",
+  "gpt-m_standing-leg-curl-cable-2.svg"
+ ],
+ "m:single-leg-romanian-deadlift-dumbbell": [
+  "gpt-m_single-leg-romanian-deadlift-dumbbell-1.svg",
+  "gpt-m_single-leg-romanian-deadlift-dumbbell-2.svg"
+ ],
+ "m:hip-thrust-machine": [
+  "gpt-m_hip-thrust-machine-1.svg",
+  "gpt-m_hip-thrust-machine-2.svg"
+ ],
+ "m:hip-thrust-smith-machine": [
+  "gpt-m_hip-thrust-smith-machine-1.svg",
+  "gpt-m_hip-thrust-smith-machine-2.svg"
+ ],
+ "m:hip-thrust-dumbbell": [
+  "gpt-m_hip-thrust-dumbbell-1.svg",
+  "gpt-m_hip-thrust-dumbbell-2.svg"
+ ],
+ "m:glute-kickback-machine": [
+  "gpt-m_glute-kickback-machine-1.svg",
+  "gpt-m_glute-kickback-machine-2.svg"
+ ],
+ "m:hip-abduction-band-seated": [
+  "gpt-m_hip-abduction-band-seated-1.svg",
+  "gpt-m_hip-abduction-band-seated-2.svg"
+ ],
+ "m:lateral-band-walk": [
+  "gpt-m_lateral-band-walk-1.svg",
+  "gpt-m_lateral-band-walk-2.svg"
+ ],
+ "m:calf-raise-one-leg-dumbbell": [
+  "gpt-m_calf-raise-one-leg-dumbbell-1.svg",
+  "gpt-m_calf-raise-one-leg-dumbbell-2.svg"
+ ],
+ "m:z-press-barbell": [
+  "gpt-m_z-press-barbell-1.svg",
+  "gpt-m_z-press-barbell-2.svg"
+ ],
+ "m:seated-dumbbell-shoulder-press-neutral-grip": [
+  "gpt-m_seated-dumbbell-shoulder-press-neutral-grip-1.svg",
+  "gpt-m_seated-dumbbell-shoulder-press-neutral-grip-2.svg"
+ ],
+ "m:shoulder-press-machine-one-arm": [
+  "gpt-m_shoulder-press-machine-one-arm-1.svg",
+  "gpt-m_shoulder-press-machine-one-arm-2.svg"
+ ],
+ "m:dumbbell-snatch-one-arm": [
+  "gpt-m_dumbbell-snatch-one-arm-1.svg",
+  "gpt-m_dumbbell-snatch-one-arm-2.svg"
+ ],
+ "m:thruster-barbell": [
+  "gpt-m_thruster-barbell-1.svg",
+  "gpt-m_thruster-barbell-2.svg"
+ ],
+ "m:thruster-dumbbells": [
+  "gpt-m_thruster-dumbbells-1.svg",
+  "gpt-m_thruster-dumbbells-2.svg"
+ ],
+ "m:landmine-press-one-arm": [
+  "gpt-m_landmine-press-one-arm-1.svg",
+  "gpt-m_landmine-press-one-arm-2.svg"
+ ],
+ "m:cable-lateral-raise-both-arms": [
+  "gpt-m_cable-lateral-raise-both-arms-1.svg",
+  "gpt-m_cable-lateral-raise-both-arms-2.svg"
+ ],
+ "m:lateral-raise-machine": [
+  "gpt-m_lateral-raise-machine-1.svg",
+  "gpt-m_lateral-raise-machine-2.svg"
+ ],
+ "m:front-raise-cable-rope": [
+  "gpt-m_front-raise-cable-rope-1.svg",
+  "gpt-m_front-raise-cable-rope-2.svg"
+ ],
+ "m:front-raise-cable-straight-bar": [
+  "gpt-m_front-raise-cable-straight-bar-1.svg",
+  "gpt-m_front-raise-cable-straight-bar-2.svg"
+ ],
+ "m:front-raise-ez-bar": [
+  "gpt-m_front-raise-ez-bar-1.svg",
+  "gpt-m_front-raise-ez-bar-2.svg"
+ ],
+ "m:front-raise-dumbbells-neutral-grip": [
+  "gpt-m_front-raise-dumbbells-neutral-grip-1.svg",
+  "gpt-m_front-raise-dumbbells-neutral-grip-2.svg"
+ ],
+ "m:front-raise-bands": [
+  "gpt-m_front-raise-bands-1.svg",
+  "gpt-m_front-raise-bands-2.svg"
+ ],
+ "m:reverse-fly-dumbbells-bent-over": [
+  "gpt-m_reverse-fly-dumbbells-bent-over-1.svg",
+  "gpt-m_reverse-fly-dumbbells-bent-over-2.svg"
+ ],
+ "m:reverse-pec-deck-one-arm": [
+  "gpt-m_reverse-pec-deck-one-arm-1.svg",
+  "gpt-m_reverse-pec-deck-one-arm-2.svg"
+ ],
+ "m:cable-rear-delt-fly-one-arm-standing": [
+  "gpt-m_cable-rear-delt-fly-one-arm-standing-1.svg",
+  "gpt-m_cable-rear-delt-fly-one-arm-standing-2.svg"
+ ],
+ "m:face-pull-band": [
+  "gpt-m_face-pull-band-1.svg",
+  "gpt-m_face-pull-band-2.svg"
+ ],
+ "m:upright-row-ez-bar": [
+  "gpt-m_upright-row-ez-bar-1.svg",
+  "gpt-m_upright-row-ez-bar-2.svg"
+ ],
+ "m:upright-row-cable-rope": [
+  "gpt-m_upright-row-cable-rope-1.svg",
+  "gpt-m_upright-row-cable-rope-2.svg"
+ ],
+ "m:turkish-get-up-dumbbell": [
+  "gpt-m_turkish-get-up-dumbbell-1.svg",
+  "gpt-m_turkish-get-up-dumbbell-2.svg"
  ]
 }

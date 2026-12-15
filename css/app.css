@@ -642,3 +642,6 @@ table.pct td { padding: 7px 4px; border-top: 1px solid var(--line); }
 .rec b { font-size: 18px; overflow-wrap: anywhere; }
 .hist-row { text-align: start; width: 100%; min-height: 44px; border-top: 1px solid var(--line); }
 .hist-row .star { color: var(--gold); }
+/* 0.25.0 What fits now? */
+.addto-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+.fits-ok { color: var(--good); font-weight: 600; }
