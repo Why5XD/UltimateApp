@@ -144,6 +144,10 @@ phone's data is tied to the web address and database name, so never rename those
   planned sets and reps; every match is shown for checking before saving. (2) **More versions of every gym exercise** (owner:
   "flat bar pushdown ... there's also a V-bar pushdown, and so on"): versions by attachment / grip / equipment / angle /
   one arm, shown together ("Other versions") and swappable in a workout; add the common ones that are missing.
+  Owner (15 Dec): on the import check screen every matched exercise must be changeable ("Change": other versions first, then
+  search all, "+ Create as my own exercise"), and corrections are remembered for the next import. After 0.24.0 (owner said
+  yes): ChatGPT grid prompts for drawings of the new versions — first the 28 without any picture, then those whose borrowed
+  drawing shows another attachment (EZ bar, V-bar, rope, one arm).
 - **Faster food logging, 0.13.0 (`js/meals.js`):** empty meal card → "⧉ Copy yesterday's lunch (2 foods · 325 kcal)"
   (one tap, Undo); meal with 2+ foods → "★ Save as my meal" (kv `savedMeals` [{id,name,items}], in backups); Add food →
   Recent: copy-yesterday row for the chosen meal (redraws when "Add to" changes), "⚡ Quick add calories", "My meals"
