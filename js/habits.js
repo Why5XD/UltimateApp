@@ -565,7 +565,16 @@ export async function habitsSheet() {
 // The widget logs taps on the phone itself (so it works without opening the app); the app adds them here.
 // App 1.3+: peek first, then confirm each saved change (ackHabitTaps), so nothing is lost if the app closes halfway.
 const okDate = s => /^\d{4}-\d{2}-\d{2}$/.test(s);
-export async function syncWidgetTaps() {
+// One collection at a time (0.26.0): start-up and "came back to the app" can overlap (a café-drink coffee waits for the
+// food list). Two at once both read the same unconfirmed taps and saved each one twice (and the widget's tap store went
+// below zero). A second call now waits for the first and then finds only what is still unconfirmed.
+let tapSync = Promise.resolve(false);
+export function syncWidgetTaps() {
+  const run = tapSync.then(collectWidgetTaps, collectWidgetTaps);
+  tapSync = run.catch(() => false);
+  return run;
+}
+async function collectWidgetTaps() {
   if (!native) return false;
   const twoStep = !!(native.peekHabitTaps && native.ackHabitTaps);
   if (!twoStep && !native.takeHabitTaps) return false;

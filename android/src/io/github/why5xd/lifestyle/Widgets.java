@@ -94,7 +94,7 @@ final class Widgets {
             try {
                 switch (type) {
                     case CALORIES: v = calories(ctx, s, known && (w < 100 || hgt < 100)); break;
-                    case MACROS: v = macros(ctx, s, known && hgt < 170); break;
+                    case MACROS: v = macros(ctx, s, known && hgt < 185); break; // 4 bars + the kcal line need about 180dp
                     case QUICK: v = quick(ctx, s, !known || hgt >= w); break;
                     case NEXT: v = next(ctx, s); break;
                     case WEIGHT: v = weight(ctx, s, known && (w < 100 || hgt < 100)); break;
@@ -438,7 +438,7 @@ final class Widgets {
     private static RemoteViews habits(Context ctx, JSONObject s, boolean known, int w, int hgt) {
         java.util.List<JSONObject> on = new java.util.ArrayList<JSONObject>();
         for (String id : HABIT_IDS) { JSONObject h = habit(s, id); if (h != null) on.add(h); }
-        boolean narrow = known && w < 170, low = known && hgt < 110;
+        boolean narrow = known && w < 170, low = known && hgt < 120; // two rows of small tiles need about 120dp
         int cap = narrow ? (low ? 3 : 4) : 5;
         while (on.size() > cap) on.remove(on.size() - 1);
         int k = on.size();
