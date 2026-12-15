@@ -458,6 +458,14 @@ phone's data is tied to the web address and database name, so never rename those
   restarts the camera (a closed camera's light is always off). When nothing works: toast + a box "What the phone said" (app/
   Chrome version, camera labels, every error) for a screenshot. Can't be checked on a real phone from here: test t55torch fakes
   2 cameras (`--use-fake-device-for-media-stream=device-count=2`) + refused calls (lens / plain / none / off, en/da/fa).
+- **Updates load by themselves, 0.22.2 (owner's screenshot still showed 0.22.0's flashlight message days after 0.22.1):** the
+  app only looked for a new version at a cold start and then showed a 9 s "Tap to reload" toast, and Android keeps the app
+  (WebView) alive for days, so phones stayed old. Now (js/app.js): coming back to the app looks for an update (at most every
+  10 min, and every 6 h while open); a found update reloads by itself when the user came back within the last 8 s, hasn't
+  touched the screen yet, no sheet is open and no box is being typed in (at most one automatic reload per 10 min,
+  localStorage `lifestyle.autoReload`; the tab is kept via sessionStorage `reopen` 'tab:food' etc.); otherwise the toast.
+  Settings → About → "Check for update" now loads a found version at once (`updateNow()`). Test t56update (fakes releases by
+  changing sw.js VERSION in a copy of the app, page.clock for the waits).
 - **Bug hunt 0.19.0 (2 hunters):** a tap inside a sheet in its first 350 ms is ignored (capture handler on the sheet wrap:
   the 2nd tap of a double tap logged Recent foods / copied yesterday / switched tool options); own recipes keep `recipe` in
   customFoodRow (½ recipe chips); Vitamins & minerals amounts `.num` (Persian order); food + shop search read Persian digits
@@ -644,7 +652,7 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.22.1)
+## The app (version 0.22.2)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.
