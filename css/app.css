@@ -636,6 +636,13 @@ table.pct td { padding: 7px 4px; border-top: 1px solid var(--line); }
 .prog-tip { margin: 8px 0 4px; padding: 10px 12px; border-radius: 12px; background: var(--warn-soft); font-size: 14px; line-height: 1.4; display: grid; gap: 8px; justify-items: start; }
 .prog-tip.up { background: var(--good-soft); }
 .prog-tip.up b { color: var(--good); }
+/* warm-up sets (0.26.0) */
+.warm:empty { display: none; }
+.warm { margin: 8px 0 2px; padding: 10px 12px; border-radius: 12px; background: var(--card2); display: grid; gap: 4px; }
+.warm .row { align-items: center; }
+.warm .link.small { min-height: 44px; padding-inline: 8px; }
+.warm-pills { margin: 4px 0 0; }
+.warm-pills .setpill { min-width: 76px; background: var(--card); }
 /* 0.25.0 exercise history */
 .recs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 10px 0 14px; }
 .rec { display: grid; gap: 2px; padding: 10px 12px; border-radius: 12px; background: var(--card2); }
@@ -645,3 +652,31 @@ table.pct td { padding: 7px 4px; border-top: 1px solid var(--line); }
 /* 0.25.0 What fits now? */
 .addto-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
 .fits-ok { color: var(--good); font-weight: 600; }
+
+/* plan ahead (0.26.0): planned food waits for "✓ Ate it" */
+.plan-note { margin: 6px 0 0; }
+.row.planned { border: 1.5px dashed var(--line); border-radius: 14px; padding-inline: 6px; margin: 4px 0; }
+.row.planned .nm { color: var(--dim); }
+.row.planned .px { opacity: .7; }
+.btn.ate { flex: none; min-height: 44px; padding: 0 12px; white-space: nowrap; }
+
+/* shopping list (0.26.0) */
+.shop h3 { margin: 14px 0 6px; }
+.shop h3:first-child { margin-top: 0; }
+.shop-src, .shop-row { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 6px 4px; text-align: start; border-bottom: 1px solid var(--line); background: none; color: var(--ink); }
+.shop-src .grow, .shop-row .grow, .shop-meal .grow { display: grid; min-width: 0; }
+.shop-src small, .shop-row small, .shop-meal small { font-size: 13.5px; }
+.shop .box { flex: none; width: 24px; height: 24px; border: 2px solid var(--faint); border-radius: 7px; display: grid; place-items: center; font-size: 15px; font-weight: 700; line-height: 1; }
+.shop-src.on .box, .shop-row.got .box { background: var(--acc); border-color: var(--acc); color: var(--acc-ink); }
+.shop-src:not(.on) b { color: var(--dim); }
+.shop-row.got .nm { text-decoration: line-through; color: var(--faint); }
+.shop-row .nm { overflow-wrap: anywhere; }
+.shop-meal { display: flex; align-items: center; gap: 8px; min-height: 52px; border-bottom: 1px solid var(--line); }
+.shop-meal .cnt { min-width: 1.6em; text-align: center; }
+.shop-meal .round[disabled] { opacity: .4; }
+.shop-cat { margin: 14px 0 2px; font-weight: 700; font-size: 13.5px; text-transform: uppercase; letter-spacing: .04em; color: var(--dim); }
+.shop-ownrow { gap: 6px; align-items: center; }
+.shop-own { margin-top: 8px; }
+.shop-own input { flex: 1; min-width: 0; }
+.shop-own .btn { flex: none; }
+.shop-actions { margin-top: 16px; flex-wrap: wrap; }

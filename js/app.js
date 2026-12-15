@@ -267,6 +267,7 @@ async function boot() {
   // 0.25.0: the food and exercise lists load after Progress is on the screen (a slow phone showed nothing for ~1.5 s)
   dataReady().then(async () => {
     await upgradeChainRows().catch(e => console.warn('chain fix', e)); // 0.21.0: old McDonald's / Burger King rows get their full numbers once
+    import('./plan.js').then(m => m.prunePlans()).catch(() => {}); // 0.26.0: plans for days more than a week ago are dropped
     if (state.tab === 'progress' && state.needData && !document.querySelector('.sheet-wrap')) { state.needData = false; await refresh(); }
   }).catch(e => console.error(e));
   if ((await db.all('workouts')).some(w => !w.finished)) resumeRest(); else keepRest(); // restEnd is 0 here: clears a stale one

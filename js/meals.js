@@ -7,6 +7,7 @@ import { sheet, field, numInput, toast, confirmBox } from './ui.js';
 import { refresh } from './app.js';
 import { t, tn, tl, sep, normDigits } from './i18n.js';
 import { entryName, QUICK_NAMES } from './data.js';
+import { putEntry, saveEntry, delEntry, planOn, isFuture } from './plan.js';
 
 export const MEALS = ['Breakfast', 'Lunch', 'Dinner', 'Snacks'];
 // a dish (0.19.0: a photo meal saved as ONE diary line) = rows sharing `dish` (an id) + `dishName`; copies keep it together
@@ -15,7 +16,8 @@ const kcalOf = list => Math.round(sumNutrients(list).kcal || 0);
 
 /* ---------- copy a meal from another day ---------- */
 // rows the coffee tracker logged (`habit`) are never copied or saved: the tracker logs its own cups (a copy counted the latte twice)
-export async function mealOn(date, meal) { return (await db.by('foodLog', 'date', date)).filter(e => e.meal === meal && !e.habit).sort((a, b) => a.id - b.id); }
+// a day after today: its planned food too (0.26.0: "Copy lunch from the day before" while planning)
+export async function mealOn(date, meal) { return [...(await db.by('foodLog', 'date', date)), ...(isFuture(date) ? await planOn(date) : [])].filter(e => e.meal === meal && !e.habit).sort((a, b) => (a.plan === b.plan ? (typeof a.id === 'number' ? a.id - b.id : 0) : a.plan ? 1 : -1)); }
 // Adds the foods; returns the new ids (for Undo).
 export async function copyEntries(list, date, meal) {
   const ids = [], newId = new Map(); // each copied dish gets its own new id (two copies are two dishes)
@@ -23,12 +25,12 @@ export async function copyEntries(list, date, meal) {
     if (e.habit) continue;
     const row = entryOf(e, date, meal);
     if (row.dish) { if (!newId.has(row.dish)) newId.set(row.dish, Date.now() + newId.size + Math.random()); row.dish = newId.get(row.dish); }
-    ids.push(await db.put('foodLog', row));
+    ids.push(await putEntry(row)); // a day after today: into the plan (0.26.0)
   }
   return ids;
 }
 export function undoToast(text, ids) {
-  toast(text, '', { label: t('Undo'), fn: async () => { for (const id of ids) await db.del('foodLog', id); refresh(); } });
+  toast(text, '', { label: t('Undo'), fn: async () => { for (const id of ids) await delEntry(id); refresh(); } });
 }
 
 /* ---------- saved meals ---------- */
@@ -120,17 +122,17 @@ export function quickAddSheet({ date, meal, entry }) {
         if (n.sugar != null && n.carbs != null) n.sugar = Math.min(n.sugar, n.carbs);
         if (n.satFat != null && n.fat != null) n.satFat = Math.min(n.satFat, n.fat);
       }
-      if (entry) await db.put('foodLog', { ...entry, name, n });
-      else await db.put('foodLog', { date, meal, foodKey: 'q:quick', name, grams: 100, unit: 'quick', n });
-      close(); toast(entry ? t('Saved') : t('Added {n} kcal to {meal}', { n: fmt(kcal), meal: tl(meal) })); refresh();
+      if (entry) await saveEntry({ ...entry, name, n });
+      else await putEntry({ date, meal, foodKey: 'q:quick', name, grams: 100, unit: 'quick', n });
+      close(); toast(entry ? t('Saved') : isFuture(date) ? t('Planned {n} kcal for {meal}', { n: fmt(kcal), meal: tl(meal) }) : t('Added {n} kcal to {meal}', { n: fmt(kcal), meal: tl(meal) })); refresh();
     };
     add(b, h('p', { class: 'muted' }, t('When you only know the calories (a restaurant menu, a label you saw). Protein, carbs and fat are optional.')),
       field(t('What was it? (optional)'), nm), field(t('Calories (kcal)'), kc),
       h('div', { class: 'grid3' }, field(t('Protein g'), p), field(t('Carbs g'), c), field(t('Fat g'), f)),
       h('div', { class: 'row gap' },
         entry ? h('button', { class: 'btn danger', onclick: async () => {
-          if (!await confirmBox(t('Remove "{name}" ({n} kcal) from your diary?', { name: entryName(entry), n: fmt(entry.n.kcal) }), t('Remove'))) return;
-          await db.del('foodLog', entry.id); close(); toast(t('Removed from your diary')); refresh();
+          if (!await confirmBox(entry.plan ? t('Remove "{name}" ({n} kcal) from the plan?', { name: entryName(entry), n: fmt(entry.n.kcal) }) : t('Remove "{name}" ({n} kcal) from your diary?', { name: entryName(entry), n: fmt(entry.n.kcal) }), t('Remove'))) return;
+          await delEntry(entry.id); close(); toast(entry.plan ? t('Removed from the plan') : t('Removed from your diary')); refresh();
         } }, t('Delete')) : null,
         h('button', { class: 'btn primary grow', onclick: save }, entry ? t('Save') : t('Add'))));
     setTimeout(() => (entry ? nm : kc).focus(), 250);

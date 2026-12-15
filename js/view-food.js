@@ -1,7 +1,7 @@
 // Food screen: daily calorie + macro tracking, food search, vitamins and minerals.
 import { h, add, db, fmt, signed, num, numK, today, addDays, niceDate, dayInText, settings, DEFAULTS, sumNutrients, entryNutrients } from './core.js';
 import { data, searchFoods, searchShop, loadShop, entryName, foodName, foodAlt, fridaName, portionLabel, portionText, foodIconUrl, amountText, findByBarcode, chainNote } from './data.js';
-import { sheet, bar, field, numInput, toast, header, ring, confirmBox } from './ui.js';
+import { sheet, bar, field, numInput, toast, header, ring, confirmBox, card } from './ui.js';
 import { refresh, state, openSettings } from './app.js';
 import { scanFood, foodForm, editOwnFood } from './scan.js';
 import { dayBonus, loadSportIcons, sportIcon, activityLabel } from './activity.js';
@@ -9,6 +9,7 @@ import { habitsCard, pillsOn, pillOf, pillOnDay, activeHabits } from './habits.j
 import { wName } from './view-train.js';
 import { quickAddSheet, mealOn, copyEntries, undoToast, savedMeals, saveMealSheet, savedMealRow } from './meals.js';
 import { t, tn, tl, lang, sep, normDigits, iso } from './i18n.js';
+import { planOn, isFuture, putEntry, saveEntry, delEntry, eatPlan, uneat } from './plan.js';
 
 const MEALS = ['Breakfast', 'Lunch', 'Dinner', 'Snacks'];
 // EU reference daily intakes for adults
@@ -26,14 +27,16 @@ const mealNow = () => { const m = new Date().getHours() * 60 + new Date().getMin
 
 export async function foodView(root) {
   const date = state.foodDate;
+  const future = isFuture(date); // 0.26.0: a day after today = planning it (nothing counts until "✓ Ate it")
   const entries = await db.by('foodLog', 'date', date);
-  const tot = sumNutrients(entries);
+  const planned = await planOn(date);
+  const tot = sumNutrients(future ? [...entries, ...planned] : entries);
   await loadSportIcons();
   const act = await dayBonus(date);
   const goal = settings.kcal + act.bonus; // activities and gym workouts earn half of what they burn
   const left = goal - (tot.kcal || 0);
   const startMeal = date === today() ? mealNow() : 'Breakfast';
-  const habits = await habitsCard(date); // water & supplements (null when none are switched on)
+  const habits = future ? null : await habitsCard(date); // water & supplements (null when none are switched on)
   const pills = await pillsOn(date); // supplements ticked off this day (counted in Vitamins & minerals)
   const yest = Object.fromEntries(await Promise.all(MEALS.map(async m => [m, await mealOn(addDays(date, -1), m)]))); // for "Copy yesterday's"
 
@@ -45,28 +48,30 @@ export async function foodView(root) {
     header(t('Food'), null, { gear: openSettings }),
     h('section', { class: 'card summary-card' },
       h('div', { class: 'summary' },
-        ring((tot.kcal || 0) / goal, fmt(Math.abs(left)), left >= 0 ? t('kcal left') : t('kcal over')),
+        ring((tot.kcal || 0) / goal, fmt(Math.abs(left)), left >= 0 ? (future ? t('kcal left to plan') : t('kcal left')) : t('kcal over')),
         h('div', { class: 'grow macros' },
           [['protein', t('Protein'), 'p'], ['carbs', t('Carbs'), 'c'], ['fat', t('Fat'), 'f'], ['fibre', t('Fibre'), 'fb']].map(([k, label, cls]) => [
             h('div', { class: 'mr' }, h('span', {}, label), h('b', { class: 'num' }, t('{n} / {goal} g', { n: fmt(tot[k] || 0), goal: fmt(settings[k] || DEFAULTS[k], 1) }))),
             bar(tot[k] || 0, settings[k] || DEFAULTS[k], cls)]))),
       h('div', { class: 'kcal-line' },
-        h('span', {}, t('Eaten') + ' ', h('b', { class: 'num' }, fmt(tot.kcal || 0))),
+        h('span', {}, (future ? t('Planned') : t('Eaten')) + ' ', h('b', { class: 'num' }, fmt(tot.kcal || 0))),
         act.bonus ? h('button', { class: 'earned', onclick: () => earnedSheet(act, date) }, '🔥 ' + t('Earned') + ' ', h('b', { class: 'num' }, signed(act.bonus))) : null,
         h('span', {}, t('Goal') + ' ', h('b', { class: 'num' }, fmt(goal)))),
+      future ? h('p', { class: 'muted small plan-note' }, t('Planning {day}. Nothing here counts until you tap ✓ Ate it on the day.', { day: dayInText(date) }))
+        : planned.length ? h('p', { class: 'muted small plan-note' }, t('📅 Still planned: {kcal} kcal. Tap ✓ Ate it when you eat it.', { kcal: fmt(Math.round(sumNutrients(planned).kcal || 0)) })) : null,
       h('div', { class: 'row gap add-row' },
         h('button', { class: 'btn primary grow', onclick: () => searchSheet(startMeal, date) }, t('+ Add food')),
         h('button', { class: 'btn ghost', 'aria-label': t('Scan a barcode'), onclick: async () => { const f = await scanFood(); if (f) amountSheet({ food: f, meal: startMeal, date }); refresh(); } }, t('Scan')),
-        h('button', { class: 'btn ghost', 'aria-label': t('Photo of your food (AI)'), onclick: () => import('./ai-food.js').then(m => m.photoFood({ date, meal: startMeal })) }, t('📷 Photo'))),
+        future ? null : h('button', { class: 'btn ghost', 'aria-label': t('Photo of your food (AI)'), onclick: () => import('./ai-food.js').then(m => m.photoFood({ date, meal: startMeal })) }, t('📷 Photo'))),
       date === today() ? h('button', { class: 'link small fits-link', onclick: () => import('./fits.js').then(m => m.fitsSheet(date, startMeal)) }, t('🍽 What fits now? ›')) : null,
       h('button', { class: 'link small', onclick: () => microSheet(tot, date) }, pills.taken.length > 2 ? t('Vitamins & minerals · incl. {n} supplements ›', { n: pills.taken.length }) : pills.taken.length ? t('Vitamins & minerals · incl. {names} ›', { names: pills.taken.map(p => p.short).join(sep()) }) : t('Vitamins & minerals ›'))),
     habits,
     MEALS.map(meal => {
-      const list = entries.filter(e => e.meal === meal);
-      const kc = sumNutrients(list).kcal || 0;
+      const list = entries.filter(e => e.meal === meal), plist = planned.filter(e => e.meal === meal);
+      const kc = sumNutrients(future ? [...list, ...plist] : list).kcal || 0;
       return h('section', { class: 'card meal' },
-        h('div', { class: 'lbl' }, h('span', {}, t(meal)), h('small', { class: 'num' }, list.length ? t('{n} kcal', { n: fmt(kc) }) : ''),
-          h('button', { class: 'round add-meal', 'aria-label': t('Add food to {meal}', { meal: tl(meal) }), onclick: () => searchSheet(meal, date) }, '+')),
+        h('div', { class: 'lbl' }, h('span', {}, t(meal)), h('small', { class: 'num' }, list.length || (future && plist.length) ? t('{n} kcal', { n: fmt(kc) }) : ''),
+          h('button', { class: 'round add-meal', 'aria-label': future ? t('Plan food for {meal}', { meal: tl(meal) }) : t('Add food to {meal}', { meal: tl(meal) }), onclick: () => searchSheet(meal, date) }, '+')),
         list.length ? dishGroups(list).map(e => {
           if (e.parts) return dishRow(e, meal, date); // a photo meal: one line, tap = its parts
           const n = entryNutrients(e);
@@ -74,11 +79,50 @@ export async function foodView(root) {
             icon(data.foodByKey.get(e.foodKey) || { en: e.name, group: '' }),
             h('div', { class: 'grow' }, h('div', { class: 'nm' }, entryName(e)), h('div', { class: 'muted small' }, [amountText(e, e.grams), n.protein == null ? '' : t('protein {n} g', { n: fmt(n.protein) })].filter(Boolean).join(' · '))),
             h('b', { class: 'num kc' }, fmt(n.kcal || 0), h('small', { class: 'muted' }, ' ' + t('kcal'))));
-        }) : h('p', { class: 'muted small empty-meal' }, t('Nothing yet')),
+        }) : null,
+        plist.map(e => planRow(e, future)),
+        !list.length && !plist.length ? h('p', { class: 'muted small empty-meal' }, future ? t('Nothing planned yet') : t('Nothing yet')) : null,
+        !future && plist.length > 1 ? ateAllBtn(plist) : null,
         // one tap: the same as yesterday (empty meal), or keep this meal for later (saved meals in Add food)
-        !list.length && yest[meal].length ? copyBtn(yest[meal], date, meal, 'link small') : null,
-        list.filter(e => !e.habit).length > 1 ? h('button', { class: 'link small', onclick: () => saveMealSheet(list, meal) }, t('★ Save as my meal')) : null);
-    }));
+        !list.length && !plist.length && yest[meal].length ? copyBtn(yest[meal], date, meal, 'link small') : null,
+        [...list, ...(future ? plist : [])].filter(e => !e.habit).length > 1 ? h('button', { class: 'link small', onclick: () => saveMealSheet(future ? [...list, ...plist] : list, meal) }, t('★ Save as my meal')) : null);
+    }),
+    // 0.26.0: plan the next day + the shopping list from planned days and saved meals
+    date >= today() ? card(t('Plan ahead'), null,
+      h('div', { class: 'row gap btn-pair' },
+        h('button', { class: 'btn ghost grow', onclick: () => { state.foodDate = addDays(date, 1); refresh(); scrollTo(0, 0); } }, future ? t('📅 Plan the next day') : t('📅 Plan tomorrow')),
+        h('button', { class: 'btn ghost grow', onclick: () => import('./shop.js').then(m => m.shopSheet()) }, t('🛒 Shopping list'))),
+      future ? h('button', { class: 'link small', onclick: () => { state.foodDate = today(); refresh(); scrollTo(0, 0); } }, t('‹ Back to today')) : null) : null);
+}
+
+/* ---------- planned food (0.26.0) ---------- */
+// a planned row: tap = change the amount or remove it; "✓ Ate it" (on the day or later) moves it into the diary, with Undo
+function planRow(e, future) {
+  const n = entryNutrients(e);
+  const ate = future ? null : h('button', { class: 'btn soft ate', 'aria-label': t('Ate {food}', { food: entryName(e) }), onclick: async ev => {
+    ev.stopPropagation();
+    if (ate.disabled) return; ate.disabled = true; // double tap = once
+    const id = await eatPlan(e);
+    if (id != null) toast(t('{food} · {kcal} kcal logged', { food: entryName(e), kcal: fmt(n.kcal || 0) }), '', { label: t('Undo'), fn: async () => { await uneat(id, e); refresh(); } });
+    refresh();
+  } }, t('✓ Ate it'));
+  return h('div', { class: 'row food-row planned' },
+    h('button', { class: 'row tap grow', onclick: () => (e.unit === 'quick' ? quickAddSheet({ entry: e }) : amountSheet({ entry: e })) },
+      icon(data.foodByKey.get(e.foodKey) || { en: e.name, group: '' }),
+      h('div', { class: 'grow' }, h('div', { class: 'nm' }, entryName(e)),
+        h('div', { class: 'muted small' }, [e.dishName ? '🍽 ' + e.dishName : '', amountText(e, e.grams), future ? '' : t('{n} kcal', { n: fmt(n.kcal || 0) })].filter(Boolean).join(' · '))),
+      future ? h('b', { class: 'num kc' }, fmt(n.kcal || 0), h('small', { class: 'muted' }, ' ' + t('kcal'))) : null),
+    ate);
+}
+function ateAllBtn(plist) {
+  let busy = false;
+  return h('button', { class: 'link small', onclick: async () => {
+    if (busy) return; busy = true;
+    const done = [];
+    for (const e of plist) { const id = await eatPlan(e); if (id != null) done.push([id, e]); }
+    if (done.length) toast(tn(done.length, '{n} planned food logged', '{n} planned foods logged'), '', { label: t('Undo'), fn: async () => { for (const [id, e] of done) await uneat(id, e); refresh(); } });
+    refresh();
+  } }, tn(plist.length, '✓ Ate all planned ({n})', '✓ Ate all planned ({n})'));
 }
 
 /* ---------- dishes (0.19.0): a photo meal is saved as one line; the parts stay real diary rows ---------- */
@@ -229,7 +273,7 @@ function searchSheet(meal, date) {
   const da = lang() === 'da';
   let redrawList = null; // the list below shows "Copy yesterday's <meal>": redraw when the meal changes
   const mealSel = h('select', { class: 'meal-select', 'aria-label': t('Meal'), onchange: e => { meal = e.target.value; redrawList && redrawList(); } }, MEALS.map(m => h('option', { value: m, selected: m === meal }, t(m))));
-  sheet(h('span', { class: 'addto' }, t('Add to') + ' ', mealSel), async (b, close) => {
+  sheet(h('span', { class: 'addto' }, (isFuture(date) ? t('Plan for') : t('Add to')) + ' ', mealSel), async (b, close) => {
     let tab = 'recent', cat = data.categories[0] ? data.categories[0].key : '', pmeal = 'all';
     const yest = Object.fromEntries(await Promise.all(MEALS.map(async m => [m, await mealOn(addDays(date, -1), m)])));
     let meals = await savedMeals();
@@ -246,9 +290,9 @@ function searchSheet(meal, date) {
         e.stopPropagation();
         if (quick.classList.contains('added')) return; // already added (Undo is in the message)
         quick.classList.add('added');
-        const id = await db.put('foodLog', { date, meal, foodKey: f.key, name: foodName(f), grams, n: f.n, ...(f.perPortion ? { unit: 'portion' } : {}) });
+        const id = await putEntry({ date, meal, foodKey: f.key, name: foodName(f), grams, n: f.n, ...(f.perPortion ? { unit: 'portion' } : {}) }); // a day after today: planned (0.26.0)
         quick.classList.add('added'); quick.textContent = '✓';
-        toast(t('Added {food} · {amount} to {meal}', { food: foodName(f), amount: amountText(f, grams), meal: tl(meal) }), '', { label: t('Undo'), fn: async () => { await db.del('foodLog', id); quick.classList.remove('added'); quick.textContent = '+'; refresh(); } });
+        toast(isFuture(date) ? t('Planned {food} · {amount} for {meal}', { food: foodName(f), amount: amountText(f, grams), meal: tl(meal) }) : t('Added {food} · {amount} to {meal}', { food: foodName(f), amount: amountText(f, grams), meal: tl(meal) }), '', { label: t('Undo'), fn: async () => { await delEntry(id); quick.classList.remove('added'); quick.textContent = '+'; refresh(); } });
         refresh();
       } }, '+') : null;
       return h('div', { class: 'row food-row' },
@@ -321,7 +365,7 @@ function searchSheet(meal, date) {
       if (f) amountSheet({ food: f, meal, date, after: close, redraw: draw });
     }, html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10.5 8v8M14 8v8M17 8v8"/></svg><span>' + t('Scan') + '</span>' });
     drawTabs();
-    const photo = h('button', { class: 'scanbtn ghostish', 'aria-label': t('Photo of your food (AI)'), onclick: () => { close(); import('./ai-food.js').then(m => m.photoFood({ date, meal })); } }, '📷');
+    const photo = isFuture(date) ? null : h('button', { class: 'scanbtn ghostish', 'aria-label': t('Photo of your food (AI)'), onclick: () => { close(); import('./ai-food.js').then(m => m.photoFood({ date, meal })); } }, '📷');
     add(b, h('div', { class: 'searchrow' }, q, scan, photo), tabs, list); draw();
     loadShop().then(() => { if (q.value.trim()) draw(); }); // shop products: search them as soon as they are loaded
   }, { full: true });
@@ -335,6 +379,15 @@ function searchSheet(meal, date) {
 function copyBtn(list, date, meal, cls = 'menu-row', after) {
   let busy = false;
   const y = date === today(), vars = { meal: tl(meal) };
+  if (date === addDays(today(), 1)) { // planning tomorrow: the day before is today (0.26.0)
+    const kc = fmt(Math.round(sumNutrients(list).kcal || 0));
+    return h('button', { class: cls, onclick: async () => {
+      if (busy) return; busy = true;
+      const ids = await copyEntries(list, date, meal);
+      after && after();
+      undoToast(tn(list.length, 'Planned {n} food from today\'s {meal}', 'Planned {n} foods from today\'s {meal}', vars), ids); refresh();
+    } }, tn(list.length, '⧉ Copy today\'s {meal} ({n} food · {kcal} kcal)', '⧉ Copy today\'s {meal} ({n} foods · {kcal} kcal)', { meal: t(meal).toLowerCase(), kcal: kc }));
+  }
   return h('button', { class: cls, onclick: async () => {
     if (busy) return; busy = true;
     const ids = await copyEntries(list, date, meal);
@@ -353,7 +406,8 @@ export function amountSheet({ food, entry, meal, date, grams, after, redraw }) {
   const per = entry ? entry.n : f.n;
   // chain items without a published weight are counted in portions (stored as grams = portions × 100)
   const pp = !!(f.perPortion || (entry && entry.unit === 'portion'));
-  sheet(entry ? t('Edit entry') : t('Amount'), (b, close) => {
+  const planning = entry ? !!entry.plan : isFuture(date); // 0.26.0: a planned row, or adding to a day after today
+  sheet(entry ? (entry.plan ? t('Planned food') : t('Edit entry')) : t('Amount'), (b, close) => {
     const start = entry ? entry.grams : grams || (f.portion ? f.portion.g : 100);
     const g = numInput(pp ? String(Math.round(start / 100 * 1000) / 1000) : start); // plain number: fmt() is for showing only (⅛ pizza = 0.125)
     const out = h('div', { class: 'preview five' });
@@ -376,9 +430,9 @@ export function amountSheet({ food, entry, meal, date, grams, after, redraw }) {
       if (typo || (pp ? !(v >= 0.1 && v <= 20) : !(v >= 1 && v <= 5000))) return toast(pp ? t('Enter between 0.1 and 20 portions.') : t('Enter an amount between 1 and 5000 g.'), 'warn');
       const grams = pp ? Math.round(v * 1000) / 10 : v; // ⅛ portion = 12.5 (grams = portions × 100)
       busy = true;
-      if (entry) await db.put('foodLog', { ...entry, grams });
-      else await db.put('foodLog', { date, meal, foodKey: f.key, name: foodName(f), grams, n: per, ...(pp ? { unit: 'portion' } : {}) });
-      close(); after && after(); if (!entry) toast(t('Added to {meal}', { meal: tl(meal) })); refresh();
+      if (entry) await saveEntry({ ...entry, grams });
+      else await putEntry({ date, meal, foodKey: f.key, name: foodName(f), grams, n: per, ...(pp ? { unit: 'portion' } : {}) });
+      close(); after && after(); if (!entry) toast(planning ? t('Planned for {meal}, {day}', { meal: tl(meal), day: dayInText(date) }) : t('Added to {meal}', { meal: tl(meal) })); refresh();
     };
     add(b, 
       h('div', { class: 'row' }, icon(f), h('div', { class: 'grow' }, h('div', { class: 'nm' }, entry ? entryName(entry) : foodName(f)), h('div', { class: 'muted small' }, pp ? t('{n} kcal per portion', { n: fmt(per.kcal || 0) }) : t('{n} kcal per 100 g', { n: fmt(per.kcal || 0) })), f.n ? h('div', { class: 'muted small' }, t('Data: {source}', { source: fridaName(f) })) : null,
@@ -395,8 +449,8 @@ export function amountSheet({ food, entry, meal, date, grams, after, redraw }) {
       out,
       f.custom && !entry ? h('button', { class: 'link', onclick: () => { close(); editOwnFood(f, row => { redraw && redraw(); if (row) amountSheet({ food: row, meal, date, grams: numK(g.value), after, redraw }); }); } }, t('Edit this food (name, icon, numbers, barcode) ›')) : null,
       h('div', { class: 'row gap' },
-        entry ? h('button', { class: 'btn danger', onclick: async () => { if (!await confirmBox(t('Remove {name} ({amount}) from your diary?', { name: entryName(entry) || foodName(f), amount: amountText(entry.unit === 'portion' ? entry : f, entry.grams) }), t('Remove'))) return; await db.del('foodLog', entry.id); close(); toast(t('Removed from your diary')); refresh(); } }, t('Delete')) : null,
-        h('button', { class: 'btn primary grow', onclick: save }, entry ? t('Save') : t('Add'))));
+        entry ? h('button', { class: 'btn danger', onclick: async () => { const vars = { name: entryName(entry) || foodName(f), amount: amountText(entry.unit === 'portion' ? entry : f, entry.grams) }; if (!await confirmBox(entry.plan ? t('Remove {name} ({amount}) from the plan?', vars) : t('Remove {name} ({amount}) from your diary?', vars), t('Remove'))) return; await delEntry(entry.id); close(); toast(entry.plan ? t('Removed from the plan') : t('Removed from your diary')); refresh(); } }, t('Delete')) : null,
+        h('button', { class: 'btn primary grow', onclick: save }, entry ? t('Save') : planning ? t('Plan it') : t('Add'))));
     upd();
     setTimeout(() => { g.focus(); g.select(); }, 250);
   });

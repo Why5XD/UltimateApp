@@ -222,6 +222,46 @@ function progLine(w, it) {
   }
   return null;
 }
+/* ---------- Warm-up sets (0.26.0, owner: "before a heavy exercise, suggest 2-3 lighter warm-up sets, e.g. 40 kg × 8, 60 kg × 5") ----------
+   Shown on the Now card before the exercise's first working set. They live in it.warm, NOT in it.sets, so volume, records,
+   history, kcal and the progression helper never count them. Numbers follow the working kg until the first one is ticked. */
+const WARM = { // equipment: [lightest working kg that gets a warm-up, working kg from which 3 warm-ups, rounding step, lightest warm-up kg]
+  Barbell: [40, 90, 2.5, 20], Machine: [30, 80, 2.5, 0], Cable: [25, 60, 2.5, 0], Dumbbell: [14, 30, 2, 0], Kettlebell: [16, 32, 4, 0] };
+export function warmupPlan(kg, equipment, warm = false) {
+  const c = WARM[equipment];
+  if (!c || !(kg >= c[0])) return [];
+  // muscle already warm from an earlier exercise in this workout: one ramp set is enough
+  const steps = warm ? [[0.6, 5]] : kg >= c[1] ? [[0.4, 8], [0.6, 5], [0.8, 3]] : [[0.5, 8], [0.75, 5]];
+  const out = [];
+  for (const [p, r] of steps) {
+    const w = Math.max(c[3], Math.round(kg * p / c[2]) * c[2]);
+    if (w > 0 && w < kg && !out.some(x => x.w === w)) out.push({ w, r });
+  }
+  return out;
+}
+const warmedUp = (w, it, ex) => w.items.some(o => o !== it && o.sets.some(s => s.done) && (exOf(o).primary || []).some(m => (ex.primary || []).includes(m)));
+function warmBox(w, it, ex, kgInput) {
+  const box = h('div', { class: 'warm' });
+  const draw = () => {
+    if (settings.warmup === false || it.warmSkip || it.sets.some(s => s.done)) return box.replaceChildren();
+    if (!(it.warm || []).some(x => x.done)) it.warm = warmupPlan(num(kgInput.value), ex.equipment, warmedUp(w, it, ex)).map(x => ({ w: String(x.w), r: String(x.r), done: false }));
+    if (!it.warm.length) return box.replaceChildren();
+    if (it.warm.every(x => x.done)) return box.replaceChildren(h('div', { class: 'muted small' }, t('✓ Warm-up done · now your working sets')));
+    box.replaceChildren(
+      h('div', { class: 'row' }, h('b', { class: 'grow' }, t('Warm up first')),
+        h('button', { class: 'link small', onclick: async () => { if (Date.now() < tapLock) return; tapLock = Date.now() + 450; it.warmSkip = true; await save(w); refresh(); } }, t('Skip'))),
+      h('div', { class: 'muted small' }, t('Lighter sets before your {kg} kg sets. Tap each one when done.', { kg: fmt(num(kgInput.value), 1) })),
+      h('div', { class: 'setpills warm-pills' }, it.warm.map((x, i) => h('button', { class: 'setpill' + (x.done ? ' d' : ''), 'aria-pressed': x.done ? 'true' : 'false', onclick: async () => {
+        if (Date.now() < tapLock) return; tapLock = Date.now() + 450;
+        x.done = !x.done; await save(w);
+        if (x.done) startRest(60, 0, null); // a short rest; not remembered as this exercise's rest
+        refresh();
+      } }, h('b', {}, setText(x)), h('span', {}, x.done ? t('warm-up {n} ✓', { n: i + 1 }) : t('warm-up {n}', { n: i + 1 }))))));
+  };
+  draw();
+  box.redraw = draw;
+  return box;
+}
 function nowText(it) {
   const p0 = planOf(it.sets[0] || {}), had = p0.r !== '' && p0.r != null;
   if (it.plan && planText(it.plan)) return had && it.sets.some(x => x.pw !== '' && x.pw != null) ? t('Your program: {plan} · last time {kg} kg', { plan: planText(it.plan), kg: fmt(num(p0.w), 1) }) : t('Your program: {plan}', { plan: planText(it.plan) });
@@ -277,7 +317,8 @@ function activeView(root, w) {
     const label = () => { const same = String(num(kg.value)) === String(num(plan.w)) && String(num(reps.value)) === String(num(plan.r)) && plan.r !== ''; doneBtn.textContent = same ? t('✓  Done · as planned') : t('✓  Done · set {n}', { n: si + 1 }); };
     let nowPill = null;
     const pillNow = () => { if (nowPill) nowPill.textContent = setText({ w: kg.value, r: reps.value }); };
-    kg.addEventListener('input', () => { s.w = kg.value; save(w); label(); pillNow(); });
+    const warm = warmBox(w, it, ex, kg);
+    kg.addEventListener('input', () => { s.w = kg.value; save(w); label(); pillNow(); warm.redraw(); });
     reps.addEventListener('input', () => { s.r = reps.value; save(w); label(); pillNow(); });
     label();
     doneBtn.onclick = async () => {
@@ -310,6 +351,7 @@ function activeView(root, w) {
         h('button', { class: 'thumb-btn', 'aria-label': t('How to do {name}: muscles, animation and steps', { name: ex.name }), onclick: () => exerciseSheet(ex) }, animation(ex, { small: true }) || thumb(ex)),
         h('button', { class: 'grow left', onclick: () => exerciseSheet(ex) }, h('div', { class: 'nm big2' }, ex.name), h('div', { class: 'muted small' }, nowText(it)), it.plan && it.plan.note ? h('div', { class: 'muted small' }, it.plan.note) : null)),
       progLine(w, it),
+      warm,
       h('div', { id: 'rest-slot' }),
       stepper(kg, kgStep(ex), t('kg')), stepper(reps, 1, t('reps')),
       doneBtn,
@@ -452,7 +494,8 @@ function workoutSheet(w, closeList) {
       : tn(v.sets, '{date} · {n} set · {kg} kg lifted', '{date} · {n} sets · {kg} kg lifted', { date: niceDate(w.date), kg: fmt(v.volume) })),
       w.items.map(it => { const ex = exOf(it); return h('div', { class: 'row' },
         h('button', { class: 'thumb-btn', 'aria-label': t('How to do {name}', { name: ex.name }), onclick: () => exerciseSheet(ex) }, thumb(ex)),
-        h('div', { class: 'grow' }, h('div', { class: 'nm' }, ex.name), h('div', { class: 'muted small num' }, it.sets.map(setText).join(sep())))); }),
+        h('div', { class: 'grow' }, h('div', { class: 'nm' }, ex.name), h('div', { class: 'muted small num' }, it.sets.map(setText).join(sep())),
+          (it.warm || []).some(x => x.done) ? h('div', { class: 'muted small num' }, t('Warm-up: {sets}', { sets: it.warm.filter(x => x.done).map(setText).join(sep()) })) : null)); }),
       h('div', { class: 'row gap' },
         h('button', { class: 'btn ghost grow', onclick: async () => {
           // in the shown language ("Workout" → "Træningspas"), and only once: a routine with the same name and exercises already exists → say so
