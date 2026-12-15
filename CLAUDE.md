@@ -207,6 +207,41 @@ phone's data is tied to the web address and database name, so never rename those
   Persian batch 13 (`persian-research-13.json`, `persian-micros-I.json`, 148 dishes): kuku kadoo, dal adas, mahi shekam por, khorak-e
   loobia, jaghur baghur (less sure), dolmeh bademjan (less sure). STILL TO DO: pashmak, lavashak, sweet ajil, halim bademjan, kaleh
   pacheh, keshmesh polo, kabab bakhtiari, ash-e doogh.
+- **0.26.0 (owner picked 4 ideas, 15 Dec 2026):**
+  - Warm-up sets (`warmupPlan(kg, equipment, warm)` in view-train.js, table `WARM` per equipment: lightest working kg that gets
+    a warm-up, kg from which 3 warm-ups, rounding step, lightest bar): 2 sets (50 % × 8, 75 % × 5) or 3 for heavy lifts (40 % × 8,
+    60 % × 5, 80 % × 3); only 1 (60 % × 5) when the same muscle already did a done set earlier in the workout. Shown on the Now card
+    before the first working set, stored in `it.warm` [{w, r, done}] (NOT in it.sets: volume, records, history, kcal and the
+    progression helper never count them); numbers follow the kg box until one is ticked; "Skip" = `it.warmSkip`. Settings switch
+    `warmup` (on unless false). Test t65warm.
+  - Plan ahead (`js/plan.js`): planned food lives in kv `mealPlan` {date: [rows with id 'p…']} (in backups), OUT of foodLog, so
+    totals, coach, weekly report, widgets, Recent and "What fits now?" never count it until "✓ Ate it" (`eatPlan` → a foodLog row,
+    Undo = `uneat`). Every Add on a day after today goes through `putEntry` (Add food, round +, copy, saved meals, quick add, Log
+    again); a sheet decides "planning" when it OPENS (`row.plan`), so a plan stays a plan across midnight. Food on a future day:
+    "Planned" instead of "Eaten", plan note, no Photo / habits card; on today: "📅 Still planned" + dashed `.row.planned` rows with
+    "✓ Ate it" / "Ate all". Card "Plan ahead" (📅 Plan tomorrow / next day, 🛒 Shopping list, ‹ Back to today; `switchDay` with a
+    450 ms lock). Copy on tomorrow = "⧉ Copy today's lunch". `prunePlans()` at start drops days older than 7 days. Test t67plan.
+  - Shopping list (`js/shop.js`, `shopSheet()`): planned days (next 14) + saved meals × servings (− / +, 0-20), grams summed per
+    food; own recipes expanded into ingredients (3 levels); takeaway/coffee = "bought ready", quick adds listed apart; Persian /
+    Peruvian cooked dishes under "to cook" (breads, drinks, sweets are shopping items); headings by everyday `cat`, else word-
+    boundary regexes on the Frida group/name; amounts in g/kg, packs, "about n × label" only for clear "1 x" labels. kv `shopList`
+    {skip, meals, got: {key: grams ticked}, own}: a tick stays only while the amount is not bigger (re-planning more unticks);
+    ticks for foods no longer listed are dropped; own items (typed) with remove + Undo; Share (navigator.share / clipboard) sends
+    only unticked items. Test t68shop.
+  - Widgets (Android app 1.8, versionCode 9, NATIVE_LATEST 9): Macros today shows fibre (snapshot `macros.fb`, redraws on resize);
+    Water & supplements has tea + coffee (8 generic tile slots s0-s7, 5 in the first row, `mode` per item: counted cups +1 past
+    the goal like water, ticked = once; on a 2x2 widget with all 5 on, coffee is left out until the widget is made wider);
+    `syncWidgetTaps` runs one collection at a time. About lists what each app version adds. Test t66widgets.
+  - Bug check (2 checkers, 16 bugs, all reproduced + fixed + re-run): shop products listed before the big list loaded, ticks
+    never reset, double tap on "Plan tomorrow" copied breakfast, deleted own food vanished from the list, "Plan it" at midnight
+    logged as eaten, category regexes inside words (steak → Drinks), breads/drinks as dishes to cook, "null" in What fits now,
+    ring label too long, rest time hidden under a chip, "about 1 × ½ melon", Danish double full stop, own items cut with "…",
+    disabled Share looked active (now hidden; `.btn:disabled` style), own-item remove without Undo, Scan button 41 px.
+  Persian batch 14 (`persian-research-14.json`, `persian-micros-J.json`, 165 dishes): mahicheh, shami kabab, khoresh sib (less
+  sure), chelo kabab soltani, kabab bakhtiari (less sure), halim bademjan, kolompeh, gosh-e fil, nan-e badami, shirini zaban, sohan
+  asali, reshteh khoshkar (less sure), ardeh shireh, ajil-e shirin (sweet ajil), ash-e doogh, pashmak (less sure), lavashak.
+  Rejected: keshmesh polo, kaleh pacheh (no recipe with amounts). Note: batch 14's barg maths gives 209 kcal/100 g vs kabab barg's
+  290 (less sure) — worth a second look. STILL TO DO Persian: kaleh pacheh, keshmesh polo; then new dishes (the owner wants many more).
 - **Faster food logging, 0.13.0 (`js/meals.js`):** empty meal card → "⧉ Copy yesterday's lunch (2 foods · 325 kcal)"
   (one tap, Undo); meal with 2+ foods → "★ Save as my meal" (kv `savedMeals` [{id,name,items}], in backups); Add food →
   Recent: copy-yesterday row for the chosen meal (redraws when "Add to" changes), "⚡ Quick add calories", "My meals"
@@ -762,7 +797,7 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.25.0)
+## The app (version 0.26.0)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.
@@ -778,6 +813,7 @@ Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `js/target.js` — target weight planner + goal that lowers as the weight goes down (0.20.0).
 - `js/ai.js`, `js/ai-food.js`, `js/ai-coach.js`, `js/ai-skills.js` — AI helpers (Claude API with the owner's key), see "AI helpers, 0.19.0".
 - `js/fits.js` — "What fits now?" sheet (0.25.0).
+- `js/plan.js` (planned food, 0.26.0), `js/shop.js` (shopping list, 0.26.0).
 - `js/program.js` (offline program reader), `js/program-words.js` (exercise-name matcher), `js/program-import.js` (Import a program + check screen), `js/ai-program.js` (AI reader) — see "Gym programs + exercise versions, 0.24.0".
 
 ### Android app + home-screen widgets (since 0.7.0)
@@ -798,7 +834,7 @@ About, hidden inside the app); data moved over once with Export/Import backup (W
 - Build: `android/build.sh` (no Gradle; aapt2/javac/d8/apksigner). SDK at `$ANDROID_SDK` (default
   `/home/user/android-sdk`, NOT kept between sessions: install cmdline-tools then
   `sdkmanager "platforms;android-34" "build-tools;34.0.0"`; needs a JDK 17+). Java 8 syntax only (no lambdas).
-- Android app version is 1.7 (versionCode 8, 0.17.0: widgets in the app's language via snapshot `L`/`locale`; widget
+- Android app version is 1.8 (versionCode 9, 0.26.0: fibre on Macros, tea + coffee tiles on Water & supplements). Before: 1.7 (versionCode 8, 0.17.0: widgets in the app's language via snapshot `L`/`locale`; widget
   names in res/values-da + values-fa). Before: 1.6 (versionCode 7, 0.15.0: `saveAutoBackup(date, json)` → Downloads/LifeStyle/LifeStyle-auto-
   <date>.json via MediaStore (same day overwritten, newest 4 kept, older ones this app made deleted; API < 29: app-specific
   Downloads/LifeStyle). Page: `autoBackup()` in js/native.js runs 6 s after start and 3 s after coming back, when the last
