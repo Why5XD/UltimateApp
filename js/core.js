@@ -125,6 +125,8 @@ export const db = {
         if (!row || typeof row !== 'object' || Array.isArray(row)) throw bad;
         if (KEYED[s] && (typeof row[KEYED[s]] !== 'string' || !row[KEYED[s]])) throw bad;
         if (!KEYED[s] && row.id !== undefined && !(Number.isFinite(row.id) || typeof row.id === 'string')) throw bad;
+        // a workout without its list of exercises + sets would break every screen that adds up training
+        if (s === 'workouts' && !(Array.isArray(row.items) && row.items.every(it => it && typeof it === 'object' && Array.isArray(it.sets)))) throw bad;
       }
     }
     const d = await open();
@@ -197,14 +199,14 @@ export const est1rm = (w, r) => (r > 0 && w > 0 ? oneRm(w, Math.min(Math.round(r
 export const setScore = s => { const w = num(s.w), r = num(s.r); return w > 0 ? est1rm(w, r) + Math.max(0, Math.round(r) - 12) * 1e-3 : r / 1000; };
 export function workoutVolume(w) {
   let v = 0, sets = 0;
-  for (const it of w.items) for (const s of it.sets) if (s.done) { v += num(s.w) * num(s.r); sets++; }
+  for (const it of w.items || []) for (const s of it.sets || []) if (s && s.done) { v += num(s.w) * num(s.r); sets++; }
   return { volume: v, sets };
 }
 export async function exerciseHistory(exId) {
   const ws = (await db.all('workouts')).filter(w => w.finished).sort((a, b) => a.date.localeCompare(b.date) || a.id - b.id);
   const out = [];
-  for (const w of ws) for (const it of w.items) if (it.exId === exId) {
-    const sets = it.sets.filter(s => s.done);
+  for (const w of ws) for (const it of w.items || []) if (it.exId === exId) {
+    const sets = (it.sets || []).filter(s => s && s.done);
     if (sets.length) out.push({ date: w.date, workoutId: w.id, sets, score: Math.max(...sets.map(setScore)), best: Math.max(...sets.map(s => est1rm(num(s.w), num(s.r)))), top: Math.max(...sets.map(s => num(s.w))), reps: Math.max(...sets.map(s => num(s.r))) });
   }
   return out;

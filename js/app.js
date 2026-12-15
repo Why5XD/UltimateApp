@@ -24,7 +24,10 @@ const TABS = [
 const VIEWS = { ...Object.fromEntries(TABS.map(tb => [tb.id, tb.view])), settings: settingsView };
 
 let rendering = Promise.resolve();
-export function refresh() { rendering = rendering.then(render).catch(e => { console.error(e); toast(t('Something went wrong showing this screen.'), 'warn'); }); return rendering; }
+export function refresh() { rendering = rendering.then(render).catch(e => { console.error(e); toast(t('Something went wrong showing this screen.'), 'warn');
+  // keep a way out: Settings (import a good backup, export what is there) is always reachable
+  if (state.tab !== 'settings') $('#view').replaceChildren(h('div', { class: 'view' }, h('section', { class: 'card' }, h('p', {}, t('Something went wrong showing this screen.')),
+    h('button', { class: 'btn block', onclick: () => openSettings() }, t('Settings'))))); }); return rendering; }
 // Settings is a screen, but Android Back closes it like a sheet (owner rule: Back never leaves the app from inside)
 let releaseSettings = null;
 export function go(tab) {
@@ -44,16 +47,20 @@ async function render() {
   const y = window.scrollY;
   const root = h('div', { class: 'view' });
   root.fab = null; // a view can set a floating action button
+  // the tab bar is drawn first: a screen that fails to draw must never take away the way to the other tabs (and Settings)
+  drawNav();
   await VIEWS[state.tab](root);
   $('#view').replaceChildren(root);
   $('#fab').replaceChildren(...(root.fab ? [root.fab] : []));
-  $('#nav').replaceChildren(...TABS.map(tb => h('button', { class: tb.id === state.tab ? 'on' : '', onclick: () => go(tb.id), 'aria-label': t(tb.label), 'aria-current': tb.id === state.tab ? 'page' : null },
-    h('span', { html: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${tb.icon}</svg>` }), t(tb.label))));
   await drawRunning();
   drawRest();
   document.body.classList.toggle('has-fab', !!root.fab);
   window.scrollTo(0, y);
   pushWidgets();
+}
+function drawNav() {
+  $('#nav').replaceChildren(...TABS.map(tb => h('button', { class: tb.id === state.tab ? 'on' : '', onclick: () => go(tb.id), 'aria-label': t(tb.label), 'aria-current': tb.id === state.tab ? 'page' : null },
+    h('span', { html: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${tb.icon}</svg>` }), t(tb.label))));
 }
 
 // A running workout stays visible on every other screen.

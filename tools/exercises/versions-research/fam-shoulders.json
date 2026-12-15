@@ -1,0 +1,1671 @@
+{
+ "checked": "Checker (15 Dec 2026): 1) kettlebell-press: dropped the addition 'Kettlebell Press - One Arm' - it is the same exercise as x:One-Arm_Kettlebell_Military_Press_To_The_Side (one kettlebell cleaned to the shoulder, palm in, pressed up), which is now labelled 'One arm'. 2) Z Press step 1 was unsafe/impossible: safety bars 'just above your head height' would block the press; now the bar is racked at seated shoulder height with the safeties a little lower. 3) picture_from set to null where the body position differs: Half-Kneeling Dumbbell Press (picture stands), Arnold Press - Standing (picture sits), Landmine Press - Half-Kneeling (picture stands), Pike Push-Up - Feet on Bench (picture is a straight handstand), Incline Y-Raise (x:Straight_Raises_on_Incline_Bench's drawing actually shows a man lying FACE UP on the incline), Cable Y-Raise (picture is a one-arm front raise to shoulder height), External Rotation at 90 degrees (picture has the elbow at the side). 4) Sources replaced where the page did not show that version: Arnold standing (strengthlog = seated only) -> barbend (says seated or standing); barbell thruster (strengthlog URL returns a GIF) -> crossfit.com; EZ-bar upright row (strengthlog barbell page has no EZ bar) -> exercise.com EZ-bar upright row; rope upright row (masterclass 403, unverifiable) -> fitwill rope-attachment page. Pages blocked by bot walls but confirmed to exist via search: exrx behind-the-back raise, fitwill chest-supported lateral raise, fitbod cable external rotation at 90. Other opened URLs matched (strengthlog Z press/KB press/landmine/one-arm landmine/cable lateral/machine lateral/cable front raise (rope)/reverse DB flyes/banded face pull/internal rotations/TGU, barbend bottoms-up/DB snatch/DB clean & press/DB thruster/landmine (kneeling)/reverse pec deck (single-arm), ACE seated press (one arm variation), crossfit DB push press, NASM pike, caliverse feet-elevated pike, puregym cable/barbell front raise + Y raise, exercise.com half-kneeling/neutral front raise/band front raise, sweat single-arm reverse cable fly, elitefts plate halo). 5) Version labels made clearer: Kettlebell_Seated_Press = one arm on the floor, Kettlebell_Seesaw_Press (drawing shows one bell up, one down), Power_Partials (its steps are a plain palms-in lateral raise). Ids, hidden flags, cross-file overlaps, duplicates (all 10 read and confirmed) and related keys verified. Not placed here because the right family is in another group file: x:Jerk_Balance belongs in legs 'jerk', x:Two-Arm_Kettlebell_Clean in legs 'kettlebell-clean'. Left without a family on purpose (rare/drills/throws/strongman): Cuban press, Anti-Gravity press, Car Drivers, Crucifix, Circus Bell, Pirate Ships, Battling Ropes, ball wall circles, medicine-ball throws, Rack Delivery, Kneeling Arm Drill, Return Push, Sled Overhead Backward Walk.",
+ "group": "shoulders",
+ "families": [
+  {
+   "key": "overhead-press",
+   "name": "Overhead press (barbell)",
+   "movement": "Press a barbell from the front of the shoulders to straight arms overhead, standing or seated.",
+   "members": [
+    {
+     "id": "x:Standing_Military_Press",
+     "version": "Standing"
+    },
+    {
+     "id": "d:seated-military-press",
+     "version": "Seated"
+    },
+    {
+     "id": "x:Standing_Barbell_Press_Behind_Neck",
+     "version": "Behind the neck"
+    },
+    {
+     "id": "x:Smith_Machine_Overhead_Shoulder_Press",
+     "version": "Smith machine"
+    },
+    {
+     "id": "x:Bradford_Rocky_Presses",
+     "version": "Bradford press, seated (front + behind)"
+    },
+    {
+     "id": "x:Standing_Bradford_Press",
+     "version": "Bradford press, standing"
+    }
+   ],
+   "add": [
+    {
+     "name": "Z Press - Barbell",
+     "version": "Z press (seated on the floor)",
+     "equipment": "Barbell",
+     "primary": [
+      "front_deltoids",
+      "back_deltoids"
+     ],
+     "secondary": [
+      "triceps",
+      "abs",
+      "trapezius"
+     ],
+     "picture_from": "x:Kettlebell_Seated_Press",
+     "steps": [
+      "Set the bar in a squat rack at about shoulder height for when you sit on the floor, and set the safety bars a little lower, so the bar can rest on them if you cannot finish a rep.",
+      "Sit on the floor with your legs straight and apart, back upright, and take the bar off the rack at the front of your shoulders.",
+      "Brace your stomach and press the bar straight up until your arms are straight, moving your head back a little to let the bar pass.",
+      "Lower the bar under control back to the front of your shoulders and repeat.",
+      "Rest the bar back on the safety bars or rack when the set is done."
+     ],
+     "tips": [
+      "Use clearly less weight than for a standing press: you cannot lean back or use your legs."
+     ],
+     "why": "Popular strict-press accessory in strength gyms (named after strongman Zydrunas Savickas). Source: https://www.strengthlog.com/z-press/"
+    }
+   ],
+   "related": [
+    "dumbbell-shoulder-press",
+    "push-press",
+    "machine-shoulder-press",
+    "landmine-press"
+   ]
+  },
+  {
+   "key": "dumbbell-shoulder-press",
+   "name": "Dumbbell shoulder press",
+   "movement": "Press two dumbbells (or one) from shoulder height to straight arms overhead.",
+   "members": [
+    {
+     "id": "d:dumbbell-shoulder-press",
+     "version": "Seated"
+    },
+    {
+     "id": "x:Standing_Dumbbell_Press",
+     "version": "Standing"
+    },
+    {
+     "id": "x:Standing_Alternating_Dumbbell_Press",
+     "version": "Standing, alternating arms"
+    },
+    {
+     "id": "x:Standing_Palms-In_Dumbbell_Press",
+     "version": "Standing, palms facing"
+    },
+    {
+     "id": "d:one-arm-dumbbell-shoulder-press",
+     "version": "One arm, standing"
+    },
+    {
+     "id": "x:Standing_Palm-In_One-Arm_Dumbbell_Press",
+     "version": "One arm, palm facing in"
+    },
+    {
+     "id": "d:incline-shoulder-press-dumbbell",
+     "version": "High incline bench"
+    },
+    {
+     "id": "x:See-Saw_Press_Alternating_Side_Press",
+     "version": "See-saw (alternating, side bend)"
+    }
+   ],
+   "add": [
+    {
+     "name": "Seated Dumbbell Shoulder Press - Neutral Grip",
+     "version": "Seated, palms facing",
+     "equipment": "Dumbbell",
+     "primary": [
+      "front_deltoids",
+      "back_deltoids"
+     ],
+     "secondary": [
+      "triceps",
+      "trapezius"
+     ],
+     "picture_from": "d:dumbbell-shoulder-press",
+     "steps": [
+      "Set a bench upright (about 80-90 degrees) and sit with your back against it and feet flat on the floor.",
+      "Hold a dumbbell in each hand at shoulder height with your palms facing each other and elbows in front of your body.",
+      "Press both dumbbells straight up until your arms are almost straight.",
+      "Lower them slowly back to shoulder height and repeat."
+     ],
+     "tips": [
+      "A good choice if the normal palms-forward press bothers your shoulders."
+     ],
+     "why": "Common seated press variation, often used by people with sensitive shoulders. Source: https://fitnessvolt.com/seated-neutral-grip-dumbbell-overhead-press-shoulders"
+    },
+    {
+     "name": "Half-Kneeling Dumbbell Press - One Arm",
+     "version": "One arm, half-kneeling",
+     "equipment": "Dumbbell",
+     "primary": [
+      "front_deltoids",
+      "back_deltoids"
+     ],
+     "secondary": [
+      "triceps",
+      "abs",
+      "obliques"
+     ],
+     "picture_from": null,
+     "steps": [
+      "Kneel on one knee on a mat with the other foot flat on the floor in front of you.",
+      "Hold one dumbbell at shoulder height on the same side as the knee that is down.",
+      "Squeeze your glutes and brace your stomach so your body stays upright.",
+      "Press the dumbbell straight up until the arm is straight, without leaning to the side.",
+      "Lower it slowly to the shoulder; do all reps, then switch sides."
+     ],
+     "tips": [],
+     "why": "Standard core-plus-shoulder press used by coaches and physios. Source: https://exercise.com/exercises/one-arm-half-kneeling-overhead-press"
+    }
+   ],
+   "related": [
+    "overhead-press",
+    "arnold-press",
+    "machine-shoulder-press",
+    "kettlebell-press"
+   ]
+  },
+  {
+   "key": "arnold-press",
+   "name": "Arnold press",
+   "movement": "Shoulder press that starts with the palms facing you and turns the palms forward on the way up.",
+   "members": [
+    {
+     "id": "d:arnold-press",
+     "version": "Dumbbells, seated"
+    },
+    {
+     "id": "x:Kettlebell_Arnold_Press",
+     "version": "Kettlebell"
+    }
+   ],
+   "add": [
+    {
+     "name": "Arnold Press - Standing",
+     "version": "Dumbbells, standing",
+     "equipment": "Dumbbell",
+     "primary": [
+      "front_deltoids",
+      "back_deltoids"
+     ],
+     "secondary": [
+      "triceps",
+      "trapezius"
+     ],
+     "picture_from": null,
+     "steps": [
+      "Stand with your feet hip-width apart and hold two dumbbells in front of your shoulders, palms facing you.",
+      "Brace your stomach and squeeze your glutes so you do not lean back.",
+      "Press the dumbbells up while turning your palms forward, so they face forward when your arms are straight.",
+      "Lower them along the same path, turning the palms back towards you at the bottom."
+     ],
+     "tips": [],
+     "why": "Standing version of the classic Arnold press, common in commercial gyms. Source: https://barbend.com/arnold-press/"
+    }
+   ],
+   "related": [
+    "dumbbell-shoulder-press",
+    "lateral-raise",
+    "front-raise"
+   ]
+  },
+  {
+   "key": "machine-shoulder-press",
+   "name": "Machine and cable shoulder press",
+   "movement": "Press handles overhead on a shoulder press machine, cables or bands.",
+   "members": [
+    {
+     "id": "d:seated-shoulder-press-machine",
+     "version": "Machine (weight stack)"
+    },
+    {
+     "id": "x:Leverage_Shoulder_Press",
+     "version": "Plate-loaded machine"
+    },
+    {
+     "id": "x:Seated_Cable_Shoulder_Press",
+     "version": "Cable machine, seated"
+    },
+    {
+     "id": "x:Cable_Shoulder_Press",
+     "version": "Cables, standing"
+    },
+    {
+     "id": "x:Alternating_Cable_Shoulder_Press",
+     "version": "Cables, standing, alternating"
+    },
+    {
+     "id": "x:Shoulder_Press_-_With_Bands",
+     "version": "Bands"
+    }
+   ],
+   "add": [
+    {
+     "name": "Shoulder Press Machine - One Arm",
+     "version": "One arm (machine)",
+     "equipment": "Machine",
+     "primary": [
+      "front_deltoids",
+      "back_deltoids"
+     ],
+     "secondary": [
+      "triceps",
+      "trapezius"
+     ],
+     "picture_from": "d:seated-shoulder-press-machine",
+     "steps": [
+      "Set the seat so the handles start at about shoulder height and sit with your back against the pad.",
+      "Hold one handle; put the other hand on your thigh or the seat.",
+      "Press the handle up until your arm is almost straight, keeping your body still and not twisting.",
+      "Lower it slowly until your hand is back at shoulder height; finish all reps, then switch arms."
+     ],
+     "tips": [
+      "Start lighter than half of your two-arm weight."
+     ],
+     "why": "Unilateral option on most shoulder press machines (iso-lateral plate-loaded machines are made for it). Source: https://www.acefitness.org/education-and-resources/lifestyle/exercise-library/186/seated-shoulder-press"
+    }
+   ],
+   "related": [
+    "overhead-press",
+    "dumbbell-shoulder-press",
+    "landmine-press"
+   ]
+  },
+  {
+   "key": "kettlebell-press",
+   "name": "Kettlebell press",
+   "movement": "Press one or two kettlebells from the rack position at the shoulder to straight arms overhead.",
+   "members": [
+    {
+     "id": "x:Two-Arm_Kettlebell_Military_Press",
+     "version": "Two kettlebells"
+    },
+    {
+     "id": "x:Alternating_Kettlebell_Press",
+     "version": "Two kettlebells, alternating"
+    },
+    {
+     "id": "x:Kettlebell_Seated_Press",
+     "version": "One arm, seated on the floor"
+    },
+    {
+     "id": "x:Kettlebell_Seesaw_Press",
+     "version": "Two kettlebells, seesaw (one up as the other comes down)"
+    },
+    {
+     "id": "x:One-Arm_Kettlebell_Military_Press_To_The_Side",
+     "version": "One arm"
+    },
+    {
+     "id": "x:One-Arm_Kettlebell_Para_Press",
+     "version": "One arm, elbow out (para press)"
+    }
+   ],
+   "add": [
+    {
+     "name": "Kettlebell Press - Bottoms Up",
+     "version": "Bottoms up",
+     "equipment": "Kettlebell",
+     "primary": [
+      "front_deltoids",
+      "back_deltoids"
+     ],
+     "secondary": [
+      "triceps",
+      "forearm",
+      "abs"
+     ],
+     "picture_from": "x:One-Arm_Kettlebell_Military_Press_To_The_Side",
+     "steps": [
+      "Hold a light kettlebell upside down by the handle, bell pointing to the ceiling, at shoulder height.",
+      "Squeeze the handle hard and keep your forearm vertical so the bell stays balanced.",
+      "Press it slowly straight up until your arm is straight.",
+      "Lower it slowly back to shoulder height and repeat; then switch arms."
+     ],
+     "tips": [
+      "Use a much lighter kettlebell than for a normal press."
+     ],
+     "why": "Common stability and grip drill for healthy shoulders in kettlebell training. Source: https://barbend.com/bottoms-up-kettlebell-press/"
+    }
+   ],
+   "related": [
+    "dumbbell-shoulder-press",
+    "push-press",
+    "kettlebell-jerk",
+    "turkish-get-up"
+   ]
+  },
+  {
+   "key": "push-press",
+   "name": "Push press",
+   "movement": "Overhead press helped by a short knee dip and leg drive.",
+   "members": [
+    {
+     "id": "x:Push_Press",
+     "version": "Barbell"
+    },
+    {
+     "id": "x:Push_Press_-_Behind_the_Neck",
+     "version": "Barbell, behind the neck"
+    },
+    {
+     "id": "x:Double_Kettlebell_Push_Press",
+     "version": "Two kettlebells"
+    },
+    {
+     "id": "x:One-Arm_Kettlebell_Push_Press",
+     "version": "One kettlebell"
+    }
+   ],
+   "add": [
+    {
+     "name": "Push Press - Dumbbells",
+     "version": "Dumbbells",
+     "equipment": "Dumbbell",
+     "primary": [
+      "front_deltoids",
+      "back_deltoids"
+     ],
+     "secondary": [
+      "triceps",
+      "quadriceps",
+      "gluteal",
+      "calves"
+     ],
+     "picture_from": "x:Standing_Dumbbell_Press",
+     "steps": [
+      "Stand with your feet hip-width apart and hold two dumbbells at your shoulders, palms facing each other.",
+      "Bend your knees a little (a short dip), keeping your back upright and heels down.",
+      "Straighten your legs fast and use that push to drive the dumbbells overhead until your arms are straight.",
+      "Lower the dumbbells under control back to your shoulders and reset before the next rep."
+     ],
+     "tips": [],
+     "why": "Common in CrossFit and athletic training; easier to learn than the barbell version. Source: https://www.crossfit.com/essentials/the-dumbbell-push-press"
+    }
+   ],
+   "related": [
+    "overhead-press",
+    "kettlebell-jerk",
+    "thruster",
+    "clean-and-press"
+   ]
+  },
+  {
+   "key": "kettlebell-jerk",
+   "name": "Kettlebell jerk",
+   "movement": "Drive one or two kettlebells overhead with the legs and drop under them to catch them on straight arms.",
+   "members": [
+    {
+     "id": "x:Two-Arm_Kettlebell_Jerk",
+     "version": "Two kettlebells"
+    },
+    {
+     "id": "x:Double_Kettlebell_Jerk",
+     "version": "Two kettlebells, split landing"
+    },
+    {
+     "id": "x:One-Arm_Kettlebell_Jerk",
+     "version": "One kettlebell"
+    },
+    {
+     "id": "x:One-Arm_Kettlebell_Split_Jerk",
+     "version": "One kettlebell, split landing"
+    },
+    {
+     "id": "x:One-Arm_Kettlebell_Clean_and_Jerk",
+     "version": "One kettlebell, clean and jerk"
+    }
+   ],
+   "add": [],
+   "related": [
+    "push-press",
+    "kettlebell-press",
+    "kettlebell-snatch"
+   ]
+  },
+  {
+   "key": "kettlebell-snatch",
+   "name": "Snatch (kettlebell / dumbbell)",
+   "movement": "Swing a weight from between the legs to straight arm overhead in one fast movement.",
+   "members": [
+    {
+     "id": "x:One-Arm_Kettlebell_Snatch",
+     "version": "One kettlebell"
+    },
+    {
+     "id": "x:Double_Kettlebell_Snatch",
+     "version": "Two kettlebells"
+    },
+    {
+     "id": "x:One-Arm_Kettlebell_Split_Snatch",
+     "version": "One kettlebell, split landing"
+    }
+   ],
+   "add": [
+    {
+     "name": "Dumbbell Snatch - One Arm",
+     "version": "Dumbbell, one arm",
+     "equipment": "Dumbbell",
+     "primary": [
+      "front_deltoids",
+      "back_deltoids"
+     ],
+     "secondary": [
+      "gluteal",
+      "hamstring",
+      "quadriceps",
+      "trapezius",
+      "triceps"
+     ],
+     "picture_from": "x:One-Arm_Kettlebell_Snatch",
+     "steps": [
+      "Stand with your feet a bit wider than hip-width and a dumbbell on the floor between your feet.",
+      "Push your hips back, bend your knees and grab the dumbbell with one hand, back flat and chest up.",
+      "Stand up explosively by pushing through your feet and extending your hips; let the dumbbell travel close to your body.",
+      "Pull it high, turn the elbow under and punch the arm straight up to catch the dumbbell overhead.",
+      "Stand tall for a moment, then lower it under control to the floor; switch hands each rep or each set."
+     ],
+     "tips": [
+      "Learn it with a light dumbbell first; keep your back flat at the bottom."
+     ],
+     "why": "Staple in CrossFit, functional training and HYROX-style classes. Source: https://barbend.com/dumbbell-snatch/"
+    }
+   ],
+   "related": [
+    "kettlebell-jerk",
+    "clean-and-press",
+    "push-press"
+   ]
+  },
+  {
+   "key": "clean-and-press",
+   "name": "Clean and press",
+   "movement": "Lift a weight from the floor to the shoulders (clean), then press or jerk it overhead.",
+   "members": [
+    {
+     "id": "x:Clean_and_Press",
+     "version": "Barbell"
+    },
+    {
+     "id": "x:Clean_and_Jerk",
+     "version": "Barbell, clean and jerk (Olympic)"
+    },
+    {
+     "id": "x:Log_Lift",
+     "version": "Log (strongman)"
+    }
+   ],
+   "add": [
+    {
+     "name": "Dumbbell Clean and Press",
+     "version": "Dumbbells",
+     "equipment": "Dumbbell",
+     "primary": [
+      "front_deltoids",
+      "back_deltoids"
+     ],
+     "secondary": [
+      "gluteal",
+      "hamstring",
+      "quadriceps",
+      "trapezius",
+      "triceps"
+     ],
+     "picture_from": "x:Standing_Dumbbell_Press",
+     "steps": [
+      "Stand with your feet hip-width apart, a dumbbell in each hand hanging in front of your thighs.",
+      "Push your hips back and bend your knees a little, back flat, dumbbells just above the knees.",
+      "Stand up fast, shrug and pull the dumbbells up, then turn your elbows under to catch them at your shoulders.",
+      "Press both dumbbells straight up until your arms are straight.",
+      "Lower them to your shoulders, then back to your thighs, and start the next rep."
+     ],
+     "tips": [],
+     "why": "Common full-body move in circuit and conditioning classes. Source: https://barbend.com/dumbbell-clean-and-press/"
+    },
+    {
+     "name": "Kettlebell Clean and Press - One Arm",
+     "version": "One kettlebell",
+     "equipment": "Kettlebell",
+     "primary": [
+      "front_deltoids",
+      "back_deltoids"
+     ],
+     "secondary": [
+      "gluteal",
+      "hamstring",
+      "triceps",
+      "abs"
+     ],
+     "picture_from": "x:One-Arm_Kettlebell_Clean_and_Jerk",
+     "steps": [
+      "Stand with a kettlebell on the floor a little in front of you, feet hip-width apart.",
+      "Hinge at the hips, grab the handle with one hand and hike the bell back between your legs.",
+      "Drive your hips forward and guide the bell close to your body into the rack position at your shoulder.",
+      "Press the kettlebell straight up until your arm is straight.",
+      "Lower it to the rack, then let it swing back down between your legs; do all reps, then switch arms."
+     ],
+     "tips": [],
+     "why": "Classic kettlebell combination in kettlebell classes and programs. Source: https://www.strengthlog.com/kettlebell-clean-and-press/"
+    }
+   ],
+   "related": [
+    "push-press",
+    "kettlebell-snatch",
+    "thruster"
+   ]
+  },
+  {
+   "key": "thruster",
+   "name": "Thruster",
+   "movement": "A front squat that flows straight into an overhead press in one movement.",
+   "members": [
+    {
+     "id": "x:Kettlebell_Thruster",
+     "version": "Two kettlebells"
+    }
+   ],
+   "add": [
+    {
+     "name": "Thruster - Barbell",
+     "version": "Barbell",
+     "equipment": "Barbell",
+     "primary": [
+      "quadriceps",
+      "front_deltoids"
+     ],
+     "secondary": [
+      "gluteal",
+      "triceps",
+      "back_deltoids",
+      "abs"
+     ],
+     "picture_from": "x:Kettlebell_Thruster",
+     "steps": [
+      "Hold a barbell across the front of your shoulders with a grip just outside shoulder width, elbows forward, feet shoulder-width apart.",
+      "Squat down until your thighs are about level with the floor, chest up and heels down.",
+      "Stand up fast and use that drive to press the bar straight overhead in one movement.",
+      "Lower the bar back to your shoulders as you go into the next squat."
+     ],
+     "tips": [
+      "Start with an empty bar; keep your elbows high in the squat."
+     ],
+     "why": "Well known CrossFit and conditioning lift. Source: https://www.crossfit.com/essentials/the-thruster"
+    },
+    {
+     "name": "Thruster - Dumbbells",
+     "version": "Dumbbells",
+     "equipment": "Dumbbell",
+     "primary": [
+      "quadriceps",
+      "front_deltoids"
+     ],
+     "secondary": [
+      "gluteal",
+      "triceps",
+      "back_deltoids",
+      "abs"
+     ],
+     "picture_from": "x:Kettlebell_Thruster",
+     "steps": [
+      "Stand with your feet shoulder-width apart, a dumbbell in each hand resting on your shoulders.",
+      "Squat down until your thighs are about level with the floor, chest up.",
+      "Stand up fast and press the dumbbells overhead in the same movement until your arms are straight.",
+      "Lower the dumbbells to your shoulders as you start the next squat."
+     ],
+     "tips": [],
+     "why": "Very common in group classes and home workouts. Source: https://barbend.com/dumbbell-thruster/"
+    }
+   ],
+   "related": [
+    "push-press",
+    "clean-and-press",
+    "overhead-press"
+   ]
+  },
+  {
+   "key": "landmine-press",
+   "name": "Landmine press",
+   "movement": "Press the end of a barbell that is anchored to the floor, up and forward at an angle.",
+   "members": [
+    {
+     "id": "x:Landmine_Linear_Jammer",
+     "version": "Two hands, with leg drive (jammer)"
+    },
+    {
+     "id": "x:Single-Arm_Linear_Jammer",
+     "version": "One arm, with leg drive (jammer)"
+    }
+   ],
+   "add": [
+    {
+     "name": "Landmine Press - Two Hands",
+     "version": "Two hands, standing",
+     "equipment": "Barbell",
+     "primary": [
+      "front_deltoids"
+     ],
+     "secondary": [
+      "back_deltoids",
+      "chest",
+      "triceps",
+      "abs"
+     ],
+     "picture_from": "x:Landmine_Linear_Jammer",
+     "steps": [
+      "Put one end of a barbell in a landmine holder (or a corner) and load the other end.",
+      "Stand facing the bar, lift the loaded end and hold it at chest height with both hands, fingers wrapped around the sleeve.",
+      "Lean slightly forward, brace your stomach and press the bar up and forward until your arms are straight.",
+      "Lower it under control back to your chest and repeat."
+     ],
+     "tips": [],
+     "why": "Shoulder-friendly press found in most gyms with a landmine. Source: https://www.strengthlog.com/landmine-press/"
+    },
+    {
+     "name": "Landmine Press - One Arm",
+     "version": "One arm, standing",
+     "equipment": "Barbell",
+     "primary": [
+      "front_deltoids"
+     ],
+     "secondary": [
+      "back_deltoids",
+      "chest",
+      "triceps",
+      "abs",
+      "obliques"
+     ],
+     "picture_from": "x:Single-Arm_Linear_Jammer",
+     "steps": [
+      "Anchor one end of a barbell in a landmine and stand facing the loaded end, feet staggered.",
+      "Hold the end of the bar in one hand at shoulder height, elbow pointing down and forward.",
+      "Press the bar up and forward until your arm is straight, without twisting your body.",
+      "Lower it back to your shoulder under control; finish the set, then switch arms."
+     ],
+     "tips": [],
+     "why": "Common one-arm press for people whose shoulders dislike straight overhead pressing. Source: https://www.strengthlog.com/one-arm-landmine-press/"
+    },
+    {
+     "name": "Landmine Press - Half-Kneeling",
+     "version": "One arm, half-kneeling",
+     "equipment": "Barbell",
+     "primary": [
+      "front_deltoids"
+     ],
+     "secondary": [
+      "back_deltoids",
+      "chest",
+      "triceps",
+      "abs",
+      "obliques"
+     ],
+     "picture_from": null,
+     "steps": [
+      "Anchor one end of a barbell in a landmine and kneel on one knee facing the loaded end.",
+      "Hold the end of the bar at shoulder height in the hand on the same side as the knee that is down.",
+      "Squeeze your glutes, brace your stomach and press the bar up and forward until your arm is straight.",
+      "Lower it slowly back to your shoulder; do all reps, then switch sides."
+     ],
+     "tips": [],
+     "why": "Popular kneeling version in strength and rehab programs. Source: https://barbend.com/landmine-press/"
+    }
+   ],
+   "related": [
+    "overhead-press",
+    "dumbbell-shoulder-press",
+    "machine-shoulder-press"
+   ]
+  },
+  {
+   "key": "handstand-push-up",
+   "name": "Handstand and pike push-up",
+   "movement": "Upside-down push-up: lower the head towards the floor and press back up with the shoulders.",
+   "members": [
+    {
+     "id": "x:Handstand_Push-Ups",
+     "version": "Handstand against a wall"
+    }
+   ],
+   "add": [
+    {
+     "name": "Pike Push-Up",
+     "version": "Pike (feet on the floor)",
+     "equipment": "Bodyweight",
+     "primary": [
+      "front_deltoids",
+      "back_deltoids"
+     ],
+     "secondary": [
+      "triceps",
+      "abs"
+     ],
+     "picture_from": null,
+     "steps": [
+      "Start in a push-up position, then walk your feet in and lift your hips high so your body makes an upside-down V.",
+      "Put your hands a little wider than your shoulders and look back towards your feet.",
+      "Bend your elbows and lower the top of your head towards the floor just in front of your hands.",
+      "Push back up until your arms are straight, keeping your hips high the whole time."
+     ],
+     "tips": [
+      "If it is too hard, put your hands on a bench instead."
+     ],
+     "why": "The standard bodyweight shoulder press and the usual step towards a handstand push-up. Source: https://www.nasm.org/resource-center/exercise-library/pike-push-up"
+    },
+    {
+     "name": "Pike Push-Up - Feet on Bench",
+     "version": "Pike, feet on a bench",
+     "equipment": "Bodyweight",
+     "primary": [
+      "front_deltoids",
+      "back_deltoids"
+     ],
+     "secondary": [
+      "triceps",
+      "abs"
+     ],
+     "picture_from": null,
+     "steps": [
+      "Put your feet on a bench or box and your hands on the floor, hips high above your shoulders.",
+      "Walk your hands in until your back is close to vertical and your shoulders are over your hands.",
+      "Bend your elbows and lower your head towards the floor in front of your hands.",
+      "Press back up until your arms are straight."
+     ],
+     "tips": [
+      "Only try this once normal pike push-ups feel easy."
+     ],
+     "why": "Common harder pike progression in calisthenics programs. Source: https://caliverse.app/exercises/pike-push-up-feet-elevated-519"
+    }
+   ],
+   "related": [
+    "dumbbell-shoulder-press",
+    "overhead-press",
+    "push-up"
+   ]
+  },
+  {
+   "key": "lateral-raise",
+   "name": "Lateral raise",
+   "movement": "Raise the arms out to the sides up to shoulder height to train the side of the shoulders.",
+   "members": [
+    {
+     "id": "d:lateral-dumbbell-raises",
+     "version": "Dumbbells, standing"
+    },
+    {
+     "id": "x:Seated_Side_Lateral_Raise",
+     "version": "Dumbbells, seated"
+    },
+    {
+     "id": "x:One-Arm_Side_Laterals",
+     "version": "One arm, leaning away"
+    },
+    {
+     "id": "x:One-Arm_Incline_Lateral_Raise",
+     "version": "One arm, lying sideways on incline bench"
+    },
+    {
+     "id": "x:Power_Partials",
+     "version": "Dumbbells, palms facing the body (power partials)"
+    },
+    {
+     "id": "x:Side_Laterals_to_Front_Raise",
+     "version": "Side + front combo"
+    },
+    {
+     "id": "x:Standing_Low-Pulley_Deltoid_Raise",
+     "version": "Cable, one arm"
+    },
+    {
+     "id": "x:Lateral_Raise_-_With_Bands",
+     "version": "Bands"
+    }
+   ],
+   "add": [
+    {
+     "name": "Cable Lateral Raise - Both Arms",
+     "version": "Cable, both arms",
+     "equipment": "Cable",
+     "primary": [
+      "front_deltoids",
+      "back_deltoids"
+     ],
+     "secondary": [
+      "trapezius"
+     ],
+     "picture_from": "d:lateral-dumbbell-raises",
+     "steps": [
+      "Set both pulleys of a cable crossover at the lowest position with single handles.",
+      "Stand in the middle, take the left handle in your right hand and the right handle in your left hand so the cables cross in front of you.",
+      "With a slight bend in your elbows, raise both arms out to the sides until they are at shoulder height.",
+      "Lower them slowly until your hands are back in front of your hips and repeat."
+     ],
+     "tips": [],
+     "why": "Cable lateral raises are a standard side-delt exercise in gyms. Source: https://www.strengthlog.com/cable-lateral-raise/"
+    },
+    {
+     "name": "Cable Lateral Raise - Behind the Back",
+     "version": "Cable, one arm behind the back",
+     "equipment": "Cable",
+     "primary": [
+      "front_deltoids",
+      "back_deltoids"
+     ],
+     "secondary": [
+      "trapezius"
+     ],
+     "picture_from": "x:Standing_Low-Pulley_Deltoid_Raise",
+     "steps": [
+      "Set a pulley at the lowest position with a single handle and stand side-on to the machine.",
+      "Take the handle with the hand furthest from the machine so the cable runs behind your back.",
+      "With your arm almost straight, raise it out to the side until it is at shoulder height.",
+      "Lower it slowly back down beside your hip; finish all reps, then switch arms."
+     ],
+     "tips": [
+      "Keep your body upright: do not lean or swing."
+     ],
+     "why": "Popular bodybuilding variation that keeps tension low in the movement. Source: https://exrx.net/WeightExercises/DeltoidLateral/CBIsolateralLateralRaiseBehindBack"
+    },
+    {
+     "name": "Lateral Raise Machine",
+     "version": "Machine",
+     "equipment": "Machine",
+     "primary": [
+      "front_deltoids",
+      "back_deltoids"
+     ],
+     "secondary": [
+      "trapezius"
+     ],
+     "picture_from": "x:Seated_Side_Lateral_Raise",
+     "steps": [
+      "Set the seat so your shoulders line up with the machine's pivot points and sit with your chest against the pad if it has one.",
+      "Place your arms against the pads or hold the handles, elbows slightly bent.",
+      "Raise your arms out to the sides until they reach shoulder height.",
+      "Lower them slowly to the start and repeat."
+     ],
+     "tips": [],
+     "why": "Lateral raise machines are found in most commercial gyms. Source: https://www.strengthlog.com/machine-lateral-raise/"
+    },
+    {
+     "name": "Lateral Raise - Chest Supported",
+     "version": "Dumbbells, chest on incline bench",
+     "equipment": "Dumbbell",
+     "primary": [
+      "front_deltoids",
+      "back_deltoids"
+     ],
+     "secondary": [
+      "trapezius"
+     ],
+     "picture_from": "x:Reverse_Flyes",
+     "steps": [
+      "Set a bench to about 45 degrees and lie face down with your chest on the pad, a dumbbell in each hand hanging down.",
+      "With a slight bend in your elbows, raise the dumbbells out to the sides, elbows slightly in front of your body.",
+      "Stop when your arms are about at shoulder height.",
+      "Lower them slowly and repeat."
+     ],
+     "tips": [
+      "If the elbows go far behind your body it turns into a rear-delt fly."
+     ],
+     "why": "Common bodybuilding version that stops swinging. Source: https://fitwill.app/exercise/3685/dumbbell-chest-supported-lateral-raises/"
+    }
+   ],
+   "related": [
+    "front-raise",
+    "upright-row",
+    "y-raise",
+    "dumbbell-shoulder-press"
+   ]
+  },
+  {
+   "key": "front-raise",
+   "name": "Front raise",
+   "movement": "Raise a weight straight in front of you up to shoulder height (or higher) to train the front of the shoulders.",
+   "members": [
+    {
+     "id": "d:front-dumbbell-raise",
+     "version": "Dumbbells, alternating"
+    },
+    {
+     "id": "x:Front_Two-Dumbbell_Raise",
+     "version": "Dumbbells, both arms"
+    },
+    {
+     "id": "x:Single_Dumbbell_Raise",
+     "version": "One dumbbell, both hands"
+    },
+    {
+     "id": "d:front-barbell-raises",
+     "version": "Barbell"
+    },
+    {
+     "id": "d:front-cable-raises",
+     "version": "Cable, one arm"
+    },
+    {
+     "id": "x:Front_Plate_Raise",
+     "version": "Weight plate"
+    },
+    {
+     "id": "x:Front_Incline_Dumbbell_Raise",
+     "version": "Dumbbells, seated on incline bench"
+    },
+    {
+     "id": "x:Standing_Dumbbell_Straight-Arm_Front_Delt_Raise_Above_Head",
+     "version": "Dumbbells, up over the head"
+    },
+    {
+     "id": "x:Standing_Front_Barbell_Raise_Over_Head",
+     "version": "Barbell, up over the head"
+    },
+    {
+     "id": "x:Straight_Raises_on_Incline_Bench",
+     "version": "Barbell, lying face down on incline bench"
+    },
+    {
+     "id": "x:Alternating_Deltoid_Raise",
+     "version": "Front and side, alternating reps"
+    }
+   ],
+   "add": [
+    {
+     "name": "Front Raise - Cable Rope",
+     "version": "Cable, rope",
+     "equipment": "Cable",
+     "primary": [
+      "front_deltoids"
+     ],
+     "secondary": [
+      "chest",
+      "trapezius"
+     ],
+     "picture_from": "d:front-cable-raises",
+     "steps": [
+      "Attach a rope to a low pulley and stand facing away from the machine with the rope between your legs.",
+      "Hold one end of the rope in each hand in front of your thighs, arms almost straight.",
+      "Raise your hands straight forward until they are at shoulder height.",
+      "Lower them slowly back to your thighs and repeat."
+     ],
+     "tips": [],
+     "why": "Rope and bar cable front raises are standard in gyms. Source: https://www.strengthlog.com/cable-front-raise/"
+    },
+    {
+     "name": "Front Raise - Cable Straight Bar",
+     "version": "Cable, straight bar",
+     "equipment": "Cable",
+     "primary": [
+      "front_deltoids"
+     ],
+     "secondary": [
+      "chest",
+      "trapezius"
+     ],
+     "picture_from": "d:front-barbell-raises",
+     "steps": [
+      "Attach a straight bar to a low pulley and stand facing away from the machine, bar between your legs, overhand grip.",
+      "Hold the bar in front of your thighs with your arms almost straight.",
+      "Raise the bar straight forward until it is at shoulder height.",
+      "Lower it slowly back to your thighs and repeat."
+     ],
+     "tips": [],
+     "why": "Common cable version of the barbell front raise. Source: https://www.puregym.com/exercises/arms-and-shoulders/front-raises/cable-front-raise/"
+    },
+    {
+     "name": "Front Raise - EZ Bar",
+     "version": "EZ bar",
+     "equipment": "Barbell",
+     "primary": [
+      "front_deltoids"
+     ],
+     "secondary": [
+      "chest",
+      "trapezius"
+     ],
+     "picture_from": "d:front-barbell-raises",
+     "steps": [
+      "Stand with your feet hip-width apart, holding an EZ bar on the angled grips in front of your thighs.",
+      "Keep your arms almost straight and your body still.",
+      "Raise the bar straight forward until it is at shoulder height.",
+      "Lower it slowly and repeat."
+     ],
+     "tips": [
+      "The angled grip is kinder to the wrists than a straight bar."
+     ],
+     "why": "Barbell or EZ-bar front raises are a common front-delt exercise. Source: https://www.puregym.com/exercises/arms-and-shoulders/front-raises/barbell-front-raise/"
+    },
+    {
+     "name": "Front Raise - Dumbbells, Neutral Grip",
+     "version": "Dumbbells, palms facing (hammer)",
+     "equipment": "Dumbbell",
+     "primary": [
+      "front_deltoids"
+     ],
+     "secondary": [
+      "chest",
+      "trapezius"
+     ],
+     "picture_from": "x:Front_Two-Dumbbell_Raise",
+     "steps": [
+      "Stand with your feet hip-width apart, a dumbbell in each hand, palms facing each other.",
+      "Keep a slight bend in your elbows and your back straight.",
+      "Raise both dumbbells straight forward to shoulder height, keeping your palms facing each other.",
+      "Lower them slowly and repeat."
+     ],
+     "tips": [],
+     "why": "Common friendlier grip for the front raise. Source: https://www.exercise.com/exercises/neutral-grip-dumbbell-front-raise/"
+    },
+    {
+     "name": "Front Raise - Bands",
+     "version": "Bands",
+     "equipment": "Bands",
+     "primary": [
+      "front_deltoids"
+     ],
+     "secondary": [
+      "chest",
+      "trapezius"
+     ],
+     "picture_from": "x:Front_Two-Dumbbell_Raise",
+     "steps": [
+      "Stand on the middle of an exercise band with your feet hip-width apart and hold one end in each hand in front of your thighs.",
+      "Keep your arms almost straight and your back straight.",
+      "Raise your hands straight forward to shoulder height.",
+      "Lower them slowly and repeat."
+     ],
+     "tips": [
+      "Stand on the band with feet wider apart for more resistance."
+     ],
+     "why": "Standard home and warm-up version. Source: https://exercise.com/exercises/resistance-band-front-raise"
+    }
+   ],
+   "related": [
+    "lateral-raise",
+    "y-raise",
+    "dumbbell-shoulder-press"
+   ]
+  },
+  {
+   "key": "y-raise",
+   "name": "Y-raise (scaption)",
+   "movement": "Raise the arms forward and out at an angle (like the letter Y) with thumbs up.",
+   "members": [
+    {
+     "id": "x:Dumbbell_Scaption",
+     "version": "Dumbbells, standing"
+    }
+   ],
+   "add": [
+    {
+     "name": "Incline Y-Raise - Dumbbells",
+     "version": "Dumbbells, chest on incline bench",
+     "equipment": "Dumbbell",
+     "primary": [
+      "back_deltoids",
+      "front_deltoids"
+     ],
+     "secondary": [
+      "trapezius",
+      "upper_back"
+     ],
+     "picture_from": null,
+     "steps": [
+      "Set a bench to 30-45 degrees and lie face down with your chest on the pad, a light dumbbell in each hand hanging down, thumbs up.",
+      "Keep your arms almost straight.",
+      "Raise the dumbbells up and out in a Y shape until your arms are in line with your body.",
+      "Lower them slowly and repeat."
+     ],
+     "tips": [
+      "Use very light dumbbells (often 1-4 kg)."
+     ],
+     "why": "Common shoulder-health exercise in gyms and physio programs. Source: https://www.puregym.com/exercises/arms-and-shoulders/rear-delt-exercises/y-raises/"
+    },
+    {
+     "name": "Cable Y-Raise",
+     "version": "Cable, both arms",
+     "equipment": "Cable",
+     "primary": [
+      "front_deltoids",
+      "back_deltoids"
+     ],
+     "secondary": [
+      "trapezius",
+      "upper_back"
+     ],
+     "picture_from": null,
+     "steps": [
+      "Set both pulleys of a cable crossover at the lowest position with single handles (or no handles, holding the cable balls).",
+      "Stand in the middle and take each cable with the opposite hand so they cross in front of you.",
+      "With slightly bent elbows, raise your arms up and out until your body forms a Y.",
+      "Lower them slowly back in front of your hips and repeat."
+     ],
+     "tips": [
+      "Stand tall; do not lean back."
+     ],
+     "why": "Popular cable shoulder accessory. Source: https://weighttraining.guide/exercises/cable-y-raise"
+    }
+   ],
+   "related": [
+    "lateral-raise",
+    "front-raise",
+    "rear-delt-fly",
+    "face-pull"
+   ]
+  },
+  {
+   "key": "rear-delt-fly",
+   "name": "Rear delt fly (reverse fly)",
+   "movement": "Move the arms out and back with almost straight arms to train the back of the shoulders.",
+   "members": [
+    {
+     "id": "d:bent-over-rear-deltoid-raise-with-head-on-bench",
+     "version": "Dumbbells, head on bench"
+    },
+    {
+     "id": "x:Seated_Bent-Over_Rear_Delt_Raise",
+     "version": "Dumbbells, seated bent over"
+    },
+    {
+     "id": "x:Reverse_Flyes",
+     "version": "Dumbbells, chest on incline bench"
+    },
+    {
+     "id": "x:Reverse_Flyes_With_External_Rotation",
+     "version": "Dumbbells, incline bench + rotation"
+    },
+    {
+     "id": "d:lying-rear-lateral-raise",
+     "version": "Dumbbells, lying on flat bench"
+    },
+    {
+     "id": "d:lying-one-arm-rear-lateral-raise",
+     "version": "One dumbbell, lying on flat bench"
+    },
+    {
+     "id": "x:Reverse_Machine_Flyes",
+     "version": "Machine (reverse pec deck)"
+    },
+    {
+     "id": "x:Cable_Rear_Delt_Fly",
+     "version": "Cables, standing"
+    },
+    {
+     "id": "d:bent-over-lateral-cable-raises",
+     "version": "Cable, one arm, bent over"
+    },
+    {
+     "id": "d:seated-rear-lateral-cable-raise",
+     "version": "Cables, seated bent over"
+    },
+    {
+     "id": "d:back-flys-exercise-band",
+     "version": "Band, standing"
+    },
+    {
+     "id": "x:Band_Pull_Apart",
+     "version": "Band pull-apart"
+    },
+    {
+     "id": "x:Sled_Reverse_Flye",
+     "version": "Sled"
+    }
+   ],
+   "add": [
+    {
+     "name": "Reverse Fly - Dumbbells, Bent Over",
+     "version": "Dumbbells, standing bent over",
+     "equipment": "Dumbbell",
+     "primary": [
+      "back_deltoids"
+     ],
+     "secondary": [
+      "upper_back",
+      "trapezius"
+     ],
+     "picture_from": "d:bent-over-rear-deltoid-raise-with-head-on-bench",
+     "steps": [
+      "Stand with your feet hip-width apart, a light dumbbell in each hand.",
+      "Bend your knees a little and hinge forward at the hips until your upper body is almost level with the floor, back flat.",
+      "Let the dumbbells hang under your chest, palms facing each other, elbows slightly bent.",
+      "Raise the dumbbells out to the sides until your arms are about level with your body.",
+      "Lower them slowly and repeat."
+     ],
+     "tips": [
+      "Do not swing your body up to lift the weight."
+     ],
+     "why": "The most common free-weight rear delt exercise. Source: https://www.strengthlog.com/reverse-dumbbell-flyes/"
+    },
+    {
+     "name": "Reverse Pec Deck - One Arm",
+     "version": "Machine, one arm",
+     "equipment": "Machine",
+     "primary": [
+      "back_deltoids"
+     ],
+     "secondary": [
+      "upper_back",
+      "trapezius"
+     ],
+     "picture_from": "x:Reverse_Machine_Flyes",
+     "steps": [
+      "Set the pec deck handles all the way back and the seat so the handles are at shoulder height.",
+      "Sit facing the pad, chest against it, and hold one handle with an almost straight arm.",
+      "Move the arm out and back in a wide arc until it is in line with your body.",
+      "Return slowly to the front; finish all reps, then switch arms."
+     ],
+     "tips": [],
+     "why": "One-arm option on the reverse pec deck, used to focus on one side. Source: https://barbend.com/reverse-pec-deck/"
+    },
+    {
+     "name": "Cable Rear Delt Fly - One Arm, Standing",
+     "version": "Cable, one arm, standing",
+     "equipment": "Cable",
+     "primary": [
+      "back_deltoids"
+     ],
+     "secondary": [
+      "upper_back",
+      "trapezius"
+     ],
+     "picture_from": "x:Cable_Rear_Delt_Fly",
+     "steps": [
+      "Set a pulley at shoulder height with a single handle (or just the cable ball) and stand side-on to it.",
+      "Reach across your body and take the cable with the hand furthest from the machine, arm almost straight.",
+      "Pull the arm out and back across your body until it is in line with your shoulders.",
+      "Return slowly; finish all reps, then switch arms."
+     ],
+     "tips": [],
+     "why": "Common cable version for the rear delts. Source: https://sweat.com/exercises/single-arm-reverse-cable-fly"
+    }
+   ],
+   "related": [
+    "face-pull",
+    "rear-delt-row",
+    "y-raise",
+    "external-rotation"
+   ]
+  },
+  {
+   "key": "face-pull",
+   "name": "Face pull",
+   "movement": "Pull a rope or band towards your face with elbows high, spreading the hands apart.",
+   "members": [
+    {
+     "id": "x:Face_Pull",
+     "version": "Cable, rope"
+    }
+   ],
+   "add": [
+    {
+     "name": "Face Pull - Band",
+     "version": "Band",
+     "equipment": "Bands",
+     "primary": [
+      "back_deltoids"
+     ],
+     "secondary": [
+      "upper_back",
+      "trapezius"
+     ],
+     "picture_from": "x:Face_Pull",
+     "steps": [
+      "Fix an exercise band to something solid at about face height.",
+      "Hold one end in each hand with your palms facing down, step back until the band is tight, arms straight in front of you.",
+      "Pull your hands towards your face, elbows high and out to the sides, spreading your hands apart.",
+      "Squeeze your shoulder blades together for a moment, then return slowly."
+     ],
+     "tips": [],
+     "why": "Standard warm-up and shoulder-health exercise. Source: https://www.strengthlog.com/banded-face-pull/"
+    }
+   ],
+   "related": [
+    "rear-delt-fly",
+    "rear-delt-row",
+    "external-rotation",
+    "upright-row"
+   ]
+  },
+  {
+   "key": "upright-row",
+   "name": "Upright row",
+   "movement": "Pull a weight straight up along the front of the body to about chest height, elbows leading.",
+   "members": [
+    {
+     "id": "d:upright-barbell-rows",
+     "version": "Barbell"
+    },
+    {
+     "id": "d:dumbbell-upright-rows",
+     "version": "Dumbbells"
+    },
+    {
+     "id": "d:one-arm-upright-row",
+     "version": "One dumbbell, one arm"
+    },
+    {
+     "id": "d:upright-cable-row",
+     "version": "Cable, straight bar"
+    },
+    {
+     "id": "d:smith-machine-upright-row",
+     "version": "Smith machine"
+    },
+    {
+     "id": "x:Smith_Machine_One-Arm_Upright_Row",
+     "version": "Smith machine, one arm"
+    },
+    {
+     "id": "d:upright-band-rows",
+     "version": "Bands"
+    }
+   ],
+   "add": [
+    {
+     "name": "Upright Row - EZ Bar",
+     "version": "EZ bar",
+     "equipment": "Barbell",
+     "primary": [
+      "front_deltoids",
+      "back_deltoids"
+     ],
+     "secondary": [
+      "trapezius",
+      "biceps"
+     ],
+     "picture_from": "d:upright-barbell-rows",
+     "steps": [
+      "Stand holding an EZ bar on the angled grips in front of your thighs, hands about shoulder-width apart.",
+      "Pull the bar straight up close to your body, leading with your elbows.",
+      "Stop when your elbows are about at shoulder height (the bar near the bottom of your chest).",
+      "Lower the bar slowly and repeat."
+     ],
+     "tips": [
+      "Do not pull higher than shoulder height if it pinches."
+     ],
+     "why": "EZ bar is a common, wrist-friendly choice for upright rows. Source: https://www.exercise.com/exercises/ez-bar-upright-row"
+    },
+    {
+     "name": "Upright Row - Cable Rope",
+     "version": "Cable, rope",
+     "equipment": "Cable",
+     "primary": [
+      "front_deltoids",
+      "back_deltoids"
+     ],
+     "secondary": [
+      "trapezius",
+      "biceps"
+     ],
+     "picture_from": "d:upright-cable-row",
+     "steps": [
+      "Attach a rope to a low pulley and stand close to the machine facing it.",
+      "Hold the rope ends with your palms facing down, arms straight in front of your thighs.",
+      "Pull the rope straight up along your body, elbows leading and out to the sides, until your elbows are at shoulder height.",
+      "Lower slowly and repeat."
+     ],
+     "tips": [],
+     "why": "Rope version often suggested for wrists and shoulders that dislike the bar. Source: https://fitwill.app/exercise/11040/cable-upright-row-rope-attachment/"
+    }
+   ],
+   "related": [
+    "lateral-raise",
+    "face-pull",
+    "shrug"
+   ]
+  },
+  {
+   "key": "external-rotation",
+   "name": "External rotation (rotator cuff)",
+   "movement": "With the elbow bent 90 degrees, turn the forearm outwards against resistance.",
+   "members": [
+    {
+     "id": "x:External_Rotation",
+     "version": "Dumbbell, lying on the side"
+    },
+    {
+     "id": "x:External_Rotation_with_Band",
+     "version": "Band, standing"
+    },
+    {
+     "id": "x:External_Rotation_with_Cable",
+     "version": "Cable, standing"
+    }
+   ],
+   "add": [
+    {
+     "name": "External Rotation - Cable at 90 Degrees",
+     "version": "Cable, arm out to the side (90/90)",
+     "equipment": "Cable",
+     "primary": [
+      "back_deltoids"
+     ],
+     "secondary": [
+      "upper_back"
+     ],
+     "picture_from": null,
+     "steps": [
+      "Set a pulley at about shoulder height and stand facing it, holding the handle in one hand.",
+      "Lift your upper arm out to the side to shoulder height with the elbow bent 90 degrees and the forearm pointing forward.",
+      "Keeping the elbow still, rotate the forearm up until it points to the ceiling.",
+      "Return slowly to the start; finish all reps, then switch arms."
+     ],
+     "tips": [
+      "Use a light weight; this is a small-muscle exercise."
+     ],
+     "why": "Common rotator-cuff exercise for overhead and throwing athletes. Source: https://fitbod.me/exercises/cable-shoulder-external-rotation-at-90"
+    }
+   ],
+   "related": [
+    "internal-rotation",
+    "face-pull",
+    "rear-delt-fly"
+   ]
+  },
+  {
+   "key": "internal-rotation",
+   "name": "Internal rotation (rotator cuff)",
+   "movement": "With the elbow bent 90 degrees at the side, turn the forearm in across the stomach.",
+   "members": [
+    {
+     "id": "d:internal-cable-rotation",
+     "version": "Cable, seated"
+    },
+    {
+     "id": "x:Internal_Rotation_with_Band",
+     "version": "Band, standing"
+    }
+   ],
+   "add": [
+    {
+     "name": "Internal Rotation - Cable, Standing",
+     "version": "Cable, standing",
+     "equipment": "Cable",
+     "primary": [
+      "front_deltoids"
+     ],
+     "secondary": [
+      "chest"
+     ],
+     "picture_from": "x:External_Rotation_with_Cable",
+     "steps": [
+      "Set a pulley at elbow height and stand side-on to the machine.",
+      "Hold the handle in the hand closest to the machine, upper arm against your side, elbow bent 90 degrees.",
+      "Keeping the elbow against your side, rotate the forearm in across your stomach.",
+      "Return slowly; finish all reps, then switch arms."
+     ],
+     "tips": [],
+     "why": "Standard rotator-cuff exercise on a cable machine. Source: https://www.strengthlog.com/internal-shoulder-rotations/"
+    }
+   ],
+   "related": [
+    "external-rotation",
+    "face-pull"
+   ]
+  },
+  {
+   "key": "incline-shoulder-raise",
+   "name": "Incline shoulder raise (scapular push)",
+   "movement": "Lying on an incline bench with straight arms, push the weight further up by moving only the shoulder blades.",
+   "members": [
+    {
+     "id": "x:Barbell_Incline_Shoulder_Raise",
+     "version": "Barbell"
+    },
+    {
+     "id": "x:Dumbbell_Incline_Shoulder_Raise",
+     "version": "Dumbbells"
+    },
+    {
+     "id": "x:Smith_Incline_Shoulder_Raise",
+     "version": "Smith machine"
+    }
+   ],
+   "add": [],
+   "related": [
+    "incline-bench-press",
+    "front-raise"
+   ]
+  },
+  {
+   "key": "kettlebell-halo",
+   "name": "Halo",
+   "movement": "Circle a weight around your head, close to it, keeping the body still.",
+   "members": [
+    {
+     "id": "x:Kettlebell_Halo",
+     "version": "Kettlebell"
+    },
+    {
+     "id": "x:Kettlebell_Halo_With_Overhead_Extension",
+     "version": "Kettlebell + overhead extension"
+    }
+   ],
+   "add": [
+    {
+     "name": "Plate Halo",
+     "version": "Weight plate",
+     "equipment": "Other",
+     "primary": [
+      "front_deltoids",
+      "back_deltoids"
+     ],
+     "secondary": [
+      "trapezius",
+      "upper_back",
+      "abs",
+      "triceps"
+     ],
+     "picture_from": "x:Kettlebell_Halo",
+     "steps": [
+      "Stand tall, feet hip-width apart, holding a light weight plate by its sides at chest height.",
+      "Brace your stomach and squeeze your glutes so your body stays still.",
+      "Move the plate in a circle close around your head: past one ear, behind your head, past the other ear and back to the front.",
+      "Do all reps in one direction, then the same number the other way."
+     ],
+     "tips": [
+      "Start with a 5 kg plate."
+     ],
+     "why": "Common warm-up and shoulder mobility drill with a plate. Source: https://www.elitefts.com/education/exercise-index/plate-halos"
+    }
+   ],
+   "related": [
+    "turkish-get-up",
+    "lateral-raise"
+   ]
+  },
+  {
+   "key": "turkish-get-up",
+   "name": "Turkish get-up",
+   "movement": "Go from lying on the back to standing and back down while holding a weight straight up over the shoulder.",
+   "members": [
+    {
+     "id": "x:Kettlebell_Turkish_Get-Up_Lunge_style",
+     "version": "Kettlebell, lunge style"
+    },
+    {
+     "id": "x:Kettlebell_Turkish_Get-Up_Squat_style",
+     "version": "Kettlebell, squat style"
+    }
+   ],
+   "add": [
+    {
+     "name": "Turkish Get-Up - Dumbbell",
+     "version": "Dumbbell",
+     "equipment": "Dumbbell",
+     "primary": [
+      "front_deltoids",
+      "back_deltoids"
+     ],
+     "secondary": [
+      "abs",
+      "gluteal",
+      "quadriceps",
+      "triceps"
+     ],
+     "picture_from": "x:Kettlebell_Turkish_Get-Up_Lunge_style",
+     "steps": [
+      "Lie on your back holding a dumbbell straight up over your shoulder in one hand; bend the knee on the same side, foot flat.",
+      "Roll onto the opposite elbow, then onto that hand, keeping the dumbbell arm straight and your eyes on the weight.",
+      "Lift your hips, sweep the straight leg back under you to kneel, then stand up as in a lunge.",
+      "Reverse each step slowly to lie back down; do all reps, then switch sides."
+     ],
+     "tips": [
+      "Learn the steps without a weight (or with a shoe balanced on your fist) first."
+     ],
+     "why": "Often done with a dumbbell when no kettlebell is free. Source: https://www.strengthlog.com/turkish-get-up/"
+    }
+   ],
+   "related": [
+    "kettlebell-halo",
+    "kettlebell-press"
+   ]
+  }
+ ],
+ "duplicates": [
+  {
+   "keep": "d:seated-military-press",
+   "drop": "d:barbell-shoulder-press",
+   "why": "Both are the seated barbell shoulder press from a rack (only the suggested grip width differs a few cm); both drawn; d:seated-military-press already has the alias x:Seated_Barbell_Military_Press."
+  },
+  {
+   "keep": "d:seated-military-press",
+   "drop": "x:Barbell_Shoulder_Press",
+   "why": "x:Barbell_Shoulder_Press is also the seated barbell press (bench with back support in a squat rack), same as the seated military press."
+  },
+  {
+   "keep": "d:seated-shoulder-press-machine",
+   "drop": "x:Machine_Shoulder_Military_Press",
+   "why": "Both are the selectorised seated shoulder press machine."
+  },
+  {
+   "keep": "d:front-dumbbell-raise",
+   "drop": "d:front-raises",
+   "why": "Both are the standing alternating dumbbell front raise with palms down."
+  },
+  {
+   "keep": "d:lying-rear-lateral-raise",
+   "drop": "x:Lying_Rear_Delt_Raise",
+   "why": "Both: lying face down on a flat bench, raising two dumbbells out to the sides."
+  },
+  {
+   "keep": "d:lying-one-arm-rear-lateral-raise",
+   "drop": "x:Lying_One-Arm_Lateral_Raise",
+   "why": "Both: lying face down on a flat bench, raising ONE dumbbell out to the side (x: name says \"lateral\" but it is the rear-delt raise)."
+  },
+  {
+   "keep": "d:bent-over-lateral-cable-raises",
+   "drop": "x:Bent_Over_Low-Pulley_Side_Lateral",
+   "why": "Word-for-word the same: bent over, one arm, low pulley raised out to the side."
+  },
+  {
+   "keep": "d:seated-rear-lateral-cable-raise",
+   "drop": "x:Cable_Seated_Lateral_Raise",
+   "why": "Both: sitting on the end of a bench, chest on thighs, crossed low cables raised out to the sides (a rear-delt raise despite the x: name)."
+  },
+  {
+   "keep": "x:Cable_Rope_Rear-Delt_Rows",
+   "drop": "x:Low_Pulley_Row_To_Neck",
+   "why": "Both: seated at the low row with a rope, elbows high and wide, pulling to the upper chest/neck."
+  },
+  {
+   "keep": "d:dumbbell-upright-rows",
+   "drop": "d:dumbbell-raise",
+   "why": "d:dumbbell-raise's steps are a dumbbell upright row (\"raise the dumbbells up on either side of your ribs in a rowing motion\"), the same as d:dumbbell-upright-rows; the name is misleading."
+  }
+ ]
+}

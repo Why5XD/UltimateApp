@@ -1,0 +1,1156 @@
+{
+ "group": "back",
+ "checked": "Checked 22 families, 21 additions, 6 duplicates. Changes: (1) removed 3 additions: 'Pull-Up - Chest to Bar' (d:pull-ups and x:Rocky_Pull-Ups_Pulldowns already pull the bar to the upper chest, d:gironda-sternum-chins is the underhand chest-to-bar), 'Kroc Row' (same movement as x:One-Arm_Dumbbell_Row, only heavier/looser - not a different attachment/grip/equipment), 'Back Extension - 45 Degree' (the drawing of d:hyperextensions IS a 45-degree bench, so it already exists). (2) Relabelled: d:hyperextensions '45-degree back extension bench'; x:Rocky_Pull-Ups_Pulldowns 'Wide grip, front and behind the neck' (its steps alternate front and back); x:One_Arm_Chin-Up 'One arm (other hand on a towel)'; muscle-up members are on RINGS ('Rings, strict' / 'Rings, kipping') and the family movement text now says rings; d:seated-cable-rows 'Close grip (handles)' (steps/drawing show handles, not a V-bar); x:One-Arm_Long_Bar_Row adds '(Meadows row)'. (3) Added missing visible member x:Bodyweight_Mid_Row to inverted-row (a row of the body up to a pull-up frame). (4) Better sources: Trap Bar Shrug and Back Extension - Machine pointed at StrengthLog pages that do not mention them; now fitbod/exercise.com/physitrack pages found by search (fitbod/exrx block automated reading). Weighted back extension step 1 no longer assumes one bench type. All other ids exist, are visible, appear once; related keys exist; muscle keys valid; 17 remaining source URLs open (200, right page title); picture_from drawings looked at.",
+ "families": [
+  {
+   "key": "pull-up",
+   "name": "Pull-up and chin-up",
+   "movement": "Hang from a bar and pull your body up until your chin is over the bar.",
+   "members": [
+    {
+     "id": "d:pull-ups",
+     "version": "Overhand grip"
+    },
+    {
+     "id": "x:Rocky_Pull-Ups_Pulldowns",
+     "version": "Wide grip, front and behind the neck"
+    },
+    {
+     "id": "d:chin-ups",
+     "version": "Underhand (chin-up)"
+    },
+    {
+     "id": "d:gironda-sternum-chins",
+     "version": "Underhand, chest to the bar (Gironda)"
+    },
+    {
+     "id": "d:narrow-parallel-grip-chin-ups",
+     "version": "Neutral grip, close"
+    },
+    {
+     "id": "x:V-Bar_Pullup",
+     "version": "V-handle over the bar"
+    },
+    {
+     "id": "x:Mixed_Grip_Chin",
+     "version": "Mixed grip"
+    },
+    {
+     "id": "x:Wide-Grip_Rear_Pull-Up",
+     "version": "Behind the neck"
+    },
+    {
+     "id": "x:Side_To_Side_Chins",
+     "version": "Side to side"
+    },
+    {
+     "id": "x:Weighted_Pull_Ups",
+     "version": "Weighted"
+    },
+    {
+     "id": "x:Band_Assisted_Pull-Up",
+     "version": "Band assisted"
+    },
+    {
+     "id": "x:One_Arm_Chin-Up",
+     "version": "One arm (other hand on a towel)"
+    }
+   ],
+   "add": [
+    {
+     "name": "Assisted Pull-Up - Machine",
+     "version": "Assisted machine",
+     "equipment": "Machine",
+     "primary": [
+      "upper_back"
+     ],
+     "secondary": [
+      "biceps",
+      "back_deltoids"
+     ],
+     "picture_from": "d:pull-ups",
+     "steps": [
+      "Choose the help weight on the stack: more weight means more help.",
+      "Step up, take the top handles with palms facing away, a bit wider than your shoulders.",
+      "Put your knees (or feet) on the pad and let it sink until your arms are straight.",
+      "Keep your chest up and pull until your chin is over the handles.",
+      "Lower yourself slowly until your arms are straight again."
+     ],
+     "tips": [
+      "Lower the help weight step by step as you get stronger."
+     ],
+     "why": "Standard machine in almost every commercial gym, the usual way to learn pull-ups. Source: https://www.strengthlog.com/assisted-pull-up/"
+    },
+    {
+     "name": "Assisted Chin-Up - Machine",
+     "version": "Assisted machine, underhand",
+     "equipment": "Machine",
+     "primary": [
+      "upper_back"
+     ],
+     "secondary": [
+      "biceps"
+     ],
+     "picture_from": "d:chin-ups",
+     "steps": [
+      "Choose the help weight on the stack: more weight means more help.",
+      "Take the handles with palms facing you, about shoulder width apart.",
+      "Put your knees on the pad and let it sink until your arms are straight.",
+      "Pull until your chin is over the handles, elbows close to your body.",
+      "Lower yourself slowly until your arms are straight."
+     ],
+     "tips": [],
+     "why": "Same assisted machine with an underhand grip; listed as its own exercise by StrengthLog. Source: https://www.strengthlog.com/assisted-chin-up/"
+    },
+    {
+     "name": "Chin-Up - Weighted",
+     "version": "Underhand, weighted",
+     "equipment": "Other",
+     "primary": [
+      "upper_back"
+     ],
+     "secondary": [
+      "biceps",
+      "forearm"
+     ],
+     "picture_from": "d:chin-ups",
+     "steps": [
+      "Put a weight on a dip belt around your hips, or hold a dumbbell between your feet.",
+      "Hang from the bar with palms facing you, hands about shoulder width apart.",
+      "Pull until your chin is over the bar, keeping your body still.",
+      "Lower yourself under control until your arms are straight."
+     ],
+     "tips": [
+      "Start with 2.5-5 kg and add weight only when you manage all your reps cleanly."
+     ],
+     "why": "Common strength progression once 10+ bodyweight chin-ups are easy. Source: https://en.wikipedia.org/wiki/Pull-up_(exercise)"
+    },
+    {
+     "name": "Pull-Up - Negative",
+     "version": "Lowering only",
+     "equipment": "Bodyweight",
+     "primary": [
+      "upper_back"
+     ],
+     "secondary": [
+      "biceps"
+     ],
+     "picture_from": "d:pull-ups",
+     "steps": [
+      "Stand on a box or bench so your chin is already over the bar.",
+      "Hold the bar with palms facing away, a bit wider than your shoulders.",
+      "Step off the box and lower yourself as slowly as you can, about 3-5 seconds.",
+      "When your arms are straight, step back up onto the box and repeat."
+     ],
+     "tips": [
+      "Good for beginners who cannot do a full pull-up yet."
+     ],
+     "why": "Standard beginner progression (eccentric pull-up). Source: https://en.wikipedia.org/wiki/Pull-up_(exercise)"
+    }
+   ],
+   "related": [
+    "lat-pulldown",
+    "inverted-row",
+    "muscle-up"
+   ]
+  },
+  {
+   "key": "muscle-up",
+   "name": "Muscle-up",
+   "movement": "Pull up on rings (or a bar) and push on over them until your arms are straight above.",
+   "members": [
+    {
+     "id": "x:Muscle_Up",
+     "version": "Rings, strict"
+    },
+    {
+     "id": "x:Kipping_Muscle_Up",
+     "version": "Rings, kipping (with a swing)"
+    }
+   ],
+   "add": [],
+   "related": [
+    "pull-up"
+   ]
+  },
+  {
+   "key": "lat-pulldown",
+   "name": "Lat pulldown",
+   "movement": "Sitting at a high cable, pull a bar or handles down to the upper chest.",
+   "members": [
+    {
+     "id": "x:Wide-Grip_Lat_Pulldown",
+     "version": "Wide grip"
+    },
+    {
+     "id": "x:Close-Grip_Front_Lat_Pulldown",
+     "version": "Close grip, straight bar"
+    },
+    {
+     "id": "d:underhand-pull-downs",
+     "version": "Underhand"
+    },
+    {
+     "id": "d:v-bar-pull-down",
+     "version": "V-bar"
+    },
+    {
+     "id": "x:Full_Range-Of-Motion_Lat_Pulldown",
+     "version": "Two handles, crossed"
+    },
+    {
+     "id": "x:One_Arm_Lat_Pulldown",
+     "version": "One arm"
+    },
+    {
+     "id": "x:Wide-Grip_Pulldown_Behind_The_Neck",
+     "version": "Behind the neck"
+    }
+   ],
+   "add": [
+    {
+     "name": "Lat Pulldown - Neutral Grip",
+     "version": "Neutral grip (parallel handles)",
+     "equipment": "Cable",
+     "primary": [
+      "upper_back"
+     ],
+     "secondary": [
+      "biceps",
+      "back_deltoids"
+     ],
+     "picture_from": "x:Wide-Grip_Lat_Pulldown",
+     "steps": [
+      "Fix a wide bar with parallel handles (palms facing each other) to the high cable.",
+      "Sit with your thighs under the pad and hold the handles, arms straight.",
+      "Keep your chest up and pull the handles down to your upper chest.",
+      "Squeeze your shoulder blades down and back for a moment.",
+      "Let the handles go up slowly until your arms are straight."
+     ],
+     "tips": [
+      "Most gyms have this bar hanging next to the lat pulldown; it is easier on the wrists and shoulders."
+     ],
+     "why": "Common lat pulldown attachment (multi-grip / parallel bar). Source: https://www.strengthlog.com/lat-pulldown-with-neutral-grip/"
+    },
+    {
+     "name": "Lat Pulldown - Machine",
+     "version": "Machine (pulldown machine)",
+     "equipment": "Machine",
+     "primary": [
+      "upper_back"
+     ],
+     "secondary": [
+      "biceps",
+      "back_deltoids"
+     ],
+     "picture_from": "x:Leverage_High_Row",
+     "steps": [
+      "Set the seat so you just reach the handles with straight arms and the thigh pad holds you down.",
+      "Take the handles with the grip the machine gives (overhand or palms in).",
+      "Pull the handles down to your upper chest, elbows down to your sides.",
+      "Pause, then let the handles go up slowly until your arms are straight."
+     ],
+     "tips": [
+      "Many machines let you train one arm at a time."
+     ],
+     "why": "Selectorised and plate-loaded pulldown machines are standard in commercial gyms. Source: https://www.strengthlog.com/machine-lat-pulldown/"
+    }
+   ],
+   "related": [
+    "pull-up",
+    "straight-arm-pulldown",
+    "high-row"
+   ]
+  },
+  {
+   "key": "straight-arm-pulldown",
+   "name": "Straight-arm pulldown",
+   "movement": "Standing at a high cable, push the bar or rope down to the thighs with straight arms.",
+   "members": [
+    {
+     "id": "d:straight-arm-push-down",
+     "version": "Wide bar"
+    },
+    {
+     "id": "x:Rope_Straight-Arm_Pulldown",
+     "version": "Rope"
+    }
+   ],
+   "add": [],
+   "related": [
+    "lat-pulldown",
+    "pull-up"
+   ]
+  },
+  {
+   "key": "high-row",
+   "name": "High row",
+   "movement": "Pull handles down and back from in front of and above you, elbows out, towards the upper chest.",
+   "members": [
+    {
+     "id": "x:Leverage_High_Row",
+     "version": "Machine"
+    },
+    {
+     "id": "x:Kneeling_High_Pulley_Row",
+     "version": "Cable, rope, kneeling"
+    },
+    {
+     "id": "x:Kneeling_Single-Arm_High_Pulley_Row",
+     "version": "Cable, one arm, kneeling"
+    }
+   ],
+   "add": [],
+   "related": [
+    "lat-pulldown",
+    "seated-cable-row",
+    "machine-row"
+   ]
+  },
+  {
+   "key": "seated-cable-row",
+   "name": "Seated cable row",
+   "movement": "Sitting at a low cable with feet on the foot plate, pull the handle to your stomach.",
+   "members": [
+    {
+     "id": "d:seated-cable-rows",
+     "version": "Close grip (handles)"
+    },
+    {
+     "id": "x:Elevated_Cable_Rows",
+     "version": "Sitting raised (longer stretch)"
+    },
+    {
+     "id": "x:Seated_One-arm_Cable_Pulley_Rows",
+     "version": "One arm"
+    }
+   ],
+   "add": [
+    {
+     "name": "Seated Cable Row - Wide Grip",
+     "version": "Wide grip",
+     "equipment": "Cable",
+     "primary": [
+      "upper_back"
+     ],
+     "secondary": [
+      "biceps",
+      "back_deltoids",
+      "trapezius"
+     ],
+     "picture_from": "d:seated-cable-rows",
+     "steps": [
+      "Fix a long straight bar or lat bar to the low cable.",
+      "Sit with your feet on the foot plate, knees slightly bent, and hold the bar with palms down, wider than your shoulders.",
+      "Sit tall with a straight back and pull the bar to your upper stomach, elbows out to the sides.",
+      "Squeeze your shoulder blades together for a moment.",
+      "Let the bar go forward slowly until your arms are straight."
+     ],
+     "tips": [
+      "Do not rock your upper body back and forth to move the weight."
+     ],
+     "why": "Common seated row grip, works the upper back more than the close grip. Source: https://www.strengthlog.com/cable-wide-grip-seated-row/"
+    }
+   ],
+   "related": [
+    "machine-row",
+    "chest-supported-row",
+    "one-arm-row",
+    "barbell-row"
+   ]
+  },
+  {
+   "key": "machine-row",
+   "name": "Machine row",
+   "movement": "Sitting at a row machine with the chest on a pad, pull the handles towards you.",
+   "members": [
+    {
+     "id": "x:Leverage_Iso_Row",
+     "version": "Plate-loaded, each arm on its own"
+    }
+   ],
+   "add": [
+    {
+     "name": "Seated Row Machine",
+     "version": "Selectorised machine",
+     "equipment": "Machine",
+     "primary": [
+      "upper_back"
+     ],
+     "secondary": [
+      "biceps",
+      "back_deltoids"
+     ],
+     "picture_from": "x:Leverage_Iso_Row",
+     "steps": [
+      "Set the seat so the handles are at chest height and the chest pad touches your chest when your arms are straight.",
+      "Hold the handles (palms in or palms down) and sit tall.",
+      "Pull the handles towards you, squeezing your shoulder blades together.",
+      "Pause, then let the handles go forward slowly until your arms are straight."
+     ],
+     "tips": [
+      "Keep your chest on the pad the whole time."
+     ],
+     "why": "Pin-loaded seated row machines are in almost every commercial gym. Source: https://www.strengthlog.com/seated-machine-row/"
+    }
+   ],
+   "related": [
+    "seated-cable-row",
+    "chest-supported-row",
+    "t-bar-row"
+   ]
+  },
+  {
+   "key": "barbell-row",
+   "name": "Bent-over row",
+   "movement": "Bent forward with a flat back, row a barbell or two dumbbells to the stomach.",
+   "members": [
+    {
+     "id": "x:Bent_Over_Barbell_Row",
+     "version": "Barbell, overhand"
+    },
+    {
+     "id": "d:reverse-grips-bent-over-barbell-rows",
+     "version": "Barbell, underhand"
+    },
+    {
+     "id": "x:Straight_Bar_Bench_Mid_Rows",
+     "version": "Barbell, standing on a bench"
+    },
+    {
+     "id": "x:Smith_Machine_Bent_Over_Row",
+     "version": "Smith machine"
+    },
+    {
+     "id": "x:Bent_Over_Two-Dumbbell_Row",
+     "version": "Two dumbbells"
+    },
+    {
+     "id": "x:Bent_Over_Two-Dumbbell_Row_With_Palms_In",
+     "version": "Two dumbbells, palms in"
+    },
+    {
+     "id": "x:Two-Arm_Kettlebell_Row",
+     "version": "Two kettlebells"
+    },
+    {
+     "id": "x:Alternating_Kettlebell_Row",
+     "version": "Kettlebells, one arm at a time"
+    }
+   ],
+   "add": [
+    {
+     "name": "Pendlay Row",
+     "version": "Barbell, from the floor each rep",
+     "equipment": "Barbell",
+     "primary": [
+      "upper_back"
+     ],
+     "secondary": [
+      "biceps",
+      "back_deltoids",
+      "lower_back"
+     ],
+     "picture_from": "x:Bent_Over_Barbell_Row",
+     "steps": [
+      "Stand with your feet under the bar, about hip width apart.",
+      "Bend forward until your back is almost level with the floor, knees slightly bent, and hold the bar overhand a bit wider than your shoulders.",
+      "Keep your back flat and pull the bar fast up to your lower chest.",
+      "Put the bar back down on the floor and let it stop completely before the next rep."
+     ],
+     "tips": [
+      "Your upper body should stay still; only the arms and the bar move."
+     ],
+     "why": "Well-known barbell row in strength programs. Source: https://www.strengthlog.com/pendlay-row/"
+    }
+   ],
+   "related": [
+    "t-bar-row",
+    "one-arm-row",
+    "chest-supported-row",
+    "seated-cable-row"
+   ]
+  },
+  {
+   "key": "one-arm-row",
+   "name": "One-arm row",
+   "movement": "Bent forward with one hand supported, row one weight up to the hip.",
+   "members": [
+    {
+     "id": "x:One-Arm_Dumbbell_Row",
+     "version": "Dumbbell"
+    },
+    {
+     "id": "x:One-Arm_Kettlebell_Row",
+     "version": "Kettlebell"
+    },
+    {
+     "id": "x:One-Arm_Long_Bar_Row",
+     "version": "Landmine, standing beside the bar (Meadows row)"
+    },
+    {
+     "id": "x:Bent_Over_One-Arm_Long_Bar_Row",
+     "version": "Landmine, standing over the bar"
+    },
+    {
+     "id": "x:Shotgun_Row",
+     "version": "Cable, standing"
+    }
+   ],
+   "add": [
+    {
+     "name": "One-Arm Row - Smith Machine",
+     "version": "Smith machine",
+     "equipment": "Machine",
+     "primary": [
+      "upper_back"
+     ],
+     "secondary": [
+      "biceps",
+      "back_deltoids"
+     ],
+     "picture_from": "x:One-Arm_Long_Bar_Row",
+     "steps": [
+      "Set the Smith bar at about knee height and stand beside it.",
+      "Bend your knees slightly and lean forward with a flat back; rest your free hand on your knee.",
+      "Hold the middle of the bar with one hand and unhook it.",
+      "Pull the bar up towards your hip, elbow close to your body, and pause.",
+      "Lower it under control, do all reps, then switch sides."
+     ],
+     "tips": [],
+     "why": "One-arm row in the Smith machine, listed by StrengthLog. Source: https://www.strengthlog.com/smith-machine-one-handed-row/"
+    }
+   ],
+   "related": [
+    "barbell-row",
+    "seated-cable-row",
+    "chest-supported-row"
+   ]
+  },
+  {
+   "key": "chest-supported-row",
+   "name": "Chest-supported row",
+   "movement": "Lying face down on a bench, row the weight up without help from the lower back.",
+   "members": [
+    {
+     "id": "x:Dumbbell_Incline_Row",
+     "version": "Dumbbells, palms in"
+    },
+    {
+     "id": "x:Incline_Bench_Pull",
+     "version": "Dumbbells, elbows out"
+    },
+    {
+     "id": "x:Lying_Cambered_Barbell_Row",
+     "version": "Cambered barbell"
+    }
+   ],
+   "add": [
+    {
+     "name": "Seal Row",
+     "version": "Barbell, flat bench",
+     "equipment": "Barbell",
+     "primary": [
+      "upper_back"
+     ],
+     "secondary": [
+      "biceps",
+      "back_deltoids",
+      "trapezius"
+     ],
+     "picture_from": "x:Lying_Cambered_Barbell_Row",
+     "steps": [
+      "Put a flat bench on blocks or plates so a barbell fits under it with straight arms.",
+      "Lie face down on the bench with your chin just past the end.",
+      "Hold the bar overhand, a bit wider than your shoulders.",
+      "Pull the bar up as high as you can, ideally until it touches the bench.",
+      "Lower the bar under control until your arms are straight."
+     ],
+     "tips": [],
+     "why": "Chest-supported barbell row done with a normal barbell. Source: https://www.strengthlog.com/seal-row/"
+    }
+   ],
+   "related": [
+    "t-bar-row",
+    "machine-row",
+    "barbell-row"
+   ]
+  },
+  {
+   "key": "t-bar-row",
+   "name": "T-bar row",
+   "movement": "Row one end of a loaded bar (or a T-bar machine) up to the chest.",
+   "members": [
+    {
+     "id": "d:t-bar-rows",
+     "version": "T-bar machine, standing"
+    },
+    {
+     "id": "x:Lying_T-Bar_Row",
+     "version": "T-bar machine, chest supported"
+    },
+    {
+     "id": "x:T-Bar_Row_with_Handle",
+     "version": "Landmine with V-handle"
+    },
+    {
+     "id": "x:Bent_Over_Two-Arm_Long_Bar_Row",
+     "version": "Landmine, hands on the bar"
+    }
+   ],
+   "add": [],
+   "related": [
+    "barbell-row",
+    "chest-supported-row",
+    "machine-row"
+   ]
+  },
+  {
+   "key": "inverted-row",
+   "name": "Inverted row",
+   "movement": "Hang under a bar or straps with straight body and pull your chest up to it.",
+   "members": [
+    {
+     "id": "d:body-row",
+     "version": "Bar"
+    },
+    {
+     "id": "x:Inverted_Row_with_Straps",
+     "version": "Rings or straps"
+    },
+    {
+     "id": "x:Suspended_Row",
+     "version": "Suspension straps, leaning back"
+    },
+    {
+     "id": "x:Bodyweight_Mid_Row",
+     "version": "Pull-up bar, legs hooked over the frame"
+    }
+   ],
+   "add": [
+    {
+     "name": "Inverted Row - Underhand",
+     "version": "Bar, underhand",
+     "equipment": "Bodyweight",
+     "primary": [
+      "upper_back"
+     ],
+     "secondary": [
+      "biceps"
+     ],
+     "picture_from": "d:body-row",
+     "steps": [
+      "Set a bar in a rack or Smith machine at about hip height.",
+      "Lie under it and hold the bar with palms facing you, shoulder width apart.",
+      "Keep your body straight from heels to head and pull your chest up to the bar.",
+      "Lower yourself under control until your arms are straight."
+     ],
+     "tips": [
+      "Bend your knees to make it easier, or move your feet forward to make it harder."
+     ],
+     "why": "Common inverted row grip. Source: https://www.strengthlog.com/inverted-row-with-underhand-grip/"
+    }
+   ],
+   "related": [
+    "barbell-row",
+    "pull-up",
+    "seated-cable-row"
+   ]
+  },
+  {
+   "key": "renegade-row",
+   "name": "Renegade row",
+   "movement": "In a push-up position on two weights, row one weight up at a time.",
+   "members": [
+    {
+     "id": "x:Alternating_Renegade_Row",
+     "version": "Kettlebells"
+    }
+   ],
+   "add": [
+    {
+     "name": "Renegade Row - Dumbbell",
+     "version": "Dumbbells",
+     "equipment": "Dumbbell",
+     "primary": [
+      "upper_back"
+     ],
+     "secondary": [
+      "abs",
+      "biceps",
+      "obliques",
+      "triceps"
+     ],
+     "picture_from": "x:Alternating_Renegade_Row",
+     "steps": [
+      "Get into a push-up position with your hands on two dumbbells, feet a bit wider than hip width.",
+      "Keep your body straight and your hips still.",
+      "Row one dumbbell up to your side, elbow close to your body.",
+      "Put it down under control and row with the other arm."
+     ],
+     "tips": [
+      "Use hexagonal dumbbells so they do not roll."
+     ],
+     "why": "Usual gym version of the renegade row. Source: https://www.strengthlog.com/renegade-row/"
+    }
+   ],
+   "related": [
+    "one-arm-row",
+    "inverted-row"
+   ]
+  },
+  {
+   "key": "rear-delt-row",
+   "name": "Rear delt row",
+   "movement": "Row with the elbows wide, out to the sides, to work the rear shoulders and upper back.",
+   "members": [
+    {
+     "id": "d:rear-deltoid-row-dumbbell",
+     "version": "Dumbbell, one arm on a bench"
+    },
+    {
+     "id": "d:rear-deltoid-row-barbell",
+     "version": "Barbell, wide grip"
+    },
+    {
+     "id": "d:smith-machine-rear-deltoid-row",
+     "version": "Smith machine"
+    },
+    {
+     "id": "x:Cable_Rope_Rear-Delt_Rows",
+     "version": "Cable rope, seated"
+    }
+   ],
+   "add": [],
+   "related": [
+    "chest-supported-row",
+    "barbell-row",
+    "seated-cable-row"
+   ]
+  },
+  {
+   "key": "deadlift",
+   "name": "Deadlift",
+   "movement": "Lift a weight from the floor to standing by straightening the hips and knees, back flat.",
+   "members": [
+    {
+     "id": "d:barbell-dead-lifts",
+     "version": "Barbell (conventional)"
+    },
+    {
+     "id": "x:Sumo_Deadlift",
+     "version": "Sumo (wide stance)"
+    },
+    {
+     "id": "x:Trap_Bar_Deadlift",
+     "version": "Trap bar"
+    },
+    {
+     "id": "d:dumbbell-dead-lifts",
+     "version": "Dumbbells"
+    },
+    {
+     "id": "d:smith-machine-dead-lifts",
+     "version": "Smith machine"
+    },
+    {
+     "id": "x:Leverage_Deadlift",
+     "version": "Machine"
+    },
+    {
+     "id": "x:Snatch_Deadlift",
+     "version": "Snatch grip (wide)"
+    },
+    {
+     "id": "x:Deficit_Deadlift",
+     "version": "Deficit (standing on a plate)"
+    },
+    {
+     "id": "x:Rack_Pulls",
+     "version": "Rack pull (from knee height)"
+    },
+    {
+     "id": "x:Rack_Pull_with_Bands",
+     "version": "Rack pull with bands"
+    },
+    {
+     "id": "x:Axle_Deadlift",
+     "version": "Axle (thick bar)"
+    },
+    {
+     "id": "x:Deadlift_with_Bands",
+     "version": "Bands"
+    },
+    {
+     "id": "x:Deadlift_with_Chains",
+     "version": "Chains"
+    },
+    {
+     "id": "x:Reverse_Band_Deadlift",
+     "version": "Reverse bands"
+    }
+   ],
+   "add": [
+    {
+     "name": "Deadlift - Paused",
+     "version": "Paused below the knee",
+     "equipment": "Barbell",
+     "primary": [
+      "lower_back"
+     ],
+     "secondary": [
+      "gluteal",
+      "hamstring",
+      "quadriceps",
+      "trapezius",
+      "forearm"
+     ],
+     "picture_from": "d:barbell-dead-lifts",
+     "steps": [
+      "Set up as for a normal deadlift: feet under the bar, hands just outside the legs, back flat.",
+      "Lift the bar off the floor slowly.",
+      "Stop just below your knees and hold the bar still for 1-2 seconds with a flat back.",
+      "Finish the lift by pushing your hips forward until you stand tall.",
+      "Lower the bar to the floor under control."
+     ],
+     "tips": [
+      "Use about 20 % less weight than for a normal deadlift."
+     ],
+     "why": "Common deadlift accessory in strength programs. Source: https://www.strengthlog.com/pause-deadlift/"
+    },
+    {
+     "name": "Trap Bar Deadlift - High Handles",
+     "version": "Trap bar, high handles",
+     "equipment": "Other",
+     "primary": [
+      "quadriceps"
+     ],
+     "secondary": [
+      "gluteal",
+      "hamstring",
+      "lower_back",
+      "trapezius",
+      "forearm"
+     ],
+     "picture_from": "x:Trap_Bar_Deadlift",
+     "steps": [
+      "Load a trap (hex) bar and stand in the middle, feet hip width apart.",
+      "Bend your hips and knees and take the raised handles, arms straight, back flat.",
+      "Push the floor away and stand up tall.",
+      "Lower the bar to the floor under control."
+     ],
+     "tips": [
+      "The high handles shorten the lift: good for beginners and people with stiff hips."
+     ],
+     "why": "Most trap bars have two handle heights; StrengthLog lists the high-handle version separately. Source: https://www.strengthlog.com/trap-bar-deadlift-with-high-handles/"
+    }
+   ],
+   "related": [
+    "good-morning",
+    "back-extension",
+    "shrug"
+   ]
+  },
+  {
+   "key": "good-morning",
+   "name": "Good morning",
+   "movement": "With a bar on the upper back, bend forward at the hips with a flat back and come back up.",
+   "members": [
+    {
+     "id": "d:barbell-good-mornings",
+     "version": "Barbell"
+    },
+    {
+     "id": "x:Stiff_Leg_Barbell_Good_Morning",
+     "version": "Barbell, straight legs"
+    },
+    {
+     "id": "x:Seated_Good_Mornings",
+     "version": "Seated"
+    },
+    {
+     "id": "d:smith-machine-good-mornings",
+     "version": "Smith machine"
+    },
+    {
+     "id": "x:Good_Morning_off_Pins",
+     "version": "From pins"
+    },
+    {
+     "id": "x:Hanging_Bar_Good_Morning",
+     "version": "Bar hanging in chains"
+    },
+    {
+     "id": "x:Band_Good_Morning",
+     "version": "Band"
+    }
+   ],
+   "add": [],
+   "related": [
+    "deadlift",
+    "back-extension"
+   ]
+  },
+  {
+   "key": "back-extension",
+   "name": "Back extension",
+   "movement": "Hips supported, bend forward at the hips and raise the upper body until it is in line with the legs.",
+   "members": [
+    {
+     "id": "d:hyperextensions",
+     "version": "45-degree back extension bench"
+    },
+    {
+     "id": "x:Hyperextensions_With_No_Hyperextension_Bench",
+     "version": "Flat bench, partner holds the legs"
+    },
+    {
+     "id": "d:back-extension-stability-ball",
+     "version": "Exercise ball"
+    },
+    {
+     "id": "x:Weighted_Ball_Hyperextension",
+     "version": "Exercise ball, with weight"
+    },
+    {
+     "id": "d:supermans",
+     "version": "On the floor (superman)"
+    }
+   ],
+   "add": [
+    {
+     "name": "Back Extension - Weighted",
+     "version": "Holding a weight plate",
+     "equipment": "Other",
+     "primary": [
+      "lower_back"
+     ],
+     "secondary": [
+      "gluteal",
+      "hamstring"
+     ],
+     "picture_from": "d:hyperextensions",
+     "steps": [
+      "Set up on the back extension bench (45-degree or flat) with your heels under the foot pads.",
+      "Hold a weight plate (or dumbbell) flat against your chest with both arms.",
+      "Bend forward at the hips with a flat back.",
+      "Raise your upper body until it is in line with your legs, then lower slowly."
+     ],
+     "tips": [
+      "Start with a 5-10 kg plate."
+     ],
+     "why": "Standard way to load the back extension. Source: https://www.strengthlog.com/back-extension/"
+    },
+    {
+     "name": "Back Extension - Machine",
+     "version": "Seated machine",
+     "equipment": "Machine",
+     "primary": [
+      "lower_back"
+     ],
+     "secondary": [
+      "gluteal",
+      "hamstring"
+     ],
+     "picture_from": null,
+     "steps": [
+      "Sit in the machine with the back pad across your upper back and fasten the belt or thigh pad.",
+      "Cross your arms over your chest or hold the handles.",
+      "Push back against the pad until your upper body is upright or slightly behind upright.",
+      "Return slowly to the start without letting the weight stack touch down."
+     ],
+     "tips": [
+      "Move slowly; do not throw the weight back."
+     ],
+     "why": "Seated (selectorised) lower-back extension machines are common in commercial gyms. Sources: https://exercise.com/exercises/machine-back-extension , https://au.physitrack.com/home-exercise-video/seated-back-extension-machine"
+    }
+   ],
+   "related": [
+    "good-morning",
+    "deadlift"
+   ]
+  },
+  {
+   "key": "shrug",
+   "name": "Shrug",
+   "movement": "Holding a weight with straight arms, lift the shoulders up towards the ears and lower them.",
+   "members": [
+    {
+     "id": "d:barbell-shrugs",
+     "version": "Barbell"
+    },
+    {
+     "id": "d:shoulder-shrugs",
+     "version": "Dumbbells"
+    },
+    {
+     "id": "d:cable-shoulder-shrugs",
+     "version": "Cable"
+    },
+    {
+     "id": "d:smith-machine-shoulder-shrugs",
+     "version": "Smith machine"
+    },
+    {
+     "id": "x:Leverage_Shrug",
+     "version": "Shrug machine"
+    },
+    {
+     "id": "x:Calf-Machine_Shoulder_Shrug",
+     "version": "Standing calf machine"
+    },
+    {
+     "id": "x:Barbell_Shrug_Behind_The_Back",
+     "version": "Barbell behind the back"
+    },
+    {
+     "id": "x:Smith_Machine_Behind_the_Back_Shrug",
+     "version": "Smith machine, behind the back"
+    },
+    {
+     "id": "x:Clean_Shrug",
+     "version": "Clean grip, explosive"
+    },
+    {
+     "id": "x:Snatch_Shrug",
+     "version": "Snatch grip, explosive"
+    }
+   ],
+   "add": [
+    {
+     "name": "Trap Bar Shrug",
+     "version": "Trap bar",
+     "equipment": "Other",
+     "primary": [
+      "trapezius"
+     ],
+     "secondary": [
+      "forearm"
+     ],
+     "picture_from": "d:barbell-shrugs",
+     "steps": [
+      "Stand in the middle of a loaded trap (hex) bar and lift it as in a deadlift.",
+      "Stand tall with straight arms and the handles at your sides.",
+      "Lift your shoulders straight up towards your ears and hold for a second.",
+      "Lower your shoulders slowly all the way down."
+     ],
+     "tips": [
+      "Do not roll the shoulders; straight up and down is enough."
+     ],
+     "why": "Trap (hex) bar shrug with the handles at your sides, a common shrug variation. Sources: https://fitbod.me/exercises/trap-bar-shrugs , https://exercise.com/exercises/trap-bar-shrug"
+    }
+   ],
+   "related": [
+    "deadlift",
+    "rear-delt-row"
+   ]
+  },
+  {
+   "key": "neck-flexion",
+   "name": "Neck flexion",
+   "movement": "Bend the head forward (chin to chest) against resistance.",
+   "members": [
+    {
+     "id": "x:Lying_Face_Up_Plate_Neck_Resistance",
+     "version": "Plate, lying face up"
+    },
+    {
+     "id": "d:static-neck-flexion-extension",
+     "version": "Isometric, hands (front and back)"
+    }
+   ],
+   "add": [],
+   "related": [
+    "neck-extension",
+    "neck-side-flexion"
+   ]
+  },
+  {
+   "key": "neck-extension",
+   "name": "Neck extension",
+   "movement": "Lift the head backwards against resistance.",
+   "members": [
+    {
+     "id": "x:Lying_Face_Down_Plate_Neck_Resistance",
+     "version": "Plate, lying face down"
+    },
+    {
+     "id": "x:Seated_Head_Harness_Neck_Resistance",
+     "version": "Head harness, seated"
+    }
+   ],
+   "add": [],
+   "related": [
+    "neck-flexion",
+    "neck-side-flexion"
+   ]
+  },
+  {
+   "key": "neck-side-flexion",
+   "name": "Neck side bend",
+   "movement": "Tilt the head to the side against resistance.",
+   "members": [
+    {
+     "id": "d:static-neck-side-flexion",
+     "version": "Isometric, hand"
+    }
+   ],
+   "add": [],
+   "related": [
+    "neck-flexion",
+    "neck-extension"
+   ]
+  },
+  {
+   "key": "atlas-stone",
+   "name": "Atlas stone lift",
+   "movement": "Lift a heavy round stone from the floor and load it onto a platform or over the shoulder.",
+   "members": [
+    {
+     "id": "x:Atlas_Stones",
+     "version": "Stone"
+    },
+    {
+     "id": "x:Atlas_Stone_Trainer",
+     "version": "Stone trainer (loaded bar)"
+    }
+   ],
+   "add": [],
+   "related": [
+    "deadlift"
+   ]
+  }
+ ],
+ "duplicates": [
+  {
+   "keep": "d:underhand-pull-downs",
+   "drop": "d:underhand-pull-down",
+   "why": "Word-for-word the same steps and name (one is singular); d:underhand-pull-downs is the twin target of the hidden x:Underhand_Cable_Pulldowns."
+  },
+  {
+   "keep": "d:shoulder-shrugs",
+   "drop": "x:Dumbbell_Shrug",
+   "why": "Both are the standing dumbbell shrug; keep the original Everkinetic drawing."
+  },
+  {
+   "keep": "d:static-neck-flexion-extension",
+   "drop": "x:Isometric_Neck_Exercise_-_Front_And_Back",
+   "why": "Both: hands on the head, push forward/back without moving (isometric neck front and back)."
+  },
+  {
+   "keep": "d:static-neck-side-flexion",
+   "drop": "x:Isometric_Neck_Exercise_-_Sides",
+   "why": "Both: hand on the side of the head, push sideways without moving."
+  },
+  {
+   "keep": "d:barbell-good-mornings",
+   "drop": "x:Good_Morning",
+   "why": "Same barbell good morning (x:Good_Morning sits in the legs group with main muscle hamstring)."
+  },
+  {
+   "keep": "x:Side_To_Side_Chins",
+   "drop": "d:wide-grip-chin-up",
+   "why": "d:wide-grip-chin-up's steps are a side-to-side pull-up (\"pull yourself up and to one side of the bar ... then the other side\"), not a plain wide chin-up; the x: name says what it is. Both have drawings."
+  }
+ ]
+}

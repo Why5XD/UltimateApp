@@ -149,8 +149,12 @@ export async function barcodeTool(digits) {
 const LABEL_KEYS = [['kcal', 'kcal'], ['protein', 'protein'], ['carbs', 'carbs'], ['sugar', 'sugar'], ['fat', 'fat'], ['satFat', 'sat_fat'], ['fibre', 'fibre'], ['salt', 'salt']];
 export function labelNutrients(p) {
   const n = {};
-  for (const [k, from] of LABEL_KEYS) { const v = p && p[from]; if (v != null && v !== '' && num(v) >= 0) n[k] = Math.round(num(v) * 100) / 100; }
+  // a value that is not a number ("-", "n/a") is missing, not 0 (a missing nutrient can still be borrowed from a similar food)
+  for (const [k, from] of LABEL_KEYS) { const v = p && p[from]; if (v != null && (typeof v === 'number' || /^\s*[<≈~]?\s*[\d۰-۹]/.test(String(v))) && num(v) >= 0) n[k] = Math.round(num(v) * 100) / 100; }
   if (!(n.kcal >= 0 && n.kcal <= 900) || ['protein', 'carbs', 'fat'].some(k => !(n[k] >= 0 && n[k] <= 100)) || n.protein + n.carbs + n.fat > 100.5) return null;
+  // kcal must fit protein, carbs and fat (kJ copied as kcal, "1.590" read as 1.59): same check idea as the scanner's form
+  const calc = 4 * n.protein + 4 * n.carbs + 9 * n.fat + 2 * (n.fibre || 0) + 7 * (num(p.alcohol) || 0);
+  if (Math.abs(n.kcal - calc) > Math.max(30, 0.25 * Math.max(n.kcal, calc))) return null;
   if (n.sugar != null) n.sugar = Math.min(n.sugar, n.carbs); if (n.satFat != null) n.satFat = Math.min(n.satFat, n.fat);
   return n;
 }
@@ -192,11 +196,13 @@ async function fileToJpeg(file) {
 }
 
 /* ---------- entry point ---------- */
+let stopPhotoCam = () => {};
 export function photoFood({ date = today(), meal = 'Lunch' } = {}) {
   if (!hasAiKey()) return aiKeySheet(() => photoFood({ date, meal }));
   sheet(t('Photo of your food'), (b, close) => {
-    let stream = null;
-    const stop = () => { if (stream) stream.getTracks().forEach(x => x.stop()); stream = null; };
+    let stream = null, closed = false;
+    const stop = () => { closed = true; if (stream) stream.getTracks().forEach(x => x.stop()); stream = null; };
+    stopPhotoCam = stop;
     const video = h('video', { muted: true, autoplay: true, playsInline: true }); video.setAttribute('playsinline', '');
     const box = h('div', { class: 'scanbox photo' }, video);
     const note = h('input', { type: 'text', maxLength: 120, placeholder: t('Anything I should know? (optional, e.g. "fried in butter")'), 'aria-label': t('Note for the AI') });
@@ -212,12 +218,13 @@ export function photoFood({ date = today(), meal = 'Lunch' } = {}) {
       h('p', { class: 'muted small' }, t('The photo is sent to Claude (Anthropic) to be analysed, paid from your own API credit. Nothing is kept after you finish.')));
     (async () => {
       try {
-        stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } } });
-        video.srcObject = stream; await video.play().catch(() => {});
+        const s = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } } });
+        if (closed) return s.getTracks().forEach(x => x.stop()); // the sheet closed (or a gallery photo was picked) while the camera started
+        stream = s; video.srcObject = stream; await video.play().catch(() => {});
         msg.textContent = t('Hold the phone above the plate so the whole meal is in the picture. Packages and nutrition labels work too.'); snap.disabled = false;
       } catch { box.classList.add('off'); msg.textContent = t('The camera could not start. Choose a photo from the gallery instead.'); }
     })();
-  }, { full: true, onClose: () => { /* camera stopped in go(); also when closed without a photo */ document.querySelectorAll('.scanbox.photo video').forEach(v => v.srcObject && v.srcObject.getTracks().forEach(x => x.stop())); } });
+  }, { full: true, onClose: () => { /* camera stopped in go(); also when closed without a photo */ stopPhotoCam(); document.querySelectorAll('.scanbox.photo video').forEach(v => v.srcObject && v.srcObject.getTracks().forEach(x => x.stop())); } });
 }
 
 /* ---------- the conversation ---------- */
@@ -240,7 +247,7 @@ function analyse({ img, date, meal, note }) {
       if (photos++) return res('Only one extra photo is allowed. Continue with what you have.');
       let stream = null, done = false;
       const stopCam = () => { if (stream) stream.getTracks().forEach(x => x.stop()); stream = null; };
-      cams.push(stopCam);
+      cams.push(() => { done = true; stopCam(); }); // sheet closed: a camera that is still starting is stopped when it arrives
       const video = h('video', { muted: true, autoplay: true, playsInline: true }); video.setAttribute('playsinline', '');
       const box = h('div', { class: 'scanbox photo' }, video);
       const finish = (out, mine) => { if (done) return; done = true; stopCam(); card.querySelectorAll('button, input').forEach(x => (x.disabled = true)); box.remove();
@@ -285,10 +292,10 @@ function analyse({ img, date, meal, note }) {
           // "2 slices" of a food weighed in grams: use its typical portion instead of asking the model again
           const amount = pp ? num(it.portions) || 1 : num(it.grams) || (num(it.portions) > 0 && f.portion && f.portion.g ? num(it.portions) * f.portion.g : NaN);
           if (!pp && !(amount >= 1 && amount <= 3000)) return res({ error: `grams for ${it.food_key} must be 1-3000.` });
-          rows.push({ f, pp, amount: pp ? Math.min(20, Math.max(0.25, amount)) : Math.round(amount) });
+          rows.push({ f, pp, amount: pp ? Math.min(20, Math.max(0.1, amount)) : Math.round(amount) });
         } else if (it.label && typeof it.label === 'object') {
           const L = it.label, n = labelNutrients(L.per_100g), g = num(it.grams) || (num(it.portions) > 0 && num(L.serving_g) > 0 ? num(it.portions) * num(L.serving_g) : NaN);
-          if (!n) return res({ error: 'label.per_100g needs kcal 0-900 and protein, carbs, fat 0-100 g that add up to at most 100 g (per 100 g, kcal not kJ).' });
+          if (!n) return res({ error: 'label.per_100g needs kcal 0-900 and protein, carbs, fat 0-100 g that add up to at most 100 g, and the kcal must fit 4 × protein + 4 × carbs + 9 × fat (per 100 g; use the kcal number, not kJ; leave out values the label does not print).' });
           if (!(g >= 1 && g <= 3000)) return res({ error: 'A label item needs grams 1-3000 (how much the user had).' });
           const name = String(L.name || '').trim().slice(0, 60);
           if (!name) return res({ error: 'A label item needs the product name.' });
@@ -318,7 +325,7 @@ function analyse({ img, date, meal, note }) {
         const kc = h('b', { class: 'num kc' });
         const upd = () => { // the same limits as the normal amount sheet; an empty or wrong box blocks "Add" (no silent old value)
           const v = r.pp ? num(inp.value) : numK(inp.value);
-          r.bad = r.pp ? !(v >= 0.25 && v <= 20) : !(v >= 1 && v <= 5000);
+          r.bad = r.pp ? !(v >= 0.1 && v <= 20) : !(v >= 1 && v <= 5000);
           if (!r.bad) r.amount = r.pp ? v : Math.round(v);
           inp.classList.toggle('bad', r.bad); inp.setAttribute('aria-invalid', r.bad ? 'true' : 'false');
           kc.textContent = r.bad ? '–' : t('{kcal} kcal', { kcal: fmt((per(r).kcal || 0) * mult(r)) }); sum(); };
@@ -340,14 +347,14 @@ function analyse({ img, date, meal, note }) {
       const accept = async () => {
         if (acted) return;
         const wrong = rows.find(r => !r.gone && r.bad);
-        if (wrong) return toast(wrong.pp ? t('Enter between ¼ and 20 portions.') : t('Enter an amount between 1 and 5000 g.'), 'warn');
+        if (wrong) return toast(wrong.pp ? t('Enter between 0.1 and 20 portions.') : t('Enter an amount between 1 and 5000 g.'), 'warn');
         const keep = rows.filter(r => !r.gone && r.amount > 0); if (!keep.length) return toast(t('Nothing left to add.'), 'warn');
         acted = true; ended = true;
         const ids = [], dishName = dishIn.value.trim() || t('Meal from a photo'), dish = keep.length > 1 ? { dish: Date.now(), dishName } : {};
         for (const r of keep) if (r.lab) r.f = await saveLabelFood(r.lab); // label products become own foods first, then logged like any food
         for (const r of keep) {
           const e = r.f
-            ? { date, meal, foodKey: r.f.key, name: foodName(r.f), grams: r.pp ? Math.round(r.amount * 100) : r.amount, n: r.f.n, ...(r.pp ? { unit: 'portion' } : {}), ai: true, ...dish }
+            ? { date, meal, foodKey: r.f.key, name: foodName(r.f), grams: r.pp ? Math.round(r.amount * 1000) / 10 : r.amount, n: r.f.n, ...(r.pp ? { unit: 'portion' } : {}), ai: true, ...dish }
             : { date, meal, foodKey: 'q:quick', name: r.est.name, grams: 100, unit: 'quick', n: Object.fromEntries(Object.entries(r.est.n).map(([k, v]) => [k, MAIN.includes(k) ? Math.round(v * r.amount / 100 * 10) / 10 : Math.round(v * r.amount / 100 * 1000) / 1000])), ai: true, ...dish }; // small vitamin amounts (mg, µg) keep 3 decimals
           ids.push(await db.put('foodLog', e));
         }

@@ -32,11 +32,15 @@ export function t(s, vars) {
   // browser glues the next Persian number to the Latin unit and "مجموع ۶۲۰ kg · ۱ فعالیت" reads like 1620 kg (0.18.1)
   // 0.20.2: a name/path already kept whole with iso() (FSI … PDI) is left alone ("backup-2026-12-06.json" was cut up), and a
   // signed() number followed by its unit ("⁦+۱۱٫۴⁩ kg") is wrapped again WITH the unit (it showed "kg +۱۱٫۴")
-  if (code === 'fa') out = out.replace(/\u2068[^\u2068\u2069]*\u2069|[+−-]?\u2066?[+−-]?[۰-۹0-9][۰-۹0-9٫٬,.]*\u2069?(?:\s?(?:kg|kcal|g|mg|µg|ml|cm|mm|L|bpm|%|٪))?/g, m => {
+  // 0.23.0: an amount already wrapped WITH its unit ("⁦۱۰۰ g⁩" inside "{amount} · last time") is matched with its closing PDI,
+  // so it keeps one (Recent rows showed "⁦۱۰۰ g⁩⁩")
+  if (code === 'fa') out = out.replace(/\u2068[^\u2068\u2069]*\u2069|[+−-]?\u2066?[+−-]?[۰-۹0-9][۰-۹0-9٫٬,.]*\u2069?(?:\s?(?:kg|kcal|g|mg|µg|ml|cm|mm|L|bpm|%|٪)\u2069?)?/g, m => {
     if (m.startsWith('\u2068')) return m;
+    let tail = '';
+    if (!m.includes('\u2066') && m.endsWith('\u2069')) { tail = '\u2069'; m = m.slice(0, -1); } // not ours: put it back
     const unit = /\s?(kg|kcal|g|mg|µg|ml|cm|mm|L|bpm|%|٪)$/.test(m);
-    if (m.startsWith('\u2066')) return unit ? '\u2066' + m.replace(/[\u2066\u2069]/g, '').replace(/ /g, '\u00a0') + '\u2069' : m;
-    return /^[+−-]/.test(m) || unit ? '\u2066' + m.replace(/ /g, '\u00a0') + '\u2069' : m; // no line break inside "۱۲۴ kg"
+    if (m.startsWith('\u2066')) return (unit ? '\u2066' + m.replace(/[\u2066\u2069]/g, '').replace(/ /g, '\u00a0') + '\u2069' : m) + tail;
+    return (/^[+−-]/.test(m) || unit ? '\u2066' + m.replace(/ /g, '\u00a0') + '\u2069' : m) + tail; // no line break inside "۱۲۴ kg"
   });
   return out;
 }

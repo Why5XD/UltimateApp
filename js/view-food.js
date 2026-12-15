@@ -166,7 +166,11 @@ const TK_TITLE = {
 function takeawayGroups(fs) {
   const groups = new Map();
   for (const f of fs) { const k = f.brand ? f.brand + '|' + (f.section || '') : '|'; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(f); }
-  return [...groups].map(([k, list]) => { const [brand, sec] = k.split('|'); return [!brand ? t('Kebab, pizza, burgers & more (weighed by DTU)') : TK_TITLE[sec] ? TK_TITLE[sec](brand) : brand, list]; });
+  // 0.23.0: a heading that fits what the chain sells (a bakery's sweets are no shakes, Subway's sides are sauces)
+  const has = (list, re) => list.some(f => re.test(f.en));
+  const fit = (brand, sec, list) => (sec === 'sweet' && !has(list, /shake/i) ? (has(list, /soft ice|sundae|flurry|ice cream/i) ? t('{brand} · ice cream & desserts', { brand }) : t('{brand} · cakes & sweets', { brand }))
+    : sec === 'sides' && !has(list, /fries|nugget|rings|bites|wings|tenders|poppers/i) ? t('{brand} · sauces & extras', { brand }) : TK_TITLE[sec](brand));
+  return [...groups].map(([k, list]) => { const [brand, sec] = k.split('|'); return [!brand ? t('Kebab, pizza, burgers & more (weighed by DTU)') : TK_TITLE[sec] ? fit(brand, sec, list) : brand, list]; });
 }
 
 // Persian dishes and chain items (McDonald's, Burger King): the sources behind the numbers (owner wanted good sources, not guesses).
@@ -349,13 +353,14 @@ function amountSheet({ food, entry, meal, date, grams, after, redraw }) {
   const pp = !!(f.perPortion || (entry && entry.unit === 'portion'));
   sheet(entry ? t('Edit entry') : t('Amount'), (b, close) => {
     const start = entry ? entry.grams : grams || (f.portion ? f.portion.g : 100);
-    const g = numInput(pp ? String(Math.round(start / 100 * 100) / 100) : start); // plain number: fmt() is for showing only
+    const g = numInput(pp ? String(Math.round(start / 100 * 1000) / 1000) : start); // plain number: fmt() is for showing only (⅛ pizza = 0.125)
     const out = h('div', { class: 'preview five' });
     // 0.20.2: only the chip that matches the amount in the box is highlighted (all of them were "on")
     const chip = (v, label) => h('button', { class: 'chip', 'data-v': v, onclick: () => { g.value = v; upd(); } }, label);
     const upd = () => {
       const cur = pp ? num(g.value) : numK(g.value);
-      for (const c of b.querySelectorAll('.chip[data-v]')) c.classList.toggle('on', Number(c.dataset.v) === cur);
+      let lit = false; // only ONE chip is "on", even when two give the same amount ("1 piece (100 g)" and "100 g")
+      for (const c of b.querySelectorAll('.chip[data-v]')) { const on = !lit && Math.abs(Number(c.dataset.v) - cur) < 1e-9; c.classList.toggle('on', on); lit ||= on; }
       const k = Math.max(0, cur) / (pp ? 1 : 100);
       out.replaceChildren(...[['kcal', t('kcal'), ''], ['protein', t('Protein'), t('g')], ['carbs', t('Carbs'), t('g')], ['fat', t('Fat'), t('g')], ['fibre', t('Fibre'), t('g')]].map(([key, label, u]) => h('div', {}, h('b', {}, per[key] == null ? '–' : fmt(per[key] * k, key === 'kcal' ? 0 : 1) + u), h('span', {}, label))));
     };
@@ -365,8 +370,9 @@ function amountSheet({ food, entry, meal, date, grams, after, redraw }) {
       if (busy) return;
       const v = pp ? num(g.value) : numK(g.value); // grams: "1,200" / "1.200" = 1200 g, not 1.2
       const typo = !/^\s*\d+([.,' ]\d+)*\s*$/.test(normDigits(g.value)); // 0.20.2: "12abc" / "1e3" were taken as 12 / 1000 g
-      if (typo || (pp ? !(v >= 0.25 && v <= 20) : !(v >= 1 && v <= 5000))) return toast(pp ? t('Enter between ¼ and 20 portions.') : t('Enter an amount between 1 and 5000 g.'), 'warn');
-      const grams = pp ? Math.round(v * 100) : v;
+      // 0.23.0: down to 0.1 portion (one slice of a whole Domino's pizza is ⅛)
+      if (typo || (pp ? !(v >= 0.1 && v <= 20) : !(v >= 1 && v <= 5000))) return toast(pp ? t('Enter between 0.1 and 20 portions.') : t('Enter an amount between 1 and 5000 g.'), 'warn');
+      const grams = pp ? Math.round(v * 1000) / 10 : v; // ⅛ portion = 12.5 (grams = portions × 100)
       busy = true;
       if (entry) await db.put('foodLog', { ...entry, grams });
       else await db.put('foodLog', { date, meal, foodKey: f.key, name: foodName(f), grams, n: per, ...(pp ? { unit: 'portion' } : {}) });
@@ -377,9 +383,10 @@ function amountSheet({ food, entry, meal, date, grams, after, redraw }) {
         // 0.22.0: fibre / vitamins the label or database lacks are borrowed from a similar food: say so, and from which
         f.est && f.est.length && data.foodByKey.get(f.likeKey) ? h('div', { class: 'muted small' }, (f.est.includes('fibre') ? t('Fibre, vitamins & minerals estimated from a similar food: {food}.', { food: foodName(data.foodByKey.get(f.likeKey)) }) : t('Vitamins & minerals estimated from a similar food: {food}.', { food: foodName(data.foodByKey.get(f.likeKey)) }))) : null, (f.persian || f.chain || f.cuisine) && f.sources.length ? h('button', { class: 'link', onclick: () => sourcesSheet(f) }, t('Where these numbers come from ›')) : null,
         // shop products come from volunteers: if the label says something else, save a corrected copy (found first next time)
-        f.shop && !entry ? h('button', { class: 'link small', onclick: () => { close(); const back = row => { redraw && redraw(); if (row) amountSheet({ food: row, meal, date, after, redraw }); }; const mine = findByBarcode(f.barcode); if (mine) return editOwnFood(mine, back); /* already corrected once: change that copy */ foodForm({ start: { name: f.en, brand: f.brand, per100g: { ...(f.label || f.n) }, pack: f.pack, portion: f.portion }, barcode: f.barcode, note: t('Fix any number that differs from the label (per 100 g), then save. Next time this barcode is scanned, your version is used.') }, back); } }, t('Numbers wrong? Save my own copy ›')) : null)),
+        f.shop && !entry ? h('button', { class: 'link small', onclick: () => { close(); const back = row => { redraw && redraw(); if (row) amountSheet({ food: row, meal, date, after, redraw }); }; const mine = findByBarcode(f.barcode); if (mine) return editOwnFood(mine, back); /* already corrected once: change that copy */ foodForm({ start: { name: f.en, brand: f.brand, per100g: { ...(f.label || f.n) }, pack: f.pack, portion: f.portion, like: f.likeKey || (f.like ? 'f:' + f.like : '') }, barcode: f.barcode, note: t('Fix any number that differs from the label (per 100 g), then save. Next time this barcode is scanned, your version is used.') }, back); } }, t('Numbers wrong? Save my own copy ›')) : null)),
       field(pp ? t('Amount (portions)') : t('Amount (grams)'), g),
-      pp ? h('div', { class: 'chips' }, [[0.5, t('½ portion')], [1, portionText(f.portion) || t('1 portion')], [1.5, t('1½ portions')], [2, t('2 portions')], [3, t('3 portions')]].map(([v, l]) => chip(v, l))) :
+      pp ? h('div', { class: 'chips' }, (/pizza/i.test((f.portion && f.portion.en) || '') ? (/small/i.test(f.portion.en) ? [[0.167, t('1 slice (⅙)')], [0.333, t('2 slices (⅓)')]] : [[0.125, t('1 slice (⅛)')], [0.25, t('2 slices (¼)')]]).concat([[0.5, t('½ pizza')], [1, t('1 pizza')]]) // a whole pizza: small 6 slices, medium 8
+        : [[0.5, t('½ portion')], [1, portionText(f.portion) || t('1 portion')], [1.5, t('1½ portions')], [2, t('2 portions')], [3, t('3 portions')]]).map(([v, l]) => chip(v, l))) :
       h('div', { class: 'chips' }, f.portion && f.portion.g ? chip(f.portion.g, portionLabel(f)) : null,
         f.pack ? (f.recipe ? [[0.5, t('½ recipe')], [1, t('Whole recipe')]] : [[0.5, t('½ package')], [1, t('1 package')]]).map(([k, label]) => chip(Math.round(f.pack * k), t('{label} ({n} g)', { label, n: fmt(f.pack * k) }))) : null,
         [50, 100, 150, 200, 250, 500].map(v => chip(v, t('{n} g', { n: v })))),

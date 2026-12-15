@@ -115,6 +115,10 @@ export async function loadData() {
       s: (t.en + ' | ' + t.da + ' | ' + (t.kw || '')).toLowerCase() };
     data.foods.push(f); data.foodByKey.set(f.key, f); data.everyday.push(f);
   }
+  // 0.23.0: list order without the 500+ chain items (they come after the plain food anyway): they pushed every café drink and
+  // Persian dish 45 points down ("لاته" showed a Starbucks matcha latte before café latte)
+  let r = 0;
+  for (const f of data.everyday) f.rank = f.chain ? r : r++;
   data.muscleMap = mm; data.icons = icons;
 
   const list = [], seen = new Set(), byId = new Map();
@@ -348,7 +352,7 @@ export async function upgradeChainRows() {
 }
 // Amount as people say it: "1.5 portions" for per-portion foods (grams = portions × 100), else grams.
 // 0.23.0: portions as people say them: ⅛ (one slice of a whole pizza), ¼, ½, ¾, 1½...; else up to 2 decimals (0.25 showed "0.3")
-const FRACS = [[0.125, '⅛'], [0.25, '¼'], [1 / 3, '⅓'], [0.5, '½'], [2 / 3, '⅔'], [0.75, '¾']];
+const FRACS = [[0.125, '⅛'], [1 / 6, '⅙'], [0.25, '¼'], [1 / 3, '⅓'], [0.5, '½'], [2 / 3, '⅔'], [0.75, '¾']];
 export const portionNum = p => {
   const whole = Math.floor(p + 1e-6), rest = p - whole;
   if (rest < 0.005) return fmt(whole);
@@ -397,7 +401,7 @@ function chainWords(f) {
   f.nameW = [en, da, fa].map(ws => ws.join(' '));
   f.ci = { bw: [...bw] };
 }
-const isBrandOf = (bw, t) => !!t && bw.some(w => w === t || (t.length >= 3 && w.length >= 3 && (w.startsWith(t) || t.startsWith(w))));
+const isBrandOf = (bw, t) => !!t && !BRAND_STOP.has(t) && bw.some(w => w === t || (t.length >= 3 && w.length >= 3 && (w.startsWith(t) || t.startsWith(w))));
 let allBrandW = null; // every chain's words (searchFoods: "starbucks cappuccino" found nothing → search "cappuccino")
 const wordsOf = s => s.toLowerCase().replace(/\u200c/g, '').split(/[^\p{L}\p{N}%]+/u).filter(Boolean).map(stem);
 // 0.23.0: Latin letters without their accents, so "pagen" finds Pågen, "smor" finds smør, "creme" finds crème
@@ -416,12 +420,13 @@ export function searchFoods(q, limit = 60, everydayOnly = false, list = null) {
     if (!toks.every((t, i) => f.s.includes(t) || (f.s.includes('\u200c') && f.s.replace(/\u200c/g, '').includes(t)) || (f.sf ??= fold(f.s)).includes(ftoks[i]))) continue;
     // name word lists; for everyday foods the friendly names come first and count most
     if (!f.w || (f.chain && !f.ci)) { if (f.chain) chainWords(f); else { f.w = (f.everyday && !f.custom ? [f.niceEn, f.niceDa, f.en, f.da] : [f.en, f.da]).map(wordsOf); f.kww = wordsOf(f.kw || ''); f.faw = wordsOf(f.fa || ''); f.w.push(f.faw); f.allW = [...f.w.flat(), ...f.kww]; f.allF = f.allW.map(fold); } }
-    let score = 0, ok = true, brandTyped = false;
+    let score = 0, ok = true;
     const nice = f.everyday && !f.custom;
+    const brandTok = f.chain ? stems.map((t, i) => isBrandOf(f.ci.bw, fstems[i]) || isBrandOf(f.ci.bw, ftoks[i])) : [], brandTyped = brandTok.some(Boolean);
     stems.forEach((t, i) => {
       if (!ok) return;
       // the chain's name typed ("starbucks", «مک‌دونالد»): it picks the chain, and is not a word of the product
-      if (f.chain && (isBrandOf(f.ci.bw, fstems[i]) || isBrandOf(f.ci.bw, ftoks[i]))) { brandTyped = true; score += 40; return; }
+      if (brandTok[i]) { score += 40; return; }
       const all = f.allW, ft = fstems[i], allF = f.allF;
       const exact = all.includes(t) || allF.includes(ft), prefix = all.some(w => w.startsWith(t)) || allF.some(w => w.startsWith(ft));
       // Danish joins words (letmælk, rugbrød), so a word ending in the search term is a good match,
@@ -432,6 +437,8 @@ export function searchFoods(q, limit = 60, everydayOnly = false, list = null) {
       if (f.chain && !exact && !prefix && !suffix) {
         // a chain item: the word must be one of its own words (not only in the chain's name), or a side word of a menu
         if (f.sideF.some(w => w === ft || w.startsWith(ft))) { ok = true; score += 10; return; }
+        // "burger king", «برگر کینگ», "max burger": "burger" is part of the chain's name typed with it
+        if (brandTyped && BRAND_STOP.has(t) && f.s.includes(t)) { ok = true; return; }
         if (!(ft.length >= 5 && allF.some(w => w.includes(ft)))) { ok = false; return; }
       }
       score += exact ? 40 : suffix ? 32 : prefix ? 15 : 0;
@@ -460,15 +467,15 @@ export function searchFoods(q, limit = 60, everydayOnly = false, list = null) {
     if (joined && f.faw[0] === joined) score += 160; // worth as much as both words matching exactly in the name
     // 0.20.2: the search is the food's whole name ("tomato" → Tomato, «بادمجان» → eggplant, "butter" → Butter, not Peanut butter)
     const qn = stems.filter((t, i) => !(f.chain && (isBrandOf(f.ci.bw, t) || isBrandOf(f.ci.bw, ftoks[i])))).join(' '), nameW = (f.nameW ||= [wordsOf((f.niceEn || f.en || '').split('(')[0]), wordsOf((f.niceDa || f.da || '').split('(')[0]), wordsOf((f.fa || '').split(/[(،,]/)[0])].map(ws => ws.join(' ')));
-    if (nameW.includes(qn)) score += 100;
+    if (nameW.includes(qn) || (qn.includes(' ') && nameW.some(n => n.replace(/ /g, '') === qn.replace(/ /g, '')))) score += 100; // «سیب زمینی سرخ کرده» = «سیب‌زمینی سرخ‌کرده»
     if (!nice && /\braw\b|\brå\b|average values/.test(f.s)) score += 8;
     if (f.custom) score += 30;
     if (f.everyday) score += 25;
     if (f.measured) score += 2; // weighed by DTU beats an estimate with a similar name (kebab dürüm before chicken dürüm)
     // 0.23.0: a chain's item comes after the plain food unless the chain is typed too ("latte" → Caffe latte, then
     // Starbucks/MAX lattes; "starbucks latte" → Starbucks first). 500+ chain items used to push the plain ones down.
-    // 0.23.0 bug hunt: at least as much as the head-word bonus, so "wrap" / "ice cream" / "burger" show the plain food first
-    if (f.chain && !brandTyped) score -= 70;
+    // 0.23.0 bug hunt: more than the head-word bonus, so "wrap" / "ice cream" / "burger" show the plain food first
+    if (f.chain && !brandTyped) score -= 130;
     // shorter names first; among everyday foods the list order (most common first) breaks ties
     score -= Math.min((nice ? f.niceEn : f.en).length, 60) / (nice ? 30 : 4);
     if (nice && !(f.cat === 'persian' && lang() === 'fa')) score -= f.rank * 0.1; // Persian UI: Persian dishes are not "last in the list"

@@ -1,0 +1,2471 @@
+{
+ "checked": "Checker (15 Dec 2026): checked 49 families, 45 additions, 7 duplicates. Changes: 1) Pictures: 'Front Squat - Smith Machine' now uses d:front-squat-with-barbell (the Smith squat drawing shows the bar on the BACK); 'Reverse Lunge - Smith Machine' now uses d:rear-lunges-with-barbell (the old one, Smith split squat, has the back foot on a bench); 'Reverse Hack Squat - Machine' -> null (the hack squat drawing has the back against the pad, the reverse version faces the pad); 'Hip Abduction - Cable' -> null (d:hip-adduction drawing moves the leg INWARD across the body, the opposite movement). 2) Sources: 'Leg Press - One Leg' and 'Leg Press - Seated Machine' linked to strengthlog.com/single-leg-leg-press/ and /seated-leg-press/, which are only GIF files, not pages -> strengthlog.com/leg-press/ (has both sections); 'Leg Press - Wide Stance' -> fitnessvolt leg-press-foot-placements (the StrengthLog page has no wide-stance part); 'Standing Leg Curl - Cable' musclewiki (403) -> muscleandstrength + strengthlog standing-leg-curl; Copenhagen Plank + StrengthLog how-to page. 3) Members: removed d:lateral-lunge-with-biceps-curl-with-dumbbell from lateral-lunge (a combo with a biceps curl, like the forward-lunge and squat curl combos that are in no family); added x:Two-Arm_Kettlebell_Clean to kettlebell-clean ('Two kettlebells together', was in no family); added x:Lunge_Sprint to split-jump (its steps are a jumping lunge with leg switch in a Smith machine). 4) Duplicates: added x:Good_Morning = d:barbell-good-mornings. All other members, labels, ids (exist, not hidden, no id in two families across all fam files), related keys, muscle keys and steps checked: OK. Open for the merge: the back group's deadlift family should take d:one-arm-side-deadlift-with-barbell (suitcase deadlift) and x:Cable_Deadlifts (cable handles at the sides), and the 3 sumo band/chain versions here duplicate the idea of Deadlift_with_Bands/Chains there (plain x:Sumo_Deadlift is in back's deadlift family).",
+ "group": "legs",
+ "families": [
+  {
+   "key": "squat",
+   "name": "Squat",
+   "movement": "Stand with a load on your back (or no load), sit down between your legs and stand up again.",
+   "members": [
+    {
+     "id": "d:barbell-squat",
+     "version": "Barbell (back squat)"
+    },
+    {
+     "id": "x:Olympic_Squat",
+     "version": "Barbell, high bar, upright"
+    },
+    {
+     "id": "d:narrow-stance-squat-with-barbell",
+     "version": "Barbell, narrow stance"
+    },
+    {
+     "id": "d:wide-stance-squat-with-barbell",
+     "version": "Barbell, wide stance"
+    },
+    {
+     "id": "d:smith-machine-squats",
+     "version": "Smith machine"
+    },
+    {
+     "id": "d:squats-using-dumbbells",
+     "version": "Dumbbells at your sides"
+    },
+    {
+     "id": "x:Bodyweight_Squat",
+     "version": "Bodyweight"
+    },
+    {
+     "id": "d:squats-with-exercise-bands",
+     "version": "Band"
+    },
+    {
+     "id": "d:speed-squats-with-barbell",
+     "version": "Empty bar, for speed"
+    },
+    {
+     "id": "x:Squat_with_Bands",
+     "version": "Barbell with bands"
+    },
+    {
+     "id": "x:Squat_with_Chains",
+     "version": "Barbell with chains"
+    },
+    {
+     "id": "x:Reverse_Band_Power_Squat",
+     "version": "Barbell, reverse bands"
+    },
+    {
+     "id": "x:Squat_with_Plate_Movers",
+     "version": "Barbell, side step over a plate"
+    }
+   ],
+   "add": [
+    {
+     "name": "Squat - Paused",
+     "version": "Paused at the bottom",
+     "equipment": "Barbell",
+     "primary": [
+      "quadriceps"
+     ],
+     "secondary": [
+      "gluteal",
+      "hamstring",
+      "adductor",
+      "lower_back"
+     ],
+     "picture_from": "d:barbell-squat",
+     "steps": [
+      "Set the bar in a rack at about chest height, step under it and rest it on your upper back.",
+      "Lift it off, step back and stand with your feet about shoulder width apart, toes slightly out.",
+      "Brace your stomach and squat down until your thighs are at least parallel to the floor.",
+      "Stay still at the bottom for 1-3 seconds while keeping your back tight.",
+      "Drive up through your whole foot to standing, then repeat."
+     ],
+     "tips": [
+      "Use about 10-20 % less weight than for normal squats."
+     ],
+     "why": "Very common strength variation in powerlifting and general training. Source: https://www.strengthlog.com/pause-squat/"
+    },
+    {
+     "name": "Squat - Low Bar",
+     "version": "Barbell, low bar",
+     "equipment": "Barbell",
+     "primary": [
+      "quadriceps"
+     ],
+     "secondary": [
+      "gluteal",
+      "hamstring",
+      "adductor",
+      "lower_back"
+     ],
+     "picture_from": "d:barbell-squat",
+     "steps": [
+      "Set the bar in a rack and step under it so it rests across the back of your shoulders, a few cm lower than a normal squat (on the rear shoulder muscles).",
+      "Hold the bar a bit wider than shoulders, elbows pointing back, and lift it off.",
+      "Stand with feet shoulder width apart, toes slightly out.",
+      "Push your hips back and lean your chest a bit more forward than in a high-bar squat as you squat to parallel.",
+      "Drive up, pushing your hips forward, and stand tall."
+     ],
+     "tips": [
+      "Keep the bar over the middle of your foot the whole time."
+     ],
+     "why": "The standard squat style in powerlifting gyms. Source: https://fitnessvolt.com/low-bar-squat/"
+    },
+    {
+     "name": "Squat - Safety Bar",
+     "version": "Safety squat bar",
+     "equipment": "Barbell",
+     "primary": [
+      "quadriceps"
+     ],
+     "secondary": [
+      "gluteal",
+      "hamstring",
+      "upper_back",
+      "lower_back"
+     ],
+     "picture_from": "d:barbell-squat",
+     "steps": [
+      "Set the safety squat bar (padded yoke bar with front handles) in the rack at chest height.",
+      "Step under it so the pads rest on your shoulders, and hold the front handles.",
+      "Lift it off, step back and set your feet shoulder width apart.",
+      "Keep your chest up and squat down until your thighs are parallel to the floor.",
+      "Drive up to standing and rack the bar carefully when done."
+     ],
+     "tips": [
+      "Good choice when your shoulders or wrists hurt in a normal back squat."
+     ],
+     "why": "Found in most strength-focused and many commercial gyms. Source: https://www.strengthlog.com/safety-bar-squat/"
+    }
+   ],
+   "related": [
+    "front-squat",
+    "box-squat",
+    "leg-press",
+    "hack-squat"
+   ]
+  },
+  {
+   "key": "box-squat",
+   "name": "Box squat",
+   "movement": "Squat down to a box or bench behind you, touch or sit, then stand up.",
+   "members": [
+    {
+     "id": "x:Box_Squat",
+     "version": "Barbell, sit on the box"
+    },
+    {
+     "id": "d:squat-to-bench-with-barbell",
+     "version": "Barbell, touch a bench"
+    },
+    {
+     "id": "d:squat-to-bench-with-dumbbells",
+     "version": "Dumbbells, touch a bench"
+    },
+    {
+     "id": "x:Chair_Squat",
+     "version": "Smith machine, to a seat"
+    },
+    {
+     "id": "x:Box_Squat_with_Bands",
+     "version": "Barbell with bands"
+    },
+    {
+     "id": "x:Box_Squat_with_Chains",
+     "version": "Barbell with chains"
+    },
+    {
+     "id": "x:Reverse_Band_Box_Squat",
+     "version": "Barbell, reverse bands"
+    },
+    {
+     "id": "x:Speed_Box_Squat",
+     "version": "Light barbell with bands, for speed"
+    }
+   ],
+   "add": [],
+   "related": [
+    "squat",
+    "front-squat"
+   ]
+  },
+  {
+   "key": "front-squat",
+   "name": "Front squat",
+   "movement": "Squat with the weight held in front of your body (on the front of the shoulders or in the elbows).",
+   "members": [
+    {
+     "id": "d:front-squat-with-barbell",
+     "version": "Barbell, arms crossed"
+    },
+    {
+     "id": "x:Front_Squat_Clean_Grip",
+     "version": "Barbell, clean grip"
+    },
+    {
+     "id": "d:front-squat-to-bench-with-barbells",
+     "version": "Barbell, to a bench"
+    },
+    {
+     "id": "x:Front_Squats_With_Two_Kettlebells",
+     "version": "Two kettlebells"
+    },
+    {
+     "id": "d:zecher-squats",
+     "version": "Zercher (bar in the elbows)"
+    },
+    {
+     "id": "x:Frankenstein_Squat",
+     "version": "Barbell, arms straight out (drill)"
+    }
+   ],
+   "add": [
+    {
+     "name": "Front Squat - Smith Machine",
+     "version": "Smith machine",
+     "equipment": "Machine",
+     "primary": [
+      "quadriceps"
+     ],
+     "secondary": [
+      "gluteal",
+      "abs"
+     ],
+     "picture_from": "d:front-squat-with-barbell",
+     "steps": [
+      "Set the Smith bar at upper-chest height and step under it so it rests on the front of your shoulders.",
+      "Cross your arms over the bar (or use a clean grip) and keep your elbows high.",
+      "Twist the bar off the hooks and set your feet shoulder width apart, a little in front of the bar.",
+      "Keep your upper body upright and squat down until your thighs are parallel to the floor.",
+      "Push up to standing and twist the bar back onto the hooks when done."
+     ],
+     "tips": [],
+     "why": "Common Smith machine variation in commercial gyms. Source: https://www.strengthlog.com/smith-machine-front-squat/"
+    }
+   ],
+   "related": [
+    "squat",
+    "goblet-squat",
+    "hack-squat"
+   ]
+  },
+  {
+   "key": "goblet-squat",
+   "name": "Goblet and sumo squat",
+   "movement": "Squat while holding one weight in front of your chest or between your legs.",
+   "members": [
+    {
+     "id": "x:Goblet_Squat",
+     "version": "Kettlebell at the chest"
+    },
+    {
+     "id": "d:pile-squat-with-dumbbell",
+     "version": "Dumbbell, wide stance (sumo / plié)"
+    }
+   ],
+   "add": [
+    {
+     "name": "Goblet Squat - Dumbbell",
+     "version": "Dumbbell at the chest",
+     "equipment": "Dumbbell",
+     "primary": [
+      "quadriceps"
+     ],
+     "secondary": [
+      "gluteal",
+      "adductor",
+      "abs"
+     ],
+     "picture_from": "x:Goblet_Squat",
+     "steps": [
+      "Hold one dumbbell upright against your chest with both hands under the top plate.",
+      "Stand with feet a bit wider than shoulders, toes slightly out.",
+      "Keep your chest up and squat down between your legs, elbows inside your knees.",
+      "Go as deep as you can with a straight back.",
+      "Push up through your whole foot to standing."
+     ],
+     "tips": [
+      "A great first squat for beginners."
+     ],
+     "why": "One of the most used squat versions in every gym. Source: https://www.strengthlog.com/goblet-squat/"
+    },
+    {
+     "name": "Landmine Squat",
+     "version": "Landmine",
+     "equipment": "Barbell",
+     "primary": [
+      "quadriceps"
+     ],
+     "secondary": [
+      "gluteal",
+      "abs"
+     ],
+     "picture_from": "x:Goblet_Squat",
+     "steps": [
+      "Put one end of a barbell in a landmine holder (or a corner) and load the other end.",
+      "Hold the loaded end with both hands at your chest and step back so you lean slightly towards it.",
+      "Stand with feet shoulder width apart.",
+      "Squat down until your thighs are about parallel, keeping the bar against your chest.",
+      "Push up to standing."
+     ],
+     "tips": [],
+     "why": "Common in gyms with a landmine station. Source: https://www.strengthlog.com/landmine-squat/"
+    },
+    {
+     "name": "Sumo Squat - Kettlebell",
+     "version": "Kettlebell, wide stance",
+     "equipment": "Kettlebell",
+     "primary": [
+      "quadriceps"
+     ],
+     "secondary": [
+      "adductor",
+      "gluteal"
+     ],
+     "picture_from": "d:pile-squat-with-dumbbell",
+     "steps": [
+      "Stand with feet wide apart, toes pointing out about 45 degrees.",
+      "Hold one kettlebell by the handle with both hands, arms straight, between your legs.",
+      "Keep your chest up and bend your knees out over your toes to squat down.",
+      "Lower until your thighs are about parallel to the floor.",
+      "Squeeze your glutes and inner thighs to stand up."
+     ],
+     "tips": [],
+     "why": "Common glute and inner-thigh exercise. Source: https://www.strengthlog.com/sumo-squat/"
+    }
+   ],
+   "related": [
+    "squat",
+    "front-squat",
+    "split-squat"
+   ]
+  },
+  {
+   "key": "overhead-squat",
+   "name": "Overhead squat",
+   "movement": "Squat while holding the weight with straight arms above your head.",
+   "members": [
+    {
+     "id": "d:overhead-squat-with-barbell",
+     "version": "Barbell"
+    },
+    {
+     "id": "x:One-Arm_Overhead_Kettlebell_Squats",
+     "version": "One kettlebell"
+    }
+   ],
+   "add": [],
+   "related": [
+    "squat",
+    "snatch-balance"
+   ]
+  },
+  {
+   "key": "hack-squat",
+   "name": "Hack squat and machine squat",
+   "movement": "Squat in a machine (sled or lever) that guides the path, or with a barbell behind the legs.",
+   "members": [
+    {
+     "id": "d:hack-squat-machine",
+     "version": "Hack squat machine"
+    },
+    {
+     "id": "d:narrow-stance-hack-squats",
+     "version": "Hack squat machine, narrow stance"
+    },
+    {
+     "id": "d:smith-machine-hack-squat",
+     "version": "Smith machine"
+    },
+    {
+     "id": "d:hack-squat-with-barbell",
+     "version": "Barbell behind the legs"
+    },
+    {
+     "id": "d:lying-squat",
+     "version": "Lying squat machine"
+    }
+   ],
+   "add": [
+    {
+     "name": "Reverse Hack Squat - Machine",
+     "version": "Facing the machine",
+     "equipment": "Machine",
+     "primary": [
+      "gluteal",
+      "quadriceps"
+     ],
+     "secondary": [
+      "hamstring"
+     ],
+     "picture_from": null,
+     "steps": [
+      "Step into the hack squat machine facing the back pad, with your chest against it and the shoulder pads on your shoulders.",
+      "Place your feet shoulder width apart in the middle of the platform.",
+      "Stand up to release the safety handles.",
+      "Push your hips back and squat down until your thighs are about parallel to the platform.",
+      "Push through your heels to stand up, then lock the safety handles when done."
+     ],
+     "tips": [
+      "Gives more glute and hamstring work than the normal hack squat."
+     ],
+     "why": "Most hack squat machines in commercial gyms can be used this way. Source: https://fitnessvolt.com/reverse-hack-squat/"
+    },
+    {
+     "name": "Pendulum Squat - Machine",
+     "version": "Pendulum machine",
+     "equipment": "Machine",
+     "primary": [
+      "quadriceps"
+     ],
+     "secondary": [
+      "gluteal"
+     ],
+     "picture_from": "d:hack-squat-machine",
+     "steps": [
+      "Step into the pendulum squat machine with your back against the pad and shoulders under the pads.",
+      "Place your feet shoulder width apart on the platform.",
+      "Release the safety lever.",
+      "Bend your knees and let the pad swing down until your knees are fully bent or your thighs pass parallel.",
+      "Push through your whole foot to come back up, then lock the lever when done."
+     ],
+     "tips": [],
+     "why": "Increasingly common quad machine in commercial gyms. Source: https://www.strengthlog.com/pendulum-squat/"
+    }
+   ],
+   "related": [
+    "leg-press",
+    "squat",
+    "belt-squat"
+   ]
+  },
+  {
+   "key": "belt-squat",
+   "name": "Belt squat",
+   "movement": "Squat with the weight hanging from a belt around your hips, so the back carries no load.",
+   "members": [
+    {
+     "id": "x:Weighted_Squat",
+     "version": "Dip belt, standing on two benches"
+    }
+   ],
+   "add": [
+    {
+     "name": "Belt Squat - Machine",
+     "version": "Belt squat machine",
+     "equipment": "Machine",
+     "primary": [
+      "quadriceps"
+     ],
+     "secondary": [
+      "gluteal",
+      "adductor"
+     ],
+     "picture_from": "x:Weighted_Squat",
+     "steps": [
+      "Put the belt around your hips and clip it to the machine.",
+      "Stand on the platform with feet shoulder width apart and hold the handles lightly.",
+      "Stand up to lift the weight and release the safety stop.",
+      "Squat down until your thighs are about parallel to the floor.",
+      "Push up to standing and put the safety stop back when done."
+     ],
+     "tips": [
+      "Good when your back needs a rest from barbell squats."
+     ],
+     "why": "Found in many newer commercial gyms. Source: https://www.strengthlog.com/belt-squats/"
+    }
+   ],
+   "related": [
+    "squat",
+    "hack-squat",
+    "leg-press"
+   ]
+  },
+  {
+   "key": "leg-press",
+   "name": "Leg press",
+   "movement": "Sit or lie in a machine and push a weighted platform away with your feet.",
+   "members": [
+    {
+     "id": "d:leg-press",
+     "version": "45-degree machine"
+    },
+    {
+     "id": "d:narrow-stance-leg-press",
+     "version": "45-degree machine, narrow stance"
+    },
+    {
+     "id": "x:Smith_Machine_Leg_Press",
+     "version": "Smith machine, lying under the bar"
+    }
+   ],
+   "add": [
+    {
+     "name": "Leg Press - Wide Stance",
+     "version": "Wide, high feet",
+     "equipment": "Machine",
+     "primary": [
+      "quadriceps",
+      "gluteal"
+     ],
+     "secondary": [
+      "adductor",
+      "hamstring"
+     ],
+     "picture_from": "d:leg-press",
+     "steps": [
+      "Sit in the leg press with your back and hips flat against the pad.",
+      "Place your feet wide and high on the platform, toes slightly out.",
+      "Push the platform up and release the safety handles.",
+      "Lower the platform until your knees are bent about 90 degrees, without your lower back lifting off the pad.",
+      "Push the platform back up without locking your knees, then lock the safety handles when done."
+     ],
+     "tips": [],
+     "why": "Standard foot placement for more glute and inner-thigh work. Source: https://fitnessvolt.com/leg-press-foot-placements/"
+    },
+    {
+     "name": "Leg Press - One Leg",
+     "version": "One leg",
+     "equipment": "Machine",
+     "primary": [
+      "quadriceps"
+     ],
+     "secondary": [
+      "gluteal",
+      "hamstring"
+     ],
+     "picture_from": "d:leg-press",
+     "steps": [
+      "Sit in the leg press and place one foot in the middle of the platform.",
+      "Use a light weight; rest the other foot on the floor or frame.",
+      "Release the safety handles and lower the platform slowly until your knee is bent about 90 degrees.",
+      "Push it back up without locking the knee.",
+      "Do all reps, then switch legs."
+     ],
+     "tips": [
+      "Start with less than half of your two-leg weight."
+     ],
+     "why": "Common way to train each leg on its own. Source: https://www.strengthlog.com/leg-press/ (section 'One-Legged Variations')"
+    },
+    {
+     "name": "Leg Press - Seated Machine",
+     "version": "Seated (horizontal) machine",
+     "equipment": "Machine",
+     "primary": [
+      "quadriceps"
+     ],
+     "secondary": [
+      "gluteal",
+      "hamstring"
+     ],
+     "picture_from": "d:leg-press",
+     "steps": [
+      "Adjust the seat so your knees are bent about 90 degrees when your feet are on the plate.",
+      "Place your feet shoulder width apart and hold the side handles.",
+      "Push the plate away until your legs are almost straight (do not lock your knees).",
+      "Let the plate come back slowly until your knees are bent about 90 degrees again.",
+      "Repeat."
+     ],
+     "tips": [],
+     "why": "The selectorised leg press found in almost every Danish commercial gym. Source: https://www.strengthlog.com/leg-press/ (section 'Seated Leg Press')"
+    }
+   ],
+   "related": [
+    "hack-squat",
+    "squat",
+    "leg-extension"
+   ]
+  },
+  {
+   "key": "lunge",
+   "name": "Lunge",
+   "movement": "Step forward into a deep lunge and push back to standing.",
+   "members": [
+    {
+     "id": "d:barbell-lunges",
+     "version": "Barbell"
+    },
+    {
+     "id": "d:dumbbell-lunges",
+     "version": "Dumbbells"
+    },
+    {
+     "id": "x:Lunge_Pass_Through",
+     "version": "Kettlebell passed under the leg"
+    }
+   ],
+   "add": [
+    {
+     "name": "Lunge - Bodyweight",
+     "version": "Bodyweight",
+     "equipment": "Bodyweight",
+     "primary": [
+      "quadriceps"
+     ],
+     "secondary": [
+      "gluteal",
+      "hamstring"
+     ],
+     "picture_from": "x:Bodyweight_Walking_Lunge",
+     "steps": [
+      "Stand tall with your feet hip width apart, hands on your hips.",
+      "Take a long step forward with one leg.",
+      "Bend both knees until the back knee almost touches the floor; keep the front knee over the foot.",
+      "Push off the front foot to step back to standing.",
+      "Switch legs and repeat."
+     ],
+     "tips": [],
+     "why": "Basic lunge done in warm-ups and home workouts everywhere. Source: https://www.strengthlog.com/body-weight-lunge/"
+    },
+    {
+     "name": "Curtsy Lunge - Dumbbells",
+     "version": "Curtsy (step behind and across)",
+     "equipment": "Dumbbell",
+     "primary": [
+      "gluteal"
+     ],
+     "secondary": [
+      "quadriceps",
+      "adductor",
+      "abductors"
+     ],
+     "picture_from": "d:rear-lunges-with-dumbbell",
+     "steps": [
+      "Stand with feet hip width apart, a dumbbell in each hand at your sides.",
+      "Step one leg back and diagonally behind the other, as in a curtsy.",
+      "Bend both knees until the back knee is close to the floor, hips facing forward.",
+      "Push through the front heel to return to standing.",
+      "Switch sides and repeat."
+     ],
+     "tips": [],
+     "why": "Popular glute exercise in commercial gym programmes. Source: https://www.strengthlog.com/curtsy-lunge/"
+    }
+   ],
+   "related": [
+    "walking-lunge",
+    "reverse-lunge",
+    "split-squat",
+    "step-up"
+   ]
+  },
+  {
+   "key": "walking-lunge",
+   "name": "Walking lunge",
+   "movement": "Lunge forward step after step, moving across the floor.",
+   "members": [
+    {
+     "id": "d:walking-lunges",
+     "version": "Barbell"
+    },
+    {
+     "id": "x:Bodyweight_Walking_Lunge",
+     "version": "Bodyweight"
+    }
+   ],
+   "add": [
+    {
+     "name": "Walking Lunge - Dumbbells",
+     "version": "Dumbbells",
+     "equipment": "Dumbbell",
+     "primary": [
+      "quadriceps"
+     ],
+     "secondary": [
+      "gluteal",
+      "hamstring",
+      "calves"
+     ],
+     "picture_from": "d:dumbbell-lunges",
+     "steps": [
+      "Stand tall with a dumbbell in each hand at your sides.",
+      "Take a long step forward and bend both knees until the back knee almost touches the floor.",
+      "Push through the front heel and bring the back foot forward past the front foot into the next step.",
+      "Keep your upper body upright and your front knee over your foot.",
+      "Keep walking until you have done all the steps on both legs."
+     ],
+     "tips": [
+      "Count one step on each leg as one rep, or count every step."
+     ],
+     "why": "The most common walking lunge in gyms. Source: https://www.strengthlog.com/dumbbell-walking-lunge/"
+    }
+   ],
+   "related": [
+    "lunge",
+    "reverse-lunge",
+    "split-squat"
+   ]
+  },
+  {
+   "key": "reverse-lunge",
+   "name": "Reverse lunge",
+   "movement": "Step backward into a deep lunge and come back to standing.",
+   "members": [
+    {
+     "id": "d:rear-lunges-with-barbell",
+     "version": "Barbell"
+    },
+    {
+     "id": "d:rear-lunges-with-dumbbell",
+     "version": "Dumbbells"
+    },
+    {
+     "id": "x:Elevated_Back_Lunge",
+     "version": "Barbell, from a step (deficit)"
+    }
+   ],
+   "add": [
+    {
+     "name": "Reverse Lunge - Smith Machine",
+     "version": "Smith machine",
+     "equipment": "Machine",
+     "primary": [
+      "quadriceps",
+      "gluteal"
+     ],
+     "secondary": [
+      "hamstring",
+      "adductor"
+     ],
+     "picture_from": "d:rear-lunges-with-barbell",
+     "steps": [
+      "Set the Smith bar at shoulder height, step under it and rest it on your upper back.",
+      "Twist the bar off the hooks and stand with both feet under the bar.",
+      "Step one foot back and bend both knees until the back knee almost touches the floor.",
+      "Push through the front heel to bring the back foot in and stand up.",
+      "Do all reps, then switch legs."
+     ],
+     "tips": [],
+     "why": "Common Smith machine leg exercise. Source: https://www.strengthlog.com/smith-machine-lunge/"
+    },
+    {
+     "name": "Reverse Lunge - Bodyweight",
+     "version": "Bodyweight",
+     "equipment": "Bodyweight",
+     "primary": [
+      "quadriceps"
+     ],
+     "secondary": [
+      "gluteal",
+      "hamstring"
+     ],
+     "picture_from": "x:Bodyweight_Walking_Lunge",
+     "steps": [
+      "Stand tall with feet hip width apart, hands on your hips.",
+      "Step one foot back about 60-90 cm.",
+      "Bend both knees until the back knee almost touches the floor.",
+      "Push through the front heel to step back to standing.",
+      "Switch legs and repeat."
+     ],
+     "tips": [
+      "Easier on the knees than the forward lunge."
+     ],
+     "why": "Very common bodyweight lunge. Source: https://www.strengthlog.com/reverse-body-weight-lunges/"
+    }
+   ],
+   "related": [
+    "lunge",
+    "walking-lunge",
+    "split-squat"
+   ]
+  },
+  {
+   "key": "lateral-lunge",
+   "name": "Side lunge",
+   "movement": "Step out to the side, bend that knee and sit back, keeping the other leg straight.",
+   "members": [
+    {
+     "id": "d:side-squats-with-barbell",
+     "version": "Barbell"
+    }
+   ],
+   "add": [
+    {
+     "name": "Side Lunge - Bodyweight",
+     "version": "Bodyweight",
+     "equipment": "Bodyweight",
+     "primary": [
+      "quadriceps"
+     ],
+     "secondary": [
+      "adductor",
+      "gluteal"
+     ],
+     "picture_from": "d:side-squats-with-barbell",
+     "steps": [
+      "Stand tall with feet together, hands in front of your chest.",
+      "Take a wide step out to one side.",
+      "Bend that knee and push your hips back, keeping the other leg straight and both feet flat.",
+      "Push off the bent leg to come back to the start.",
+      "Switch sides and repeat."
+     ],
+     "tips": [],
+     "why": "Common warm-up and inner-thigh exercise. Source: https://www.strengthlog.com/side-lunges-bodyweight/"
+    }
+   ],
+   "related": [
+    "lunge",
+    "hip-adduction",
+    "goblet-squat"
+   ]
+  },
+  {
+   "key": "split-squat",
+   "name": "Split squat and Bulgarian split squat",
+   "movement": "Stand in a long split stance (back foot on the floor or on a bench) and lower straight down.",
+   "members": [
+    {
+     "id": "x:Split_Squat_with_Dumbbells",
+     "version": "Dumbbells, back foot on a bench (Bulgarian)"
+    },
+    {
+     "id": "d:one-leg-squat-with-barbell",
+     "version": "Barbell, back foot on a bench (Bulgarian)"
+    },
+    {
+     "id": "x:Smith_Single-Leg_Split_Squat",
+     "version": "Smith machine, back foot on a bench"
+    },
+    {
+     "id": "x:Suspended_Split_Squat",
+     "version": "Back foot in straps (TRX)"
+    }
+   ],
+   "add": [
+    {
+     "name": "Split Squat - Dumbbells",
+     "version": "Dumbbells, both feet on the floor",
+     "equipment": "Dumbbell",
+     "primary": [
+      "quadriceps"
+     ],
+     "secondary": [
+      "gluteal",
+      "hamstring"
+     ],
+     "picture_from": "d:dumbbell-lunges",
+     "steps": [
+      "Hold a dumbbell in each hand and take a long step forward into a split stance.",
+      "Lift the back heel so you stand on the ball of the back foot.",
+      "Lower straight down until the back knee almost touches the floor.",
+      "Push up through the front foot without moving your feet.",
+      "Do all reps, then switch legs."
+     ],
+     "tips": [],
+     "why": "Standard beginner version before the Bulgarian split squat. Source: https://fitnessvolt.com/split-squat/"
+    },
+    {
+     "name": "Bulgarian Split Squat - Bodyweight",
+     "version": "Bodyweight, back foot on a bench",
+     "equipment": "Bodyweight",
+     "primary": [
+      "quadriceps"
+     ],
+     "secondary": [
+      "gluteal",
+      "hamstring"
+     ],
+     "picture_from": "x:Split_Squat_with_Dumbbells",
+     "steps": [
+      "Stand about one long step in front of a bench, facing away from it.",
+      "Put the top of one foot on the bench behind you.",
+      "Lower straight down until your front thigh is about parallel to the floor.",
+      "Push up through the front heel.",
+      "Do all reps, then switch legs."
+     ],
+     "tips": [
+      "Hold on to something for balance the first times."
+     ],
+     "why": "Very common leg exercise, often done before adding dumbbells. Source: https://www.strengthlog.com/bulgarian-split-squat/"
+    }
+   ],
+   "related": [
+    "lunge",
+    "reverse-lunge",
+    "step-up",
+    "single-leg-squat"
+   ]
+  },
+  {
+   "key": "step-up",
+   "name": "Step-up",
+   "movement": "Step up onto a box or bench with one leg and stand tall on it.",
+   "members": [
+    {
+     "id": "d:step-ups-with-barbell",
+     "version": "Barbell"
+    },
+    {
+     "id": "d:step-ups-with-dumbbells",
+     "version": "Dumbbells"
+    },
+    {
+     "id": "x:Step-up_with_Knee_Raise",
+     "version": "Bodyweight, with knee raise"
+    }
+   ],
+   "add": [
+    {
+     "name": "Step-Up - Lateral, Dumbbells",
+     "version": "Sideways, dumbbells",
+     "equipment": "Dumbbell",
+     "primary": [
+      "quadriceps"
+     ],
+     "secondary": [
+      "gluteal",
+      "abductors"
+     ],
+     "picture_from": "d:step-ups-with-dumbbells",
+     "steps": [
+      "Stand side-on to a low box or step, a dumbbell in each hand.",
+      "Put the foot nearest the box on top of it.",
+      "Push through that foot to stand up on the box, bringing the other foot up next to it.",
+      "Lower the outside foot back to the floor slowly.",
+      "Do all reps, then switch sides."
+     ],
+     "tips": [],
+     "why": "Common knee-friendly step-up variation. Source: https://fitnessvolt.com/lateral-step-up/"
+    }
+   ],
+   "related": [
+    "lunge",
+    "split-squat",
+    "single-leg-squat"
+   ]
+  },
+  {
+   "key": "single-leg-squat",
+   "name": "Single-leg squat (pistol)",
+   "movement": "Squat down on one leg while the other leg is held off the floor.",
+   "members": [
+    {
+     "id": "x:Kettlebell_Pistol_Squat",
+     "version": "Kettlebell"
+    },
+    {
+     "id": "x:Smith_Machine_Pistol_Squat",
+     "version": "Smith machine"
+    },
+    {
+     "id": "d:single-leg-squat-with-barbell",
+     "version": "Barbell, other foot over the knee"
+    },
+    {
+     "id": "x:Single-Leg_High_Box_Squat",
+     "version": "On a high box, holding a band"
+    }
+   ],
+   "add": [
+    {
+     "name": "Pistol Squat - Bodyweight",
+     "version": "Bodyweight",
+     "equipment": "Bodyweight",
+     "primary": [
+      "quadriceps"
+     ],
+     "secondary": [
+      "gluteal",
+      "hamstring",
+      "abs"
+     ],
+     "picture_from": "x:Kettlebell_Pistol_Squat",
+     "steps": [
+      "Stand on one leg with the other leg held straight out in front of you.",
+      "Reach your arms forward for balance.",
+      "Bend the standing knee and sit down as deep as you can with control.",
+      "Push up through the whole foot to standing.",
+      "Do all reps, then switch legs."
+     ],
+     "tips": [
+      "Start by squatting down to a bench on one leg, or hold on to a post."
+     ],
+     "why": "Classic bodyweight leg exercise. Source: https://www.strengthlog.com/pistol-squat/"
+    }
+   ],
+   "related": [
+    "split-squat",
+    "step-up",
+    "squat"
+   ]
+  },
+  {
+   "key": "sissy-squat",
+   "name": "Sissy squat",
+   "movement": "Lean back and bend only at the knees so the knees travel far forward.",
+   "members": [
+    {
+     "id": "d:weighted-sissy-squat-with-weight-plate",
+     "version": "Holding a weight plate"
+    }
+   ],
+   "add": [
+    {
+     "name": "Sissy Squat - Bodyweight",
+     "version": "Bodyweight",
+     "equipment": "Bodyweight",
+     "primary": [
+      "quadriceps"
+     ],
+     "secondary": [],
+     "picture_from": "d:weighted-sissy-squat-with-weight-plate",
+     "steps": [
+      "Stand with feet hip width apart and hold a post or rack with one hand.",
+      "Rise onto the balls of your feet.",
+      "Bend your knees forward and lean back, keeping a straight line from knees to shoulders.",
+      "Lower as far as is comfortable for your knees.",
+      "Push through the balls of your feet to come back up."
+     ],
+     "tips": [
+      "Go only as deep as your knees allow."
+     ],
+     "why": "Classic quad exercise for leg day. Source: https://fitnessvolt.com/sissy-squat/"
+    }
+   ],
+   "related": [
+    "leg-extension",
+    "hack-squat"
+   ]
+  },
+  {
+   "key": "jump-squat",
+   "name": "Jump squat",
+   "movement": "Squat down and jump as high as you can, landing softly.",
+   "members": [
+    {
+     "id": "x:Freehand_Jump_Squat",
+     "version": "Bodyweight"
+    },
+    {
+     "id": "x:Weighted_Jump_Squat",
+     "version": "Light barbell"
+    },
+    {
+     "id": "x:Kneeling_Jump_Squat",
+     "version": "From kneeling, barbell"
+    }
+   ],
+   "add": [
+    {
+     "name": "Jump Squat - Dumbbells",
+     "version": "Light dumbbells",
+     "equipment": "Dumbbell",
+     "primary": [
+      "quadriceps"
+     ],
+     "secondary": [
+      "gluteal",
+      "hamstring",
+      "calves"
+     ],
+     "picture_from": "x:Freehand_Jump_Squat",
+     "steps": [
+      "Hold a light dumbbell in each hand at your sides, feet shoulder width apart.",
+      "Squat down quickly until your thighs are about parallel.",
+      "Jump straight up as high as you can.",
+      "Land softly on the balls of your feet and go straight into the next squat.",
+      "Keep the weight light (about 10-20 % of your squat)."
+     ],
+     "tips": [],
+     "why": "Common power exercise for athletes. Source: https://fitnessvolt.com/dumbbell-squat-jump/"
+    }
+   ],
+   "related": [
+    "box-jump",
+    "split-jump",
+    "squat"
+   ]
+  },
+  {
+   "key": "leg-extension",
+   "name": "Leg extension",
+   "movement": "Sit in a machine and straighten your knees against a pad on your shins.",
+   "members": [
+    {
+     "id": "d:leg-extensions",
+     "version": "Machine, both legs"
+    },
+    {
+     "id": "x:Single-Leg_Leg_Extension",
+     "version": "Machine, one leg"
+    }
+   ],
+   "add": [],
+   "related": [
+    "sissy-squat",
+    "leg-press",
+    "hack-squat"
+   ]
+  },
+  {
+   "key": "leg-curl",
+   "name": "Leg curl",
+   "movement": "Bend your knee against resistance to pull your heel towards your bottom.",
+   "members": [
+    {
+     "id": "d:lying-leg-curl-machine",
+     "version": "Lying machine"
+    },
+    {
+     "id": "d:seated-leg-curl",
+     "version": "Seated machine"
+    },
+    {
+     "id": "d:standing-leg-curls",
+     "version": "Standing machine, one leg"
+    },
+    {
+     "id": "x:Ball_Leg_Curl",
+     "version": "On an exercise ball"
+    },
+    {
+     "id": "x:Platform_Hamstring_Slides",
+     "version": "Sliding on the floor"
+    },
+    {
+     "id": "x:Seated_Band_Hamstring_Curl",
+     "version": "Band, seated"
+    },
+    {
+     "id": "x:Prone_Manual_Hamstring",
+     "version": "Partner gives resistance"
+    }
+   ],
+   "add": [
+    {
+     "name": "Lying Leg Curl - One Leg",
+     "version": "Lying machine, one leg",
+     "equipment": "Machine",
+     "primary": [
+      "hamstring"
+     ],
+     "secondary": [
+      "calves"
+     ],
+     "picture_from": "d:lying-leg-curl-machine",
+     "steps": [
+      "Lie face down on the leg curl machine with the pad just above your heels and your knees just past the bench edge.",
+      "Hold the handles and take one leg off the pad.",
+      "Curl the working heel towards your bottom as far as you can.",
+      "Lower slowly until the leg is almost straight.",
+      "Do all reps, then switch legs."
+     ],
+     "tips": [],
+     "why": "Common way to even out left/right strength. Source: https://www.strengthlog.com/one-legged-lying-leg-curl/"
+    },
+    {
+     "name": "Seated Leg Curl - One Leg",
+     "version": "Seated machine, one leg",
+     "equipment": "Machine",
+     "primary": [
+      "hamstring"
+     ],
+     "secondary": [
+      "calves"
+     ],
+     "picture_from": "d:seated-leg-curl",
+     "steps": [
+      "Sit in the seated leg curl machine and lock the thigh pad down on your thighs.",
+      "Put one leg on the lower pad, just above the heel, and keep the other leg free.",
+      "Pull the heel down and back as far as you can.",
+      "Let the pad come back up slowly until the knee is almost straight.",
+      "Do all reps, then switch legs."
+     ],
+     "tips": [],
+     "why": "Standard machine, used one leg at a time. Source: https://www.strengthlog.com/one-legged-seated-leg-curl/"
+    },
+    {
+     "name": "Lying Leg Curl - Dumbbell",
+     "version": "Dumbbell between the feet",
+     "equipment": "Dumbbell",
+     "primary": [
+      "hamstring"
+     ],
+     "secondary": [
+      "calves"
+     ],
+     "picture_from": "d:lying-leg-curl-machine",
+     "steps": [
+      "Lie face down on a flat bench with your knees just past the end.",
+      "Have a partner place a light dumbbell between your feet, or pick it up carefully with your feet.",
+      "Squeeze the dumbbell and curl your heels towards your bottom.",
+      "Lower slowly until your legs are almost straight.",
+      "Repeat, keeping your hips on the bench."
+     ],
+     "tips": [
+      "Use a light weight: the dumbbell must not slip."
+     ],
+     "why": "Common when no leg curl machine is free. Source: https://fitnessvolt.com/dumbbell-leg-curl/"
+    },
+    {
+     "name": "Standing Leg Curl - Cable",
+     "version": "Cable, ankle strap",
+     "equipment": "Cable",
+     "primary": [
+      "hamstring"
+     ],
+     "secondary": [
+      "calves"
+     ],
+     "picture_from": "d:standing-leg-curls",
+     "steps": [
+      "Put an ankle strap on one leg and clip it to a low cable pulley.",
+      "Stand facing the machine and hold it for balance.",
+      "Keep your thighs side by side and curl your heel towards your bottom.",
+      "Lower slowly until the leg is straight.",
+      "Do all reps, then switch legs."
+     ],
+     "tips": [],
+     "why": "Common cable alternative to the leg curl machine. Sources: https://www.muscleandstrength.com/exercises/standing-cable-hamstring-curl.html, https://www.strengthlog.com/standing-leg-curl/"
+    }
+   ],
+   "related": [
+    "nordic-curl",
+    "romanian-deadlift",
+    "glute-bridge"
+   ]
+  },
+  {
+   "key": "nordic-curl",
+   "name": "Nordic curl and glute-ham raise",
+   "movement": "Kneel with your feet held down and lower your body forward with straight hips, then pull back up with the hamstrings.",
+   "members": [
+    {
+     "id": "x:Glute_Ham_Raise",
+     "version": "Glute-ham raise machine (GHD)"
+    },
+    {
+     "id": "x:Natural_Glute_Ham_Raise",
+     "version": "Feet under a pad (bench or pulldown seat)"
+    },
+    {
+     "id": "x:Floor_Glute-Ham_Raise",
+     "version": "On the floor, partner holds the feet (Nordic curl)"
+    }
+   ],
+   "add": [],
+   "related": [
+    "leg-curl",
+    "romanian-deadlift"
+   ]
+  },
+  {
+   "key": "romanian-deadlift",
+   "name": "Romanian deadlift and stiff-legged deadlift",
+   "movement": "With almost straight legs, push the hips back to lower the weight along the legs, then stand up with the hips.",
+   "members": [
+    {
+     "id": "d:romanian-dead-lift",
+     "version": "Barbell"
+    },
+    {
+     "id": "x:Stiff-Legged_Barbell_Deadlift",
+     "version": "Barbell, stiffer legs"
+    },
+    {
+     "id": "x:Stiff-Legged_Dumbbell_Deadlift",
+     "version": "Dumbbells"
+    },
+    {
+     "id": "x:Smith_Machine_Stiff-Legged_Deadlift",
+     "version": "Smith machine"
+    },
+    {
+     "id": "x:Romanian_Deadlift_from_Deficit",
+     "version": "Barbell, standing on a step (deficit)"
+    },
+    {
+     "id": "x:Wide_Stance_Stiff_Legs",
+     "version": "Barbell, wide stance"
+    },
+    {
+     "id": "x:Kettlebell_One-Legged_Deadlift",
+     "version": "One leg, kettlebell"
+    }
+   ],
+   "add": [
+    {
+     "name": "Single-Leg Romanian Deadlift - Dumbbell",
+     "version": "One leg, dumbbell",
+     "equipment": "Dumbbell",
+     "primary": [
+      "hamstring"
+     ],
+     "secondary": [
+      "gluteal",
+      "lower_back"
+     ],
+     "picture_from": "x:Kettlebell_One-Legged_Deadlift",
+     "steps": [
+      "Stand on one leg with a slight bend in the knee, a dumbbell in the opposite hand.",
+      "Hinge forward at the hip, letting the free leg go straight back behind you.",
+      "Lower the dumbbell towards the floor until you feel a stretch in the back of the standing leg; keep your back straight and hips level.",
+      "Squeeze the glute of the standing leg to come back up.",
+      "Do all reps, then switch legs."
+     ],
+     "tips": [
+      "Hold on to a bench with the free hand if balance is hard."
+     ],
+     "why": "Very common single-leg hamstring and glute exercise. Source: https://www.strengthlog.com/single-leg-romanian-deadlift/"
+    }
+   ],
+   "related": [
+    "deadlift",
+    "good-morning",
+    "leg-curl",
+    "pull-through"
+   ]
+  },
+  {
+   "key": "sumo-deadlift",
+   "name": "Sumo deadlift with bands or chains",
+   "movement": "Wide-stance deadlift from the floor with extra band or chain resistance (powerlifting).",
+   "members": [
+    {
+     "id": "x:Sumo_Deadlift_with_Bands",
+     "version": "Bands"
+    },
+    {
+     "id": "x:Sumo_Deadlift_with_Chains",
+     "version": "Chains"
+    },
+    {
+     "id": "x:Reverse_Band_Sumo_Deadlift",
+     "version": "Reverse bands"
+    }
+   ],
+   "add": [],
+   "related": [
+    "deadlift",
+    "goblet-squat"
+   ]
+  },
+  {
+   "key": "pull-through",
+   "name": "Pull-through",
+   "movement": "Facing away from a low anchor, hinge at the hips and pull the cable or band through your legs to standing.",
+   "members": [
+    {
+     "id": "x:Pull_Through",
+     "version": "Cable (rope)"
+    },
+    {
+     "id": "x:Band_Good_Morning_Pull_Through",
+     "version": "Band"
+    }
+   ],
+   "add": [],
+   "related": [
+    "kettlebell-swing",
+    "romanian-deadlift",
+    "hip-thrust"
+   ]
+  },
+  {
+   "key": "kettlebell-swing",
+   "name": "Kettlebell swing",
+   "movement": "Swing a weight from between your legs up to chest height (or overhead) with a strong hip thrust.",
+   "members": [
+    {
+     "id": "x:One-Arm_Kettlebell_Swings",
+     "version": "Kettlebell, one arm"
+    },
+    {
+     "id": "x:Vertical_Swing",
+     "version": "Dumbbell, to overhead"
+    }
+   ],
+   "add": [
+    {
+     "name": "Kettlebell Swing - Two Hands",
+     "version": "Kettlebell, two hands",
+     "equipment": "Kettlebell",
+     "primary": [
+      "gluteal",
+      "hamstring"
+     ],
+     "secondary": [
+      "lower_back",
+      "abs",
+      "front_deltoids"
+     ],
+     "picture_from": "x:One-Arm_Kettlebell_Swings",
+     "steps": [
+      "Stand with feet a bit wider than shoulders, a kettlebell on the floor about 30 cm in front of you.",
+      "Hinge at the hips, grab the handle with both hands and hike it back between your legs.",
+      "Snap your hips forward and squeeze your glutes so the kettlebell floats up to chest height, arms straight.",
+      "Let it fall back between your legs while you hinge at the hips again.",
+      "Keep a straight back the whole time; park the kettlebell on the floor when done."
+     ],
+     "tips": [
+      "The power comes from the hips, not the arms."
+     ],
+     "why": "The standard kettlebell exercise in every gym and class. Source: https://www.strengthlog.com/kettlebell-swing/"
+    }
+   ],
+   "related": [
+    "pull-through",
+    "hip-thrust",
+    "kettlebell-clean"
+   ]
+  },
+  {
+   "key": "hip-thrust",
+   "name": "Hip thrust",
+   "movement": "Upper back on a bench (or ball), push your hips up against a weight across them until your body is straight.",
+   "members": [
+    {
+     "id": "x:Barbell_Hip_Thrust",
+     "version": "Barbell"
+    },
+    {
+     "id": "x:Physioball_Hip_Bridge",
+     "version": "Upper back on an exercise ball"
+    }
+   ],
+   "add": [
+    {
+     "name": "Hip Thrust - Machine",
+     "version": "Machine",
+     "equipment": "Machine",
+     "primary": [
+      "gluteal"
+     ],
+     "secondary": [
+      "hamstring"
+     ],
+     "picture_from": "x:Barbell_Hip_Thrust",
+     "steps": [
+      "Sit in the hip thrust machine with your upper back against the pad and the belt or pad over your hips.",
+      "Place your feet flat, about hip width apart, knees bent.",
+      "Push through your heels and lift your hips until your body is straight from shoulders to knees.",
+      "Squeeze your glutes at the top for a second.",
+      "Lower your hips slowly and repeat."
+     ],
+     "tips": [],
+     "why": "Hip thrust machines are now common in commercial gyms. Source: https://www.strengthlog.com/hip-thrust-machine/"
+    },
+    {
+     "name": "Hip Thrust - Smith Machine",
+     "version": "Smith machine",
+     "equipment": "Machine",
+     "primary": [
+      "gluteal"
+     ],
+     "secondary": [
+      "hamstring"
+     ],
+     "picture_from": "x:Barbell_Hip_Thrust",
+     "steps": [
+      "Put a bench sideways in the Smith machine and set the bar low.",
+      "Sit on the floor with your upper back against the bench and the padded bar over your hips.",
+      "Place your feet flat, hip width apart, and twist the bar off the hooks.",
+      "Push your hips up until your body is straight from shoulders to knees, squeeze your glutes.",
+      "Lower slowly, repeat, and twist the bar back onto the hooks when done."
+     ],
+     "tips": [
+      "Use a bar pad or folded mat over your hips."
+     ],
+     "why": "Common way to hip thrust when no machine is free. Source: https://www.strengthlog.com/smith-machine-hip-thrust/"
+    },
+    {
+     "name": "Hip Thrust - Dumbbell",
+     "version": "Dumbbell",
+     "equipment": "Dumbbell",
+     "primary": [
+      "gluteal"
+     ],
+     "secondary": [
+      "hamstring"
+     ],
+     "picture_from": "x:Barbell_Hip_Thrust",
+     "steps": [
+      "Sit on the floor with your upper back against a bench.",
+      "Hold one dumbbell across your hips with both hands.",
+      "Place your feet flat, hip width apart, knees bent.",
+      "Push your hips up until your body is straight from shoulders to knees, squeeze your glutes.",
+      "Lower slowly and repeat."
+     ],
+     "tips": [],
+     "why": "Common lighter version of the hip thrust. Source: https://fitnessvolt.com/dumbbell-hip-thrust/"
+    },
+    {
+     "name": "Hip Thrust - One Leg",
+     "version": "Bodyweight, one leg",
+     "equipment": "Bodyweight",
+     "primary": [
+      "gluteal"
+     ],
+     "secondary": [
+      "hamstring"
+     ],
+     "picture_from": "x:Single_Leg_Glute_Bridge",
+     "steps": [
+      "Sit on the floor with your upper back against a bench.",
+      "Place one foot flat on the floor and lift the other knee up.",
+      "Push through the heel of the foot on the floor to lift your hips until your body is straight.",
+      "Squeeze your glute at the top, then lower slowly.",
+      "Do all reps, then switch legs."
+     ],
+     "tips": [],
+     "why": "Common single-leg glute exercise. Source: https://www.strengthlog.com/one-legged-hip-thrust/"
+    }
+   ],
+   "related": [
+    "glute-bridge",
+    "glute-kickback",
+    "kettlebell-swing"
+   ]
+  },
+  {
+   "key": "glute-bridge",
+   "name": "Glute bridge",
+   "movement": "Lie on your back with knees bent and lift your hips off the floor.",
+   "members": [
+    {
+     "id": "d:bridging",
+     "version": "Bodyweight"
+    },
+    {
+     "id": "x:Barbell_Glute_Bridge",
+     "version": "Barbell"
+    },
+    {
+     "id": "x:Single_Leg_Glute_Bridge",
+     "version": "One leg"
+    },
+    {
+     "id": "x:Hip_Lift_with_Band",
+     "version": "Band across the hips"
+    }
+   ],
+   "add": [],
+   "related": [
+    "hip-thrust",
+    "leg-curl",
+    "glute-kickback"
+   ]
+  },
+  {
+   "key": "glute-kickback",
+   "name": "Glute kickback",
+   "movement": "Kick one leg straight back from the hip against resistance.",
+   "members": [
+    {
+     "id": "x:Glute_Kickback",
+     "version": "On all fours, bodyweight"
+    },
+    {
+     "id": "d:one-legged-cable-kickback",
+     "version": "Cable, standing"
+    },
+    {
+     "id": "d:body-leg-lifts",
+     "version": "Standing, bodyweight"
+    },
+    {
+     "id": "x:Hip_Extension_with_Bands",
+     "version": "Band, standing"
+    }
+   ],
+   "add": [
+    {
+     "name": "Glute Kickback - Machine",
+     "version": "Machine",
+     "equipment": "Machine",
+     "primary": [
+      "gluteal"
+     ],
+     "secondary": [
+      "hamstring"
+     ],
+     "picture_from": "d:one-legged-cable-kickback",
+     "steps": [
+      "Set up the glute kickback machine: chest or hips against the pad, hands on the handles.",
+      "Put one foot on the foot plate (or the pad behind your knee/heel).",
+      "Push the leg back and up from the hip until it is in line with your body.",
+      "Squeeze your glute at the top, then let the leg come back slowly.",
+      "Do all reps, then switch legs."
+     ],
+     "tips": [
+      "Do not arch your lower back to get the leg higher."
+     ],
+     "why": "Glute kickback machines are common in Danish commercial gyms. Source: https://www.strengthlog.com/machine-glute-kickbacks/"
+    }
+   ],
+   "related": [
+    "hip-thrust",
+    "reverse-hyperextension",
+    "hip-abduction"
+   ]
+  },
+  {
+   "key": "reverse-hyperextension",
+   "name": "Reverse hyperextension",
+   "movement": "Lie face down with the hips at the edge and lift the legs up behind you.",
+   "members": [
+    {
+     "id": "x:Reverse_Hyperextension",
+     "version": "Reverse hyper machine"
+    },
+    {
+     "id": "d:flutter-kicks",
+     "version": "Lying, alternating legs"
+    }
+   ],
+   "add": [
+    {
+     "name": "Reverse Hyperextension - Bench",
+     "version": "Flat bench, both legs",
+     "equipment": "Bodyweight",
+     "primary": [
+      "gluteal"
+     ],
+     "secondary": [
+      "hamstring",
+      "lower_back"
+     ],
+     "picture_from": "x:Reverse_Hyperextension",
+     "steps": [
+      "Lie face down on a flat bench with your hips at the end and your legs hanging down.",
+      "Hold the bench firmly with both hands.",
+      "Keep your legs fairly straight and lift them until they are in line with your body.",
+      "Squeeze your glutes at the top for a second.",
+      "Lower your legs slowly and repeat."
+     ],
+     "tips": [],
+     "why": "Common way to do reverse hypers without the machine (section 'Bench Reverse Hyperextensions'). Source: https://fitnessvolt.com/reverse-hyperextension/"
+    }
+   ],
+   "related": [
+    "glute-kickback",
+    "back-extension",
+    "hip-thrust"
+   ]
+  },
+  {
+   "key": "hip-abduction",
+   "name": "Hip abduction",
+   "movement": "Move the leg (or both knees) out to the side against resistance; works the outer hip.",
+   "members": [
+    {
+     "id": "d:thigh-abductor",
+     "version": "Machine, seated"
+    }
+   ],
+   "add": [
+    {
+     "name": "Hip Abduction - Cable",
+     "version": "Cable, standing",
+     "equipment": "Cable",
+     "primary": [
+      "abductors"
+     ],
+     "secondary": [
+      "gluteal"
+     ],
+     "picture_from": null,
+     "steps": [
+      "Put an ankle strap on the outside leg and clip it to a low cable pulley; stand side-on to the machine.",
+      "Hold the machine with the near hand and stand tall.",
+      "Lift the strapped leg out to the side, keeping it straight and your toes pointing forward.",
+      "Lower it slowly back past the standing foot.",
+      "Do all reps, then turn around and switch legs."
+     ],
+     "tips": [],
+     "why": "Common cable glute exercise. Source: https://www.strengthlog.com/cable-machine-hip-abduction/"
+    },
+    {
+     "name": "Hip Abduction - Band, Seated",
+     "version": "Mini band, seated",
+     "equipment": "Bands",
+     "primary": [
+      "abductors"
+     ],
+     "secondary": [
+      "gluteal"
+     ],
+     "picture_from": "d:thigh-abductor",
+     "steps": [
+      "Sit on a bench with a mini band around your legs just above the knees.",
+      "Place your feet flat, about hip width apart.",
+      "Push your knees out against the band as far as you can.",
+      "Hold for a second, then let them come back slowly.",
+      "Repeat."
+     ],
+     "tips": [],
+     "why": "Very common glute warm-up and finisher. Source: https://www.strengthlog.com/hip-abduction-against-band/"
+    },
+    {
+     "name": "Clamshell",
+     "version": "Lying on the side, band",
+     "equipment": "Bands",
+     "primary": [
+      "abductors"
+     ],
+     "secondary": [
+      "gluteal"
+     ],
+     "picture_from": null,
+     "steps": [
+      "Lie on your side with hips and knees bent about 45 degrees, a mini band just above the knees.",
+      "Keep your feet together and your hips stacked.",
+      "Lift the top knee as high as you can without rolling your hips back.",
+      "Lower it slowly.",
+      "Do all reps, then switch sides."
+     ],
+     "tips": [
+      "Can also be done without a band."
+     ],
+     "why": "Standard glute and hip exercise in gyms and physiotherapy. Source: https://www.strengthlog.com/clamshells/"
+    }
+   ],
+   "related": [
+    "band-walk",
+    "glute-kickback",
+    "hip-adduction"
+   ]
+  },
+  {
+   "key": "band-walk",
+   "name": "Band walk",
+   "movement": "Walk with a band around the legs, keeping tension on the band to work the outer hips.",
+   "members": [
+    {
+     "id": "x:Monster_Walk",
+     "version": "Forward and diagonal (monster walk)"
+    }
+   ],
+   "add": [
+    {
+     "name": "Lateral Band Walk",
+     "version": "Sideways",
+     "equipment": "Bands",
+     "primary": [
+      "abductors"
+     ],
+     "secondary": [
+      "gluteal"
+     ],
+     "picture_from": "x:Monster_Walk",
+     "steps": [
+      "Put a mini band around your legs just above the knees or around the ankles.",
+      "Stand with feet hip width apart and bend your knees slightly, chest up.",
+      "Step sideways with one foot, then follow with the other, keeping tension on the band.",
+      "Take 10-15 steps one way, then go back the other way.",
+      "Keep your toes pointing forward and do not let your feet touch."
+     ],
+     "tips": [],
+     "why": "One of the most common glute warm-ups. Source: https://www.strengthlog.com/lateral-walk-with-band/"
+    }
+   ],
+   "related": [
+    "hip-abduction",
+    "glute-bridge"
+   ]
+  },
+  {
+   "key": "hip-adduction",
+   "name": "Hip adduction",
+   "movement": "Pull the leg (or both knees) in towards the middle against resistance; works the inner thigh.",
+   "members": [
+    {
+     "id": "d:thigh-adductor",
+     "version": "Machine, seated"
+    },
+    {
+     "id": "d:hip-adduction",
+     "version": "Cable, standing"
+    },
+    {
+     "id": "x:Band_Hip_Adductions",
+     "version": "Band, standing"
+    }
+   ],
+   "add": [
+    {
+     "name": "Copenhagen Plank",
+     "version": "Side plank, top leg on a bench",
+     "equipment": "Bodyweight",
+     "primary": [
+      "adductor"
+     ],
+     "secondary": [
+      "obliques",
+      "abs"
+     ],
+     "picture_from": null,
+     "steps": [
+      "Lie on your side next to a bench and put the inside of your top foot or knee on the bench.",
+      "Lean on your lower forearm, elbow under the shoulder.",
+      "Lift your hips until your body is straight; the bottom leg hangs free or lifts up to the bench.",
+      "Hold the position (for example 10-30 seconds) or lower and lift the hips for reps.",
+      "Switch sides."
+     ],
+     "tips": [
+      "Easier: put the knee on the bench instead of the foot."
+     ],
+     "why": "Danish-developed inner-thigh exercise, widely used in football and gyms. Sources: https://www.strengthlog.com/copenhagen-plank/, https://fitnessvolt.com/copenhagen-plank/"
+    }
+   ],
+   "related": [
+    "hip-abduction",
+    "lateral-lunge",
+    "goblet-squat"
+   ]
+  },
+  {
+   "key": "standing-calf-raise",
+   "name": "Standing calf raise",
+   "movement": "Stand with straight knees and rise up on your toes, then lower the heels.",
+   "members": [
+    {
+     "id": "d:standing-calf-raises-using-machine",
+     "version": "Standing machine"
+    },
+    {
+     "id": "d:standing-barbell-calf-raise",
+     "version": "Barbell"
+    },
+    {
+     "id": "x:Standing_Dumbbell_Calf_Raise",
+     "version": "Dumbbells"
+    },
+    {
+     "id": "x:Smith_Machine_Calf_Raise",
+     "version": "Smith machine"
+    },
+    {
+     "id": "d:calf-raises-with-band",
+     "version": "Band"
+    },
+    {
+     "id": "x:Calf_Raise_On_A_Dumbbell",
+     "version": "Standing on a dumbbell (balance)"
+    },
+    {
+     "id": "d:rocking-standing-calf-raise-with-barbell",
+     "version": "Barbell, rocking to the heels"
+    },
+    {
+     "id": "d:donkey-calf-raises",
+     "version": "Bent over (donkey)"
+    },
+    {
+     "id": "x:Calf_Press",
+     "version": "Calf press machine"
+    },
+    {
+     "id": "d:calves-press-on-leg-machine",
+     "version": "On the leg press"
+    }
+   ],
+   "add": [
+    {
+     "name": "Calf Raise - Bodyweight",
+     "version": "Bodyweight, on a step",
+     "equipment": "Bodyweight",
+     "primary": [
+      "calves"
+     ],
+     "secondary": [],
+     "picture_from": "x:Calf_Raise_On_A_Dumbbell",
+     "steps": [
+      "Stand with the balls of your feet on a step, heels hanging off the edge.",
+      "Hold on to a rail or wall for balance.",
+      "Lower your heels as far as you can.",
+      "Rise up on your toes as high as you can and hold for a second.",
+      "Lower slowly and repeat."
+     ],
+     "tips": [],
+     "why": "The most basic calf exercise. Source: https://www.strengthlog.com/heel-raise/"
+    },
+    {
+     "name": "Calf Raise - One Leg, Dumbbell",
+     "version": "One leg, dumbbell",
+     "equipment": "Dumbbell",
+     "primary": [
+      "calves"
+     ],
+     "secondary": [],
+     "picture_from": "x:Standing_Dumbbell_Calf_Raise",
+     "steps": [
+      "Stand on one foot on a step with the heel hanging off, a dumbbell in the same-side hand.",
+      "Hold on to something with the other hand for balance.",
+      "Lower the heel as far as you can.",
+      "Rise up on your toes as high as you can.",
+      "Do all reps, then switch legs."
+     ],
+     "tips": [],
+     "why": "Common calf exercise when there is no calf machine. Source: https://www.strengthlog.com/heel-raise/"
+    }
+   ],
+   "related": [
+    "seated-calf-raise"
+   ]
+  },
+  {
+   "key": "seated-calf-raise",
+   "name": "Seated calf raise",
+   "movement": "Sit with bent knees and a weight on the thighs and rise up on your toes.",
+   "members": [
+    {
+     "id": "d:seated-calf-raise-using-machine",
+     "version": "Seated machine"
+    },
+    {
+     "id": "d:seated-calf-raise-with-barbell",
+     "version": "Barbell on the knees"
+    },
+    {
+     "id": "d:seated-one-leg-calf-raise-with-dumbbell",
+     "version": "One leg, dumbbell"
+    }
+   ],
+   "add": [],
+   "related": [
+    "standing-calf-raise"
+   ]
+  },
+  {
+   "key": "clean",
+   "name": "Clean (Olympic)",
+   "movement": "Pull a barbell (or dumbbells) explosively from the floor or hang and catch it on the front of the shoulders.",
+   "members": [
+    {
+     "id": "x:Clean",
+     "version": "Barbell, squat clean from the floor"
+    },
+    {
+     "id": "x:Power_Clean",
+     "version": "Barbell, power clean"
+    },
+    {
+     "id": "x:Hang_Clean",
+     "version": "Barbell, from the hang"
+    },
+    {
+     "id": "x:Hang_Clean_-_Below_the_Knees",
+     "version": "Barbell, hang below the knees"
+    },
+    {
+     "id": "x:Clean_from_Blocks",
+     "version": "Barbell, from blocks"
+    },
+    {
+     "id": "x:Power_Clean_from_Blocks",
+     "version": "Barbell, power clean from blocks"
+    },
+    {
+     "id": "x:Split_Clean",
+     "version": "Barbell, split landing"
+    },
+    {
+     "id": "x:Dumbbell_Clean",
+     "version": "Dumbbells"
+    },
+    {
+     "id": "x:Smith_Machine_Hang_Power_Clean",
+     "version": "Smith machine, hang power clean"
+    }
+   ],
+   "add": [
+    {
+     "name": "Hang Power Clean",
+     "version": "Barbell, hang power clean",
+     "equipment": "Barbell",
+     "primary": [
+      "hamstring",
+      "quadriceps"
+     ],
+     "secondary": [
+      "gluteal",
+      "trapezius",
+      "calves",
+      "lower_back"
+     ],
+     "picture_from": "x:Hang_Clean",
+     "steps": [
+      "Stand holding the bar with straight arms, hands just outside your thighs, overhand grip.",
+      "Push your hips back and slide the bar down to just above the knees, back straight.",
+      "Jump: extend hips, knees and ankles hard and shrug, keeping the bar close.",
+      "Pull yourself under and catch the bar on the front of your shoulders in a quarter squat, elbows high.",
+      "Stand up, then lower the bar back to your thighs with control."
+     ],
+     "tips": [
+      "Learn it with a light bar first, ideally with a coach."
+     ],
+     "why": "The most common clean version in athletic and CrossFit training. Source: https://www.strengthlog.com/hang-power-clean/"
+    }
+   ],
+   "related": [
+    "olympic-pull",
+    "snatch",
+    "kettlebell-clean",
+    "clean-and-press"
+   ]
+  },
+  {
+   "key": "kettlebell-clean",
+   "name": "Kettlebell clean",
+   "movement": "Swing a kettlebell from between the legs up to the rack position at the shoulder.",
+   "members": [
+    {
+     "id": "x:One-Arm_Kettlebell_Clean",
+     "version": "One kettlebell, one arm"
+    },
+    {
+     "id": "x:Kettlebell_Dead_Clean",
+     "version": "One kettlebell, from the floor (dead clean)"
+    },
+    {
+     "id": "x:Kettlebell_Hang_Clean",
+     "version": "One kettlebell, from the hang"
+    },
+    {
+     "id": "x:Two-Arm_Kettlebell_Clean",
+     "version": "Two kettlebells together"
+    },
+    {
+     "id": "x:Alternating_Hang_Clean",
+     "version": "Two kettlebells, one at a time"
+    },
+    {
+     "id": "x:Double_Kettlebell_Alternating_Hang_Clean",
+     "version": "Two kettlebells, swap in one move"
+    },
+    {
+     "id": "x:Open_Palm_Kettlebell_Clean",
+     "version": "Open palm, two hands"
+    },
+    {
+     "id": "x:One-Arm_Open_Palm_Kettlebell_Clean",
+     "version": "Open palm, one arm"
+    }
+   ],
+   "add": [],
+   "related": [
+    "kettlebell-swing",
+    "clean",
+    "kettlebell-jerk"
+   ]
+  },
+  {
+   "key": "snatch",
+   "name": "Snatch (Olympic)",
+   "movement": "Pull the bar from the floor (or hang) to straight arms overhead in one movement.",
+   "members": [
+    {
+     "id": "x:Snatch",
+     "version": "Barbell, squat snatch"
+    },
+    {
+     "id": "x:Power_Snatch",
+     "version": "Barbell, power snatch"
+    },
+    {
+     "id": "x:Hang_Snatch",
+     "version": "Barbell, from the hang"
+    },
+    {
+     "id": "x:Hang_Snatch_-_Below_Knees",
+     "version": "Barbell, hang below the knees"
+    },
+    {
+     "id": "x:Snatch_from_Blocks",
+     "version": "Barbell, from blocks"
+    },
+    {
+     "id": "x:Power_Snatch_from_Blocks",
+     "version": "Barbell, power snatch from blocks"
+    },
+    {
+     "id": "x:Split_Snatch",
+     "version": "Barbell, split landing"
+    },
+    {
+     "id": "x:Muscle_Snatch",
+     "version": "Barbell, muscle snatch (no dip)"
+    },
+    {
+     "id": "d:one-arm-snatch-with-barbell",
+     "version": "Barbell, one arm"
+    }
+   ],
+   "add": [],
+   "related": [
+    "clean",
+    "snatch-balance",
+    "olympic-pull",
+    "kettlebell-snatch"
+   ]
+  },
+  {
+   "key": "olympic-pull",
+   "name": "Clean and snatch pull",
+   "movement": "Pull the bar from the floor to full extension with a shrug, without catching it.",
+   "members": [
+    {
+     "id": "x:Clean_Pull",
+     "version": "Clean grip, pull"
+    },
+    {
+     "id": "x:Clean_Deadlift",
+     "version": "Clean grip, deadlift only"
+    },
+    {
+     "id": "x:Snatch_Pull",
+     "version": "Snatch grip, pull"
+    }
+   ],
+   "add": [],
+   "related": [
+    "clean",
+    "snatch",
+    "deadlift"
+   ]
+  },
+  {
+   "key": "snatch-balance",
+   "name": "Snatch balance",
+   "movement": "Drop quickly under a bar on your back into an overhead squat.",
+   "members": [
+    {
+     "id": "x:Snatch_Balance",
+     "version": "Snatch balance"
+    },
+    {
+     "id": "x:Heaving_Snatch_Balance",
+     "version": "Heaving (with a dip and drive)"
+    }
+   ],
+   "add": [],
+   "related": [
+    "overhead-squat",
+    "snatch"
+   ]
+  },
+  {
+   "key": "jerk",
+   "name": "Jerk (Olympic)",
+   "movement": "Dip and drive a bar from the shoulders to overhead and drop under it.",
+   "members": [
+    {
+     "id": "x:Power_Jerk",
+     "version": "Power jerk"
+    },
+    {
+     "id": "x:Split_Jerk",
+     "version": "Split jerk"
+    },
+    {
+     "id": "x:Squat_Jerk",
+     "version": "Squat jerk"
+    },
+    {
+     "id": "x:Jerk_Dip_Squat",
+     "version": "Dip only (drill)"
+    }
+   ],
+   "add": [],
+   "related": [
+    "push-press",
+    "clean-and-press",
+    "kettlebell-jerk"
+   ]
+  },
+  {
+   "key": "box-jump",
+   "name": "Box jump",
+   "movement": "Jump with both feet onto (or over) a box or bench.",
+   "members": [
+    {
+     "id": "x:Front_Box_Jump",
+     "version": "Onto a box"
+    },
+    {
+     "id": "x:Box_Jump_Multiple_Response",
+     "version": "Several boxes in a row"
+    },
+    {
+     "id": "x:Lateral_Box_Jump",
+     "version": "Sideways"
+    },
+    {
+     "id": "x:Dumbbell_Seated_Box_Jump",
+     "version": "From sitting, holding dumbbells"
+    },
+    {
+     "id": "x:Bench_Jump",
+     "version": "Over a bench"
+    },
+    {
+     "id": "x:Quick_Leap",
+     "version": "Onto a box and straight up again"
+    }
+   ],
+   "add": [],
+   "related": [
+    "jump-squat",
+    "depth-jump",
+    "hops"
+   ]
+  },
+  {
+   "key": "depth-jump",
+   "name": "Depth jump",
+   "movement": "Step off a box, land and jump again at once.",
+   "members": [
+    {
+     "id": "x:Linear_Depth_Jump",
+     "version": "To another box"
+    },
+    {
+     "id": "x:Depth_Jump_Leap",
+     "version": "To a higher box"
+    }
+   ],
+   "add": [],
+   "related": [
+    "box-jump",
+    "hops"
+   ]
+  },
+  {
+   "key": "hops",
+   "name": "Cone and hurdle hops",
+   "movement": "Hop over a row of cones or hurdles, rebounding straight into the next hop.",
+   "members": [
+    {
+     "id": "x:Front_Cone_Hops_or_hurdle_hops",
+     "version": "Forward, both feet"
+    },
+    {
+     "id": "x:Lateral_Cone_Hops",
+     "version": "Sideways, both feet"
+    },
+    {
+     "id": "x:Single-Leg_Hop_Progression",
+     "version": "Forward, one leg"
+    },
+    {
+     "id": "x:Single-Leg_Lateral_Hop",
+     "version": "Sideways, one leg"
+    }
+   ],
+   "add": [],
+   "related": [
+    "box-jump",
+    "bound"
+   ]
+  },
+  {
+   "key": "split-jump",
+   "name": "Split jump",
+   "movement": "Jump from a lunge position and land in a lunge.",
+   "members": [
+    {
+     "id": "x:Split_Jump",
+     "version": "Same leg in front"
+    },
+    {
+     "id": "x:Scissors_Jump",
+     "version": "Switch legs in the air"
+    },
+    {
+     "id": "x:Lunge_Sprint",
+     "version": "Smith machine, switch legs (lunge sprint)"
+    }
+   ],
+   "add": [],
+   "related": [
+    "jump-squat",
+    "lunge"
+   ]
+  },
+  {
+   "key": "bound",
+   "name": "Bound",
+   "movement": "Long springy jumps from one leg to the other.",
+   "members": [
+    {
+     "id": "x:Lateral_Bound",
+     "version": "Sideways"
+    },
+    {
+     "id": "x:Alternate_Leg_Diagonal_Bound",
+     "version": "Diagonal"
+    }
+   ],
+   "add": [],
+   "related": [
+    "hops",
+    "broad-jump"
+   ]
+  },
+  {
+   "key": "broad-jump",
+   "name": "Standing long jump",
+   "movement": "Jump as far as you can from standing with both feet.",
+   "members": [
+    {
+     "id": "x:Standing_Long_Jump",
+     "version": "Forward"
+    },
+    {
+     "id": "x:Side_Standing_Long_Jump",
+     "version": "Sideways"
+    }
+   ],
+   "add": [],
+   "related": [
+    "box-jump",
+    "bound"
+   ]
+  },
+  {
+   "key": "sled",
+   "name": "Sled push and drag",
+   "movement": "Push or pull a weighted sled across the floor.",
+   "members": [
+    {
+     "id": "x:Sled_Push",
+     "version": "Push"
+    },
+    {
+     "id": "x:Prowler_Sprint",
+     "version": "Push, sprinting (prowler)"
+    },
+    {
+     "id": "x:Sled_Drag_-_Harness",
+     "version": "Drag forward with a harness"
+    },
+    {
+     "id": "x:Backward_Drag",
+     "version": "Drag walking backwards"
+    },
+    {
+     "id": "x:Bear_Crawl_Sled_Drags",
+     "version": "Drag while bear crawling"
+    }
+   ],
+   "add": [],
+   "related": [
+    "walking-lunge",
+    "treadmill"
+   ]
+  },
+  {
+   "key": "treadmill",
+   "name": "Treadmill",
+   "movement": "Walk, jog or run on a treadmill.",
+   "members": [
+    {
+     "id": "x:Walking_Treadmill",
+     "version": "Walking"
+    },
+    {
+     "id": "x:Jogging_Treadmill",
+     "version": "Jogging"
+    },
+    {
+     "id": "x:Running_Treadmill",
+     "version": "Running"
+    }
+   ],
+   "add": [],
+   "related": [
+    "exercise-bike",
+    "stair-climber"
+   ]
+  },
+  {
+   "key": "exercise-bike",
+   "name": "Cycling",
+   "movement": "Pedal on a bike, indoors or outdoors.",
+   "members": [
+    {
+     "id": "x:Bicycling_Stationary",
+     "version": "Exercise bike"
+    },
+    {
+     "id": "x:Recumbent_Bike",
+     "version": "Recumbent bike"
+    },
+    {
+     "id": "x:Bicycling",
+     "version": "Outdoors"
+    }
+   ],
+   "add": [],
+   "related": [
+    "treadmill",
+    "stair-climber"
+   ]
+  },
+  {
+   "key": "stair-climber",
+   "name": "Stair climber",
+   "movement": "Climb on a stair machine.",
+   "members": [
+    {
+     "id": "x:Stairmaster",
+     "version": "Stepper (pedals)"
+    },
+    {
+     "id": "x:Step_Mill",
+     "version": "Step mill (moving stairs)"
+    }
+   ],
+   "add": [],
+   "related": [
+    "treadmill",
+    "exercise-bike",
+    "step-up"
+   ]
+  }
+ ],
+ "duplicates": [
+  {
+   "keep": "d:walking-lunges",
+   "drop": "x:Barbell_Walking_Lunge",
+   "why": "Both are the barbell walking lunge (bar on the back, step forward into the next lunge); keep the original Everkinetic drawing."
+  },
+  {
+   "keep": "d:side-squats-with-barbell",
+   "drop": "x:Barbell_Side_Split_Squat",
+   "why": "Same steps: bar on the back, wide stance, lead foot turned out, bend that knee with the other leg straight (side lunge with a barbell)."
+  },
+  {
+   "keep": "d:hip-adduction",
+   "drop": "x:Cable_Hip_Adduction",
+   "why": "Both: ankle cuff on a low cable, standing, pull the leg in front of the standing leg."
+  },
+  {
+   "keep": "d:lying-squat",
+   "drop": "x:Lying_Machine_Squat",
+   "why": "Both are the lying squat machine; the x: drawing actually shows a 45-degree leg press, so it would mislead."
+  },
+  {
+   "keep": "d:body-leg-lifts",
+   "drop": "x:Leg_Lift",
+   "why": "Both: standing, holding a support, lift one leg back with a bent knee; the drawings show the same movement."
+  },
+  {
+   "keep": "x:Smith_Machine_Calf_Raise",
+   "drop": "d:smith-machine-reverse-calf-raises",
+   "why": "Both drawings show a standing Smith machine calf raise on a block; the d: steps (\"reverse\", lean forward) are confusing, the x: steps are clear."
+  },
+  {
+   "keep": "x:Front_Cone_Hops_or_hurdle_hops",
+   "drop": "x:Hurdle_Hops",
+   "why": "Identical steps (two-foot hops over a row of cones or hurdles); the kept name says both."
+  },
+  {
+   "keep": "d:barbell-good-mornings",
+   "drop": "x:Good_Morning",
+   "why": "Same exercise: bar on the back of the shoulders, knees slightly bent, bend forward at the hips to about parallel and come back up. d:barbell-good-mornings is already in the back group's good-morning family; x:Good_Morning was in no family."
+  }
+ ]
+}

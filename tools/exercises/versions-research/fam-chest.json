@@ -1,0 +1,1001 @@
+{
+ "checked": "Checker (15 Dec 2026): 1) cable-crossover: removed x:Cable_Iron_Cross (pulls straight arms DOWN to the sides from a T = shoulder adduction/lats, not a crossover). 2) push-up: x:Clock_Push-Up moved to plyometric-push-up (its steps are a jumping push-up, label 'hands walk around' was wrong); added missing visible members x:Close-Grip_Push-Up_off_of_a_Dumbbell and x:Isometric_Wipers (side-to-side push-up, its drawing = archer push-up), so the 'Archer Push-Up' addition was dropped as a duplicate. 3) chest-fly: dropped 'Pec Deck Fly - Handles' (d:butterfly-machine IS the pec deck; its drawing even shows handles) and relabelled it 'Pec deck (machine)'. 4) squeeze-press: removed x:Isometric_Chest_Squeezes (a static hold, no press). 5) picture_from set to null where the body position differs: Knee Push-Up (picture is on the toes), Wall Push-Up (picture is hands on a low stand), Cross-Bench Dumbbell Pullover (picture lies along the bench). 6) Sources replaced where the page did not show that exercise: Seated Cable Fly (barbend page is the machine) -> strengthlog; Cable Fly - One Arm (inspireusa page has only two-arm flyes) -> coachweb; Weighted Push-Up (healthline has no weighted push-up) -> fitnessvolt; Cross-Bench Pullover (barbend = lengthwise) -> americangrit. Other checked URLs matched (elitefts pause bench, ACE single-arm chest press, NASM archer, barbend hex press, strengthlog KB floor press, weighttraining.guide assisted dip, puregym cable flyes, fitnessvolt deficit). Ids, hidden flags, duplicates and related keys verified.",
+ "group": "chest",
+ "families": [
+  {
+   "key": "bench-press",
+   "name": "Bench press",
+   "movement": "Lying flat on a bench, press a weight up from the chest until the arms are straight.",
+   "members": [
+    {
+     "id": "d:bench-press",
+     "version": "Barbell"
+    },
+    {
+     "id": "d:wide-grip-bench-press",
+     "version": "Wide grip"
+    },
+    {
+     "id": "d:close-grip-barbell-bench-press",
+     "version": "Close grip"
+    },
+    {
+     "id": "d:bench-press-dumbbell",
+     "version": "Dumbbells"
+    },
+    {
+     "id": "x:Dumbbell_Bench_Press_with_Neutral_Grip",
+     "version": "Dumbbells, palms facing"
+    },
+    {
+     "id": "d:one-arm-bench-press",
+     "version": "One arm (dumbbell)"
+    },
+    {
+     "id": "d:smith-machine-bench-press",
+     "version": "Smith machine"
+    },
+    {
+     "id": "d:barbell-neck-press",
+     "version": "To the neck (guillotine)"
+    },
+    {
+     "id": "x:Bench_Press_-_With_Bands",
+     "version": "Bands"
+    },
+    {
+     "id": "x:Chain_Press",
+     "version": "Chains on handles"
+    },
+    {
+     "id": "x:Bench_Press_-_Powerlifting",
+     "version": "Powerlifting (arched)"
+    },
+    {
+     "id": "x:Bench_Press_with_Chains",
+     "version": "Barbell + chains"
+    },
+    {
+     "id": "x:Reverse_Band_Bench_Press",
+     "version": "Reverse bands"
+    },
+    {
+     "id": "x:Board_Press",
+     "version": "Board press"
+    },
+    {
+     "id": "x:Pin_Presses",
+     "version": "Pin press"
+    }
+   ],
+   "add": [
+    {
+     "name": "Bench Press - Paused",
+     "version": "Paused",
+     "equipment": "Barbell",
+     "primary": [
+      "chest"
+     ],
+     "secondary": [
+      "front_deltoids",
+      "triceps"
+     ],
+     "picture_from": "d:bench-press",
+     "steps": [
+      "Lie on a flat bench with your eyes under the bar, feet flat on the floor and shoulder blades pulled together.",
+      "Take the bar slightly wider than shoulder width and lift it out of the rack over your chest.",
+      "Lower the bar under control to the lower part of your chest.",
+      "Hold it still on the chest for 1-2 seconds without bouncing or relaxing.",
+      "Press the bar straight up until your arms are straight, then start the next rep."
+     ],
+     "tips": [
+      "Use about 10-15 % less weight than for a normal bench press.",
+      "Use a spotter or safety bars for heavy sets."
+     ],
+     "why": "Standard competition-style bench and a staple in strength programs (paused bench is how a powerlifting bench is judged). Source: https://elitefts.com/education/exercise-index/elitefts-pause-bench-press"
+    }
+   ],
+   "related": [
+    "incline-bench-press",
+    "decline-bench-press",
+    "chest-press",
+    "push-up"
+   ]
+  },
+  {
+   "key": "incline-bench-press",
+   "name": "Incline bench press",
+   "movement": "On a bench set to 30-45 degrees, press a weight up from the upper chest.",
+   "members": [
+    {
+     "id": "d:incline-bench-press",
+     "version": "Barbell"
+    },
+    {
+     "id": "d:incline-dumbbell-press",
+     "version": "Dumbbells"
+    },
+    {
+     "id": "d:hammer-grip-incline-bench-press",
+     "version": "Dumbbells, palms facing"
+    },
+    {
+     "id": "d:smith-machine-incline-bench-press",
+     "version": "Smith machine"
+    },
+    {
+     "id": "d:incline-chest-press",
+     "version": "Machine"
+    },
+    {
+     "id": "x:Leverage_Incline_Chest_Press",
+     "version": "Plate-loaded machine"
+    },
+    {
+     "id": "x:Incline_Cable_Chest_Press",
+     "version": "Cable"
+    },
+    {
+     "id": "d:incline-bench-press-with-bands",
+     "version": "Bands"
+    }
+   ],
+   "add": [
+    {
+     "name": "Low Incline Dumbbell Press",
+     "version": "Low incline (15-30°)",
+     "equipment": "Dumbbell",
+     "primary": [
+      "chest"
+     ],
+     "secondary": [
+      "front_deltoids",
+      "triceps"
+     ],
+     "picture_from": "d:incline-dumbbell-press",
+     "steps": [
+      "Set an adjustable bench to a low incline, about 15-30 degrees.",
+      "Sit with a dumbbell on each thigh, lie back and bring the dumbbells to the sides of your upper chest.",
+      "Keep your shoulder blades pulled back and your elbows about 45 degrees from your body.",
+      "Press the dumbbells up and slightly in until your arms are straight over your upper chest.",
+      "Lower them slowly back to the sides of your chest."
+     ],
+     "tips": [
+      "A lower angle keeps more of the work on the upper chest and less on the front of the shoulders."
+     ],
+     "why": "Very common upper-chest press; the low angle is the usual coaching advice. Source: https://www.puregym.com/exercises/chest/bench-press/incline-dumbbell-press/"
+    }
+   ],
+   "related": [
+    "bench-press",
+    "chest-press",
+    "cable-crossover"
+   ]
+  },
+  {
+   "key": "decline-bench-press",
+   "name": "Decline bench press",
+   "movement": "Head lower than the hips on a decline bench, press a weight up from the lower chest.",
+   "members": [
+    {
+     "id": "d:decline-barbell-bench-press",
+     "version": "Barbell"
+    },
+    {
+     "id": "d:wide-grip-decline-bench-press",
+     "version": "Barbell, wide grip"
+    },
+    {
+     "id": "d:decline-dumbbell-bench-press",
+     "version": "Dumbbells"
+    },
+    {
+     "id": "x:Smith_Machine_Decline_Press",
+     "version": "Smith machine"
+    },
+    {
+     "id": "d:decline-chest-press",
+     "version": "Machine"
+    },
+    {
+     "id": "x:Leverage_Decline_Chest_Press",
+     "version": "Plate-loaded machine"
+    }
+   ],
+   "add": [],
+   "related": [
+    "bench-press",
+    "chest-dip",
+    "cable-crossover"
+   ]
+  },
+  {
+   "key": "chest-press",
+   "name": "Seated & standing chest press",
+   "movement": "Push handles straight forward from the chest on a machine or with cables, sitting or standing.",
+   "members": [
+    {
+     "id": "d:machine-bench-press",
+     "version": "Machine"
+    },
+    {
+     "id": "x:Leverage_Chest_Press",
+     "version": "Plate-loaded machine"
+    },
+    {
+     "id": "x:Cable_Chest_Press",
+     "version": "Cable, seated"
+    },
+    {
+     "id": "x:Standing_Cable_Chest_Press",
+     "version": "Cable, standing"
+    }
+   ],
+   "add": [
+    {
+     "name": "Chest Press Machine - One Arm",
+     "version": "One arm",
+     "equipment": "Machine",
+     "primary": [
+      "chest"
+     ],
+     "secondary": [
+      "front_deltoids",
+      "triceps"
+     ],
+     "picture_from": "d:machine-bench-press",
+     "steps": [
+      "Set the seat so the handles are level with the middle of your chest.",
+      "Sit with your back against the pad, feet flat, and hold one handle; rest the other hand on your thigh or the frame.",
+      "Press the handle forward until your arm is straight without locking the elbow hard.",
+      "Bring it back slowly until you feel a stretch in the chest.",
+      "Do all reps on one side, then switch arms."
+     ],
+     "tips": [
+      "Works best on machines with separate arms (iso-lateral), such as plate-loaded chest presses."
+     ],
+     "why": "Iso-lateral chest press machines (separate arms) are standard in commercial gyms and are made for one-arm work. Source: https://www.lifefitness.com/en-eu/catalog/strength-training/plate-loaded/plate-loaded-iso-lateral-bench-press"
+    },
+    {
+     "name": "Cable Chest Press - One Arm",
+     "version": "One arm, standing",
+     "equipment": "Cable",
+     "primary": [
+      "chest"
+     ],
+     "secondary": [
+      "front_deltoids",
+      "triceps",
+      "obliques"
+     ],
+     "picture_from": "x:Standing_Cable_Chest_Press",
+     "steps": [
+      "Set one pulley at chest height with a single handle.",
+      "Stand with your back to the machine in a split stance and hold the handle beside your chest.",
+      "Brace your stomach and press the handle straight forward until your arm is straight.",
+      "Do not let your body twist towards the cable.",
+      "Return slowly and switch arms after the set."
+     ],
+     "tips": [
+      "Start lighter than with two arms: the body has to fight the twist."
+     ],
+     "why": "Common cable-station chest exercise. Source: https://www.acefitness.org/education-and-resources/lifestyle/exercise-library/338/single-arm-chest-press"
+    },
+    {
+     "name": "Band Chest Press - Standing",
+     "version": "Band",
+     "equipment": "Bands",
+     "primary": [
+      "chest"
+     ],
+     "secondary": [
+      "front_deltoids",
+      "triceps"
+     ],
+     "picture_from": "x:Standing_Cable_Chest_Press",
+     "steps": [
+      "Fasten a resistance band at chest height behind you (or put it around your upper back).",
+      "Hold one end in each hand at the sides of your chest and step forward until the band is tight.",
+      "Stand in a split stance and brace your stomach.",
+      "Press both hands forward until your arms are straight.",
+      "Return slowly to the chest."
+     ],
+     "tips": [
+      "Check the band and the anchor before every set."
+     ],
+     "why": "Standard band chest exercise for home and warm-ups. Source: https://www.healthline.com/health/fitness/resistance-band-chest-workout"
+    }
+   ],
+   "related": [
+    "bench-press",
+    "push-up",
+    "chest-fly"
+   ]
+  },
+  {
+   "key": "chest-fly",
+   "name": "Chest fly",
+   "movement": "Arms open wide and come together in an arc over the chest with only a slight bend in the elbows (lying or seated).",
+   "members": [
+    {
+     "id": "d:dumbbell-flys",
+     "version": "Dumbbells, flat"
+    },
+    {
+     "id": "d:incline-dumbbell-flys",
+     "version": "Dumbbells, incline"
+    },
+    {
+     "id": "d:incline-flys-twist",
+     "version": "Dumbbells, incline with twist"
+    },
+    {
+     "id": "d:decline-dumbbell-flys",
+     "version": "Dumbbells, decline"
+    },
+    {
+     "id": "d:one-arm-flat-bench-flys",
+     "version": "One arm (dumbbell)"
+    },
+    {
+     "id": "d:flat-bench-cable-flys",
+     "version": "Cable, flat bench"
+    },
+    {
+     "id": "d:incline-cable-flys",
+     "version": "Cable, incline bench"
+    },
+    {
+     "id": "d:butterfly-machine",
+     "version": "Pec deck (machine)"
+    },
+    {
+     "id": "x:Bodyweight_Flyes",
+     "version": "Bodyweight (rolling bars)"
+    }
+   ],
+   "add": [
+    {
+     "name": "Seated Cable Fly",
+     "version": "Cable, seated",
+     "equipment": "Cable",
+     "primary": [
+      "chest"
+     ],
+     "secondary": [
+      "front_deltoids"
+     ],
+     "picture_from": "d:butterfly-machine",
+     "steps": [
+      "Set both pulleys at about shoulder height when you sit and place a bench (back support upright) between them.",
+      "Sit with your back on the support and hold a handle in each hand, arms out to the sides with a slight bend.",
+      "Bring the handles together in front of your chest in a wide arc.",
+      "Squeeze the chest, then let your arms open slowly until you feel a stretch.",
+      "Keep your back against the support all the time."
+     ],
+     "tips": [],
+     "why": "Common cable alternative to the pec deck. Source: https://www.strengthlog.com/seated-cable-chest-fly/"
+    }
+   ],
+   "related": [
+    "cable-crossover",
+    "squeeze-press",
+    "bench-press"
+   ]
+  },
+  {
+   "key": "cable-crossover",
+   "name": "Cable crossover",
+   "movement": "Standing between two cable towers, pull the handles together in front of the body in an arc.",
+   "members": [
+    {
+     "id": "d:cable-crossover",
+     "version": "Mid (shoulder height)"
+    },
+    {
+     "id": "x:Low_Cable_Crossover",
+     "version": "Low to high"
+    },
+    {
+     "id": "x:Single-Arm_Cable_Crossover",
+     "version": "High, one arm at a time"
+    },
+    {
+     "id": "d:crossover-bands",
+     "version": "Bands"
+    }
+   ],
+   "add": [
+    {
+     "name": "Cable Crossover - High to Low",
+     "version": "High to low",
+     "equipment": "Cable",
+     "primary": [
+      "chest"
+     ],
+     "secondary": [
+      "front_deltoids"
+     ],
+     "picture_from": "d:cable-crossover",
+     "steps": [
+      "Set both pulleys above head height and take a handle in each hand.",
+      "Step forward into a split stance and lean slightly forward, arms out to the sides with a slight bend.",
+      "Pull the handles down and together in front of your hips or lower chest.",
+      "Squeeze the chest for a moment.",
+      "Let your arms go back up slowly until you feel a stretch."
+     ],
+     "tips": [
+      "Keep the elbow bend the same: this is a hug, not a press."
+     ],
+     "why": "The classic cable crossover from high pulleys; works the lower chest. Source: https://puregym.com/exercises/chest/chest-fly/cable-flyes"
+    },
+    {
+     "name": "Cable Fly - One Arm",
+     "version": "One arm (one cable)",
+     "equipment": "Cable",
+     "primary": [
+      "chest"
+     ],
+     "secondary": [
+      "front_deltoids"
+     ],
+     "picture_from": "x:Single-Arm_Cable_Crossover",
+     "steps": [
+      "Set one pulley at shoulder height with a single handle.",
+      "Stand side-on to the machine and hold the handle in the hand nearest to it, arm out to the side with a slight bend.",
+      "Pull the handle across in front of your chest in an arc, past the middle of your body.",
+      "Squeeze the chest, then let the arm go back slowly.",
+      "Do all reps, then turn around and train the other side."
+     ],
+     "tips": [
+      "Keep your shoulders square; do not twist the body to help."
+     ],
+     "why": "Common when only one cable stack is free. Source: https://www.coachweb.com/exercises/2256/one-arm-cable-flye"
+    }
+   ],
+   "related": [
+    "chest-fly",
+    "chest-press",
+    "decline-bench-press"
+   ]
+  },
+  {
+   "key": "push-up",
+   "name": "Push-up",
+   "movement": "Body straight from head to heels, lower the chest to the floor and push back up.",
+   "members": [
+    {
+     "id": "d:push-ups",
+     "version": "Standard"
+    },
+    {
+     "id": "x:Push-Up_Wide",
+     "version": "Wide hands"
+    },
+    {
+     "id": "d:push-ups-close-and-wide-hand-versions",
+     "version": "Close and wide hands"
+    },
+    {
+     "id": "d:close-triceps-pushup",
+     "version": "Close hands (diamond)"
+    },
+    {
+     "id": "x:Close-Grip_Push-Up_off_of_a_Dumbbell",
+     "version": "Close hands on a dumbbell"
+    },
+    {
+     "id": "x:Single-Arm_Push-Up",
+     "version": "One arm"
+    },
+    {
+     "id": "x:Isometric_Wipers",
+     "version": "Side to side (archer-style)"
+    },
+    {
+     "id": "x:Suspended_Push-Up",
+     "version": "Suspension straps (TRX)"
+    },
+    {
+     "id": "d:bosu-ball-push-up",
+     "version": "Bosu ball"
+    },
+    {
+     "id": "d:one-armed-biased-push-up",
+     "version": "One hand on a Bosu"
+    },
+    {
+     "id": "x:Push_Up_to_Side_Plank",
+     "version": "To side plank"
+    }
+   ],
+   "add": [
+    {
+     "name": "Knee Push-Up",
+     "version": "On the knees",
+     "equipment": "Bodyweight",
+     "primary": [
+      "chest"
+     ],
+     "secondary": [
+      "front_deltoids",
+      "triceps"
+     ],
+     "picture_from": null,
+     "steps": [
+      "Kneel on a mat and place your hands on the floor a little wider than your shoulders.",
+      "Walk your hands forward until your body is in a straight line from head to knees.",
+      "Tighten your stomach and lower your chest towards the floor by bending your arms.",
+      "Push back up until your arms are straight.",
+      "Keep your hips in line; do not bend at the waist."
+     ],
+     "tips": [
+      "A good step between wall push-ups and full push-ups."
+     ],
+     "why": "The standard beginner push-up. Source: https://www.health.harvard.edu/exercise-and-fitness/modify-your-push-ups-to-meet-your-fitness-level"
+    },
+    {
+     "name": "Weighted Push-Up",
+     "version": "Weighted",
+     "equipment": "Bodyweight",
+     "primary": [
+      "chest"
+     ],
+     "secondary": [
+      "front_deltoids",
+      "triceps"
+     ],
+     "picture_from": "d:push-ups",
+     "steps": [
+      "Put on a weight vest, or have a partner place a weight plate flat on your upper back.",
+      "Get into a push-up position, hands a little wider than your shoulders, body straight.",
+      "Lower your chest to just above the floor.",
+      "Push back up until your arms are straight.",
+      "Have the plate taken off before you come down to the floor."
+     ],
+     "tips": [
+      "Only add weight when you can do 15-20 clean push-ups."
+     ],
+     "why": "Common way to progress push-ups in gyms (vest or plate on the back). Source: https://fitnessvolt.com/weighted-push-up/"
+    },
+    {
+     "name": "Deficit Push-Up",
+     "version": "Hands raised (deficit)",
+     "equipment": "Bodyweight",
+     "primary": [
+      "chest"
+     ],
+     "secondary": [
+      "front_deltoids",
+      "triceps"
+     ],
+     "picture_from": "d:push-ups",
+     "steps": [
+      "Place two push-up handles, dumbbells or weight plates on the floor a little wider than your shoulders.",
+      "Hold them and get into a push-up position with your body straight.",
+      "Lower your chest below the level of your hands for a deeper stretch.",
+      "Push back up until your arms are straight."
+     ],
+     "tips": [
+      "Hexagonal dumbbells are stable enough; round ones can roll."
+     ],
+     "why": "Common push-up progression with push-up handles or plates. Source: https://fitnessvolt.com/deficit-push-ups/"
+    }
+   ],
+   "related": [
+    "bench-press",
+    "incline-push-up",
+    "decline-push-up",
+    "chest-dip"
+   ]
+  },
+  {
+   "key": "incline-push-up",
+   "name": "Incline push-up",
+   "movement": "Push-up with the hands on a bench, bar or wall, so it is easier than on the floor.",
+   "members": [
+    {
+     "id": "x:Incline_Push-Up",
+     "version": "Hands on a bench"
+    },
+    {
+     "id": "x:Incline_Push-Up_Medium",
+     "version": "Hands on a bar"
+    },
+    {
+     "id": "x:Incline_Push-Up_Wide",
+     "version": "Hands on a bar, wide"
+    },
+    {
+     "id": "x:Incline_Push-Up_Reverse_Grip",
+     "version": "Hands on a bar, underhand"
+    },
+    {
+     "id": "x:Incline_Push-Up_Close-Grip",
+     "version": "Hands on a bar, close"
+    }
+   ],
+   "add": [
+    {
+     "name": "Wall Push-Up",
+     "version": "Against a wall",
+     "equipment": "Bodyweight",
+     "primary": [
+      "chest"
+     ],
+     "secondary": [
+      "front_deltoids",
+      "triceps"
+     ],
+     "picture_from": null,
+     "steps": [
+      "Stand facing a wall, about one arm length away.",
+      "Place your palms on the wall at shoulder height, a little wider than your shoulders.",
+      "Keeping your body straight, bend your arms and bring your chest towards the wall.",
+      "Push back until your arms are straight.",
+      "Step further back to make it harder."
+     ],
+     "tips": [
+      "The easiest push-up: a good start for beginners and older lifters."
+     ],
+     "why": "Standard beginner and rehab version of the push-up. Source: https://www.health.harvard.edu/exercise-and-fitness/modify-your-push-ups-to-meet-your-fitness-level"
+    }
+   ],
+   "related": [
+    "push-up",
+    "chest-press"
+   ]
+  },
+  {
+   "key": "decline-push-up",
+   "name": "Decline push-up",
+   "movement": "Push-up with the feet raised, which puts more weight on the arms and works the upper chest.",
+   "members": [
+    {
+     "id": "d:push-up-feet-elevated-2",
+     "version": "Feet on a bench"
+    },
+    {
+     "id": "d:push-ups-with-feet-on-exercise-ball",
+     "version": "Feet on an exercise ball"
+    }
+   ],
+   "add": [],
+   "related": [
+    "push-up",
+    "incline-bench-press"
+   ]
+  },
+  {
+   "key": "plyometric-push-up",
+   "name": "Plyometric push-up",
+   "movement": "A fast, explosive push-up where the hands leave the floor or a box.",
+   "members": [
+    {
+     "id": "x:Plyo_Push-up",
+     "version": "Clap / hands leave the floor"
+    },
+    {
+     "id": "x:Clock_Push-Up",
+     "version": "Clock (jump round in a circle)"
+    },
+    {
+     "id": "x:Plyo_Kettlebell_Pushups",
+     "version": "Over a kettlebell"
+    },
+    {
+     "id": "x:Drop_Push",
+     "version": "Drop from boxes"
+    },
+    {
+     "id": "x:Incline_Push-Up_Depth_Jump",
+     "version": "Incline depth jump"
+    }
+   ],
+   "add": [],
+   "related": [
+    "push-up",
+    "medicine-ball-chest-pass"
+   ]
+  },
+  {
+   "key": "chest-dip",
+   "name": "Chest dip",
+   "movement": "Between parallel bars, lean forward and lower the body by bending the arms, then push back up.",
+   "members": [
+    {
+     "id": "d:chest-dips",
+     "version": "Bodyweight"
+    }
+   ],
+   "add": [
+    {
+     "name": "Chest Dip - Weighted",
+     "version": "Weighted (dip belt)",
+     "equipment": "Bodyweight",
+     "primary": [
+      "chest"
+     ],
+     "secondary": [
+      "front_deltoids",
+      "triceps"
+     ],
+     "picture_from": "d:chest-dips",
+     "steps": [
+      "Hang a weight plate or dumbbell from a dip belt around your hips.",
+      "Grip the bars and jump or step up until your arms are straight.",
+      "Lean your upper body forward and let your elbows move slightly out.",
+      "Lower yourself until your upper arms are about level with the bars.",
+      "Push back up until your arms are straight."
+     ],
+     "tips": [
+      "Master 10-15 clean bodyweight dips before adding weight."
+     ],
+     "why": "Standard progression of the dip. Source: https://www.muscleandstrength.com/exercises/weighted-chest-dip.html"
+    },
+    {
+     "name": "Chest Dip - Assisted Machine",
+     "version": "Assisted (machine)",
+     "equipment": "Machine",
+     "primary": [
+      "chest"
+     ],
+     "secondary": [
+      "front_deltoids",
+      "triceps"
+     ],
+     "picture_from": "d:chest-dips",
+     "steps": [
+      "Choose the help weight on the stack: more weight means more help.",
+      "Kneel or stand on the pad and grip the dip handles with straight arms.",
+      "Lean your upper body forward.",
+      "Lower yourself until your upper arms are about level with the handles.",
+      "Push back up, then lower the help weight over the weeks as you get stronger."
+     ],
+     "tips": [],
+     "why": "Assisted dip/chin machines are standard in commercial gyms. Source: https://weighttraining.guide/exercises/machine-assisted-chest-dip"
+    }
+   ],
+   "related": [
+    "decline-bench-press",
+    "push-up",
+    "decline-push-up"
+   ]
+  },
+  {
+   "key": "pullover",
+   "name": "Pullover",
+   "movement": "Lying on a bench, lower a weight in an arc behind the head and pull it back over the chest.",
+   "members": [
+    {
+     "id": "d:straight-arm-dumbbell-pullover",
+     "version": "Dumbbell, straight arms"
+    },
+    {
+     "id": "d:dumbbell-bent-arm-pullover",
+     "version": "Dumbbell, bent arms"
+    },
+    {
+     "id": "d:bent-arm-pullover",
+     "version": "Barbell, bent arms"
+    },
+    {
+     "id": "d:wide-grip-decline-barbell-pullover",
+     "version": "Barbell, decline"
+    },
+    {
+     "id": "d:barbell-front-raise-pullover",
+     "version": "Barbell, front raise + pullover"
+    },
+    {
+     "id": "d:pullover-stability-ball-weight",
+     "version": "On an exercise ball"
+    }
+   ],
+   "add": [
+    {
+     "name": "Cross-Bench Dumbbell Pullover",
+     "version": "Across the bench",
+     "equipment": "Dumbbell",
+     "primary": [
+      "chest"
+     ],
+     "secondary": [
+      "upper_back",
+      "triceps"
+     ],
+     "picture_from": null,
+     "steps": [
+      "Lie across a flat bench so only your upper back and shoulders are on it, feet flat on the floor and hips a little lower.",
+      "Hold one dumbbell with both hands under the top plate, arms straight up over your chest.",
+      "With a slight bend in the elbows, lower the dumbbell in an arc behind your head until you feel a stretch.",
+      "Pull it back along the same arc to above your chest."
+     ],
+     "tips": [
+      "Start light and keep a firm grip; the weight passes over your face."
+     ],
+     "why": "The classic pullover set-up (Arnold's favourite): lying across the bench, only the shoulders on it, hips below the bench. Source: https://americangrit.com/post/1-move-strength-cross-bench-pull"
+    }
+   ],
+   "related": [
+    "chest-fly",
+    "bench-press"
+   ]
+  },
+  {
+   "key": "floor-press",
+   "name": "Floor press",
+   "movement": "Lying on the floor, press a weight up; the floor stops the elbows halfway.",
+   "members": [
+    {
+     "id": "x:Floor_Press",
+     "version": "Barbell"
+    },
+    {
+     "id": "x:Dumbbell_Floor_Press",
+     "version": "Dumbbells"
+    },
+    {
+     "id": "d:one-arm-barbell-floor-press",
+     "version": "One arm, barbell"
+    },
+    {
+     "id": "x:One-Arm_Kettlebell_Floor_Press",
+     "version": "One arm, kettlebell"
+    },
+    {
+     "id": "x:Alternating_Floor_Press",
+     "version": "Two kettlebells, alternating"
+    },
+    {
+     "id": "x:Leg-Over_Floor_Press",
+     "version": "Kettlebell, leg over"
+    },
+    {
+     "id": "x:Extended_Range_One-Arm_Kettlebell_Floor_Press",
+     "version": "Kettlebell, extended range"
+    },
+    {
+     "id": "x:Floor_Press_with_Chains",
+     "version": "Barbell + chains"
+    }
+   ],
+   "add": [
+    {
+     "name": "Kettlebell Floor Press - Two Kettlebells",
+     "version": "Two kettlebells",
+     "equipment": "Kettlebell",
+     "primary": [
+      "chest"
+     ],
+     "secondary": [
+      "triceps",
+      "front_deltoids"
+     ],
+     "picture_from": "x:Alternating_Floor_Press",
+     "steps": [
+      "Sit on the floor with a kettlebell beside each hip, then lie back bringing both kettlebells to your chest (handles in your hands, bells resting on the backs of your forearms).",
+      "Bend your knees, feet flat on the floor, palms facing in.",
+      "Press both kettlebells straight up until your arms are straight.",
+      "Lower them slowly until your upper arms touch the floor, then press again.",
+      "After the set, bring them to your chest and roll to the side before setting them down."
+     ],
+     "tips": [],
+     "why": "Standard two-bell version of the kettlebell floor press. Source: https://www.strengthlog.com/kettlebell-floor-press/"
+    }
+   ],
+   "related": [
+    "bench-press",
+    "push-up"
+   ]
+  },
+  {
+   "key": "squeeze-press",
+   "name": "Squeeze press",
+   "movement": "Press while squeezing the hands or weights together the whole time.",
+   "members": [
+    {
+     "id": "x:Svend_Press",
+     "version": "Plates, standing (Svend)"
+    }
+   ],
+   "add": [
+    {
+     "name": "Dumbbell Squeeze Press",
+     "version": "Dumbbells, flat bench",
+     "equipment": "Dumbbell",
+     "primary": [
+      "chest"
+     ],
+     "secondary": [
+      "triceps",
+      "front_deltoids"
+     ],
+     "picture_from": "d:bench-press-dumbbell",
+     "steps": [
+      "Lie on a flat bench with a dumbbell in each hand, palms facing each other.",
+      "Press the dumbbells together over your chest and keep squeezing them against each other.",
+      "Lower them together to your chest, elbows close to your body.",
+      "Press them back up while still squeezing."
+     ],
+     "tips": [
+      "Use about 20-30 % less weight than for a normal dumbbell bench press."
+     ],
+     "why": "Also called the hex press; a popular dumbbell chest finisher. Source: https://barbend.com/hex-press/"
+    }
+   ],
+   "related": [
+    "chest-fly",
+    "bench-press"
+   ]
+  },
+  {
+   "key": "medicine-ball-chest-pass",
+   "name": "Medicine ball chest pass",
+   "movement": "Throw a medicine ball forward or up from the chest as fast as possible.",
+   "members": [
+    {
+     "id": "x:Medicine_Ball_Chest_Pass",
+     "version": "Standing, to a partner or wall"
+    },
+    {
+     "id": "x:Chest_Push_single_response",
+     "version": "Kneeling, one throw"
+    },
+    {
+     "id": "x:Chest_Push_multiple_response",
+     "version": "Kneeling, repeated"
+    },
+    {
+     "id": "x:Chest_Push_from_3_point_stance",
+     "version": "From a 3-point stance"
+    },
+    {
+     "id": "x:Chest_Push_with_Run_Release",
+     "version": "With run release"
+    },
+    {
+     "id": "x:Supine_Chest_Throw",
+     "version": "Lying, straight up"
+    }
+   ],
+   "add": [],
+   "related": [
+    "plyometric-push-up",
+    "push-up"
+   ]
+  }
+ ],
+ "duplicates": [
+  {
+   "keep": "d:barbell-neck-press",
+   "drop": "x:Barbell_Guillotine_Bench_Press",
+   "why": "Same lift: barbell lowered to the top of the chest/neck on a flat bench (guillotine = neck press); both drawn; d: has safer steps and already has x:Neck_Press as its alias."
+  },
+  {
+   "keep": "d:one-arm-bench-press",
+   "drop": "x:One_Arm_Dumbbell_Bench_Press",
+   "why": "Same one-arm dumbbell bench press on a flat bench."
+  },
+  {
+   "keep": "d:incline-dumbbell-press",
+   "drop": "d:dumbbell-incline-bench-press",
+   "why": "Same 45-degree incline dumbbell press (both Everkinetic); the dropped one mixes in a palms-facing grip that is already its own exercise (d:hammer-grip-incline-bench-press)."
+  },
+  {
+   "keep": "x:Smith_Machine_Decline_Press",
+   "drop": "x:Decline_Smith_Press",
+   "why": "Same Smith machine press on a decline bench."
+  },
+  {
+   "keep": "d:push-up-feet-elevated-2",
+   "drop": "x:Decline_Push-Up",
+   "why": "Same push-up with the feet on a bench/box."
+  },
+  {
+   "keep": "d:push-up-feet-elevated-2",
+   "drop": "d:push-up-feet-elevated",
+   "why": "Same Everkinetic feet-elevated push-up twice; the dropped copy has no muscles set (so it is in no group)."
+  }
+ ]
+}

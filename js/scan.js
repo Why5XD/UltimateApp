@@ -377,9 +377,14 @@ export function foodForm({ rec = null, start = {}, barcode = '', note = '', onCa
       if (per100g.kcal > 900) return toast(t('More than 900 kcal per 100 g is not possible. Check the label (kcal, not kJ).'), 'warn');
       if (['protein', 'carbs', 'fat'].some(k => per100g[k] > 100)) return toast(t('Protein, carbs and fat can\'t be more than 100 g per 100 g.'), 'warn');
       if (numK(pack.value) < 0) return toast(t('The package size can\'t be negative.'), 'warn');
+      // 0.23.0 (bug hunt): "Numbers wrong? Save my own copy" of a shop product keeps the vitamins & minerals printed on its label
+      // (the form shows only the 8 main lines; NOCCO's B vitamins were lost) and the product's similar food, unless the kcal
+      // were changed a lot (then it is another product, and its own similar food is picked)
+      const sameFood = !rec && start.per100g && start.per100g.kcal >= 0 && Math.abs(per100g.kcal - start.per100g.kcal) <= Math.max(10, start.per100g.kcal * 0.25);
+      if (sameFood) for (const [k, x] of Object.entries(start.per100g)) if (!LABEL.some(([key]) => key === k) && typeof x === 'number' && per100g[k] == null) per100g[k] = x;
       busy = true;
       const out = { ...(rec || {}), name, brand: br.value.trim(), per100g, pack: Math.round(numK(pack.value)) || 0, barcode: v.barcode || '', icon, ...(v.portion ? { portion: v.portion } : {}) };
-      const like = likeFor(name + ' ' + br.value.trim(), per100g); // 0.22.0: lends the fibre / vitamins & minerals a label doesn't list
+      const like = (sameFood && start.like && data.foodByKey.get(start.like)) || likeFor(name + ' ' + br.value.trim(), per100g); // 0.22.0: lends the fibre / vitamins & minerals a label doesn't list
       if (like) out.like = like.key; else delete out.like;
       out.id = await db.put('customFoods', out);
       const row = customFoodRow(out);

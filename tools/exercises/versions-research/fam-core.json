@@ -1,0 +1,1611 @@
+{
+ "group": "core",
+ "checked": "Checked 22 families. Members: removed Bosu Ball Cable Crunch With Side Bends from cable-crunch (lying on a Bosu with LOW cables + standing side bends, not a high-cable crunch; rare, left on its own); moved Medicine Ball Full Twist from russian-twist to woodchop (standing back-to-back partner pass, not seated); added Spell Caster to woodchop (standing dumbbell rotation) and Mountain Climbers (legs group, no family) to plank-knee-tuck; Knee/Hip Raise On Parallel Bars relabelled \"Captain's chair\" (its drawing shows bent knees) and the addition \"Captain's Chair Knee Raise\" removed as a duplicate of it; movement texts of side-crunch, plank-knee-tuck and woodchop widened to fit their members. Additions: removed \"Standing Cable Crunch - Facing the Machine\" (uncommon, the back-to-cable standing crunch already exists, source unreadable); renamed \"Half-Kneeling Cable Chop\" -> \"Cable Woodchop - Half-Kneeling\" (name style); equipment Bodyweight -> Other for the 5 plate/dumbbell-loaded additions (as Weighted Crunches/Otis-Up); picture_from set null for Bird Dog (draw-in animation would mislead), Torso Rotation Machine (floor twist picture), both half-kneeling additions (standing pictures); Woodchop - Medicine Ball picture -> Standing Cable Wood Chop (diagonal high-to-low, Cable Lift drawing is a straight side raise). Sources: 15 'why' links replaced (dead/redirecting: bodybuilding 404, livestrong -> homepage, truncated ACE bird-dog, sweat .md, generic ACE video page, wrong-exercise ACE knee-tuck page, pages not about the exercise) with pages checked to describe it. Duplicates list (3) confirmed. Related keys all exist.",
+ "families": [
+  {
+   "key": "crunch",
+   "name": "Crunch",
+   "movement": "Lying on your back, curl your head and shoulders up toward your hips, then lower slowly.",
+   "members": [
+    {
+     "id": "d:crunches",
+     "version": "Feet on a bench"
+    },
+    {
+     "id": "x:Crunch_-_Hands_Overhead",
+     "version": "Arms overhead"
+    },
+    {
+     "id": "x:Weighted_Crunches",
+     "version": "Weighted"
+    },
+    {
+     "id": "d:crunches-with-legs-on-stability-ball",
+     "version": "Legs on an exercise ball"
+    },
+    {
+     "id": "x:Tuck_Crunch",
+     "version": "Legs raised"
+    },
+    {
+     "id": "x:Frog_Sit-Ups",
+     "version": "Frog legs (soles together)"
+    },
+    {
+     "id": "d:stability-ball-abdominal-crunch",
+     "version": "On an exercise ball"
+    }
+   ],
+   "add": [
+    {
+     "name": "Crunch - Feet on Floor",
+     "version": "Feet on the floor",
+     "equipment": "Bodyweight",
+     "primary": [
+      "abs"
+     ],
+     "secondary": [],
+     "picture_from": "d:crunches",
+     "steps": [
+      "Lie on your back on a mat with your knees bent and your feet flat on the floor, hip-width apart.",
+      "Cross your arms over your chest or rest your fingertips lightly beside your head.",
+      "Breathe out and curl your head, shoulders and upper back off the floor, bringing your ribs toward your hips.",
+      "Pause for a moment at the top; your lower back stays on the floor.",
+      "Lower slowly back down and repeat."
+     ],
+     "tips": [
+      "Do not pull on your head; keep a fist-sized gap between chin and chest."
+     ],
+     "why": "The basic floor crunch, the most common ab exercise of all. Source: https://www.strengthlog.com/crunch/"
+    },
+    {
+     "name": "Exercise Ball Crunch - Weighted",
+     "version": "Exercise ball, weighted",
+     "equipment": "Other",
+     "primary": [
+      "abs"
+     ],
+     "secondary": [],
+     "picture_from": "d:stability-ball-abdominal-crunch",
+     "steps": [
+      "Sit on an exercise ball and walk your feet forward until your lower and middle back rest on the ball; feet flat, hip-width apart.",
+      "Hold a weight plate or dumbbell against your chest with both hands.",
+      "Let your upper back follow the curve of the ball for a stretch.",
+      "Breathe out and curl your upper body up until you feel your abs squeeze; keep your hips still.",
+      "Lower slowly back over the ball and repeat."
+     ],
+     "tips": [
+      "Start light: the ball gives a longer range than the floor."
+     ],
+     "why": "Common way to load the ball crunch in commercial gyms. Source: https://www.acefitness.org/education-and-resources/lifestyle/exercise-library/68/stability-ball-sit-ups-crunches"
+    }
+   ],
+   "related": [
+    "cable-crunch",
+    "decline-crunch",
+    "sit-up",
+    "reverse-crunch"
+   ]
+  },
+  {
+   "key": "decline-crunch",
+   "name": "Decline crunch",
+   "movement": "On a decline bench with your feet hooked, curl your upper body up and lower it slowly.",
+   "members": [
+    {
+     "id": "d:decline-crunch",
+     "version": "Bodyweight"
+    },
+    {
+     "id": "d:decline-oblique-crunch",
+     "version": "With a twist"
+    }
+   ],
+   "add": [
+    {
+     "name": "Decline Crunch - Weighted",
+     "version": "Weighted",
+     "equipment": "Other",
+     "primary": [
+      "abs"
+     ],
+     "secondary": [],
+     "picture_from": "d:decline-crunch",
+     "steps": [
+      "Set a decline bench to a gentle angle and hook your feet under the pads.",
+      "Lie back and hold a weight plate or dumbbell against your chest.",
+      "Breathe out and curl your head, shoulders and upper back up toward your knees.",
+      "Stop when your shoulder blades are well off the bench and squeeze your abs.",
+      "Lower slowly until your shoulders almost touch the bench and repeat."
+     ],
+     "tips": [
+      "A steeper bench makes it harder; change the angle before adding weight."
+     ],
+     "why": "The usual next step on the decline bench found in almost every gym. Source: https://repfitness.com/blogs/training/9-exercises-for-strong-abs"
+    }
+   ],
+   "related": [
+    "crunch",
+    "sit-up",
+    "cable-crunch"
+   ]
+  },
+  {
+   "key": "sit-up",
+   "name": "Sit-up",
+   "movement": "From lying on your back with your feet held, raise your whole upper body up to your knees, then lower slowly.",
+   "members": [
+    {
+     "id": "x:Sit-Up",
+     "version": "Floor, feet held"
+    },
+    {
+     "id": "x:3_4_Sit-Up",
+     "version": "Three-quarter"
+    },
+    {
+     "id": "x:Janda_Sit-Up",
+     "version": "Janda (hamstrings working)"
+    },
+    {
+     "id": "x:Otis-Up",
+     "version": "Weight pressed up"
+    },
+    {
+     "id": "x:Press_Sit-Up",
+     "version": "Barbell press, decline bench"
+    },
+    {
+     "id": "x:Weighted_Sit-Ups_-_With_Bands",
+     "version": "Bands, decline bench"
+    }
+   ],
+   "add": [
+    {
+     "name": "Decline Sit-Up",
+     "version": "Decline bench",
+     "equipment": "Bodyweight",
+     "primary": [
+      "abs"
+     ],
+     "secondary": [],
+     "picture_from": "d:decline-crunch",
+     "steps": [
+      "Set a decline bench to a moderate angle, sit on it and hook your feet under the pads.",
+      "Cross your arms over your chest or rest your fingertips beside your head.",
+      "Lower your upper body back with control until your back is almost on the bench.",
+      "Breathe out and sit all the way up until your chest is near your thighs.",
+      "Lower slowly and repeat."
+     ],
+     "tips": [
+      "Move smoothly; do not throw yourself up with your arms."
+     ],
+     "why": "Standard sit-up on the decline bench found in most commercial gyms. Source: https://repfitness.com/blogs/training/9-exercises-for-strong-abs"
+    },
+    {
+     "name": "Decline Sit-Up - Weighted",
+     "version": "Decline bench, weighted",
+     "equipment": "Other",
+     "primary": [
+      "abs"
+     ],
+     "secondary": [],
+     "picture_from": "d:decline-crunch",
+     "steps": [
+      "Set a decline bench to a moderate angle and hook your feet under the pads.",
+      "Hold a weight plate or dumbbell against your chest with both hands.",
+      "Lower your upper body back with control until your back is almost on the bench.",
+      "Breathe out and sit up until your chest is near your thighs, keeping the weight on your chest.",
+      "Lower slowly and repeat."
+     ],
+     "tips": [
+      "Keep the weight against your chest; holding it overhead is much harder on the back."
+     ],
+     "why": "Common way to load the decline sit-up once 15-20 reps are easy. Source: https://www.muscleandstrength.com/exercises/abs"
+    },
+    {
+     "name": "Sit-Up - Weighted",
+     "version": "Floor, weighted",
+     "equipment": "Other",
+     "primary": [
+      "abs"
+     ],
+     "secondary": [],
+     "picture_from": "x:Sit-Up",
+     "steps": [
+      "Lie on your back with your knees bent and your feet held down under a bench, a pad or by a partner.",
+      "Hold a weight plate or dumbbell against your chest with both hands.",
+      "Breathe out and sit all the way up until your chest is near your knees.",
+      "Lower slowly back down until your shoulders almost touch the floor.",
+      "Repeat without bouncing off the floor."
+     ],
+     "tips": [],
+     "why": "Simple way to load the floor sit-up with a plate. Source: https://www.muscleandstrength.com/exercises/abs"
+    }
+   ],
+   "related": [
+    "crunch",
+    "decline-crunch",
+    "v-up",
+    "hanging-leg-raise"
+   ]
+  },
+  {
+   "key": "twisting-crunch",
+   "name": "Twisting crunch",
+   "movement": "Lying on your back, curl up and turn so one elbow travels toward the opposite knee.",
+   "members": [
+    {
+     "id": "x:Oblique_Crunches",
+     "version": "Feet up, one side at a time"
+    },
+    {
+     "id": "d:cross-body-crunch",
+     "version": "Elbow to opposite knee"
+    },
+    {
+     "id": "x:Elbow_to_Knee",
+     "version": "Leg crossed over the knee"
+    },
+    {
+     "id": "d:air-bike",
+     "version": "Bicycle (legs moving)"
+    }
+   ],
+   "add": [],
+   "related": [
+    "side-crunch",
+    "russian-twist",
+    "woodchop",
+    "crunch"
+   ]
+  },
+  {
+   "key": "side-crunch",
+   "name": "Side crunch",
+   "movement": "Bend your upper body sideways toward your hip: lying on your side, over a ball or bench, or lying on your back reaching for your heels.",
+   "members": [
+    {
+     "id": "x:Oblique_Crunches_-_On_The_Floor",
+     "version": "On the floor"
+    },
+    {
+     "id": "d:weighted-ball-side-bend",
+     "version": "On an exercise ball, weighted"
+    },
+    {
+     "id": "x:Side_Jackknife",
+     "version": "Legs lift too (side jackknife)"
+    },
+    {
+     "id": "x:Alternate_Heel_Touchers",
+     "version": "Lying on your back (heel touches)"
+    }
+   ],
+   "add": [
+    {
+     "name": "Roman Chair Side Bend",
+     "version": "45-degree back extension bench",
+     "equipment": "Bodyweight",
+     "primary": [
+      "obliques"
+     ],
+     "secondary": [
+      "abs",
+      "lower_back"
+     ],
+     "picture_from": "d:weighted-ball-side-bend",
+     "steps": [
+      "Set the 45-degree back extension bench so the pad sits just below your hip bone.",
+      "Turn sideways: lock your feet under the foot pads with one hip and outer thigh on the pad.",
+      "Cross your arms over your chest (or hold a plate) and let your upper body bend down to the side.",
+      "Breathe out and bend up sideways past straight, bringing your ribs toward your hip.",
+      "Lower slowly, do all reps, then turn around and do the other side."
+     ],
+     "tips": [
+      "Bend straight to the side; do not twist or swing."
+     ],
+     "why": "Side bend on the back extension bench that most gyms have. Source: https://fitnessvolt.com/45-side-bend-guide/"
+    }
+   ],
+   "related": [
+    "side-bend",
+    "side-plank",
+    "twisting-crunch"
+   ]
+  },
+  {
+   "key": "reverse-crunch",
+   "name": "Reverse crunch",
+   "movement": "Lying on your back, roll your hips off the floor and bring your knees toward your chest, then lower slowly.",
+   "members": [
+    {
+     "id": "x:Reverse_Crunch",
+     "version": "Floor"
+    },
+    {
+     "id": "x:Decline_Reverse_Crunch",
+     "version": "Decline bench"
+    },
+    {
+     "id": "d:bent-knee-hip-raise",
+     "version": "Knees bent, arms out"
+    },
+    {
+     "id": "x:Bottoms_Up",
+     "version": "Legs straight up"
+    },
+    {
+     "id": "x:Cable_Reverse_Crunch",
+     "version": "Cable (ankle strap)"
+    },
+    {
+     "id": "x:Smith_Machine_Hip_Raise",
+     "version": "Smith machine"
+    }
+   ],
+   "add": [
+    {
+     "name": "Reverse Crunch - Flat Bench",
+     "version": "Flat bench",
+     "equipment": "Bodyweight",
+     "primary": [
+      "abs"
+     ],
+     "secondary": [],
+     "picture_from": "x:Decline_Reverse_Crunch",
+     "steps": [
+      "Lie on your back on a flat bench and hold the bench behind your head with both hands.",
+      "Lift your legs with knees bent about 90 degrees, thighs pointing straight up.",
+      "Breathe out and roll your hips up off the bench, bringing your knees toward your chest.",
+      "Pause, then lower your hips slowly back to the bench.",
+      "Keep your knees bent and repeat without swinging."
+     ],
+     "tips": [],
+     "why": "Common bench version of the reverse crunch. Source: https://www.acefitness.org/education-and-resources/lifestyle/exercise-library/279/reverse-crunch"
+    }
+   ],
+   "related": [
+    "lying-leg-raise",
+    "hanging-leg-raise",
+    "leg-pull-in",
+    "crunch"
+   ]
+  },
+  {
+   "key": "lying-leg-raise",
+   "name": "Lying leg raise",
+   "movement": "Lying on your back, raise your straight legs up to vertical and lower them slowly without arching your back.",
+   "members": [
+    {
+     "id": "d:flat-bench-leg-raises",
+     "version": "Flat bench"
+    }
+   ],
+   "add": [
+    {
+     "name": "Lying Leg Raise - Floor",
+     "version": "Floor",
+     "equipment": "Bodyweight",
+     "primary": [
+      "abs"
+     ],
+     "secondary": [],
+     "picture_from": "d:flat-bench-leg-raises",
+     "steps": [
+      "Lie on your back on a mat with your legs straight and your hands under your hips or beside you.",
+      "Press your lower back into the floor and brace your abs.",
+      "Breathe out and raise your straight legs until they point at the ceiling.",
+      "Lower them slowly until your heels are just above the floor, keeping your lower back down.",
+      "Repeat without letting your feet rest on the floor."
+     ],
+     "tips": [
+      "Bend your knees a little if your lower back lifts off the floor."
+     ],
+     "why": "The basic floor version of the leg raise. Source: https://www.muscleandstrength.com/exercises/abs"
+    },
+    {
+     "name": "Decline Leg Raise",
+     "version": "Decline bench",
+     "equipment": "Bodyweight",
+     "primary": [
+      "abs"
+     ],
+     "secondary": [],
+     "picture_from": "x:Decline_Reverse_Crunch",
+     "steps": [
+      "Lie face up on a decline bench with your head at the top and hold the bench behind your head.",
+      "Keep your legs straight and together, lifted just off the bench.",
+      "Breathe out and raise your legs until they point straight up.",
+      "Lower them slowly until they are level with the bench.",
+      "Repeat without letting your back arch."
+     ],
+     "tips": [
+      "The steeper the bench, the harder it is."
+     ],
+     "why": "Leg raise on the decline sit-up bench found in most gyms. Source: https://www.muscleandstrength.com/exercises/abs"
+    }
+   ],
+   "related": [
+    "reverse-crunch",
+    "hanging-leg-raise",
+    "leg-pull-in"
+   ]
+  },
+  {
+   "key": "leg-pull-in",
+   "name": "Leg pull-in",
+   "movement": "Lying or sitting with your legs out, pull your bent knees in to your chest and push them back out.",
+   "members": [
+    {
+     "id": "x:Leg_Pull-In",
+     "version": "Lying on the floor"
+    },
+    {
+     "id": "x:Flat_Bench_Leg_Pull-In",
+     "version": "Lying on a bench"
+    },
+    {
+     "id": "x:Seated_Flat_Bench_Leg_Pull-In",
+     "version": "Seated on a bench"
+    }
+   ],
+   "add": [
+    {
+     "name": "Seated Knee Tuck - Floor",
+     "version": "Seated on the floor",
+     "equipment": "Bodyweight",
+     "primary": [
+      "abs"
+     ],
+     "secondary": [],
+     "picture_from": "x:Seated_Flat_Bench_Leg_Pull-In",
+     "steps": [
+      "Sit on a mat, lean back a little and put your hands on the floor behind your hips.",
+      "Lift your feet just off the floor with your legs nearly straight.",
+      "Breathe out and pull your knees in toward your chest while you lean your chest toward them.",
+      "Push your legs back out slowly without touching the floor.",
+      "Repeat at a steady pace."
+     ],
+     "tips": [],
+     "why": "Common no-equipment version of the seated knee tuck. Source: https://fitnessvolt.com/knee-tucks/"
+    }
+   ],
+   "related": [
+    "reverse-crunch",
+    "lying-leg-raise",
+    "plank-knee-tuck"
+   ]
+  },
+  {
+   "key": "hanging-leg-raise",
+   "name": "Hanging leg raise",
+   "movement": "Hanging from a bar (or held up on a captain's chair), lift your knees or legs up in front of you and lower them slowly.",
+   "members": [
+    {
+     "id": "x:Hanging_Leg_Raise",
+     "version": "Hanging, straight legs"
+    },
+    {
+     "id": "x:Hanging_Pike",
+     "version": "Hanging, pike (feet to bar)"
+    },
+    {
+     "id": "x:Wind_Sprints",
+     "version": "Hanging, alternating knees"
+    },
+    {
+     "id": "x:Knee_Hip_Raise_On_Parallel_Bars",
+     "version": "Captain's chair"
+    }
+   ],
+   "add": [
+    {
+     "name": "Hanging Knee Raise",
+     "version": "Hanging, bent knees",
+     "equipment": "Bodyweight",
+     "primary": [
+      "abs"
+     ],
+     "secondary": [
+      "forearm"
+     ],
+     "picture_from": "x:Hanging_Leg_Raise",
+     "steps": [
+      "Hang from a pull-up bar with your arms straight and your hands shoulder-width apart.",
+      "Brace your abs so your body does not swing.",
+      "Breathe out and lift your knees toward your chest, rolling your hips up at the top.",
+      "Lower your legs slowly until they hang straight again.",
+      "Stop any swing before the next rep."
+     ],
+     "tips": [
+      "Easier than the straight-leg raise; a good first step."
+     ],
+     "why": "Very common bent-knee version of the hanging leg raise. Source: https://www.strengthlog.com/ab-exercises/"
+    },
+    {
+     "name": "Hanging Knee Raise - Ab Straps",
+     "version": "Ab straps",
+     "equipment": "Bodyweight",
+     "primary": [
+      "abs"
+     ],
+     "secondary": [],
+     "picture_from": "x:Hanging_Leg_Raise",
+     "steps": [
+      "Hang a pair of ab straps (arm slings) on a pull-up bar, shoulder-width apart.",
+      "Put your upper arms through the straps so you hang from your elbows.",
+      "Breathe out and lift your knees toward your chest, rolling your hips up.",
+      "Lower your legs slowly until they hang straight.",
+      "Stop any swing before the next rep."
+     ],
+     "tips": [],
+     "why": "Common gym attachment that removes grip from the hanging knee raise. Source: https://gymreapers.com/blogs/news/use-hanging-ab-straps-to-produce-a-stronger-core"
+    },
+    {
+     "name": "Hanging Oblique Knee Raise",
+     "version": "Twisting to the side",
+     "equipment": "Bodyweight",
+     "primary": [
+      "abs"
+     ],
+     "secondary": [
+      "obliques"
+     ],
+     "picture_from": "x:Hanging_Leg_Raise",
+     "steps": [
+      "Hang from a pull-up bar (or stand in the captain's chair) with your legs hanging down.",
+      "Breathe out and lift your bent knees up and across toward one shoulder.",
+      "Lower slowly to the middle.",
+      "Lift the next rep toward the other shoulder.",
+      "Keep alternating without swinging."
+     ],
+     "tips": [],
+     "why": "Standard twisting version of the knee raise for the side abs. Source: https://fitnessvolt.com/captains-chair-exercises/"
+    }
+   ],
+   "related": [
+    "lying-leg-raise",
+    "reverse-crunch",
+    "ab-rollout"
+   ]
+  },
+  {
+   "key": "cable-crunch",
+   "name": "Cable crunch",
+   "movement": "Holding a high cable (or a machine), curl your upper body down toward your hips against the weight.",
+   "members": [
+    {
+     "id": "x:Cable_Crunch",
+     "version": "Kneeling, rope"
+    },
+    {
+     "id": "x:Kneeling_Cable_Crunch_With_Alternating_Oblique_Twists",
+     "version": "Kneeling, twisting"
+    },
+    {
+     "id": "x:Standing_Rope_Crunch",
+     "version": "Standing, back to the cable"
+    },
+    {
+     "id": "d:seated-ab-crunch-with-cable",
+     "version": "Seated, back to the cable"
+    },
+    {
+     "id": "x:Ab_Crunch_Machine",
+     "version": "Ab crunch machine"
+    }
+   ],
+   "add": [
+    {
+     "name": "Band Crunch - Kneeling",
+     "version": "Band, kneeling",
+     "equipment": "Bands",
+     "primary": [
+      "abs"
+     ],
+     "secondary": [],
+     "picture_from": "x:Cable_Crunch",
+     "steps": [
+      "Fix a resistance band high up, for example over a pull-up bar.",
+      "Kneel facing it and hold the band by your head with both hands.",
+      "Breathe out and crunch down, bringing your elbows toward your thighs.",
+      "Hold for a moment, then rise slowly back up.",
+      "Repeat with the hips staying still."
+     ],
+     "tips": [],
+     "why": "Band version of the kneeling cable crunch, used when the cable is busy or at home. Source: https://barbell-logic.com/best-abs-exercise-banded-ab-crunch/"
+    }
+   ],
+   "related": [
+    "crunch",
+    "decline-crunch",
+    "hanging-leg-raise"
+   ]
+  },
+  {
+   "key": "ab-rollout",
+   "name": "Ab rollout",
+   "movement": "From your knees (or feet), roll a wheel, bar or ball forward until your body is long, then pull it back with your abs.",
+   "members": [
+    {
+     "id": "x:Ab_Roller",
+     "version": "Ab wheel, kneeling"
+    },
+    {
+     "id": "d:ab-rollout-on-knees-with-barbell",
+     "version": "Barbell, kneeling"
+    },
+    {
+     "id": "d:ab-rollout-with-barbell",
+     "version": "Barbell, standing"
+    },
+    {
+     "id": "x:Barbell_Rollout_from_Bench",
+     "version": "Barbell, knees on a bench"
+    },
+    {
+     "id": "x:Suspended_Fallout",
+     "version": "Suspension straps"
+    }
+   ],
+   "add": [
+    {
+     "name": "Exercise Ball Rollout",
+     "version": "Exercise ball",
+     "equipment": "Other",
+     "primary": [
+      "abs"
+     ],
+     "secondary": [
+      "front_deltoids"
+     ],
+     "picture_from": "d:ab-rollout-on-knees-with-barbell",
+     "steps": [
+      "Kneel on a mat with an exercise ball in front of you and rest your forearms on it.",
+      "Brace your abs and squeeze your glutes so your back stays flat.",
+      "Roll the ball forward slowly, letting your arms and hips move forward together.",
+      "Stop before your lower back starts to sag.",
+      "Pull the ball back with your abs to the start and repeat."
+     ],
+     "tips": [
+      "Easier than the ab wheel; a good first step."
+     ],
+     "why": "Common easier rollout in commercial gyms. Source: https://fitbod.me/exercises/stability-ball-roll-out"
+    },
+    {
+     "name": "Ab Wheel Rollout - Standing",
+     "version": "Ab wheel, standing",
+     "equipment": "Other",
+     "primary": [
+      "abs"
+     ],
+     "secondary": [
+      "front_deltoids",
+      "lower_back"
+     ],
+     "picture_from": "d:ab-rollout-with-barbell",
+     "steps": [
+      "Stand with your feet hip-width apart and bend down to put the ab wheel on the floor in front of your feet.",
+      "Brace your abs hard and roll the wheel forward slowly.",
+      "Go as far as you can while keeping your back flat (all the way only when strong enough).",
+      "Pull the wheel back toward your feet with your abs and stand up.",
+      "Repeat; stop the set when your back starts to sag."
+     ],
+     "tips": [
+      "Very hard: master the kneeling version first."
+     ],
+     "why": "The advanced standing ab wheel rollout. Source: https://www.strengthlog.com/ab-exercises/"
+    }
+   ],
+   "related": [
+    "plank",
+    "plank-knee-tuck",
+    "hanging-leg-raise"
+   ]
+  },
+  {
+   "key": "plank",
+   "name": "Plank",
+   "movement": "Hold a straight line from head to heels on your forearms or hands, keeping your abs braced.",
+   "members": [
+    {
+     "id": "x:Plank",
+     "version": "Forearms"
+    },
+    {
+     "id": "x:Butt-Ups",
+     "version": "Hips up and down (butt-ups)"
+    }
+   ],
+   "add": [
+    {
+     "name": "High Plank",
+     "version": "Straight arms",
+     "equipment": "Bodyweight",
+     "primary": [
+      "abs"
+     ],
+     "secondary": [
+      "front_deltoids",
+      "chest"
+     ],
+     "picture_from": "d:push-ups",
+     "steps": [
+      "Get into the top of a push-up: hands under your shoulders, arms straight, legs straight behind you.",
+      "Brace your abs and squeeze your glutes so your body forms a straight line.",
+      "Look at the floor just in front of your hands.",
+      "Hold the position while breathing calmly.",
+      "Stop when your hips start to sag or rise."
+     ],
+     "tips": [],
+     "why": "Common straight-arm plank. Source: https://www.strengthlog.com/plank/"
+    },
+    {
+     "name": "Plank - Weighted",
+     "version": "Weighted (plate on back)",
+     "equipment": "Other",
+     "primary": [
+      "abs"
+     ],
+     "secondary": [],
+     "picture_from": "x:Plank",
+     "steps": [
+      "Get into a forearm plank with elbows under your shoulders.",
+      "Have a partner put a weight plate on your upper back (not your lower back).",
+      "Brace your abs and keep a straight line from head to heels.",
+      "Hold while breathing calmly.",
+      "Have the plate taken off before you come down."
+     ],
+     "tips": [
+      "Start with a small plate and add weight slowly."
+     ],
+     "why": "Common way to make the plank harder in the gym. Source: https://www.strengthlog.com/weighted-plank/"
+    },
+    {
+     "name": "Plank - Shoulder Taps",
+     "version": "Shoulder taps",
+     "equipment": "Bodyweight",
+     "primary": [
+      "abs"
+     ],
+     "secondary": [
+      "obliques",
+      "front_deltoids"
+     ],
+     "picture_from": "d:push-ups",
+     "steps": [
+      "Get into a high plank with your hands under your shoulders and your feet a bit wider than hip-width.",
+      "Brace your abs and squeeze your glutes.",
+      "Lift one hand and tap the opposite shoulder, keeping your hips level.",
+      "Put the hand back and tap with the other hand.",
+      "Keep alternating slowly without rocking your hips."
+     ],
+     "tips": [
+      "Wider feet make it easier to keep the hips still."
+     ],
+     "why": "Common plank variation that adds an anti-rotation challenge. Source: https://www.strengthlog.com/plank-with-shoulder-taps"
+    },
+    {
+     "name": "Plank - Forearms on Exercise Ball",
+     "version": "Forearms on an exercise ball",
+     "equipment": "Other",
+     "primary": [
+      "abs"
+     ],
+     "secondary": [
+      "front_deltoids"
+     ],
+     "picture_from": "x:Plank",
+     "steps": [
+      "Kneel behind an exercise ball and rest your forearms on top of it.",
+      "Step your feet back one at a time until your body is straight from head to heels.",
+      "Brace your abs and keep the ball still.",
+      "Hold while breathing calmly.",
+      "Put your knees down before you come off the ball."
+     ],
+     "tips": [],
+     "why": "Common harder plank on an unstable surface. Source: https://barbend.com/best-core-exercises-with-stability-ball/"
+    }
+   ],
+   "related": [
+    "side-plank",
+    "ab-rollout",
+    "dead-bug",
+    "plank-knee-tuck"
+   ]
+  },
+  {
+   "key": "side-plank",
+   "name": "Side plank",
+   "movement": "Lying on your side, hold your body up in a straight line on one forearm (or hand) and the side of your foot.",
+   "members": [
+    {
+     "id": "d:side-plank",
+     "version": "Forearm"
+    }
+   ],
+   "add": [
+    {
+     "name": "Side Plank - Straight Arm",
+     "version": "Straight arm",
+     "equipment": "Bodyweight",
+     "primary": [
+      "obliques"
+     ],
+     "secondary": [
+      "abs",
+      "front_deltoids"
+     ],
+     "picture_from": "d:side-plank",
+     "steps": [
+      "Lie on your side and put your lower hand on the floor right under your shoulder.",
+      "Stack your feet (or put the top foot in front) and straighten your arm.",
+      "Lift your hips until your body is straight from head to feet.",
+      "Hold while breathing calmly, then lower.",
+      "Change sides."
+     ],
+     "tips": [],
+     "why": "Common hand-supported side plank. Source: https://barbend.com/side-plank-variations/"
+    },
+    {
+     "name": "Side Plank - Hip Dips",
+     "version": "Hip dips",
+     "equipment": "Bodyweight",
+     "primary": [
+      "obliques"
+     ],
+     "secondary": [
+      "abs"
+     ],
+     "picture_from": "d:side-plank",
+     "steps": [
+      "Get into a forearm side plank with your elbow under your shoulder.",
+      "Lower your hips slowly until they almost touch the floor.",
+      "Breathe out and lift your hips back up until your body is straight, or slightly higher.",
+      "Repeat for all reps.",
+      "Change sides."
+     ],
+     "tips": [],
+     "why": "Common moving version of the side plank. Source: https://www.muscleandstrength.com/exercises/side-plank-with-hip-dip"
+    },
+    {
+     "name": "Side Plank - Knees Bent",
+     "version": "Knees bent (easier)",
+     "equipment": "Bodyweight",
+     "primary": [
+      "obliques"
+     ],
+     "secondary": [
+      "abs"
+     ],
+     "picture_from": "d:side-plank",
+     "steps": [
+      "Lie on your side with your knees bent about 90 degrees and your elbow under your shoulder.",
+      "Lift your hips so your body is straight from head to knees.",
+      "Keep your top hip stacked over the bottom one.",
+      "Hold while breathing calmly, then lower.",
+      "Change sides."
+     ],
+     "tips": [
+      "Good start before the full side plank."
+     ],
+     "why": "Standard easier side plank. Source: https://www.strengthlog.com/plank/"
+    }
+   ],
+   "related": [
+    "plank",
+    "side-bend",
+    "side-crunch"
+   ]
+  },
+  {
+   "key": "plank-knee-tuck",
+   "name": "Plank knee tuck",
+   "movement": "From a straight-arm plank (feet on the floor, on an exercise ball or in straps), pull your knees (or hips) in toward your chest and push them back.",
+   "members": [
+    {
+     "id": "d:exercise-ball-pull-in",
+     "version": "Exercise ball"
+    },
+    {
+     "id": "x:Suspended_Reverse_Crunch",
+     "version": "Suspension straps"
+    },
+    {
+     "id": "x:Mountain_Climbers",
+     "version": "Floor, alternating legs (mountain climbers)"
+    }
+   ],
+   "add": [
+    {
+     "name": "Exercise Ball Pike",
+     "version": "Exercise ball, pike",
+     "equipment": "Other",
+     "primary": [
+      "abs"
+     ],
+     "secondary": [
+      "front_deltoids"
+     ],
+     "picture_from": "d:exercise-ball-pull-in",
+     "steps": [
+      "Get into a straight-arm plank with your shins on an exercise ball and your hands under your shoulders.",
+      "Brace your abs so your body is straight.",
+      "Keeping your legs straight, lift your hips up high and roll the ball toward your hands.",
+      "Lower your hips slowly back to the straight plank.",
+      "Repeat without letting your back sag."
+     ],
+     "tips": [
+      "Learn the knee tuck first; the pike is harder."
+     ],
+     "why": "Common advanced exercise ball move. Source: https://www.acefitness.org/resources/everyone/exercise-library/61/stability-ball-pikes/"
+    },
+    {
+     "name": "Suspension Pike",
+     "version": "Suspension straps, pike",
+     "equipment": "Other",
+     "primary": [
+      "abs"
+     ],
+     "secondary": [
+      "front_deltoids"
+     ],
+     "picture_from": "x:Suspended_Reverse_Crunch",
+     "steps": [
+      "Put your feet in the foot cradles of the suspension straps and get into a straight-arm plank.",
+      "Brace your abs so your body is straight.",
+      "Keeping your legs straight, lift your hips up high so your feet swing toward your hands.",
+      "Lower your hips slowly back to the straight plank.",
+      "Repeat with control."
+     ],
+     "tips": [],
+     "why": "Standard harder version of the suspension knee tuck. Source: https://www.acefitness.org/resources/everyone/exercise-library/88/trx-reg-suspended-pike/"
+    }
+   ],
+   "related": [
+    "plank",
+    "ab-rollout",
+    "leg-pull-in"
+   ]
+  },
+  {
+   "key": "dead-bug",
+   "name": "Dead bug",
+   "movement": "Lying on your back with arms and legs up, slowly lower the opposite arm and leg while your lower back stays on the floor.",
+   "members": [
+    {
+     "id": "x:Dead_Bug",
+     "version": "Arms and legs"
+    }
+   ],
+   "add": [
+    {
+     "name": "Dead Bug - Heel Taps",
+     "version": "Heel taps (easier)",
+     "equipment": "Bodyweight",
+     "primary": [
+      "abs"
+     ],
+     "secondary": [],
+     "picture_from": "x:Dead_Bug",
+     "steps": [
+      "Lie on your back with your hips and knees bent 90 degrees and your arms on the floor beside you.",
+      "Press your lower back into the floor.",
+      "Keeping the knee bent, lower one heel slowly until it taps the floor.",
+      "Bring it back up and do the same with the other leg.",
+      "Keep alternating; your lower back stays down the whole time."
+     ],
+     "tips": [],
+     "why": "Common easier start for the dead bug. Source: https://www.acefitness.org/resources/everyone/blog/6313/core-stability-exercises-to-improve-your-core-strength"
+    },
+    {
+     "name": "Bird Dog",
+     "version": "On hands and knees",
+     "equipment": "Bodyweight",
+     "primary": [
+      "abs"
+     ],
+     "secondary": [
+      "lower_back",
+      "gluteal"
+     ],
+     "picture_from": null,
+     "steps": [
+      "Kneel on all fours with your hands under your shoulders and your knees under your hips.",
+      "Brace your abs so your back stays flat.",
+      "Reach one arm forward and the opposite leg back until both are level with your body.",
+      "Hold for a moment, then bring them back down slowly.",
+      "Change sides and keep alternating."
+     ],
+     "tips": [
+      "Keep your hips level; do not lift the leg higher than your back."
+     ],
+     "why": "Classic core and back exercise, the hands-and-knees partner of the dead bug. Source: https://www.acefitness.org/exerciselibrary/14/bird-dog/"
+    }
+   ],
+   "related": [
+    "plank",
+    "reverse-crunch",
+    "pallof-press"
+   ]
+  },
+  {
+   "key": "russian-twist",
+   "name": "Russian twist",
+   "movement": "Sitting leaned back with your knees bent, turn your upper body from side to side.",
+   "members": [
+    {
+     "id": "x:Russian_Twist",
+     "version": "Bodyweight"
+    },
+    {
+     "id": "x:Plate_Twist",
+     "version": "Plate, feet off the floor"
+    },
+    {
+     "id": "x:Cable_Russian_Twists",
+     "version": "Cable, on an exercise ball"
+    }
+   ],
+   "add": [
+    {
+     "name": "Russian Twist - Medicine Ball",
+     "version": "Medicine ball",
+     "equipment": "Other",
+     "primary": [
+      "obliques"
+     ],
+     "secondary": [
+      "abs"
+     ],
+     "picture_from": "x:Russian_Twist",
+     "steps": [
+      "Sit on a mat with your knees bent and your heels on the floor (or lifted for a harder version).",
+      "Lean back a little with a straight back and hold a medicine ball in front of your chest.",
+      "Turn your shoulders to one side and bring the ball beside your hip.",
+      "Turn through the middle to the other side.",
+      "Keep alternating at a steady pace."
+     ],
+     "tips": [
+      "Turn your chest, not just your arms."
+     ],
+     "why": "The most common way to load the Russian twist. Source: https://www.strengthlog.com/russian-twist/"
+    },
+    {
+     "name": "Russian Twist - Dumbbell",
+     "version": "Dumbbell",
+     "equipment": "Dumbbell",
+     "primary": [
+      "obliques"
+     ],
+     "secondary": [
+      "abs"
+     ],
+     "picture_from": "x:Russian_Twist",
+     "steps": [
+      "Sit on a mat with your knees bent and your heels on the floor.",
+      "Lean back a little with a straight back and hold one dumbbell by the ends in front of your chest.",
+      "Turn your shoulders to one side and bring the dumbbell beside your hip.",
+      "Turn through the middle to the other side.",
+      "Keep alternating at a steady pace."
+     ],
+     "tips": [],
+     "why": "Common gym version with a dumbbell. Source: https://www.muscleandstrength.com/exercises/abs"
+    }
+   ],
+   "related": [
+    "woodchop",
+    "twisting-crunch",
+    "pallof-press"
+   ]
+  },
+  {
+   "key": "woodchop",
+   "name": "Woodchop & torso rotation",
+   "movement": "Standing side-on to the resistance (or holding a weight in front of you), turn your upper body and move it across your body (high to low, low to high or straight across).",
+   "members": [
+    {
+     "id": "x:Standing_Cable_Wood_Chop",
+     "version": "Cable, high to low"
+    },
+    {
+     "id": "x:Standing_Cable_Lift",
+     "version": "Cable, low to high"
+    },
+    {
+     "id": "x:Cable_Judo_Flip",
+     "version": "Cable rope over the shoulder"
+    },
+    {
+     "id": "x:Landmine_180s",
+     "version": "Landmine"
+    },
+    {
+     "id": "x:Medicine_Ball_Full_Twist",
+     "version": "Medicine ball, passed to a partner"
+    },
+    {
+     "id": "x:Spell_Caster",
+     "version": "Two dumbbells, swung side to side"
+    }
+   ],
+   "add": [
+    {
+     "name": "Cable Woodchop - Horizontal",
+     "version": "Cable, straight across",
+     "equipment": "Cable",
+     "primary": [
+      "obliques"
+     ],
+     "secondary": [
+      "abs",
+      "front_deltoids"
+     ],
+     "picture_from": "x:Standing_Cable_Wood_Chop",
+     "steps": [
+      "Set a cable with a single handle at chest height and stand side-on to it, an arm's length away.",
+      "Hold the handle with both hands, arms straight in front of your chest, feet shoulder-width apart.",
+      "Turn your upper body away from the machine, pulling the handle straight across.",
+      "Let your back foot pivot a little; keep your arms straight.",
+      "Return slowly, do all reps, then change sides."
+     ],
+     "tips": [],
+     "why": "Very common middle-height cable rotation. Source: https://sweat.com/exercises/cable-woodchop"
+    },
+    {
+     "name": "Cable Woodchop - Half-Kneeling",
+     "version": "Cable, half-kneeling",
+     "equipment": "Cable",
+     "primary": [
+      "obliques"
+     ],
+     "secondary": [
+      "abs"
+     ],
+     "picture_from": null,
+     "steps": [
+      "Set a cable with a rope high and kneel on one knee side-on to it, the inside knee down.",
+      "Hold the rope with both hands up by the machine side.",
+      "Pull the rope down and across your body toward the outside hip.",
+      "Keep your hips and chest facing forward as much as you can.",
+      "Return slowly, do all reps, then change sides."
+     ],
+     "tips": [
+      "Put a pad under the knee."
+     ],
+     "why": "Common half-kneeling chop from physio and coaching programmes. Source: https://www.muscleandstrength.com/exercises/half-kneeling-cable-chop"
+    },
+    {
+     "name": "Woodchop - Dumbbell",
+     "version": "Dumbbell",
+     "equipment": "Dumbbell",
+     "primary": [
+      "obliques"
+     ],
+     "secondary": [
+      "abs",
+      "front_deltoids"
+     ],
+     "picture_from": "x:Standing_Cable_Wood_Chop",
+     "steps": [
+      "Stand with your feet a bit wider than shoulder-width and hold one dumbbell by the ends with both hands.",
+      "Bend your knees and turn to bring the dumbbell beside your outside knee.",
+      "Stand up and turn, lifting the dumbbell diagonally across your body above the opposite shoulder.",
+      "Lower it back along the same line with control.",
+      "Do all reps, then change sides."
+     ],
+     "tips": [
+      "Keep your arms almost straight and your back long."
+     ],
+     "why": "Common free-weight woodchop. Source: https://experiencelife.lifetime.life/article/how-to-do-the-wood-chop/"
+    },
+    {
+     "name": "Woodchop - Medicine Ball",
+     "version": "Medicine ball",
+     "equipment": "Other",
+     "primary": [
+      "obliques"
+     ],
+     "secondary": [
+      "abs",
+      "front_deltoids"
+     ],
+     "picture_from": "x:Standing_Cable_Wood_Chop",
+     "steps": [
+      "Stand with your feet a bit wider than shoulder-width and hold a medicine ball with both hands.",
+      "Lift the ball above one shoulder with your arms almost straight.",
+      "Chop it down and across your body to the outside of the opposite knee, bending your knees.",
+      "Lift it back up along the same line.",
+      "Do all reps, then change sides."
+     ],
+     "tips": [],
+     "why": "Common functional-area woodchop. Source: https://sweat.com/exercises/medicine-ball-woodchop"
+    },
+    {
+     "name": "Woodchop - Band",
+     "version": "Band",
+     "equipment": "Bands",
+     "primary": [
+      "obliques"
+     ],
+     "secondary": [
+      "abs"
+     ],
+     "picture_from": "x:Standing_Cable_Wood_Chop",
+     "steps": [
+      "Fix a resistance band high up and stand side-on to it.",
+      "Hold the band with both hands above the near shoulder.",
+      "Pull it down and across your body toward the outside knee, turning your upper body.",
+      "Return slowly against the band.",
+      "Do all reps, then change sides."
+     ],
+     "tips": [],
+     "why": "Band version of the cable woodchop (band anchored high). Source: https://www.healthline.com/health/fitness/wood-chop-exercise"
+    },
+    {
+     "name": "Torso Rotation Machine",
+     "version": "Machine (seated)",
+     "equipment": "Machine",
+     "primary": [
+      "obliques"
+     ],
+     "secondary": [
+      "abs"
+     ],
+     "picture_from": null,
+     "steps": [
+      "Sit in the rotary torso machine and set the start so you begin turned to one side.",
+      "Lock your legs or knees under the pads and put your chest against the chest pad, holding the handles lightly.",
+      "Breathe out and turn your upper body to the middle and past it, using your waist, not your arms.",
+      "Return slowly to the start.",
+      "Do all reps, then set the machine for the other side."
+     ],
+     "tips": [
+      "Use a light weight and a range you can control."
+     ],
+     "why": "Rotary torso machine found in most commercial gyms (Hoist, Technogym, Life Fitness, Precor). Source: https://www.hoistfitness.com/pages/rs-1602-rotary-torso"
+    }
+   ],
+   "related": [
+    "pallof-press",
+    "russian-twist",
+    "medicine-ball-slam",
+    "side-bend"
+   ]
+  },
+  {
+   "key": "pallof-press",
+   "name": "Pallof press",
+   "movement": "Standing side-on to a cable or band, press the handle straight out from your chest and stop your body from turning.",
+   "members": [
+    {
+     "id": "x:Pallof_Press",
+     "version": "Cable"
+    },
+    {
+     "id": "x:Pallof_Press_With_Rotation",
+     "version": "With rotation"
+    }
+   ],
+   "add": [
+    {
+     "name": "Pallof Press - Band",
+     "version": "Band",
+     "equipment": "Bands",
+     "primary": [
+      "abs"
+     ],
+     "secondary": [
+      "obliques"
+     ],
+     "picture_from": "x:Pallof_Press_With_Rotation",
+     "steps": [
+      "Fix a band at chest height and stand side-on to it, far enough away that it is stretched.",
+      "Hold the band at the middle of your chest with both hands, feet shoulder-width apart.",
+      "Press your hands straight out until your arms are straight; do not let the band turn you.",
+      "Hold for 1-2 seconds, then bring your hands back to your chest.",
+      "Do all reps, then change sides."
+     ],
+     "tips": [],
+     "why": "Common band version of the Pallof press. Source: https://library.theprehabguys.com/vimeo-video/half-kneeling-pallof-press-band/"
+    },
+    {
+     "name": "Pallof Press - Half-Kneeling",
+     "version": "Half-kneeling",
+     "equipment": "Cable",
+     "primary": [
+      "abs"
+     ],
+     "secondary": [
+      "obliques",
+      "gluteal"
+     ],
+     "picture_from": null,
+     "steps": [
+      "Set a cable at chest height and kneel on one knee side-on to it, the knee nearest the cable down.",
+      "Hold the handle at the middle of your chest with both hands, body tall.",
+      "Press your hands straight out until your arms are straight; keep your hips and chest facing forward.",
+      "Hold for 1-2 seconds, then bring your hands back.",
+      "Do all reps, then change sides."
+     ],
+     "tips": [
+      "Squeeze the glute of the kneeling leg."
+     ],
+     "why": "Standard half-kneeling version. Source: https://www.muscleandstrength.com/exercises/half-kneeling-pallof-press"
+    }
+   ],
+   "related": [
+    "woodchop",
+    "dead-bug",
+    "side-plank"
+   ]
+  },
+  {
+   "key": "side-bend",
+   "name": "Side bend",
+   "movement": "Standing with a weight on one side (or on your back), bend sideways at the waist and come back up.",
+   "members": [
+    {
+     "id": "d:side-bend-with-dumbbell",
+     "version": "Dumbbell"
+    },
+    {
+     "id": "x:Barbell_Side_Bend",
+     "version": "Barbell on your back"
+    },
+    {
+     "id": "x:One-Arm_High-Pulley_Cable_Side_Bends",
+     "version": "Cable, high pulley"
+    }
+   ],
+   "add": [
+    {
+     "name": "Cable Side Bend - Low Pulley",
+     "version": "Cable, low pulley",
+     "equipment": "Cable",
+     "primary": [
+      "obliques"
+     ],
+     "secondary": [
+      "abs"
+     ],
+     "picture_from": "d:side-bend-with-dumbbell",
+     "steps": [
+      "Attach a single handle to a low pulley and stand side-on to it.",
+      "Hold the handle in the hand nearest the machine, arm straight, feet shoulder-width apart.",
+      "Let the cable pull you down to the side a little.",
+      "Breathe out and bend up and away from the machine, past straight.",
+      "Return slowly, do all reps, then change sides."
+     ],
+     "tips": [
+      "Bend straight to the side; do not lean forward or back."
+     ],
+     "why": "Very common cable side bend. Source: https://fitnessvolt.com/cable-side-bend/"
+    },
+    {
+     "name": "Side Bend - Kettlebell",
+     "version": "Kettlebell",
+     "equipment": "Kettlebell",
+     "primary": [
+      "obliques"
+     ],
+     "secondary": [
+      "abs"
+     ],
+     "picture_from": "d:side-bend-with-dumbbell",
+     "steps": [
+      "Stand with your feet shoulder-width apart and hold a kettlebell in one hand by your side.",
+      "Put your other hand on your hip or behind your head.",
+      "Bend slowly to the side of the kettlebell, sliding it down your leg.",
+      "Breathe out and bend up past straight toward the other side.",
+      "Do all reps, then change hands."
+     ],
+     "tips": [],
+     "why": "Common kettlebell version of the side bend. Source: https://www.muscleandstrength.com/exercises/abs"
+    }
+   ],
+   "related": [
+    "side-crunch",
+    "side-plank",
+    "windmill"
+   ]
+  },
+  {
+   "key": "windmill",
+   "name": "Windmill",
+   "movement": "With a weight held overhead, push your hip out and bend down toward the front foot while the arm stays straight up.",
+   "members": [
+    {
+     "id": "x:Kettlebell_Windmill",
+     "version": "Kettlebell"
+    },
+    {
+     "id": "x:Advanced_Kettlebell_Windmill",
+     "version": "Kettlebell, advanced"
+    },
+    {
+     "id": "x:Double_Kettlebell_Windmill",
+     "version": "Two kettlebells"
+    }
+   ],
+   "add": [
+    {
+     "name": "Windmill - Dumbbell",
+     "version": "Dumbbell",
+     "equipment": "Dumbbell",
+     "primary": [
+      "obliques"
+     ],
+     "secondary": [
+      "gluteal",
+      "hamstring",
+      "front_deltoids"
+     ],
+     "picture_from": "x:Kettlebell_Windmill",
+     "steps": [
+      "Press a dumbbell overhead with one arm and turn your feet about 45 degrees away from that arm.",
+      "Look up at the dumbbell and keep the arm straight.",
+      "Push your hip out to the dumbbell side and bend down, sliding your free hand down the inside of your front leg.",
+      "Go as low as you can with a flat back, then stand back up.",
+      "Do all reps, then change sides."
+     ],
+     "tips": [
+      "Start light; the arm must stay locked and straight up."
+     ],
+     "why": "Same movement as the kettlebell windmill with the more common dumbbell. Source: https://fitnessvolt.com/windmill-exercise/"
+    }
+   ],
+   "related": [
+    "side-bend",
+    "side-plank",
+    "woodchop"
+   ]
+  },
+  {
+   "key": "medicine-ball-slam",
+   "name": "Medicine ball slam",
+   "movement": "Lift a medicine ball overhead and slam it into the floor as hard as you can.",
+   "members": [
+    {
+     "id": "x:Overhead_Slam",
+     "version": "Two arms"
+    },
+    {
+     "id": "x:One-Arm_Medicine_Ball_Slam",
+     "version": "One arm"
+    }
+   ],
+   "add": [
+    {
+     "name": "Medicine Ball Slam - Rotational",
+     "version": "Rotational (to the side)",
+     "equipment": "Other",
+     "primary": [
+      "obliques"
+     ],
+     "secondary": [
+      "abs",
+      "front_deltoids"
+     ],
+     "picture_from": "x:One-Arm_Medicine_Ball_Slam",
+     "steps": [
+      "Stand with your feet shoulder-width apart and hold a non-bouncing slam ball with both hands.",
+      "Lift the ball above your head, reaching tall.",
+      "Turn and slam it down beside one foot, bending your knees as you go.",
+      "Pick it up, lift it overhead again and slam it beside the other foot.",
+      "Keep alternating."
+     ],
+     "tips": [
+      "Use a slam ball that does not bounce back at your face."
+     ],
+     "why": "Common rotational slam in gym functional areas (ACE lists it as advanced). Source: https://www.acefitness.org/resources/everyone/exercise-library/287/rotational-slam/"
+    }
+   ],
+   "related": [
+    "woodchop",
+    "supine-medicine-ball-throw"
+   ]
+  },
+  {
+   "key": "supine-medicine-ball-throw",
+   "name": "Lying medicine ball throw",
+   "movement": "Lying on your back with knees bent, sit up and throw a medicine ball from behind your head.",
+   "members": [
+    {
+     "id": "x:Supine_Two-Arm_Overhead_Throw",
+     "version": "Two arms"
+    },
+    {
+     "id": "x:Supine_One-Arm_Overhead_Throw",
+     "version": "One arm"
+    }
+   ],
+   "add": [],
+   "related": [
+    "sit-up",
+    "medicine-ball-slam"
+   ]
+  },
+  {
+   "key": "kettlebell-figure-8",
+   "name": "Kettlebell figure 8",
+   "movement": "Bent over in a wide stance, pass a kettlebell between your legs from hand to hand.",
+   "members": [
+    {
+     "id": "x:Kettlebell_Figure_8",
+     "version": "Figure 8"
+    },
+    {
+     "id": "x:Kettlebell_Pass_Between_The_Legs",
+     "version": "Pass between the legs"
+    }
+   ],
+   "add": [],
+   "related": [
+    "russian-twist",
+    "windmill"
+   ]
+  },
+  {
+   "key": "v-up",
+   "name": "V-up",
+   "movement": "Lying on your back, lift your upper body and legs at the same time so they meet over your hips.",
+   "members": [
+    {
+     "id": "x:Jackknife_Sit-Up",
+     "version": "Straight legs"
+    },
+    {
+     "id": "x:Cocoons",
+     "version": "Bent knees (tuck-up)"
+    }
+   ],
+   "add": [
+    {
+     "name": "V-Up - Holding a Weight",
+     "version": "Holding a weight",
+     "equipment": "Other",
+     "primary": [
+      "abs"
+     ],
+     "secondary": [],
+     "picture_from": "x:Jackknife_Sit-Up",
+     "steps": [
+      "Lie on your back with your legs straight and a light dumbbell or medicine ball held in both hands over your head.",
+      "Brace your abs and press your lower back into the floor.",
+      "Breathe out and lift your arms and legs together, bringing the weight toward your feet.",
+      "Balance briefly on your hips at the top.",
+      "Lower slowly back to the start and repeat."
+     ],
+     "tips": [
+      "Use a light weight; bend your knees if your back arches."
+     ],
+     "why": "Common loaded version of the V-up. Source: https://www.muscleandstrength.com/exercises/abs"
+    }
+   ],
+   "related": [
+    "sit-up",
+    "crunch",
+    "hanging-leg-raise"
+   ]
+  }
+ ],
+ "duplicates": [
+  {
+   "keep": "x:Seated_Flat_Bench_Leg_Pull-In",
+   "drop": "x:Seated_Leg_Tucks",
+   "why": "Word-for-word the same how-to text (seated on a bench, knees pulled in while the torso leans toward them)."
+  },
+  {
+   "keep": "d:seated-ab-crunch-with-cable",
+   "drop": "x:Cable_Seated_Crunch",
+   "why": "Same seated rope crunch with the back to a high pulley; keep the original Everkinetic drawing."
+  },
+  {
+   "keep": "x:Cable_Crunch",
+   "drop": "x:Rope_Crunch",
+   "why": "Both are the kneeling rope cable crunch at a high pulley (only the hand position in the text differs)."
+  }
+ ]
+}

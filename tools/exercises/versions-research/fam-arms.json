@@ -1,0 +1,1746 @@
+{
+ "group": "arms",
+ "families": [
+  {
+   "key": "triceps-pushdown",
+   "name": "Triceps pushdown",
+   "movement": "Standing at a high cable, push the handle down by straightening the elbows while the upper arms stay at your sides.",
+   "members": [
+    {
+     "id": "d:triceps-pushdown-with-cable",
+     "version": "Straight bar"
+    },
+    {
+     "id": "d:triceps-pushdown-with-v-bar-and-cable",
+     "version": "V-bar"
+    },
+    {
+     "id": "d:triceps-pushdown-with-rope-and-cable",
+     "version": "Rope"
+    },
+    {
+     "id": "d:reverse-grip-triceps-pushdown",
+     "version": "Reverse grip (palms up)"
+    },
+    {
+     "id": "d:one-arm-tricep-extension-with-cable",
+     "version": "One arm, palm up"
+    },
+    {
+     "id": "d:kneeling-triceps-extension-with-cable",
+     "version": "One arm, kneeling"
+    }
+   ],
+   "add": [
+    {
+     "name": "Triceps Pushdown - EZ Bar",
+     "version": "EZ bar",
+     "equipment": "Cable",
+     "primary": [
+      "triceps"
+     ],
+     "secondary": [],
+     "picture_from": "d:triceps-pushdown-with-cable",
+     "steps": [
+      "Attach an EZ (curved) bar to a high pulley and stand facing the machine, half a step back.",
+      "Take the bar with an overhand grip on the angled parts, palms facing down.",
+      "Pull the bar down until your elbows are bent at about 90 degrees and tuck your upper arms against your sides. This is the start.",
+      "Push the bar down until your arms are straight, keeping your elbows still.",
+      "Let the bar rise slowly back to the start and repeat."
+     ],
+     "tips": [
+      "The angled grip is easier on the wrists than a straight bar."
+     ],
+     "why": "Common pushdown attachment in commercial gyms; the curved grip eases wrist strain. Source: https://sweat.com/exercises/ez-bar-tricep-pushdown"
+    },
+    {
+     "name": "Triceps Pushdown - One Arm, Palm Down",
+     "version": "One arm, palm down",
+     "equipment": "Cable",
+     "primary": [
+      "triceps"
+     ],
+     "secondary": [],
+     "picture_from": "d:one-arm-tricep-extension-with-cable",
+     "steps": [
+      "Attach a single handle to a high pulley and stand facing the machine.",
+      "Hold the handle with one hand, palm facing down, elbow bent and tucked against your side.",
+      "Push the handle down until your arm is straight, moving only at the elbow.",
+      "Let the handle rise slowly until your forearm is just above parallel to the floor.",
+      "Do all reps, then switch arms."
+     ],
+     "tips": [
+      "Hold the machine with your free hand to keep your body still."
+     ],
+     "why": "Standard one-arm pushdown with a single handle, used to train each arm on its own. Source: https://catalystathletics.com/exercise/900/Single-Arm-Tricep-Pushdown"
+    },
+    {
+     "name": "Cable Triceps Extension - Cross-Body, Two Cables",
+     "version": "Two cables, crossed",
+     "equipment": "Cable",
+     "primary": [
+      "triceps"
+     ],
+     "secondary": [],
+     "picture_from": null,
+     "steps": [
+      "Set both pulleys of a cable crossover to the top and attach a single handle to each.",
+      "Stand in the middle and take the left handle in your right hand and the right handle in your left hand, so the cables cross in front of you.",
+      "Bend your elbows in front of your chest and keep your upper arms close to your body.",
+      "Push both handles down and out to the sides until your arms are straight.",
+      "Bend your elbows slowly to return to the start and repeat."
+     ],
+     "tips": [],
+     "why": "A popular cable-crossover variant of the pushdown listed in StrengthLog's triceps library. Source: https://www.strengthlog.com/crossbody-cable-triceps-extension/"
+    },
+    {
+     "name": "Triceps Pushdown - Band",
+     "version": "Band",
+     "equipment": "Bands",
+     "primary": [
+      "triceps"
+     ],
+     "secondary": [],
+     "picture_from": "d:triceps-pushdown-with-cable",
+     "steps": [
+      "Fasten a resistance band to something high and solid, for example the top of a rack or a door anchor.",
+      "Hold one end of the band in each hand and stand facing the anchor.",
+      "Tuck your elbows against your sides with your forearms about parallel to the floor.",
+      "Push your hands down until your arms are straight, keeping your elbows still.",
+      "Let the band pull your hands back up slowly and repeat."
+     ],
+     "tips": [
+      "Step further back for more tension."
+     ],
+     "why": "Common home and warm-up version of the pushdown when no cable is free. Source: https://www.roguefitness.com/apo/theindex/movement/how-to-do-banded-tricep-pushdowns"
+    }
+   ],
+   "related": [
+    "overhead-triceps-extension",
+    "skull-crusher",
+    "triceps-kickback",
+    "triceps-dip"
+   ]
+  },
+  {
+   "key": "overhead-triceps-extension",
+   "name": "Overhead triceps extension",
+   "movement": "Hold a weight above or behind the head and straighten the elbows to lift it overhead, upper arms pointing up.",
+   "members": [
+    {
+     "id": "d:standing-triceps-extension-2",
+     "version": "Dumbbell, standing"
+    },
+    {
+     "id": "d:seated-triceps-press-with-dumbbell",
+     "version": "Dumbbell, seated"
+    },
+    {
+     "id": "d:standing-one-arm-triceps-extension-with-dumbbell",
+     "version": "One arm, standing"
+    },
+    {
+     "id": "d:one-arm-triceps-extension-with-dumbbell",
+     "version": "One arm, seated"
+    },
+    {
+     "id": "d:standing-overhead-triceps-extension-with-barbell",
+     "version": "Barbell / EZ bar, standing"
+    },
+    {
+     "id": "d:seated-overhead-triceps-extension-with-barbell",
+     "version": "Barbell / EZ bar, seated"
+    },
+    {
+     "id": "x:Triceps_Overhead_Extension_with_Rope",
+     "version": "Cable rope, low pulley"
+    },
+    {
+     "id": "d:one-arm-low-pulley-triceps-extension-with-cable",
+     "version": "Cable, one arm"
+    },
+    {
+     "id": "d:kneeling-triceps-extension-with-cable-2",
+     "version": "Cable bar, kneeling at a bench"
+    },
+    {
+     "id": "x:Kettlebell_Overhead_Triceps_Extension",
+     "version": "Kettlebell"
+    },
+    {
+     "id": "x:Speed_Band_Overhead_Triceps",
+     "version": "Band"
+    },
+    {
+     "id": "d:standing-triceps-extension-with-towel",
+     "version": "Towel (partner)"
+    },
+    {
+     "id": "x:Sled_Overhead_Triceps_Extension",
+     "version": "Sled"
+    }
+   ],
+   "add": [
+    {
+     "name": "Overhead Cable Triceps Extension - Rope, High Pulley",
+     "version": "Cable rope, high pulley",
+     "equipment": "Cable",
+     "primary": [
+      "triceps"
+     ],
+     "secondary": [],
+     "picture_from": null,
+     "steps": [
+      "Attach a rope to a high pulley, take one end in each hand and turn your back to the machine.",
+      "Step forward into a split stance and lean slightly forward with a straight back.",
+      "Bring the rope behind your head with your elbows bent and your upper arms next to your ears.",
+      "Straighten your elbows to push the rope forward and up until your arms are straight.",
+      "Bend your elbows slowly to return to the start and repeat."
+     ],
+     "tips": [
+      "Only the forearms move; keep the upper arms still."
+     ],
+     "why": "Very common cable version of the overhead extension in commercial gyms. Source: https://www.strengthlog.com/overhead-cable-triceps-extension-upper-position/"
+    },
+    {
+     "name": "Overhead Cable Triceps Extension - Straight Bar",
+     "version": "Cable straight bar",
+     "equipment": "Cable",
+     "primary": [
+      "triceps"
+     ],
+     "secondary": [],
+     "picture_from": null,
+     "steps": [
+      "Attach a short straight bar to a high pulley and turn your back to the machine.",
+      "Hold the bar behind your head with an overhand grip, hands about 20 cm apart, elbows pointing forward.",
+      "Step forward into a split stance and lean slightly forward with a straight back.",
+      "Straighten your elbows to push the bar forward until your arms are straight.",
+      "Bend your elbows slowly to bring the bar back behind your head and repeat."
+     ],
+     "tips": [],
+     "why": "Bar attachment version of the cable overhead extension, used in most gyms with a cable tower. Source: https://www.strengthlog.com/overhead-cable-triceps-extension/"
+    },
+    {
+     "name": "Overhead Triceps Extension Machine",
+     "version": "Machine",
+     "equipment": "Machine",
+     "primary": [
+      "triceps"
+     ],
+     "secondary": [],
+     "picture_from": "d:triceps-extensions-using-machine",
+     "steps": [
+      "Adjust the seat so your elbows line up with the machine's pivot point.",
+      "Sit with your back against the pad and take the handles behind your head.",
+      "Straighten your elbows to push the handles up and forward until your arms are straight.",
+      "Bend your elbows slowly to return to the start and repeat."
+     ],
+     "tips": [],
+     "why": "Selectorised overhead triceps machines are found in many commercial gyms. Source: https://www.strengthlog.com/machine-overhead-triceps-extension/"
+    }
+   ],
+   "related": [
+    "skull-crusher",
+    "triceps-pushdown",
+    "incline-skull-crusher"
+   ]
+  },
+  {
+   "key": "skull-crusher",
+   "name": "Skull crusher (lying triceps extension)",
+   "movement": "Lying on a flat bench, bend the elbows to lower a weight towards the head, then straighten the arms.",
+   "members": [
+    {
+     "id": "d:lying-triceps-press-with-barbell",
+     "version": "Barbell"
+    },
+    {
+     "id": "x:EZ-Bar_Skullcrusher",
+     "version": "EZ bar"
+    },
+    {
+     "id": "d:lying-close-grip-triceps-press-to-chin-with-barbell",
+     "version": "Barbell, to the chin"
+    },
+    {
+     "id": "d:lying-close-grip-triceps-extension-behind-the-head-with-barbell",
+     "version": "Barbell, behind the head"
+    },
+    {
+     "id": "d:old-school-reverse-extensions",
+     "version": "Barbell, reverse grip"
+    },
+    {
+     "id": "d:lying-triceps-extension-with-dumbbells",
+     "version": "One dumbbell, two hands"
+    },
+    {
+     "id": "d:lying-two-arm-triceps-extension-with-dumbbell",
+     "version": "Dumbbells, palms in"
+    },
+    {
+     "id": "x:Dumbbell_Tricep_Extension_-Pronated_Grip",
+     "version": "Dumbbells, palms forward"
+    },
+    {
+     "id": "d:lying-triceps-extension-across-face-with-dumbbell",
+     "version": "Dumbbells, across the face"
+    },
+    {
+     "id": "d:single-arm-triceps-extension-with-dumbbell",
+     "version": "One arm, across the chest"
+    },
+    {
+     "id": "d:single-arm-supinated-triceps-extension-with-dumbbell",
+     "version": "One arm, over the head"
+    },
+    {
+     "id": "d:tate-press-with-dumbbell",
+     "version": "Tate press (elbows out)"
+    },
+    {
+     "id": "d:lying-triceps-extension-with-cable",
+     "version": "Cable, straight bar"
+    },
+    {
+     "id": "d:low-triceps-extension-with-cable",
+     "version": "Cable, rope"
+    },
+    {
+     "id": "x:Band_Skull_Crusher",
+     "version": "Band"
+    },
+    {
+     "id": "x:Chain_Handle_Extension",
+     "version": "Chains"
+    }
+   ],
+   "add": [
+    {
+     "name": "Skull Crusher - Smith Machine",
+     "version": "Smith machine",
+     "equipment": "Machine",
+     "primary": [
+      "triceps"
+     ],
+     "secondary": [],
+     "picture_from": "d:lying-triceps-press-with-barbell",
+     "steps": [
+      "Place a flat bench in a Smith machine so the bar is above your forehead when you lie down.",
+      "Lie on the bench and take the bar with a narrow overhand grip, about shoulder width.",
+      "Unhook the bar and hold it with straight arms above your forehead.",
+      "Bend your elbows to lower the bar slowly towards your forehead, keeping your upper arms still.",
+      "Straighten your arms to push the bar back up and repeat; hook the bar when you are done."
+     ],
+     "tips": [
+      "Set the safety stops just above your face."
+     ],
+     "why": "Listed in StrengthLog's triceps library; the fixed bar path makes heavy sets easier to control. Source: https://www.strengthlog.com/smith-machine-skull-crushers/"
+    }
+   ],
+   "related": [
+    "incline-skull-crusher",
+    "decline-skull-crusher",
+    "close-grip-bench-press",
+    "overhead-triceps-extension"
+   ]
+  },
+  {
+   "key": "incline-skull-crusher",
+   "name": "Incline triceps extension",
+   "movement": "Lying back on an incline bench, lower a weight behind the head by bending the elbows, then straighten the arms.",
+   "members": [
+    {
+     "id": "d:incline-triceps-extension-with-barbell",
+     "version": "Barbell"
+    },
+    {
+     "id": "d:incline-triceps-extensions-with-dumbbell",
+     "version": "Dumbbells"
+    },
+    {
+     "id": "d:incline-triceps-extension-with-cable",
+     "version": "Cable"
+    }
+   ],
+   "add": [
+    {
+     "name": "Incline Skull Crusher - EZ Bar",
+     "version": "EZ bar",
+     "equipment": "Barbell",
+     "primary": [
+      "triceps"
+     ],
+     "secondary": [],
+     "picture_from": "d:incline-triceps-extension-with-barbell",
+     "steps": [
+      "Set a bench to about 30-45 degrees and sit back on it with an EZ bar.",
+      "Hold the bar on the angled inner grips with an overhand grip and straight arms above your head.",
+      "Bend your elbows to lower the bar slowly behind your head, keeping your upper arms still.",
+      "Straighten your arms to bring the bar back up and repeat."
+     ],
+     "tips": [
+      "Use a lighter weight than on a flat skull crusher."
+     ],
+     "why": "Common way to do the incline extension because the curved bar is easier on the wrists. Source: https://weighttraining.guide/exercises/incline-ez-bar-triceps-extension/"
+    }
+   ],
+   "related": [
+    "skull-crusher",
+    "overhead-triceps-extension",
+    "decline-skull-crusher"
+   ]
+  },
+  {
+   "key": "decline-skull-crusher",
+   "name": "Decline triceps extension",
+   "movement": "Lying head down on a decline bench, lower a weight towards the head by bending the elbows, then straighten the arms.",
+   "members": [
+    {
+     "id": "d:decline-ez-bar-triceps-extension-with-barbell",
+     "version": "EZ bar"
+    },
+    {
+     "id": "d:decline-triceps-extension-with-dumbbell",
+     "version": "Dumbbells"
+    }
+   ],
+   "add": [],
+   "related": [
+    "skull-crusher",
+    "incline-skull-crusher",
+    "close-grip-bench-press"
+   ]
+  },
+  {
+   "key": "triceps-kickback",
+   "name": "Triceps kickback",
+   "movement": "Bent forward with the upper arm along the body, straighten the elbow to move the weight backwards.",
+   "members": [
+    {
+     "id": "d:triceps-kickback-with-dumbbell",
+     "version": "Dumbbell, knee on bench"
+    },
+    {
+     "id": "d:bent-over-one-arm-triceps-extension-with-dumbbell",
+     "version": "One arm, standing bent over"
+    },
+    {
+     "id": "d:bent-over-two-arm-triceps-extension-with-dumbbell",
+     "version": "Both arms, standing bent over"
+    },
+    {
+     "id": "d:seated-one-arm-triceps-extension-with-dumbbell",
+     "version": "One arm, seated"
+    },
+    {
+     "id": "d:seated-two-arm-triceps-extension-with-dumbbell",
+     "version": "Both arms, seated"
+    }
+   ],
+   "add": [
+    {
+     "name": "Cable Triceps Kickback - One Arm",
+     "version": "Cable, one arm",
+     "equipment": "Cable",
+     "primary": [
+      "triceps"
+     ],
+     "secondary": [],
+     "picture_from": "d:bent-over-one-arm-triceps-extension-with-dumbbell",
+     "steps": [
+      "Attach a single handle to a low pulley and take it in one hand.",
+      "Step back, bend forward at the hips with a straight back and hold the machine with your free hand.",
+      "Lift your upper arm until it is next to your body and parallel to the floor, elbow bent.",
+      "Straighten your elbow to move the handle backwards until your arm is straight.",
+      "Bend your elbow slowly to return to the start; do all reps, then switch arms."
+     ],
+     "tips": [
+      "Keep the upper arm still; only the forearm moves."
+     ],
+     "why": "Popular cable version of the kickback; the cable keeps tension through the whole rep. Source: https://weighttraining.guide/exercises/cable-triceps-kickback"
+    },
+    {
+     "name": "Triceps Kickback - Band",
+     "version": "Band",
+     "equipment": "Bands",
+     "primary": [
+      "triceps"
+     ],
+     "secondary": [],
+     "picture_from": "d:bent-over-two-arm-triceps-extension-with-dumbbell",
+     "steps": [
+      "Stand on the middle of a resistance band and hold one end in each hand.",
+      "Bend forward at the hips with a straight back and slightly bent knees.",
+      "Pull your upper arms up next to your body, elbows bent at about 90 degrees.",
+      "Straighten your elbows to move your hands backwards until your arms are straight.",
+      "Bend your elbows slowly to return to the start and repeat."
+     ],
+     "tips": [],
+     "why": "Common home and travel version of the kickback. Source: https://gymgeek.com/exercises/arms/tricep-kickbacks/"
+    }
+   ],
+   "related": [
+    "triceps-pushdown",
+    "overhead-triceps-extension",
+    "bench-dip"
+   ]
+  },
+  {
+   "key": "triceps-dip",
+   "name": "Triceps dip",
+   "movement": "Supported on straight arms, lower the body by bending the elbows and push back up, body upright.",
+   "members": [
+    {
+     "id": "x:Parallel_Bar_Dip",
+     "version": "Parallel bars"
+    },
+    {
+     "id": "x:Ring_Dips",
+     "version": "Rings"
+    },
+    {
+     "id": "d:tricep-dips",
+     "version": "Seated dip machine"
+    }
+   ],
+   "add": [
+    {
+     "name": "Triceps Dip - Weighted",
+     "version": "Weighted (dip belt)",
+     "equipment": "Bodyweight",
+     "primary": [
+      "triceps"
+     ],
+     "secondary": [
+      "chest",
+      "front_deltoids"
+     ],
+     "picture_from": "x:Parallel_Bar_Dip",
+     "steps": [
+      "Put on a dip belt with a weight plate or dumbbell hanging in front of you.",
+      "Hold the parallel bars and push yourself up until your arms are straight.",
+      "Keep your body upright and your elbows close to your body.",
+      "Bend your elbows to lower yourself until your upper arms are about parallel to the floor.",
+      "Push back up until your arms are straight and repeat."
+     ],
+     "tips": [
+      "Only add weight once you can do 10-12 clean bodyweight dips."
+     ],
+     "why": "Standard way to add load to dips once bodyweight dips are easy (weight belt with plates). Source: https://www.strengthlog.com/bar-dip/"
+    },
+    {
+     "name": "Triceps Dip - Band Assisted",
+     "version": "Band assisted",
+     "equipment": "Bands",
+     "primary": [
+      "triceps"
+     ],
+     "secondary": [
+      "chest",
+      "front_deltoids"
+     ],
+     "picture_from": "x:Parallel_Bar_Dip",
+     "steps": [
+      "Loop a strong resistance band across the two dip bars.",
+      "Hold the bars, push up to straight arms and place your knees or feet on the band.",
+      "Keep your body upright and your elbows close to your body.",
+      "Bend your elbows to lower yourself until your upper arms are about parallel to the floor.",
+      "Push back up until your arms are straight and repeat."
+     ],
+     "tips": [
+      "A thicker band gives more help."
+     ],
+     "why": "Common beginner step towards full dips when there is no assisted-dip machine. Source: https://www.strengthlog.com/assisted-dip/"
+    }
+   ],
+   "related": [
+    "bench-dip",
+    "close-grip-bench-press",
+    "triceps-pushdown",
+    "chest-dip"
+   ]
+  },
+  {
+   "key": "bench-dip",
+   "name": "Bench dip",
+   "movement": "Hands on a bench behind you, lower the body by bending the elbows and push back up.",
+   "members": [
+    {
+     "id": "d:bench-dips",
+     "version": "Feet on a second bench"
+    },
+    {
+     "id": "x:Weighted_Bench_Dip",
+     "version": "Weighted, feet on a bench"
+    }
+   ],
+   "add": [
+    {
+     "name": "Bench Dip - Feet on Floor",
+     "version": "Feet on the floor",
+     "equipment": "Bodyweight",
+     "primary": [
+      "triceps"
+     ],
+     "secondary": [
+      "chest",
+      "front_deltoids"
+     ],
+     "picture_from": "d:bench-dips",
+     "steps": [
+      "Sit on the edge of a bench and put your hands next to your hips, fingers pointing forward.",
+      "Walk your feet forward with your knees bent and move your hips off the bench, arms straight.",
+      "Bend your elbows to lower your hips until your upper arms are about parallel to the floor.",
+      "Push through your palms to straighten your arms and repeat."
+     ],
+     "tips": [
+      "Keep your back close to the bench and do not go lower than 90 degrees at the elbow.",
+      "Straighter legs make it harder."
+     ],
+     "why": "The easiest and most common bench dip, used in most beginner programmes. Source: https://www.strengthlog.com/bench-dip/"
+    }
+   ],
+   "related": [
+    "triceps-dip",
+    "triceps-kickback",
+    "bodyweight-triceps-extension"
+   ]
+  },
+  {
+   "key": "close-grip-bench-press",
+   "name": "Close-grip press for triceps",
+   "movement": "Lying on a bench, press a weight up with the hands close together and the elbows near the body.",
+   "members": [
+    {
+     "id": "d:smith-machine-close-grip-bench-press",
+     "version": "Smith machine"
+    },
+    {
+     "id": "x:Close-Grip_EZ-Bar_Press",
+     "version": "EZ bar"
+    },
+    {
+     "id": "x:Close-Grip_Dumbbell_Press",
+     "version": "One dumbbell, both hands"
+    },
+    {
+     "id": "d:reverse-triceps-bench-press-with-barbell",
+     "version": "Reverse grip"
+    },
+    {
+     "id": "d:jm-press",
+     "version": "JM press"
+    },
+    {
+     "id": "d:decline-close-grip-bench-to-skull-crusher",
+     "version": "Press + skull crusher"
+    }
+   ],
+   "add": [],
+   "related": [
+    "skull-crusher",
+    "triceps-dip",
+    "bench-press",
+    "push-up"
+   ]
+  },
+  {
+   "key": "triceps-extension-machine",
+   "name": "Triceps extension machine",
+   "movement": "Seated with the upper arms on a pad, straighten the elbows against a machine.",
+   "members": [
+    {
+     "id": "d:triceps-extensions-using-machine",
+     "version": "Machine"
+    }
+   ],
+   "add": [],
+   "related": [
+    "triceps-pushdown",
+    "overhead-triceps-extension",
+    "triceps-dip"
+   ]
+  },
+  {
+   "key": "bodyweight-triceps-extension",
+   "name": "Bodyweight triceps extension",
+   "movement": "Leaning on a bar or the floor, bend the elbows to lower the body and straighten them to push it back.",
+   "members": [
+    {
+     "id": "x:Body_Tricep_Press",
+     "version": "Bar in a rack"
+    },
+    {
+     "id": "x:Body-Up",
+     "version": "From the floor (forearm plank)"
+    }
+   ],
+   "add": [
+    {
+     "name": "Bodyweight Triceps Extension - Suspension Trainer",
+     "version": "Suspension trainer",
+     "equipment": "Other",
+     "primary": [
+      "triceps"
+     ],
+     "secondary": [
+      "abs"
+     ],
+     "picture_from": "x:Body_Tricep_Press",
+     "steps": [
+      "Hold the handles of a suspension trainer (TRX), face away from the anchor and lean forward with straight arms in front of you.",
+      "Keep your body straight from head to heels and your core tight.",
+      "Bend your elbows to lower your head between your hands, upper arms still.",
+      "Straighten your elbows to push your body back to the start and repeat."
+     ],
+     "tips": [
+      "Stand more upright to make it easier."
+     ],
+     "why": "Standard suspension-trainer triceps exercise found in gyms with TRX straps. Source: https://www.acefitness.org/resources/everyone/exercise-library/80/trx-reg-overhead-triceps-extension/"
+    }
+   ],
+   "related": [
+    "bench-dip",
+    "skull-crusher",
+    "push-up"
+   ]
+  },
+  {
+   "key": "barbell-curl",
+   "name": "Barbell curl",
+   "movement": "Standing, curl a bar from the thighs to the shoulders with palms up, elbows at the sides.",
+   "members": [
+    {
+     "id": "d:biceps-curls-with-barbell",
+     "version": "Barbell"
+    },
+    {
+     "id": "d:ez-bar-curl-with-barbell",
+     "version": "EZ bar"
+    },
+    {
+     "id": "d:close-grip-ez-bar-curl-with-barbell",
+     "version": "EZ bar, close grip"
+    },
+    {
+     "id": "d:close-grip-standing-biceps-curls-with-barbell",
+     "version": "Barbell, close grip"
+    },
+    {
+     "id": "d:wide-grip-standing-biceps-curl-with-barbell",
+     "version": "Barbell, wide grip"
+    },
+    {
+     "id": "x:Close-Grip_EZ-Bar_Curl_with_Band",
+     "version": "EZ bar + bands"
+    },
+    {
+     "id": "d:one-arm-biceps-curl-with-olympic-bar-or-barbell",
+     "version": "One arm"
+    }
+   ],
+   "add": [
+    {
+     "name": "EZ-Bar Curl - Wide Grip",
+     "version": "EZ bar, wide grip",
+     "equipment": "Barbell",
+     "primary": [
+      "biceps"
+     ],
+     "secondary": [
+      "forearm"
+     ],
+     "picture_from": "d:ez-bar-curl-with-barbell",
+     "steps": [
+      "Stand tall and hold an EZ bar on the outer angled grips, palms facing up.",
+      "Let the bar hang at your thighs with your elbows close to your sides.",
+      "Curl the bar up towards your shoulders, moving only at the elbows.",
+      "Squeeze at the top, then lower the bar slowly and repeat."
+     ],
+     "tips": [
+      "Do not swing your back to lift the bar."
+     ],
+     "why": "Using the outer grips of the EZ bar is a standard grip choice in gyms. Source: https://www.strengthlog.com/ez-curl/"
+    }
+   ],
+   "related": [
+    "dumbbell-curl",
+    "cable-curl",
+    "preacher-curl",
+    "drag-curl"
+   ]
+  },
+  {
+   "key": "dumbbell-curl",
+   "name": "Dumbbell curl",
+   "movement": "With a dumbbell in each hand, curl the weights up to the shoulders with the palms turning up, elbows at the sides.",
+   "members": [
+    {
+     "id": "d:biceps-curl-with-dumbbell",
+     "version": "Both arms, standing"
+    },
+    {
+     "id": "d:alternating-biceps-curl-with-dumbbell",
+     "version": "Alternating"
+    },
+    {
+     "id": "d:seated-biceps-curl-with-dumbbell",
+     "version": "Seated"
+    },
+    {
+     "id": "d:standing-inner-biceps-curl-with-dumbbell",
+     "version": "Arms out, standing"
+    },
+    {
+     "id": "d:seated-inner-biceps-curl-with-dumbbell",
+     "version": "Arms out, seated"
+    },
+    {
+     "id": "d:biceps-curl-seated-on-stability-ball-with-dumbbell",
+     "version": "On a stability ball"
+    },
+    {
+     "id": "d:stork-stance-biceps-curl-with-dumbbells",
+     "version": "Standing on one leg"
+    }
+   ],
+   "add": [
+    {
+     "name": "Kettlebell Curl",
+     "version": "Kettlebell",
+     "equipment": "Kettlebell",
+     "primary": [
+      "biceps"
+     ],
+     "secondary": [
+      "forearm"
+     ],
+     "picture_from": "d:biceps-curl-with-dumbbell",
+     "steps": [
+      "Stand tall with a kettlebell in each hand (or one kettlebell held by the handle with both hands), palms facing forward.",
+      "Keep your elbows close to your sides.",
+      "Curl the kettlebell up towards your shoulders, moving only at the elbows.",
+      "Lower it slowly until your arms are straight and repeat."
+     ],
+     "tips": [
+      "The weight hanging below the handle makes the top of the curl feel harder."
+     ],
+     "why": "Common curl variation where kettlebells are the free weights at hand. Source: https://www.strengthlog.com/kettlebell-curl/"
+    }
+   ],
+   "related": [
+    "barbell-curl",
+    "hammer-curl",
+    "incline-dumbbell-curl",
+    "concentration-curl"
+   ]
+  },
+  {
+   "key": "cable-curl",
+   "name": "Cable curl",
+   "movement": "Curl a cable handle or bar towards the shoulders with palms up while the upper arms stay still.",
+   "members": [
+    {
+     "id": "d:standing-biceps-curl-with-cable",
+     "version": "Straight bar"
+    },
+    {
+     "id": "d:standing-one-arm-biceps-curl-with-cable",
+     "version": "One arm"
+    },
+    {
+     "id": "d:overhead-curl-with-cable",
+     "version": "Overhead, both arms (high pulleys)"
+    },
+    {
+     "id": "d:lying-bicep-cable-curl",
+     "version": "Lying, low pulley"
+    },
+    {
+     "id": "d:lying-close-grip-biceps-curls-with-cable",
+     "version": "Lying, high pulley"
+    },
+    {
+     "id": "d:quick-alternating-biceps-curls-with-band",
+     "version": "Band, alternating"
+    }
+   ],
+   "add": [
+    {
+     "name": "Cable Curl - EZ Bar",
+     "version": "EZ bar",
+     "equipment": "Cable",
+     "primary": [
+      "biceps"
+     ],
+     "secondary": [
+      "forearm"
+     ],
+     "picture_from": "d:standing-biceps-curl-with-cable",
+     "steps": [
+      "Attach an EZ (curved) bar to a low pulley and stand facing the machine.",
+      "Hold the bar on the angled grips with palms facing up, arms straight, elbows at your sides.",
+      "Curl the bar up towards your shoulders, moving only at the elbows.",
+      "Squeeze at the top, then lower the bar slowly and repeat."
+     ],
+     "tips": [],
+     "why": "Common attachment choice for cable curls in commercial gyms. Source: https://www.strengthlog.com/cable-curl-with-bar/"
+    },
+    {
+     "name": "Cable Curl - Behind the Body, One Arm",
+     "version": "Behind the body, one arm (Bayesian)",
+     "equipment": "Cable",
+     "primary": [
+      "biceps"
+     ],
+     "secondary": [
+      "forearm"
+     ],
+     "picture_from": null,
+     "steps": [
+      "Set a pulley low and attach a single handle; take it in one hand and face away from the machine.",
+      "Step forward so the cable pulls your arm slightly behind your body, palm facing forward.",
+      "Curl the handle forward and up towards your shoulder, keeping your elbow back.",
+      "Lower slowly until your arm is straight behind you again.",
+      "Do all reps, then switch arms."
+     ],
+     "tips": [
+      "Use a staggered stance for balance."
+     ],
+     "why": "Very popular biceps curl in recent years (the \"Bayesian curl\") because it trains the biceps in a stretched position. Source: https://www.strengthlog.com/bayesian-curl/"
+    },
+    {
+     "name": "Overhead Cable Curl - One Arm",
+     "version": "Overhead, one arm",
+     "equipment": "Cable",
+     "primary": [
+      "biceps"
+     ],
+     "secondary": [],
+     "picture_from": "d:overhead-curl-with-cable",
+     "steps": [
+      "Set a pulley at the top and attach a single handle.",
+      "Stand side-on to the machine and hold the handle with your arm stretched out at shoulder height, palm up.",
+      "Curl the handle towards your head, keeping your upper arm still.",
+      "Straighten your arm slowly and repeat; then switch arms."
+     ],
+     "tips": [],
+     "why": "One-arm version of the high-pulley curl, common on cable towers. Source: https://www.jefit.com/exercises/708/cable-one-arm-high-curl"
+    },
+    {
+     "name": "Band Curl",
+     "version": "Band, both arms",
+     "equipment": "Bands",
+     "primary": [
+      "biceps"
+     ],
+     "secondary": [
+      "forearm"
+     ],
+     "picture_from": "d:quick-alternating-biceps-curls-with-band",
+     "steps": [
+      "Stand on the middle of a resistance band and hold one end in each hand, palms facing forward.",
+      "Keep your elbows close to your sides and your arms straight.",
+      "Curl both hands up towards your shoulders.",
+      "Lower slowly until your arms are straight and repeat."
+     ],
+     "tips": [
+      "Stand with your feet wider apart for more tension."
+     ],
+     "why": "Common home version of the curl. Source: https://www.strengthlog.com/resistance-band-curl/"
+    }
+   ],
+   "related": [
+    "barbell-curl",
+    "preacher-curl",
+    "hammer-curl",
+    "concentration-curl"
+   ]
+  },
+  {
+   "key": "preacher-curl",
+   "name": "Preacher curl",
+   "movement": "With the back of the upper arms resting on a sloped pad, curl the weight up and lower it to almost straight arms.",
+   "members": [
+    {
+     "id": "d:preacher-curl-with-barbell",
+     "version": "Barbell"
+    },
+    {
+     "id": "d:two-arm-preacher-curl-with-dumbbell",
+     "version": "Dumbbells"
+    },
+    {
+     "id": "d:one-arm-preacher-curl-with-dumbbell",
+     "version": "One arm, dumbbell"
+    },
+    {
+     "id": "d:preacher-curl-with-cable",
+     "version": "Cable"
+    },
+    {
+     "id": "d:preacher-curl-with-machine",
+     "version": "Machine"
+    },
+    {
+     "id": "d:biceps-curl-with-machine",
+     "version": "Arm curl machine"
+    },
+    {
+     "id": "d:standing-one-arm-curl-over-incline-bench-with-dumbbell",
+     "version": "One arm, over an incline bench"
+    }
+   ],
+   "add": [
+    {
+     "name": "Preacher Curl - EZ Bar",
+     "version": "EZ bar",
+     "equipment": "Barbell",
+     "primary": [
+      "biceps"
+     ],
+     "secondary": [
+      "forearm"
+     ],
+     "picture_from": "d:preacher-curl-with-barbell",
+     "steps": [
+      "Adjust the seat so your armpits rest on the top of the preacher pad.",
+      "Hold an EZ bar on the angled inner grips with palms facing up and rest the backs of your upper arms on the pad.",
+      "Curl the bar up towards your shoulders.",
+      "Lower it slowly until your arms are almost straight and repeat."
+     ],
+     "tips": [
+      "Do not let the bar drop fast at the bottom; the stretched position is where elbows get hurt."
+     ],
+     "why": "The usual preacher curl in commercial gyms is done with an EZ bar. Source: https://www.muscleandstrength.com/exercises/ez-bar-preacher-curl.html"
+    },
+    {
+     "name": "Preacher Curl - Cable, One Arm",
+     "version": "Cable, one arm",
+     "equipment": "Cable",
+     "primary": [
+      "biceps"
+     ],
+     "secondary": [
+      "forearm"
+     ],
+     "picture_from": "d:preacher-curl-with-cable",
+     "steps": [
+      "Place a preacher bench in front of a low pulley and attach a single handle.",
+      "Sit at the bench and rest the back of one upper arm on the pad, holding the handle palm up.",
+      "Curl the handle towards your shoulder, keeping your upper arm on the pad.",
+      "Lower slowly until your arm is almost straight; do all reps, then switch arms."
+     ],
+     "tips": [],
+     "why": "Common one-arm cable variation of the preacher curl. Source: https://fitbod.me/exercises/cable-preacher-curl"
+    },
+    {
+     "name": "Preacher Curl Machine - One Arm",
+     "version": "Machine, one arm",
+     "equipment": "Machine",
+     "primary": [
+      "biceps"
+     ],
+     "secondary": [
+      "forearm"
+     ],
+     "picture_from": "d:preacher-curl-with-machine",
+     "steps": [
+      "Adjust the seat so your elbow lines up with the machine's pivot point.",
+      "Rest one upper arm on the pad and take the handle with your palm up.",
+      "Curl the handle up towards your shoulder.",
+      "Lower it slowly until your arm is almost straight; do all reps, then switch arms."
+     ],
+     "tips": [],
+     "why": "Many preacher curl machines have separate arms (iso-lateral) so each arm can be trained on its own. Source: https://www.strengthlog.com/machine-bicep-curl/"
+    }
+   ],
+   "related": [
+    "spider-curl",
+    "concentration-curl",
+    "barbell-curl",
+    "cable-curl"
+   ]
+  },
+  {
+   "key": "incline-dumbbell-curl",
+   "name": "Incline dumbbell curl",
+   "movement": "Lying back on an incline bench with the arms hanging behind the body, curl dumbbells up to the shoulders.",
+   "members": [
+    {
+     "id": "x:Incline_Dumbbell_Curl",
+     "version": "Both arms"
+    },
+    {
+     "id": "d:alternating-incline-curl-with-dumbbell",
+     "version": "Alternating"
+    },
+    {
+     "id": "d:incline-inner-biceps-curl-with-dumbbell-2",
+     "version": "Arms out to the sides"
+    },
+    {
+     "id": "d:flexor-incline-curls-with-dumbbell",
+     "version": "Wrists curled in"
+    },
+    {
+     "id": "d:lying-supine-biceps-curl-with-dumbbell",
+     "version": "Lying flat on a bench"
+    }
+   ],
+   "add": [],
+   "related": [
+    "dumbbell-curl",
+    "spider-curl",
+    "cable-curl"
+   ]
+  },
+  {
+   "key": "spider-curl",
+   "name": "Spider curl (prone curl)",
+   "movement": "Lying chest-down on an incline or high bench with the arms hanging straight down, curl the weight up.",
+   "members": [
+    {
+     "id": "d:prone-incline-biceps-curl-with-dumbbell",
+     "version": "Dumbbells, incline bench"
+    },
+    {
+     "id": "d:lying-incline-curl-with-barbell",
+     "version": "Barbell, incline bench"
+    },
+    {
+     "id": "d:spider-curl-with-barbell",
+     "version": "Barbell, preacher bench"
+    },
+    {
+     "id": "d:lying-high-bench-biceps-curl-with-barbell",
+     "version": "Barbell, high flat bench"
+    }
+   ],
+   "add": [
+    {
+     "name": "Spider Curl - EZ Bar",
+     "version": "EZ bar",
+     "equipment": "Barbell",
+     "primary": [
+      "biceps"
+     ],
+     "secondary": [],
+     "picture_from": "d:lying-incline-curl-with-barbell",
+     "steps": [
+      "Set a bench to about 45 degrees and put an EZ bar on the floor in front of it.",
+      "Lie chest-down on the bench and pick up the bar on the angled inner grips, palms up, arms hanging straight down.",
+      "Curl the bar up towards your shoulders, keeping your upper arms vertical.",
+      "Squeeze at the top, then lower the bar slowly and repeat."
+     ],
+     "tips": [
+      "Start light; there is no way to cheat in this position."
+     ],
+     "why": "The EZ-bar spider curl is a standard version in gyms (curved bar is kinder to the wrists). Source: https://www.strengthlog.com/spider-curl/"
+    }
+   ],
+   "related": [
+    "preacher-curl",
+    "incline-dumbbell-curl",
+    "concentration-curl"
+   ]
+  },
+  {
+   "key": "concentration-curl",
+   "name": "Concentration curl",
+   "movement": "With the upper arm braced (on the thigh or hanging still), curl the weight up slowly with one arm.",
+   "members": [
+    {
+     "id": "d:concentration-curls-with-dumbbell",
+     "version": "Dumbbell, seated"
+    },
+    {
+     "id": "x:Standing_Concentration_Curl",
+     "version": "Dumbbell, standing bent over"
+    },
+    {
+     "id": "d:one-arm-bicep-concentration-on-stability-ball-with-dumbbell",
+     "version": "On a stability ball"
+    },
+    {
+     "id": "d:seated-close-grip-concentration-curls-with-barbell",
+     "version": "Barbell, both hands"
+    }
+   ],
+   "add": [
+    {
+     "name": "Cable Concentration Curl",
+     "version": "Cable",
+     "equipment": "Cable",
+     "primary": [
+      "biceps"
+     ],
+     "secondary": [],
+     "picture_from": "d:concentration-curls-with-dumbbell",
+     "steps": [
+      "Set a pulley to the lowest position, attach a single handle and sit on a bench next to it.",
+      "Take the handle palm up and brace the back of your upper arm against the inside of your thigh.",
+      "Curl the handle up towards your shoulder.",
+      "Lower slowly until your arm is straight; do all reps, then switch arms."
+     ],
+     "tips": [
+      "Keep your elbow on your thigh the whole time."
+     ],
+     "why": "Cable version of the concentration curl that keeps tension at the bottom. Source: https://www.muscleandstrength.com/exercises/cable-concentration-curl.html"
+    }
+   ],
+   "related": [
+    "preacher-curl",
+    "dumbbell-curl",
+    "spider-curl"
+   ]
+  },
+  {
+   "key": "hammer-curl",
+   "name": "Hammer curl",
+   "movement": "Curl the weight with the palms facing each other (thumbs up), elbows at the sides.",
+   "members": [
+    {
+     "id": "d:biceps-hammer-curl-with-dumbbell",
+     "version": "Dumbbells, both arms"
+    },
+    {
+     "id": "d:alternating-hammer-curl-with-dumbbell",
+     "version": "Alternating"
+    },
+    {
+     "id": "d:cross-body-hammer-curl-with-dumbbell",
+     "version": "Across the body"
+    },
+    {
+     "id": "d:hammer-curls-with-rope-and-cable",
+     "version": "Cable rope"
+    },
+    {
+     "id": "x:Incline_Hammer_Curls",
+     "version": "Incline bench"
+    },
+    {
+     "id": "d:preacher-hammer-curl-with-dumbbell",
+     "version": "Preacher bench"
+    }
+   ],
+   "add": [
+    {
+     "name": "Hammer Curl - Seated",
+     "version": "Seated",
+     "equipment": "Dumbbell",
+     "primary": [
+      "biceps"
+     ],
+     "secondary": [
+      "forearm"
+     ],
+     "picture_from": "d:seated-biceps-curl-with-dumbbell",
+     "steps": [
+      "Sit on the end of a bench with your back straight and a dumbbell in each hand.",
+      "Let your arms hang with palms facing your body.",
+      "Curl both dumbbells up towards your shoulders, keeping your palms facing each other.",
+      "Lower slowly and repeat."
+     ],
+     "tips": [
+      "Sitting makes it harder to swing the weights."
+     ],
+     "why": "Seated version of the hammer curl, common in arm routines. Source: https://www.strengthlog.com/hammer-curl/"
+    },
+    {
+     "name": "Hammer Curl - Neutral-Grip Bar",
+     "version": "Neutral-grip (Swiss) bar",
+     "equipment": "Barbell",
+     "primary": [
+      "biceps"
+     ],
+     "secondary": [
+      "forearm"
+     ],
+     "picture_from": "d:biceps-curls-with-barbell",
+     "steps": [
+      "Hold a neutral-grip (Swiss / multi-grip) bar by the handles with your palms facing each other.",
+      "Stand tall with the bar at your thighs and your elbows close to your sides.",
+      "Curl the bar up towards your shoulders, moving only at the elbows.",
+      "Lower it slowly and repeat."
+     ],
+     "tips": [],
+     "why": "Two-handed hammer curl on a multi-grip bar; lets you load the hammer curl heavier. Source: https://barbend.com/best-swiss-bar-exercises/"
+    }
+   ],
+   "related": [
+    "reverse-curl",
+    "dumbbell-curl",
+    "zottman-curl"
+   ]
+  },
+  {
+   "key": "reverse-curl",
+   "name": "Reverse curl",
+   "movement": "Curl the weight with the palms facing down to work the forearms and the brachialis.",
+   "members": [
+    {
+     "id": "x:Reverse_Barbell_Curl",
+     "version": "Barbell"
+    },
+    {
+     "id": "d:biceps-curl-reverse-with-dumbbells",
+     "version": "Dumbbells"
+    },
+    {
+     "id": "x:Reverse_Cable_Curl",
+     "version": "Cable"
+    },
+    {
+     "id": "x:Reverse_Barbell_Preacher_Curls",
+     "version": "Preacher bench"
+    },
+    {
+     "id": "d:reverse-plate-curls-with-weight",
+     "version": "Weight plate"
+    }
+   ],
+   "add": [
+    {
+     "name": "Reverse Curl - EZ Bar",
+     "version": "EZ bar",
+     "equipment": "Barbell",
+     "primary": [
+      "biceps"
+     ],
+     "secondary": [
+      "forearm"
+     ],
+     "picture_from": "x:Reverse_Barbell_Curl",
+     "steps": [
+      "Hold an EZ bar with palms facing down on the angled grips, about shoulder width apart.",
+      "Stand tall with the bar at your thighs and your elbows close to your sides.",
+      "Curl the bar up towards your shoulders, keeping your wrists straight.",
+      "Lower it slowly and repeat."
+     ],
+     "tips": [
+      "Use a lighter weight than for a normal curl."
+     ],
+     "why": "The curved bar makes the palms-down grip easier on the wrists; a common gym version. Source: https://weighttraining.guide/exercises/ez-bar-reverse-curl/"
+    }
+   ],
+   "related": [
+    "hammer-curl",
+    "zottman-curl",
+    "reverse-wrist-curl"
+   ]
+  },
+  {
+   "key": "zottman-curl",
+   "name": "Zottman curl",
+   "movement": "Curl up with the palms up, turn the palms down at the top and lower the weight slowly.",
+   "members": [
+    {
+     "id": "d:zottman-curl-with-dumbbells",
+     "version": "Standing"
+    },
+    {
+     "id": "d:zottman-preacher-curl-with-dumbbells",
+     "version": "Preacher bench"
+    }
+   ],
+   "add": [],
+   "related": [
+    "reverse-curl",
+    "hammer-curl",
+    "dumbbell-curl"
+   ]
+  },
+  {
+   "key": "drag-curl",
+   "name": "Drag curl",
+   "movement": "Curl a bar up along the front of the body while the elbows move backwards.",
+   "members": [
+    {
+     "id": "d:drag-curl-with-barbell",
+     "version": "Barbell"
+    }
+   ],
+   "add": [
+    {
+     "name": "Drag Curl - Dumbbells",
+     "version": "Dumbbells",
+     "equipment": "Dumbbell",
+     "primary": [
+      "biceps"
+     ],
+     "secondary": [
+      "forearm"
+     ],
+     "picture_from": "d:drag-curl-with-barbell",
+     "steps": [
+      "Stand tall with a dumbbell in each hand, palms facing forward.",
+      "Curl the dumbbells up while pulling your elbows back, so the weights slide up along the front of your body.",
+      "Stop when the dumbbells reach your lower chest.",
+      "Lower them slowly along the same path and repeat."
+     ],
+     "tips": [
+      "Use about 70-80 % of your normal curl weight."
+     ],
+     "why": "Dumbbell version of the drag curl. Source: https://www.muscleandstrength.com/exercises/standing-dumbbell-drag-curl"
+    }
+   ],
+   "related": [
+    "barbell-curl",
+    "cable-curl"
+   ]
+  },
+  {
+   "key": "wrist-curl",
+   "name": "Wrist curl",
+   "movement": "With the forearms resting and the palms up, bend the wrists to curl the weight up.",
+   "members": [
+    {
+     "id": "x:Palms-Up_Barbell_Wrist_Curl_Over_A_Bench",
+     "version": "Barbell, over a bench"
+    },
+    {
+     "id": "x:Palms-Up_Dumbbell_Wrist_Curl_Over_A_Bench",
+     "version": "Dumbbells, over a bench"
+    },
+    {
+     "id": "x:Seated_Palm-Up_Barbell_Wrist_Curl",
+     "version": "Barbell, seated"
+    },
+    {
+     "id": "x:Seated_Dumbbell_Palms-Up_Wrist_Curl",
+     "version": "Dumbbells, seated"
+    },
+    {
+     "id": "x:Seated_One-Arm_Dumbbell_Palms-Up_Wrist_Curl",
+     "version": "One arm, seated"
+    },
+    {
+     "id": "x:Standing_Palms-Up_Barbell_Behind_The_Back_Wrist_Curl",
+     "version": "Barbell, behind the back"
+    },
+    {
+     "id": "x:Cable_Wrist_Curl",
+     "version": "Cable, forearms on a bench"
+    },
+    {
+     "id": "x:Seated_Two-Arm_Palms-Up_Low-Pulley_Wrist_Curl",
+     "version": "Cable, forearms on thighs"
+    }
+   ],
+   "add": [],
+   "related": [
+    "reverse-wrist-curl",
+    "grip-hold",
+    "wrist-roller"
+   ]
+  },
+  {
+   "key": "reverse-wrist-curl",
+   "name": "Reverse wrist curl",
+   "movement": "With the forearms resting and the palms down, bend the wrists back to lift the weight.",
+   "members": [
+    {
+     "id": "x:Palms-Down_Wrist_Curl_Over_A_Bench",
+     "version": "Barbell, over a bench"
+    },
+    {
+     "id": "x:Palms-Down_Dumbbell_Wrist_Curl_Over_A_Bench",
+     "version": "Dumbbells, over a bench"
+    },
+    {
+     "id": "x:Seated_Palms-Down_Barbell_Wrist_Curl",
+     "version": "Barbell, seated"
+    },
+    {
+     "id": "x:Seated_Dumbbell_Palms-Down_Wrist_Curl",
+     "version": "Dumbbells, seated"
+    },
+    {
+     "id": "x:Seated_One-Arm_Dumbbell_Palms-Down_Wrist_Curl",
+     "version": "One arm, seated"
+    }
+   ],
+   "add": [
+    {
+     "name": "Reverse Wrist Curl - Cable",
+     "version": "Cable",
+     "equipment": "Cable",
+     "primary": [
+      "forearm"
+     ],
+     "secondary": [],
+     "picture_from": "x:Cable_Wrist_Curl",
+     "steps": [
+      "Attach a straight bar to a low pulley and put a bench in front of it.",
+      "Hold the bar with palms facing down and rest your forearms on the bench, wrists just past the edge.",
+      "Lift the bar by bending your wrists back as far as you can.",
+      "Lower slowly and repeat."
+     ],
+     "tips": [
+      "Keep the weight light; only the wrists move."
+     ],
+     "why": "Cable version of the reverse wrist curl, keeps tension through the movement. Source: https://weighttraining.guide/exercises/cable-reverse-wrist-curl"
+    }
+   ],
+   "related": [
+    "wrist-curl",
+    "reverse-curl",
+    "wrist-roller"
+   ]
+  },
+  {
+   "key": "wrist-roller",
+   "name": "Wrist roller",
+   "movement": "Hold a bar out in front and roll it with the wrists to wind up (and down) a hanging weight.",
+   "members": [
+    {
+     "id": "x:Wrist_Roller",
+     "version": "Wrist roller"
+    },
+    {
+     "id": "x:Wrist_Rotations_with_Straight_Bar",
+     "version": "Barbell, no weight on a rope"
+    }
+   ],
+   "add": [],
+   "related": [
+    "wrist-curl",
+    "reverse-wrist-curl",
+    "grip-hold"
+   ]
+  },
+  {
+   "key": "grip-hold",
+   "name": "Grip hold",
+   "movement": "Hold, pinch or squeeze a weight (or close the fingers around it) to train the grip.",
+   "members": [
+    {
+     "id": "x:Plate_Pinch",
+     "version": "Plate pinch"
+    },
+    {
+     "id": "x:Standing_Olympic_Plate_Hand_Squeeze",
+     "version": "Plate squeeze"
+    },
+    {
+     "id": "x:Finger_Curls",
+     "version": "Finger curls (barbell)"
+    }
+   ],
+   "add": [
+    {
+     "name": "Dead Hang",
+     "version": "Hang from a bar",
+     "equipment": "Bodyweight",
+     "primary": [
+      "forearm"
+     ],
+     "secondary": [
+      "upper_back"
+     ],
+     "picture_from": null,
+     "steps": [
+      "Grip a pull-up bar with both hands, palms facing away, about shoulder width apart.",
+      "Lift your feet so you hang with straight arms.",
+      "Keep your shoulders gently pulled down and your body still.",
+      "Hang as long as you can, then step down safely."
+     ],
+     "tips": [
+      "Use a box to reach the bar and to step down."
+     ],
+     "why": "Very common grip exercise in gyms. Source: https://www.strengthlog.com/bar-hang/"
+    },
+    {
+     "name": "Hand Gripper",
+     "version": "Hand gripper",
+     "equipment": "Other",
+     "primary": [
+      "forearm"
+     ],
+     "secondary": [],
+     "picture_from": null,
+     "steps": [
+      "Hold a hand gripper in one hand with the handles in your palm and fingers.",
+      "Squeeze the handles together until they touch.",
+      "Open your hand slowly and repeat.",
+      "Do all reps, then switch hands."
+     ],
+     "tips": [
+      "Start with a gripper you can close 10-15 times."
+     ],
+     "why": "Cheap, widely used grip tool. Source: https://www.strengthlog.com/gripper/"
+    },
+    {
+     "name": "Barbell Hold",
+     "version": "Barbell hold",
+     "equipment": "Barbell",
+     "primary": [
+      "forearm"
+     ],
+     "secondary": [
+      "trapezius"
+     ],
+     "picture_from": null,
+     "steps": [
+      "Set a barbell in a rack at about thigh height.",
+      "Grip it with both palms facing you, shoulder width apart, and stand up with it like the top of a deadlift.",
+      "Hold the bar still with straight arms, shoulders back and chest up.",
+      "Hold for the set time, then put the bar back in the rack."
+     ],
+     "tips": [
+      "Use the safety pins so you never have to lift it from the floor."
+     ],
+     "why": "Simple static hold used in strength gyms to build a stronger grip for deadlifts. Source: https://godsofgrip.com/blogs/all-things-grip/barbell-holds-exercises"
+    }
+   ],
+   "related": [
+    "farmers-walk",
+    "wrist-curl",
+    "wrist-roller"
+   ]
+  },
+  {
+   "key": "farmers-walk",
+   "name": "Farmer's walk",
+   "movement": "Pick up heavy weights at your sides and walk with them, standing tall.",
+   "members": [
+    {
+     "id": "x:Farmers_Walk",
+     "version": "Farmer's handles or dumbbells"
+    },
+    {
+     "id": "x:Rickshaw_Carry",
+     "version": "Rickshaw"
+    }
+   ],
+   "add": [
+    {
+     "name": "Farmer's Walk - Kettlebells",
+     "version": "Kettlebells",
+     "equipment": "Kettlebell",
+     "primary": [
+      "forearm"
+     ],
+     "secondary": [
+      "trapezius",
+      "abs"
+     ],
+     "picture_from": "x:Farmers_Walk",
+     "steps": [
+      "Put two heavy kettlebells on the floor, one by each foot.",
+      "Bend your knees and hips, grip the handles and stand up tall.",
+      "Walk forward with short, controlled steps, shoulders back and arms straight.",
+      "Walk the set distance or time, then put the kettlebells down by bending your knees."
+     ],
+     "tips": [],
+     "why": "The farmer's carry works with dumbbells, kettlebells or handles. Source: https://www.strengthlog.com/farmers-walk/"
+    },
+    {
+     "name": "Farmer's Walk - Trap Bar",
+     "version": "Trap bar",
+     "equipment": "Barbell",
+     "primary": [
+      "forearm"
+     ],
+     "secondary": [
+      "trapezius",
+      "abs",
+      "quadriceps"
+     ],
+     "picture_from": "x:Farmers_Walk",
+     "steps": [
+      "Load a trap (hex) bar and step inside it.",
+      "Grip the handles and stand up as in a trap bar deadlift.",
+      "Walk forward with short, controlled steps, keeping the bar level.",
+      "Stop, then lower the bar to the floor by bending your knees and hips."
+     ],
+     "tips": [
+      "Start light: the bar can swing if you walk too fast."
+     ],
+     "why": "A trap bar lets you carry more weight than dumbbells; common in strength gyms. Source: https://weighttraining.guide/exercises/trap-bar-farmers-walk/"
+    },
+    {
+     "name": "Suitcase Carry",
+     "version": "One arm (suitcase carry)",
+     "equipment": "Dumbbell",
+     "primary": [
+      "forearm"
+     ],
+     "secondary": [
+      "obliques",
+      "abs",
+      "trapezius"
+     ],
+     "picture_from": null,
+     "steps": [
+      "Pick up one heavy dumbbell or kettlebell in one hand, like a suitcase.",
+      "Stand tall without leaning towards the weight.",
+      "Walk forward with short, controlled steps.",
+      "Put the weight down, switch hands and walk back."
+     ],
+     "tips": [
+      "Keep your shoulders level the whole time."
+     ],
+     "why": "One-arm farmer's carry; also trains the side of the core. Source: https://nfpt.com/suitcase-carries-how-to-do/"
+    }
+   ],
+   "related": [
+    "grip-hold",
+    "wrist-curl",
+    "shrug"
+   ]
+  }
+ ],
+ "duplicates": [
+  {
+   "keep": "d:standing-triceps-extension-2",
+   "drop": "x:Standing_Dumbbell_Triceps_Extension",
+   "why": "Same standing one-dumbbell, two-hand overhead extension (drawings show the same movement)."
+  },
+  {
+   "keep": "d:tate-press-with-dumbbell",
+   "drop": "x:Tate_Press",
+   "why": "Same Tate press (lying, dumbbells lowered to the chest with elbows out); keep the original Everkinetic drawing. x:Tate_Press has the clearer steps."
+  },
+  {
+   "keep": "d:seated-one-arm-triceps-extension-with-dumbbell",
+   "drop": "x:Seated_Bent-Over_One-Arm_Dumbbell_Triceps_Extension",
+   "why": "Both are a seated bent-over one-arm dumbbell kickback (drawings match); x: has clearer steps."
+  },
+  {
+   "keep": "d:seated-two-arm-triceps-extension-with-dumbbell",
+   "drop": "x:Seated_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension",
+   "why": "Both are a seated bent-over two-arm dumbbell kickback (drawings match); x: has clearer steps."
+  },
+  {
+   "keep": "x:Triceps_Overhead_Extension_with_Rope",
+   "drop": "x:Cable_Rope_Overhead_Triceps_Extension",
+   "why": "Both are a standing low-pulley rope overhead extension facing away from the machine."
+  },
+  {
+   "keep": "d:biceps-curl-reverse-with-dumbbells",
+   "drop": "x:Standing_Dumbbell_Reverse_Curl",
+   "why": "Same standing palms-down dumbbell curl."
+  },
+  {
+   "keep": "d:incline-triceps-extension-with-barbell",
+   "drop": "x:Incline_Barbell_Triceps_Extension",
+   "why": "Same incline-bench barbell triceps extension behind the head."
+  },
+  {
+   "keep": "d:lying-close-grip-biceps-curls-with-cable",
+   "drop": "d:high-cable-curls",
+   "why": "Identical Everkinetic drawings: lying on a flat bench, head to the stack, curling a bar from a high pulley."
+  },
+  {
+   "keep": "x:Parallel_Bar_Dip",
+   "drop": "d:tricep-dips-using-body-weight",
+   "why": "Both are upright bodyweight dips on parallel bars; x: has the clearer drawing (d: drawing starts kneeling). Note hidden x:Dips_-_Triceps_Version points at the d: id."
+  }
+ ],
+ "checked": "Checker (15 Dec 2026): 1) Removed family 'forearm-rotation' (and its addition): x:Dumbbell_Lying_Pronation and x:Dumbbell_Lying_Supination are misnamed in the source - their steps (lying, upper arm out at 90 degrees, 'externally rotate' until the forearm is parallel/vertical) and the drawing are SHOULDER external rotations, not forearm pronation/supination; with no real member left, the seated forearm-rotation addition had no family. They now belong to no arm family (they fit shoulders' external-rotation). 2) x:Finger_Curls moved from wrist-curl to grip-hold ('Finger curls (barbell)'): it closes the fingers, the wrist does not bend (same action as the plate hand squeeze); grip-hold movement text widened. 3) picture_from set to null for 7 additions whose source drawing shows another position or would teach the wrong thing: high-pulley rope + straight-bar overhead extensions (drawing = low pulley, upright, cable from the floor), cross-body cable extension (drawing = one bar, hands together), Bayesian curl (drawing has the cable in front), Dead Hang (pull-up animation), Barbell Hold (deadlift animation from the floor), Suitcase Carry (drawing carries two weights). 4) Incline EZ skull crusher: grip said 'palms facing up' (reads as underhand) -> overhand grip. 5) Sources: 2 bodybuilding.com links were 404 and 5 muscleandstrength links answer 403; replaced with pages that open and describe the variant (weighttraining.guide incline EZ extension, EZ reverse curl, trap bar farmer's walk; StrengthLog bar dip (weight belt + band help), assisted dip, spider curl). The other StrengthLog/ACE/Rogue/Sweat/JEFIT/Catalyst/BarBend links open with the right title. Checked and kept: all 133 remaining member ids exist, none hidden, none in two families or in another group's file; related keys exist (chest-dip, bench-press, push-up in chest; shrug in back); d:incline-pushdown-with-cable rightly left out (straight-arm, lat; its hidden twin is upper_back); combo/balance curls (lunge/squat/step-up/dome/ball + curl) left out on purpose; all 9 duplicate pairs confirmed (d:high-cable-curls and d:lying-close-grip-biceps-curls-with-cable have identical drawings)."
+}

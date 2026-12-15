@@ -20,7 +20,8 @@
    ],
    "confidence": "measured",
    "note": "DTU 2022 sampling: 18 wraps from 6 shops, average 451 g (single wraps 360-568 g; shop averages 380-546 g, i.e. ~810-1160 kcal). Analysed 886 kJ/100 g (212 kcal) x 451 g = 3995 kJ = 955 kcal (DR: 956 kcal). Avg content: bread 188 g, kebab 172 g, veg 97 g, dressing ~4-6 %.",
-   "frida_id": 1638
+   "frida_id": 1638,
+   "kw": "wrap رپ دوروم"
   },
   {
    "name_da": "Dürüm med kebab/shawarma (stor)",
@@ -39,7 +40,8 @@
     "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2024/sammensaetningen-af-takeaway-maaltider-i-danmark-final.pdf"
    ],
    "confidence": "estimate",
-   "note": "Large/'maxi' size is not measured anywhere; DTU's biggest single dürüm weighed 568 g. Estimated as ~600 g at the DTU-analysed 212 kcal/100 g (= 4/3 of a normal dürüm). Weigh it once if you eat it often."
+   "note": "Large/'maxi' size is not measured anywhere; DTU's biggest single dürüm weighed 568 g. Estimated as ~600 g at the DTU-analysed 212 kcal/100 g (= 4/3 of a normal dürüm). Weigh it once if you eat it often.",
+   "kw": "wrap رپ دوروم"
   },
   {
    "name_da": "Dürüm med kyllingeshawarma",
@@ -59,7 +61,7 @@
    ],
    "confidence": "estimate",
    "note": "DTU-measured kebab dürüm (451 g, 955 kcal) with its 172 g kebab meat (270 kcal/100 g, analysed) swapped for chicken shawarma meat (~185 kcal/100 g, est.). About 150 kcal lighter; no Danish measurement of chicken shawarma exists.",
-   "kw": "kyllingewrap kylling wrap chicken wrap"
+   "kw": "kyllingewrap kylling wrap chicken wrap رپ دوروم"
   },
   {
    "name_da": "Pitabrød med kebab/shawarma",
@@ -141,7 +143,8 @@
     "https://food.dtu.dk/-/media/institutter/foedevareinstituttet/publikationer/pub-2025/energi-og-naeringsstofindhold-i-takeaway-maaltider-i-danmark.pdf"
    ],
    "confidence": "estimate",
-   "note": "Not measured. DTU dürüm bread (188 g) + ~100 g falafel (~5 balls, est. 330 kcal/100 g fried) + 97 g veg + 40 g dressing."
+   "note": "Not measured. DTU dürüm bread (188 g) + ~100 g falafel (~5 balls, est. 330 kcal/100 g fried) + 97 g veg + 40 g dressing.",
+   "kw": "wrap رپ دوروم"
   },
   {
    "name_da": "Kebabmix (kebab med pommes frites og dressing), normal",

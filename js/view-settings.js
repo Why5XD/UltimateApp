@@ -7,7 +7,7 @@ import { refresh, closeSettings, applyTheme, updateNow } from './app.js';
 import { onboarding } from './view-progress.js';
 import { native, saveFile, nativeVersion, NATIVE_LATEST, APK_URL, canAutoBackup, lastAutoBackup, autoBackup } from './native.js';
 import { habitsSheet, activeHabits, habitName } from './habits.js';
-import { t, setLang, LANGS, sep, iso } from './i18n.js';
+import { t, tn, setLang, LANGS, sep, iso } from './i18n.js';
 import { hasAiKey, setAiKey, aiKeySheet, usageThisMonth } from './ai.js';
 
 export async function settingsView(root) {
@@ -27,7 +27,7 @@ export async function settingsView(root) {
       const MAIN = ['foodLog', 'weights', 'workouts', 'activities', 'habitLog'];
       const inFile = s => (Array.isArray(obj.stores && obj.stores[s]) ? obj.stores[s].length : 0);
       const onPhone = {}; for (const s of MAIN) onPhone[s] = (await db.all(s)).length;
-      const line = c => t('{food} food entries · {weights} weigh-ins · {workouts} workouts', { food: fmt(c.foodLog), weights: fmt(c.weights), workouts: fmt(c.workouts) });
+      const line = c => [tn(c.foodLog, '{n} food entry', '{n} food entries', { n: fmt(c.foodLog) }), tn(c.weights, '{n} weigh-in', '{n} weigh-ins', { n: fmt(c.weights) }), tn(c.workouts, '{n} workout', '{n} workouts', { n: fmt(c.workouts) })].join(' · ');
       const fileC = Object.fromEntries(MAIN.map(s => [s, inFile(s)]));
       if (MAIN.every(s => !fileC[s]) && MAIN.some(s => onPhone[s])) return toast(t('This backup is empty (no food, weigh-ins or workouts), so it was not restored. Your data on this phone is untouched.'), 'warn');
       if (!(await confirmBox([t('Replace everything in the app with this backup? Current data on this phone is overwritten.'), h('br'), h('br'),
