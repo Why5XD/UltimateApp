@@ -1,0 +1,3123 @@
+{
+ "adds": {
+  "m:triceps-pushdown-ez-bar": {
+   "n": "Triceps pushdown med EZ-stang",
+   "s": [
+    "Sæt en EZ-stang (buet stang) på et højt kabeltræk, og stil dig med front mod maskinen et halvt skridt tilbage.",
+    "Tag fat i stangen med overhåndsgreb på de skrå dele, håndfladerne nedad.",
+    "Træk stangen ned, til albuerne er bøjet ca. 90 grader, og hold overarmene ind til siden. Det er din startposition.",
+    "Pres stangen ned, til armene er strakte, og hold albuerne i ro.",
+    "Lad stangen gå langsomt op til startpositionen, og gentag."
+   ],
+   "t": [
+    "Det skrå greb er mere skånsomt for håndleddene end en lige stang."
+   ]
+  },
+  "m:triceps-pushdown-one-arm-palm-down": {
+   "n": "Etarms triceps pushdown, håndfladen nedad",
+   "s": [
+    "Sæt et enkelt håndtag på et højt kabeltræk, og stil dig med front mod maskinen.",
+    "Hold håndtaget i én hånd med håndfladen nedad og albuen bøjet ind til siden.",
+    "Pres håndtaget ned, til armen er strakt. Bevæg kun i albuen.",
+    "Lad håndtaget gå langsomt op, til underarmen er lige over vandret.",
+    "Tag alle gentagelser, og skift så arm."
+   ],
+   "t": [
+    "Hold fast i maskinen med den frie hånd, så kroppen er i ro."
+   ]
+  },
+  "m:cable-triceps-extension-cross-body-two-cables": {
+   "n": "Triceps extension i kabel på tværs med to kabler",
+   "s": [
+    "Sæt begge trisser i et kabelkryds helt op, og sæt et enkelt håndtag på hver.",
+    "Stå i midten, og tag venstre håndtag i højre hånd og højre håndtag i venstre hånd, så kablerne krydser foran dig.",
+    "Bøj albuerne foran brystet, og hold overarmene tæt ind til kroppen.",
+    "Pres begge håndtag ned og ud til siderne, til armene er strakte.",
+    "Bøj langsomt albuerne for at komme tilbage til start, og gentag."
+   ],
+   "t": []
+  },
+  "m:triceps-pushdown-band": {
+   "n": "Triceps pushdown med elastik",
+   "s": [
+    "Fastgør en træningselastik til noget højt og solidt, fx toppen af et stativ eller et dørankre.",
+    "Hold en ende af elastikken i hver hånd, og stil dig med front mod ankeret.",
+    "Hold albuerne ind til siden med underarmene cirka parallelle med gulvet.",
+    "Pres hænderne ned, til armene er strakte, og hold albuerne i ro.",
+    "Lad elastikken trække hænderne langsomt op igen, og gentag."
+   ],
+   "t": [
+    "Gå længere tilbage for mere modstand."
+   ]
+  },
+  "m:overhead-cable-triceps-extension-rope-high-pulley": {
+   "n": "Triceps extension over hovedet med reb i højt kabel",
+   "s": [
+    "Sæt et reb på et højt kabeltræk, tag en ende i hver hånd, og vend ryggen mod maskinen.",
+    "Tag et skridt frem i forskudt stilling, og læn dig lidt frem med lige ryg.",
+    "Før rebet om bag hovedet med bøjede albuer og overarmene ved ørerne.",
+    "Stræk albuerne, og pres rebet frem og op, til armene er strakte.",
+    "Bøj langsomt albuerne for at komme tilbage til start, og gentag."
+   ],
+   "t": [
+    "Kun underarmene bevæger sig; hold overarmene i ro."
+   ]
+  },
+  "m:overhead-cable-triceps-extension-straight-bar": {
+   "n": "Triceps extension over hovedet med lige stang i kabel",
+   "s": [
+    "Sæt en kort lige stang på et højt kabeltræk, og vend ryggen mod maskinen.",
+    "Hold stangen bag hovedet med overhåndsgreb, hænderne ca. 20 cm fra hinanden og albuerne pegende frem.",
+    "Tag et skridt frem i forskudt stilling, og læn dig lidt frem med lige ryg.",
+    "Stræk albuerne, og pres stangen frem, til armene er strakte.",
+    "Bøj langsomt albuerne, før stangen tilbage bag hovedet, og gentag."
+   ],
+   "t": []
+  },
+  "m:overhead-triceps-extension-machine": {
+   "n": "Triceps extension over hovedet i maskine",
+   "s": [
+    "Indstil sædet, så albuerne er ud for maskinens drejepunkt.",
+    "Sid med ryggen mod puden, og tag fat i håndtagene bag hovedet.",
+    "Stræk albuerne, og pres håndtagene op og frem, til armene er strakte.",
+    "Bøj langsomt albuerne for at komme tilbage til start, og gentag."
+   ],
+   "t": []
+  },
+  "m:skull-crusher-smith-machine": {
+   "n": "Skullcrusher i Smith-maskine",
+   "s": [
+    "Stil en flad bænk i en Smith-maskine, så stangen er over panden, når du ligger ned.",
+    "Læg dig på bænken, og tag fat i stangen med smalt overhåndsgreb, ca. i skulderbredde.",
+    "Hægt stangen af, og hold den i strakte arme over panden.",
+    "Bøj albuerne, og sænk stangen langsomt mod panden, mens overarmene holdes i ro.",
+    "Stræk armene, pres stangen op igen, og gentag. Hægt stangen på, når du er færdig."
+   ],
+   "t": [
+    "Sæt sikkerhedsstopperne lige over ansigtet."
+   ]
+  },
+  "m:incline-skull-crusher-ez-bar": {
+   "n": "Skullcrusher på skråbænk med EZ-stang",
+   "s": [
+    "Indstil en bænk til ca. 30-45 grader, og sæt dig op ad den med en EZ-stang.",
+    "Hold stangen i de indre skrå greb med overhåndsgreb og strakte arme over hovedet.",
+    "Bøj albuerne, og sænk stangen langsomt bag hovedet, mens overarmene holdes i ro.",
+    "Stræk armene, før stangen op igen, og gentag."
+   ],
+   "t": [
+    "Brug en lettere vægt end ved skullcrusher på flad bænk."
+   ]
+  },
+  "m:cable-triceps-kickback-one-arm": {
+   "n": "Etarms triceps kickback i kabel",
+   "s": [
+    "Sæt et enkelt håndtag på et lavt kabeltræk, og tag det i én hånd.",
+    "Træd tilbage, bøj forover i hoften med lige ryg, og hold fast i maskinen med den frie hånd.",
+    "Løft overarmen, til den er ind til kroppen og parallel med gulvet, med bøjet albue.",
+    "Stræk albuen, og før håndtaget bagud, til armen er strakt.",
+    "Bøj langsomt albuen for at komme tilbage til start. Tag alle gentagelser, og skift så arm."
+   ],
+   "t": [
+    "Hold overarmen i ro; kun underarmen bevæger sig."
+   ]
+  },
+  "m:triceps-kickback-band": {
+   "n": "Triceps kickback med elastik",
+   "s": [
+    "Stå på midten af en træningselastik, og hold en ende i hver hånd.",
+    "Bøj forover i hoften med lige ryg og let bøjede knæ.",
+    "Træk overarmene op ind til kroppen med albuerne bøjet ca. 90 grader.",
+    "Stræk albuerne, og før hænderne bagud, til armene er strakte.",
+    "Bøj langsomt albuerne for at komme tilbage til start, og gentag."
+   ],
+   "t": []
+  },
+  "m:triceps-dip-weighted": {
+   "n": "Dips for triceps med vægt",
+   "s": [
+    "Tag et dipbælte på med en vægtskive eller håndvægt hængende foran dig.",
+    "Tag fat i parallelstængerne, og pres dig op, til armene er strakte.",
+    "Hold kroppen oprejst og albuerne tæt ind til kroppen.",
+    "Bøj albuerne, og sænk dig, til overarmene er cirka parallelle med gulvet.",
+    "Pres dig op igen, til armene er strakte, og gentag."
+   ],
+   "t": [
+    "Læg først vægt på, når du kan lave 10-12 pæne dips med kropsvægt."
+   ]
+  },
+  "m:triceps-dip-band-assisted": {
+   "n": "Dips for triceps med elastikhjælp",
+   "s": [
+    "Læg en kraftig træningselastik på tværs mellem de to dipstænger.",
+    "Tag fat i stængerne, pres op til strakte arme, og sæt knæene eller fødderne på elastikken.",
+    "Hold kroppen oprejst og albuerne tæt ind til kroppen.",
+    "Bøj albuerne, og sænk dig, til overarmene er cirka parallelle med gulvet.",
+    "Pres dig op igen, til armene er strakte, og gentag."
+   ],
+   "t": [
+    "En tykkere elastik giver mere hjælp."
+   ]
+  },
+  "m:bench-dip-feet-on-floor": {
+   "n": "Dips på bænk med fødderne på gulvet",
+   "s": [
+    "Sæt dig på kanten af en bænk, og sæt hænderne ved siden af hofterne med fingrene pegende frem.",
+    "Gå fødderne frem med bøjede knæ, og flyt hofterne ud fra bænken med strakte arme.",
+    "Bøj albuerne, og sænk hofterne, til overarmene er cirka parallelle med gulvet.",
+    "Pres gennem håndfladerne, stræk armene, og gentag."
+   ],
+   "t": [
+    "Hold ryggen tæt ved bænken, og gå ikke længere ned end 90 grader i albuen.",
+    "Mere strakte ben gør det sværere."
+   ]
+  },
+  "m:bodyweight-triceps-extension-suspension-trainer": {
+   "n": "Triceps extension med kropsvægt i slynger",
+   "s": [
+    "Hold håndtagene på en slyngetræner (TRX), vend ryggen mod ankeret, og læn dig frem med strakte arme foran dig.",
+    "Hold kroppen lige fra hoved til hæle og maven spændt.",
+    "Bøj albuerne, og sænk hovedet ned mellem hænderne, mens overarmene holdes i ro.",
+    "Stræk albuerne, pres kroppen tilbage til start, og gentag."
+   ],
+   "t": [
+    "Stå mere oprejst for at gøre det lettere."
+   ]
+  },
+  "m:ez-bar-curl-wide-grip": {
+   "n": "Curl med EZ-stang, bredt greb",
+   "s": [
+    "Stå rank, og hold en EZ-stang i de ydre skrå greb med håndfladerne opad.",
+    "Lad stangen hænge ved lårene med albuerne tæt ind til siden.",
+    "Curl stangen op mod skuldrene. Bevæg kun i albuerne.",
+    "Spænd i toppen, sænk så stangen langsomt, og gentag."
+   ],
+   "t": [
+    "Sving ikke med ryggen for at løfte stangen."
+   ]
+  },
+  "m:kettlebell-curl": {
+   "n": "Curl med kettlebell",
+   "s": [
+    "Stå rank med en kettlebell i hver hånd (eller én kettlebell holdt i håndtaget med begge hænder), håndfladerne fremad.",
+    "Hold albuerne tæt ind til siden.",
+    "Curl kettlebellen op mod skuldrene. Bevæg kun i albuerne.",
+    "Sænk den langsomt, til armene er strakte, og gentag."
+   ],
+   "t": [
+    "Vægten, der hænger under håndtaget, gør toppen af curlet tungere."
+   ]
+  },
+  "m:cable-curl-ez-bar": {
+   "n": "Curl med EZ-stang i kabel",
+   "s": [
+    "Sæt en EZ-stang (buet stang) på et lavt kabeltræk, og stil dig med front mod maskinen.",
+    "Hold stangen i de skrå greb med håndfladerne opad, strakte arme og albuerne ind til siden.",
+    "Curl stangen op mod skuldrene. Bevæg kun i albuerne.",
+    "Spænd i toppen, sænk så stangen langsomt, og gentag."
+   ],
+   "t": []
+  },
+  "m:cable-curl-behind-the-body-one-arm": {
+   "n": "Etarms curl i kabel bag kroppen (Bayesian)",
+   "s": [
+    "Sæt en trisse lavt med et enkelt håndtag; tag det i én hånd, og vend ryggen mod maskinen.",
+    "Tag et skridt frem, så kablet trækker armen lidt bag kroppen, med håndfladen fremad.",
+    "Curl håndtaget frem og op mod skulderen, og hold albuen tilbage.",
+    "Sænk langsomt, til armen igen er strakt bag dig.",
+    "Tag alle gentagelser, og skift så arm."
+   ],
+   "t": [
+    "Stå med den ene fod foran den anden for balancens skyld."
+   ]
+  },
+  "m:overhead-cable-curl-one-arm": {
+   "n": "Etarms curl over hovedet i kabel",
+   "s": [
+    "Sæt en trisse helt op, og sæt et enkelt håndtag på.",
+    "Stå med siden til maskinen, og hold håndtaget med armen strakt ud i skulderhøjde, håndfladen opad.",
+    "Curl håndtaget mod hovedet, mens overarmen holdes i ro.",
+    "Stræk langsomt armen, og gentag; skift så arm."
+   ],
+   "t": []
+  },
+  "m:band-curl": {
+   "n": "Curl med elastik",
+   "s": [
+    "Stå på midten af en træningselastik, og hold en ende i hver hånd med håndfladerne fremad.",
+    "Hold albuerne tæt ind til siden og armene strakte.",
+    "Curl begge hænder op mod skuldrene.",
+    "Sænk langsomt, til armene er strakte, og gentag."
+   ],
+   "t": [
+    "Stå med fødderne længere fra hinanden for mere modstand."
+   ]
+  },
+  "m:preacher-curl-ez-bar": {
+   "n": "Preacher curl med EZ-stang",
+   "s": [
+    "Indstil sædet, så armhulerne hviler på toppen af preacher-puden.",
+    "Hold en EZ-stang i de indre skrå greb med håndfladerne opad, og læg bagsiden af overarmene på puden.",
+    "Curl stangen op mod skuldrene.",
+    "Sænk den langsomt, til armene er næsten strakte, og gentag."
+   ],
+   "t": [
+    "Lad ikke stangen falde hurtigt i bunden; det er i den strakte stilling, albuerne kommer til skade."
+   ]
+  },
+  "m:preacher-curl-cable-one-arm": {
+   "n": "Etarms preacher curl i kabel",
+   "s": [
+    "Stil en preacher-bænk foran et lavt kabeltræk, og sæt et enkelt håndtag på.",
+    "Sæt dig ved bænken, læg bagsiden af den ene overarm på puden, og hold håndtaget med håndfladen opad.",
+    "Curl håndtaget mod skulderen, og hold overarmen på puden.",
+    "Sænk langsomt, til armen er næsten strakt. Tag alle gentagelser, og skift så arm."
+   ],
+   "t": []
+  },
+  "m:preacher-curl-machine-one-arm": {
+   "n": "Etarms preacher curl i maskine",
+   "s": [
+    "Indstil sædet, så albuen er ud for maskinens drejepunkt.",
+    "Læg den ene overarm på puden, og tag fat i håndtaget med håndfladen opad.",
+    "Curl håndtaget op mod skulderen.",
+    "Sænk det langsomt, til armen er næsten strakt. Tag alle gentagelser, og skift så arm."
+   ],
+   "t": []
+  },
+  "m:spider-curl-ez-bar": {
+   "n": "Spider curl med EZ-stang",
+   "s": [
+    "Indstil en bænk til ca. 45 grader, og læg en EZ-stang på gulvet foran den.",
+    "Læg dig med brystet mod bænken, og tag stangen i de indre skrå greb med håndfladerne opad og armene hængende lige ned.",
+    "Curl stangen op mod skuldrene, og hold overarmene lodrette.",
+    "Spænd i toppen, sænk så stangen langsomt, og gentag."
+   ],
+   "t": [
+    "Start let; i denne stilling kan du ikke snyde."
+   ]
+  },
+  "m:cable-concentration-curl": {
+   "n": "Koncentrationscurl i kabel",
+   "s": [
+    "Sæt en trisse helt ned, sæt et enkelt håndtag på, og sæt dig på en bænk ved siden af.",
+    "Tag håndtaget med håndfladen opad, og støt bagsiden af overarmen mod indersiden af låret.",
+    "Curl håndtaget op mod skulderen.",
+    "Sænk langsomt, til armen er strakt. Tag alle gentagelser, og skift så arm."
+   ],
+   "t": [
+    "Hold albuen på låret hele tiden."
+   ]
+  },
+  "m:hammer-curl-seated": {
+   "n": "Siddende hammercurl",
+   "s": [
+    "Sæt dig for enden af en bænk med lige ryg og en håndvægt i hver hånd.",
+    "Lad armene hænge med håndfladerne ind mod kroppen.",
+    "Curl begge håndvægte op mod skuldrene, og hold håndfladerne mod hinanden.",
+    "Sænk langsomt, og gentag."
+   ],
+   "t": [
+    "Når du sidder, er det sværere at svinge med vægtene."
+   ]
+  },
+  "m:hammer-curl-neutral-grip-bar": {
+   "n": "Hammercurl med neutral-greb-stang",
+   "s": [
+    "Hold en stang med neutralt greb (schweizerstang / multigrebsstang) i håndtagene med håndfladerne mod hinanden.",
+    "Stå rank med stangen ved lårene og albuerne tæt ind til siden.",
+    "Curl stangen op mod skuldrene. Bevæg kun i albuerne.",
+    "Sænk den langsomt, og gentag."
+   ],
+   "t": []
+  },
+  "m:reverse-curl-ez-bar": {
+   "n": "Omvendt curl med EZ-stang",
+   "s": [
+    "Hold en EZ-stang i de skrå greb med håndfladerne nedad, ca. i skulderbredde.",
+    "Stå rank med stangen ved lårene og albuerne tæt ind til siden.",
+    "Curl stangen op mod skuldrene, og hold håndleddene lige.",
+    "Sænk den langsomt, og gentag."
+   ],
+   "t": [
+    "Brug en lettere vægt end ved almindelig curl."
+   ]
+  },
+  "m:drag-curl-dumbbells": {
+   "n": "Drag curl med håndvægte",
+   "s": [
+    "Stå rank med en håndvægt i hver hånd og håndfladerne fremad.",
+    "Curl håndvægtene op, mens du trækker albuerne bagud, så vægtene glider op langs forsiden af kroppen.",
+    "Stop, når håndvægtene når den nederste del af brystet.",
+    "Sænk dem langsomt ad samme vej, og gentag."
+   ],
+   "t": [
+    "Brug ca. 70-80 % af din normale curlvægt."
+   ]
+  },
+  "m:reverse-wrist-curl-cable": {
+   "n": "Omvendt håndledscurl i kabel",
+   "s": [
+    "Sæt en lige stang på et lavt kabeltræk, og stil en bænk foran det.",
+    "Hold stangen med håndfladerne nedad, og læg underarmene på bænken med håndleddene lige ud over kanten.",
+    "Løft stangen ved at bøje håndleddene så langt bagud som muligt.",
+    "Sænk langsomt, og gentag."
+   ],
+   "t": [
+    "Hold vægten let; kun håndleddene bevæger sig."
+   ]
+  },
+  "m:dead-hang": {
+   "n": "Dødhæng",
+   "s": [
+    "Tag fat i en pull-up-stang med begge hænder, håndfladerne vendt væk fra dig og ca. i skulderbredde.",
+    "Løft fødderne, så du hænger i strakte arme.",
+    "Hold skuldrene let trukket ned og kroppen i ro.",
+    "Hæng så længe du kan, og træd så sikkert ned."
+   ],
+   "t": [
+    "Brug en kasse til at nå stangen og til at træde ned."
+   ]
+  },
+  "m:hand-gripper": {
+   "n": "Håndgreber",
+   "s": [
+    "Hold en håndgreber i én hånd med håndtagene i håndfladen og fingrene.",
+    "Klem håndtagene sammen, til de rører hinanden.",
+    "Åbn langsomt hånden, og gentag.",
+    "Tag alle gentagelser, og skift så hånd."
+   ],
+   "t": [
+    "Start med en greber, du kan lukke 10-15 gange."
+   ]
+  },
+  "m:barbell-hold": {
+   "n": "Hold med stang",
+   "s": [
+    "Læg en stang i et stativ i ca. lårhøjde.",
+    "Tag fat med begge håndflader vendt mod dig i skulderbredde, og rejs dig op med den som i toppen af et dødløft.",
+    "Hold stangen i ro i strakte arme med skuldrene tilbage og brystet frem.",
+    "Hold i den fastsatte tid, og læg så stangen tilbage i stativet."
+   ],
+   "t": [
+    "Brug sikkerhedsstængerne, så du aldrig skal løfte den fra gulvet."
+   ]
+  },
+  "m:farmer-s-walk-kettlebells": {
+   "n": "Farmer's walk med kettlebells",
+   "s": [
+    "Stil to tunge kettlebells på gulvet, én ved hver fod.",
+    "Bøj i knæ og hofter, tag fat i håndtagene, og rejs dig helt op.",
+    "Gå frem med korte, kontrollerede skridt med skuldrene tilbage og strakte arme.",
+    "Gå den fastsatte distance eller tid, og sæt så kettlebellsene ned ved at bøje i knæene."
+   ],
+   "t": []
+  },
+  "m:farmer-s-walk-trap-bar": {
+   "n": "Farmer's walk med trapbar",
+   "s": [
+    "Læg vægt på en trapbar (hexbar), og træd ind i den.",
+    "Tag fat i håndtagene, og rejs dig op som ved dødløft med trapbar.",
+    "Gå frem med korte, kontrollerede skridt, og hold stangen vandret.",
+    "Stop, og sænk stangen til gulvet ved at bøje i knæ og hofter."
+   ],
+   "t": [
+    "Start let: Stangen kan svinge, hvis du går for hurtigt."
+   ]
+  },
+  "m:suitcase-carry": {
+   "n": "Kuffertbæring",
+   "s": [
+    "Løft én tung håndvægt eller kettlebell i den ene hånd, som en kuffert.",
+    "Stå rank uden at læne dig over mod vægten.",
+    "Gå frem med korte, kontrollerede skridt.",
+    "Sæt vægten ned, skift hånd, og gå tilbage."
+   ],
+   "t": [
+    "Hold skuldrene i samme højde hele tiden."
+   ]
+  },
+  "m:assisted-pull-up-machine": {
+   "n": "Pull-up i hjælpemaskine",
+   "s": [
+    "Vælg hjælpevægten på stablen: mere vægt giver mere hjælp.",
+    "Træd op, og tag fat i de øverste håndtag med håndfladerne vendt væk fra dig, lidt bredere end skuldrene.",
+    "Sæt knæene (eller fødderne) på puden, og lad den synke, til armene er strakte.",
+    "Hold brystet oppe, og træk, til hagen er over håndtagene.",
+    "Sænk dig langsomt, til armene igen er strakte."
+   ],
+   "t": [
+    "Sæt hjælpevægten ned trin for trin, efterhånden som du bliver stærkere."
+   ]
+  },
+  "m:assisted-chin-up-machine": {
+   "n": "Chin-up i hjælpemaskine",
+   "s": [
+    "Vælg hjælpevægten på stablen: mere vægt giver mere hjælp.",
+    "Tag fat i håndtagene med håndfladerne vendt mod dig, ca. i skulderbredde.",
+    "Sæt knæene på puden, og lad den synke, til armene er strakte.",
+    "Træk, til hagen er over håndtagene, med albuerne tæt ind til kroppen.",
+    "Sænk dig langsomt, til armene er strakte."
+   ],
+   "t": []
+  },
+  "m:chin-up-weighted": {
+   "n": "Chin-up med vægt",
+   "s": [
+    "Hæng en vægt i et dipbælte om hofterne, eller hold en håndvægt mellem fødderne.",
+    "Hæng i stangen med håndfladerne vendt mod dig og hænderne ca. i skulderbredde.",
+    "Træk, til hagen er over stangen, og hold kroppen i ro.",
+    "Sænk dig kontrolleret, til armene er strakte."
+   ],
+   "t": [
+    "Start med 2,5-5 kg, og læg kun mere på, når du klarer alle gentagelser pænt."
+   ]
+  },
+  "m:pull-up-negative": {
+   "n": "Negativ pull-up",
+   "s": [
+    "Stå på en kasse eller bænk, så hagen allerede er over stangen.",
+    "Hold stangen med håndfladerne vendt væk fra dig, lidt bredere end skuldrene.",
+    "Træd ud fra kassen, og sænk dig så langsomt du kan, ca. 3-5 sekunder.",
+    "Når armene er strakte, træder du op på kassen igen og gentager."
+   ],
+   "t": [
+    "God til begyndere, der endnu ikke kan lave en hel pull-up."
+   ]
+  },
+  "m:lat-pulldown-neutral-grip": {
+   "n": "Lat pulldown med neutralt greb",
+   "s": [
+    "Sæt en bred stang med parallelle håndtag (håndfladerne mod hinanden) på det høje kabel.",
+    "Sæt dig med lårene under puden, og hold håndtagene med strakte arme.",
+    "Hold brystet oppe, og træk håndtagene ned til den øverste del af brystet.",
+    "Klem skulderbladene ned og tilbage et øjeblik.",
+    "Lad håndtagene gå langsomt op, til armene er strakte."
+   ],
+   "t": [
+    "De fleste fitnesscentre har denne stang hængende ved lat pulldown-maskinen; den er mere skånsom for håndled og skuldre."
+   ]
+  },
+  "m:lat-pulldown-machine": {
+   "n": "Lat pulldown i maskine",
+   "s": [
+    "Indstil sædet, så du lige akkurat når håndtagene med strakte arme, og lårpuden holder dig nede.",
+    "Tag fat i håndtagene med det greb, maskinen giver (overhåndsgreb eller håndfladerne indad).",
+    "Træk håndtagene ned til den øverste del af brystet med albuerne ned langs siden.",
+    "Hold en pause, og lad så håndtagene gå langsomt op, til armene er strakte."
+   ],
+   "t": [
+    "Mange maskiner lader dig træne én arm ad gangen."
+   ]
+  },
+  "m:seated-cable-row-wide-grip": {
+   "n": "Siddende kabelroning med bredt greb",
+   "s": [
+    "Sæt en lang lige stang eller lat-stang på det lave kabel.",
+    "Sæt dig med fødderne på fodpladen og let bøjede knæ, og hold stangen med håndfladerne nedad, bredere end skuldrene.",
+    "Sid rank med lige ryg, og træk stangen til den øverste del af maven med albuerne ud til siderne.",
+    "Klem skulderbladene sammen et øjeblik.",
+    "Lad stangen gå langsomt frem, til armene er strakte."
+   ],
+   "t": [
+    "Vip ikke overkroppen frem og tilbage for at flytte vægten."
+   ]
+  },
+  "m:seated-row-machine": {
+   "n": "Siddende roning i maskine",
+   "s": [
+    "Indstil sædet, så håndtagene er i brysthøjde, og brystpuden rører brystet, når armene er strakte.",
+    "Hold håndtagene (håndfladerne indad eller nedad), og sid rank.",
+    "Træk håndtagene ind mod dig, og klem skulderbladene sammen.",
+    "Hold en pause, og lad så håndtagene gå langsomt frem, til armene er strakte."
+   ],
+   "t": [
+    "Hold brystet mod puden hele tiden."
+   ]
+  },
+  "m:pendlay-row": {
+   "n": "Pendlay-roning",
+   "s": [
+    "Stå med fødderne under stangen, ca. i hoftebredde.",
+    "Bøj forover, til ryggen er næsten vandret, med let bøjede knæ, og hold stangen med overhåndsgreb lidt bredere end skuldrene.",
+    "Hold ryggen flad, og træk stangen hurtigt op til den nederste del af brystet.",
+    "Sæt stangen ned på gulvet igen, og lad den stå helt stille før næste gentagelse."
+   ],
+   "t": [
+    "Overkroppen skal være i ro; kun armene og stangen bevæger sig."
+   ]
+  },
+  "m:one-arm-row-smith-machine": {
+   "n": "Etarms roning i Smith-maskine",
+   "s": [
+    "Sæt Smith-stangen i ca. knæhøjde, og stil dig ved siden af den.",
+    "Bøj let i knæene, og læn dig frem med flad ryg; læg den frie hånd på knæet.",
+    "Hold midt på stangen med én hånd, og hægt den af.",
+    "Træk stangen op mod hoften med albuen tæt ind til kroppen, og hold en pause.",
+    "Sænk den kontrolleret, tag alle gentagelser, og skift så side."
+   ],
+   "t": []
+  },
+  "m:seal-row": {
+   "n": "Seal row",
+   "s": [
+    "Stil en flad bænk på klodser eller vægtskiver, så en stang kan være under den med strakte arme.",
+    "Læg dig med maven ned på bænken med hagen lige ud over enden.",
+    "Hold stangen med overhåndsgreb, lidt bredere end skuldrene.",
+    "Træk stangen så højt op som muligt, helst til den rører bænken.",
+    "Sænk stangen kontrolleret, til armene er strakte."
+   ],
+   "t": []
+  },
+  "m:inverted-row-underhand": {
+   "n": "Omvendt roning med underhåndsgreb",
+   "s": [
+    "Sæt en stang i et stativ eller en Smith-maskine i ca. hoftehøjde.",
+    "Læg dig under den, og hold stangen med håndfladerne vendt mod dig i skulderbredde.",
+    "Hold kroppen lige fra hæle til hoved, og træk brystet op til stangen.",
+    "Sænk dig kontrolleret, til armene er strakte."
+   ],
+   "t": [
+    "Bøj knæene for at gøre det lettere, eller flyt fødderne frem for at gøre det sværere."
+   ]
+  },
+  "m:renegade-row-dumbbell": {
+   "n": "Renegade row med håndvægte",
+   "s": [
+    "Gå i armstrækningsstilling med hænderne på to håndvægte og fødderne lidt bredere end hoftebredde.",
+    "Hold kroppen lige og hofterne i ro.",
+    "Ro den ene håndvægt op til siden med albuen tæt ind til kroppen.",
+    "Sæt den kontrolleret ned, og ro med den anden arm."
+   ],
+   "t": [
+    "Brug sekskantede håndvægte, så de ikke ruller."
+   ]
+  },
+  "m:deadlift-paused": {
+   "n": "Dødløft med pause",
+   "s": [
+    "Stil dig op som til almindeligt dødløft: fødderne under stangen, hænderne lige uden for benene og flad ryg.",
+    "Løft langsomt stangen fra gulvet.",
+    "Stop lige under knæene, og hold stangen i ro i 1-2 sekunder med flad ryg.",
+    "Gør løftet færdigt ved at skubbe hofterne frem, til du står rank.",
+    "Sænk stangen kontrolleret til gulvet."
+   ],
+   "t": [
+    "Brug ca. 20 % mindre vægt end ved almindeligt dødløft."
+   ]
+  },
+  "m:trap-bar-deadlift-high-handles": {
+   "n": "Dødløft med trapbar, høje håndtag",
+   "s": [
+    "Læg vægt på en trapbar (hexbar), og stil dig i midten med fødderne i hoftebredde.",
+    "Bøj i hofter og knæ, og tag fat i de høje håndtag med strakte arme og flad ryg.",
+    "Pres gulvet væk, og rejs dig helt op.",
+    "Sænk stangen kontrolleret til gulvet."
+   ],
+   "t": [
+    "De høje håndtag gør løftet kortere: godt for begyndere og folk med stive hofter."
+   ]
+  },
+  "m:back-extension-weighted": {
+   "n": "Rygekstension med vægt",
+   "s": [
+    "Indstil rygbænken (45 grader eller vandret), og sæt hælene under fodpuderne.",
+    "Hold en vægtskive (eller håndvægt) fladt mod brystet med begge arme.",
+    "Bøj forover i hoften med flad ryg.",
+    "Løft overkroppen, til den er på linje med benene, og sænk langsomt."
+   ],
+   "t": [
+    "Start med en skive på 5-10 kg."
+   ]
+  },
+  "m:back-extension-machine": {
+   "n": "Rygekstension i maskine",
+   "s": [
+    "Sæt dig i maskinen med rygpuden på tværs af den øvre ryg, og spænd bæltet eller lårpuden.",
+    "Kryds armene over brystet, eller hold i håndtagene.",
+    "Pres bagud mod puden, til overkroppen er lodret eller lidt bag lodret.",
+    "Gå langsomt tilbage til start uden at lade vægtstablen ramme ned."
+   ],
+   "t": [
+    "Bevæg dig langsomt; kast ikke vægten bagud."
+   ]
+  },
+  "m:trap-bar-shrug": {
+   "n": "Shrugs med trapbar",
+   "s": [
+    "Stå i midten af en trapbar (hexbar) med vægt på, og løft den som ved dødløft.",
+    "Stå rank med strakte arme og håndtagene ved siden af kroppen.",
+    "Løft skuldrene lige op mod ørerne, og hold et sekund.",
+    "Sænk langsomt skuldrene helt ned."
+   ],
+   "t": [
+    "Rul ikke med skuldrene; lige op og ned er nok."
+   ]
+  },
+  "m:bench-press-paused": {
+   "n": "Bænkpres med pause",
+   "s": [
+    "Læg dig på en flad bænk med øjnene under stangen, fødderne fladt i gulvet og skulderbladene trukket sammen.",
+    "Tag fat i stangen lidt bredere end skulderbredde, og løft den ud af stativet over brystet.",
+    "Sænk stangen kontrolleret til den nederste del af brystet.",
+    "Hold den i ro på brystet i 1-2 sekunder uden at sprætte eller slappe af.",
+    "Pres stangen lige op, til armene er strakte, og start så næste gentagelse."
+   ],
+   "t": [
+    "Brug ca. 10-15 % mindre vægt end ved almindeligt bænkpres.",
+    "Brug en spotter eller sikkerhedsstænger ved tunge sæt."
+   ]
+  },
+  "m:low-incline-dumbbell-press": {
+   "n": "Pres med håndvægte på lav skråbænk",
+   "s": [
+    "Indstil en justerbar bænk til en lav hældning, ca. 15-30 grader.",
+    "Sæt dig med en håndvægt på hvert lår, læn dig tilbage, og før håndvægtene ud til siderne af den øverste del af brystet.",
+    "Hold skulderbladene trukket tilbage og albuerne ca. 45 grader ud fra kroppen.",
+    "Pres håndvægtene op og lidt ind, til armene er strakte over den øverste del af brystet.",
+    "Sænk dem langsomt tilbage til siderne af brystet."
+   ],
+   "t": [
+    "En lavere vinkel lægger mere af arbejdet på det øverste bryst og mindre på forsiden af skuldrene."
+   ]
+  },
+  "m:chest-press-machine-one-arm": {
+   "n": "Etarms brystpres i maskine",
+   "s": [
+    "Indstil sædet, så håndtagene er ud for midten af brystet.",
+    "Sid med ryggen mod puden og fødderne fladt i gulvet, og hold ét håndtag; læg den anden hånd på låret eller stellet.",
+    "Pres håndtaget frem, til armen er strakt, uden at låse albuen hårdt.",
+    "Før det langsomt tilbage, til du mærker et stræk i brystet.",
+    "Tag alle gentagelser på den ene side, og skift så arm."
+   ],
+   "t": [
+    "Virker bedst i maskiner med separate arme (iso-lateral), fx pladebelastede brystpresmaskiner."
+   ]
+  },
+  "m:cable-chest-press-one-arm": {
+   "n": "Etarms brystpres i kabel",
+   "s": [
+    "Sæt én trisse i brysthøjde med et enkelt håndtag.",
+    "Stå med ryggen mod maskinen i forskudt stilling, og hold håndtaget ved siden af brystet.",
+    "Spænd maven, og pres håndtaget lige frem, til armen er strakt.",
+    "Lad ikke kroppen dreje mod kablet.",
+    "Før langsomt tilbage, og skift arm efter sættet."
+   ],
+   "t": [
+    "Start lettere end med to arme: Kroppen skal kæmpe mod drejningen."
+   ]
+  },
+  "m:band-chest-press-standing": {
+   "n": "Stående brystpres med elastik",
+   "s": [
+    "Fastgør en træningselastik i brysthøjde bag dig (eller læg den om den øvre ryg).",
+    "Hold en ende i hver hånd ved siderne af brystet, og træd frem, til elastikken er stram.",
+    "Stå i forskudt stilling, og spænd maven.",
+    "Pres begge hænder frem, til armene er strakte.",
+    "Før langsomt tilbage til brystet."
+   ],
+   "t": [
+    "Tjek elastikken og fastgørelsen før hvert sæt."
+   ]
+  },
+  "m:seated-cable-fly": {
+   "n": "Siddende flyes i kabel",
+   "s": [
+    "Sæt begge trisser i ca. skulderhøjde, når du sidder, og stil en bænk (ryglænet lodret) mellem dem.",
+    "Sid med ryggen mod lænet, og hold et håndtag i hver hånd med armene ud til siderne og let bøjede.",
+    "Før håndtagene sammen foran brystet i en bred bue.",
+    "Spænd brystet, og lad så armene åbne sig langsomt, til du mærker et stræk.",
+    "Hold ryggen mod lænet hele tiden."
+   ],
+   "t": []
+  },
+  "m:cable-crossover-high-to-low": {
+   "n": "Kabelkryds oppefra og ned",
+   "s": [
+    "Sæt begge trisser over hovedhøjde, og tag et håndtag i hver hånd.",
+    "Tag et skridt frem i forskudt stilling, og læn dig lidt frem med armene ud til siderne og let bøjede.",
+    "Træk håndtagene ned og sammen foran hofterne eller den nederste del af brystet.",
+    "Spænd brystet et øjeblik.",
+    "Lad armene gå langsomt op igen, til du mærker et stræk."
+   ],
+   "t": [
+    "Hold samme bøjning i albuerne: Det er et kram, ikke et pres."
+   ]
+  },
+  "m:cable-fly-one-arm": {
+   "n": "Etarms flyes i kabel",
+   "s": [
+    "Sæt én trisse i skulderhøjde med et enkelt håndtag.",
+    "Stå med siden til maskinen, og hold håndtaget i den nærmeste hånd med armen ud til siden og let bøjet.",
+    "Træk håndtaget hen foran brystet i en bue, forbi midten af kroppen.",
+    "Spænd brystet, og lad så armen gå langsomt tilbage.",
+    "Tag alle gentagelser, vend dig om, og træn den anden side."
+   ],
+   "t": [
+    "Hold skuldrene lige; drej ikke kroppen for at hjælpe."
+   ]
+  },
+  "m:knee-push-up": {
+   "n": "Armstrækning på knæ",
+   "s": [
+    "Sæt dig på knæ på en måtte, og sæt hænderne i gulvet lidt bredere end skuldrene.",
+    "Gå hænderne frem, til kroppen er i en lige linje fra hoved til knæ.",
+    "Spænd maven, og sænk brystet mod gulvet ved at bøje armene.",
+    "Pres dig op igen, til armene er strakte.",
+    "Hold hofterne på linje; knæk ikke i livet."
+   ],
+   "t": [
+    "Et godt trin mellem armstrækninger mod væggen og hele armstrækninger."
+   ]
+  },
+  "m:weighted-push-up": {
+   "n": "Armstrækning med vægt",
+   "s": [
+    "Tag en vægtvest på, eller lad en makker lægge en vægtskive fladt på din øvre ryg.",
+    "Gå i armstrækningsstilling med hænderne lidt bredere end skuldrene og kroppen lige.",
+    "Sænk brystet til lige over gulvet.",
+    "Pres dig op igen, til armene er strakte.",
+    "Få skiven taget af, før du går ned på gulvet."
+   ],
+   "t": [
+    "Læg kun vægt på, når du kan lave 15-20 pæne armstrækninger."
+   ]
+  },
+  "m:deficit-push-up": {
+   "n": "Armstrækning med deficit",
+   "s": [
+    "Læg to armstrækningshåndtag, håndvægte eller vægtskiver på gulvet lidt bredere end skuldrene.",
+    "Hold i dem, og gå i armstrækningsstilling med lige krop.",
+    "Sænk brystet under hændernes højde for et dybere stræk.",
+    "Pres dig op igen, til armene er strakte."
+   ],
+   "t": [
+    "Sekskantede håndvægte står stabilt nok; runde kan rulle."
+   ]
+  },
+  "m:wall-push-up": {
+   "n": "Armstrækning mod væg",
+   "s": [
+    "Stil dig med front mod en væg, ca. en armslængde væk.",
+    "Sæt håndfladerne på væggen i skulderhøjde, lidt bredere end skuldrene.",
+    "Hold kroppen lige, bøj armene, og før brystet ind mod væggen.",
+    "Pres dig tilbage, til armene er strakte.",
+    "Stil dig længere væk for at gøre det sværere."
+   ],
+   "t": [
+    "Den letteste armstrækning: en god start for begyndere og ældre."
+   ]
+  },
+  "m:chest-dip-weighted": {
+   "n": "Dips for bryst med vægt",
+   "s": [
+    "Hæng en vægtskive eller håndvægt i et dipbælte om hofterne.",
+    "Tag fat i stængerne, og hop eller træd op, til armene er strakte.",
+    "Læn overkroppen frem, og lad albuerne gå lidt ud.",
+    "Sænk dig, til overarmene er cirka i højde med stængerne.",
+    "Pres dig op igen, til armene er strakte."
+   ],
+   "t": [
+    "Mestr 10-15 pæne dips med kropsvægt, før du lægger vægt på."
+   ]
+  },
+  "m:chest-dip-assisted-machine": {
+   "n": "Dips for bryst i hjælpemaskine",
+   "s": [
+    "Vælg hjælpevægten på stablen: mere vægt giver mere hjælp.",
+    "Knæl eller stå på puden, og tag fat i dip-håndtagene med strakte arme.",
+    "Læn overkroppen frem.",
+    "Sænk dig, til overarmene er cirka i højde med håndtagene.",
+    "Pres dig op igen, og sæt hjælpevægten ned over ugerne, efterhånden som du bliver stærkere."
+   ],
+   "t": []
+  },
+  "m:cross-bench-dumbbell-pullover": {
+   "n": "Pullover med håndvægt på tværs af bænk",
+   "s": [
+    "Læg dig på tværs af en flad bænk, så kun den øvre ryg og skuldrene er på den, med fødderne fladt i gulvet og hofterne lidt lavere.",
+    "Hold én håndvægt med begge hænder under den øverste skive og armene strakt op over brystet.",
+    "Sænk håndvægten i en bue bag hovedet med let bøjede albuer, til du mærker et stræk.",
+    "Træk den tilbage ad samme bue til over brystet."
+   ],
+   "t": [
+    "Start let, og hold godt fast; vægten passerer hen over ansigtet."
+   ]
+  },
+  "m:kettlebell-floor-press-two-kettlebells": {
+   "n": "Gulvpres med to kettlebells",
+   "s": [
+    "Sæt dig på gulvet med en kettlebell ved hver hofte, og læg dig tilbage, mens du fører begge kettlebells op til brystet (håndtagene i hænderne, kuglerne hvilende på bagsiden af underarmene).",
+    "Bøj knæene med fødderne fladt i gulvet og håndfladerne indad.",
+    "Pres begge kettlebells lige op, til armene er strakte.",
+    "Sænk dem langsomt, til overarmene rører gulvet, og pres igen.",
+    "Efter sættet fører du dem til brystet og ruller om på siden, før du sætter dem ned."
+   ],
+   "t": []
+  },
+  "m:dumbbell-squeeze-press": {
+   "n": "Squeeze press med håndvægte",
+   "s": [
+    "Læg dig på en flad bænk med en håndvægt i hver hånd og håndfladerne mod hinanden.",
+    "Pres håndvægtene sammen over brystet, og bliv ved med at klemme dem mod hinanden.",
+    "Sænk dem samlet til brystet med albuerne tæt ind til kroppen.",
+    "Pres dem op igen, mens du stadig klemmer."
+   ],
+   "t": [
+    "Brug ca. 20-30 % mindre vægt end ved almindeligt bænkpres med håndvægte."
+   ]
+  },
+  "m:crunch-feet-on-floor": {
+   "n": "Crunch med fødderne i gulvet",
+   "s": [
+    "Læg dig på ryggen på en måtte med bøjede knæ og fødderne fladt i gulvet i hoftebredde.",
+    "Kryds armene over brystet, eller hvil fingerspidserne let ved siden af hovedet.",
+    "Pust ud, og rul hoved, skuldre og øvre ryg op fra gulvet, så ribbenene nærmer sig hofterne.",
+    "Hold et øjeblik i toppen; lænden bliver i gulvet.",
+    "Sænk dig langsomt ned igen, og gentag."
+   ],
+   "t": [
+    "Træk ikke i hovedet; hold en knytnæves afstand mellem hage og bryst."
+   ]
+  },
+  "m:exercise-ball-crunch-weighted": {
+   "n": "Crunch på træningsbold med vægt",
+   "s": [
+    "Sæt dig på en træningsbold, og gå fødderne frem, til lænden og midten af ryggen hviler på bolden; fødderne fladt i hoftebredde.",
+    "Hold en vægtskive eller håndvægt mod brystet med begge hænder.",
+    "Lad den øvre ryg følge boldens runding for et stræk.",
+    "Pust ud, og rul overkroppen op, til du mærker mavemusklerne trække sig sammen; hold hofterne i ro.",
+    "Sænk dig langsomt tilbage over bolden, og gentag."
+   ],
+   "t": [
+    "Start let: Bolden giver et længere bevægeudslag end gulvet."
+   ]
+  },
+  "m:decline-crunch-weighted": {
+   "n": "Crunch på negativ bænk med vægt",
+   "s": [
+    "Indstil en negativ bænk til en svag hældning, og hægt fødderne under puderne.",
+    "Læn dig tilbage, og hold en vægtskive eller håndvægt mod brystet.",
+    "Pust ud, og rul hoved, skuldre og øvre ryg op mod knæene.",
+    "Stop, når skulderbladene er godt fri af bænken, og spænd maven.",
+    "Sænk langsomt, til skuldrene næsten rører bænken, og gentag."
+   ],
+   "t": [
+    "En stejlere bænk gør det sværere; skift vinklen, før du lægger vægt på."
+   ]
+  },
+  "m:decline-sit-up": {
+   "n": "Sit-up på negativ bænk",
+   "s": [
+    "Indstil en negativ bænk til en middel hældning, sæt dig på den, og hægt fødderne under puderne.",
+    "Kryds armene over brystet, eller hvil fingerspidserne ved siden af hovedet.",
+    "Sænk overkroppen kontrolleret tilbage, til ryggen næsten ligger på bænken.",
+    "Pust ud, og sæt dig helt op, til brystet er tæt på lårene.",
+    "Sænk langsomt, og gentag."
+   ],
+   "t": [
+    "Bevæg dig jævnt; kast dig ikke op med armene."
+   ]
+  },
+  "m:decline-sit-up-weighted": {
+   "n": "Sit-up på negativ bænk med vægt",
+   "s": [
+    "Indstil en negativ bænk til en middel hældning, og hægt fødderne under puderne.",
+    "Hold en vægtskive eller håndvægt mod brystet med begge hænder.",
+    "Sænk overkroppen kontrolleret tilbage, til ryggen næsten ligger på bænken.",
+    "Pust ud, og sæt dig op, til brystet er tæt på lårene, med vægten mod brystet.",
+    "Sænk langsomt, og gentag."
+   ],
+   "t": [
+    "Hold vægten mod brystet; at holde den over hovedet belaster ryggen meget mere."
+   ]
+  },
+  "m:sit-up-weighted": {
+   "n": "Sit-up med vægt",
+   "s": [
+    "Læg dig på ryggen med bøjede knæ og fødderne holdt fast under en bænk, en pude eller af en makker.",
+    "Hold en vægtskive eller håndvægt mod brystet med begge hænder.",
+    "Pust ud, og sæt dig helt op, til brystet er tæt på knæene.",
+    "Sænk dig langsomt ned igen, til skuldrene næsten rører gulvet.",
+    "Gentag uden at sprætte fra gulvet."
+   ],
+   "t": []
+  },
+  "m:roman-chair-side-bend": {
+   "n": "Sidebøjning på rygbænk",
+   "s": [
+    "Indstil 45-graders rygbænken, så puden sidder lige under hoftebenet.",
+    "Vend dig sidelæns: Lås fødderne under fodpuderne med den ene hofte og ydersiden af låret mod puden.",
+    "Kryds armene over brystet (eller hold en skive), og lad overkroppen bøje ned til siden.",
+    "Pust ud, og bøj op til siden forbi lige, så ribbenene nærmer sig hoften.",
+    "Sænk langsomt, tag alle gentagelser, vend dig om, og tag den anden side."
+   ],
+   "t": [
+    "Bøj lige til siden; drej eller sving ikke."
+   ]
+  },
+  "m:reverse-crunch-flat-bench": {
+   "n": "Omvendt crunch på flad bænk",
+   "s": [
+    "Læg dig på ryggen på en flad bænk, og hold fast i bænken bag hovedet med begge hænder.",
+    "Løft benene med knæene bøjet ca. 90 grader og lårene pegende lige op.",
+    "Pust ud, og rul hofterne op fra bænken, så knæene nærmer sig brystet.",
+    "Hold en pause, og sænk så langsomt hofterne tilbage på bænken.",
+    "Hold knæene bøjede, og gentag uden at svinge."
+   ],
+   "t": []
+  },
+  "m:lying-leg-raise-floor": {
+   "n": "Liggende benløft på gulvet",
+   "s": [
+    "Læg dig på ryggen på en måtte med strakte ben og hænderne under hofterne eller ved siden af dig.",
+    "Pres lænden ned i gulvet, og spænd maven.",
+    "Pust ud, og løft de strakte ben, til de peger mod loftet.",
+    "Sænk dem langsomt, til hælene er lige over gulvet, og hold lænden nede.",
+    "Gentag uden at lade fødderne hvile på gulvet."
+   ],
+   "t": [
+    "Bøj knæene lidt, hvis lænden løfter sig fra gulvet."
+   ]
+  },
+  "m:decline-leg-raise": {
+   "n": "Benløft på negativ bænk",
+   "s": [
+    "Læg dig på ryggen på en negativ bænk med hovedet øverst, og hold fast i bænken bag hovedet.",
+    "Hold benene strakte og samlede, løftet lige fri af bænken.",
+    "Pust ud, og løft benene, til de peger lige op.",
+    "Sænk dem langsomt, til de er i højde med bænken.",
+    "Gentag uden at svaje i ryggen."
+   ],
+   "t": [
+    "Jo stejlere bænk, jo sværere."
+   ]
+  },
+  "m:seated-knee-tuck-floor": {
+   "n": "Siddende knætræk på gulvet",
+   "s": [
+    "Sæt dig på en måtte, læn dig lidt tilbage, og sæt hænderne i gulvet bag hofterne.",
+    "Løft fødderne lige fri af gulvet med næsten strakte ben.",
+    "Pust ud, og træk knæene ind mod brystet, mens du læner brystet frem mod dem.",
+    "Skub langsomt benene ud igen uden at røre gulvet.",
+    "Gentag i et jævnt tempo."
+   ],
+   "t": []
+  },
+  "m:hanging-knee-raise": {
+   "n": "Hængende knæløft",
+   "s": [
+    "Hæng i en pull-up-stang med strakte arme og hænderne i skulderbredde.",
+    "Spænd maven, så kroppen ikke svinger.",
+    "Pust ud, og løft knæene op mod brystet, og rul hofterne op i toppen.",
+    "Sænk langsomt benene, til de hænger lige igen.",
+    "Stop al svingning før næste gentagelse."
+   ],
+   "t": [
+    "Lettere end benløft med strakte ben; et godt første trin."
+   ]
+  },
+  "m:hanging-knee-raise-ab-straps": {
+   "n": "Hængende knæløft i mavestropper",
+   "s": [
+    "Hæng et par mavestropper (armslynger) på en pull-up-stang i skulderbredde.",
+    "Stik overarmene gennem stropperne, så du hænger i albuerne.",
+    "Pust ud, og løft knæene op mod brystet, og rul hofterne op.",
+    "Sænk langsomt benene, til de hænger lige.",
+    "Stop al svingning før næste gentagelse."
+   ],
+   "t": []
+  },
+  "m:hanging-oblique-knee-raise": {
+   "n": "Hængende skråt knæløft",
+   "s": [
+    "Hæng i en pull-up-stang (eller stå i knæløftstativet) med benene hængende ned.",
+    "Pust ud, og løft de bøjede knæ op og over mod den ene skulder.",
+    "Sænk langsomt til midten.",
+    "Løft næste gentagelse mod den anden skulder.",
+    "Bliv ved med at skifte uden at svinge."
+   ],
+   "t": []
+  },
+  "m:band-crunch-kneeling": {
+   "n": "Knælende crunch med elastik",
+   "s": [
+    "Fastgør en træningselastik højt oppe, fx over en pull-up-stang.",
+    "Knæl med front mod den, og hold elastikken ved hovedet med begge hænder.",
+    "Pust ud, og crunch ned, så albuerne nærmer sig lårene.",
+    "Hold et øjeblik, og rejs dig langsomt op igen.",
+    "Gentag, mens hofterne holdes i ro."
+   ],
+   "t": []
+  },
+  "m:exercise-ball-rollout": {
+   "n": "Rollout på træningsbold",
+   "s": [
+    "Knæl på en måtte med en træningsbold foran dig, og læg underarmene på den.",
+    "Spænd maven og ballerne, så ryggen forbliver flad.",
+    "Rul langsomt bolden frem, så armene og hofterne bevæger sig frem samtidig.",
+    "Stop, før lænden begynder at synke.",
+    "Træk bolden tilbage til start med mavemusklerne, og gentag."
+   ],
+   "t": [
+    "Lettere end mavehjulet; et godt første trin."
+   ]
+  },
+  "m:ab-wheel-rollout-standing": {
+   "n": "Stående rollout med mavehjul",
+   "s": [
+    "Stå med fødderne i hoftebredde, og bøj dig ned for at sætte mavehjulet på gulvet foran fødderne.",
+    "Spænd maven hårdt, og rul langsomt hjulet frem.",
+    "Gå så langt du kan, mens ryggen holdes flad (helt ud kun, når du er stærk nok).",
+    "Træk hjulet tilbage mod fødderne med mavemusklerne, og rejs dig op.",
+    "Gentag; stop sættet, når ryggen begynder at synke."
+   ],
+   "t": [
+    "Meget svær: Mestr den knælende udgave først."
+   ]
+  },
+  "m:high-plank": {
+   "n": "Høj planke",
+   "s": [
+    "Gå op i toppen af en armstrækning: hænderne under skuldrene, strakte arme og strakte ben bag dig.",
+    "Spænd maven og ballerne, så kroppen danner en lige linje.",
+    "Kig ned i gulvet lige foran hænderne.",
+    "Hold stillingen, mens du trækker vejret roligt.",
+    "Stop, når hofterne begynder at synke eller løfte sig."
+   ],
+   "t": []
+  },
+  "m:plank-weighted": {
+   "n": "Planke med vægt",
+   "s": [
+    "Gå i planke på underarmene med albuerne under skuldrene.",
+    "Lad en makker lægge en vægtskive på din øvre ryg (ikke på lænden).",
+    "Spænd maven, og hold en lige linje fra hoved til hæle.",
+    "Hold, mens du trækker vejret roligt.",
+    "Få skiven taget af, før du går ned."
+   ],
+   "t": [
+    "Start med en lille skive, og læg langsomt mere vægt på."
+   ]
+  },
+  "m:plank-shoulder-taps": {
+   "n": "Planke med skulderklap",
+   "s": [
+    "Gå i høj planke med hænderne under skuldrene og fødderne lidt bredere end hoftebredde.",
+    "Spænd maven og ballerne.",
+    "Løft den ene hånd, og klap på den modsatte skulder, mens hofterne holdes i samme højde.",
+    "Sæt hånden tilbage, og klap med den anden hånd.",
+    "Bliv ved med at skifte langsomt uden at vippe med hofterne."
+   ],
+   "t": [
+    "Bredere fødder gør det lettere at holde hofterne i ro."
+   ]
+  },
+  "m:plank-forearms-on-exercise-ball": {
+   "n": "Planke med underarmene på træningsbold",
+   "s": [
+    "Knæl bag en træningsbold, og læg underarmene oven på den.",
+    "Træd fødderne tilbage én ad gangen, til kroppen er lige fra hoved til hæle.",
+    "Spænd maven, og hold bolden i ro.",
+    "Hold, mens du trækker vejret roligt.",
+    "Sæt knæene ned, før du går af bolden."
+   ],
+   "t": []
+  },
+  "m:side-plank-straight-arm": {
+   "n": "Sideplanke med strakt arm",
+   "s": [
+    "Læg dig på siden, og sæt den nederste hånd i gulvet lige under skulderen.",
+    "Læg fødderne oven på hinanden (eller den øverste fod foran), og stræk armen.",
+    "Løft hofterne, til kroppen er lige fra hoved til fødder.",
+    "Hold, mens du trækker vejret roligt, og sænk så.",
+    "Skift side."
+   ],
+   "t": []
+  },
+  "m:side-plank-hip-dips": {
+   "n": "Sideplanke med hoftedyk",
+   "s": [
+    "Gå i sideplanke på underarmen med albuen under skulderen.",
+    "Sænk langsomt hofterne, til de næsten rører gulvet.",
+    "Pust ud, og løft hofterne op igen, til kroppen er lige eller lidt højere.",
+    "Gentag alle gentagelser.",
+    "Skift side."
+   ],
+   "t": []
+  },
+  "m:side-plank-knees-bent": {
+   "n": "Sideplanke med bøjede knæ",
+   "s": [
+    "Læg dig på siden med knæene bøjet ca. 90 grader og albuen under skulderen.",
+    "Løft hofterne, så kroppen er lige fra hoved til knæ.",
+    "Hold den øverste hofte lige over den nederste.",
+    "Hold, mens du trækker vejret roligt, og sænk så.",
+    "Skift side."
+   ],
+   "t": [
+    "En god start før den fulde sideplanke."
+   ]
+  },
+  "m:exercise-ball-pike": {
+   "n": "Pike på træningsbold",
+   "s": [
+    "Gå i planke med strakte arme, skinnebenene på en træningsbold og hænderne under skuldrene.",
+    "Spænd maven, så kroppen er lige.",
+    "Hold benene strakte, løft hofterne højt op, og rul bolden mod hænderne.",
+    "Sænk langsomt hofterne tilbage til den lige planke.",
+    "Gentag uden at lade ryggen synke."
+   ],
+   "t": [
+    "Lær knætrækket først; pike er sværere."
+   ]
+  },
+  "m:suspension-pike": {
+   "n": "Pike i slynger",
+   "s": [
+    "Sæt fødderne i fodholderne på slyngerne, og gå i planke med strakte arme.",
+    "Spænd maven, så kroppen er lige.",
+    "Hold benene strakte, og løft hofterne højt op, så fødderne svinger mod hænderne.",
+    "Sænk langsomt hofterne tilbage til den lige planke.",
+    "Gentag kontrolleret."
+   ],
+   "t": []
+  },
+  "m:dead-bug-heel-taps": {
+   "n": "Dead bug med hælklap",
+   "s": [
+    "Læg dig på ryggen med hofter og knæ bøjet 90 grader og armene i gulvet ved siden af dig.",
+    "Pres lænden ned i gulvet.",
+    "Hold knæet bøjet, og sænk langsomt den ene hæl, til den rører gulvet.",
+    "Før den op igen, og gør det samme med det andet ben.",
+    "Bliv ved med at skifte; lænden bliver nede hele tiden."
+   ],
+   "t": []
+  },
+  "m:bird-dog": {
+   "n": "Bird dog",
+   "s": [
+    "Stå på alle fire med hænderne under skuldrene og knæene under hofterne.",
+    "Spænd maven, så ryggen forbliver flad.",
+    "Ræk den ene arm frem og det modsatte ben bagud, til begge er i højde med kroppen.",
+    "Hold et øjeblik, og før dem så langsomt ned igen.",
+    "Skift side, og bliv ved med at skifte."
+   ],
+   "t": [
+    "Hold hofterne i samme højde; løft ikke benet højere end ryggen."
+   ]
+  },
+  "m:russian-twist-medicine-ball": {
+   "n": "Russian twist med medicinbold",
+   "s": [
+    "Sæt dig på en måtte med bøjede knæ og hælene i gulvet (eller løftet for en sværere udgave).",
+    "Læn dig lidt tilbage med lige ryg, og hold en medicinbold foran brystet.",
+    "Drej skuldrene til den ene side, og før bolden ned ved siden af hoften.",
+    "Drej gennem midten over til den anden side.",
+    "Bliv ved med at skifte i et jævnt tempo."
+   ],
+   "t": [
+    "Drej brystet, ikke kun armene."
+   ]
+  },
+  "m:russian-twist-dumbbell": {
+   "n": "Russian twist med håndvægt",
+   "s": [
+    "Sæt dig på en måtte med bøjede knæ og hælene i gulvet.",
+    "Læn dig lidt tilbage med lige ryg, og hold én håndvægt i enderne foran brystet.",
+    "Drej skuldrene til den ene side, og før håndvægten ned ved siden af hoften.",
+    "Drej gennem midten over til den anden side.",
+    "Bliv ved med at skifte i et jævnt tempo."
+   ],
+   "t": []
+  },
+  "m:cable-woodchop-horizontal": {
+   "n": "Vandret wood chop i kabel",
+   "s": [
+    "Sæt et kabel med et enkelt håndtag i brysthøjde, og stå med siden til det, en armslængde væk.",
+    "Hold håndtaget med begge hænder og strakte arme foran brystet, fødderne i skulderbredde.",
+    "Drej overkroppen væk fra maskinen, og træk håndtaget lige på tværs.",
+    "Lad den bageste fod dreje lidt med; hold armene strakte.",
+    "Før langsomt tilbage, tag alle gentagelser, og skift så side."
+   ],
+   "t": []
+  },
+  "m:cable-woodchop-half-kneeling": {
+   "n": "Wood chop i kabel på ét knæ",
+   "s": [
+    "Sæt et kabel med reb højt, og knæl på ét knæ med siden til det, det inderste knæ nede.",
+    "Hold rebet med begge hænder oppe ved maskinsiden.",
+    "Træk rebet ned og på tværs af kroppen mod den yderste hofte.",
+    "Hold hofter og bryst vendt fremad så meget som muligt.",
+    "Før langsomt tilbage, tag alle gentagelser, og skift så side."
+   ],
+   "t": [
+    "Læg en pude under knæet."
+   ]
+  },
+  "m:woodchop-dumbbell": {
+   "n": "Wood chop med håndvægt",
+   "s": [
+    "Stå med fødderne lidt bredere end skulderbredde, og hold én håndvægt i enderne med begge hænder.",
+    "Bøj i knæene, og drej, så håndvægten kommer ned ved siden af det yderste knæ.",
+    "Rejs dig op og drej, mens du løfter håndvægten diagonalt på tværs af kroppen op over den modsatte skulder.",
+    "Sænk den kontrolleret tilbage ad samme linje.",
+    "Tag alle gentagelser, og skift så side."
+   ],
+   "t": [
+    "Hold armene næsten strakte og ryggen lang."
+   ]
+  },
+  "m:woodchop-medicine-ball": {
+   "n": "Wood chop med medicinbold",
+   "s": [
+    "Stå med fødderne lidt bredere end skulderbredde, og hold en medicinbold med begge hænder.",
+    "Løft bolden op over den ene skulder med næsten strakte arme.",
+    "Hug den ned og på tværs af kroppen til ydersiden af det modsatte knæ, mens du bøjer i knæene.",
+    "Løft den op igen ad samme linje.",
+    "Tag alle gentagelser, og skift så side."
+   ],
+   "t": []
+  },
+  "m:woodchop-band": {
+   "n": "Wood chop med elastik",
+   "s": [
+    "Fastgør en træningselastik højt oppe, og stå med siden til den.",
+    "Hold elastikken med begge hænder over den nærmeste skulder.",
+    "Træk den ned og på tværs af kroppen mod det yderste knæ, mens du drejer overkroppen.",
+    "Før langsomt tilbage mod elastikkens træk.",
+    "Tag alle gentagelser, og skift så side."
+   ],
+   "t": []
+  },
+  "m:torso-rotation-machine": {
+   "n": "Rotationsmaskine til overkroppen",
+   "s": [
+    "Sæt dig i rotationsmaskinen, og indstil starten, så du begynder drejet til den ene side.",
+    "Lås benene eller knæene under puderne, læg brystet mod brystpuden, og hold let i håndtagene.",
+    "Pust ud, og drej overkroppen til midten og forbi med taljen, ikke armene.",
+    "Før langsomt tilbage til start.",
+    "Tag alle gentagelser, og indstil så maskinen til den anden side."
+   ],
+   "t": [
+    "Brug en let vægt og et bevægeudslag, du kan kontrollere."
+   ]
+  },
+  "m:pallof-press-band": {
+   "n": "Pallof press med elastik",
+   "s": [
+    "Fastgør en elastik i brysthøjde, og stå med siden til den, så langt væk at den er strakt.",
+    "Hold elastikken midt på brystet med begge hænder, fødderne i skulderbredde.",
+    "Pres hænderne lige frem, til armene er strakte; lad ikke elastikken dreje dig.",
+    "Hold i 1-2 sekunder, og før så hænderne tilbage til brystet.",
+    "Tag alle gentagelser, og skift så side."
+   ],
+   "t": []
+  },
+  "m:pallof-press-half-kneeling": {
+   "n": "Pallof press på ét knæ",
+   "s": [
+    "Sæt et kabel i brysthøjde, og knæl på ét knæ med siden til det, det knæ der er nærmest kablet nede.",
+    "Hold håndtaget midt på brystet med begge hænder og kroppen rank.",
+    "Pres hænderne lige frem, til armene er strakte; hold hofter og bryst vendt fremad.",
+    "Hold i 1-2 sekunder, og før så hænderne tilbage.",
+    "Tag alle gentagelser, og skift så side."
+   ],
+   "t": [
+    "Spænd ballen på det knælende ben."
+   ]
+  },
+  "m:cable-side-bend-low-pulley": {
+   "n": "Sidebøjning i lavt kabel",
+   "s": [
+    "Sæt et enkelt håndtag på et lavt kabeltræk, og stå med siden til det.",
+    "Hold håndtaget i den hånd, der er nærmest maskinen, med strakt arm og fødderne i skulderbredde.",
+    "Lad kablet trække dig lidt ned til siden.",
+    "Pust ud, og bøj op og væk fra maskinen, forbi lige.",
+    "Før langsomt tilbage, tag alle gentagelser, og skift så side."
+   ],
+   "t": [
+    "Bøj lige til siden; læn dig ikke frem eller tilbage."
+   ]
+  },
+  "m:side-bend-kettlebell": {
+   "n": "Sidebøjning med kettlebell",
+   "s": [
+    "Stå med fødderne i skulderbredde, og hold en kettlebell i den ene hånd ved siden af kroppen.",
+    "Læg den anden hånd på hoften eller bag hovedet.",
+    "Bøj langsomt til siden med kettlebellen, så den glider ned ad benet.",
+    "Pust ud, og bøj op forbi lige mod den anden side.",
+    "Tag alle gentagelser, og skift så hånd."
+   ],
+   "t": []
+  },
+  "m:windmill-dumbbell": {
+   "n": "Windmill med håndvægt",
+   "s": [
+    "Pres en håndvægt op over hovedet med én arm, og drej fødderne ca. 45 grader væk fra den arm.",
+    "Kig op på håndvægten, og hold armen strakt.",
+    "Skub hoften ud til siden med håndvægten, og bøj ned, mens den frie hånd glider ned ad indersiden af det forreste ben.",
+    "Gå så langt ned du kan med flad ryg, og rejs dig så op igen.",
+    "Tag alle gentagelser, og skift så side."
+   ],
+   "t": [
+    "Start let; armen skal forblive låst og pege lige op."
+   ]
+  },
+  "m:medicine-ball-slam-rotational": {
+   "n": "Slam med medicinbold og rotation",
+   "s": [
+    "Stå med fødderne i skulderbredde, og hold en slambold, der ikke hopper, med begge hænder.",
+    "Løft bolden op over hovedet, og stræk dig højt.",
+    "Drej, og slå den ned ved siden af den ene fod, mens du bøjer i knæene.",
+    "Saml den op, løft den over hovedet igen, og slå den ned ved siden af den anden fod.",
+    "Bliv ved med at skifte."
+   ],
+   "t": [
+    "Brug en slambold, der ikke hopper tilbage i ansigtet på dig."
+   ]
+  },
+  "m:v-up-holding-a-weight": {
+   "n": "V-up med vægt",
+   "s": [
+    "Læg dig på ryggen med strakte ben og en let håndvægt eller medicinbold i begge hænder over hovedet.",
+    "Spænd maven, og pres lænden ned i gulvet.",
+    "Pust ud, og løft arme og ben samtidig, så vægten nærmer sig fødderne.",
+    "Balancér kort på hofterne i toppen.",
+    "Sænk dig langsomt tilbage til start, og gentag."
+   ],
+   "t": [
+    "Brug en let vægt; bøj knæene, hvis du svajer i ryggen."
+   ]
+  },
+  "m:squat-paused": {
+   "n": "Squat med pause",
+   "s": [
+    "Sæt stangen i et stativ i ca. brysthøjde, gå ind under den, og læg den på den øvre ryg.",
+    "Løft den af, træd tilbage, og stå med fødderne ca. i skulderbredde og tæerne lidt udad.",
+    "Spænd maven, og squat ned, til lårene er mindst parallelle med gulvet.",
+    "Bliv i ro i bunden i 1-3 sekunder, mens ryggen holdes spændt.",
+    "Pres op gennem hele foden til stående, og gentag."
+   ],
+   "t": [
+    "Brug ca. 10-20 % mindre vægt end ved almindelig squat."
+   ]
+  },
+  "m:squat-low-bar": {
+   "n": "Low bar squat",
+   "s": [
+    "Sæt stangen i et stativ, og gå ind under den, så den hviler på bagsiden af skuldrene, et par cm lavere end ved almindelig squat (på bagskuldermusklerne).",
+    "Hold stangen lidt bredere end skuldrene med albuerne pegende bagud, og løft den af.",
+    "Stå med fødderne i skulderbredde og tæerne lidt udad.",
+    "Skub hofterne bagud, og læn brystet lidt mere frem end ved high bar squat, mens du squatter ned til parallel.",
+    "Pres op, skub hofterne frem, og stå rank."
+   ],
+   "t": [
+    "Hold stangen over midten af foden hele tiden."
+   ]
+  },
+  "m:squat-safety-bar": {
+   "n": "Squat med safety bar",
+   "s": [
+    "Sæt safety squat-stangen (polstret stang med håndtag foran) i stativet i brysthøjde.",
+    "Gå ind under den, så puderne hviler på skuldrene, og hold i håndtagene foran.",
+    "Løft den af, træd tilbage, og stil fødderne i skulderbredde.",
+    "Hold brystet oppe, og squat ned, til lårene er parallelle med gulvet.",
+    "Pres op til stående, og sæt forsigtigt stangen på plads, når du er færdig."
+   ],
+   "t": [
+    "Et godt valg, når skuldre eller håndled gør ondt ved almindelig squat."
+   ]
+  },
+  "m:front-squat-smith-machine": {
+   "n": "Frontsquat i Smith-maskine",
+   "s": [
+    "Sæt Smith-stangen i højde med den øverste del af brystet, og gå ind under den, så den hviler på forsiden af skuldrene.",
+    "Kryds armene over stangen (eller brug clean-greb), og hold albuerne højt.",
+    "Drej stangen af krogene, og stil fødderne i skulderbredde, lidt foran stangen.",
+    "Hold overkroppen oprejst, og squat ned, til lårene er parallelle med gulvet.",
+    "Pres op til stående, og drej stangen tilbage på krogene, når du er færdig."
+   ],
+   "t": []
+  },
+  "m:goblet-squat-dumbbell": {
+   "n": "Goblet squat med håndvægt",
+   "s": [
+    "Hold én håndvægt lodret mod brystet med begge hænder under den øverste skive.",
+    "Stå med fødderne lidt bredere end skuldrene og tæerne lidt udad.",
+    "Hold brystet oppe, og squat ned mellem benene med albuerne inden for knæene.",
+    "Gå så dybt du kan med lige ryg.",
+    "Pres op gennem hele foden til stående."
+   ],
+   "t": [
+    "En rigtig god første squat for begyndere."
+   ]
+  },
+  "m:landmine-squat": {
+   "n": "Landmine squat",
+   "s": [
+    "Sæt den ene ende af en stang i en landmine-holder (eller et hjørne), og læg vægt på den anden ende.",
+    "Hold den belastede ende med begge hænder ved brystet, og træd tilbage, så du læner dig lidt ind mod den.",
+    "Stå med fødderne i skulderbredde.",
+    "Squat ned, til lårene er cirka parallelle, og hold stangen mod brystet.",
+    "Pres op til stående."
+   ],
+   "t": []
+  },
+  "m:sumo-squat-kettlebell": {
+   "n": "Sumo squat med kettlebell",
+   "s": [
+    "Stå med fødderne bredt fra hinanden og tæerne pegende ca. 45 grader udad.",
+    "Hold én kettlebell i håndtaget med begge hænder og strakte arme mellem benene.",
+    "Hold brystet oppe, og bøj knæene ud over tæerne for at squatte ned.",
+    "Sænk dig, til lårene er cirka parallelle med gulvet.",
+    "Spænd baller og inderlår for at rejse dig op."
+   ],
+   "t": []
+  },
+  "m:reverse-hack-squat-machine": {
+   "n": "Omvendt hacksquat i maskine",
+   "s": [
+    "Træd ind i hacksquat-maskinen med front mod rygpuden, brystet mod den og skulderpuderne på skuldrene.",
+    "Sæt fødderne i skulderbredde midt på platformen.",
+    "Rejs dig op for at frigøre sikkerhedshåndtagene.",
+    "Skub hofterne bagud, og squat ned, til lårene er cirka parallelle med platformen.",
+    "Pres gennem hælene for at rejse dig op, og lås sikkerhedshåndtagene, når du er færdig."
+   ],
+   "t": [
+    "Giver mere arbejde til baller og baglår end almindelig hacksquat."
+   ]
+  },
+  "m:pendulum-squat-machine": {
+   "n": "Pendulum squat i maskine",
+   "s": [
+    "Træd ind i pendulum squat-maskinen med ryggen mod puden og skuldrene under puderne.",
+    "Sæt fødderne i skulderbredde på platformen.",
+    "Udløs sikkerhedshåndtaget.",
+    "Bøj knæene, og lad puden svinge ned, til knæene er helt bøjede, eller lårene er forbi parallel.",
+    "Pres gennem hele foden for at komme op igen, og lås håndtaget, når du er færdig."
+   ],
+   "t": []
+  },
+  "m:belt-squat-machine": {
+   "n": "Belt squat i maskine",
+   "s": [
+    "Spænd bæltet om hofterne, og klik det fast i maskinen.",
+    "Stå på platformen med fødderne i skulderbredde, og hold let i håndtagene.",
+    "Rejs dig op for at løfte vægten, og udløs sikkerhedsstoppet.",
+    "Squat ned, til lårene er cirka parallelle med gulvet.",
+    "Pres op til stående, og sæt sikkerhedsstoppet tilbage, når du er færdig."
+   ],
+   "t": [
+    "Godt, når ryggen trænger til en pause fra squat med stang."
+   ]
+  },
+  "m:leg-press-wide-stance": {
+   "n": "Benpres med bred fodstilling",
+   "s": [
+    "Sæt dig i benpressen med ryg og hofter fladt mod puden.",
+    "Sæt fødderne bredt og højt på platformen med tæerne lidt udad.",
+    "Pres platformen op, og udløs sikkerhedshåndtagene.",
+    "Sænk platformen, til knæene er bøjet ca. 90 grader, uden at lænden løfter sig fra puden.",
+    "Pres platformen op igen uden at låse knæene, og lås sikkerhedshåndtagene, når du er færdig."
+   ],
+   "t": []
+  },
+  "m:leg-press-one-leg": {
+   "n": "Etbens benpres",
+   "s": [
+    "Sæt dig i benpressen, og sæt én fod midt på platformen.",
+    "Brug en let vægt; hvil den anden fod på gulvet eller stellet.",
+    "Udløs sikkerhedshåndtagene, og sænk langsomt platformen, til knæet er bøjet ca. 90 grader.",
+    "Pres den op igen uden at låse knæet.",
+    "Tag alle gentagelser, og skift så ben."
+   ],
+   "t": [
+    "Start med under halvdelen af den vægt, du bruger med to ben."
+   ]
+  },
+  "m:leg-press-seated-machine": {
+   "n": "Siddende benpres i maskine",
+   "s": [
+    "Indstil sædet, så knæene er bøjet ca. 90 grader, når fødderne er på pladen.",
+    "Sæt fødderne i skulderbredde, og hold i håndtagene i siderne.",
+    "Pres pladen væk, til benene er næsten strakte (lås ikke knæene).",
+    "Lad pladen komme langsomt tilbage, til knæene igen er bøjet ca. 90 grader.",
+    "Gentag."
+   ],
+   "t": []
+  },
+  "m:lunge-bodyweight": {
+   "n": "Udfald med kropsvægt",
+   "s": [
+    "Stå rank med fødderne i hoftebredde og hænderne på hofterne.",
+    "Tag et langt skridt frem med det ene ben.",
+    "Bøj begge knæ, til det bageste knæ næsten rører gulvet; hold det forreste knæ over foden.",
+    "Sæt af fra den forreste fod, og træd tilbage til stående.",
+    "Skift ben, og gentag."
+   ],
+   "t": []
+  },
+  "m:curtsy-lunge-dumbbells": {
+   "n": "Curtsy-udfald med håndvægte",
+   "s": [
+    "Stå med fødderne i hoftebredde og en håndvægt i hver hånd ved siden af kroppen.",
+    "Træd det ene ben bagud og diagonalt bag det andet, som i et knæk (curtsy).",
+    "Bøj begge knæ, til det bageste knæ er tæt på gulvet, med hofterne vendt fremad.",
+    "Pres gennem den forreste hæl for at komme tilbage til stående.",
+    "Skift side, og gentag."
+   ],
+   "t": []
+  },
+  "m:walking-lunge-dumbbells": {
+   "n": "Gående udfald med håndvægte",
+   "s": [
+    "Stå rank med en håndvægt i hver hånd ved siden af kroppen.",
+    "Tag et langt skridt frem, og bøj begge knæ, til det bageste knæ næsten rører gulvet.",
+    "Pres gennem den forreste hæl, og før den bageste fod frem forbi den forreste ind i næste skridt.",
+    "Hold overkroppen oprejst og det forreste knæ over foden.",
+    "Bliv ved med at gå, til du har taget alle skridt på begge ben."
+   ],
+   "t": [
+    "Tæl ét skridt på hvert ben som én gentagelse, eller tæl hvert skridt."
+   ]
+  },
+  "m:reverse-lunge-smith-machine": {
+   "n": "Bagudfald i Smith-maskine",
+   "s": [
+    "Sæt Smith-stangen i skulderhøjde, gå ind under den, og læg den på den øvre ryg.",
+    "Drej stangen af krogene, og stå med begge fødder under stangen.",
+    "Træd den ene fod bagud, og bøj begge knæ, til det bageste knæ næsten rører gulvet.",
+    "Pres gennem den forreste hæl for at føre den bageste fod ind og rejse dig op.",
+    "Tag alle gentagelser, og skift så ben."
+   ],
+   "t": []
+  },
+  "m:reverse-lunge-bodyweight": {
+   "n": "Bagudfald med kropsvægt",
+   "s": [
+    "Stå rank med fødderne i hoftebredde og hænderne på hofterne.",
+    "Træd den ene fod ca. 60-90 cm bagud.",
+    "Bøj begge knæ, til det bageste knæ næsten rører gulvet.",
+    "Pres gennem den forreste hæl for at træde tilbage til stående.",
+    "Skift ben, og gentag."
+   ],
+   "t": [
+    "Mere skånsomt for knæene end udfald fremad."
+   ]
+  },
+  "m:side-lunge-bodyweight": {
+   "n": "Sideudfald med kropsvægt",
+   "s": [
+    "Stå rank med samlede fødder og hænderne foran brystet.",
+    "Tag et bredt skridt ud til den ene side.",
+    "Bøj det knæ, og skub hofterne bagud, mens det andet ben holdes strakt og begge fødder fladt i gulvet.",
+    "Sæt af fra det bøjede ben for at komme tilbage til start.",
+    "Skift side, og gentag."
+   ],
+   "t": []
+  },
+  "m:split-squat-dumbbells": {
+   "n": "Split squat med håndvægte",
+   "s": [
+    "Hold en håndvægt i hver hånd, og tag et langt skridt frem til forskudt stilling.",
+    "Løft den bageste hæl, så du står på forfoden af den bageste fod.",
+    "Sænk dig lige ned, til det bageste knæ næsten rører gulvet.",
+    "Pres op gennem den forreste fod uden at flytte fødderne.",
+    "Tag alle gentagelser, og skift så ben."
+   ],
+   "t": []
+  },
+  "m:bulgarian-split-squat-bodyweight": {
+   "n": "Bulgarsk split squat med kropsvægt",
+   "s": [
+    "Stå ca. et langt skridt foran en bænk med ryggen til den.",
+    "Læg vristen af den ene fod på bænken bag dig.",
+    "Sænk dig lige ned, til det forreste lår er cirka parallelt med gulvet.",
+    "Pres op gennem den forreste hæl.",
+    "Tag alle gentagelser, og skift så ben."
+   ],
+   "t": [
+    "Hold fast i noget for balancens skyld de første gange."
+   ]
+  },
+  "m:step-up-lateral-dumbbells": {
+   "n": "Sidelæns step-up med håndvægte",
+   "s": [
+    "Stå med siden til en lav kasse eller et step med en håndvægt i hver hånd.",
+    "Sæt den fod, der er nærmest kassen, oven på den.",
+    "Pres gennem den fod for at rejse dig op på kassen, og før den anden fod op ved siden af.",
+    "Sænk langsomt den yderste fod ned på gulvet igen.",
+    "Tag alle gentagelser, og skift så side."
+   ],
+   "t": []
+  },
+  "m:pistol-squat-bodyweight": {
+   "n": "Pistol squat med kropsvægt",
+   "s": [
+    "Stå på ét ben med det andet ben holdt strakt frem foran dig.",
+    "Ræk armene frem for balancens skyld.",
+    "Bøj standbenets knæ, og sæt dig så dybt ned du kan, kontrolleret.",
+    "Pres op gennem hele foden til stående.",
+    "Tag alle gentagelser, og skift så ben."
+   ],
+   "t": [
+    "Start med at squatte ned til en bænk på ét ben, eller hold fast i en stolpe."
+   ]
+  },
+  "m:sissy-squat-bodyweight": {
+   "n": "Sissy squat med kropsvægt",
+   "s": [
+    "Stå med fødderne i hoftebredde, og hold fast i en stolpe eller et stativ med én hånd.",
+    "Gå op på forfødderne.",
+    "Bøj knæene frem, og læn dig tilbage, så der er en lige linje fra knæ til skuldre.",
+    "Sænk dig så langt, som knæene har det godt med.",
+    "Pres gennem forfødderne for at komme op igen."
+   ],
+   "t": [
+    "Gå kun så dybt, som dine knæ tillader."
+   ]
+  },
+  "m:jump-squat-dumbbells": {
+   "n": "Squat-hop med håndvægte",
+   "s": [
+    "Hold en let håndvægt i hver hånd ved siden af kroppen, fødderne i skulderbredde.",
+    "Squat hurtigt ned, til lårene er cirka parallelle.",
+    "Hop lige op så højt du kan.",
+    "Land blødt på forfødderne, og gå direkte ned i næste squat.",
+    "Hold vægten let (ca. 10-20 % af din squatvægt)."
+   ],
+   "t": []
+  },
+  "m:lying-leg-curl-one-leg": {
+   "n": "Liggende leg curl på ét ben",
+   "s": [
+    "Læg dig på maven i leg curl-maskinen med puden lige over hælene og knæene lige ud over bænkens kant.",
+    "Hold i håndtagene, og tag det ene ben væk fra puden.",
+    "Curl den arbejdende hæl så langt op mod ballerne som muligt.",
+    "Sænk langsomt, til benet er næsten strakt.",
+    "Tag alle gentagelser, og skift så ben."
+   ],
+   "t": []
+  },
+  "m:seated-leg-curl-one-leg": {
+   "n": "Siddende leg curl på ét ben",
+   "s": [
+    "Sæt dig i den siddende leg curl-maskine, og lås lårpuden ned over lårene.",
+    "Læg det ene ben på den nederste pude lige over hælen, og hold det andet ben frit.",
+    "Træk hælen ned og bagud så langt som muligt.",
+    "Lad puden komme langsomt op igen, til knæet er næsten strakt.",
+    "Tag alle gentagelser, og skift så ben."
+   ],
+   "t": []
+  },
+  "m:lying-leg-curl-dumbbell": {
+   "n": "Liggende leg curl med håndvægt",
+   "s": [
+    "Læg dig på maven på en flad bænk med knæene lige ud over enden.",
+    "Lad en makker sætte en let håndvægt mellem dine fødder, eller saml den forsigtigt op med fødderne.",
+    "Klem om håndvægten, og curl hælene op mod ballerne.",
+    "Sænk langsomt, til benene er næsten strakte.",
+    "Gentag, og hold hofterne på bænken."
+   ],
+   "t": [
+    "Brug en let vægt: Håndvægten må ikke glide."
+   ]
+  },
+  "m:standing-leg-curl-cable": {
+   "n": "Stående leg curl i kabel",
+   "s": [
+    "Sæt en ankelstrop på det ene ben, og klik den fast i et lavt kabeltræk.",
+    "Stå med front mod maskinen, og hold fast i den for balancens skyld.",
+    "Hold lårene side om side, og curl hælen op mod ballerne.",
+    "Sænk langsomt, til benet er strakt.",
+    "Tag alle gentagelser, og skift så ben."
+   ],
+   "t": []
+  },
+  "m:single-leg-romanian-deadlift-dumbbell": {
+   "n": "Rumænsk dødløft på ét ben med håndvægt",
+   "s": [
+    "Stå på ét ben med let bøjet knæ og en håndvægt i den modsatte hånd.",
+    "Bøj forover i hoften, og lad det frie ben gå lige bagud.",
+    "Sænk håndvægten mod gulvet, til du mærker et stræk bag på standbenet; hold ryggen lige og hofterne i samme højde.",
+    "Spænd ballen på standbenet for at komme op igen.",
+    "Tag alle gentagelser, og skift så ben."
+   ],
+   "t": [
+    "Hold fast i en bænk med den frie hånd, hvis balancen er svær."
+   ]
+  },
+  "m:kettlebell-swing-two-hands": {
+   "n": "Kettlebell swing med to hænder",
+   "s": [
+    "Stå med fødderne lidt bredere end skuldrene og en kettlebell på gulvet ca. 30 cm foran dig.",
+    "Bøj i hoften, tag fat i håndtaget med begge hænder, og sving den bagud mellem benene.",
+    "Skub hofterne hurtigt frem, og spænd ballerne, så kettlebellen svæver op i brysthøjde med strakte arme.",
+    "Lad den falde tilbage mellem benene, mens du igen bøjer i hoften.",
+    "Hold ryggen lige hele tiden; sæt kettlebellen på gulvet, når du er færdig."
+   ],
+   "t": [
+    "Kraften kommer fra hofterne, ikke armene."
+   ]
+  },
+  "m:hip-thrust-machine": {
+   "n": "Hip thrust i maskine",
+   "s": [
+    "Sæt dig i hip thrust-maskinen med den øvre ryg mod puden og bæltet eller puden over hofterne.",
+    "Sæt fødderne fladt ca. i hoftebredde med bøjede knæ.",
+    "Pres gennem hælene, og løft hofterne, til kroppen er lige fra skuldre til knæ.",
+    "Spænd ballerne i toppen i et sekund.",
+    "Sænk langsomt hofterne, og gentag."
+   ],
+   "t": []
+  },
+  "m:hip-thrust-smith-machine": {
+   "n": "Hip thrust i Smith-maskine",
+   "s": [
+    "Stil en bænk på tværs i Smith-maskinen, og sæt stangen lavt.",
+    "Sæt dig på gulvet med den øvre ryg mod bænken og den polstrede stang over hofterne.",
+    "Sæt fødderne fladt i hoftebredde, og drej stangen af krogene.",
+    "Pres hofterne op, til kroppen er lige fra skuldre til knæ, og spænd ballerne.",
+    "Sænk langsomt, gentag, og drej stangen tilbage på krogene, når du er færdig."
+   ],
+   "t": [
+    "Brug en stangpude eller en foldet måtte over hofterne."
+   ]
+  },
+  "m:hip-thrust-dumbbell": {
+   "n": "Hip thrust med håndvægt",
+   "s": [
+    "Sæt dig på gulvet med den øvre ryg mod en bænk.",
+    "Hold én håndvægt på tværs over hofterne med begge hænder.",
+    "Sæt fødderne fladt i hoftebredde med bøjede knæ.",
+    "Pres hofterne op, til kroppen er lige fra skuldre til knæ, og spænd ballerne.",
+    "Sænk langsomt, og gentag."
+   ],
+   "t": []
+  },
+  "m:hip-thrust-one-leg": {
+   "n": "Hip thrust på ét ben",
+   "s": [
+    "Sæt dig på gulvet med den øvre ryg mod en bænk.",
+    "Sæt den ene fod fladt i gulvet, og løft det andet knæ op.",
+    "Pres gennem hælen på foden i gulvet, og løft hofterne, til kroppen er lige.",
+    "Spænd ballen i toppen, og sænk så langsomt.",
+    "Tag alle gentagelser, og skift så ben."
+   ],
+   "t": []
+  },
+  "m:glute-kickback-machine": {
+   "n": "Glute kickback i maskine",
+   "s": [
+    "Gør dig klar i glute kickback-maskinen: brystet eller hofterne mod puden og hænderne på håndtagene.",
+    "Sæt den ene fod på fodpladen (eller puden bag knæet/hælen).",
+    "Pres benet bagud og op fra hoften, til det er på linje med kroppen.",
+    "Spænd ballen i toppen, og lad så benet komme langsomt tilbage.",
+    "Tag alle gentagelser, og skift så ben."
+   ],
+   "t": [
+    "Svaj ikke i lænden for at få benet højere op."
+   ]
+  },
+  "m:reverse-hyperextension-bench": {
+   "n": "Omvendt rygekstension på bænk",
+   "s": [
+    "Læg dig på maven på en flad bænk med hofterne ved enden og benene hængende ned.",
+    "Hold godt fast i bænken med begge hænder.",
+    "Hold benene nogenlunde strakte, og løft dem, til de er på linje med kroppen.",
+    "Spænd ballerne i toppen i et sekund.",
+    "Sænk langsomt benene, og gentag."
+   ],
+   "t": []
+  },
+  "m:hip-abduction-cable": {
+   "n": "Benføring udad i kabel",
+   "s": [
+    "Sæt en ankelstrop på det yderste ben, og klik den fast i et lavt kabeltræk; stå med siden til maskinen.",
+    "Hold fast i maskinen med den nærmeste hånd, og stå rank.",
+    "Løft benet med stroppen ud til siden, og hold det strakt med tæerne pegende fremad.",
+    "Sænk det langsomt tilbage forbi standfoden.",
+    "Tag alle gentagelser, vend dig om, og skift ben."
+   ],
+   "t": []
+  },
+  "m:hip-abduction-band-seated": {
+   "n": "Siddende benføring udad med elastik",
+   "s": [
+    "Sæt dig på en bænk med en minielastik om benene lige over knæene.",
+    "Sæt fødderne fladt ca. i hoftebredde.",
+    "Pres knæene ud mod elastikken så langt som muligt.",
+    "Hold et sekund, og lad dem så komme langsomt tilbage.",
+    "Gentag."
+   ],
+   "t": []
+  },
+  "m:clamshell": {
+   "n": "Clamshell (muslingen)",
+   "s": [
+    "Læg dig på siden med hofter og knæ bøjet ca. 45 grader og en minielastik lige over knæene.",
+    "Hold fødderne samlet og hofterne oven på hinanden.",
+    "Løft det øverste knæ så højt som muligt uden at rulle hofterne bagud.",
+    "Sænk det langsomt.",
+    "Tag alle gentagelser, og skift så side."
+   ],
+   "t": [
+    "Kan også laves uden elastik."
+   ]
+  },
+  "m:lateral-band-walk": {
+   "n": "Sidelæns gang med elastik",
+   "s": [
+    "Sæt en minielastik om benene lige over knæene eller om anklerne.",
+    "Stå med fødderne i hoftebredde, bøj let i knæene, og hold brystet oppe.",
+    "Træd sidelæns med den ene fod, og følg efter med den anden, mens elastikken holdes stram.",
+    "Tag 10-15 skridt den ene vej, og gå så tilbage den anden vej.",
+    "Hold tæerne pegende fremad, og lad ikke fødderne røre hinanden."
+   ],
+   "t": []
+  },
+  "m:copenhagen-plank": {
+   "n": "Copenhagen-planke",
+   "s": [
+    "Læg dig på siden ved siden af en bænk, og læg indersiden af den øverste fod eller knæ på bænken.",
+    "Støt dig på den nederste underarm med albuen under skulderen.",
+    "Løft hofterne, til kroppen er lige; det nederste ben hænger frit eller løftes op til bænken.",
+    "Hold stillingen (fx 10-30 sekunder), eller sænk og løft hofterne i gentagelser.",
+    "Skift side."
+   ],
+   "t": [
+    "Lettere: Læg knæet på bænken i stedet for foden."
+   ]
+  },
+  "m:calf-raise-bodyweight": {
+   "n": "Tåhævning med kropsvægt",
+   "s": [
+    "Stå med forfødderne på et trin og hælene ud over kanten.",
+    "Hold fast i et gelænder eller en væg for balancens skyld.",
+    "Sænk hælene så langt som muligt.",
+    "Gå så højt op på tæerne som muligt, og hold et sekund.",
+    "Sænk langsomt, og gentag."
+   ],
+   "t": []
+  },
+  "m:calf-raise-one-leg-dumbbell": {
+   "n": "Tåhævning på ét ben med håndvægt",
+   "s": [
+    "Stå på én fod på et trin med hælen ud over kanten og en håndvægt i hånden i samme side.",
+    "Hold fast i noget med den anden hånd for balancens skyld.",
+    "Sænk hælen så langt som muligt.",
+    "Gå så højt op på tæerne som muligt.",
+    "Tag alle gentagelser, og skift så ben."
+   ],
+   "t": []
+  },
+  "m:hang-power-clean": {
+   "n": "Hang power clean",
+   "s": [
+    "Stå og hold stangen med strakte arme, hænderne lige uden for lårene og overhåndsgreb.",
+    "Skub hofterne bagud, og lad stangen glide ned til lige over knæene med lige ryg.",
+    "Hop: Stræk hofter, knæ og ankler kraftigt, og træk skuldrene op, mens stangen holdes tæt på.",
+    "Træk dig ind under, og grib stangen på forsiden af skuldrene i en kvart squat med albuerne højt.",
+    "Rejs dig op, og sænk så stangen kontrolleret tilbage til lårene."
+   ],
+   "t": [
+    "Lær den først med en let stang, helst med en træner."
+   ]
+  },
+  "m:z-press-barbell": {
+   "n": "Z press med stang",
+   "s": [
+    "Sæt stangen i et squatstativ i ca. skulderhøjde, når du sidder på gulvet, og sæt sikkerhedsstængerne lidt lavere, så stangen kan hvile på dem, hvis du ikke kan gøre en gentagelse færdig.",
+    "Sæt dig på gulvet med strakte, spredte ben og oprejst ryg, og tag stangen ud af stativet på forsiden af skuldrene.",
+    "Spænd maven, og pres stangen lige op, til armene er strakte; flyt hovedet lidt tilbage, så stangen kan passere.",
+    "Sænk stangen kontrolleret tilbage til forsiden af skuldrene, og gentag.",
+    "Læg stangen tilbage på sikkerhedsstængerne eller i stativet, når sættet er færdigt."
+   ],
+   "t": [
+    "Brug tydeligt mindre vægt end ved stående pres: Du kan ikke læne dig tilbage eller bruge benene."
+   ]
+  },
+  "m:seated-dumbbell-shoulder-press-neutral-grip": {
+   "n": "Siddende skulderpres med håndvægte, neutralt greb",
+   "s": [
+    "Indstil en bænk næsten lodret (ca. 80-90 grader), og sid med ryggen mod den og fødderne fladt i gulvet.",
+    "Hold en håndvægt i hver hånd i skulderhøjde med håndfladerne mod hinanden og albuerne foran kroppen.",
+    "Pres begge håndvægte lige op, til armene er næsten strakte.",
+    "Sænk dem langsomt tilbage til skulderhøjde, og gentag."
+   ],
+   "t": [
+    "Et godt valg, hvis almindeligt pres med håndfladerne fremad generer skuldrene."
+   ]
+  },
+  "m:half-kneeling-dumbbell-press-one-arm": {
+   "n": "Etarms pres med håndvægt på ét knæ",
+   "s": [
+    "Knæl på ét knæ på en måtte med den anden fod fladt i gulvet foran dig.",
+    "Hold én håndvægt i skulderhøjde i samme side som det knæ, der er nede.",
+    "Spænd baller og mave, så kroppen forbliver oprejst.",
+    "Pres håndvægten lige op, til armen er strakt, uden at læne dig til siden.",
+    "Sænk den langsomt til skulderen; tag alle gentagelser, og skift så side."
+   ],
+   "t": []
+  },
+  "m:arnold-press-standing": {
+   "n": "Stående Arnold press",
+   "s": [
+    "Stå med fødderne i hoftebredde, og hold to håndvægte foran skuldrene med håndfladerne mod dig.",
+    "Spænd mave og baller, så du ikke læner dig tilbage.",
+    "Pres håndvægtene op, mens du drejer håndfladerne fremad, så de vender fremad, når armene er strakte.",
+    "Sænk dem ad samme vej, og drej håndfladerne tilbage mod dig i bunden."
+   ],
+   "t": []
+  },
+  "m:shoulder-press-machine-one-arm": {
+   "n": "Etarms skulderpres i maskine",
+   "s": [
+    "Indstil sædet, så håndtagene starter i ca. skulderhøjde, og sid med ryggen mod puden.",
+    "Hold ét håndtag; læg den anden hånd på låret eller sædet.",
+    "Pres håndtaget op, til armen er næsten strakt, og hold kroppen i ro uden at dreje.",
+    "Sænk det langsomt, til hånden igen er i skulderhøjde; tag alle gentagelser, og skift så arm."
+   ],
+   "t": [
+    "Start med under halvdelen af den vægt, du bruger med to arme."
+   ]
+  },
+  "m:kettlebell-press-bottoms-up": {
+   "n": "Bottoms-up pres med kettlebell",
+   "s": [
+    "Hold en let kettlebell på hovedet i håndtaget, med kuglen pegende mod loftet, i skulderhøjde.",
+    "Klem hårdt om håndtaget, og hold underarmen lodret, så kuglen holder balancen.",
+    "Pres den langsomt lige op, til armen er strakt.",
+    "Sænk den langsomt tilbage til skulderhøjde, og gentag; skift så arm."
+   ],
+   "t": [
+    "Brug en meget lettere kettlebell end ved almindeligt pres."
+   ]
+  },
+  "m:push-press-dumbbells": {
+   "n": "Push press med håndvægte",
+   "s": [
+    "Stå med fødderne i hoftebredde, og hold to håndvægte ved skuldrene med håndfladerne mod hinanden.",
+    "Bøj lidt i knæene (et kort dyk), og hold ryggen oprejst og hælene nede.",
+    "Stræk benene hurtigt, og brug skubbet til at drive håndvægtene op over hovedet, til armene er strakte.",
+    "Sænk håndvægtene kontrolleret tilbage til skuldrene, og gør dig klar før næste gentagelse."
+   ],
+   "t": []
+  },
+  "m:dumbbell-snatch-one-arm": {
+   "n": "Etarms snatch med håndvægt",
+   "s": [
+    "Stå med fødderne lidt bredere end hoftebredde og en håndvægt på gulvet mellem fødderne.",
+    "Skub hofterne bagud, bøj knæene, og tag fat i håndvægten med én hånd, med flad ryg og brystet oppe.",
+    "Rejs dig eksplosivt op ved at presse gennem fødderne og strække hofterne; lad håndvægten bevæge sig tæt på kroppen.",
+    "Træk den højt op, drej albuen ind under, og stød armen lige op for at gribe håndvægten over hovedet.",
+    "Stå rank et øjeblik, og sænk den så kontrolleret til gulvet; skift hånd hver gentagelse eller hvert sæt."
+   ],
+   "t": [
+    "Lær den først med en let håndvægt; hold ryggen flad i bunden."
+   ]
+  },
+  "m:dumbbell-clean-and-press": {
+   "n": "Clean and press med håndvægte",
+   "s": [
+    "Stå med fødderne i hoftebredde og en håndvægt i hver hånd hængende foran lårene.",
+    "Skub hofterne bagud, og bøj lidt i knæene med flad ryg og håndvægtene lige over knæene.",
+    "Rejs dig hurtigt op, træk skuldrene op, og træk håndvægtene op; drej så albuerne ind under for at gribe dem ved skuldrene.",
+    "Pres begge håndvægte lige op, til armene er strakte.",
+    "Sænk dem til skuldrene, derefter tilbage til lårene, og start næste gentagelse."
+   ],
+   "t": []
+  },
+  "m:kettlebell-clean-and-press-one-arm": {
+   "n": "Etarms clean and press med kettlebell",
+   "s": [
+    "Stå med en kettlebell på gulvet lidt foran dig og fødderne i hoftebredde.",
+    "Bøj i hoften, tag fat i håndtaget med én hånd, og sving kuglen bagud mellem benene.",
+    "Skub hofterne frem, og før kuglen tæt på kroppen op i rack-stilling ved skulderen.",
+    "Pres kettlebellen lige op, til armen er strakt.",
+    "Sænk den til rack-stillingen, og lad den så svinge ned mellem benene; tag alle gentagelser, og skift så arm."
+   ],
+   "t": []
+  },
+  "m:thruster-barbell": {
+   "n": "Thruster med stang",
+   "s": [
+    "Hold en stang på forsiden af skuldrene med et greb lige uden for skulderbredde, albuerne fremad og fødderne i skulderbredde.",
+    "Squat ned, til lårene er cirka vandrette, med brystet oppe og hælene nede.",
+    "Rejs dig hurtigt op, og brug farten til at presse stangen lige op over hovedet i én bevægelse.",
+    "Sænk stangen tilbage til skuldrene, mens du går ned i næste squat."
+   ],
+   "t": [
+    "Start med en tom stang; hold albuerne højt i squatten."
+   ]
+  },
+  "m:thruster-dumbbells": {
+   "n": "Thruster med håndvægte",
+   "s": [
+    "Stå med fødderne i skulderbredde og en håndvægt i hver hånd hvilende på skuldrene.",
+    "Squat ned, til lårene er cirka vandrette, med brystet oppe.",
+    "Rejs dig hurtigt op, og pres håndvægtene op over hovedet i samme bevægelse, til armene er strakte.",
+    "Sænk håndvægtene til skuldrene, mens du starter næste squat."
+   ],
+   "t": []
+  },
+  "m:landmine-press-two-hands": {
+   "n": "Landmine-pres med to hænder",
+   "s": [
+    "Sæt den ene ende af en stang i en landmine-holder (eller et hjørne), og læg vægt på den anden ende.",
+    "Stå med front mod stangen, løft den belastede ende, og hold den i brysthøjde med begge hænder og fingrene om stangens ende.",
+    "Læn dig lidt frem, spænd maven, og pres stangen op og frem, til armene er strakte.",
+    "Sænk den kontrolleret tilbage til brystet, og gentag."
+   ],
+   "t": []
+  },
+  "m:landmine-press-one-arm": {
+   "n": "Etarms landmine-pres",
+   "s": [
+    "Fastgør den ene ende af en stang i en landmine, og stå med front mod den belastede ende med fødderne forskudt.",
+    "Hold enden af stangen i én hånd i skulderhøjde med albuen pegende ned og frem.",
+    "Pres stangen op og frem, til armen er strakt, uden at dreje kroppen.",
+    "Sænk den kontrolleret tilbage til skulderen; gør sættet færdigt, og skift så arm."
+   ],
+   "t": []
+  },
+  "m:landmine-press-half-kneeling": {
+   "n": "Landmine-pres på ét knæ",
+   "s": [
+    "Fastgør den ene ende af en stang i en landmine, og knæl på ét knæ med front mod den belastede ende.",
+    "Hold enden af stangen i skulderhøjde i hånden i samme side som det knæ, der er nede.",
+    "Spænd baller og mave, og pres stangen op og frem, til armen er strakt.",
+    "Sænk den langsomt tilbage til skulderen; tag alle gentagelser, og skift så side."
+   ],
+   "t": []
+  },
+  "m:pike-push-up": {
+   "n": "Pike-armstrækning",
+   "s": [
+    "Start i armstrækningsstilling, gå så fødderne ind, og løft hofterne højt, så kroppen danner et omvendt V.",
+    "Sæt hænderne lidt bredere end skuldrene, og kig tilbage mod fødderne.",
+    "Bøj albuerne, og sænk toppen af hovedet mod gulvet lige foran hænderne.",
+    "Pres dig op igen, til armene er strakte, og hold hofterne højt hele tiden."
+   ],
+   "t": [
+    "Hvis det er for svært, så sæt hænderne på en bænk i stedet."
+   ]
+  },
+  "m:pike-push-up-feet-on-bench": {
+   "n": "Pike-armstrækning med fødderne på bænk",
+   "s": [
+    "Sæt fødderne på en bænk eller kasse og hænderne på gulvet, med hofterne højt over skuldrene.",
+    "Gå hænderne ind, til ryggen er tæt på lodret, og skuldrene er over hænderne.",
+    "Bøj albuerne, og sænk hovedet mod gulvet foran hænderne.",
+    "Pres dig op igen, til armene er strakte."
+   ],
+   "t": [
+    "Prøv det først, når almindelige pike-armstrækninger føles lette."
+   ]
+  },
+  "m:cable-lateral-raise-both-arms": {
+   "n": "Sideløft i kabel med begge arme",
+   "s": [
+    "Sæt begge trisser i et kabelkryds helt ned med enkelte håndtag.",
+    "Stå i midten, og tag venstre håndtag i højre hånd og højre håndtag i venstre hånd, så kablerne krydser foran dig.",
+    "Løft begge arme ud til siderne med let bøjede albuer, til de er i skulderhøjde.",
+    "Sænk dem langsomt, til hænderne igen er foran hofterne, og gentag."
+   ],
+   "t": []
+  },
+  "m:cable-lateral-raise-behind-the-back": {
+   "n": "Sideløft i kabel bag ryggen",
+   "s": [
+    "Sæt en trisse helt ned med et enkelt håndtag, og stå med siden til maskinen.",
+    "Tag håndtaget med den hånd, der er længst fra maskinen, så kablet løber bag ryggen.",
+    "Løft armen næsten strakt ud til siden, til den er i skulderhøjde.",
+    "Sænk den langsomt ned ved siden af hoften igen; tag alle gentagelser, og skift så arm."
+   ],
+   "t": [
+    "Hold kroppen oprejst: Læn eller sving ikke."
+   ]
+  },
+  "m:lateral-raise-machine": {
+   "n": "Sideløft i maskine",
+   "s": [
+    "Indstil sædet, så skuldrene er ud for maskinens drejepunkter, og sid med brystet mod puden, hvis der er en.",
+    "Læg armene mod puderne, eller hold i håndtagene, med let bøjede albuer.",
+    "Løft armene ud til siderne, til de når skulderhøjde.",
+    "Sænk dem langsomt til start, og gentag."
+   ],
+   "t": []
+  },
+  "m:lateral-raise-chest-supported": {
+   "n": "Sideløft med brystet på skråbænk",
+   "s": [
+    "Indstil en bænk til ca. 45 grader, og læg dig på maven med brystet mod puden og en håndvægt hængende ned i hver hånd.",
+    "Løft håndvægtene ud til siderne med let bøjede albuer, albuerne lidt foran kroppen.",
+    "Stop, når armene er cirka i skulderhøjde.",
+    "Sænk dem langsomt, og gentag."
+   ],
+   "t": [
+    "Hvis albuerne går langt bag kroppen, bliver det til bagskulder-flyes."
+   ]
+  },
+  "m:front-raise-cable-rope": {
+   "n": "Frontløft med reb i kabel",
+   "s": [
+    "Sæt et reb på et lavt kabeltræk, og stå med ryggen til maskinen og rebet mellem benene.",
+    "Hold en ende af rebet i hver hånd foran lårene med næsten strakte arme.",
+    "Løft hænderne lige frem, til de er i skulderhøjde.",
+    "Sænk dem langsomt tilbage til lårene, og gentag."
+   ],
+   "t": []
+  },
+  "m:front-raise-cable-straight-bar": {
+   "n": "Frontløft med lige stang i kabel",
+   "s": [
+    "Sæt en lige stang på et lavt kabeltræk, og stå med ryggen til maskinen, stangen mellem benene og overhåndsgreb.",
+    "Hold stangen foran lårene med næsten strakte arme.",
+    "Løft stangen lige frem, til den er i skulderhøjde.",
+    "Sænk den langsomt tilbage til lårene, og gentag."
+   ],
+   "t": []
+  },
+  "m:front-raise-ez-bar": {
+   "n": "Frontløft med EZ-stang",
+   "s": [
+    "Stå med fødderne i hoftebredde, og hold en EZ-stang i de skrå greb foran lårene.",
+    "Hold armene næsten strakte og kroppen i ro.",
+    "Løft stangen lige frem, til den er i skulderhøjde.",
+    "Sænk den langsomt, og gentag."
+   ],
+   "t": [
+    "Det skrå greb er mere skånsomt for håndleddene end en lige stang."
+   ]
+  },
+  "m:front-raise-dumbbells-neutral-grip": {
+   "n": "Frontløft med håndvægte, neutralt greb",
+   "s": [
+    "Stå med fødderne i hoftebredde og en håndvægt i hver hånd med håndfladerne mod hinanden.",
+    "Hold albuerne let bøjede og ryggen lige.",
+    "Løft begge håndvægte lige frem til skulderhøjde, og hold håndfladerne mod hinanden.",
+    "Sænk dem langsomt, og gentag."
+   ],
+   "t": []
+  },
+  "m:front-raise-bands": {
+   "n": "Frontløft med elastik",
+   "s": [
+    "Stå på midten af en træningselastik med fødderne i hoftebredde, og hold en ende i hver hånd foran lårene.",
+    "Hold armene næsten strakte og ryggen lige.",
+    "Løft hænderne lige frem til skulderhøjde.",
+    "Sænk dem langsomt, og gentag."
+   ],
+   "t": [
+    "Stå på elastikken med fødderne længere fra hinanden for mere modstand."
+   ]
+  },
+  "m:incline-y-raise-dumbbells": {
+   "n": "Y-løft på skråbænk med håndvægte",
+   "s": [
+    "Indstil en bænk til 30-45 grader, og læg dig på maven med brystet mod puden og en let håndvægt hængende ned i hver hånd, tommelfingrene opad.",
+    "Hold armene næsten strakte.",
+    "Løft håndvægtene op og ud i en Y-form, til armene er på linje med kroppen.",
+    "Sænk dem langsomt, og gentag."
+   ],
+   "t": [
+    "Brug meget lette håndvægte (tit 1-4 kg)."
+   ]
+  },
+  "m:cable-y-raise": {
+   "n": "Y-løft i kabel",
+   "s": [
+    "Sæt begge trisser i et kabelkryds helt ned med enkelte håndtag (eller uden håndtag, så du holder om kuglerne på kablerne).",
+    "Stå i midten, og tag hvert kabel med den modsatte hånd, så de krydser foran dig.",
+    "Løft armene op og ud med let bøjede albuer, til kroppen danner et Y.",
+    "Sænk dem langsomt tilbage foran hofterne, og gentag."
+   ],
+   "t": [
+    "Stå rank; læn dig ikke tilbage."
+   ]
+  },
+  "m:reverse-fly-dumbbells-bent-over": {
+   "n": "Foroverbøjede omvendte flyes med håndvægte",
+   "s": [
+    "Stå med fødderne i hoftebredde og en let håndvægt i hver hånd.",
+    "Bøj lidt i knæene, og bøj forover i hoften, til overkroppen er næsten vandret, med flad ryg.",
+    "Lad håndvægtene hænge under brystet med håndfladerne mod hinanden og let bøjede albuer.",
+    "Løft håndvægtene ud til siderne, til armene er cirka på linje med kroppen.",
+    "Sænk dem langsomt, og gentag."
+   ],
+   "t": [
+    "Sving ikke kroppen op for at løfte vægten."
+   ]
+  },
+  "m:reverse-pec-deck-one-arm": {
+   "n": "Etarms omvendt butterfly i maskine",
+   "s": [
+    "Sæt butterfly-maskinens håndtag helt tilbage og sædet, så håndtagene er i skulderhøjde.",
+    "Sæt dig med front mod puden og brystet mod den, og hold ét håndtag med næsten strakt arm.",
+    "Før armen ud og tilbage i en bred bue, til den er på linje med kroppen.",
+    "Før langsomt tilbage til forsiden; tag alle gentagelser, og skift så arm."
+   ],
+   "t": []
+  },
+  "m:cable-rear-delt-fly-one-arm-standing": {
+   "n": "Stående etarms bagskulder-flyes i kabel",
+   "s": [
+    "Sæt en trisse i skulderhøjde med et enkelt håndtag (eller bare kuglen på kablet), og stå med siden til den.",
+    "Ræk på tværs af kroppen, og tag kablet med den hånd, der er længst fra maskinen, med næsten strakt arm.",
+    "Træk armen ud og tilbage på tværs af kroppen, til den er på linje med skuldrene.",
+    "Før langsomt tilbage; tag alle gentagelser, og skift så arm."
+   ],
+   "t": []
+  },
+  "m:face-pull-band": {
+   "n": "Face pull med elastik",
+   "s": [
+    "Fastgør en træningselastik til noget solidt i ca. ansigtshøjde.",
+    "Hold en ende i hver hånd med håndfladerne nedad, og træd tilbage, til elastikken er stram, med strakte arme foran dig.",
+    "Træk hænderne mod ansigtet med albuerne højt og ud til siderne, mens du spreder hænderne.",
+    "Klem skulderbladene sammen et øjeblik, og før så langsomt tilbage."
+   ],
+   "t": []
+  },
+  "m:upright-row-ez-bar": {
+   "n": "Opret roning med EZ-stang",
+   "s": [
+    "Stå og hold en EZ-stang i de skrå greb foran lårene med hænderne ca. i skulderbredde.",
+    "Træk stangen lige op tæt på kroppen, og før an med albuerne.",
+    "Stop, når albuerne er cirka i skulderhøjde (stangen ved den nederste del af brystet).",
+    "Sænk stangen langsomt, og gentag."
+   ],
+   "t": [
+    "Træk ikke højere end skulderhøjde, hvis det klemmer."
+   ]
+  },
+  "m:upright-row-cable-rope": {
+   "n": "Opret roning med reb i kabel",
+   "s": [
+    "Sæt et reb på et lavt kabeltræk, og stå tæt på maskinen med front mod den.",
+    "Hold rebets ender med håndfladerne nedad og strakte arme foran lårene.",
+    "Træk rebet lige op langs kroppen med albuerne forrest og ud til siderne, til albuerne er i skulderhøjde.",
+    "Sænk langsomt, og gentag."
+   ],
+   "t": []
+  },
+  "m:external-rotation-cable-at-90-degrees": {
+   "n": "Udadrotation i kabel med armen i 90 grader",
+   "s": [
+    "Sæt en trisse i ca. skulderhøjde, og stå med front mod den med håndtaget i én hånd.",
+    "Løft overarmen ud til siden i skulderhøjde med albuen bøjet 90 grader og underarmen pegende fremad.",
+    "Hold albuen i ro, og drej underarmen op, til den peger mod loftet.",
+    "Før langsomt tilbage til start; tag alle gentagelser, og skift så arm."
+   ],
+   "t": [
+    "Brug en let vægt; det er en øvelse for små muskler."
+   ]
+  },
+  "m:internal-rotation-cable-standing": {
+   "n": "Stående indadrotation i kabel",
+   "s": [
+    "Sæt en trisse i albuehøjde, og stå med siden til maskinen.",
+    "Hold håndtaget i den hånd, der er nærmest maskinen, med overarmen ind mod siden og albuen bøjet 90 grader.",
+    "Hold albuen ind mod siden, og drej underarmen ind over maven.",
+    "Før langsomt tilbage; tag alle gentagelser, og skift så arm."
+   ],
+   "t": []
+  },
+  "m:plate-halo": {
+   "n": "Halo med vægtskive",
+   "s": [
+    "Stå rank med fødderne i hoftebredde, og hold en let vægtskive i siderne i brysthøjde.",
+    "Spænd mave og baller, så kroppen holdes i ro.",
+    "Før skiven i en cirkel tæt rundt om hovedet: forbi det ene øre, bag hovedet, forbi det andet øre og tilbage foran.",
+    "Tag alle gentagelser den ene vej, og så lige så mange den anden vej."
+   ],
+   "t": [
+    "Start med en skive på 5 kg."
+   ]
+  },
+  "m:turkish-get-up-dumbbell": {
+   "n": "Turkish get-up med håndvægt",
+   "s": [
+    "Læg dig på ryggen med en håndvægt holdt lige op over skulderen i én hånd; bøj knæet i samme side med foden fladt i gulvet.",
+    "Rul op på den modsatte albue og derefter op på den hånd, mens armen med håndvægten holdes strakt og blikket på vægten.",
+    "Løft hofterne, før det strakte ben tilbage ind under dig til knælende, og rejs dig så op som i et udfald.",
+    "Gør hvert trin langsomt baglæns for at lægge dig ned igen; tag alle gentagelser, og skift så side."
+   ],
+   "t": [
+    "Lær trinnene først uden vægt (eller med en sko balanceret på knytnæven)."
+   ]
+  }
+ },
+ "families": {
+  "triceps-pushdown": "Triceps pushdown",
+  "overhead-triceps-extension": "Triceps extension over hovedet",
+  "skull-crusher": "Skullcrusher (liggende triceps extension)",
+  "incline-skull-crusher": "Triceps extension på skråbænk",
+  "decline-skull-crusher": "Triceps extension på negativ bænk",
+  "triceps-kickback": "Triceps kickback",
+  "triceps-dip": "Dips for triceps",
+  "bench-dip": "Dips på bænk",
+  "close-grip-bench-press": "Smalt pres for triceps",
+  "triceps-extension-machine": "Triceps extension i maskine",
+  "bodyweight-triceps-extension": "Triceps extension med kropsvægt",
+  "barbell-curl": "Curl med stang",
+  "dumbbell-curl": "Curl med håndvægte",
+  "cable-curl": "Curl i kabel",
+  "preacher-curl": "Preacher curl",
+  "incline-dumbbell-curl": "Curl på skråbænk med håndvægte",
+  "spider-curl": "Spider curl (liggende curl)",
+  "concentration-curl": "Koncentrationscurl",
+  "hammer-curl": "Hammercurl",
+  "reverse-curl": "Omvendt curl",
+  "zottman-curl": "Zottman curl",
+  "drag-curl": "Drag curl",
+  "wrist-curl": "Håndledscurl",
+  "reverse-wrist-curl": "Omvendt håndledscurl",
+  "wrist-roller": "Håndledsrulle",
+  "grip-hold": "Grebsøvelse (hold)",
+  "farmers-walk": "Farmer's walk",
+  "pull-up": "Pull-up og chin-up",
+  "muscle-up": "Muscle-up",
+  "lat-pulldown": "Lat pulldown",
+  "straight-arm-pulldown": "Straight-arm pulldown",
+  "high-row": "Høj roning",
+  "seated-cable-row": "Siddende kabelroning",
+  "machine-row": "Roning i maskine",
+  "barbell-row": "Foroverbøjet roning",
+  "one-arm-row": "Etarms roning",
+  "chest-supported-row": "Roning med brystet på bænk",
+  "t-bar-row": "T-bar-roning",
+  "inverted-row": "Omvendt roning",
+  "renegade-row": "Renegade row",
+  "rear-delt-row": "Roning for bagskuldre",
+  "deadlift": "Dødløft",
+  "good-morning": "Good morning",
+  "back-extension": "Rygekstension",
+  "shrug": "Shrugs",
+  "neck-flexion": "Nakkebøjning frem",
+  "neck-extension": "Nakkestræk bagud",
+  "neck-side-flexion": "Nakkebøjning til siden",
+  "atlas-stone": "Løft af atlas stone",
+  "bench-press": "Bænkpres",
+  "incline-bench-press": "Skråt bænkpres",
+  "decline-bench-press": "Bænkpres på negativ bænk",
+  "chest-press": "Siddende og stående brystpres",
+  "chest-fly": "Flyes for bryst",
+  "cable-crossover": "Kabelkryds",
+  "push-up": "Armstrækning",
+  "incline-push-up": "Armstrækning på forhøjning",
+  "decline-push-up": "Armstrækning med fødderne oppe",
+  "plyometric-push-up": "Plyometrisk armstrækning",
+  "chest-dip": "Dips for bryst",
+  "pullover": "Pullover",
+  "floor-press": "Gulvpres",
+  "squeeze-press": "Squeeze press",
+  "medicine-ball-chest-pass": "Brystkast med medicinbold",
+  "crunch": "Crunch",
+  "decline-crunch": "Crunch på negativ bænk",
+  "sit-up": "Sit-up",
+  "twisting-crunch": "Crunch med rotation",
+  "side-crunch": "Sidecrunch",
+  "reverse-crunch": "Omvendt crunch",
+  "lying-leg-raise": "Liggende benløft",
+  "leg-pull-in": "Knætræk",
+  "hanging-leg-raise": "Hængende benløft",
+  "cable-crunch": "Kabelcrunch",
+  "ab-rollout": "Rollout for mave",
+  "plank": "Planke",
+  "side-plank": "Sideplanke",
+  "plank-knee-tuck": "Planke med knætræk",
+  "dead-bug": "Dead bug",
+  "russian-twist": "Russian twist",
+  "woodchop": "Wood chop og rotation af overkroppen",
+  "pallof-press": "Pallof press",
+  "side-bend": "Sidebøjning",
+  "windmill": "Windmill",
+  "medicine-ball-slam": "Slam med medicinbold",
+  "supine-medicine-ball-throw": "Liggende kast med medicinbold",
+  "kettlebell-figure-8": "Ottetal med kettlebell",
+  "v-up": "V-up",
+  "squat": "Squat",
+  "box-squat": "Box squat",
+  "front-squat": "Frontsquat",
+  "goblet-squat": "Goblet squat og sumo squat",
+  "overhead-squat": "Overhead squat",
+  "hack-squat": "Hacksquat og squat i maskine",
+  "belt-squat": "Belt squat",
+  "leg-press": "Benpres",
+  "lunge": "Udfald",
+  "walking-lunge": "Gående udfald",
+  "reverse-lunge": "Bagudfald",
+  "lateral-lunge": "Sideudfald",
+  "split-squat": "Split squat og bulgarsk split squat",
+  "step-up": "Step-up",
+  "single-leg-squat": "Etbens squat (pistol)",
+  "sissy-squat": "Sissy squat",
+  "jump-squat": "Squat-hop",
+  "leg-extension": "Benstræk",
+  "leg-curl": "Leg curl",
+  "nordic-curl": "Nordic curl og glute-ham raise",
+  "romanian-deadlift": "Rumænsk dødløft og stiv-bens-dødløft",
+  "sumo-deadlift": "Sumo-dødløft med elastikker eller kæder",
+  "pull-through": "Pull-through",
+  "kettlebell-swing": "Kettlebell swing",
+  "hip-thrust": "Hip thrust",
+  "glute-bridge": "Glute bridge",
+  "glute-kickback": "Glute kickback",
+  "reverse-hyperextension": "Omvendt rygekstension",
+  "hip-abduction": "Benføring udad (abduktion)",
+  "band-walk": "Gang med elastik",
+  "hip-adduction": "Benføring indad (adduktion)",
+  "standing-calf-raise": "Stående tåhævning",
+  "seated-calf-raise": "Siddende tåhævning",
+  "clean": "Clean (olympisk)",
+  "kettlebell-clean": "Clean med kettlebell",
+  "snatch": "Snatch (olympisk)",
+  "olympic-pull": "Clean- og snatch-træk",
+  "snatch-balance": "Snatch balance",
+  "jerk": "Jerk (olympisk)",
+  "box-jump": "Box jump",
+  "depth-jump": "Depth jump",
+  "hops": "Hop over kegler og hække",
+  "split-jump": "Udfaldshop",
+  "bound": "Spring",
+  "broad-jump": "Stående længdespring",
+  "sled": "Slædeskub og slædetræk",
+  "treadmill": "Løbebånd",
+  "exercise-bike": "Cykling",
+  "stair-climber": "Trappemaskine",
+  "overhead-press": "Skulderpres (stang)",
+  "dumbbell-shoulder-press": "Skulderpres med håndvægte",
+  "arnold-press": "Arnold press",
+  "machine-shoulder-press": "Skulderpres i maskine og kabel",
+  "kettlebell-press": "Pres med kettlebell",
+  "push-press": "Push press",
+  "kettlebell-jerk": "Jerk med kettlebell",
+  "kettlebell-snatch": "Snatch (kettlebell / håndvægt)",
+  "clean-and-press": "Clean and press",
+  "thruster": "Thruster",
+  "landmine-press": "Landmine-pres",
+  "handstand-push-up": "Håndstands- og pike-armstrækning",
+  "lateral-raise": "Sideløft",
+  "front-raise": "Frontløft",
+  "y-raise": "Y-løft (scaption)",
+  "rear-delt-fly": "Bagskulder-flyes (omvendte flyes)",
+  "face-pull": "Face pull",
+  "upright-row": "Opret roning",
+  "external-rotation": "Udadrotation (rotatormanchet)",
+  "internal-rotation": "Indadrotation (rotatormanchet)",
+  "incline-shoulder-raise": "Skulderløft på skråbænk (skulderbladspres)",
+  "kettlebell-halo": "Halo",
+  "turkish-get-up": "Turkish get-up"
+ },
+ "versions": {
+  "45-degree back extension bench": "45-graders rygbænk",
+  "45-degree machine": "45-graders maskine",
+  "45-degree machine, narrow stance": "45-graders maskine, smal fodstilling",
+  "Ab crunch machine": "Mavemaskine",
+  "Ab straps": "Mavestropper",
+  "Ab wheel, kneeling": "Mavehjul, på knæ",
+  "Ab wheel, standing": "Mavehjul, stående",
+  "Across the bench": "På tværs af bænken",
+  "Across the body": "På tværs af kroppen",
+  "Against a wall": "Mod en væg",
+  "Alternating": "Skiftevis",
+  "Arm curl machine": "Curlmaskine",
+  "Arms and legs": "Arme og ben",
+  "Arms out to the sides": "Armene ud til siderne",
+  "Arms out, seated": "Armene ud, siddende",
+  "Arms out, standing": "Armene ud, stående",
+  "Arms overhead": "Armene over hovedet",
+  "Assisted (machine)": "Med hjælp (maskine)",
+  "Assisted machine": "Hjælpemaskine",
+  "Assisted machine, underhand": "Hjælpemaskine, underhåndsgreb",
+  "Axle (thick bar)": "Axle (tyk stang)",
+  "Back foot in straps (TRX)": "Bageste fod i slynger (TRX)",
+  "Band": "Elastik",
+  "Band across the hips": "Elastik over hofterne",
+  "Band assisted": "Med elastikhjælp",
+  "Band pull-apart": "Band pull-apart",
+  "Band, alternating": "Elastik, skiftevis",
+  "Band, both arms": "Elastik, begge arme",
+  "Band, kneeling": "Elastik, knælende",
+  "Band, seated": "Elastik, siddende",
+  "Band, standing": "Elastik, stående",
+  "Bands": "Elastikker",
+  "Bands, decline bench": "Elastikker, negativ bænk",
+  "Bar": "Stang",
+  "Bar hanging in chains": "Stang hængende i kæder",
+  "Bar in a rack": "Stang i stativ",
+  "Bar, underhand": "Stang, underhåndsgreb",
+  "Barbell": "Stang",
+  "Barbell (back squat)": "Stang (back squat)",
+  "Barbell (conventional)": "Stang (klassisk)",
+  "Barbell + chains": "Stang + kæder",
+  "Barbell / EZ bar, seated": "Stang / EZ-stang, siddende",
+  "Barbell / EZ bar, standing": "Stang / EZ-stang, stående",
+  "Barbell behind the back": "Stang bag ryggen",
+  "Barbell behind the legs": "Stang bag benene",
+  "Barbell hold": "Hold med stang",
+  "Barbell on the knees": "Stang på knæene",
+  "Barbell on your back": "Stang på ryggen",
+  "Barbell press, decline bench": "Pres med stang, negativ bænk",
+  "Barbell with bands": "Stang med elastikker",
+  "Barbell with chains": "Stang med kæder",
+  "Barbell, arms crossed": "Stang, armene over kors",
+  "Barbell, arms straight out (drill)": "Stang, strakte arme (teknikøvelse)",
+  "Barbell, back foot on a bench (Bulgarian)": "Stang, bageste fod på bænk (bulgarsk)",
+  "Barbell, behind the back": "Stang, bag ryggen",
+  "Barbell, behind the head": "Stang, bag hovedet",
+  "Barbell, behind the neck": "Stang, bag nakken",
+  "Barbell, bent arms": "Stang, bøjede arme",
+  "Barbell, both hands": "Stang, begge hænder",
+  "Barbell, clean and jerk (Olympic)": "Stang, clean and jerk (olympisk)",
+  "Barbell, clean grip": "Stang, clean-greb",
+  "Barbell, close grip": "Stang, smalt greb",
+  "Barbell, decline": "Stang, negativ bænk",
+  "Barbell, flat bench": "Stang, flad bænk",
+  "Barbell, from a step (deficit)": "Stang, fra forhøjning (deficit)",
+  "Barbell, from blocks": "Stang, fra klodser",
+  "Barbell, from the floor each rep": "Stang, fra gulvet hver gang",
+  "Barbell, from the hang": "Stang, fra hang",
+  "Barbell, front raise + pullover": "Stang, frontløft + pullover",
+  "Barbell, hang below the knees": "Stang, hang under knæene",
+  "Barbell, hang power clean": "Stang, hang power clean",
+  "Barbell, high bar, upright": "Stang, high bar, oprejst",
+  "Barbell, high flat bench": "Stang, høj flad bænk",
+  "Barbell, incline bench": "Stang, skråbænk",
+  "Barbell, kneeling": "Stang, knælende",
+  "Barbell, knees on a bench": "Stang, knæene på bænk",
+  "Barbell, low bar": "Stang, low bar",
+  "Barbell, lying face down on incline bench": "Stang, på maven på skråbænk",
+  "Barbell, muscle snatch (no dip)": "Stang, muscle snatch (uden dyk)",
+  "Barbell, narrow stance": "Stang, smal fodstilling",
+  "Barbell, no weight on a rope": "Stang, uden lod og snor",
+  "Barbell, one arm": "Stang, én arm",
+  "Barbell, other foot over the knee": "Stang, anden fod over knæet",
+  "Barbell, over a bench": "Stang, over en bænk",
+  "Barbell, overhand": "Stang, overhåndsgreb",
+  "Barbell, power clean": "Stang, power clean",
+  "Barbell, power clean from blocks": "Stang, power clean fra klodser",
+  "Barbell, power snatch": "Stang, power snatch",
+  "Barbell, power snatch from blocks": "Stang, power snatch fra klodser",
+  "Barbell, preacher bench": "Stang, preacher-bænk",
+  "Barbell, reverse bands": "Stang, omvendte elastikker",
+  "Barbell, reverse grip": "Stang, omvendt greb",
+  "Barbell, rocking to the heels": "Stang, vip ned på hælene",
+  "Barbell, seated": "Stang, siddende",
+  "Barbell, side step over a plate": "Stang, sidetrin over skive",
+  "Barbell, sit on the box": "Stang, sæt dig på kassen",
+  "Barbell, split landing": "Stang, landing i split",
+  "Barbell, squat clean from the floor": "Stang, squat clean fra gulvet",
+  "Barbell, squat snatch": "Stang, squat snatch",
+  "Barbell, standing": "Stang, stående",
+  "Barbell, standing on a bench": "Stang, stående på bænk",
+  "Barbell, standing on a step (deficit)": "Stang, på forhøjning (deficit)",
+  "Barbell, stiffer legs": "Stang, mere strakte ben",
+  "Barbell, straight legs": "Stang, strakte ben",
+  "Barbell, to a bench": "Stang, ned til bænk",
+  "Barbell, to the chin": "Stang, til hagen",
+  "Barbell, touch a bench": "Stang, rør bænken",
+  "Barbell, underhand": "Stang, underhåndsgreb",
+  "Barbell, up over the head": "Stang, op over hovedet",
+  "Barbell, wide grip": "Stang, bredt greb",
+  "Barbell, wide stance": "Stang, bred fodstilling",
+  "Behind the body, one arm (Bayesian)": "Bag kroppen, én arm (Bayesian)",
+  "Behind the neck": "Bag nakken",
+  "Belt squat machine": "Belt squat-maskine",
+  "Bent knees (tuck-up)": "Bøjede knæ (tuck-up)",
+  "Bent over (donkey)": "Foroverbøjet (æsel)",
+  "Bicycle (legs moving)": "Cykel (benene i bevægelse)",
+  "Board press": "Board press",
+  "Bodyweight": "Kropsvægt",
+  "Bodyweight (rolling bars)": "Kropsvægt (rullende stænger)",
+  "Bodyweight, back foot on a bench": "Kropsvægt, bageste fod på bænk",
+  "Bodyweight, on a step": "Kropsvægt, på et trin",
+  "Bodyweight, one leg": "Kropsvægt, ét ben",
+  "Bodyweight, with knee raise": "Kropsvægt, med knæløft",
+  "Bosu ball": "Bosu-bold",
+  "Both arms": "Begge arme",
+  "Both arms, seated": "Begge arme, siddende",
+  "Both arms, standing": "Begge arme, stående",
+  "Both arms, standing bent over": "Begge arme, stående foroverbøjet",
+  "Bottoms up": "Bottoms-up",
+  "Bradford press, seated (front + behind)": "Bradford-pres, siddende (for + bag)",
+  "Bradford press, standing": "Bradford-pres, stående",
+  "Cable": "Kabel",
+  "Cable (ankle strap)": "Kabel (ankelstrop)",
+  "Cable (rope)": "Kabel (reb)",
+  "Cable bar, kneeling at a bench": "Kabelstang, knælende ved bænk",
+  "Cable machine, seated": "Kabelmaskine, siddende",
+  "Cable rope": "Reb i kabel",
+  "Cable rope over the shoulder": "Reb i kabel over skulderen",
+  "Cable rope, high pulley": "Reb i kabel, højt træk",
+  "Cable rope, low pulley": "Reb i kabel, lavt træk",
+  "Cable rope, seated": "Reb i kabel, siddende",
+  "Cable straight bar": "Lige stang i kabel",
+  "Cable, ankle strap": "Kabel, ankelstrop",
+  "Cable, arm out to the side (90/90)": "Kabel, armen ud til siden (90/90)",
+  "Cable, both arms": "Kabel, begge arme",
+  "Cable, flat bench": "Kabel, flad bænk",
+  "Cable, forearms on a bench": "Kabel, underarme på bænk",
+  "Cable, forearms on thighs": "Kabel, underarme på lårene",
+  "Cable, half-kneeling": "Kabel, på ét knæ",
+  "Cable, high pulley": "Kabel, højt træk",
+  "Cable, high to low": "Kabel, oppefra og ned",
+  "Cable, incline bench": "Kabel, skråbænk",
+  "Cable, low pulley": "Kabel, lavt træk",
+  "Cable, low to high": "Kabel, nedefra og op",
+  "Cable, on an exercise ball": "Kabel, på træningsbold",
+  "Cable, one arm": "Kabel, én arm",
+  "Cable, one arm behind the back": "Kabel, én arm bag ryggen",
+  "Cable, one arm, bent over": "Kabel, én arm, foroverbøjet",
+  "Cable, one arm, kneeling": "Kabel, én arm, knælende",
+  "Cable, one arm, standing": "Kabel, én arm, stående",
+  "Cable, rope": "Kabel, reb",
+  "Cable, rope, kneeling": "Kabel, reb, knælende",
+  "Cable, seated": "Kabel, siddende",
+  "Cable, standing": "Kabel, stående",
+  "Cable, straight across": "Kabel, lige på tværs",
+  "Cable, straight bar": "Kabel, lige stang",
+  "Cables, seated bent over": "Kabler, siddende foroverbøjet",
+  "Cables, standing": "Kabler, stående",
+  "Cables, standing, alternating": "Kabler, stående, skiftevis",
+  "Calf press machine": "Lægpresmaskine",
+  "Cambered barbell": "Buet stang",
+  "Captain's chair": "Knæløftstativ",
+  "Chains": "Kæder",
+  "Chains on handles": "Kæder på håndtag",
+  "Clap / hands leave the floor": "Klap / hænderne slipper gulvet",
+  "Clean grip, deadlift only": "Clean-greb, kun dødløft",
+  "Clean grip, explosive": "Clean-greb, eksplosivt",
+  "Clean grip, pull": "Clean-greb, træk",
+  "Clock (jump round in a circle)": "Ur (hop rundt i en cirkel)",
+  "Close and wide hands": "Smalle og brede hænder",
+  "Close grip": "Smalt greb",
+  "Close grip (handles)": "Smalt greb (håndtag)",
+  "Close grip, straight bar": "Smalt greb, lige stang",
+  "Close hands (diamond)": "Smalle hænder (diamant)",
+  "Close hands on a dumbbell": "Hænderne samlet på håndvægt",
+  "Curtsy (step behind and across)": "Curtsy (træd bag og på tværs)",
+  "Decline bench": "Negativ bænk",
+  "Decline bench, weighted": "Negativ bænk, med vægt",
+  "Deficit (standing on a plate)": "Deficit (stå på en skive)",
+  "Diagonal": "Diagonalt",
+  "Dip belt, standing on two benches": "Dipbælte, på to bænke",
+  "Dip only (drill)": "Kun dyk (teknikøvelse)",
+  "Drag forward with a harness": "Træk frem med sele",
+  "Drag walking backwards": "Træk baglæns",
+  "Drag while bear crawling": "Træk i bjørnegang",
+  "Drop from boxes": "Fald ned fra kasser",
+  "Dumbbell": "Håndvægt",
+  "Dumbbell at the chest": "Håndvægt ved brystet",
+  "Dumbbell between the feet": "Håndvægt mellem fødderne",
+  "Dumbbell, bent arms": "Håndvægt, bøjede arme",
+  "Dumbbell, knee on bench": "Håndvægt, knæ på bænk",
+  "Dumbbell, lying on the side": "Håndvægt, liggende på siden",
+  "Dumbbell, one arm": "Håndvægt, én arm",
+  "Dumbbell, one arm on a bench": "Håndvægt, én arm på bænk",
+  "Dumbbell, seated": "Håndvægt, siddende",
+  "Dumbbell, standing": "Håndvægt, stående",
+  "Dumbbell, standing bent over": "Håndvægt, stående foroverbøjet",
+  "Dumbbell, straight arms": "Håndvægt, strakte arme",
+  "Dumbbell, to overhead": "Håndvægt, op over hovedet",
+  "Dumbbell, wide stance (sumo / plié)": "Håndvægt, bred fodstilling (sumo / plié)",
+  "Dumbbells": "Håndvægte",
+  "Dumbbells at your sides": "Håndvægte langs siden",
+  "Dumbbells, across the face": "Håndvægte, hen over ansigtet",
+  "Dumbbells, alternating": "Håndvægte, skiftevis",
+  "Dumbbells, back foot on a bench (Bulgarian)": "Håndvægte, bageste fod på bænk (bulgarsk)",
+  "Dumbbells, both arms": "Håndvægte, begge arme",
+  "Dumbbells, both feet on the floor": "Håndvægte, begge fødder i gulvet",
+  "Dumbbells, chest on incline bench": "Håndvægte, brystet på skråbænk",
+  "Dumbbells, decline": "Håndvægte, negativ bænk",
+  "Dumbbells, elbows out": "Håndvægte, albuerne ud",
+  "Dumbbells, flat": "Håndvægte, flad bænk",
+  "Dumbbells, flat bench": "Håndvægte, flad bænk",
+  "Dumbbells, head on bench": "Håndvægte, hovedet på bænk",
+  "Dumbbells, incline": "Håndvægte, skråbænk",
+  "Dumbbells, incline bench": "Håndvægte, skråbænk",
+  "Dumbbells, incline bench + rotation": "Håndvægte, skråbænk + rotation",
+  "Dumbbells, incline with twist": "Håndvægte, skråbænk med drej",
+  "Dumbbells, lying on flat bench": "Håndvægte, liggende på flad bænk",
+  "Dumbbells, over a bench": "Håndvægte, over en bænk",
+  "Dumbbells, palms facing": "Håndvægte, håndfladerne mod hinanden",
+  "Dumbbells, palms facing (hammer)": "Håndvægte, hammergreb",
+  "Dumbbells, palms facing the body (power partials)": "Håndvægte, håndfladerne mod kroppen (power partials)",
+  "Dumbbells, palms forward": "Håndvægte, håndfladerne fremad",
+  "Dumbbells, palms in": "Håndvægte, håndfladerne indad",
+  "Dumbbells, seated": "Håndvægte, siddende",
+  "Dumbbells, seated bent over": "Håndvægte, siddende foroverbøjet",
+  "Dumbbells, seated on incline bench": "Håndvægte, siddende på skråbænk",
+  "Dumbbells, standing": "Håndvægte, stående",
+  "Dumbbells, standing bent over": "Håndvægte, stående foroverbøjet",
+  "Dumbbells, touch a bench": "Håndvægte, rør bænken",
+  "Dumbbells, up over the head": "Håndvægte, op over hovedet",
+  "EZ bar": "EZ-stang",
+  "EZ bar + bands": "EZ-stang + elastikker",
+  "EZ bar, close grip": "EZ-stang, smalt greb",
+  "EZ bar, wide grip": "EZ-stang, bredt greb",
+  "Elbow to opposite knee": "Albue til modsat knæ",
+  "Empty bar, for speed": "Tom stang, for fart",
+  "Exercise ball": "Træningsbold",
+  "Exercise ball, pike": "Træningsbold, pike",
+  "Exercise ball, weighted": "Træningsbold, med vægt",
+  "Exercise ball, with weight": "Træningsbold, med vægt",
+  "Exercise bike": "Motionscykel",
+  "Facing the machine": "Front mod maskinen",
+  "Farmer's handles or dumbbells": "Farmer-håndtag eller håndvægte",
+  "Feet on a bench": "Fødderne på bænk",
+  "Feet on a second bench": "Fødderne på bænk nr. 2",
+  "Feet on an exercise ball": "Fødderne på træningsbold",
+  "Feet on the floor": "Fødderne i gulvet",
+  "Feet under a pad (bench or pulldown seat)": "Fødderne under pude (bænk eller pulldown-sæde)",
+  "Feet up, one side at a time": "Fødderne oppe, én side ad gangen",
+  "Figure 8": "Ottetal",
+  "Finger curls (barbell)": "Fingercurl (stang)",
+  "Flat bench": "Flad bænk",
+  "Flat bench, both legs": "Flad bænk, begge ben",
+  "Flat bench, partner holds the legs": "Flad bænk, makker holder benene",
+  "Floor": "Gulv",
+  "Floor, alternating legs (mountain climbers)": "Gulv, skiftevis ben (mountain climbers)",
+  "Floor, feet held": "Gulv, fødderne holdt fast",
+  "Floor, weighted": "Gulv, med vægt",
+  "Forearm": "Underarm",
+  "Forearms": "Underarme",
+  "Forearms on an exercise ball": "Underarme på træningsbold",
+  "Forward": "Fremad",
+  "Forward and diagonal (monster walk)": "Frem og diagonalt (monster walk)",
+  "Forward, both feet": "Fremad, begge fødder",
+  "Forward, one leg": "Fremad, ét ben",
+  "Frog legs (soles together)": "Frøben (fodsålerne samlet)",
+  "From a 3-point stance": "Fra trepunktsstilling",
+  "From kneeling, barbell": "Fra knælende, stang",
+  "From pins": "Fra stoppere",
+  "From sitting, holding dumbbells": "Fra siddende, med håndvægte",
+  "From the floor (forearm plank)": "Fra gulvet (planke på underarme)",
+  "Front and side, alternating reps": "Front og side, skiftevis",
+  "Glute-ham raise machine (GHD)": "Glute-ham-maskine (GHD)",
+  "Hack squat machine": "Hacksquat-maskine",
+  "Hack squat machine, narrow stance": "Hacksquat-maskine, smal fodstilling",
+  "Half-kneeling": "På ét knæ",
+  "Hand gripper": "Håndgreber",
+  "Hands on a bar": "Hænderne på stang",
+  "Hands on a bar, close": "Hænderne på stang, smalt",
+  "Hands on a bar, underhand": "Hænderne på stang, underhåndsgreb",
+  "Hands on a bar, wide": "Hænderne på stang, bredt",
+  "Hands on a bench": "Hænderne på bænk",
+  "Hands raised (deficit)": "Hænderne hævet (deficit)",
+  "Handstand against a wall": "Håndstand mod væg",
+  "Hang from a bar": "Hæng i stang",
+  "Hanging, alternating knees": "Hængende, skiftevis knæ",
+  "Hanging, bent knees": "Hængende, bøjede knæ",
+  "Hanging, pike (feet to bar)": "Hængende, pike (fødder til stang)",
+  "Hanging, straight legs": "Hængende, strakte ben",
+  "Head harness, seated": "Hovedsele, siddende",
+  "Heaving (with a dip and drive)": "Heaving (med dyk og skub)",
+  "Heel taps (easier)": "Hælklap (lettere)",
+  "High incline bench": "Stejl skråbænk",
+  "High to low": "Oppefra og ned",
+  "High, one arm at a time": "Højt, én arm ad gangen",
+  "Hip dips": "Hoftedyk",
+  "Hips up and down (butt-ups)": "Hofterne op og ned (butt-ups)",
+  "Holding a weight": "Med vægt",
+  "Holding a weight plate": "Med vægtskive",
+  "Incline bench": "Skråbænk",
+  "Incline depth jump": "Depth jump, fødderne oppe",
+  "Isometric, hand": "Isometrisk, hånd",
+  "Isometric, hands (front and back)": "Isometrisk, hænder (for og bag)",
+  "JM press": "JM press",
+  "Janda (hamstrings working)": "Janda (baglår arbejder)",
+  "Jogging": "Jogging",
+  "Kettlebell": "Kettlebell",
+  "Kettlebell + overhead extension": "Kettlebell + extension over hovedet",
+  "Kettlebell at the chest": "Kettlebell ved brystet",
+  "Kettlebell passed under the leg": "Kettlebell under benet",
+  "Kettlebell, advanced": "Kettlebell, avanceret",
+  "Kettlebell, extended range": "Kettlebell, større bevægeudslag",
+  "Kettlebell, leg over": "Kettlebell, benet over",
+  "Kettlebell, lunge style": "Kettlebell, udfaldsstil",
+  "Kettlebell, one arm": "Kettlebell, én arm",
+  "Kettlebell, squat style": "Kettlebell, squatstil",
+  "Kettlebell, two hands": "Kettlebell, to hænder",
+  "Kettlebell, wide stance": "Kettlebell, bred fodstilling",
+  "Kettlebells": "Kettlebells",
+  "Kettlebells, one arm at a time": "Kettlebells, én arm ad gangen",
+  "Kneeling, one throw": "Knælende, ét kast",
+  "Kneeling, repeated": "Knælende, flere i træk",
+  "Kneeling, rope": "Knælende, reb",
+  "Kneeling, twisting": "Knælende, med drej",
+  "Knees bent (easier)": "Bøjede knæ (lettere)",
+  "Knees bent, arms out": "Bøjede knæ, armene ud",
+  "Landmine": "Landmine",
+  "Landmine with V-handle": "Landmine med V-håndtag",
+  "Landmine, hands on the bar": "Landmine, hænderne på stangen",
+  "Landmine, standing beside the bar (Meadows row)": "Landmine, ved siden af stangen (Meadows row)",
+  "Landmine, standing over the bar": "Landmine, over stangen",
+  "Leg crossed over the knee": "Benet over knæet",
+  "Legs lift too (side jackknife)": "Benene løftes også (side jackknife)",
+  "Legs on an exercise ball": "Benene på træningsbold",
+  "Legs raised": "Benene oppe",
+  "Legs straight up": "Benene lige op",
+  "Light barbell": "Let stang",
+  "Light barbell with bands, for speed": "Let stang med elastikker, for fart",
+  "Light dumbbells": "Lette håndvægte",
+  "Log (strongman)": "Log (strongman)",
+  "Low incline (15-30°)": "Lav skråbænk (15-30°)",
+  "Low to high": "Nedefra og op",
+  "Lowering only": "Kun nedadgående",
+  "Lying flat on a bench": "Liggende på flad bænk",
+  "Lying machine": "Liggende maskine",
+  "Lying machine, one leg": "Liggende maskine, ét ben",
+  "Lying on a bench": "Liggende på bænk",
+  "Lying on the floor": "Liggende på gulvet",
+  "Lying on the side, band": "Liggende på siden, elastik",
+  "Lying on your back (heel touches)": "Liggende på ryggen (hælberøring)",
+  "Lying squat machine": "Liggende squatmaskine",
+  "Lying, alternating legs": "Liggende, skiftevis ben",
+  "Lying, high pulley": "Liggende, højt træk",
+  "Lying, low pulley": "Liggende, lavt træk",
+  "Lying, straight up": "Liggende, lige op",
+  "Machine": "Maskine",
+  "Machine (pulldown machine)": "Maskine (pulldown-maskine)",
+  "Machine (reverse pec deck)": "Maskine (omvendt butterfly)",
+  "Machine (seated)": "Maskine (siddende)",
+  "Machine (weight stack)": "Maskine (vægtstabel)",
+  "Machine, both legs": "Maskine, begge ben",
+  "Machine, one arm": "Maskine, én arm",
+  "Machine, one leg": "Maskine, ét ben",
+  "Machine, seated": "Maskine, siddende",
+  "Medicine ball": "Medicinbold",
+  "Medicine ball, passed to a partner": "Medicinbold, afleveret til makker",
+  "Mid (shoulder height)": "Midt (skulderhøjde)",
+  "Mini band, seated": "Minielastik, siddende",
+  "Mixed grip": "Blandet greb",
+  "Neutral grip (parallel handles)": "Neutralt greb (parallelle håndtag)",
+  "Neutral grip, close": "Neutralt greb, smalt",
+  "Neutral-grip (Swiss) bar": "Neutral-greb-stang (schweizerstang)",
+  "On a high box, holding a band": "På høj kasse, med elastik",
+  "On a stability ball": "På træningsbold",
+  "On all fours, bodyweight": "På alle fire, kropsvægt",
+  "On an exercise ball": "På træningsbold",
+  "On an exercise ball, weighted": "På træningsbold, med vægt",
+  "On hands and knees": "På hænder og knæ",
+  "On the floor": "På gulvet",
+  "On the floor (superman)": "På gulvet (superman)",
+  "On the floor, partner holds the feet (Nordic curl)": "På gulvet, makker holder fødderne (Nordic curl)",
+  "On the knees": "På knæ",
+  "On the leg press": "I benpressen",
+  "One arm": "Én arm",
+  "One arm (dumbbell)": "Én arm (håndvægt)",
+  "One arm (machine)": "Én arm (maskine)",
+  "One arm (one cable)": "Én arm (ét kabel)",
+  "One arm (other hand on a towel)": "Én arm (anden hånd på håndklæde)",
+  "One arm (suitcase carry)": "Én arm (kuffertbæring)",
+  "One arm, across the chest": "Én arm, hen over brystet",
+  "One arm, barbell": "Én arm, stang",
+  "One arm, dumbbell": "Én arm, håndvægt",
+  "One arm, elbow out (para press)": "Én arm, albuen ud (para press)",
+  "One arm, half-kneeling": "Én arm, på ét knæ",
+  "One arm, kettlebell": "Én arm, kettlebell",
+  "One arm, kneeling": "Én arm, knælende",
+  "One arm, leaning away": "Én arm, lænet væk",
+  "One arm, lying sideways on incline bench": "Én arm, på siden på skråbænk",
+  "One arm, over an incline bench": "Én arm, over skråbænk",
+  "One arm, over the head": "Én arm, over hovedet",
+  "One arm, palm down": "Én arm, håndfladen nedad",
+  "One arm, palm facing in": "Én arm, håndfladen indad",
+  "One arm, palm up": "Én arm, håndfladen opad",
+  "One arm, seated": "Én arm, siddende",
+  "One arm, seated on the floor": "Én arm, siddende på gulvet",
+  "One arm, standing": "Én arm, stående",
+  "One arm, standing bent over": "Én arm, stående foroverbøjet",
+  "One arm, with leg drive (jammer)": "Én arm, med benskub (jammer)",
+  "One dumbbell, both hands": "Én håndvægt, begge hænder",
+  "One dumbbell, lying on flat bench": "Én håndvægt, liggende på flad bænk",
+  "One dumbbell, one arm": "Én håndvægt, én arm",
+  "One dumbbell, two hands": "Én håndvægt, to hænder",
+  "One hand on a Bosu": "Én hånd på Bosu",
+  "One kettlebell": "Én kettlebell",
+  "One kettlebell, clean and jerk": "Én kettlebell, clean and jerk",
+  "One kettlebell, from the floor (dead clean)": "Én kettlebell, fra gulvet (dead clean)",
+  "One kettlebell, from the hang": "Én kettlebell, fra hang",
+  "One kettlebell, one arm": "Én kettlebell, én arm",
+  "One kettlebell, split landing": "Én kettlebell, landing i split",
+  "One leg": "Ét ben",
+  "One leg, dumbbell": "Ét ben, håndvægt",
+  "One leg, kettlebell": "Ét ben, kettlebell",
+  "Onto a box": "Op på kasse",
+  "Onto a box and straight up again": "Op på kasse og straks op igen",
+  "Open palm, one arm": "Åben hånd, én arm",
+  "Open palm, two hands": "Åbne hænder, to hænder",
+  "Outdoors": "Udendørs",
+  "Over a bench": "Over en bænk",
+  "Over a kettlebell": "Over en kettlebell",
+  "Overhand grip": "Overhåndsgreb",
+  "Overhead, both arms (high pulleys)": "Over hovedet, begge arme (høje træk)",
+  "Overhead, one arm": "Over hovedet, én arm",
+  "Parallel bars": "Dipstativ",
+  "Partner gives resistance": "Makker giver modstand",
+  "Pass between the legs": "Aflevering mellem benene",
+  "Paused": "Med pause",
+  "Paused at the bottom": "Pause i bunden",
+  "Paused below the knee": "Pause under knæet",
+  "Pec deck (machine)": "Butterfly (maskine)",
+  "Pendulum machine": "Pendulum-maskine",
+  "Pike (feet on the floor)": "Pike (fødderne i gulvet)",
+  "Pike, feet on a bench": "Pike, fødderne på bænk",
+  "Pin press": "Pin press",
+  "Plate pinch": "Pinch grip med skiver",
+  "Plate squeeze": "Klem om skiver",
+  "Plate, feet off the floor": "Skive, fødderne oppe",
+  "Plate, lying face down": "Skive, liggende på maven",
+  "Plate, lying face up": "Skive, liggende på ryggen",
+  "Plate-loaded machine": "Pladebelastet maskine",
+  "Plate-loaded, each arm on its own": "Pladebelastet, hver arm for sig",
+  "Plates, standing (Svend)": "Skiver, stående (Svend)",
+  "Power jerk": "Power jerk",
+  "Powerlifting (arched)": "Styrkeløft (med svaj)",
+  "Preacher bench": "Preacher-bænk",
+  "Press + skull crusher": "Pres + skullcrusher",
+  "Pull-up bar, legs hooked over the frame": "Pull-up-stang, benene hægtet over stellet",
+  "Push": "Skub",
+  "Push, sprinting (prowler)": "Skub, sprint (prowler)",
+  "Rack pull (from knee height)": "Rack pull (fra knæhøjde)",
+  "Rack pull with bands": "Rack pull med elastikker",
+  "Recumbent bike": "Liggecykel",
+  "Reverse bands": "Omvendte elastikker",
+  "Reverse grip": "Omvendt greb",
+  "Reverse grip (palms up)": "Omvendt greb (håndfladerne opad)",
+  "Reverse hyper machine": "Reverse hyper-maskine",
+  "Rickshaw": "Rickshaw",
+  "Rings": "Ringe",
+  "Rings or straps": "Ringe eller stropper",
+  "Rings, kipping (with a swing)": "Ringe, kipping (med sving)",
+  "Rings, strict": "Ringe, strikt",
+  "Rope": "Reb",
+  "Rotational (to the side)": "Med rotation (til siden)",
+  "Running": "Løb",
+  "Safety squat bar": "Safety squat bar",
+  "Same leg in front": "Samme ben foran",
+  "Seated": "Siddende",
+  "Seated (horizontal) machine": "Siddende (vandret) maskine",
+  "Seated dip machine": "Siddende dipmaskine",
+  "Seated machine": "Siddende maskine",
+  "Seated machine, one leg": "Siddende maskine, ét ben",
+  "Seated on a bench": "Siddende på bænk",
+  "Seated on the floor": "Siddende på gulvet",
+  "Seated, back to the cable": "Siddende, ryggen mod kablet",
+  "Seated, palms facing": "Siddende, håndfladerne mod hinanden",
+  "See-saw (alternating, side bend)": "Vippe (skiftevis, sidebøjning)",
+  "Selectorised machine": "Maskine med vægtstabel",
+  "Several boxes in a row": "Flere kasser i træk",
+  "Shoulder taps": "Skulderklap",
+  "Shrug machine": "Shrugmaskine",
+  "Side + front combo": "Side + front kombineret",
+  "Side plank, top leg on a bench": "Sideplanke, øverste ben på bænk",
+  "Side to side": "Fra side til side",
+  "Side to side (archer-style)": "Fra side til side (bueskytte)",
+  "Sideways": "Sidelæns",
+  "Sideways, both feet": "Sidelæns, begge fødder",
+  "Sideways, dumbbells": "Sidelæns, håndvægte",
+  "Sideways, one leg": "Sidelæns, ét ben",
+  "Sitting raised (longer stretch)": "Forhøjet sæde (længere stræk)",
+  "Sled": "Slæde",
+  "Sliding on the floor": "Glidende på gulvet",
+  "Smith machine": "Smith-maskine",
+  "Smith machine, back foot on a bench": "Smith-maskine, bageste fod på bænk",
+  "Smith machine, behind the back": "Smith-maskine, bag ryggen",
+  "Smith machine, hang power clean": "Smith-maskine, hang power clean",
+  "Smith machine, lying under the bar": "Smith-maskine, liggende under stangen",
+  "Smith machine, one arm": "Smith-maskine, én arm",
+  "Smith machine, switch legs (lunge sprint)": "Smith-maskine, skift ben (springudfald)",
+  "Smith machine, to a seat": "Smith-maskine, ned til stol",
+  "Snatch balance": "Snatch balance",
+  "Snatch grip (wide)": "Snatch-greb (bredt)",
+  "Snatch grip, explosive": "Snatch-greb, eksplosivt",
+  "Snatch grip, pull": "Snatch-greb, træk",
+  "Split jerk": "Split jerk",
+  "Squat jerk": "Squat jerk",
+  "Standard": "Almindelig",
+  "Standing": "Stående",
+  "Standing calf machine": "Stående lægmaskine",
+  "Standing machine": "Stående maskine",
+  "Standing machine, one leg": "Stående maskine, ét ben",
+  "Standing on a dumbbell (balance)": "Stående på håndvægt (balance)",
+  "Standing on one leg": "Stående på ét ben",
+  "Standing, alternating arms": "Stående, skiftevis arme",
+  "Standing, back to the cable": "Stående, ryggen mod kablet",
+  "Standing, bodyweight": "Stående, kropsvægt",
+  "Standing, palms facing": "Stående, håndfladerne mod hinanden",
+  "Standing, to a partner or wall": "Stående, til makker eller væg",
+  "Step mill (moving stairs)": "Step mill (rullende trappe)",
+  "Stepper (pedals)": "Stepper (pedaler)",
+  "Stone": "Sten",
+  "Stone trainer (loaded bar)": "Stentræner (belastet stang)",
+  "Straight arm": "Strakt arm",
+  "Straight arms": "Strakte arme",
+  "Straight bar": "Lige stang",
+  "Straight legs": "Strakte ben",
+  "Sumo (wide stance)": "Sumo (bred fodstilling)",
+  "Suspension straps": "Slynger",
+  "Suspension straps (TRX)": "Slynger (TRX)",
+  "Suspension straps, leaning back": "Slynger, lænet tilbage",
+  "Suspension straps, pike": "Slynger, pike",
+  "Suspension trainer": "Slyngetræner",
+  "Switch legs in the air": "Skift ben i luften",
+  "T-bar machine, chest supported": "T-bar-maskine, med brystpude",
+  "T-bar machine, standing": "T-bar-maskine, stående",
+  "Tate press (elbows out)": "Tate press (albuerne ud)",
+  "Three-quarter": "Trekvart",
+  "To a higher box": "Op på højere kasse",
+  "To another box": "Over til ny kasse",
+  "To side plank": "Til sideplanke",
+  "To the neck (guillotine)": "Til halsen (guillotine)",
+  "Towel (partner)": "Håndklæde (makker)",
+  "Trap bar": "Trapbar",
+  "Trap bar, high handles": "Trapbar, høje håndtag",
+  "Twisting to the side": "Med drej til siden",
+  "Two arms": "To arme",
+  "Two cables, crossed": "To kabler, krydset",
+  "Two dumbbells": "To håndvægte",
+  "Two dumbbells, palms in": "To håndvægte, håndfladerne indad",
+  "Two dumbbells, swung side to side": "To håndvægte, sving fra side til side",
+  "Two handles, crossed": "To håndtag, krydset",
+  "Two hands, standing": "To hænder, stående",
+  "Two hands, with leg drive (jammer)": "To hænder, med benskub (jammer)",
+  "Two kettlebells": "To kettlebells",
+  "Two kettlebells together": "To kettlebells samtidig",
+  "Two kettlebells, alternating": "To kettlebells, skiftevis",
+  "Two kettlebells, one at a time": "To kettlebells, én ad gangen",
+  "Two kettlebells, seesaw (one up as the other comes down)": "To kettlebells, vippe (én op, én ned)",
+  "Two kettlebells, split landing": "To kettlebells, landing i split",
+  "Two kettlebells, swap in one move": "To kettlebells, byt i én bevægelse",
+  "Underhand": "Underhåndsgreb",
+  "Underhand (chin-up)": "Underhåndsgreb (chin-up)",
+  "Underhand, chest to the bar (Gironda)": "Underhåndsgreb, brystet til stangen (Gironda)",
+  "Underhand, weighted": "Underhåndsgreb, med vægt",
+  "Upper back on an exercise ball": "Øvre ryg på træningsbold",
+  "V-bar": "V-stang",
+  "V-handle over the bar": "V-håndtag over stangen",
+  "Walking": "Gang",
+  "Weight plate": "Vægtskive",
+  "Weight pressed up": "Vægten presset op",
+  "Weighted": "Med vægt",
+  "Weighted (dip belt)": "Med vægt (dipbælte)",
+  "Weighted (plate on back)": "Med vægt (skive på ryggen)",
+  "Weighted, feet on a bench": "Med vægt, fødderne på bænk",
+  "Wide bar": "Bred stang",
+  "Wide grip": "Bredt greb",
+  "Wide grip, front and behind the neck": "Bredt greb, foran og bag nakken",
+  "Wide hands": "Brede hænder",
+  "Wide, high feet": "Bredt, fødderne højt",
+  "With a twist": "Med drej",
+  "With rotation": "Med rotation",
+  "With run release": "Med løb bagefter",
+  "Wrist roller": "Håndledsrulle",
+  "Wrists curled in": "Håndleddene bøjet ind",
+  "Z press (seated on the floor)": "Z press (siddende på gulvet)",
+  "Zercher (bar in the elbows)": "Zercher (stangen i albuerne)"
+ }
+}

@@ -368,7 +368,7 @@ export const portionLabel = f => { if (!f.portion) return ''; const l = portionT
 // and foods whose name starts with the search word come first.
 const stem = w => (w.length > 5 && w.endsWith('oes') ? w.slice(0, -2) : w.length > 3 && w.endsWith('s') ? w.slice(0, -1) : w); // potatoes → potato
 // ZWNJ (Persian half-space) joins one word: «سیب‌زمینی» (potato) is one word, not «سیب» (apple) + «زمینی»
-const FA_CHAIN = [['mcdonald', 'مک‌دونالد مک‌دونالدز مکدونالد'], ['big mac', 'بیگ‌مک بیگ مک'], ['mcchicken', 'مک‌چیکن مک چیکن'], ['mcnugget', 'ناگت'],
+const FA_CHAIN = [['mcdonald', 'مک‌دونالد مک‌دونالدز مکدونالد مک دونالد دونالدز'], ['big mac', 'بیگ‌مک بیگ مک'], ['mcchicken', 'مک‌چیکن مک چیکن'], ['mcnugget', 'ناگت'],
   ['filet-o-fish', 'فیله فیش'], ['mcwrap', 'مک‌رپ رپ'], ['burger king', 'برگرکینگ برگر کینگ'], ['whopper', 'واپر ووپر'], ['max', 'مکس'], ['mcflurry', 'مک‌فلوری'], ['quarter pounder', 'کوارتر پوندر'],
   // 0.23.0 chains
   ['subway', 'ساب‌وی سابوی ساب وی'], ['starbucks', 'استارباکس'], ['five guys', 'فایو گایز فایوگایز'], ["domino's", 'دومینوز دومینو'],
