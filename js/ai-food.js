@@ -181,18 +181,18 @@ export const foodSystem = () => SYSTEM();
 
 /* ---------- photo → small JPEG (base64) ---------- */
 const MAX_SIDE = 1280; // enough detail for food, fewer tokens
-function toJpeg(src, w, hgt) {
-  const k = Math.min(1, MAX_SIDE / Math.max(w, hgt)), cv = document.createElement('canvas');
+function toJpeg(src, w, hgt, max = MAX_SIDE) {
+  const k = Math.min(1, max / Math.max(w, hgt)), cv = document.createElement('canvas');
   cv.width = Math.round(w * k); cv.height = Math.round(hgt * k);
   cv.getContext('2d').drawImage(src, 0, 0, cv.width, cv.height);
   const url = cv.toDataURL('image/jpeg', 0.82);
   return { url, b64: url.slice(url.indexOf(',') + 1) };
 }
-async function fileToJpeg(file) {
+export async function fileToJpeg(file, max = MAX_SIDE) {
   const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }).catch(() => null);
-  if (bmp) return toJpeg(bmp, bmp.width, bmp.height);
+  if (bmp) return toJpeg(bmp, bmp.width, bmp.height, max);
   const img = new Image(); img.src = URL.createObjectURL(file); await img.decode();
-  return toJpeg(img, img.naturalWidth, img.naturalHeight);
+  return toJpeg(img, img.naturalWidth, img.naturalHeight, max);
 }
 
 /* ---------- entry point ---------- */

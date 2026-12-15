@@ -1,0 +1,4455 @@
+[
+{
+"id": "m:triceps-pushdown-ez-bar",
+"name": "Triceps Pushdown - EZ Bar",
+"equipment": "Cable",
+"primary": [
+"triceps"
+],
+"secondary": [],
+"steps": [
+"Attach an EZ (curved) bar to a high pulley and stand facing the machine, half a step back.",
+"Take the bar with an overhand grip on the angled parts, palms facing down.",
+"Pull the bar down until your elbows are bent at about 90 degrees and tuck your upper arms against your sides. This is the start.",
+"Push the bar down until your arms are straight, keeping your elbows still.",
+"Let the bar rise slowly back to the start and repeat."
+],
+"tips": [
+"The angled grip is easier on the wrists than a straight bar."
+],
+"from": "d:triceps-pushdown-with-cable",
+"why": "Common pushdown attachment in commercial gyms; the curved grip eases wrist strain. Source: https://sweat.com/exercises/ez-bar-tricep-pushdown"
+},
+{
+"id": "m:triceps-pushdown-one-arm-palm-down",
+"name": "Triceps Pushdown - One Arm, Palm Down",
+"equipment": "Cable",
+"primary": [
+"triceps"
+],
+"secondary": [],
+"steps": [
+"Attach a single handle to a high pulley and stand facing the machine.",
+"Hold the handle with one hand, palm facing down, elbow bent and tucked against your side.",
+"Push the handle down until your arm is straight, moving only at the elbow.",
+"Let the handle rise slowly until your forearm is just above parallel to the floor.",
+"Do all reps, then switch arms."
+],
+"tips": [
+"Hold the machine with your free hand to keep your body still."
+],
+"from": "d:one-arm-tricep-extension-with-cable",
+"why": "Standard one-arm pushdown with a single handle, used to train each arm on its own. Source: https://catalystathletics.com/exercise/900/Single-Arm-Tricep-Pushdown"
+},
+{
+"id": "m:cable-triceps-extension-cross-body-two-cables",
+"name": "Cable Triceps Extension - Cross-Body, Two Cables",
+"equipment": "Cable",
+"primary": [
+"triceps"
+],
+"secondary": [],
+"steps": [
+"Set both pulleys of a cable crossover to the top and attach a single handle to each.",
+"Stand in the middle and take the left handle in your right hand and the right handle in your left hand, so the cables cross in front of you.",
+"Bend your elbows in front of your chest and keep your upper arms close to your body.",
+"Push both handles down and out to the sides until your arms are straight.",
+"Bend your elbows slowly to return to the start and repeat."
+],
+"tips": [],
+"from": null,
+"why": "A popular cable-crossover variant of the pushdown listed in StrengthLog's triceps library. Source: https://www.strengthlog.com/crossbody-cable-triceps-extension/"
+},
+{
+"id": "m:triceps-pushdown-band",
+"name": "Triceps Pushdown - Band",
+"equipment": "Bands",
+"primary": [
+"triceps"
+],
+"secondary": [],
+"steps": [
+"Fasten a resistance band to something high and solid, for example the top of a rack or a door anchor.",
+"Hold one end of the band in each hand and stand facing the anchor.",
+"Tuck your elbows against your sides with your forearms about parallel to the floor.",
+"Push your hands down until your arms are straight, keeping your elbows still.",
+"Let the band pull your hands back up slowly and repeat."
+],
+"tips": [
+"Step further back for more tension."
+],
+"from": "d:triceps-pushdown-with-cable",
+"why": "Common home and warm-up version of the pushdown when no cable is free. Source: https://www.roguefitness.com/apo/theindex/movement/how-to-do-banded-tricep-pushdowns"
+},
+{
+"id": "m:overhead-cable-triceps-extension-rope-high-pulley",
+"name": "Overhead Cable Triceps Extension - Rope, High Pulley",
+"equipment": "Cable",
+"primary": [
+"triceps"
+],
+"secondary": [],
+"steps": [
+"Attach a rope to a high pulley, take one end in each hand and turn your back to the machine.",
+"Step forward into a split stance and lean slightly forward with a straight back.",
+"Bring the rope behind your head with your elbows bent and your upper arms next to your ears.",
+"Straighten your elbows to push the rope forward and up until your arms are straight.",
+"Bend your elbows slowly to return to the start and repeat."
+],
+"tips": [
+"Only the forearms move; keep the upper arms still."
+],
+"from": null,
+"why": "Very common cable version of the overhead extension in commercial gyms. Source: https://www.strengthlog.com/overhead-cable-triceps-extension-upper-position/"
+},
+{
+"id": "m:overhead-cable-triceps-extension-straight-bar",
+"name": "Overhead Cable Triceps Extension - Straight Bar",
+"equipment": "Cable",
+"primary": [
+"triceps"
+],
+"secondary": [],
+"steps": [
+"Attach a short straight bar to a high pulley and turn your back to the machine.",
+"Hold the bar behind your head with an overhand grip, hands about 20 cm apart, elbows pointing forward.",
+"Step forward into a split stance and lean slightly forward with a straight back.",
+"Straighten your elbows to push the bar forward until your arms are straight.",
+"Bend your elbows slowly to bring the bar back behind your head and repeat."
+],
+"tips": [],
+"from": null,
+"why": "Bar attachment version of the cable overhead extension, used in most gyms with a cable tower. Source: https://www.strengthlog.com/overhead-cable-triceps-extension/"
+},
+{
+"id": "m:overhead-triceps-extension-machine",
+"name": "Overhead Triceps Extension Machine",
+"equipment": "Machine",
+"primary": [
+"triceps"
+],
+"secondary": [],
+"steps": [
+"Adjust the seat so your elbows line up with the machine's pivot point.",
+"Sit with your back against the pad and take the handles behind your head.",
+"Straighten your elbows to push the handles up and forward until your arms are straight.",
+"Bend your elbows slowly to return to the start and repeat."
+],
+"tips": [],
+"from": "d:triceps-extensions-using-machine",
+"why": "Selectorised overhead triceps machines are found in many commercial gyms. Source: https://www.strengthlog.com/machine-overhead-triceps-extension/"
+},
+{
+"id": "m:skull-crusher-smith-machine",
+"name": "Skull Crusher - Smith Machine",
+"equipment": "Machine",
+"primary": [
+"triceps"
+],
+"secondary": [],
+"steps": [
+"Place a flat bench in a Smith machine so the bar is above your forehead when you lie down.",
+"Lie on the bench and take the bar with a narrow overhand grip, about shoulder width.",
+"Unhook the bar and hold it with straight arms above your forehead.",
+"Bend your elbows to lower the bar slowly towards your forehead, keeping your upper arms still.",
+"Straighten your arms to push the bar back up and repeat; hook the bar when you are done."
+],
+"tips": [
+"Set the safety stops just above your face."
+],
+"from": "d:lying-triceps-press-with-barbell",
+"why": "Listed in StrengthLog's triceps library; the fixed bar path makes heavy sets easier to control. Source: https://www.strengthlog.com/smith-machine-skull-crushers/"
+},
+{
+"id": "m:incline-skull-crusher-ez-bar",
+"name": "Incline Skull Crusher - EZ Bar",
+"equipment": "Barbell",
+"primary": [
+"triceps"
+],
+"secondary": [],
+"steps": [
+"Set a bench to about 30-45 degrees and sit back on it with an EZ bar.",
+"Hold the bar on the angled inner grips with an overhand grip and straight arms above your head.",
+"Bend your elbows to lower the bar slowly behind your head, keeping your upper arms still.",
+"Straighten your arms to bring the bar back up and repeat."
+],
+"tips": [
+"Use a lighter weight than on a flat skull crusher."
+],
+"from": "d:incline-triceps-extension-with-barbell",
+"why": "Common way to do the incline extension because the curved bar is easier on the wrists. Source: https://weighttraining.guide/exercises/incline-ez-bar-triceps-extension/"
+},
+{
+"id": "m:cable-triceps-kickback-one-arm",
+"name": "Cable Triceps Kickback - One Arm",
+"equipment": "Cable",
+"primary": [
+"triceps"
+],
+"secondary": [],
+"steps": [
+"Attach a single handle to a low pulley and take it in one hand.",
+"Step back, bend forward at the hips with a straight back and hold the machine with your free hand.",
+"Lift your upper arm until it is next to your body and parallel to the floor, elbow bent.",
+"Straighten your elbow to move the handle backwards until your arm is straight.",
+"Bend your elbow slowly to return to the start; do all reps, then switch arms."
+],
+"tips": [
+"Keep the upper arm still; only the forearm moves."
+],
+"from": "d:bent-over-one-arm-triceps-extension-with-dumbbell",
+"why": "Popular cable version of the kickback; the cable keeps tension through the whole rep. Source: https://weighttraining.guide/exercises/cable-triceps-kickback"
+},
+{
+"id": "m:triceps-kickback-band",
+"name": "Triceps Kickback - Band",
+"equipment": "Bands",
+"primary": [
+"triceps"
+],
+"secondary": [],
+"steps": [
+"Stand on the middle of a resistance band and hold one end in each hand.",
+"Bend forward at the hips with a straight back and slightly bent knees.",
+"Pull your upper arms up next to your body, elbows bent at about 90 degrees.",
+"Straighten your elbows to move your hands backwards until your arms are straight.",
+"Bend your elbows slowly to return to the start and repeat."
+],
+"tips": [],
+"from": "d:bent-over-two-arm-triceps-extension-with-dumbbell",
+"why": "Common home and travel version of the kickback. Source: https://gymgeek.com/exercises/arms/tricep-kickbacks/"
+},
+{
+"id": "m:triceps-dip-weighted",
+"name": "Triceps Dip - Weighted",
+"equipment": "Bodyweight",
+"primary": [
+"triceps"
+],
+"secondary": [
+"chest",
+"front_deltoids"
+],
+"steps": [
+"Put on a dip belt with a weight plate or dumbbell hanging in front of you.",
+"Hold the parallel bars and push yourself up until your arms are straight.",
+"Keep your body upright and your elbows close to your body.",
+"Bend your elbows to lower yourself until your upper arms are about parallel to the floor.",
+"Push back up until your arms are straight and repeat."
+],
+"tips": [
+"Only add weight once you can do 10-12 clean bodyweight dips."
+],
+"from": "x:Parallel_Bar_Dip",
+"why": "Standard way to add load to dips once bodyweight dips are easy (weight belt with plates). Source: https://www.strengthlog.com/bar-dip/"
+},
+{
+"id": "m:triceps-dip-band-assisted",
+"name": "Triceps Dip - Band Assisted",
+"equipment": "Bands",
+"primary": [
+"triceps"
+],
+"secondary": [
+"chest",
+"front_deltoids"
+],
+"steps": [
+"Loop a strong resistance band across the two dip bars.",
+"Hold the bars, push up to straight arms and place your knees or feet on the band.",
+"Keep your body upright and your elbows close to your body.",
+"Bend your elbows to lower yourself until your upper arms are about parallel to the floor.",
+"Push back up until your arms are straight and repeat."
+],
+"tips": [
+"A thicker band gives more help."
+],
+"from": "x:Parallel_Bar_Dip",
+"why": "Common beginner step towards full dips when there is no assisted-dip machine. Source: https://www.strengthlog.com/assisted-dip/"
+},
+{
+"id": "m:bench-dip-feet-on-floor",
+"name": "Bench Dip - Feet on Floor",
+"equipment": "Bodyweight",
+"primary": [
+"triceps"
+],
+"secondary": [
+"chest",
+"front_deltoids"
+],
+"steps": [
+"Sit on the edge of a bench and put your hands next to your hips, fingers pointing forward.",
+"Walk your feet forward with your knees bent and move your hips off the bench, arms straight.",
+"Bend your elbows to lower your hips until your upper arms are about parallel to the floor.",
+"Push through your palms to straighten your arms and repeat."
+],
+"tips": [
+"Keep your back close to the bench and do not go lower than 90 degrees at the elbow.",
+"Straighter legs make it harder."
+],
+"from": "d:bench-dips",
+"why": "The easiest and most common bench dip, used in most beginner programmes. Source: https://www.strengthlog.com/bench-dip/"
+},
+{
+"id": "m:bodyweight-triceps-extension-suspension-trainer",
+"name": "Bodyweight Triceps Extension - Suspension Trainer",
+"equipment": "Other",
+"primary": [
+"triceps"
+],
+"secondary": [
+"abs"
+],
+"steps": [
+"Hold the handles of a suspension trainer (TRX), face away from the anchor and lean forward with straight arms in front of you.",
+"Keep your body straight from head to heels and your core tight.",
+"Bend your elbows to lower your head between your hands, upper arms still.",
+"Straighten your elbows to push your body back to the start and repeat."
+],
+"tips": [
+"Stand more upright to make it easier."
+],
+"from": "x:Body_Tricep_Press",
+"why": "Standard suspension-trainer triceps exercise found in gyms with TRX straps. Source: https://www.acefitness.org/resources/everyone/exercise-library/80/trx-reg-overhead-triceps-extension/"
+},
+{
+"id": "m:ez-bar-curl-wide-grip",
+"name": "EZ-Bar Curl - Wide Grip",
+"equipment": "Barbell",
+"primary": [
+"biceps"
+],
+"secondary": [
+"forearm"
+],
+"steps": [
+"Stand tall and hold an EZ bar on the outer angled grips, palms facing up.",
+"Let the bar hang at your thighs with your elbows close to your sides.",
+"Curl the bar up towards your shoulders, moving only at the elbows.",
+"Squeeze at the top, then lower the bar slowly and repeat."
+],
+"tips": [
+"Do not swing your back to lift the bar."
+],
+"from": "d:ez-bar-curl-with-barbell",
+"why": "Using the outer grips of the EZ bar is a standard grip choice in gyms. Source: https://www.strengthlog.com/ez-curl/"
+},
+{
+"id": "m:kettlebell-curl",
+"name": "Kettlebell Curl",
+"equipment": "Kettlebell",
+"primary": [
+"biceps"
+],
+"secondary": [
+"forearm"
+],
+"steps": [
+"Stand tall with a kettlebell in each hand (or one kettlebell held by the handle with both hands), palms facing forward.",
+"Keep your elbows close to your sides.",
+"Curl the kettlebell up towards your shoulders, moving only at the elbows.",
+"Lower it slowly until your arms are straight and repeat."
+],
+"tips": [
+"The weight hanging below the handle makes the top of the curl feel harder."
+],
+"from": "d:biceps-curl-with-dumbbell",
+"why": "Common curl variation where kettlebells are the free weights at hand. Source: https://www.strengthlog.com/kettlebell-curl/"
+},
+{
+"id": "m:cable-curl-ez-bar",
+"name": "Cable Curl - EZ Bar",
+"equipment": "Cable",
+"primary": [
+"biceps"
+],
+"secondary": [
+"forearm"
+],
+"steps": [
+"Attach an EZ (curved) bar to a low pulley and stand facing the machine.",
+"Hold the bar on the angled grips with palms facing up, arms straight, elbows at your sides.",
+"Curl the bar up towards your shoulders, moving only at the elbows.",
+"Squeeze at the top, then lower the bar slowly and repeat."
+],
+"tips": [],
+"from": "d:standing-biceps-curl-with-cable",
+"why": "Common attachment choice for cable curls in commercial gyms. Source: https://www.strengthlog.com/cable-curl-with-bar/"
+},
+{
+"id": "m:cable-curl-behind-the-body-one-arm",
+"name": "Cable Curl - Behind the Body, One Arm",
+"equipment": "Cable",
+"primary": [
+"biceps"
+],
+"secondary": [
+"forearm"
+],
+"steps": [
+"Set a pulley low and attach a single handle; take it in one hand and face away from the machine.",
+"Step forward so the cable pulls your arm slightly behind your body, palm facing forward.",
+"Curl the handle forward and up towards your shoulder, keeping your elbow back.",
+"Lower slowly until your arm is straight behind you again.",
+"Do all reps, then switch arms."
+],
+"tips": [
+"Use a staggered stance for balance."
+],
+"from": null,
+"why": "Very popular biceps curl in recent years (the \"Bayesian curl\") because it trains the biceps in a stretched position. Source: https://www.strengthlog.com/bayesian-curl/"
+},
+{
+"id": "m:overhead-cable-curl-one-arm",
+"name": "Overhead Cable Curl - One Arm",
+"equipment": "Cable",
+"primary": [
+"biceps"
+],
+"secondary": [],
+"steps": [
+"Set a pulley at the top and attach a single handle.",
+"Stand side-on to the machine and hold the handle with your arm stretched out at shoulder height, palm up.",
+"Curl the handle towards your head, keeping your upper arm still.",
+"Straighten your arm slowly and repeat; then switch arms."
+],
+"tips": [],
+"from": "d:overhead-curl-with-cable",
+"why": "One-arm version of the high-pulley curl, common on cable towers. Source: https://www.jefit.com/exercises/708/cable-one-arm-high-curl"
+},
+{
+"id": "m:band-curl",
+"name": "Band Curl",
+"equipment": "Bands",
+"primary": [
+"biceps"
+],
+"secondary": [
+"forearm"
+],
+"steps": [
+"Stand on the middle of a resistance band and hold one end in each hand, palms facing forward.",
+"Keep your elbows close to your sides and your arms straight.",
+"Curl both hands up towards your shoulders.",
+"Lower slowly until your arms are straight and repeat."
+],
+"tips": [
+"Stand with your feet wider apart for more tension."
+],
+"from": "d:quick-alternating-biceps-curls-with-band",
+"why": "Common home version of the curl. Source: https://www.strengthlog.com/resistance-band-curl/"
+},
+{
+"id": "m:preacher-curl-ez-bar",
+"name": "Preacher Curl - EZ Bar",
+"equipment": "Barbell",
+"primary": [
+"biceps"
+],
+"secondary": [
+"forearm"
+],
+"steps": [
+"Adjust the seat so your armpits rest on the top of the preacher pad.",
+"Hold an EZ bar on the angled inner grips with palms facing up and rest the backs of your upper arms on the pad.",
+"Curl the bar up towards your shoulders.",
+"Lower it slowly until your arms are almost straight and repeat."
+],
+"tips": [
+"Do not let the bar drop fast at the bottom; the stretched position is where elbows get hurt."
+],
+"from": "d:preacher-curl-with-barbell",
+"why": "The usual preacher curl in commercial gyms is done with an EZ bar. Source: https://www.muscleandstrength.com/exercises/ez-bar-preacher-curl.html"
+},
+{
+"id": "m:preacher-curl-cable-one-arm",
+"name": "Preacher Curl - Cable, One Arm",
+"equipment": "Cable",
+"primary": [
+"biceps"
+],
+"secondary": [
+"forearm"
+],
+"steps": [
+"Place a preacher bench in front of a low pulley and attach a single handle.",
+"Sit at the bench and rest the back of one upper arm on the pad, holding the handle palm up.",
+"Curl the handle towards your shoulder, keeping your upper arm on the pad.",
+"Lower slowly until your arm is almost straight; do all reps, then switch arms."
+],
+"tips": [],
+"from": "d:preacher-curl-with-cable",
+"why": "Common one-arm cable variation of the preacher curl. Source: https://fitbod.me/exercises/cable-preacher-curl"
+},
+{
+"id": "m:preacher-curl-machine-one-arm",
+"name": "Preacher Curl Machine - One Arm",
+"equipment": "Machine",
+"primary": [
+"biceps"
+],
+"secondary": [
+"forearm"
+],
+"steps": [
+"Adjust the seat so your elbow lines up with the machine's pivot point.",
+"Rest one upper arm on the pad and take the handle with your palm up.",
+"Curl the handle up towards your shoulder.",
+"Lower it slowly until your arm is almost straight; do all reps, then switch arms."
+],
+"tips": [],
+"from": "d:preacher-curl-with-machine",
+"why": "Many preacher curl machines have separate arms (iso-lateral) so each arm can be trained on its own. Source: https://www.strengthlog.com/machine-bicep-curl/"
+},
+{
+"id": "m:spider-curl-ez-bar",
+"name": "Spider Curl - EZ Bar",
+"equipment": "Barbell",
+"primary": [
+"biceps"
+],
+"secondary": [],
+"steps": [
+"Set a bench to about 45 degrees and put an EZ bar on the floor in front of it.",
+"Lie chest-down on the bench and pick up the bar on the angled inner grips, palms up, arms hanging straight down.",
+"Curl the bar up towards your shoulders, keeping your upper arms vertical.",
+"Squeeze at the top, then lower the bar slowly and repeat."
+],
+"tips": [
+"Start light; there is no way to cheat in this position."
+],
+"from": "d:lying-incline-curl-with-barbell",
+"why": "The EZ-bar spider curl is a standard version in gyms (curved bar is kinder to the wrists). Source: https://www.strengthlog.com/spider-curl/"
+},
+{
+"id": "m:cable-concentration-curl",
+"name": "Cable Concentration Curl",
+"equipment": "Cable",
+"primary": [
+"biceps"
+],
+"secondary": [],
+"steps": [
+"Set a pulley to the lowest position, attach a single handle and sit on a bench next to it.",
+"Take the handle palm up and brace the back of your upper arm against the inside of your thigh.",
+"Curl the handle up towards your shoulder.",
+"Lower slowly until your arm is straight; do all reps, then switch arms."
+],
+"tips": [
+"Keep your elbow on your thigh the whole time."
+],
+"from": "d:concentration-curls-with-dumbbell",
+"why": "Cable version of the concentration curl that keeps tension at the bottom. Source: https://www.muscleandstrength.com/exercises/cable-concentration-curl.html"
+},
+{
+"id": "m:hammer-curl-seated",
+"name": "Hammer Curl - Seated",
+"equipment": "Dumbbell",
+"primary": [
+"biceps"
+],
+"secondary": [
+"forearm"
+],
+"steps": [
+"Sit on the end of a bench with your back straight and a dumbbell in each hand.",
+"Let your arms hang with palms facing your body.",
+"Curl both dumbbells up towards your shoulders, keeping your palms facing each other.",
+"Lower slowly and repeat."
+],
+"tips": [
+"Sitting makes it harder to swing the weights."
+],
+"from": "d:seated-biceps-curl-with-dumbbell",
+"why": "Seated version of the hammer curl, common in arm routines. Source: https://www.strengthlog.com/hammer-curl/"
+},
+{
+"id": "m:hammer-curl-neutral-grip-bar",
+"name": "Hammer Curl - Neutral-Grip Bar",
+"equipment": "Barbell",
+"primary": [
+"biceps"
+],
+"secondary": [
+"forearm"
+],
+"steps": [
+"Hold a neutral-grip (Swiss / multi-grip) bar by the handles with your palms facing each other.",
+"Stand tall with the bar at your thighs and your elbows close to your sides.",
+"Curl the bar up towards your shoulders, moving only at the elbows.",
+"Lower it slowly and repeat."
+],
+"tips": [],
+"from": "d:biceps-curls-with-barbell",
+"why": "Two-handed hammer curl on a multi-grip bar; lets you load the hammer curl heavier. Source: https://barbend.com/best-swiss-bar-exercises/"
+},
+{
+"id": "m:reverse-curl-ez-bar",
+"name": "Reverse Curl - EZ Bar",
+"equipment": "Barbell",
+"primary": [
+"biceps"
+],
+"secondary": [
+"forearm"
+],
+"steps": [
+"Hold an EZ bar with palms facing down on the angled grips, about shoulder width apart.",
+"Stand tall with the bar at your thighs and your elbows close to your sides.",
+"Curl the bar up towards your shoulders, keeping your wrists straight.",
+"Lower it slowly and repeat."
+],
+"tips": [
+"Use a lighter weight than for a normal curl."
+],
+"from": "x:Reverse_Barbell_Curl",
+"why": "The curved bar makes the palms-down grip easier on the wrists; a common gym version. Source: https://weighttraining.guide/exercises/ez-bar-reverse-curl/"
+},
+{
+"id": "m:drag-curl-dumbbells",
+"name": "Drag Curl - Dumbbells",
+"equipment": "Dumbbell",
+"primary": [
+"biceps"
+],
+"secondary": [
+"forearm"
+],
+"steps": [
+"Stand tall with a dumbbell in each hand, palms facing forward.",
+"Curl the dumbbells up while pulling your elbows back, so the weights slide up along the front of your body.",
+"Stop when the dumbbells reach your lower chest.",
+"Lower them slowly along the same path and repeat."
+],
+"tips": [
+"Use about 70-80 % of your normal curl weight."
+],
+"from": "d:drag-curl-with-barbell",
+"why": "Dumbbell version of the drag curl. Source: https://www.muscleandstrength.com/exercises/standing-dumbbell-drag-curl"
+},
+{
+"id": "m:reverse-wrist-curl-cable",
+"name": "Reverse Wrist Curl - Cable",
+"equipment": "Cable",
+"primary": [
+"forearm"
+],
+"secondary": [],
+"steps": [
+"Attach a straight bar to a low pulley and put a bench in front of it.",
+"Hold the bar with palms facing down and rest your forearms on the bench, wrists just past the edge.",
+"Lift the bar by bending your wrists back as far as you can.",
+"Lower slowly and repeat."
+],
+"tips": [
+"Keep the weight light; only the wrists move."
+],
+"from": "x:Cable_Wrist_Curl",
+"why": "Cable version of the reverse wrist curl, keeps tension through the movement. Source: https://weighttraining.guide/exercises/cable-reverse-wrist-curl"
+},
+{
+"id": "m:dead-hang",
+"name": "Dead Hang",
+"equipment": "Bodyweight",
+"primary": [
+"forearm"
+],
+"secondary": [
+"upper_back"
+],
+"steps": [
+"Grip a pull-up bar with both hands, palms facing away, about shoulder width apart.",
+"Lift your feet so you hang with straight arms.",
+"Keep your shoulders gently pulled down and your body still.",
+"Hang as long as you can, then step down safely."
+],
+"tips": [
+"Use a box to reach the bar and to step down."
+],
+"from": null,
+"why": "Very common grip exercise in gyms. Source: https://www.strengthlog.com/bar-hang/"
+},
+{
+"id": "m:hand-gripper",
+"name": "Hand Gripper",
+"equipment": "Other",
+"primary": [
+"forearm"
+],
+"secondary": [],
+"steps": [
+"Hold a hand gripper in one hand with the handles in your palm and fingers.",
+"Squeeze the handles together until they touch.",
+"Open your hand slowly and repeat.",
+"Do all reps, then switch hands."
+],
+"tips": [
+"Start with a gripper you can close 10-15 times."
+],
+"from": null,
+"why": "Cheap, widely used grip tool. Source: https://www.strengthlog.com/gripper/"
+},
+{
+"id": "m:barbell-hold",
+"name": "Barbell Hold",
+"equipment": "Barbell",
+"primary": [
+"forearm"
+],
+"secondary": [
+"trapezius"
+],
+"steps": [
+"Set a barbell in a rack at about thigh height.",
+"Grip it with both palms facing you, shoulder width apart, and stand up with it like the top of a deadlift.",
+"Hold the bar still with straight arms, shoulders back and chest up.",
+"Hold for the set time, then put the bar back in the rack."
+],
+"tips": [
+"Use the safety pins so you never have to lift it from the floor."
+],
+"from": null,
+"why": "Simple static hold used in strength gyms to build a stronger grip for deadlifts. Source: https://godsofgrip.com/blogs/all-things-grip/barbell-holds-exercises"
+},
+{
+"id": "m:farmer-s-walk-kettlebells",
+"name": "Farmer's Walk - Kettlebells",
+"equipment": "Kettlebell",
+"primary": [
+"forearm"
+],
+"secondary": [
+"trapezius",
+"abs"
+],
+"steps": [
+"Put two heavy kettlebells on the floor, one by each foot.",
+"Bend your knees and hips, grip the handles and stand up tall.",
+"Walk forward with short, controlled steps, shoulders back and arms straight.",
+"Walk the set distance or time, then put the kettlebells down by bending your knees."
+],
+"tips": [],
+"from": "x:Farmers_Walk",
+"why": "The farmer's carry works with dumbbells, kettlebells or handles. Source: https://www.strengthlog.com/farmers-walk/"
+},
+{
+"id": "m:farmer-s-walk-trap-bar",
+"name": "Farmer's Walk - Trap Bar",
+"equipment": "Barbell",
+"primary": [
+"forearm"
+],
+"secondary": [
+"trapezius",
+"abs",
+"quadriceps"
+],
+"steps": [
+"Load a trap (hex) bar and step inside it.",
+"Grip the handles and stand up as in a trap bar deadlift.",
+"Walk forward with short, controlled steps, keeping the bar level.",
+"Stop, then lower the bar to the floor by bending your knees and hips."
+],
+"tips": [
+"Start light: the bar can swing if you walk too fast."
+],
+"from": "x:Farmers_Walk",
+"why": "A trap bar lets you carry more weight than dumbbells; common in strength gyms. Source: https://weighttraining.guide/exercises/trap-bar-farmers-walk/"
+},
+{
+"id": "m:suitcase-carry",
+"name": "Suitcase Carry",
+"equipment": "Dumbbell",
+"primary": [
+"forearm"
+],
+"secondary": [
+"obliques",
+"abs",
+"trapezius"
+],
+"steps": [
+"Pick up one heavy dumbbell or kettlebell in one hand, like a suitcase.",
+"Stand tall without leaning towards the weight.",
+"Walk forward with short, controlled steps.",
+"Put the weight down, switch hands and walk back."
+],
+"tips": [
+"Keep your shoulders level the whole time."
+],
+"from": null,
+"why": "One-arm farmer's carry; also trains the side of the core. Source: https://nfpt.com/suitcase-carries-how-to-do/"
+},
+{
+"id": "m:assisted-pull-up-machine",
+"name": "Assisted Pull-Up - Machine",
+"equipment": "Machine",
+"primary": [
+"upper_back"
+],
+"secondary": [
+"biceps",
+"back_deltoids"
+],
+"steps": [
+"Choose the help weight on the stack: more weight means more help.",
+"Step up, take the top handles with palms facing away, a bit wider than your shoulders.",
+"Put your knees (or feet) on the pad and let it sink until your arms are straight.",
+"Keep your chest up and pull until your chin is over the handles.",
+"Lower yourself slowly until your arms are straight again."
+],
+"tips": [
+"Lower the help weight step by step as you get stronger."
+],
+"from": "d:pull-ups",
+"why": "Standard machine in almost every commercial gym, the usual way to learn pull-ups. Source: https://www.strengthlog.com/assisted-pull-up/"
+},
+{
+"id": "m:assisted-chin-up-machine",
+"name": "Assisted Chin-Up - Machine",
+"equipment": "Machine",
+"primary": [
+"upper_back"
+],
+"secondary": [
+"biceps"
+],
+"steps": [
+"Choose the help weight on the stack: more weight means more help.",
+"Take the handles with palms facing you, about shoulder width apart.",
+"Put your knees on the pad and let it sink until your arms are straight.",
+"Pull until your chin is over the handles, elbows close to your body.",
+"Lower yourself slowly until your arms are straight."
+],
+"tips": [],
+"from": "d:chin-ups",
+"why": "Same assisted machine with an underhand grip; listed as its own exercise by StrengthLog. Source: https://www.strengthlog.com/assisted-chin-up/"
+},
+{
+"id": "m:chin-up-weighted",
+"name": "Chin-Up - Weighted",
+"equipment": "Other",
+"primary": [
+"upper_back"
+],
+"secondary": [
+"biceps",
+"forearm"
+],
+"steps": [
+"Put a weight on a dip belt around your hips, or hold a dumbbell between your feet.",
+"Hang from the bar with palms facing you, hands about shoulder width apart.",
+"Pull until your chin is over the bar, keeping your body still.",
+"Lower yourself under control until your arms are straight."
+],
+"tips": [
+"Start with 2.5-5 kg and add weight only when you manage all your reps cleanly."
+],
+"from": "d:chin-ups",
+"why": "Common strength progression once 10+ bodyweight chin-ups are easy. Source: https://en.wikipedia.org/wiki/Pull-up_(exercise)"
+},
+{
+"id": "m:pull-up-negative",
+"name": "Pull-Up - Negative",
+"equipment": "Bodyweight",
+"primary": [
+"upper_back"
+],
+"secondary": [
+"biceps"
+],
+"steps": [
+"Stand on a box or bench so your chin is already over the bar.",
+"Hold the bar with palms facing away, a bit wider than your shoulders.",
+"Step off the box and lower yourself as slowly as you can, about 3-5 seconds.",
+"When your arms are straight, step back up onto the box and repeat."
+],
+"tips": [
+"Good for beginners who cannot do a full pull-up yet."
+],
+"from": "d:pull-ups",
+"why": "Standard beginner progression (eccentric pull-up). Source: https://en.wikipedia.org/wiki/Pull-up_(exercise)"
+},
+{
+"id": "m:lat-pulldown-neutral-grip",
+"name": "Lat Pulldown - Neutral Grip",
+"equipment": "Cable",
+"primary": [
+"upper_back"
+],
+"secondary": [
+"biceps",
+"back_deltoids"
+],
+"steps": [
+"Fix a wide bar with parallel handles (palms facing each other) to the high cable.",
+"Sit with your thighs under the pad and hold the handles, arms straight.",
+"Keep your chest up and pull the handles down to your upper chest.",
+"Squeeze your shoulder blades down and back for a moment.",
+"Let the handles go up slowly until your arms are straight."
+],
+"tips": [
+"Most gyms have this bar hanging next to the lat pulldown; it is easier on the wrists and shoulders."
+],
+"from": "x:Wide-Grip_Lat_Pulldown",
+"why": "Common lat pulldown attachment (multi-grip / parallel bar). Source: https://www.strengthlog.com/lat-pulldown-with-neutral-grip/"
+},
+{
+"id": "m:lat-pulldown-machine",
+"name": "Lat Pulldown - Machine",
+"equipment": "Machine",
+"primary": [
+"upper_back"
+],
+"secondary": [
+"biceps",
+"back_deltoids"
+],
+"steps": [
+"Set the seat so you just reach the handles with straight arms and the thigh pad holds you down.",
+"Take the handles with the grip the machine gives (overhand or palms in).",
+"Pull the handles down to your upper chest, elbows down to your sides.",
+"Pause, then let the handles go up slowly until your arms are straight."
+],
+"tips": [
+"Many machines let you train one arm at a time."
+],
+"from": "x:Leverage_High_Row",
+"why": "Selectorised and plate-loaded pulldown machines are standard in commercial gyms. Source: https://www.strengthlog.com/machine-lat-pulldown/"
+},
+{
+"id": "m:seated-cable-row-wide-grip",
+"name": "Seated Cable Row - Wide Grip",
+"equipment": "Cable",
+"primary": [
+"upper_back"
+],
+"secondary": [
+"biceps",
+"back_deltoids",
+"trapezius"
+],
+"steps": [
+"Fix a long straight bar or lat bar to the low cable.",
+"Sit with your feet on the foot plate, knees slightly bent, and hold the bar with palms down, wider than your shoulders.",
+"Sit tall with a straight back and pull the bar to your upper stomach, elbows out to the sides.",
+"Squeeze your shoulder blades together for a moment.",
+"Let the bar go forward slowly until your arms are straight."
+],
+"tips": [
+"Do not rock your upper body back and forth to move the weight."
+],
+"from": "d:seated-cable-rows",
+"why": "Common seated row grip, works the upper back more than the close grip. Source: https://www.strengthlog.com/cable-wide-grip-seated-row/"
+},
+{
+"id": "m:seated-row-machine",
+"name": "Seated Row Machine",
+"equipment": "Machine",
+"primary": [
+"upper_back"
+],
+"secondary": [
+"biceps",
+"back_deltoids"
+],
+"steps": [
+"Set the seat so the handles are at chest height and the chest pad touches your chest when your arms are straight.",
+"Hold the handles (palms in or palms down) and sit tall.",
+"Pull the handles towards you, squeezing your shoulder blades together.",
+"Pause, then let the handles go forward slowly until your arms are straight."
+],
+"tips": [
+"Keep your chest on the pad the whole time."
+],
+"from": "x:Leverage_Iso_Row",
+"why": "Pin-loaded seated row machines are in almost every commercial gym. Source: https://www.strengthlog.com/seated-machine-row/"
+},
+{
+"id": "m:pendlay-row",
+"name": "Pendlay Row",
+"equipment": "Barbell",
+"primary": [
+"upper_back"
+],
+"secondary": [
+"biceps",
+"back_deltoids",
+"lower_back"
+],
+"steps": [
+"Stand with your feet under the bar, about hip width apart.",
+"Bend forward until your back is almost level with the floor, knees slightly bent, and hold the bar overhand a bit wider than your shoulders.",
+"Keep your back flat and pull the bar fast up to your lower chest.",
+"Put the bar back down on the floor and let it stop completely before the next rep."
+],
+"tips": [
+"Your upper body should stay still; only the arms and the bar move."
+],
+"from": "x:Bent_Over_Barbell_Row",
+"why": "Well-known barbell row in strength programs. Source: https://www.strengthlog.com/pendlay-row/"
+},
+{
+"id": "m:one-arm-row-smith-machine",
+"name": "One-Arm Row - Smith Machine",
+"equipment": "Machine",
+"primary": [
+"upper_back"
+],
+"secondary": [
+"biceps",
+"back_deltoids"
+],
+"steps": [
+"Set the Smith bar at about knee height and stand beside it.",
+"Bend your knees slightly and lean forward with a flat back; rest your free hand on your knee.",
+"Hold the middle of the bar with one hand and unhook it.",
+"Pull the bar up towards your hip, elbow close to your body, and pause.",
+"Lower it under control, do all reps, then switch sides."
+],
+"tips": [],
+"from": "x:One-Arm_Long_Bar_Row",
+"why": "One-arm row in the Smith machine, listed by StrengthLog. Source: https://www.strengthlog.com/smith-machine-one-handed-row/"
+},
+{
+"id": "m:seal-row",
+"name": "Seal Row",
+"equipment": "Barbell",
+"primary": [
+"upper_back"
+],
+"secondary": [
+"biceps",
+"back_deltoids",
+"trapezius"
+],
+"steps": [
+"Put a flat bench on blocks or plates so a barbell fits under it with straight arms.",
+"Lie face down on the bench with your chin just past the end.",
+"Hold the bar overhand, a bit wider than your shoulders.",
+"Pull the bar up as high as you can, ideally until it touches the bench.",
+"Lower the bar under control until your arms are straight."
+],
+"tips": [],
+"from": "x:Lying_Cambered_Barbell_Row",
+"why": "Chest-supported barbell row done with a normal barbell. Source: https://www.strengthlog.com/seal-row/"
+},
+{
+"id": "m:inverted-row-underhand",
+"name": "Inverted Row - Underhand",
+"equipment": "Bodyweight",
+"primary": [
+"upper_back"
+],
+"secondary": [
+"biceps"
+],
+"steps": [
+"Set a bar in a rack or Smith machine at about hip height.",
+"Lie under it and hold the bar with palms facing you, shoulder width apart.",
+"Keep your body straight from heels to head and pull your chest up to the bar.",
+"Lower yourself under control until your arms are straight."
+],
+"tips": [
+"Bend your knees to make it easier, or move your feet forward to make it harder."
+],
+"from": "d:body-row",
+"why": "Common inverted row grip. Source: https://www.strengthlog.com/inverted-row-with-underhand-grip/"
+},
+{
+"id": "m:renegade-row-dumbbell",
+"name": "Renegade Row - Dumbbell",
+"equipment": "Dumbbell",
+"primary": [
+"upper_back"
+],
+"secondary": [
+"abs",
+"biceps",
+"obliques",
+"triceps"
+],
+"steps": [
+"Get into a push-up position with your hands on two dumbbells, feet a bit wider than hip width.",
+"Keep your body straight and your hips still.",
+"Row one dumbbell up to your side, elbow close to your body.",
+"Put it down under control and row with the other arm."
+],
+"tips": [
+"Use hexagonal dumbbells so they do not roll."
+],
+"from": "x:Alternating_Renegade_Row",
+"why": "Usual gym version of the renegade row. Source: https://www.strengthlog.com/renegade-row/"
+},
+{
+"id": "m:deadlift-paused",
+"name": "Deadlift - Paused",
+"equipment": "Barbell",
+"primary": [
+"lower_back"
+],
+"secondary": [
+"gluteal",
+"hamstring",
+"quadriceps",
+"trapezius",
+"forearm"
+],
+"steps": [
+"Set up as for a normal deadlift: feet under the bar, hands just outside the legs, back flat.",
+"Lift the bar off the floor slowly.",
+"Stop just below your knees and hold the bar still for 1-2 seconds with a flat back.",
+"Finish the lift by pushing your hips forward until you stand tall.",
+"Lower the bar to the floor under control."
+],
+"tips": [
+"Use about 20 % less weight than for a normal deadlift."
+],
+"from": "d:barbell-dead-lifts",
+"why": "Common deadlift accessory in strength programs. Source: https://www.strengthlog.com/pause-deadlift/"
+},
+{
+"id": "m:trap-bar-deadlift-high-handles",
+"name": "Trap Bar Deadlift - High Handles",
+"equipment": "Other",
+"primary": [
+"quadriceps"
+],
+"secondary": [
+"gluteal",
+"hamstring",
+"lower_back",
+"trapezius",
+"forearm"
+],
+"steps": [
+"Load a trap (hex) bar and stand in the middle, feet hip width apart.",
+"Bend your hips and knees and take the raised handles, arms straight, back flat.",
+"Push the floor away and stand up tall.",
+"Lower the bar to the floor under control."
+],
+"tips": [
+"The high handles shorten the lift: good for beginners and people with stiff hips."
+],
+"from": "x:Trap_Bar_Deadlift",
+"why": "Most trap bars have two handle heights; StrengthLog lists the high-handle version separately. Source: https://www.strengthlog.com/trap-bar-deadlift-with-high-handles/"
+},
+{
+"id": "m:back-extension-weighted",
+"name": "Back Extension - Weighted",
+"equipment": "Other",
+"primary": [
+"lower_back"
+],
+"secondary": [
+"gluteal",
+"hamstring"
+],
+"steps": [
+"Set up on the back extension bench (45-degree or flat) with your heels under the foot pads.",
+"Hold a weight plate (or dumbbell) flat against your chest with both arms.",
+"Bend forward at the hips with a flat back.",
+"Raise your upper body until it is in line with your legs, then lower slowly."
+],
+"tips": [
+"Start with a 5-10 kg plate."
+],
+"from": "d:hyperextensions",
+"why": "Standard way to load the back extension. Source: https://www.strengthlog.com/back-extension/"
+},
+{
+"id": "m:back-extension-machine",
+"name": "Back Extension - Machine",
+"equipment": "Machine",
+"primary": [
+"lower_back"
+],
+"secondary": [
+"gluteal",
+"hamstring"
+],
+"steps": [
+"Sit in the machine with the back pad across your upper back and fasten the belt or thigh pad.",
+"Cross your arms over your chest or hold the handles.",
+"Push back against the pad until your upper body is upright or slightly behind upright.",
+"Return slowly to the start without letting the weight stack touch down."
+],
+"tips": [
+"Move slowly; do not throw the weight back."
+],
+"from": null,
+"why": "Seated (selectorised) lower-back extension machines are common in commercial gyms. Sources: https://exercise.com/exercises/machine-back-extension , https://au.physitrack.com/home-exercise-video/seated-back-extension-machine"
+},
+{
+"id": "m:trap-bar-shrug",
+"name": "Trap Bar Shrug",
+"equipment": "Other",
+"primary": [
+"trapezius"
+],
+"secondary": [
+"forearm"
+],
+"steps": [
+"Stand in the middle of a loaded trap (hex) bar and lift it as in a deadlift.",
+"Stand tall with straight arms and the handles at your sides.",
+"Lift your shoulders straight up towards your ears and hold for a second.",
+"Lower your shoulders slowly all the way down."
+],
+"tips": [
+"Do not roll the shoulders; straight up and down is enough."
+],
+"from": "d:barbell-shrugs",
+"why": "Trap (hex) bar shrug with the handles at your sides, a common shrug variation. Sources: https://fitbod.me/exercises/trap-bar-shrugs , https://exercise.com/exercises/trap-bar-shrug"
+},
+{
+"id": "m:bench-press-paused",
+"name": "Bench Press - Paused",
+"equipment": "Barbell",
+"primary": [
+"chest"
+],
+"secondary": [
+"front_deltoids",
+"triceps"
+],
+"steps": [
+"Lie on a flat bench with your eyes under the bar, feet flat on the floor and shoulder blades pulled together.",
+"Take the bar slightly wider than shoulder width and lift it out of the rack over your chest.",
+"Lower the bar under control to the lower part of your chest.",
+"Hold it still on the chest for 1-2 seconds without bouncing or relaxing.",
+"Press the bar straight up until your arms are straight, then start the next rep."
+],
+"tips": [
+"Use about 10-15 % less weight than for a normal bench press.",
+"Use a spotter or safety bars for heavy sets."
+],
+"from": "d:bench-press",
+"why": "Standard competition-style bench and a staple in strength programs (paused bench is how a powerlifting bench is judged). Source: https://elitefts.com/education/exercise-index/elitefts-pause-bench-press"
+},
+{
+"id": "m:low-incline-dumbbell-press",
+"name": "Low Incline Dumbbell Press",
+"equipment": "Dumbbell",
+"primary": [
+"chest"
+],
+"secondary": [
+"front_deltoids",
+"triceps"
+],
+"steps": [
+"Set an adjustable bench to a low incline, about 15-30 degrees.",
+"Sit with a dumbbell on each thigh, lie back and bring the dumbbells to the sides of your upper chest.",
+"Keep your shoulder blades pulled back and your elbows about 45 degrees from your body.",
+"Press the dumbbells up and slightly in until your arms are straight over your upper chest.",
+"Lower them slowly back to the sides of your chest."
+],
+"tips": [
+"A lower angle keeps more of the work on the upper chest and less on the front of the shoulders."
+],
+"from": "d:incline-dumbbell-press",
+"why": "Very common upper-chest press; the low angle is the usual coaching advice. Source: https://www.puregym.com/exercises/chest/bench-press/incline-dumbbell-press/"
+},
+{
+"id": "m:chest-press-machine-one-arm",
+"name": "Chest Press Machine - One Arm",
+"equipment": "Machine",
+"primary": [
+"chest"
+],
+"secondary": [
+"front_deltoids",
+"triceps"
+],
+"steps": [
+"Set the seat so the handles are level with the middle of your chest.",
+"Sit with your back against the pad, feet flat, and hold one handle; rest the other hand on your thigh or the frame.",
+"Press the handle forward until your arm is straight without locking the elbow hard.",
+"Bring it back slowly until you feel a stretch in the chest.",
+"Do all reps on one side, then switch arms."
+],
+"tips": [
+"Works best on machines with separate arms (iso-lateral), such as plate-loaded chest presses."
+],
+"from": "d:machine-bench-press",
+"why": "Iso-lateral chest press machines (separate arms) are standard in commercial gyms and are made for one-arm work. Source: https://www.lifefitness.com/en-eu/catalog/strength-training/plate-loaded/plate-loaded-iso-lateral-bench-press"
+},
+{
+"id": "m:cable-chest-press-one-arm",
+"name": "Cable Chest Press - One Arm",
+"equipment": "Cable",
+"primary": [
+"chest"
+],
+"secondary": [
+"front_deltoids",
+"triceps",
+"obliques"
+],
+"steps": [
+"Set one pulley at chest height with a single handle.",
+"Stand with your back to the machine in a split stance and hold the handle beside your chest.",
+"Brace your stomach and press the handle straight forward until your arm is straight.",
+"Do not let your body twist towards the cable.",
+"Return slowly and switch arms after the set."
+],
+"tips": [
+"Start lighter than with two arms: the body has to fight the twist."
+],
+"from": "x:Standing_Cable_Chest_Press",
+"why": "Common cable-station chest exercise. Source: https://www.acefitness.org/education-and-resources/lifestyle/exercise-library/338/single-arm-chest-press"
+},
+{
+"id": "m:band-chest-press-standing",
+"name": "Band Chest Press - Standing",
+"equipment": "Bands",
+"primary": [
+"chest"
+],
+"secondary": [
+"front_deltoids",
+"triceps"
+],
+"steps": [
+"Fasten a resistance band at chest height behind you (or put it around your upper back).",
+"Hold one end in each hand at the sides of your chest and step forward until the band is tight.",
+"Stand in a split stance and brace your stomach.",
+"Press both hands forward until your arms are straight.",
+"Return slowly to the chest."
+],
+"tips": [
+"Check the band and the anchor before every set."
+],
+"from": "x:Standing_Cable_Chest_Press",
+"why": "Standard band chest exercise for home and warm-ups. Source: https://www.healthline.com/health/fitness/resistance-band-chest-workout"
+},
+{
+"id": "m:seated-cable-fly",
+"name": "Seated Cable Fly",
+"equipment": "Cable",
+"primary": [
+"chest"
+],
+"secondary": [
+"front_deltoids"
+],
+"steps": [
+"Set both pulleys at about shoulder height when you sit and place a bench (back support upright) between them.",
+"Sit with your back on the support and hold a handle in each hand, arms out to the sides with a slight bend.",
+"Bring the handles together in front of your chest in a wide arc.",
+"Squeeze the chest, then let your arms open slowly until you feel a stretch.",
+"Keep your back against the support all the time."
+],
+"tips": [],
+"from": "d:butterfly-machine",
+"why": "Common cable alternative to the pec deck. Source: https://www.strengthlog.com/seated-cable-chest-fly/"
+},
+{
+"id": "m:cable-crossover-high-to-low",
+"name": "Cable Crossover - High to Low",
+"equipment": "Cable",
+"primary": [
+"chest"
+],
+"secondary": [
+"front_deltoids"
+],
+"steps": [
+"Set both pulleys above head height and take a handle in each hand.",
+"Step forward into a split stance and lean slightly forward, arms out to the sides with a slight bend.",
+"Pull the handles down and together in front of your hips or lower chest.",
+"Squeeze the chest for a moment.",
+"Let your arms go back up slowly until you feel a stretch."
+],
+"tips": [
+"Keep the elbow bend the same: this is a hug, not a press."
+],
+"from": "d:cable-crossover",
+"why": "The classic cable crossover from high pulleys; works the lower chest. Source: https://puregym.com/exercises/chest/chest-fly/cable-flyes"
+},
+{
+"id": "m:cable-fly-one-arm",
+"name": "Cable Fly - One Arm",
+"equipment": "Cable",
+"primary": [
+"chest"
+],
+"secondary": [
+"front_deltoids"
+],
+"steps": [
+"Set one pulley at shoulder height with a single handle.",
+"Stand side-on to the machine and hold the handle in the hand nearest to it, arm out to the side with a slight bend.",
+"Pull the handle across in front of your chest in an arc, past the middle of your body.",
+"Squeeze the chest, then let the arm go back slowly.",
+"Do all reps, then turn around and train the other side."
+],
+"tips": [
+"Keep your shoulders square; do not twist the body to help."
+],
+"from": "x:Single-Arm_Cable_Crossover",
+"why": "Common when only one cable stack is free. Source: https://www.coachweb.com/exercises/2256/one-arm-cable-flye"
+},
+{
+"id": "m:knee-push-up",
+"name": "Knee Push-Up",
+"equipment": "Bodyweight",
+"primary": [
+"chest"
+],
+"secondary": [
+"front_deltoids",
+"triceps"
+],
+"steps": [
+"Kneel on a mat and place your hands on the floor a little wider than your shoulders.",
+"Walk your hands forward until your body is in a straight line from head to knees.",
+"Tighten your stomach and lower your chest towards the floor by bending your arms.",
+"Push back up until your arms are straight.",
+"Keep your hips in line; do not bend at the waist."
+],
+"tips": [
+"A good step between wall push-ups and full push-ups."
+],
+"from": null,
+"why": "The standard beginner push-up. Source: https://www.health.harvard.edu/exercise-and-fitness/modify-your-push-ups-to-meet-your-fitness-level"
+},
+{
+"id": "m:weighted-push-up",
+"name": "Weighted Push-Up",
+"equipment": "Bodyweight",
+"primary": [
+"chest"
+],
+"secondary": [
+"front_deltoids",
+"triceps"
+],
+"steps": [
+"Put on a weight vest, or have a partner place a weight plate flat on your upper back.",
+"Get into a push-up position, hands a little wider than your shoulders, body straight.",
+"Lower your chest to just above the floor.",
+"Push back up until your arms are straight.",
+"Have the plate taken off before you come down to the floor."
+],
+"tips": [
+"Only add weight when you can do 15-20 clean push-ups."
+],
+"from": "d:push-ups",
+"why": "Common way to progress push-ups in gyms (vest or plate on the back). Source: https://fitnessvolt.com/weighted-push-up/"
+},
+{
+"id": "m:deficit-push-up",
+"name": "Deficit Push-Up",
+"equipment": "Bodyweight",
+"primary": [
+"chest"
+],
+"secondary": [
+"front_deltoids",
+"triceps"
+],
+"steps": [
+"Place two push-up handles, dumbbells or weight plates on the floor a little wider than your shoulders.",
+"Hold them and get into a push-up position with your body straight.",
+"Lower your chest below the level of your hands for a deeper stretch.",
+"Push back up until your arms are straight."
+],
+"tips": [
+"Hexagonal dumbbells are stable enough; round ones can roll."
+],
+"from": "d:push-ups",
+"why": "Common push-up progression with push-up handles or plates. Source: https://fitnessvolt.com/deficit-push-ups/"
+},
+{
+"id": "m:wall-push-up",
+"name": "Wall Push-Up",
+"equipment": "Bodyweight",
+"primary": [
+"chest"
+],
+"secondary": [
+"front_deltoids",
+"triceps"
+],
+"steps": [
+"Stand facing a wall, about one arm length away.",
+"Place your palms on the wall at shoulder height, a little wider than your shoulders.",
+"Keeping your body straight, bend your arms and bring your chest towards the wall.",
+"Push back until your arms are straight.",
+"Step further back to make it harder."
+],
+"tips": [
+"The easiest push-up: a good start for beginners and older lifters."
+],
+"from": null,
+"why": "Standard beginner and rehab version of the push-up. Source: https://www.health.harvard.edu/exercise-and-fitness/modify-your-push-ups-to-meet-your-fitness-level"
+},
+{
+"id": "m:chest-dip-weighted",
+"name": "Chest Dip - Weighted",
+"equipment": "Bodyweight",
+"primary": [
+"chest"
+],
+"secondary": [
+"front_deltoids",
+"triceps"
+],
+"steps": [
+"Hang a weight plate or dumbbell from a dip belt around your hips.",
+"Grip the bars and jump or step up until your arms are straight.",
+"Lean your upper body forward and let your elbows move slightly out.",
+"Lower yourself until your upper arms are about level with the bars.",
+"Push back up until your arms are straight."
+],
+"tips": [
+"Master 10-15 clean bodyweight dips before adding weight."
+],
+"from": "d:chest-dips",
+"why": "Standard progression of the dip. Source: https://www.muscleandstrength.com/exercises/weighted-chest-dip.html"
+},
+{
+"id": "m:chest-dip-assisted-machine",
+"name": "Chest Dip - Assisted Machine",
+"equipment": "Machine",
+"primary": [
+"chest"
+],
+"secondary": [
+"front_deltoids",
+"triceps"
+],
+"steps": [
+"Choose the help weight on the stack: more weight means more help.",
+"Kneel or stand on the pad and grip the dip handles with straight arms.",
+"Lean your upper body forward.",
+"Lower yourself until your upper arms are about level with the handles.",
+"Push back up, then lower the help weight over the weeks as you get stronger."
+],
+"tips": [],
+"from": "d:chest-dips",
+"why": "Assisted dip/chin machines are standard in commercial gyms. Source: https://weighttraining.guide/exercises/machine-assisted-chest-dip"
+},
+{
+"id": "m:cross-bench-dumbbell-pullover",
+"name": "Cross-Bench Dumbbell Pullover",
+"equipment": "Dumbbell",
+"primary": [
+"chest"
+],
+"secondary": [
+"upper_back",
+"triceps"
+],
+"steps": [
+"Lie across a flat bench so only your upper back and shoulders are on it, feet flat on the floor and hips a little lower.",
+"Hold one dumbbell with both hands under the top plate, arms straight up over your chest.",
+"With a slight bend in the elbows, lower the dumbbell in an arc behind your head until you feel a stretch.",
+"Pull it back along the same arc to above your chest."
+],
+"tips": [
+"Start light and keep a firm grip; the weight passes over your face."
+],
+"from": null,
+"why": "The classic pullover set-up (Arnold's favourite): lying across the bench, only the shoulders on it, hips below the bench. Source: https://americangrit.com/post/1-move-strength-cross-bench-pull"
+},
+{
+"id": "m:kettlebell-floor-press-two-kettlebells",
+"name": "Kettlebell Floor Press - Two Kettlebells",
+"equipment": "Kettlebell",
+"primary": [
+"chest"
+],
+"secondary": [
+"triceps",
+"front_deltoids"
+],
+"steps": [
+"Sit on the floor with a kettlebell beside each hip, then lie back bringing both kettlebells to your chest (handles in your hands, bells resting on the backs of your forearms).",
+"Bend your knees, feet flat on the floor, palms facing in.",
+"Press both kettlebells straight up until your arms are straight.",
+"Lower them slowly until your upper arms touch the floor, then press again.",
+"After the set, bring them to your chest and roll to the side before setting them down."
+],
+"tips": [],
+"from": "x:Alternating_Floor_Press",
+"why": "Standard two-bell version of the kettlebell floor press. Source: https://www.strengthlog.com/kettlebell-floor-press/"
+},
+{
+"id": "m:dumbbell-squeeze-press",
+"name": "Dumbbell Squeeze Press",
+"equipment": "Dumbbell",
+"primary": [
+"chest"
+],
+"secondary": [
+"triceps",
+"front_deltoids"
+],
+"steps": [
+"Lie on a flat bench with a dumbbell in each hand, palms facing each other.",
+"Press the dumbbells together over your chest and keep squeezing them against each other.",
+"Lower them together to your chest, elbows close to your body.",
+"Press them back up while still squeezing."
+],
+"tips": [
+"Use about 20-30 % less weight than for a normal dumbbell bench press."
+],
+"from": "d:bench-press-dumbbell",
+"why": "Also called the hex press; a popular dumbbell chest finisher. Source: https://barbend.com/hex-press/"
+},
+{
+"id": "m:crunch-feet-on-floor",
+"name": "Crunch - Feet on Floor",
+"equipment": "Bodyweight",
+"primary": [
+"abs"
+],
+"secondary": [],
+"steps": [
+"Lie on your back on a mat with your knees bent and your feet flat on the floor, hip-width apart.",
+"Cross your arms over your chest or rest your fingertips lightly beside your head.",
+"Breathe out and curl your head, shoulders and upper back off the floor, bringing your ribs toward your hips.",
+"Pause for a moment at the top; your lower back stays on the floor.",
+"Lower slowly back down and repeat."
+],
+"tips": [
+"Do not pull on your head; keep a fist-sized gap between chin and chest."
+],
+"from": "d:crunches",
+"why": "The basic floor crunch, the most common ab exercise of all. Source: https://www.strengthlog.com/crunch/"
+},
+{
+"id": "m:exercise-ball-crunch-weighted",
+"name": "Exercise Ball Crunch - Weighted",
+"equipment": "Other",
+"primary": [
+"abs"
+],
+"secondary": [],
+"steps": [
+"Sit on an exercise ball and walk your feet forward until your lower and middle back rest on the ball; feet flat, hip-width apart.",
+"Hold a weight plate or dumbbell against your chest with both hands.",
+"Let your upper back follow the curve of the ball for a stretch.",
+"Breathe out and curl your upper body up until you feel your abs squeeze; keep your hips still.",
+"Lower slowly back over the ball and repeat."
+],
+"tips": [
+"Start light: the ball gives a longer range than the floor."
+],
+"from": "d:stability-ball-abdominal-crunch",
+"why": "Common way to load the ball crunch in commercial gyms. Source: https://www.acefitness.org/education-and-resources/lifestyle/exercise-library/68/stability-ball-sit-ups-crunches"
+},
+{
+"id": "m:decline-crunch-weighted",
+"name": "Decline Crunch - Weighted",
+"equipment": "Other",
+"primary": [
+"abs"
+],
+"secondary": [],
+"steps": [
+"Set a decline bench to a gentle angle and hook your feet under the pads.",
+"Lie back and hold a weight plate or dumbbell against your chest.",
+"Breathe out and curl your head, shoulders and upper back up toward your knees.",
+"Stop when your shoulder blades are well off the bench and squeeze your abs.",
+"Lower slowly until your shoulders almost touch the bench and repeat."
+],
+"tips": [
+"A steeper bench makes it harder; change the angle before adding weight."
+],
+"from": "d:decline-crunch",
+"why": "The usual next step on the decline bench found in almost every gym. Source: https://repfitness.com/blogs/training/9-exercises-for-strong-abs"
+},
+{
+"id": "m:decline-sit-up",
+"name": "Decline Sit-Up",
+"equipment": "Bodyweight",
+"primary": [
+"abs"
+],
+"secondary": [],
+"steps": [
+"Set a decline bench to a moderate angle, sit on it and hook your feet under the pads.",
+"Cross your arms over your chest or rest your fingertips beside your head.",
+"Lower your upper body back with control until your back is almost on the bench.",
+"Breathe out and sit all the way up until your chest is near your thighs.",
+"Lower slowly and repeat."
+],
+"tips": [
+"Move smoothly; do not throw yourself up with your arms."
+],
+"from": "d:decline-crunch",
+"why": "Standard sit-up on the decline bench found in most commercial gyms. Source: https://repfitness.com/blogs/training/9-exercises-for-strong-abs"
+},
+{
+"id": "m:decline-sit-up-weighted",
+"name": "Decline Sit-Up - Weighted",
+"equipment": "Other",
+"primary": [
+"abs"
+],
+"secondary": [],
+"steps": [
+"Set a decline bench to a moderate angle and hook your feet under the pads.",
+"Hold a weight plate or dumbbell against your chest with both hands.",
+"Lower your upper body back with control until your back is almost on the bench.",
+"Breathe out and sit up until your chest is near your thighs, keeping the weight on your chest.",
+"Lower slowly and repeat."
+],
+"tips": [
+"Keep the weight against your chest; holding it overhead is much harder on the back."
+],
+"from": "d:decline-crunch",
+"why": "Common way to load the decline sit-up once 15-20 reps are easy. Source: https://www.muscleandstrength.com/exercises/abs"
+},
+{
+"id": "m:sit-up-weighted",
+"name": "Sit-Up - Weighted",
+"equipment": "Other",
+"primary": [
+"abs"
+],
+"secondary": [],
+"steps": [
+"Lie on your back with your knees bent and your feet held down under a bench, a pad or by a partner.",
+"Hold a weight plate or dumbbell against your chest with both hands.",
+"Breathe out and sit all the way up until your chest is near your knees.",
+"Lower slowly back down until your shoulders almost touch the floor.",
+"Repeat without bouncing off the floor."
+],
+"tips": [],
+"from": "x:Sit-Up",
+"why": "Simple way to load the floor sit-up with a plate. Source: https://www.muscleandstrength.com/exercises/abs"
+},
+{
+"id": "m:roman-chair-side-bend",
+"name": "Roman Chair Side Bend",
+"equipment": "Bodyweight",
+"primary": [
+"obliques"
+],
+"secondary": [
+"abs",
+"lower_back"
+],
+"steps": [
+"Set the 45-degree back extension bench so the pad sits just below your hip bone.",
+"Turn sideways: lock your feet under the foot pads with one hip and outer thigh on the pad.",
+"Cross your arms over your chest (or hold a plate) and let your upper body bend down to the side.",
+"Breathe out and bend up sideways past straight, bringing your ribs toward your hip.",
+"Lower slowly, do all reps, then turn around and do the other side."
+],
+"tips": [
+"Bend straight to the side; do not twist or swing."
+],
+"from": "d:weighted-ball-side-bend",
+"why": "Side bend on the back extension bench that most gyms have. Source: https://fitnessvolt.com/45-side-bend-guide/"
+},
+{
+"id": "m:reverse-crunch-flat-bench",
+"name": "Reverse Crunch - Flat Bench",
+"equipment": "Bodyweight",
+"primary": [
+"abs"
+],
+"secondary": [],
+"steps": [
+"Lie on your back on a flat bench and hold the bench behind your head with both hands.",
+"Lift your legs with knees bent about 90 degrees, thighs pointing straight up.",
+"Breathe out and roll your hips up off the bench, bringing your knees toward your chest.",
+"Pause, then lower your hips slowly back to the bench.",
+"Keep your knees bent and repeat without swinging."
+],
+"tips": [],
+"from": "x:Decline_Reverse_Crunch",
+"why": "Common bench version of the reverse crunch. Source: https://www.acefitness.org/education-and-resources/lifestyle/exercise-library/279/reverse-crunch"
+},
+{
+"id": "m:lying-leg-raise-floor",
+"name": "Lying Leg Raise - Floor",
+"equipment": "Bodyweight",
+"primary": [
+"abs"
+],
+"secondary": [],
+"steps": [
+"Lie on your back on a mat with your legs straight and your hands under your hips or beside you.",
+"Press your lower back into the floor and brace your abs.",
+"Breathe out and raise your straight legs until they point at the ceiling.",
+"Lower them slowly until your heels are just above the floor, keeping your lower back down.",
+"Repeat without letting your feet rest on the floor."
+],
+"tips": [
+"Bend your knees a little if your lower back lifts off the floor."
+],
+"from": "d:flat-bench-leg-raises",
+"why": "The basic floor version of the leg raise. Source: https://www.muscleandstrength.com/exercises/abs"
+},
+{
+"id": "m:decline-leg-raise",
+"name": "Decline Leg Raise",
+"equipment": "Bodyweight",
+"primary": [
+"abs"
+],
+"secondary": [],
+"steps": [
+"Lie face up on a decline bench with your head at the top and hold the bench behind your head.",
+"Keep your legs straight and together, lifted just off the bench.",
+"Breathe out and raise your legs until they point straight up.",
+"Lower them slowly until they are level with the bench.",
+"Repeat without letting your back arch."
+],
+"tips": [
+"The steeper the bench, the harder it is."
+],
+"from": "x:Decline_Reverse_Crunch",
+"why": "Leg raise on the decline sit-up bench found in most gyms. Source: https://www.muscleandstrength.com/exercises/abs"
+},
+{
+"id": "m:seated-knee-tuck-floor",
+"name": "Seated Knee Tuck - Floor",
+"equipment": "Bodyweight",
+"primary": [
+"abs"
+],
+"secondary": [],
+"steps": [
+"Sit on a mat, lean back a little and put your hands on the floor behind your hips.",
+"Lift your feet just off the floor with your legs nearly straight.",
+"Breathe out and pull your knees in toward your chest while you lean your chest toward them.",
+"Push your legs back out slowly without touching the floor.",
+"Repeat at a steady pace."
+],
+"tips": [],
+"from": "x:Seated_Flat_Bench_Leg_Pull-In",
+"why": "Common no-equipment version of the seated knee tuck. Source: https://fitnessvolt.com/knee-tucks/"
+},
+{
+"id": "m:hanging-knee-raise",
+"name": "Hanging Knee Raise",
+"equipment": "Bodyweight",
+"primary": [
+"abs"
+],
+"secondary": [
+"forearm"
+],
+"steps": [
+"Hang from a pull-up bar with your arms straight and your hands shoulder-width apart.",
+"Brace your abs so your body does not swing.",
+"Breathe out and lift your knees toward your chest, rolling your hips up at the top.",
+"Lower your legs slowly until they hang straight again.",
+"Stop any swing before the next rep."
+],
+"tips": [
+"Easier than the straight-leg raise; a good first step."
+],
+"from": "x:Hanging_Leg_Raise",
+"why": "Very common bent-knee version of the hanging leg raise. Source: https://www.strengthlog.com/ab-exercises/"
+},
+{
+"id": "m:hanging-knee-raise-ab-straps",
+"name": "Hanging Knee Raise - Ab Straps",
+"equipment": "Bodyweight",
+"primary": [
+"abs"
+],
+"secondary": [],
+"steps": [
+"Hang a pair of ab straps (arm slings) on a pull-up bar, shoulder-width apart.",
+"Put your upper arms through the straps so you hang from your elbows.",
+"Breathe out and lift your knees toward your chest, rolling your hips up.",
+"Lower your legs slowly until they hang straight.",
+"Stop any swing before the next rep."
+],
+"tips": [],
+"from": "x:Hanging_Leg_Raise",
+"why": "Common gym attachment that removes grip from the hanging knee raise. Source: https://gymreapers.com/blogs/news/use-hanging-ab-straps-to-produce-a-stronger-core"
+},
+{
+"id": "m:hanging-oblique-knee-raise",
+"name": "Hanging Oblique Knee Raise",
+"equipment": "Bodyweight",
+"primary": [
+"abs"
+],
+"secondary": [
+"obliques"
+],
+"steps": [
+"Hang from a pull-up bar (or stand in the captain's chair) with your legs hanging down.",
+"Breathe out and lift your bent knees up and across toward one shoulder.",
+"Lower slowly to the middle.",
+"Lift the next rep toward the other shoulder.",
+"Keep alternating without swinging."
+],
+"tips": [],
+"from": "x:Hanging_Leg_Raise",
+"why": "Standard twisting version of the knee raise for the side abs. Source: https://fitnessvolt.com/captains-chair-exercises/"
+},
+{
+"id": "m:band-crunch-kneeling",
+"name": "Band Crunch - Kneeling",
+"equipment": "Bands",
+"primary": [
+"abs"
+],
+"secondary": [],
+"steps": [
+"Fix a resistance band high up, for example over a pull-up bar.",
+"Kneel facing it and hold the band by your head with both hands.",
+"Breathe out and crunch down, bringing your elbows toward your thighs.",
+"Hold for a moment, then rise slowly back up.",
+"Repeat with the hips staying still."
+],
+"tips": [],
+"from": "x:Cable_Crunch",
+"why": "Band version of the kneeling cable crunch, used when the cable is busy or at home. Source: https://barbell-logic.com/best-abs-exercise-banded-ab-crunch/"
+},
+{
+"id": "m:exercise-ball-rollout",
+"name": "Exercise Ball Rollout",
+"equipment": "Other",
+"primary": [
+"abs"
+],
+"secondary": [
+"front_deltoids"
+],
+"steps": [
+"Kneel on a mat with an exercise ball in front of you and rest your forearms on it.",
+"Brace your abs and squeeze your glutes so your back stays flat.",
+"Roll the ball forward slowly, letting your arms and hips move forward together.",
+"Stop before your lower back starts to sag.",
+"Pull the ball back with your abs to the start and repeat."
+],
+"tips": [
+"Easier than the ab wheel; a good first step."
+],
+"from": "d:ab-rollout-on-knees-with-barbell",
+"why": "Common easier rollout in commercial gyms. Source: https://fitbod.me/exercises/stability-ball-roll-out"
+},
+{
+"id": "m:ab-wheel-rollout-standing",
+"name": "Ab Wheel Rollout - Standing",
+"equipment": "Other",
+"primary": [
+"abs"
+],
+"secondary": [
+"front_deltoids",
+"lower_back"
+],
+"steps": [
+"Stand with your feet hip-width apart and bend down to put the ab wheel on the floor in front of your feet.",
+"Brace your abs hard and roll the wheel forward slowly.",
+"Go as far as you can while keeping your back flat (all the way only when strong enough).",
+"Pull the wheel back toward your feet with your abs and stand up.",
+"Repeat; stop the set when your back starts to sag."
+],
+"tips": [
+"Very hard: master the kneeling version first."
+],
+"from": "d:ab-rollout-with-barbell",
+"why": "The advanced standing ab wheel rollout. Source: https://www.strengthlog.com/ab-exercises/"
+},
+{
+"id": "m:high-plank",
+"name": "High Plank",
+"equipment": "Bodyweight",
+"primary": [
+"abs"
+],
+"secondary": [
+"front_deltoids",
+"chest"
+],
+"steps": [
+"Get into the top of a push-up: hands under your shoulders, arms straight, legs straight behind you.",
+"Brace your abs and squeeze your glutes so your body forms a straight line.",
+"Look at the floor just in front of your hands.",
+"Hold the position while breathing calmly.",
+"Stop when your hips start to sag or rise."
+],
+"tips": [],
+"from": "d:push-ups",
+"why": "Common straight-arm plank. Source: https://www.strengthlog.com/plank/"
+},
+{
+"id": "m:plank-weighted",
+"name": "Plank - Weighted",
+"equipment": "Other",
+"primary": [
+"abs"
+],
+"secondary": [],
+"steps": [
+"Get into a forearm plank with elbows under your shoulders.",
+"Have a partner put a weight plate on your upper back (not your lower back).",
+"Brace your abs and keep a straight line from head to heels.",
+"Hold while breathing calmly.",
+"Have the plate taken off before you come down."
+],
+"tips": [
+"Start with a small plate and add weight slowly."
+],
+"from": "x:Plank",
+"why": "Common way to make the plank harder in the gym. Source: https://www.strengthlog.com/weighted-plank/"
+},
+{
+"id": "m:plank-shoulder-taps",
+"name": "Plank - Shoulder Taps",
+"equipment": "Bodyweight",
+"primary": [
+"abs"
+],
+"secondary": [
+"obliques",
+"front_deltoids"
+],
+"steps": [
+"Get into a high plank with your hands under your shoulders and your feet a bit wider than hip-width.",
+"Brace your abs and squeeze your glutes.",
+"Lift one hand and tap the opposite shoulder, keeping your hips level.",
+"Put the hand back and tap with the other hand.",
+"Keep alternating slowly without rocking your hips."
+],
+"tips": [
+"Wider feet make it easier to keep the hips still."
+],
+"from": "d:push-ups",
+"why": "Common plank variation that adds an anti-rotation challenge. Source: https://www.strengthlog.com/plank-with-shoulder-taps"
+},
+{
+"id": "m:plank-forearms-on-exercise-ball",
+"name": "Plank - Forearms on Exercise Ball",
+"equipment": "Other",
+"primary": [
+"abs"
+],
+"secondary": [
+"front_deltoids"
+],
+"steps": [
+"Kneel behind an exercise ball and rest your forearms on top of it.",
+"Step your feet back one at a time until your body is straight from head to heels.",
+"Brace your abs and keep the ball still.",
+"Hold while breathing calmly.",
+"Put your knees down before you come off the ball."
+],
+"tips": [],
+"from": "x:Plank",
+"why": "Common harder plank on an unstable surface. Source: https://barbend.com/best-core-exercises-with-stability-ball/"
+},
+{
+"id": "m:side-plank-straight-arm",
+"name": "Side Plank - Straight Arm",
+"equipment": "Bodyweight",
+"primary": [
+"obliques"
+],
+"secondary": [
+"abs",
+"front_deltoids"
+],
+"steps": [
+"Lie on your side and put your lower hand on the floor right under your shoulder.",
+"Stack your feet (or put the top foot in front) and straighten your arm.",
+"Lift your hips until your body is straight from head to feet.",
+"Hold while breathing calmly, then lower.",
+"Change sides."
+],
+"tips": [],
+"from": "d:side-plank",
+"why": "Common hand-supported side plank. Source: https://barbend.com/side-plank-variations/"
+},
+{
+"id": "m:side-plank-hip-dips",
+"name": "Side Plank - Hip Dips",
+"equipment": "Bodyweight",
+"primary": [
+"obliques"
+],
+"secondary": [
+"abs"
+],
+"steps": [
+"Get into a forearm side plank with your elbow under your shoulder.",
+"Lower your hips slowly until they almost touch the floor.",
+"Breathe out and lift your hips back up until your body is straight, or slightly higher.",
+"Repeat for all reps.",
+"Change sides."
+],
+"tips": [],
+"from": "d:side-plank",
+"why": "Common moving version of the side plank. Source: https://www.muscleandstrength.com/exercises/side-plank-with-hip-dip"
+},
+{
+"id": "m:side-plank-knees-bent",
+"name": "Side Plank - Knees Bent",
+"equipment": "Bodyweight",
+"primary": [
+"obliques"
+],
+"secondary": [
+"abs"
+],
+"steps": [
+"Lie on your side with your knees bent about 90 degrees and your elbow under your shoulder.",
+"Lift your hips so your body is straight from head to knees.",
+"Keep your top hip stacked over the bottom one.",
+"Hold while breathing calmly, then lower.",
+"Change sides."
+],
+"tips": [
+"Good start before the full side plank."
+],
+"from": "d:side-plank",
+"why": "Standard easier side plank. Source: https://www.strengthlog.com/plank/"
+},
+{
+"id": "m:exercise-ball-pike",
+"name": "Exercise Ball Pike",
+"equipment": "Other",
+"primary": [
+"abs"
+],
+"secondary": [
+"front_deltoids"
+],
+"steps": [
+"Get into a straight-arm plank with your shins on an exercise ball and your hands under your shoulders.",
+"Brace your abs so your body is straight.",
+"Keeping your legs straight, lift your hips up high and roll the ball toward your hands.",
+"Lower your hips slowly back to the straight plank.",
+"Repeat without letting your back sag."
+],
+"tips": [
+"Learn the knee tuck first; the pike is harder."
+],
+"from": "d:exercise-ball-pull-in",
+"why": "Common advanced exercise ball move. Source: https://www.acefitness.org/resources/everyone/exercise-library/61/stability-ball-pikes/"
+},
+{
+"id": "m:suspension-pike",
+"name": "Suspension Pike",
+"equipment": "Other",
+"primary": [
+"abs"
+],
+"secondary": [
+"front_deltoids"
+],
+"steps": [
+"Put your feet in the foot cradles of the suspension straps and get into a straight-arm plank.",
+"Brace your abs so your body is straight.",
+"Keeping your legs straight, lift your hips up high so your feet swing toward your hands.",
+"Lower your hips slowly back to the straight plank.",
+"Repeat with control."
+],
+"tips": [],
+"from": "x:Suspended_Reverse_Crunch",
+"why": "Standard harder version of the suspension knee tuck. Source: https://www.acefitness.org/resources/everyone/exercise-library/88/trx-reg-suspended-pike/"
+},
+{
+"id": "m:dead-bug-heel-taps",
+"name": "Dead Bug - Heel Taps",
+"equipment": "Bodyweight",
+"primary": [
+"abs"
+],
+"secondary": [],
+"steps": [
+"Lie on your back with your hips and knees bent 90 degrees and your arms on the floor beside you.",
+"Press your lower back into the floor.",
+"Keeping the knee bent, lower one heel slowly until it taps the floor.",
+"Bring it back up and do the same with the other leg.",
+"Keep alternating; your lower back stays down the whole time."
+],
+"tips": [],
+"from": "x:Dead_Bug",
+"why": "Common easier start for the dead bug. Source: https://www.acefitness.org/resources/everyone/blog/6313/core-stability-exercises-to-improve-your-core-strength"
+},
+{
+"id": "m:bird-dog",
+"name": "Bird Dog",
+"equipment": "Bodyweight",
+"primary": [
+"abs"
+],
+"secondary": [
+"lower_back",
+"gluteal"
+],
+"steps": [
+"Kneel on all fours with your hands under your shoulders and your knees under your hips.",
+"Brace your abs so your back stays flat.",
+"Reach one arm forward and the opposite leg back until both are level with your body.",
+"Hold for a moment, then bring them back down slowly.",
+"Change sides and keep alternating."
+],
+"tips": [
+"Keep your hips level; do not lift the leg higher than your back."
+],
+"from": null,
+"why": "Classic core and back exercise, the hands-and-knees partner of the dead bug. Source: https://www.acefitness.org/exerciselibrary/14/bird-dog/"
+},
+{
+"id": "m:russian-twist-medicine-ball",
+"name": "Russian Twist - Medicine Ball",
+"equipment": "Other",
+"primary": [
+"obliques"
+],
+"secondary": [
+"abs"
+],
+"steps": [
+"Sit on a mat with your knees bent and your heels on the floor (or lifted for a harder version).",
+"Lean back a little with a straight back and hold a medicine ball in front of your chest.",
+"Turn your shoulders to one side and bring the ball beside your hip.",
+"Turn through the middle to the other side.",
+"Keep alternating at a steady pace."
+],
+"tips": [
+"Turn your chest, not just your arms."
+],
+"from": "x:Russian_Twist",
+"why": "The most common way to load the Russian twist. Source: https://www.strengthlog.com/russian-twist/"
+},
+{
+"id": "m:russian-twist-dumbbell",
+"name": "Russian Twist - Dumbbell",
+"equipment": "Dumbbell",
+"primary": [
+"obliques"
+],
+"secondary": [
+"abs"
+],
+"steps": [
+"Sit on a mat with your knees bent and your heels on the floor.",
+"Lean back a little with a straight back and hold one dumbbell by the ends in front of your chest.",
+"Turn your shoulders to one side and bring the dumbbell beside your hip.",
+"Turn through the middle to the other side.",
+"Keep alternating at a steady pace."
+],
+"tips": [],
+"from": "x:Russian_Twist",
+"why": "Common gym version with a dumbbell. Source: https://www.muscleandstrength.com/exercises/abs"
+},
+{
+"id": "m:cable-woodchop-horizontal",
+"name": "Cable Woodchop - Horizontal",
+"equipment": "Cable",
+"primary": [
+"obliques"
+],
+"secondary": [
+"abs",
+"front_deltoids"
+],
+"steps": [
+"Set a cable with a single handle at chest height and stand side-on to it, an arm's length away.",
+"Hold the handle with both hands, arms straight in front of your chest, feet shoulder-width apart.",
+"Turn your upper body away from the machine, pulling the handle straight across.",
+"Let your back foot pivot a little; keep your arms straight.",
+"Return slowly, do all reps, then change sides."
+],
+"tips": [],
+"from": "x:Standing_Cable_Wood_Chop",
+"why": "Very common middle-height cable rotation. Source: https://sweat.com/exercises/cable-woodchop"
+},
+{
+"id": "m:cable-woodchop-half-kneeling",
+"name": "Cable Woodchop - Half-Kneeling",
+"equipment": "Cable",
+"primary": [
+"obliques"
+],
+"secondary": [
+"abs"
+],
+"steps": [
+"Set a cable with a rope high and kneel on one knee side-on to it, the inside knee down.",
+"Hold the rope with both hands up by the machine side.",
+"Pull the rope down and across your body toward the outside hip.",
+"Keep your hips and chest facing forward as much as you can.",
+"Return slowly, do all reps, then change sides."
+],
+"tips": [
+"Put a pad under the knee."
+],
+"from": null,
+"why": "Common half-kneeling chop from physio and coaching programmes. Source: https://www.muscleandstrength.com/exercises/half-kneeling-cable-chop"
+},
+{
+"id": "m:woodchop-dumbbell",
+"name": "Woodchop - Dumbbell",
+"equipment": "Dumbbell",
+"primary": [
+"obliques"
+],
+"secondary": [
+"abs",
+"front_deltoids"
+],
+"steps": [
+"Stand with your feet a bit wider than shoulder-width and hold one dumbbell by the ends with both hands.",
+"Bend your knees and turn to bring the dumbbell beside your outside knee.",
+"Stand up and turn, lifting the dumbbell diagonally across your body above the opposite shoulder.",
+"Lower it back along the same line with control.",
+"Do all reps, then change sides."
+],
+"tips": [
+"Keep your arms almost straight and your back long."
+],
+"from": "x:Standing_Cable_Wood_Chop",
+"why": "Common free-weight woodchop. Source: https://experiencelife.lifetime.life/article/how-to-do-the-wood-chop/"
+},
+{
+"id": "m:woodchop-medicine-ball",
+"name": "Woodchop - Medicine Ball",
+"equipment": "Other",
+"primary": [
+"obliques"
+],
+"secondary": [
+"abs",
+"front_deltoids"
+],
+"steps": [
+"Stand with your feet a bit wider than shoulder-width and hold a medicine ball with both hands.",
+"Lift the ball above one shoulder with your arms almost straight.",
+"Chop it down and across your body to the outside of the opposite knee, bending your knees.",
+"Lift it back up along the same line.",
+"Do all reps, then change sides."
+],
+"tips": [],
+"from": "x:Standing_Cable_Wood_Chop",
+"why": "Common functional-area woodchop. Source: https://sweat.com/exercises/medicine-ball-woodchop"
+},
+{
+"id": "m:woodchop-band",
+"name": "Woodchop - Band",
+"equipment": "Bands",
+"primary": [
+"obliques"
+],
+"secondary": [
+"abs"
+],
+"steps": [
+"Fix a resistance band high up and stand side-on to it.",
+"Hold the band with both hands above the near shoulder.",
+"Pull it down and across your body toward the outside knee, turning your upper body.",
+"Return slowly against the band.",
+"Do all reps, then change sides."
+],
+"tips": [],
+"from": "x:Standing_Cable_Wood_Chop",
+"why": "Band version of the cable woodchop (band anchored high). Source: https://www.healthline.com/health/fitness/wood-chop-exercise"
+},
+{
+"id": "m:torso-rotation-machine",
+"name": "Torso Rotation Machine",
+"equipment": "Machine",
+"primary": [
+"obliques"
+],
+"secondary": [
+"abs"
+],
+"steps": [
+"Sit in the rotary torso machine and set the start so you begin turned to one side.",
+"Lock your legs or knees under the pads and put your chest against the chest pad, holding the handles lightly.",
+"Breathe out and turn your upper body to the middle and past it, using your waist, not your arms.",
+"Return slowly to the start.",
+"Do all reps, then set the machine for the other side."
+],
+"tips": [
+"Use a light weight and a range you can control."
+],
+"from": null,
+"why": "Rotary torso machine found in most commercial gyms (Hoist, Technogym, Life Fitness, Precor). Source: https://www.hoistfitness.com/pages/rs-1602-rotary-torso"
+},
+{
+"id": "m:pallof-press-band",
+"name": "Pallof Press - Band",
+"equipment": "Bands",
+"primary": [
+"abs"
+],
+"secondary": [
+"obliques"
+],
+"steps": [
+"Fix a band at chest height and stand side-on to it, far enough away that it is stretched.",
+"Hold the band at the middle of your chest with both hands, feet shoulder-width apart.",
+"Press your hands straight out until your arms are straight; do not let the band turn you.",
+"Hold for 1-2 seconds, then bring your hands back to your chest.",
+"Do all reps, then change sides."
+],
+"tips": [],
+"from": "x:Pallof_Press_With_Rotation",
+"why": "Common band version of the Pallof press. Source: https://library.theprehabguys.com/vimeo-video/half-kneeling-pallof-press-band/"
+},
+{
+"id": "m:pallof-press-half-kneeling",
+"name": "Pallof Press - Half-Kneeling",
+"equipment": "Cable",
+"primary": [
+"abs"
+],
+"secondary": [
+"obliques",
+"gluteal"
+],
+"steps": [
+"Set a cable at chest height and kneel on one knee side-on to it, the knee nearest the cable down.",
+"Hold the handle at the middle of your chest with both hands, body tall.",
+"Press your hands straight out until your arms are straight; keep your hips and chest facing forward.",
+"Hold for 1-2 seconds, then bring your hands back.",
+"Do all reps, then change sides."
+],
+"tips": [
+"Squeeze the glute of the kneeling leg."
+],
+"from": null,
+"why": "Standard half-kneeling version. Source: https://www.muscleandstrength.com/exercises/half-kneeling-pallof-press"
+},
+{
+"id": "m:cable-side-bend-low-pulley",
+"name": "Cable Side Bend - Low Pulley",
+"equipment": "Cable",
+"primary": [
+"obliques"
+],
+"secondary": [
+"abs"
+],
+"steps": [
+"Attach a single handle to a low pulley and stand side-on to it.",
+"Hold the handle in the hand nearest the machine, arm straight, feet shoulder-width apart.",
+"Let the cable pull you down to the side a little.",
+"Breathe out and bend up and away from the machine, past straight.",
+"Return slowly, do all reps, then change sides."
+],
+"tips": [
+"Bend straight to the side; do not lean forward or back."
+],
+"from": "d:side-bend-with-dumbbell",
+"why": "Very common cable side bend. Source: https://fitnessvolt.com/cable-side-bend/"
+},
+{
+"id": "m:side-bend-kettlebell",
+"name": "Side Bend - Kettlebell",
+"equipment": "Kettlebell",
+"primary": [
+"obliques"
+],
+"secondary": [
+"abs"
+],
+"steps": [
+"Stand with your feet shoulder-width apart and hold a kettlebell in one hand by your side.",
+"Put your other hand on your hip or behind your head.",
+"Bend slowly to the side of the kettlebell, sliding it down your leg.",
+"Breathe out and bend up past straight toward the other side.",
+"Do all reps, then change hands."
+],
+"tips": [],
+"from": "d:side-bend-with-dumbbell",
+"why": "Common kettlebell version of the side bend. Source: https://www.muscleandstrength.com/exercises/abs"
+},
+{
+"id": "m:windmill-dumbbell",
+"name": "Windmill - Dumbbell",
+"equipment": "Dumbbell",
+"primary": [
+"obliques"
+],
+"secondary": [
+"gluteal",
+"hamstring",
+"front_deltoids"
+],
+"steps": [
+"Press a dumbbell overhead with one arm and turn your feet about 45 degrees away from that arm.",
+"Look up at the dumbbell and keep the arm straight.",
+"Push your hip out to the dumbbell side and bend down, sliding your free hand down the inside of your front leg.",
+"Go as low as you can with a flat back, then stand back up.",
+"Do all reps, then change sides."
+],
+"tips": [
+"Start light; the arm must stay locked and straight up."
+],
+"from": "x:Kettlebell_Windmill",
+"why": "Same movement as the kettlebell windmill with the more common dumbbell. Source: https://fitnessvolt.com/windmill-exercise/"
+},
+{
+"id": "m:medicine-ball-slam-rotational",
+"name": "Medicine Ball Slam - Rotational",
+"equipment": "Other",
+"primary": [
+"obliques"
+],
+"secondary": [
+"abs",
+"front_deltoids"
+],
+"steps": [
+"Stand with your feet shoulder-width apart and hold a non-bouncing slam ball with both hands.",
+"Lift the ball above your head, reaching tall.",
+"Turn and slam it down beside one foot, bending your knees as you go.",
+"Pick it up, lift it overhead again and slam it beside the other foot.",
+"Keep alternating."
+],
+"tips": [
+"Use a slam ball that does not bounce back at your face."
+],
+"from": "x:One-Arm_Medicine_Ball_Slam",
+"why": "Common rotational slam in gym functional areas (ACE lists it as advanced). Source: https://www.acefitness.org/resources/everyone/exercise-library/287/rotational-slam/"
+},
+{
+"id": "m:v-up-holding-a-weight",
+"name": "V-Up - Holding a Weight",
+"equipment": "Other",
+"primary": [
+"abs"
+],
+"secondary": [],
+"steps": [
+"Lie on your back with your legs straight and a light dumbbell or medicine ball held in both hands over your head.",
+"Brace your abs and press your lower back into the floor.",
+"Breathe out and lift your arms and legs together, bringing the weight toward your feet.",
+"Balance briefly on your hips at the top.",
+"Lower slowly back to the start and repeat."
+],
+"tips": [
+"Use a light weight; bend your knees if your back arches."
+],
+"from": "x:Jackknife_Sit-Up",
+"why": "Common loaded version of the V-up. Source: https://www.muscleandstrength.com/exercises/abs"
+},
+{
+"id": "m:squat-paused",
+"name": "Squat - Paused",
+"equipment": "Barbell",
+"primary": [
+"quadriceps"
+],
+"secondary": [
+"gluteal",
+"hamstring",
+"adductor",
+"lower_back"
+],
+"steps": [
+"Set the bar in a rack at about chest height, step under it and rest it on your upper back.",
+"Lift it off, step back and stand with your feet about shoulder width apart, toes slightly out.",
+"Brace your stomach and squat down until your thighs are at least parallel to the floor.",
+"Stay still at the bottom for 1-3 seconds while keeping your back tight.",
+"Drive up through your whole foot to standing, then repeat."
+],
+"tips": [
+"Use about 10-20 % less weight than for normal squats."
+],
+"from": "d:barbell-squat",
+"why": "Very common strength variation in powerlifting and general training. Source: https://www.strengthlog.com/pause-squat/"
+},
+{
+"id": "m:squat-low-bar",
+"name": "Squat - Low Bar",
+"equipment": "Barbell",
+"primary": [
+"quadriceps"
+],
+"secondary": [
+"gluteal",
+"hamstring",
+"adductor",
+"lower_back"
+],
+"steps": [
+"Set the bar in a rack and step under it so it rests across the back of your shoulders, a few cm lower than a normal squat (on the rear shoulder muscles).",
+"Hold the bar a bit wider than shoulders, elbows pointing back, and lift it off.",
+"Stand with feet shoulder width apart, toes slightly out.",
+"Push your hips back and lean your chest a bit more forward than in a high-bar squat as you squat to parallel.",
+"Drive up, pushing your hips forward, and stand tall."
+],
+"tips": [
+"Keep the bar over the middle of your foot the whole time."
+],
+"from": "d:barbell-squat",
+"why": "The standard squat style in powerlifting gyms. Source: https://fitnessvolt.com/low-bar-squat/"
+},
+{
+"id": "m:squat-safety-bar",
+"name": "Squat - Safety Bar",
+"equipment": "Barbell",
+"primary": [
+"quadriceps"
+],
+"secondary": [
+"gluteal",
+"hamstring",
+"upper_back",
+"lower_back"
+],
+"steps": [
+"Set the safety squat bar (padded yoke bar with front handles) in the rack at chest height.",
+"Step under it so the pads rest on your shoulders, and hold the front handles.",
+"Lift it off, step back and set your feet shoulder width apart.",
+"Keep your chest up and squat down until your thighs are parallel to the floor.",
+"Drive up to standing and rack the bar carefully when done."
+],
+"tips": [
+"Good choice when your shoulders or wrists hurt in a normal back squat."
+],
+"from": "d:barbell-squat",
+"why": "Found in most strength-focused and many commercial gyms. Source: https://www.strengthlog.com/safety-bar-squat/"
+},
+{
+"id": "m:front-squat-smith-machine",
+"name": "Front Squat - Smith Machine",
+"equipment": "Machine",
+"primary": [
+"quadriceps"
+],
+"secondary": [
+"gluteal",
+"abs"
+],
+"steps": [
+"Set the Smith bar at upper-chest height and step under it so it rests on the front of your shoulders.",
+"Cross your arms over the bar (or use a clean grip) and keep your elbows high.",
+"Twist the bar off the hooks and set your feet shoulder width apart, a little in front of the bar.",
+"Keep your upper body upright and squat down until your thighs are parallel to the floor.",
+"Push up to standing and twist the bar back onto the hooks when done."
+],
+"tips": [],
+"from": "d:front-squat-with-barbell",
+"why": "Common Smith machine variation in commercial gyms. Source: https://www.strengthlog.com/smith-machine-front-squat/"
+},
+{
+"id": "m:goblet-squat-dumbbell",
+"name": "Goblet Squat - Dumbbell",
+"equipment": "Dumbbell",
+"primary": [
+"quadriceps"
+],
+"secondary": [
+"gluteal",
+"adductor",
+"abs"
+],
+"steps": [
+"Hold one dumbbell upright against your chest with both hands under the top plate.",
+"Stand with feet a bit wider than shoulders, toes slightly out.",
+"Keep your chest up and squat down between your legs, elbows inside your knees.",
+"Go as deep as you can with a straight back.",
+"Push up through your whole foot to standing."
+],
+"tips": [
+"A great first squat for beginners."
+],
+"from": "x:Goblet_Squat",
+"why": "One of the most used squat versions in every gym. Source: https://www.strengthlog.com/goblet-squat/"
+},
+{
+"id": "m:landmine-squat",
+"name": "Landmine Squat",
+"equipment": "Barbell",
+"primary": [
+"quadriceps"
+],
+"secondary": [
+"gluteal",
+"abs"
+],
+"steps": [
+"Put one end of a barbell in a landmine holder (or a corner) and load the other end.",
+"Hold the loaded end with both hands at your chest and step back so you lean slightly towards it.",
+"Stand with feet shoulder width apart.",
+"Squat down until your thighs are about parallel, keeping the bar against your chest.",
+"Push up to standing."
+],
+"tips": [],
+"from": "x:Goblet_Squat",
+"why": "Common in gyms with a landmine station. Source: https://www.strengthlog.com/landmine-squat/"
+},
+{
+"id": "m:sumo-squat-kettlebell",
+"name": "Sumo Squat - Kettlebell",
+"equipment": "Kettlebell",
+"primary": [
+"quadriceps"
+],
+"secondary": [
+"adductor",
+"gluteal"
+],
+"steps": [
+"Stand with feet wide apart, toes pointing out about 45 degrees.",
+"Hold one kettlebell by the handle with both hands, arms straight, between your legs.",
+"Keep your chest up and bend your knees out over your toes to squat down.",
+"Lower until your thighs are about parallel to the floor.",
+"Squeeze your glutes and inner thighs to stand up."
+],
+"tips": [],
+"from": "d:pile-squat-with-dumbbell",
+"why": "Common glute and inner-thigh exercise. Source: https://www.strengthlog.com/sumo-squat/"
+},
+{
+"id": "m:reverse-hack-squat-machine",
+"name": "Reverse Hack Squat - Machine",
+"equipment": "Machine",
+"primary": [
+"gluteal",
+"quadriceps"
+],
+"secondary": [
+"hamstring"
+],
+"steps": [
+"Step into the hack squat machine facing the back pad, with your chest against it and the shoulder pads on your shoulders.",
+"Place your feet shoulder width apart in the middle of the platform.",
+"Stand up to release the safety handles.",
+"Push your hips back and squat down until your thighs are about parallel to the platform.",
+"Push through your heels to stand up, then lock the safety handles when done."
+],
+"tips": [
+"Gives more glute and hamstring work than the normal hack squat."
+],
+"from": null,
+"why": "Most hack squat machines in commercial gyms can be used this way. Source: https://fitnessvolt.com/reverse-hack-squat/"
+},
+{
+"id": "m:pendulum-squat-machine",
+"name": "Pendulum Squat - Machine",
+"equipment": "Machine",
+"primary": [
+"quadriceps"
+],
+"secondary": [
+"gluteal"
+],
+"steps": [
+"Step into the pendulum squat machine with your back against the pad and shoulders under the pads.",
+"Place your feet shoulder width apart on the platform.",
+"Release the safety lever.",
+"Bend your knees and let the pad swing down until your knees are fully bent or your thighs pass parallel.",
+"Push through your whole foot to come back up, then lock the lever when done."
+],
+"tips": [],
+"from": "d:hack-squat-machine",
+"why": "Increasingly common quad machine in commercial gyms. Source: https://www.strengthlog.com/pendulum-squat/"
+},
+{
+"id": "m:belt-squat-machine",
+"name": "Belt Squat - Machine",
+"equipment": "Machine",
+"primary": [
+"quadriceps"
+],
+"secondary": [
+"gluteal",
+"adductor"
+],
+"steps": [
+"Put the belt around your hips and clip it to the machine.",
+"Stand on the platform with feet shoulder width apart and hold the handles lightly.",
+"Stand up to lift the weight and release the safety stop.",
+"Squat down until your thighs are about parallel to the floor.",
+"Push up to standing and put the safety stop back when done."
+],
+"tips": [
+"Good when your back needs a rest from barbell squats."
+],
+"from": "x:Weighted_Squat",
+"why": "Found in many newer commercial gyms. Source: https://www.strengthlog.com/belt-squats/"
+},
+{
+"id": "m:leg-press-wide-stance",
+"name": "Leg Press - Wide Stance",
+"equipment": "Machine",
+"primary": [
+"quadriceps",
+"gluteal"
+],
+"secondary": [
+"adductor",
+"hamstring"
+],
+"steps": [
+"Sit in the leg press with your back and hips flat against the pad.",
+"Place your feet wide and high on the platform, toes slightly out.",
+"Push the platform up and release the safety handles.",
+"Lower the platform until your knees are bent about 90 degrees, without your lower back lifting off the pad.",
+"Push the platform back up without locking your knees, then lock the safety handles when done."
+],
+"tips": [],
+"from": "d:leg-press",
+"why": "Standard foot placement for more glute and inner-thigh work. Source: https://fitnessvolt.com/leg-press-foot-placements/"
+},
+{
+"id": "m:leg-press-one-leg",
+"name": "Leg Press - One Leg",
+"equipment": "Machine",
+"primary": [
+"quadriceps"
+],
+"secondary": [
+"gluteal",
+"hamstring"
+],
+"steps": [
+"Sit in the leg press and place one foot in the middle of the platform.",
+"Use a light weight; rest the other foot on the floor or frame.",
+"Release the safety handles and lower the platform slowly until your knee is bent about 90 degrees.",
+"Push it back up without locking the knee.",
+"Do all reps, then switch legs."
+],
+"tips": [
+"Start with less than half of your two-leg weight."
+],
+"from": "d:leg-press",
+"why": "Common way to train each leg on its own. Source: https://www.strengthlog.com/leg-press/ (section 'One-Legged Variations')"
+},
+{
+"id": "m:leg-press-seated-machine",
+"name": "Leg Press - Seated Machine",
+"equipment": "Machine",
+"primary": [
+"quadriceps"
+],
+"secondary": [
+"gluteal",
+"hamstring"
+],
+"steps": [
+"Adjust the seat so your knees are bent about 90 degrees when your feet are on the plate.",
+"Place your feet shoulder width apart and hold the side handles.",
+"Push the plate away until your legs are almost straight (do not lock your knees).",
+"Let the plate come back slowly until your knees are bent about 90 degrees again.",
+"Repeat."
+],
+"tips": [],
+"from": "d:leg-press",
+"why": "The selectorised leg press found in almost every Danish commercial gym. Source: https://www.strengthlog.com/leg-press/ (section 'Seated Leg Press')"
+},
+{
+"id": "m:lunge-bodyweight",
+"name": "Lunge - Bodyweight",
+"equipment": "Bodyweight",
+"primary": [
+"quadriceps"
+],
+"secondary": [
+"gluteal",
+"hamstring"
+],
+"steps": [
+"Stand tall with your feet hip width apart, hands on your hips.",
+"Take a long step forward with one leg.",
+"Bend both knees until the back knee almost touches the floor; keep the front knee over the foot.",
+"Push off the front foot to step back to standing.",
+"Switch legs and repeat."
+],
+"tips": [],
+"from": "x:Bodyweight_Walking_Lunge",
+"why": "Basic lunge done in warm-ups and home workouts everywhere. Source: https://www.strengthlog.com/body-weight-lunge/"
+},
+{
+"id": "m:curtsy-lunge-dumbbells",
+"name": "Curtsy Lunge - Dumbbells",
+"equipment": "Dumbbell",
+"primary": [
+"gluteal"
+],
+"secondary": [
+"quadriceps",
+"adductor",
+"abductors"
+],
+"steps": [
+"Stand with feet hip width apart, a dumbbell in each hand at your sides.",
+"Step one leg back and diagonally behind the other, as in a curtsy.",
+"Bend both knees until the back knee is close to the floor, hips facing forward.",
+"Push through the front heel to return to standing.",
+"Switch sides and repeat."
+],
+"tips": [],
+"from": "d:rear-lunges-with-dumbbell",
+"why": "Popular glute exercise in commercial gym programmes. Source: https://www.strengthlog.com/curtsy-lunge/"
+},
+{
+"id": "m:walking-lunge-dumbbells",
+"name": "Walking Lunge - Dumbbells",
+"equipment": "Dumbbell",
+"primary": [
+"quadriceps"
+],
+"secondary": [
+"gluteal",
+"hamstring",
+"calves"
+],
+"steps": [
+"Stand tall with a dumbbell in each hand at your sides.",
+"Take a long step forward and bend both knees until the back knee almost touches the floor.",
+"Push through the front heel and bring the back foot forward past the front foot into the next step.",
+"Keep your upper body upright and your front knee over your foot.",
+"Keep walking until you have done all the steps on both legs."
+],
+"tips": [
+"Count one step on each leg as one rep, or count every step."
+],
+"from": "d:dumbbell-lunges",
+"why": "The most common walking lunge in gyms. Source: https://www.strengthlog.com/dumbbell-walking-lunge/"
+},
+{
+"id": "m:reverse-lunge-smith-machine",
+"name": "Reverse Lunge - Smith Machine",
+"equipment": "Machine",
+"primary": [
+"quadriceps",
+"gluteal"
+],
+"secondary": [
+"hamstring",
+"adductor"
+],
+"steps": [
+"Set the Smith bar at shoulder height, step under it and rest it on your upper back.",
+"Twist the bar off the hooks and stand with both feet under the bar.",
+"Step one foot back and bend both knees until the back knee almost touches the floor.",
+"Push through the front heel to bring the back foot in and stand up.",
+"Do all reps, then switch legs."
+],
+"tips": [],
+"from": "d:rear-lunges-with-barbell",
+"why": "Common Smith machine leg exercise. Source: https://www.strengthlog.com/smith-machine-lunge/"
+},
+{
+"id": "m:reverse-lunge-bodyweight",
+"name": "Reverse Lunge - Bodyweight",
+"equipment": "Bodyweight",
+"primary": [
+"quadriceps"
+],
+"secondary": [
+"gluteal",
+"hamstring"
+],
+"steps": [
+"Stand tall with feet hip width apart, hands on your hips.",
+"Step one foot back about 60-90 cm.",
+"Bend both knees until the back knee almost touches the floor.",
+"Push through the front heel to step back to standing.",
+"Switch legs and repeat."
+],
+"tips": [
+"Easier on the knees than the forward lunge."
+],
+"from": "x:Bodyweight_Walking_Lunge",
+"why": "Very common bodyweight lunge. Source: https://www.strengthlog.com/reverse-body-weight-lunges/"
+},
+{
+"id": "m:side-lunge-bodyweight",
+"name": "Side Lunge - Bodyweight",
+"equipment": "Bodyweight",
+"primary": [
+"quadriceps"
+],
+"secondary": [
+"adductor",
+"gluteal"
+],
+"steps": [
+"Stand tall with feet together, hands in front of your chest.",
+"Take a wide step out to one side.",
+"Bend that knee and push your hips back, keeping the other leg straight and both feet flat.",
+"Push off the bent leg to come back to the start.",
+"Switch sides and repeat."
+],
+"tips": [],
+"from": "d:side-squats-with-barbell",
+"why": "Common warm-up and inner-thigh exercise. Source: https://www.strengthlog.com/side-lunges-bodyweight/"
+},
+{
+"id": "m:split-squat-dumbbells",
+"name": "Split Squat - Dumbbells",
+"equipment": "Dumbbell",
+"primary": [
+"quadriceps"
+],
+"secondary": [
+"gluteal",
+"hamstring"
+],
+"steps": [
+"Hold a dumbbell in each hand and take a long step forward into a split stance.",
+"Lift the back heel so you stand on the ball of the back foot.",
+"Lower straight down until the back knee almost touches the floor.",
+"Push up through the front foot without moving your feet.",
+"Do all reps, then switch legs."
+],
+"tips": [],
+"from": "d:dumbbell-lunges",
+"why": "Standard beginner version before the Bulgarian split squat. Source: https://fitnessvolt.com/split-squat/"
+},
+{
+"id": "m:bulgarian-split-squat-bodyweight",
+"name": "Bulgarian Split Squat - Bodyweight",
+"equipment": "Bodyweight",
+"primary": [
+"quadriceps"
+],
+"secondary": [
+"gluteal",
+"hamstring"
+],
+"steps": [
+"Stand about one long step in front of a bench, facing away from it.",
+"Put the top of one foot on the bench behind you.",
+"Lower straight down until your front thigh is about parallel to the floor.",
+"Push up through the front heel.",
+"Do all reps, then switch legs."
+],
+"tips": [
+"Hold on to something for balance the first times."
+],
+"from": "x:Split_Squat_with_Dumbbells",
+"why": "Very common leg exercise, often done before adding dumbbells. Source: https://www.strengthlog.com/bulgarian-split-squat/"
+},
+{
+"id": "m:step-up-lateral-dumbbells",
+"name": "Step-Up - Lateral, Dumbbells",
+"equipment": "Dumbbell",
+"primary": [
+"quadriceps"
+],
+"secondary": [
+"gluteal",
+"abductors"
+],
+"steps": [
+"Stand side-on to a low box or step, a dumbbell in each hand.",
+"Put the foot nearest the box on top of it.",
+"Push through that foot to stand up on the box, bringing the other foot up next to it.",
+"Lower the outside foot back to the floor slowly.",
+"Do all reps, then switch sides."
+],
+"tips": [],
+"from": "d:step-ups-with-dumbbells",
+"why": "Common knee-friendly step-up variation. Source: https://fitnessvolt.com/lateral-step-up/"
+},
+{
+"id": "m:pistol-squat-bodyweight",
+"name": "Pistol Squat - Bodyweight",
+"equipment": "Bodyweight",
+"primary": [
+"quadriceps"
+],
+"secondary": [
+"gluteal",
+"hamstring",
+"abs"
+],
+"steps": [
+"Stand on one leg with the other leg held straight out in front of you.",
+"Reach your arms forward for balance.",
+"Bend the standing knee and sit down as deep as you can with control.",
+"Push up through the whole foot to standing.",
+"Do all reps, then switch legs."
+],
+"tips": [
+"Start by squatting down to a bench on one leg, or hold on to a post."
+],
+"from": "x:Kettlebell_Pistol_Squat",
+"why": "Classic bodyweight leg exercise. Source: https://www.strengthlog.com/pistol-squat/"
+},
+{
+"id": "m:sissy-squat-bodyweight",
+"name": "Sissy Squat - Bodyweight",
+"equipment": "Bodyweight",
+"primary": [
+"quadriceps"
+],
+"secondary": [],
+"steps": [
+"Stand with feet hip width apart and hold a post or rack with one hand.",
+"Rise onto the balls of your feet.",
+"Bend your knees forward and lean back, keeping a straight line from knees to shoulders.",
+"Lower as far as is comfortable for your knees.",
+"Push through the balls of your feet to come back up."
+],
+"tips": [
+"Go only as deep as your knees allow."
+],
+"from": "d:weighted-sissy-squat-with-weight-plate",
+"why": "Classic quad exercise for leg day. Source: https://fitnessvolt.com/sissy-squat/"
+},
+{
+"id": "m:jump-squat-dumbbells",
+"name": "Jump Squat - Dumbbells",
+"equipment": "Dumbbell",
+"primary": [
+"quadriceps"
+],
+"secondary": [
+"gluteal",
+"hamstring",
+"calves"
+],
+"steps": [
+"Hold a light dumbbell in each hand at your sides, feet shoulder width apart.",
+"Squat down quickly until your thighs are about parallel.",
+"Jump straight up as high as you can.",
+"Land softly on the balls of your feet and go straight into the next squat.",
+"Keep the weight light (about 10-20 % of your squat)."
+],
+"tips": [],
+"from": "x:Freehand_Jump_Squat",
+"why": "Common power exercise for athletes. Source: https://fitnessvolt.com/dumbbell-squat-jump/"
+},
+{
+"id": "m:lying-leg-curl-one-leg",
+"name": "Lying Leg Curl - One Leg",
+"equipment": "Machine",
+"primary": [
+"hamstring"
+],
+"secondary": [
+"calves"
+],
+"steps": [
+"Lie face down on the leg curl machine with the pad just above your heels and your knees just past the bench edge.",
+"Hold the handles and take one leg off the pad.",
+"Curl the working heel towards your bottom as far as you can.",
+"Lower slowly until the leg is almost straight.",
+"Do all reps, then switch legs."
+],
+"tips": [],
+"from": "d:lying-leg-curl-machine",
+"why": "Common way to even out left/right strength. Source: https://www.strengthlog.com/one-legged-lying-leg-curl/"
+},
+{
+"id": "m:seated-leg-curl-one-leg",
+"name": "Seated Leg Curl - One Leg",
+"equipment": "Machine",
+"primary": [
+"hamstring"
+],
+"secondary": [
+"calves"
+],
+"steps": [
+"Sit in the seated leg curl machine and lock the thigh pad down on your thighs.",
+"Put one leg on the lower pad, just above the heel, and keep the other leg free.",
+"Pull the heel down and back as far as you can.",
+"Let the pad come back up slowly until the knee is almost straight.",
+"Do all reps, then switch legs."
+],
+"tips": [],
+"from": "d:seated-leg-curl",
+"why": "Standard machine, used one leg at a time. Source: https://www.strengthlog.com/one-legged-seated-leg-curl/"
+},
+{
+"id": "m:lying-leg-curl-dumbbell",
+"name": "Lying Leg Curl - Dumbbell",
+"equipment": "Dumbbell",
+"primary": [
+"hamstring"
+],
+"secondary": [
+"calves"
+],
+"steps": [
+"Lie face down on a flat bench with your knees just past the end.",
+"Have a partner place a light dumbbell between your feet, or pick it up carefully with your feet.",
+"Squeeze the dumbbell and curl your heels towards your bottom.",
+"Lower slowly until your legs are almost straight.",
+"Repeat, keeping your hips on the bench."
+],
+"tips": [
+"Use a light weight: the dumbbell must not slip."
+],
+"from": "d:lying-leg-curl-machine",
+"why": "Common when no leg curl machine is free. Source: https://fitnessvolt.com/dumbbell-leg-curl/"
+},
+{
+"id": "m:standing-leg-curl-cable",
+"name": "Standing Leg Curl - Cable",
+"equipment": "Cable",
+"primary": [
+"hamstring"
+],
+"secondary": [
+"calves"
+],
+"steps": [
+"Put an ankle strap on one leg and clip it to a low cable pulley.",
+"Stand facing the machine and hold it for balance.",
+"Keep your thighs side by side and curl your heel towards your bottom.",
+"Lower slowly until the leg is straight.",
+"Do all reps, then switch legs."
+],
+"tips": [],
+"from": "d:standing-leg-curls",
+"why": "Common cable alternative to the leg curl machine. Sources: https://www.muscleandstrength.com/exercises/standing-cable-hamstring-curl.html, https://www.strengthlog.com/standing-leg-curl/"
+},
+{
+"id": "m:single-leg-romanian-deadlift-dumbbell",
+"name": "Single-Leg Romanian Deadlift - Dumbbell",
+"equipment": "Dumbbell",
+"primary": [
+"hamstring"
+],
+"secondary": [
+"gluteal",
+"lower_back"
+],
+"steps": [
+"Stand on one leg with a slight bend in the knee, a dumbbell in the opposite hand.",
+"Hinge forward at the hip, letting the free leg go straight back behind you.",
+"Lower the dumbbell towards the floor until you feel a stretch in the back of the standing leg; keep your back straight and hips level.",
+"Squeeze the glute of the standing leg to come back up.",
+"Do all reps, then switch legs."
+],
+"tips": [
+"Hold on to a bench with the free hand if balance is hard."
+],
+"from": "x:Kettlebell_One-Legged_Deadlift",
+"why": "Very common single-leg hamstring and glute exercise. Source: https://www.strengthlog.com/single-leg-romanian-deadlift/"
+},
+{
+"id": "m:kettlebell-swing-two-hands",
+"name": "Kettlebell Swing - Two Hands",
+"equipment": "Kettlebell",
+"primary": [
+"gluteal",
+"hamstring"
+],
+"secondary": [
+"lower_back",
+"abs",
+"front_deltoids"
+],
+"steps": [
+"Stand with feet a bit wider than shoulders, a kettlebell on the floor about 30 cm in front of you.",
+"Hinge at the hips, grab the handle with both hands and hike it back between your legs.",
+"Snap your hips forward and squeeze your glutes so the kettlebell floats up to chest height, arms straight.",
+"Let it fall back between your legs while you hinge at the hips again.",
+"Keep a straight back the whole time; park the kettlebell on the floor when done."
+],
+"tips": [
+"The power comes from the hips, not the arms."
+],
+"from": "x:One-Arm_Kettlebell_Swings",
+"why": "The standard kettlebell exercise in every gym and class. Source: https://www.strengthlog.com/kettlebell-swing/"
+},
+{
+"id": "m:hip-thrust-machine",
+"name": "Hip Thrust - Machine",
+"equipment": "Machine",
+"primary": [
+"gluteal"
+],
+"secondary": [
+"hamstring"
+],
+"steps": [
+"Sit in the hip thrust machine with your upper back against the pad and the belt or pad over your hips.",
+"Place your feet flat, about hip width apart, knees bent.",
+"Push through your heels and lift your hips until your body is straight from shoulders to knees.",
+"Squeeze your glutes at the top for a second.",
+"Lower your hips slowly and repeat."
+],
+"tips": [],
+"from": "x:Barbell_Hip_Thrust",
+"why": "Hip thrust machines are now common in commercial gyms. Source: https://www.strengthlog.com/hip-thrust-machine/"
+},
+{
+"id": "m:hip-thrust-smith-machine",
+"name": "Hip Thrust - Smith Machine",
+"equipment": "Machine",
+"primary": [
+"gluteal"
+],
+"secondary": [
+"hamstring"
+],
+"steps": [
+"Put a bench sideways in the Smith machine and set the bar low.",
+"Sit on the floor with your upper back against the bench and the padded bar over your hips.",
+"Place your feet flat, hip width apart, and twist the bar off the hooks.",
+"Push your hips up until your body is straight from shoulders to knees, squeeze your glutes.",
+"Lower slowly, repeat, and twist the bar back onto the hooks when done."
+],
+"tips": [
+"Use a bar pad or folded mat over your hips."
+],
+"from": "x:Barbell_Hip_Thrust",
+"why": "Common way to hip thrust when no machine is free. Source: https://www.strengthlog.com/smith-machine-hip-thrust/"
+},
+{
+"id": "m:hip-thrust-dumbbell",
+"name": "Hip Thrust - Dumbbell",
+"equipment": "Dumbbell",
+"primary": [
+"gluteal"
+],
+"secondary": [
+"hamstring"
+],
+"steps": [
+"Sit on the floor with your upper back against a bench.",
+"Hold one dumbbell across your hips with both hands.",
+"Place your feet flat, hip width apart, knees bent.",
+"Push your hips up until your body is straight from shoulders to knees, squeeze your glutes.",
+"Lower slowly and repeat."
+],
+"tips": [],
+"from": "x:Barbell_Hip_Thrust",
+"why": "Common lighter version of the hip thrust. Source: https://fitnessvolt.com/dumbbell-hip-thrust/"
+},
+{
+"id": "m:hip-thrust-one-leg",
+"name": "Hip Thrust - One Leg",
+"equipment": "Bodyweight",
+"primary": [
+"gluteal"
+],
+"secondary": [
+"hamstring"
+],
+"steps": [
+"Sit on the floor with your upper back against a bench.",
+"Place one foot flat on the floor and lift the other knee up.",
+"Push through the heel of the foot on the floor to lift your hips until your body is straight.",
+"Squeeze your glute at the top, then lower slowly.",
+"Do all reps, then switch legs."
+],
+"tips": [],
+"from": "x:Single_Leg_Glute_Bridge",
+"why": "Common single-leg glute exercise. Source: https://www.strengthlog.com/one-legged-hip-thrust/"
+},
+{
+"id": "m:glute-kickback-machine",
+"name": "Glute Kickback - Machine",
+"equipment": "Machine",
+"primary": [
+"gluteal"
+],
+"secondary": [
+"hamstring"
+],
+"steps": [
+"Set up the glute kickback machine: chest or hips against the pad, hands on the handles.",
+"Put one foot on the foot plate (or the pad behind your knee/heel).",
+"Push the leg back and up from the hip until it is in line with your body.",
+"Squeeze your glute at the top, then let the leg come back slowly.",
+"Do all reps, then switch legs."
+],
+"tips": [
+"Do not arch your lower back to get the leg higher."
+],
+"from": "d:one-legged-cable-kickback",
+"why": "Glute kickback machines are common in Danish commercial gyms. Source: https://www.strengthlog.com/machine-glute-kickbacks/"
+},
+{
+"id": "m:reverse-hyperextension-bench",
+"name": "Reverse Hyperextension - Bench",
+"equipment": "Bodyweight",
+"primary": [
+"gluteal"
+],
+"secondary": [
+"hamstring",
+"lower_back"
+],
+"steps": [
+"Lie face down on a flat bench with your hips at the end and your legs hanging down.",
+"Hold the bench firmly with both hands.",
+"Keep your legs fairly straight and lift them until they are in line with your body.",
+"Squeeze your glutes at the top for a second.",
+"Lower your legs slowly and repeat."
+],
+"tips": [],
+"from": "x:Reverse_Hyperextension",
+"why": "Common way to do reverse hypers without the machine (section 'Bench Reverse Hyperextensions'). Source: https://fitnessvolt.com/reverse-hyperextension/"
+},
+{
+"id": "m:hip-abduction-cable",
+"name": "Hip Abduction - Cable",
+"equipment": "Cable",
+"primary": [
+"abductors"
+],
+"secondary": [
+"gluteal"
+],
+"steps": [
+"Put an ankle strap on the outside leg and clip it to a low cable pulley; stand side-on to the machine.",
+"Hold the machine with the near hand and stand tall.",
+"Lift the strapped leg out to the side, keeping it straight and your toes pointing forward.",
+"Lower it slowly back past the standing foot.",
+"Do all reps, then turn around and switch legs."
+],
+"tips": [],
+"from": null,
+"why": "Common cable glute exercise. Source: https://www.strengthlog.com/cable-machine-hip-abduction/"
+},
+{
+"id": "m:hip-abduction-band-seated",
+"name": "Hip Abduction - Band, Seated",
+"equipment": "Bands",
+"primary": [
+"abductors"
+],
+"secondary": [
+"gluteal"
+],
+"steps": [
+"Sit on a bench with a mini band around your legs just above the knees.",
+"Place your feet flat, about hip width apart.",
+"Push your knees out against the band as far as you can.",
+"Hold for a second, then let them come back slowly.",
+"Repeat."
+],
+"tips": [],
+"from": "d:thigh-abductor",
+"why": "Very common glute warm-up and finisher. Source: https://www.strengthlog.com/hip-abduction-against-band/"
+},
+{
+"id": "m:clamshell",
+"name": "Clamshell",
+"equipment": "Bands",
+"primary": [
+"abductors"
+],
+"secondary": [
+"gluteal"
+],
+"steps": [
+"Lie on your side with hips and knees bent about 45 degrees, a mini band just above the knees.",
+"Keep your feet together and your hips stacked.",
+"Lift the top knee as high as you can without rolling your hips back.",
+"Lower it slowly.",
+"Do all reps, then switch sides."
+],
+"tips": [
+"Can also be done without a band."
+],
+"from": null,
+"why": "Standard glute and hip exercise in gyms and physiotherapy. Source: https://www.strengthlog.com/clamshells/"
+},
+{
+"id": "m:lateral-band-walk",
+"name": "Lateral Band Walk",
+"equipment": "Bands",
+"primary": [
+"abductors"
+],
+"secondary": [
+"gluteal"
+],
+"steps": [
+"Put a mini band around your legs just above the knees or around the ankles.",
+"Stand with feet hip width apart and bend your knees slightly, chest up.",
+"Step sideways with one foot, then follow with the other, keeping tension on the band.",
+"Take 10-15 steps one way, then go back the other way.",
+"Keep your toes pointing forward and do not let your feet touch."
+],
+"tips": [],
+"from": "x:Monster_Walk",
+"why": "One of the most common glute warm-ups. Source: https://www.strengthlog.com/lateral-walk-with-band/"
+},
+{
+"id": "m:copenhagen-plank",
+"name": "Copenhagen Plank",
+"equipment": "Bodyweight",
+"primary": [
+"adductor"
+],
+"secondary": [
+"obliques",
+"abs"
+],
+"steps": [
+"Lie on your side next to a bench and put the inside of your top foot or knee on the bench.",
+"Lean on your lower forearm, elbow under the shoulder.",
+"Lift your hips until your body is straight; the bottom leg hangs free or lifts up to the bench.",
+"Hold the position (for example 10-30 seconds) or lower and lift the hips for reps.",
+"Switch sides."
+],
+"tips": [
+"Easier: put the knee on the bench instead of the foot."
+],
+"from": null,
+"why": "Danish-developed inner-thigh exercise, widely used in football and gyms. Sources: https://www.strengthlog.com/copenhagen-plank/, https://fitnessvolt.com/copenhagen-plank/"
+},
+{
+"id": "m:calf-raise-bodyweight",
+"name": "Calf Raise - Bodyweight",
+"equipment": "Bodyweight",
+"primary": [
+"calves"
+],
+"secondary": [],
+"steps": [
+"Stand with the balls of your feet on a step, heels hanging off the edge.",
+"Hold on to a rail or wall for balance.",
+"Lower your heels as far as you can.",
+"Rise up on your toes as high as you can and hold for a second.",
+"Lower slowly and repeat."
+],
+"tips": [],
+"from": "x:Calf_Raise_On_A_Dumbbell",
+"why": "The most basic calf exercise. Source: https://www.strengthlog.com/heel-raise/"
+},
+{
+"id": "m:calf-raise-one-leg-dumbbell",
+"name": "Calf Raise - One Leg, Dumbbell",
+"equipment": "Dumbbell",
+"primary": [
+"calves"
+],
+"secondary": [],
+"steps": [
+"Stand on one foot on a step with the heel hanging off, a dumbbell in the same-side hand.",
+"Hold on to something with the other hand for balance.",
+"Lower the heel as far as you can.",
+"Rise up on your toes as high as you can.",
+"Do all reps, then switch legs."
+],
+"tips": [],
+"from": "x:Standing_Dumbbell_Calf_Raise",
+"why": "Common calf exercise when there is no calf machine. Source: https://www.strengthlog.com/heel-raise/"
+},
+{
+"id": "m:hang-power-clean",
+"name": "Hang Power Clean",
+"equipment": "Barbell",
+"primary": [
+"hamstring",
+"quadriceps"
+],
+"secondary": [
+"gluteal",
+"trapezius",
+"calves",
+"lower_back"
+],
+"steps": [
+"Stand holding the bar with straight arms, hands just outside your thighs, overhand grip.",
+"Push your hips back and slide the bar down to just above the knees, back straight.",
+"Jump: extend hips, knees and ankles hard and shrug, keeping the bar close.",
+"Pull yourself under and catch the bar on the front of your shoulders in a quarter squat, elbows high.",
+"Stand up, then lower the bar back to your thighs with control."
+],
+"tips": [
+"Learn it with a light bar first, ideally with a coach."
+],
+"from": "x:Hang_Clean",
+"why": "The most common clean version in athletic and CrossFit training. Source: https://www.strengthlog.com/hang-power-clean/"
+},
+{
+"id": "m:z-press-barbell",
+"name": "Z Press - Barbell",
+"equipment": "Barbell",
+"primary": [
+"front_deltoids",
+"back_deltoids"
+],
+"secondary": [
+"triceps",
+"abs",
+"trapezius"
+],
+"steps": [
+"Set the bar in a squat rack at about shoulder height for when you sit on the floor, and set the safety bars a little lower, so the bar can rest on them if you cannot finish a rep.",
+"Sit on the floor with your legs straight and apart, back upright, and take the bar off the rack at the front of your shoulders.",
+"Brace your stomach and press the bar straight up until your arms are straight, moving your head back a little to let the bar pass.",
+"Lower the bar under control back to the front of your shoulders and repeat.",
+"Rest the bar back on the safety bars or rack when the set is done."
+],
+"tips": [
+"Use clearly less weight than for a standing press: you cannot lean back or use your legs."
+],
+"from": "x:Kettlebell_Seated_Press",
+"why": "Popular strict-press accessory in strength gyms (named after strongman Zydrunas Savickas). Source: https://www.strengthlog.com/z-press/"
+},
+{
+"id": "m:seated-dumbbell-shoulder-press-neutral-grip",
+"name": "Seated Dumbbell Shoulder Press - Neutral Grip",
+"equipment": "Dumbbell",
+"primary": [
+"front_deltoids",
+"back_deltoids"
+],
+"secondary": [
+"triceps",
+"trapezius"
+],
+"steps": [
+"Set a bench upright (about 80-90 degrees) and sit with your back against it and feet flat on the floor.",
+"Hold a dumbbell in each hand at shoulder height with your palms facing each other and elbows in front of your body.",
+"Press both dumbbells straight up until your arms are almost straight.",
+"Lower them slowly back to shoulder height and repeat."
+],
+"tips": [
+"A good choice if the normal palms-forward press bothers your shoulders."
+],
+"from": "d:dumbbell-shoulder-press",
+"why": "Common seated press variation, often used by people with sensitive shoulders. Source: https://fitnessvolt.com/seated-neutral-grip-dumbbell-overhead-press-shoulders"
+},
+{
+"id": "m:half-kneeling-dumbbell-press-one-arm",
+"name": "Half-Kneeling Dumbbell Press - One Arm",
+"equipment": "Dumbbell",
+"primary": [
+"front_deltoids",
+"back_deltoids"
+],
+"secondary": [
+"triceps",
+"abs",
+"obliques"
+],
+"steps": [
+"Kneel on one knee on a mat with the other foot flat on the floor in front of you.",
+"Hold one dumbbell at shoulder height on the same side as the knee that is down.",
+"Squeeze your glutes and brace your stomach so your body stays upright.",
+"Press the dumbbell straight up until the arm is straight, without leaning to the side.",
+"Lower it slowly to the shoulder; do all reps, then switch sides."
+],
+"tips": [],
+"from": null,
+"why": "Standard core-plus-shoulder press used by coaches and physios. Source: https://exercise.com/exercises/one-arm-half-kneeling-overhead-press"
+},
+{
+"id": "m:arnold-press-standing",
+"name": "Arnold Press - Standing",
+"equipment": "Dumbbell",
+"primary": [
+"front_deltoids",
+"back_deltoids"
+],
+"secondary": [
+"triceps",
+"trapezius"
+],
+"steps": [
+"Stand with your feet hip-width apart and hold two dumbbells in front of your shoulders, palms facing you.",
+"Brace your stomach and squeeze your glutes so you do not lean back.",
+"Press the dumbbells up while turning your palms forward, so they face forward when your arms are straight.",
+"Lower them along the same path, turning the palms back towards you at the bottom."
+],
+"tips": [],
+"from": null,
+"why": "Standing version of the classic Arnold press, common in commercial gyms. Source: https://barbend.com/arnold-press/"
+},
+{
+"id": "m:shoulder-press-machine-one-arm",
+"name": "Shoulder Press Machine - One Arm",
+"equipment": "Machine",
+"primary": [
+"front_deltoids",
+"back_deltoids"
+],
+"secondary": [
+"triceps",
+"trapezius"
+],
+"steps": [
+"Set the seat so the handles start at about shoulder height and sit with your back against the pad.",
+"Hold one handle; put the other hand on your thigh or the seat.",
+"Press the handle up until your arm is almost straight, keeping your body still and not twisting.",
+"Lower it slowly until your hand is back at shoulder height; finish all reps, then switch arms."
+],
+"tips": [
+"Start lighter than half of your two-arm weight."
+],
+"from": "d:seated-shoulder-press-machine",
+"why": "Unilateral option on most shoulder press machines (iso-lateral plate-loaded machines are made for it). Source: https://www.acefitness.org/education-and-resources/lifestyle/exercise-library/186/seated-shoulder-press"
+},
+{
+"id": "m:kettlebell-press-bottoms-up",
+"name": "Kettlebell Press - Bottoms Up",
+"equipment": "Kettlebell",
+"primary": [
+"front_deltoids",
+"back_deltoids"
+],
+"secondary": [
+"triceps",
+"forearm",
+"abs"
+],
+"steps": [
+"Hold a light kettlebell upside down by the handle, bell pointing to the ceiling, at shoulder height.",
+"Squeeze the handle hard and keep your forearm vertical so the bell stays balanced.",
+"Press it slowly straight up until your arm is straight.",
+"Lower it slowly back to shoulder height and repeat; then switch arms."
+],
+"tips": [
+"Use a much lighter kettlebell than for a normal press."
+],
+"from": "x:One-Arm_Kettlebell_Military_Press_To_The_Side",
+"why": "Common stability and grip drill for healthy shoulders in kettlebell training. Source: https://barbend.com/bottoms-up-kettlebell-press/"
+},
+{
+"id": "m:push-press-dumbbells",
+"name": "Push Press - Dumbbells",
+"equipment": "Dumbbell",
+"primary": [
+"front_deltoids",
+"back_deltoids"
+],
+"secondary": [
+"triceps",
+"quadriceps",
+"gluteal",
+"calves"
+],
+"steps": [
+"Stand with your feet hip-width apart and hold two dumbbells at your shoulders, palms facing each other.",
+"Bend your knees a little (a short dip), keeping your back upright and heels down.",
+"Straighten your legs fast and use that push to drive the dumbbells overhead until your arms are straight.",
+"Lower the dumbbells under control back to your shoulders and reset before the next rep."
+],
+"tips": [],
+"from": "x:Standing_Dumbbell_Press",
+"why": "Common in CrossFit and athletic training; easier to learn than the barbell version. Source: https://www.crossfit.com/essentials/the-dumbbell-push-press"
+},
+{
+"id": "m:dumbbell-snatch-one-arm",
+"name": "Dumbbell Snatch - One Arm",
+"equipment": "Dumbbell",
+"primary": [
+"front_deltoids",
+"back_deltoids"
+],
+"secondary": [
+"gluteal",
+"hamstring",
+"quadriceps",
+"trapezius",
+"triceps"
+],
+"steps": [
+"Stand with your feet a bit wider than hip-width and a dumbbell on the floor between your feet.",
+"Push your hips back, bend your knees and grab the dumbbell with one hand, back flat and chest up.",
+"Stand up explosively by pushing through your feet and extending your hips; let the dumbbell travel close to your body.",
+"Pull it high, turn the elbow under and punch the arm straight up to catch the dumbbell overhead.",
+"Stand tall for a moment, then lower it under control to the floor; switch hands each rep or each set."
+],
+"tips": [
+"Learn it with a light dumbbell first; keep your back flat at the bottom."
+],
+"from": "x:One-Arm_Kettlebell_Snatch",
+"why": "Staple in CrossFit, functional training and HYROX-style classes. Source: https://barbend.com/dumbbell-snatch/"
+},
+{
+"id": "m:dumbbell-clean-and-press",
+"name": "Dumbbell Clean and Press",
+"equipment": "Dumbbell",
+"primary": [
+"front_deltoids",
+"back_deltoids"
+],
+"secondary": [
+"gluteal",
+"hamstring",
+"quadriceps",
+"trapezius",
+"triceps"
+],
+"steps": [
+"Stand with your feet hip-width apart, a dumbbell in each hand hanging in front of your thighs.",
+"Push your hips back and bend your knees a little, back flat, dumbbells just above the knees.",
+"Stand up fast, shrug and pull the dumbbells up, then turn your elbows under to catch them at your shoulders.",
+"Press both dumbbells straight up until your arms are straight.",
+"Lower them to your shoulders, then back to your thighs, and start the next rep."
+],
+"tips": [],
+"from": "x:Standing_Dumbbell_Press",
+"why": "Common full-body move in circuit and conditioning classes. Source: https://barbend.com/dumbbell-clean-and-press/"
+},
+{
+"id": "m:kettlebell-clean-and-press-one-arm",
+"name": "Kettlebell Clean and Press - One Arm",
+"equipment": "Kettlebell",
+"primary": [
+"front_deltoids",
+"back_deltoids"
+],
+"secondary": [
+"gluteal",
+"hamstring",
+"triceps",
+"abs"
+],
+"steps": [
+"Stand with a kettlebell on the floor a little in front of you, feet hip-width apart.",
+"Hinge at the hips, grab the handle with one hand and hike the bell back between your legs.",
+"Drive your hips forward and guide the bell close to your body into the rack position at your shoulder.",
+"Press the kettlebell straight up until your arm is straight.",
+"Lower it to the rack, then let it swing back down between your legs; do all reps, then switch arms."
+],
+"tips": [],
+"from": "x:One-Arm_Kettlebell_Clean_and_Jerk",
+"why": "Classic kettlebell combination in kettlebell classes and programs. Source: https://www.strengthlog.com/kettlebell-clean-and-press/"
+},
+{
+"id": "m:thruster-barbell",
+"name": "Thruster - Barbell",
+"equipment": "Barbell",
+"primary": [
+"quadriceps",
+"front_deltoids"
+],
+"secondary": [
+"gluteal",
+"triceps",
+"back_deltoids",
+"abs"
+],
+"steps": [
+"Hold a barbell across the front of your shoulders with a grip just outside shoulder width, elbows forward, feet shoulder-width apart.",
+"Squat down until your thighs are about level with the floor, chest up and heels down.",
+"Stand up fast and use that drive to press the bar straight overhead in one movement.",
+"Lower the bar back to your shoulders as you go into the next squat."
+],
+"tips": [
+"Start with an empty bar; keep your elbows high in the squat."
+],
+"from": "x:Kettlebell_Thruster",
+"why": "Well known CrossFit and conditioning lift. Source: https://www.crossfit.com/essentials/the-thruster"
+},
+{
+"id": "m:thruster-dumbbells",
+"name": "Thruster - Dumbbells",
+"equipment": "Dumbbell",
+"primary": [
+"quadriceps",
+"front_deltoids"
+],
+"secondary": [
+"gluteal",
+"triceps",
+"back_deltoids",
+"abs"
+],
+"steps": [
+"Stand with your feet shoulder-width apart, a dumbbell in each hand resting on your shoulders.",
+"Squat down until your thighs are about level with the floor, chest up.",
+"Stand up fast and press the dumbbells overhead in the same movement until your arms are straight.",
+"Lower the dumbbells to your shoulders as you start the next squat."
+],
+"tips": [],
+"from": "x:Kettlebell_Thruster",
+"why": "Very common in group classes and home workouts. Source: https://barbend.com/dumbbell-thruster/"
+},
+{
+"id": "m:landmine-press-two-hands",
+"name": "Landmine Press - Two Hands",
+"equipment": "Barbell",
+"primary": [
+"front_deltoids"
+],
+"secondary": [
+"back_deltoids",
+"chest",
+"triceps",
+"abs"
+],
+"steps": [
+"Put one end of a barbell in a landmine holder (or a corner) and load the other end.",
+"Stand facing the bar, lift the loaded end and hold it at chest height with both hands, fingers wrapped around the sleeve.",
+"Lean slightly forward, brace your stomach and press the bar up and forward until your arms are straight.",
+"Lower it under control back to your chest and repeat."
+],
+"tips": [],
+"from": "x:Landmine_Linear_Jammer",
+"why": "Shoulder-friendly press found in most gyms with a landmine. Source: https://www.strengthlog.com/landmine-press/"
+},
+{
+"id": "m:landmine-press-one-arm",
+"name": "Landmine Press - One Arm",
+"equipment": "Barbell",
+"primary": [
+"front_deltoids"
+],
+"secondary": [
+"back_deltoids",
+"chest",
+"triceps",
+"abs",
+"obliques"
+],
+"steps": [
+"Anchor one end of a barbell in a landmine and stand facing the loaded end, feet staggered.",
+"Hold the end of the bar in one hand at shoulder height, elbow pointing down and forward.",
+"Press the bar up and forward until your arm is straight, without twisting your body.",
+"Lower it back to your shoulder under control; finish the set, then switch arms."
+],
+"tips": [],
+"from": "x:Single-Arm_Linear_Jammer",
+"why": "Common one-arm press for people whose shoulders dislike straight overhead pressing. Source: https://www.strengthlog.com/one-arm-landmine-press/"
+},
+{
+"id": "m:landmine-press-half-kneeling",
+"name": "Landmine Press - Half-Kneeling",
+"equipment": "Barbell",
+"primary": [
+"front_deltoids"
+],
+"secondary": [
+"back_deltoids",
+"chest",
+"triceps",
+"abs",
+"obliques"
+],
+"steps": [
+"Anchor one end of a barbell in a landmine and kneel on one knee facing the loaded end.",
+"Hold the end of the bar at shoulder height in the hand on the same side as the knee that is down.",
+"Squeeze your glutes, brace your stomach and press the bar up and forward until your arm is straight.",
+"Lower it slowly back to your shoulder; do all reps, then switch sides."
+],
+"tips": [],
+"from": null,
+"why": "Popular kneeling version in strength and rehab programs. Source: https://barbend.com/landmine-press/"
+},
+{
+"id": "m:pike-push-up",
+"name": "Pike Push-Up",
+"equipment": "Bodyweight",
+"primary": [
+"front_deltoids",
+"back_deltoids"
+],
+"secondary": [
+"triceps",
+"abs"
+],
+"steps": [
+"Start in a push-up position, then walk your feet in and lift your hips high so your body makes an upside-down V.",
+"Put your hands a little wider than your shoulders and look back towards your feet.",
+"Bend your elbows and lower the top of your head towards the floor just in front of your hands.",
+"Push back up until your arms are straight, keeping your hips high the whole time."
+],
+"tips": [
+"If it is too hard, put your hands on a bench instead."
+],
+"from": null,
+"why": "The standard bodyweight shoulder press and the usual step towards a handstand push-up. Source: https://www.nasm.org/resource-center/exercise-library/pike-push-up"
+},
+{
+"id": "m:pike-push-up-feet-on-bench",
+"name": "Pike Push-Up - Feet on Bench",
+"equipment": "Bodyweight",
+"primary": [
+"front_deltoids",
+"back_deltoids"
+],
+"secondary": [
+"triceps",
+"abs"
+],
+"steps": [
+"Put your feet on a bench or box and your hands on the floor, hips high above your shoulders.",
+"Walk your hands in until your back is close to vertical and your shoulders are over your hands.",
+"Bend your elbows and lower your head towards the floor in front of your hands.",
+"Press back up until your arms are straight."
+],
+"tips": [
+"Only try this once normal pike push-ups feel easy."
+],
+"from": null,
+"why": "Common harder pike progression in calisthenics programs. Source: https://caliverse.app/exercises/pike-push-up-feet-elevated-519"
+},
+{
+"id": "m:cable-lateral-raise-both-arms",
+"name": "Cable Lateral Raise - Both Arms",
+"equipment": "Cable",
+"primary": [
+"front_deltoids",
+"back_deltoids"
+],
+"secondary": [
+"trapezius"
+],
+"steps": [
+"Set both pulleys of a cable crossover at the lowest position with single handles.",
+"Stand in the middle, take the left handle in your right hand and the right handle in your left hand so the cables cross in front of you.",
+"With a slight bend in your elbows, raise both arms out to the sides until they are at shoulder height.",
+"Lower them slowly until your hands are back in front of your hips and repeat."
+],
+"tips": [],
+"from": "d:lateral-dumbbell-raises",
+"why": "Cable lateral raises are a standard side-delt exercise in gyms. Source: https://www.strengthlog.com/cable-lateral-raise/"
+},
+{
+"id": "m:cable-lateral-raise-behind-the-back",
+"name": "Cable Lateral Raise - Behind the Back",
+"equipment": "Cable",
+"primary": [
+"front_deltoids",
+"back_deltoids"
+],
+"secondary": [
+"trapezius"
+],
+"steps": [
+"Set a pulley at the lowest position with a single handle and stand side-on to the machine.",
+"Take the handle with the hand furthest from the machine so the cable runs behind your back.",
+"With your arm almost straight, raise it out to the side until it is at shoulder height.",
+"Lower it slowly back down beside your hip; finish all reps, then switch arms."
+],
+"tips": [
+"Keep your body upright: do not lean or swing."
+],
+"from": "x:Standing_Low-Pulley_Deltoid_Raise",
+"why": "Popular bodybuilding variation that keeps tension low in the movement. Source: https://exrx.net/WeightExercises/DeltoidLateral/CBIsolateralLateralRaiseBehindBack"
+},
+{
+"id": "m:lateral-raise-machine",
+"name": "Lateral Raise Machine",
+"equipment": "Machine",
+"primary": [
+"front_deltoids",
+"back_deltoids"
+],
+"secondary": [
+"trapezius"
+],
+"steps": [
+"Set the seat so your shoulders line up with the machine's pivot points and sit with your chest against the pad if it has one.",
+"Place your arms against the pads or hold the handles, elbows slightly bent.",
+"Raise your arms out to the sides until they reach shoulder height.",
+"Lower them slowly to the start and repeat."
+],
+"tips": [],
+"from": "x:Seated_Side_Lateral_Raise",
+"why": "Lateral raise machines are found in most commercial gyms. Source: https://www.strengthlog.com/machine-lateral-raise/"
+},
+{
+"id": "m:lateral-raise-chest-supported",
+"name": "Lateral Raise - Chest Supported",
+"equipment": "Dumbbell",
+"primary": [
+"front_deltoids",
+"back_deltoids"
+],
+"secondary": [
+"trapezius"
+],
+"steps": [
+"Set a bench to about 45 degrees and lie face down with your chest on the pad, a dumbbell in each hand hanging down.",
+"With a slight bend in your elbows, raise the dumbbells out to the sides, elbows slightly in front of your body.",
+"Stop when your arms are about at shoulder height.",
+"Lower them slowly and repeat."
+],
+"tips": [
+"If the elbows go far behind your body it turns into a rear-delt fly."
+],
+"from": "x:Reverse_Flyes",
+"why": "Common bodybuilding version that stops swinging. Source: https://fitwill.app/exercise/3685/dumbbell-chest-supported-lateral-raises/"
+},
+{
+"id": "m:front-raise-cable-rope",
+"name": "Front Raise - Cable Rope",
+"equipment": "Cable",
+"primary": [
+"front_deltoids"
+],
+"secondary": [
+"chest",
+"trapezius"
+],
+"steps": [
+"Attach a rope to a low pulley and stand facing away from the machine with the rope between your legs.",
+"Hold one end of the rope in each hand in front of your thighs, arms almost straight.",
+"Raise your hands straight forward until they are at shoulder height.",
+"Lower them slowly back to your thighs and repeat."
+],
+"tips": [],
+"from": "d:front-cable-raises",
+"why": "Rope and bar cable front raises are standard in gyms. Source: https://www.strengthlog.com/cable-front-raise/"
+},
+{
+"id": "m:front-raise-cable-straight-bar",
+"name": "Front Raise - Cable Straight Bar",
+"equipment": "Cable",
+"primary": [
+"front_deltoids"
+],
+"secondary": [
+"chest",
+"trapezius"
+],
+"steps": [
+"Attach a straight bar to a low pulley and stand facing away from the machine, bar between your legs, overhand grip.",
+"Hold the bar in front of your thighs with your arms almost straight.",
+"Raise the bar straight forward until it is at shoulder height.",
+"Lower it slowly back to your thighs and repeat."
+],
+"tips": [],
+"from": "d:front-barbell-raises",
+"why": "Common cable version of the barbell front raise. Source: https://www.puregym.com/exercises/arms-and-shoulders/front-raises/cable-front-raise/"
+},
+{
+"id": "m:front-raise-ez-bar",
+"name": "Front Raise - EZ Bar",
+"equipment": "Barbell",
+"primary": [
+"front_deltoids"
+],
+"secondary": [
+"chest",
+"trapezius"
+],
+"steps": [
+"Stand with your feet hip-width apart, holding an EZ bar on the angled grips in front of your thighs.",
+"Keep your arms almost straight and your body still.",
+"Raise the bar straight forward until it is at shoulder height.",
+"Lower it slowly and repeat."
+],
+"tips": [
+"The angled grip is kinder to the wrists than a straight bar."
+],
+"from": "d:front-barbell-raises",
+"why": "Barbell or EZ-bar front raises are a common front-delt exercise. Source: https://www.puregym.com/exercises/arms-and-shoulders/front-raises/barbell-front-raise/"
+},
+{
+"id": "m:front-raise-dumbbells-neutral-grip",
+"name": "Front Raise - Dumbbells, Neutral Grip",
+"equipment": "Dumbbell",
+"primary": [
+"front_deltoids"
+],
+"secondary": [
+"chest",
+"trapezius"
+],
+"steps": [
+"Stand with your feet hip-width apart, a dumbbell in each hand, palms facing each other.",
+"Keep a slight bend in your elbows and your back straight.",
+"Raise both dumbbells straight forward to shoulder height, keeping your palms facing each other.",
+"Lower them slowly and repeat."
+],
+"tips": [],
+"from": "x:Front_Two-Dumbbell_Raise",
+"why": "Common friendlier grip for the front raise. Source: https://www.exercise.com/exercises/neutral-grip-dumbbell-front-raise/"
+},
+{
+"id": "m:front-raise-bands",
+"name": "Front Raise - Bands",
+"equipment": "Bands",
+"primary": [
+"front_deltoids"
+],
+"secondary": [
+"chest",
+"trapezius"
+],
+"steps": [
+"Stand on the middle of an exercise band with your feet hip-width apart and hold one end in each hand in front of your thighs.",
+"Keep your arms almost straight and your back straight.",
+"Raise your hands straight forward to shoulder height.",
+"Lower them slowly and repeat."
+],
+"tips": [
+"Stand on the band with feet wider apart for more resistance."
+],
+"from": "x:Front_Two-Dumbbell_Raise",
+"why": "Standard home and warm-up version. Source: https://exercise.com/exercises/resistance-band-front-raise"
+},
+{
+"id": "m:incline-y-raise-dumbbells",
+"name": "Incline Y-Raise - Dumbbells",
+"equipment": "Dumbbell",
+"primary": [
+"back_deltoids",
+"front_deltoids"
+],
+"secondary": [
+"trapezius",
+"upper_back"
+],
+"steps": [
+"Set a bench to 30-45 degrees and lie face down with your chest on the pad, a light dumbbell in each hand hanging down, thumbs up.",
+"Keep your arms almost straight.",
+"Raise the dumbbells up and out in a Y shape until your arms are in line with your body.",
+"Lower them slowly and repeat."
+],
+"tips": [
+"Use very light dumbbells (often 1-4 kg)."
+],
+"from": null,
+"why": "Common shoulder-health exercise in gyms and physio programs. Source: https://www.puregym.com/exercises/arms-and-shoulders/rear-delt-exercises/y-raises/"
+},
+{
+"id": "m:cable-y-raise",
+"name": "Cable Y-Raise",
+"equipment": "Cable",
+"primary": [
+"front_deltoids",
+"back_deltoids"
+],
+"secondary": [
+"trapezius",
+"upper_back"
+],
+"steps": [
+"Set both pulleys of a cable crossover at the lowest position with single handles (or no handles, holding the cable balls).",
+"Stand in the middle and take each cable with the opposite hand so they cross in front of you.",
+"With slightly bent elbows, raise your arms up and out until your body forms a Y.",
+"Lower them slowly back in front of your hips and repeat."
+],
+"tips": [
+"Stand tall; do not lean back."
+],
+"from": null,
+"why": "Popular cable shoulder accessory. Source: https://weighttraining.guide/exercises/cable-y-raise"
+},
+{
+"id": "m:reverse-fly-dumbbells-bent-over",
+"name": "Reverse Fly - Dumbbells, Bent Over",
+"equipment": "Dumbbell",
+"primary": [
+"back_deltoids"
+],
+"secondary": [
+"upper_back",
+"trapezius"
+],
+"steps": [
+"Stand with your feet hip-width apart, a light dumbbell in each hand.",
+"Bend your knees a little and hinge forward at the hips until your upper body is almost level with the floor, back flat.",
+"Let the dumbbells hang under your chest, palms facing each other, elbows slightly bent.",
+"Raise the dumbbells out to the sides until your arms are about level with your body.",
+"Lower them slowly and repeat."
+],
+"tips": [
+"Do not swing your body up to lift the weight."
+],
+"from": "d:bent-over-rear-deltoid-raise-with-head-on-bench",
+"why": "The most common free-weight rear delt exercise. Source: https://www.strengthlog.com/reverse-dumbbell-flyes/"
+},
+{
+"id": "m:reverse-pec-deck-one-arm",
+"name": "Reverse Pec Deck - One Arm",
+"equipment": "Machine",
+"primary": [
+"back_deltoids"
+],
+"secondary": [
+"upper_back",
+"trapezius"
+],
+"steps": [
+"Set the pec deck handles all the way back and the seat so the handles are at shoulder height.",
+"Sit facing the pad, chest against it, and hold one handle with an almost straight arm.",
+"Move the arm out and back in a wide arc until it is in line with your body.",
+"Return slowly to the front; finish all reps, then switch arms."
+],
+"tips": [],
+"from": "x:Reverse_Machine_Flyes",
+"why": "One-arm option on the reverse pec deck, used to focus on one side. Source: https://barbend.com/reverse-pec-deck/"
+},
+{
+"id": "m:cable-rear-delt-fly-one-arm-standing",
+"name": "Cable Rear Delt Fly - One Arm, Standing",
+"equipment": "Cable",
+"primary": [
+"back_deltoids"
+],
+"secondary": [
+"upper_back",
+"trapezius"
+],
+"steps": [
+"Set a pulley at shoulder height with a single handle (or just the cable ball) and stand side-on to it.",
+"Reach across your body and take the cable with the hand furthest from the machine, arm almost straight.",
+"Pull the arm out and back across your body until it is in line with your shoulders.",
+"Return slowly; finish all reps, then switch arms."
+],
+"tips": [],
+"from": "x:Cable_Rear_Delt_Fly",
+"why": "Common cable version for the rear delts. Source: https://sweat.com/exercises/single-arm-reverse-cable-fly"
+},
+{
+"id": "m:face-pull-band",
+"name": "Face Pull - Band",
+"equipment": "Bands",
+"primary": [
+"back_deltoids"
+],
+"secondary": [
+"upper_back",
+"trapezius"
+],
+"steps": [
+"Fix an exercise band to something solid at about face height.",
+"Hold one end in each hand with your palms facing down, step back until the band is tight, arms straight in front of you.",
+"Pull your hands towards your face, elbows high and out to the sides, spreading your hands apart.",
+"Squeeze your shoulder blades together for a moment, then return slowly."
+],
+"tips": [],
+"from": "x:Face_Pull",
+"why": "Standard warm-up and shoulder-health exercise. Source: https://www.strengthlog.com/banded-face-pull/"
+},
+{
+"id": "m:upright-row-ez-bar",
+"name": "Upright Row - EZ Bar",
+"equipment": "Barbell",
+"primary": [
+"front_deltoids",
+"back_deltoids"
+],
+"secondary": [
+"trapezius",
+"biceps"
+],
+"steps": [
+"Stand holding an EZ bar on the angled grips in front of your thighs, hands about shoulder-width apart.",
+"Pull the bar straight up close to your body, leading with your elbows.",
+"Stop when your elbows are about at shoulder height (the bar near the bottom of your chest).",
+"Lower the bar slowly and repeat."
+],
+"tips": [
+"Do not pull higher than shoulder height if it pinches."
+],
+"from": "d:upright-barbell-rows",
+"why": "EZ bar is a common, wrist-friendly choice for upright rows. Source: https://www.exercise.com/exercises/ez-bar-upright-row"
+},
+{
+"id": "m:upright-row-cable-rope",
+"name": "Upright Row - Cable Rope",
+"equipment": "Cable",
+"primary": [
+"front_deltoids",
+"back_deltoids"
+],
+"secondary": [
+"trapezius",
+"biceps"
+],
+"steps": [
+"Attach a rope to a low pulley and stand close to the machine facing it.",
+"Hold the rope ends with your palms facing down, arms straight in front of your thighs.",
+"Pull the rope straight up along your body, elbows leading and out to the sides, until your elbows are at shoulder height.",
+"Lower slowly and repeat."
+],
+"tips": [],
+"from": "d:upright-cable-row",
+"why": "Rope version often suggested for wrists and shoulders that dislike the bar. Source: https://fitwill.app/exercise/11040/cable-upright-row-rope-attachment/"
+},
+{
+"id": "m:external-rotation-cable-at-90-degrees",
+"name": "External Rotation - Cable at 90 Degrees",
+"equipment": "Cable",
+"primary": [
+"back_deltoids"
+],
+"secondary": [
+"upper_back"
+],
+"steps": [
+"Set a pulley at about shoulder height and stand facing it, holding the handle in one hand.",
+"Lift your upper arm out to the side to shoulder height with the elbow bent 90 degrees and the forearm pointing forward.",
+"Keeping the elbow still, rotate the forearm up until it points to the ceiling.",
+"Return slowly to the start; finish all reps, then switch arms."
+],
+"tips": [
+"Use a light weight; this is a small-muscle exercise."
+],
+"from": null,
+"why": "Common rotator-cuff exercise for overhead and throwing athletes. Source: https://fitbod.me/exercises/cable-shoulder-external-rotation-at-90"
+},
+{
+"id": "m:internal-rotation-cable-standing",
+"name": "Internal Rotation - Cable, Standing",
+"equipment": "Cable",
+"primary": [
+"front_deltoids"
+],
+"secondary": [
+"chest"
+],
+"steps": [
+"Set a pulley at elbow height and stand side-on to the machine.",
+"Hold the handle in the hand closest to the machine, upper arm against your side, elbow bent 90 degrees.",
+"Keeping the elbow against your side, rotate the forearm in across your stomach.",
+"Return slowly; finish all reps, then switch arms."
+],
+"tips": [],
+"from": "x:External_Rotation_with_Cable",
+"why": "Standard rotator-cuff exercise on a cable machine. Source: https://www.strengthlog.com/internal-shoulder-rotations/"
+},
+{
+"id": "m:plate-halo",
+"name": "Plate Halo",
+"equipment": "Other",
+"primary": [
+"front_deltoids",
+"back_deltoids"
+],
+"secondary": [
+"trapezius",
+"upper_back",
+"abs",
+"triceps"
+],
+"steps": [
+"Stand tall, feet hip-width apart, holding a light weight plate by its sides at chest height.",
+"Brace your stomach and squeeze your glutes so your body stays still.",
+"Move the plate in a circle close around your head: past one ear, behind your head, past the other ear and back to the front.",
+"Do all reps in one direction, then the same number the other way."
+],
+"tips": [
+"Start with a 5 kg plate."
+],
+"from": "x:Kettlebell_Halo",
+"why": "Common warm-up and shoulder mobility drill with a plate. Source: https://www.elitefts.com/education/exercise-index/plate-halos"
+},
+{
+"id": "m:turkish-get-up-dumbbell",
+"name": "Turkish Get-Up - Dumbbell",
+"equipment": "Dumbbell",
+"primary": [
+"front_deltoids",
+"back_deltoids"
+],
+"secondary": [
+"abs",
+"gluteal",
+"quadriceps",
+"triceps"
+],
+"steps": [
+"Lie on your back holding a dumbbell straight up over your shoulder in one hand; bend the knee on the same side, foot flat.",
+"Roll onto the opposite elbow, then onto that hand, keeping the dumbbell arm straight and your eyes on the weight.",
+"Lift your hips, sweep the straight leg back under you to kneel, then stand up as in a lunge.",
+"Reverse each step slowly to lie back down; do all reps, then switch sides."
+],
+"tips": [
+"Learn the steps without a weight (or with a shoe balanced on your fist) first."
+],
+"from": "x:Kettlebell_Turkish_Get-Up_Lunge_style",
+"why": "Often done with a dumbbell when no kettlebell is free. Source: https://www.strengthlog.com/turkish-get-up/"
+}
+]

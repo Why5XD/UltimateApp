@@ -2,7 +2,7 @@
 import { db, settings, DRAW_VERSION, fmt } from './core.js';
 import { t, tn, lang, locale, normDigits } from './i18n.js';
 
-export const data = { foods: [], foodByKey: new Map(), everyday: [], categories: [], foodSource: '', units: {}, exercises: [], exById: new Map(), muscleMap: null, icons: null };
+export const data = { foods: [], foodByKey: new Map(), everyday: [], categories: [], foodSource: '', units: {}, exercises: [], exById: new Map(), muscleMap: null, icons: null, versions: [], famOf: new Map() };
 
 const getJson = async (url, fallback) => { try { const r = await fetch(url); if (!r.ok) throw 0; return await r.json(); } catch { return fallback; } };
 
@@ -42,6 +42,7 @@ function equipmentClass(s) {
 }
 const normName = s => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
+let more = [], versions = { families: [], dup: {} };
 export async function loadData() {
   const [foods, everyday, takeaway, persian, coffee, peruvian, drawn, extra, mm, icons, customFoods, customEx, extraDrawings, aliases] = await Promise.all([
     getJson('data/foods/foods.json', { foods: [], units: {}, source: '' }),
@@ -57,8 +58,10 @@ export async function loadData() {
     db.all('customFoods'), db.all('customExercises'),
     getJson('data/exercises/extra-drawings.json', {}), // Everkinetic drawings matched by hand to exercises-extra (tools/exercises)
     getJson('data/exercises/aliases.json', {}), // extra exercises that are the same as a drawn one under another name
+    getJson('data/exercises/exercises-more.json', []), // 0.24.0: common versions that were missing (tools/exercises/versions.py)
+    getJson('data/exercises/versions.json', { families: [], dup: {} }), // 0.24.0: families of versions (straight bar / V-bar / rope ...)
     getJson('data/foods/like-map.json', {}), // 0.22.0: food → similar Frida food that lends missing fibre/vitamins (tools/foods/like_fill.py)
-  ]).then(r => (likeMap = r.pop(), r));
+  ]).then(r => (likeMap = r.pop(), versions = r.pop(), more = r.pop(), r));
   data.foodSource = foods.source; data.units = foods.units;
   data.foods = foods.foods.map(f => ({ key: 'f:' + f.id, en: f.en, da: f.da, group: f.group, common: f.common, n: f.per100g, s: (f.en + ' | ' + f.da).toLowerCase() }));
   for (const c of customFoods) data.foods.push(customFoodRow(c));
@@ -152,10 +155,20 @@ export async function loadData() {
     list.push({ id: 'x:' + e.id, name: e.name, primary: muscleKeys(e.primaryMuscles), secondary: muscleKeys(e.secondaryMuscles), equipment: equipmentClass(e.equipment), steps: e.instructions, tips: [],
       drawings: dr.length ? dr : twin ? twin.drawings : [], hidden: !!twin && !dr.length, ...(twin ? { twin: twin.id } : {}) });
   }
+  // 0.24.0 versions: added exercises borrow the drawing of the closest one (`from`), or show the muscle picture
+  for (const e of more) {
+    const from = e.from && byId.get(e.from) || list.find(x => x.id === e.from);
+    list.push({ id: e.id, name: e.name, primary: e.primary || [], secondary: e.secondary || [], equipment: e.equipment || 'Other', steps: e.steps || [], tips: e.tips || [],
+      drawings: from ? from.drawings : [], added: true, ...(from ? { picFrom: from.id } : {}) });
+  }
+  // the same exercise twice under two names: the dropped one is hidden from lists (kept for old routines, like the alias twins)
+  for (const x of list) { const keep = versions.dup && versions.dup[x.id]; if (keep && !x.hidden) { x.hidden = true; x.twin = keep; } }
   for (const c of customEx) list.push(customExRow(c));
   // drawn exercises first, then alphabetical
   list.sort((a, b) => (b.drawings.length > 0) - (a.drawings.length > 0) || a.name.localeCompare(b.name));
   data.exercises = list; data.exById = new Map(list.map(e => [e.id, e]));
+  data.versions = (versions.families || []).map(f => ({ ...f, members: f.members.filter(m => data.exById.has(m.id)) })).filter(f => f.members.length > 1);
+  data.famOf = new Map(); for (const f of data.versions) for (const m of f.members) data.famOf.set(m.id, f);
   // 0.22.0: every food has fibre + vitamins & minerals (owner's rule). Database foods that miss some borrow them from the
   // similar food picked in like-map.json; own foods from the one saved with them (or picked now for older own foods).
   for (const [key, like] of Object.entries(likeMap)) { const f = data.foodByKey.get(key); if (f) fillFrom(f, data.foodByKey.get(like)); }
@@ -575,4 +588,15 @@ export async function warmDrawings() {
     }
     try { localStorage.setItem('drawingsCached', key); } catch { /* fine: the cache check above still works */ }
   } catch { /* try again next launch */ }
+}
+
+/* ---------- Exercise versions (0.24.0): families of the same movement ("Triceps pushdown": straight bar / V-bar / rope ...) ---------- */
+const inLang = (o, en) => (lang() === 'fa' ? o.fa : lang() === 'da' ? o.da : '') || en;
+export const familyName = f => inLang(f, f.name);
+export const versionLabel = m => inLang(m, m.v);
+// the other versions of an exercise (visible ones, in the family's order) → [{ ex, label }]
+export function versionsOf(id) {
+  const ex = data.exById.get(id), f = data.famOf.get(id) || (ex && ex.twin && data.famOf.get(ex.twin));
+  if (!f) return null;
+  return { family: f, list: f.members.map(m => ({ ex: data.exById.get(m.id), label: versionLabel(m), id: m.id })).filter(x => x.ex && !x.ex.hidden) };
 }

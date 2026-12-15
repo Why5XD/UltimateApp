@@ -1,6 +1,6 @@
 // Train screen: routine tiles, activities, recent workouts, the running workout ("Now & Next"), exercise library.
 import { h, add, db, fmt, num, today, addDays, niceDate, settings, setScore, workoutVolume, exerciseHistory } from './core.js';
-import { data, searchExercises, BODY_PARTS, MUSCLE_LABEL, muscleSvg, customExRow } from './data.js';
+import { data, searchExercises, BODY_PARTS, MUSCLE_LABEL, muscleSvg, customExRow, versionsOf } from './data.js';
 import { sheet, field, numInput, toast, confirmBox, lineChart, popup, header, card } from './ui.js';
 import { refresh, startRest, openSettings } from './app.js';
 import { activitySheet, activityDetail, celebrate, sportIcon, sportById, loadSportIcons, workoutBurn, bonusOf, currentWeight } from './activity.js';
@@ -9,7 +9,7 @@ import { t, tn, normDigits, sep } from './i18n.js';
 const exOf = it => data.exById.get(it.exId) || { id: it.exId, name: it.name, primary: [], secondary: [], drawings: [], steps: [], tips: [], equipment: '' };
 // If a drawing cannot load (e.g. offline before it was ever downloaded), show the muscle picture instead.
 const drawFallback = ex => e => { e.target.replaceWith(h('div', { class: 'thumb mini', html: muscleSvg(ex.primary, ex.secondary, 44) })); };
-const thumb = ex => ex.drawings.length ? h('img', { class: 'draw thumb', src: ex.drawings[ex.drawings.length - 1], alt: '', loading: 'lazy', onerror: drawFallback(ex) })
+export const thumb = ex => ex.drawings.length ? h('img', { class: 'draw thumb', src: ex.drawings[ex.drawings.length - 1], alt: '', loading: 'lazy', onerror: drawFallback(ex) })
   : h('div', { class: 'thumb mini', html: muscleSvg(ex.primary, ex.secondary, 44) });
 const reduceMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -39,20 +39,46 @@ const repsShown = r => (/^\d+$/.test(String(r)) ? fmt(Number(r)) : r);
 const save = w => db.put('workouts', w);
 
 async function lastSets(exId) { const hist = await exerciseHistory(exId); return hist.length ? hist[hist.length - 1].sets : null; }
-async function newItem(exId) {
+// plan (0.24.0, from an imported program): { sets, reps, top, per, kg, note }. Set count from the program; kg from last time
+// (else the program's kg); reps = last time's when they are inside the program's range, else the program's (no automatic
+// progression: the owner did not pick that). Without a plan: last time's sets, or 3 empty ones (count = n when given).
+async function newItem(exId, plan = null, n = 3) {
   const ex = data.exById.get(exId), last = await lastSets(exId);
-  const sets = last ? last.map(s => ({ w: s.w, r: s.r, pw: s.w, pr: s.r, done: false })) : [1, 2, 3].map(() => ({ w: '', r: '', pw: '', pr: '', done: false }));
-  return { exId, name: ex ? ex.name : 'Exercise', sets };
+  let sets;
+  if (plan && plan.sets > 0) {
+    const lo = /^\d+$/.test(String(plan.reps)) ? Number(plan.reps) : null, hi = plan.top || lo;
+    sets = Array.from({ length: Math.min(20, plan.sets) }, (_, k) => {
+      const l = last ? last[Math.min(k, last.length - 1)] : null;
+      const w = l ? l.w : plan.kg != null && plan.kg !== '' ? String(plan.kg) : '';
+      const pr = plan.per && plan.per[k] != null ? String(plan.per[k]) : lo != null ? String(lo) : '';
+      const r = l && pr !== '' && !plan.per && num(l.r) >= lo && num(l.r) <= hi ? l.r : pr !== '' ? pr : l ? l.r : '';
+      return { w, r, pw: w, pr: r, done: false };
+    });
+  } else {
+    sets = last ? last.map(s => ({ w: s.w, r: s.r, pw: s.w, pr: s.r, done: false })) : Array.from({ length: Math.max(1, Math.min(20, n)) }, () => ({ w: '', r: '', pw: '', pr: '', done: false }));
+  }
+  const it = { exId, name: ex ? ex.name : 'Exercise', sets };
+  if (plan) it.plan = { sets: plan.sets || null, reps: plan.reps ?? null, top: plan.top || null, per: plan.per || null, note: plan.note || '' };
+  return it;
+}
+// A routine's plan for its i-th exercise (plan[] is kept aligned with exIds; older routines have none)
+export const planAt = (r, i) => (r && r.plan && r.plan[i] && r.plan[i].exId === r.exIds[i] ? r.plan[i] : null);
+// "3 × 8–12", "4 × 12/10/8/6", "3 × AMRAP", "2 sets"
+export function planText(p) {
+  if (!p) return '';
+  const reps = p.per && p.per.length ? p.per.map(x => fmt(x)).join('/') : p.reps == null || p.reps === '' ? '' : /^\d+$/.test(String(p.reps)) ? fmt(Number(p.reps)) + (p.top ? '–' + fmt(p.top) : '') : t(String(p.reps));
+  if (!p.sets) return reps ? t('{reps} reps', { reps }) : '';
+  return reps ? `${fmt(p.sets)} × ${reps}` : tn(p.sets, '{n} set', '{n} sets');
 }
 let tapLock = 0; // after Done / Start the next 450 ms of taps are ignored (the screen is redrawn under the finger)
 let starting = false; // a double tap on Start must not make two running workouts
 // rid: the routine it was started from (null = empty workout), so renaming a routine keeps its history
-async function startWorkout(name, exIds = [], rid = null) {
+async function startWorkout(name, exIds = [], rid = null, plans = []) {
   if (starting) return; starting = true;
   try {
     if ((await db.all('workouts')).some(x => !x.finished)) return refresh(); // one is already running: show it
     const w = { date: today(), start: Date.now(), name, rid, items: [], finished: false };
-    for (const id of exIds) if (data.exById.has(id)) w.items.push(await newItem(id));
+    for (const [i, id] of exIds.entries()) if (data.exById.has(id)) w.items.push(await newItem(id, plans[i] || null));
     tapLock = Date.now() + 450; await save(w); refresh();
   } finally { starting = false; }
 }
@@ -71,7 +97,7 @@ export async function startNext() {
   if (all.some(w => !w.finished)) return refresh();
   const done = all.filter(w => w.finished).sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id);
   const next = nextRoutine(await db.all('routines'), done);
-  if (next) return startWorkout(next.name, next.exIds, next.id);
+  if (next) return startWorkout(next.name, next.exIds, next.id, next.exIds.map((_, i) => planAt(next, i)));
   return refresh();
 }
 
@@ -99,7 +125,7 @@ export async function trainView(root) {
         h('div', { class: 'tile-ex' }, exs.slice(0, 3).map(e => e.name).join(' · ') + (exs.length > 3 ? ` · +${fmt(exs.length - 3)}` : '')),
         h('div', { class: 'tile-when' }, lastOf(r))),
       h('div', { class: 'tile-thumbs' }, exs.slice(0, 3).map(e => h('button', { class: 'thumb-btn', 'aria-label': t('How to do {name}', { name: e.name }), onclick: () => exerciseSheet(e) }, thumb(e)))),
-      h('button', { class: 'btn ' + (r === next ? 'primary' : 'ghost') + ' block start', onclick: () => startWorkout(r.name, r.exIds, r.id) }, t('▶ Start')));
+      h('button', { class: 'btn ' + (r === next ? 'primary' : 'ghost') + ' block start', onclick: () => startWorkout(r.name, r.exIds, r.id, r.exIds.map((_, i) => planAt(r, i))) }, t('▶ Start')));
   };
   const ordered = next ? [next, ...routines.filter(r => r !== next)] : routines;
   const recent = [...done.map(w => ({ kind: 'w', date: w.date, id: w.id, w })), ...acts.map(a => ({ kind: 'a', date: a.date, id: a.id, a }))]
@@ -115,9 +141,10 @@ export async function trainView(root) {
     h('div', { class: 'row gap' },
       h('button', { class: 'btn ghost grow', onclick: () => startWorkout('Workout') }, t('+ Empty workout')),
       h('button', { class: 'btn burn-soft grow', onclick: () => activitySheet(() => refresh()) }, sportIcon('basketball', 'px sm'), t('+ Activity'))),
-    routines.length ? null : h('section', { class: 'card' }, h('p', { class: 'muted' }, t('A routine is a saved list of exercises, like "Legs" or "Push day". Make one and every workout starts with one tap, with your numbers from last time already filled in.'))),
+    routines.length ? null : h('section', { class: 'card' }, h('p', { class: 'muted' }, t('A routine is a saved list of exercises, like "Legs" or "Push day". Make one and every workout starts with one tap, with your numbers from last time already filled in.'), ' ', t('Have a program already? Tap "Import a program" below and paste it.'))),
     h('div', { class: 'tiles' }, ordered.map(tile),
       h('button', { class: 'tile add-tile', onclick: () => routineSheet() }, h('span', { class: 'plus' }, '+'), t('New routine'))),
+    h('button', { class: 'btn ghost block', onclick: () => import('./program-import.js').then(m => m.importSheet()) }, t('⤓ Import a program')),
     recent.length ? card(t('Recent'), null, recent.slice(0, 4).map(x => recentRow(x)),
       recent.length > 4 ? h('button', { class: 'link', onclick: () => sheet(t('All workouts & activities'), (b, closeList) => add(b, recent.map(x => recentRow(x, closeList))), { full: true }) }, t('See all {n} ›', { n: recent.length })) : null) : null,
     h('button', { class: 'btn ghost block', onclick: () => pickExercise(null, { browse: true }) }, t('Browse exercises')));
@@ -138,6 +165,12 @@ const planOf = s => ({ w: s.pw !== undefined ? s.pw : s.w, r: s.pr !== undefined
 const setText = s => `${s.w === '' || s.w == null ? '–' : fmt(num(s.w), 1)} × ${s.r === '' || s.r == null ? '–' : repsShown(s.r)}`;
 const openIdx = w => w.items.map((it, i) => (it.sets.some(s => !s.done) ? i : -1)).filter(i => i >= 0);
 // plan = true: the plan (= last time) even after a set was changed today ("From last time: …")
+// the line under the exercise name on the Now card: the program and/or last time
+function nowText(it) {
+  const p0 = planOf(it.sets[0] || {}), had = p0.r !== '' && p0.r != null;
+  if (it.plan && planText(it.plan)) return had && it.sets.some(x => x.pw !== '' && x.pw != null) ? t('Your program: {plan} · last time {kg} kg', { plan: planText(it.plan), kg: fmt(num(p0.w), 1) }) : t('Your program: {plan}', { plan: planText(it.plan) });
+  return had ? t('From last time: {plan}', { plan: planLine(it, true) }) : t('First time: set the kg and reps below');
+}
 function planLine(it, plan = false) {
   const ps = it.sets.map(x => (plan ? planOf(x) : { w: x.w, r: x.r })), w0 = ps[0] ? ps[0].w : '', r0 = ps[0] ? ps[0].r : ''; // the sets as they are now (changed ones included)
   const same = ps.every(p => p.w === w0 && p.r === r0);
@@ -195,6 +228,8 @@ function activeView(root, w) {
       if (Date.now() < tapLock) return; tapLock = Date.now() + 450; // a double tap must not also hit the next card drawn under the finger
       const ck = checkSet(kg.value, reps.value);
       if (ck.err) return toast(ck.err, 'warn');
+      // a program fills in the reps but not the kg: an empty kg would silently save a bodyweight set
+      if (ck.w === '' && it.plan && !['Bodyweight', 'Bands', 'Other'].includes(ex.equipment)) { tapLock = 0; return toast(t('Type the kg you lifted first (0 = bodyweight).'), 'warn'); }
       s.w = ck.w; s.r = ck.r; s.done = true;
       // no numbers yet for the next set (first time doing this exercise): carry this set's numbers over
       const nx = it.sets.find(x => !x.done);
@@ -213,7 +248,7 @@ function activeView(root, w) {
         h('button', { class: 'round small', 'aria-label': t('More for {name}', { name: ex.name }), onclick: () => exMenu(w, w.cur) }, '⋯')),
       h('div', { class: 'ex-head' },
         h('button', { class: 'thumb-btn', 'aria-label': t('How to do {name}: muscles, animation and steps', { name: ex.name }), onclick: () => exerciseSheet(ex) }, animation(ex, { small: true }) || thumb(ex)),
-        h('button', { class: 'grow left', onclick: () => exerciseSheet(ex) }, h('div', { class: 'nm big2' }, ex.name), h('div', { class: 'muted small' }, planOf(it.sets[0] || {}).r !== '' && planOf(it.sets[0] || {}).r != null ? t('From last time: {plan}', { plan: planLine(it, true) }) : t('First time: set the kg and reps below')))),
+        h('button', { class: 'grow left', onclick: () => exerciseSheet(ex) }, h('div', { class: 'nm big2' }, ex.name), h('div', { class: 'muted small' }, nowText(it)), it.plan && it.plan.note ? h('div', { class: 'muted small' }, it.plan.note) : null)),
       h('div', { id: 'rest-slot' }),
       stepper(kg, kgStep(ex), t('kg')), stepper(reps, 1, t('reps')),
       doneBtn,
@@ -261,11 +296,41 @@ function exMenu(w, i) {
     add(b, h('p', { class: 'muted' }, planLine(it)),
       h('div', { class: 'setpills' }, it.sets.map((x, k) => h('button', { class: 'setpill' + (x.done ? ' d' : ''), onclick: () => { close(); setSheet(w, it, k); } }, h('b', {}, setText(x)), h('span', {}, x.done ? t('set {n} ✓', { n: k + 1 }) : t('set {n}', { n: k + 1 }))))),
       act(t('How to do it · muscles · animation'), () => exerciseSheet(ex)),
+      it.sets.some(s => !s.done) && (versionsOf(it.exId) || { list: [] }).list.length > 1 ? act(t('Swap for another version'), () => swapSheet(w, i)) : null,
       i !== w.cur && it.sets.some(s => !s.done) ? act(t('Do this exercise now'), async () => { tapLock = Date.now() + 450; w.cur = i; await save(w); refresh(); }) : null,
       act(t('+ Add a set'), async () => { const l = it.sets[it.sets.length - 1] || { w: '', r: '' }; const p = planOf(l); it.sets.push({ w: l.w, r: l.r, pw: p.w, pr: p.r, done: false }); await save(w); refresh(); }),
       it.sets.length > 1 ? act(t('− Remove the last set'), async () => { const l = it.sets[it.sets.length - 1]; if (l.done && !(await confirmBox(t('Set {n} is already done ({set}). Remove it?', { n: it.sets.length, set: setText(l) }), t('Remove')))) return; it.sets.pop(); await save(w); refresh(); }) : null,
       act(t('Remove from this workout'), async () => { if (await confirmBox(t('Remove {name} from this workout?', { name: ex.name }), t('Remove'))) { w.items.splice(i, 1); w.cur = undefined; await save(w); refresh(); } }, 'danger-text'));
   });
+}
+
+// Swap an exercise in the running workout for another version (V-bar ⇄ rope ...). Done sets stay with the old one (they
+// were lifted with it); the sets still to do move to the new version, with its own "last time" numbers.
+function swapSheet(w, i) {
+  const it = w.items[i], vs = versionsOf(it.exId);
+  versionPicker(it.exId, async v => {
+    if (v.id === it.exId) return;
+    const left = it.sets.filter(s => !s.done).length, done = it.sets.filter(s => s.done);
+    const nu = await newItem(v.id, it.plan ? { ...it.plan, sets: left } : null, left);
+    if (!it.plan) { // keep the set count the user had
+      while (nu.sets.length > left) nu.sets.pop();
+      while (nu.sets.length < left) { const l = nu.sets[nu.sets.length - 1] || { w: '', r: '' }; nu.sets.push({ w: l.w, r: l.r, pw: l.w, pr: l.r, done: false }); }
+    }
+    if (done.length) { it.sets = done; w.items.splice(i + 1, 0, nu); w.cur = i + 1; } else { w.items[i] = nu; w.cur = i; }
+    tapLock = Date.now() + 450; await save(w); toast(t('Swapped to {name}', { name: data.exById.get(v.id).name })); refresh();
+  }, vs ? vs.family : null);
+}
+// Sheet with every version of an exercise's family: picture, version label, name; "i" opens its info.
+export function versionPicker(exId, onPick, family = null, { title } = {}) {
+  const vs = versionsOf(exId);
+  if (!vs) return pickExercise(onPick);
+  sheet(title || t('Other versions'), (b, close) => {
+    add(b, vs.list.map(v => h('div', { class: 'row' + (v.id === exId ? ' on-row' : '') },
+      h('button', { class: 'ex-open', onclick: () => { close(); onPick(v.ex); } }, thumb(v.ex),
+        h('div', { class: 'grow' }, h('div', { class: 'nm' }, v.label + (v.id === exId ? ' ✓' : '')), h('div', { class: 'muted small' }, v.ex.name))),
+      h('button', { class: 'round small', 'aria-label': t('How to do {name}', { name: v.ex.name }), onclick: () => exerciseSheet(v.ex) }, 'i'))),
+      h('button', { class: 'btn ghost block', onclick: () => { close(); pickExercise(onPick); } }, t('Search all exercises')));
+  }, { full: true });
 }
 
 // Change one set (plan already there; − / + or type).
@@ -342,31 +407,78 @@ function workoutSheet(w, closeList) {
 }
 
 function routineSheet(r) {
-  const cur = r ? { ...r, exIds: [...r.exIds] } : { name: '', exIds: [] };
+  // items: [{ exId, plan }] — written back as exIds + plan (plan only when some exercise has one; 0.24.0)
+  const cur = r ? { ...r, items: r.exIds.map((exId, i) => ({ exId, plan: planAt(r, i) })) } : { name: '', items: [] };
   sheet(r ? t('Edit routine') : t('New routine'), (b, close) => {
     const nm = h('input', { type: 'text', value: cur.name, placeholder: t('e.g. Push day'), maxLength: 40 });
     const list = h('div');
-    const draw = () => list.replaceChildren(...cur.exIds.map((id, i) => { const ex = data.exById.get(id); if (!ex) return h('div', { class: 'row' }, h('div', { class: 'grow' }, h('div', { class: 'nm' }, t('Missing exercise')), h('div', { class: 'muted small' }, t('This exercise no longer exists. Remove it with ✕.'))), h('button', { class: 'round small', 'aria-label': t('Remove missing exercise'), onclick: () => { cur.exIds.splice(i, 1); draw(); } }, '✕')); return ex ? h('div', { class: 'row' }, h('button', { class: 'thumb-btn', 'aria-label': t('How to do {name}', { name: ex.name }), onclick: () => exerciseSheet(ex) }, thumb(ex)), h('div', { class: 'grow' }, h('div', { class: 'nm' }, ex.name)), h('button', { class: 'round small', 'aria-label': t('Remove {name}', { name: ex.name }), onclick: () => { cur.exIds.splice(i, 1); draw(); } }, '✕')) : null; }).filter(Boolean));
+    const draw = () => list.replaceChildren(...cur.items.map((x, i) => {
+      const ex = data.exById.get(x.exId), del = h('button', { class: 'round small', 'aria-label': ex ? t('Remove {name}', { name: ex.name }) : t('Remove missing exercise'), onclick: () => { cur.items.splice(i, 1); draw(); } }, '✕');
+      if (!ex) return h('div', { class: 'row' }, h('div', { class: 'grow' }, h('div', { class: 'nm' }, t('Missing exercise')), h('div', { class: 'muted small' }, t('This exercise no longer exists. Remove it with ✕.'))), del);
+      const vs = versionsOf(ex.id);
+      return h('div', { class: 'row' }, h('button', { class: 'thumb-btn', 'aria-label': t('How to do {name}', { name: ex.name }), onclick: () => exerciseSheet(ex) }, thumb(ex)),
+        h('div', { class: 'grow' }, h('div', { class: 'nm' }, ex.name),
+          h('div', { class: 'row gap wrap' },
+            h('button', { class: 'link', onclick: () => planSheet(x.plan, p => { x.plan = p; draw(); }) }, x.plan && planText(x.plan) ? planText(x.plan) : t('Sets & reps: from last time')),
+            vs && vs.list.length > 1 ? h('button', { class: 'link', onclick: () => versionPicker(ex.id, e => { x.exId = e.id; if (x.plan) x.plan = { ...x.plan, exId: e.id }; draw(); }) }, t('Other versions')) : null)),
+        del);
+    }));
     draw();
     add(b, field(t('Name'), nm), list,
-      h('button', { class: 'btn ghost block', onclick: () => pickExercise(ex => { cur.exIds.push(ex.id); draw(); }) }, t('+ Add exercise')),
+      h('button', { class: 'btn ghost block', onclick: () => pickExercise(ex => { cur.items.push({ exId: ex.id, plan: null }); draw(); }) }, t('+ Add exercise')),
       h('div', { class: 'row gap' },
         r ? h('button', { class: 'btn danger', onclick: async () => { if (!await confirmBox(t('Delete the routine "{name}"? Workouts you already did stay in your history.', { name: r.name }))) return; await db.del('routines', r.id); close(); toast(t('Routine deleted')); refresh(); } }, t('Delete')) : null,
         h('button', { class: 'btn primary grow', onclick: async () => {
-          if (!nm.value.trim() || !cur.exIds.length) return toast(t('Add a name and at least one exercise.'), 'warn');
+          if (!nm.value.trim() || !cur.items.length) return toast(t('Add a name and at least one exercise.'), 'warn');
           const oldName = r ? r.name : null;
-          cur.name = nm.value.trim(); await db.put('routines', cur);
+          const rec = withItems({ ...cur, name: nm.value.trim() }, cur.items); delete rec.items;
+          await db.put('routines', rec);
           // renamed: older workouts (from before routine ids) are linked by the old name, so they keep counting for it
-          if (r && oldName !== cur.name) for (const w of await db.all('workouts')) if (w.rid === undefined && w.name === oldName) await db.put('workouts', { ...w, rid: r.id });
+          if (r && oldName !== rec.name) for (const w of await db.all('workouts')) if (w.rid === undefined && w.name === oldName) await db.put('workouts', { ...w, rid: r.id });
           close(); refresh();
         } }, t('Save routine'))));
   }, { full: true });
 }
+// routine + [{exId, plan}] → routine with exIds and an aligned plan (left out when no exercise has one)
+export function withItems(r, items) {
+  const out = { ...r, exIds: items.map(x => x.exId) };
+  if (items.some(x => x.plan)) out.plan = items.map(x => (x.plan ? { ...x.plan, exId: x.exId } : { exId: x.exId }));
+  else delete out.plan;
+  return out;
+}
+// Sets / reps of one exercise in a routine (from an imported program, or typed here). Empty = "from last time".
+export function planSheet(plan, done) {
+  sheet(t('Sets & reps'), (b, close) => {
+    const p = plan || {};
+    const sets = numInput(p.sets ? String(p.sets) : '', { 'aria-label': t('Sets'), inputMode: 'numeric', placeholder: '–' });
+    const repsTxt = p.per && p.per.length ? p.per.join('/') : p.reps == null ? '' : String(p.reps) + (p.top ? '-' + p.top : '');
+    const reps = h('input', { type: 'text', value: repsTxt, placeholder: t('e.g. 8-12'), maxLength: 20, 'aria-label': t('Reps') });
+    const note = h('input', { type: 'text', value: p.note || '', placeholder: t('Note (optional)'), maxLength: 120 });
+    add(b, h('p', { class: 'muted' }, t('Leave both empty to use your numbers from last time.')),
+      field(t('Sets'), sets), field(t('Reps (8, 8-12, 12/10/8 or AMRAP)'), reps), field(t('Note'), note),
+      h('button', { class: 'btn primary block', onclick: () => {
+        const n = sets.value.trim() === '' ? null : num(sets.value), rt = normDigits(reps.value).trim().replace(/[–—]/g, '-');
+        if (n != null && !(Number.isInteger(n) && n >= 1 && n <= 20)) return toast(t('Sets: a whole number from 1 to 20.'), 'warn');
+        let r = null, top = null, per = null;
+        if (rt) {
+          let m;
+          if ((m = /^(\d{1,3})(?:\s*-\s*(\d{1,3}))?\+?$/.exec(rt))) { r = +m[1]; top = m[2] ? +m[2] : null; if (top != null && top < r) [r, top] = [top, r]; if (top === r) top = null; }
+          else if (/^\d{1,3}(\s*\/\s*\d{1,3})+$/.test(rt)) { per = rt.split('/').map(Number); r = per[0]; }
+          else if (/^(amrap|max)$/i.test(rt)) r = 'AMRAP';
+          else if (/^\d{1,3}\s*(s|sec|min)$/i.test(rt)) r = rt.replace(/\s*(sec)$/i, ' s').replace(/(\d)(s|min)$/i, '$1 $2');
+          else return toast(t('Reps: like 8, 8-12, 12/10/8 or AMRAP.'), 'warn');
+          if ([r, top, ...(per || [])].some(x => typeof x === 'number' && !(x >= 1 && x <= 100))) return toast(t('Reps must be 100 or fewer.'), 'warn');
+        }
+        const sOut = per ? (n || per.length) : n;
+        close(); done(sOut == null && r == null && !note.value.trim() ? null : { ...(plan || {}), sets: sOut, reps: r, top, per, note: note.value.trim() });
+      } }, t('Save')));
+  });
+}
 
-export function pickExercise(onPick, { browse = false } = {}) {
+export function pickExercise(onPick, { browse = false, query = '' } = {}) {
   sheet(browse ? t('Exercises') : t('Choose exercise'), (b, close) => {
     let part = 'All', equip = 'All';
-    const q = h('input', { type: 'search', placeholder: t('Search {n} exercises', { n: data.exercises.filter(e => !e.hidden).length }), autocomplete: 'off' });
+    const q = h('input', { type: 'search', value: query, placeholder: t('Search {n} exercises', { n: data.exercises.filter(e => !e.hidden).length }), autocomplete: 'off' });
     const chipRow = (items, get, set) => { const row = h('div', { class: 'chips scroll' }); const d = () => row.replaceChildren(...items.map(v => h('button', { class: 'chip' + (get() === v ? ' on' : ''), onclick: () => { set(v); d(); draw(); } }, t(v)))); d(); return row; }; // v (English) filters; only the shown text is translated
     const list = h('div', { class: 'results' });
     let all = false; // 0.20.2: the list stopped at 80 without saying so ("All": 80 of 823) → "Show all N" button
@@ -386,7 +498,7 @@ export function pickExercise(onPick, { browse = false } = {}) {
 }
 
 // Create an own exercise, or change one (old = its customExercises record). Body part is stored as its muscle list.
-function customExSheet(name, done, old) {
+export function customExSheet(name, done, old) {
   sheet(old ? t('Change my exercise') : t('My own exercise'), (b, close) => {
     const nm = h('input', { type: 'text', value: old ? old.name : name || '', placeholder: t('Exercise name'), maxLength: 50 });
     const partNow = old ? Object.keys(BODY_PARTS).find(p => BODY_PARTS[p].join() === (old.primary || []).join()) : null;
@@ -416,7 +528,7 @@ async function customExButtons(ex, closeInfo, changed) {
       const inR = !routines.length ? '' : ' ' + (routines.length === 1 ? t('It is also taken out of your routine "{name}".', { name: routines[0].name }) : t('It is also taken out of {n} routines.', { n: routines.length }));
       if (!await confirmBox(t('Delete "{name}"? Workouts you already did keep it.', { name: ex.name }) + inR)) return;
       await db.put('customExercises', { ...rec, deleted: true });
-      for (const r of routines) await db.put('routines', { ...r, exIds: r.exIds.filter(x => x !== ex.id) });
+      for (const r of routines) await db.put('routines', withItems(r, r.exIds.map((exId, i) => ({ exId, plan: planAt(r, i) })).filter(x => x.exId !== ex.id)));
       ex.hidden = true; closeInfo(); toast(t('Exercise deleted')); refresh(); changed && changed();
     } }, t('Delete')));
 }
@@ -439,12 +551,21 @@ function musclesSection(ex) {
       ex.secondary.filter(m => !ex.primary.includes(m)).map(m => row(m, 'warm', t('helps')))));
 }
 
+// "Other versions": chips for the rest of the family (tap = that version's info)
+function versionChips(ex, close, changed) {
+  const vs = versionsOf(ex.id);
+  if (!vs || vs.list.length < 2) return null;
+  return h('div', { class: 'versions' }, h('div', { class: 'muted small' }, t('Other versions')),
+    h('div', { class: 'chips wrap' }, vs.list.map(v => h('button', { class: 'chip' + (v.id === ex.id ? ' on' : ''), 'aria-pressed': String(v.id === ex.id),
+      onclick: () => { if (v.id === ex.id) return; close(); setTimeout(() => exerciseSheet(v.ex, changed), 60); } }, v.label))));
+}
 export function exerciseSheet(ex, changed) {
   sheet(t('Exercise'), async (b, close) => {
     const hist = await exerciseHistory(ex.id);
     add(b,
       h('h2', { class: 'ex-title' }, ex.name),
       h('div', { class: 'muted' }, t(ex.equipment)),
+      versionChips(ex, close, changed),
       animation(ex) || (ex.drawings.length ? (() => { const one = h('div', { class: 'draw-pair one' }, h('figure', {}, h('img', { class: 'draw', src: ex.drawings[0], alt: ex.name, onerror: () => one.remove() }))); return one; })() : null),
       musclesSection(ex),
       hist.length ? (hist.some(x => x.top > 0)

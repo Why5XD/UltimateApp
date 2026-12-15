@@ -620,3 +620,15 @@ table.pct td { padding: 7px 4px; border-top: 1px solid var(--line); }
 .macros .mr, .kc small, .lrow em, .lrow > span small { font-size: 13.5px; }
 .iconpick small { font-size: 13.5px; }
 .label-box .lrow input { min-height: 44px; }
+
+/* Import a program (0.24.0) */
+.prog-text { width: 100%; min-height: 180px; font: inherit; font-size: 15px; line-height: 1.45; padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); resize: vertical; direction: ltr; text-align: start; unicode-bidi: plaintext; }
+.prog-day { display: grid; gap: 10px; }
+.prog-line { display: grid; gap: 4px; padding: 8px 0; border-top: 1px solid var(--line); }
+.prog-line.warn { background: var(--warn-soft); border-radius: 10px; padding: 8px; }
+.prog-line .row.gap { padding-inline-start: 66px; }
+.thumb.q { display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 22px; color: var(--dim); background: var(--card2); }
+.warn-txt { color: var(--warn); font-weight: 600; }
+.btn.small { min-height: 44px; padding: 0 14px; font-size: 15px; }
+@media (max-width: 360px) { .prog-line .row.gap { padding-inline-start: 0; } }
+.prog-line .nm { -webkit-line-clamp: 3; }
