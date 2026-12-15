@@ -1,0 +1,1239 @@
+[
+ {
+  "slug": "mahicheh",
+  "en": "Mahicheh (Persian braised lamb shank in saffron sauce, meat off the bone)",
+  "fa_latin": "Mahicheh",
+  "fa": "ماهیچه",
+  "da": "Mahicheh – persisk braiseret lammeskank i safransovs (kød uden ben)",
+  "per100g": {
+   "kcal": 163,
+   "protein": 11.3,
+   "carbs": 3.4,
+   "fat": 11.6,
+   "fibre": 0.6
+  },
+  "portion": {
+   "g": 390,
+   "label_en": "1 shank with its sauce (meat off the bone)",
+   "label_da": "1 lammeskank med sovs (kød uden ben)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://hamisharafi.com/free-recipes/chelo-mahiche-pesarane-karim",
+    "what": "Recipe (Hamisha Rafi, \"Persian Lamb Shanks (Chelo Mahicheh)\", stovetop version, serves 2): 2 lamb shanks (850 g), 2 onions, 1 garlic bulb kept whole + 5 cloves, 1 small carrot (removed after 1 h), 6 tbsp vegetable oil, 1 cinnamon stick, 1 tsp turmeric, 1/2 tsp black pepper, 1/2 tsp saffron on 3 ice cubes, 2 cups (470 ml) boiled water; covered on low 1 h + 45-60 min",
+    "values": "169 kcal, P8.7 C3.7 F13.3 fibre 0.5 per 100 g calculated (1837 kcal / ~1085 g cooked) = one shank with sauce ~542 g, ~918 kcal (all 6 tbsp oil counted). Her oven version for 10 shanks uses only 8 tbsp oil (much leaner per shank)"
+   },
+   {
+    "url": "https://www.recipetineats.com/persian-lamb-shank-recipe/",
+    "what": "Recipe (RecipeTin Eats, \"Persian Lamb Shanks\", serves 4): 4 lamb shanks ~300 g each, 1-2 tbsp oil to brown (excess poured off) + 1 tbsp for the onion, 1 large onion, 6 garlic cloves, 2 medium tomatoes, 500 ml chicken broth, up to 1 L water, turmeric, cinnamon, nutmeg, cardamom, 1/4 tsp saffron; simmered 2.5 h, meat lifted out, the liquid boiled down to 500 ml and served as the sauce (not skimmed)",
+    "values": "180 kcal, P14.2 C3.8 F11.8 fibre 0.8 per 100 g calculated (1689 kcal / ~940 g) = one shank with sauce ~235 g, ~422 kcal. The page's own box says 411 kcal a serving (it counts the whole 300 g shank as meat)"
+   },
+   {
+    "url": "https://www.foodnetwork.com/recipes/food-network-kitchen/persian-lamb-shanks-18834581",
+    "what": "Recipe (Food Network Kitchen, \"Persian Lamb Shanks\", 4 servings): 4 lamb shanks 12-16 oz, boiled 25 min (water and foam thrown away), simmered ~4 h in fresh water with onion, garlic, cinnamon, cardamom, bay; then 1 h in a sauce of 4 tbsp butter, 2 tbsp olive oil, 2 onions, 1/4 cup tomato paste, 1 tbsp garlic powder, 1 tsp turmeric, 6-8 cups water reduced by half, saffron",
+    "values": "141 kcal, P10.9 C2.7 F9.5 fibre 0.5 per 100 g calculated (2257 kcal / ~1600 g) = one shank with sauce ~400 g, ~564 kcal"
+   },
+   {
+    "url": "https://labsalliebe.com/en/wprm_print/mahiche-braised-lamb-shanks",
+    "what": "Recipe (Lab Sal Liebe, \"Mahiche - Braised Lamb Shanks\", 4 people): 4 shanks, 1 large onion, turmeric, advieh, saffron, 500 ml boiling water, simmered 2-3 h",
+    "values": "not used: no amount for the oil"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): lamb foreshank 1/8\" fat raw 172547 (its missing vitamin D, E, K from ground lamb raw 174370) and braised 174371 (gaps from foreshank 1/4\" braised 172482); bone share from USDA's \"yield from 1 lb raw meat with refuse\" for braised foreshank (US 174371, Australian 172575, New Zealand 174387); soybean oil 171411, olive oil 171413, butter unsalted 173430, onion 170000, garlic 169230, garlic powder 171325, tomatoes 170457, tomato paste 170459, chicken broth ready-to-serve 174536, turmeric 172231, black pepper 170931, cinnamon 171320, nutmeg 171326, cardamom 170919, saffron 170934",
+    "values": "per-ingredient values used in calc.py"
+   }
+  ],
+  "notes": "Average of 3 recipe calculations (169, 180 and 141 kcal/100 g: lots of oil and a thin sauce / little oil and a strongly reduced sauce / pre-boiled meat in a butter-tomato sauce). Atwater 4×11.3+4×3.4+9×11.6+2×0.6 = 164 vs 163 (1 %) OK. Counted as the meat off the bone plus its sauce. Bone and gristle: USDA's yields for braised foreshank turned back into raw edible meat give 51 % (US), 39 % (Australia) and 45 % (New Zealand) refuse; 45 % used. Raw shank meat → braised meat = 0.667 of its weight (protein kept, USDA raw vs braised foreshank); the water and fat that cook out stay in the sauce (none of the recipes skims it), except in Food Network's, where the first boiling water is thrown away, so that meat is USDA braised foreshank at its cooked weight. Assumed cooked weights: onions lose 30-40 %, ~40 % of Hamisha Rafi's water boils off in ~2 h with the lid on, RecipeTin Eats' sauce is the stated 500 ml, Food Network's sauce reduces by half (as written). Hamisha Rafi lists 6 tbsp oil, but her method only names the 4 tbsp for browning (the onions go into 'the same oil'): all 6 are counted (with 4 the average would be 157 instead of 163). Salt is not counted. Rice (usually baghali polo, already in the app) is not included. Portion: one shank with its sauce ≈ 390 g (average of the three: 542, 235 and 400 g).",
+  "note_short": "A lamb shank cooked slowly with onion, garlic, turmeric and saffron until it falls off the bone; the numbers are for the meat and its sauce. Log the rice (usually baghali polo) separately.",
+  "search_words": [
+   "mahicheh",
+   "mahiche",
+   "mahiche polo",
+   "mahicheh polo",
+   "chelo mahicheh",
+   "chelo mahiche",
+   "baghali polo ba mahicheh",
+   "baghali polo mahiche",
+   "mahicheh goosfandi",
+   "mahiche gousfandi",
+   "lamb shank",
+   "lamb shanks",
+   "braised lamb shank",
+   "persian lamb shank",
+   "lammeskank",
+   "lammeskanke",
+   "braiseret lammeskank",
+   "ماهیچه",
+   "ماهیچه گوسفندی",
+   "ماهیچه پلو",
+   "باقالی پلو با ماهیچه",
+   "چلو ماهیچه"
+  ]
+ },
+ {
+  "slug": "shami-kabab",
+  "en": "Shami kabab (Persian meat and chickpea-flour patties, shami ard-e nokhodchi)",
+  "fa_latin": "Shami kabab",
+  "fa": "شامی کباب",
+  "da": "Shami kabab – persiske frikadeller af kød og kikærtemel",
+  "per100g": {
+   "kcal": 270,
+   "protein": 15.9,
+   "carbs": 18.3,
+   "fat": 14.4,
+   "fibre": 3.5
+  },
+  "portion": {
+   "g": 140,
+   "label_en": "2 patties",
+   "label_da": "2 frikadeller"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://parisaskitchen.com/2013/06/17/donut-shaped-chickpea-meat-patties-shami-arde-nokhodchi-2",
+    "what": "Recipe (Parisa's Kitchen, \"Donut-shaped chickpea & meat patties (shami arde nokhodchi)\", 5 palm-size patties): 130 g chickpea flour, 160 g lean beef mince, 1 onion grated (liquid thrown away), 1 egg, 1 tsp advieh, 2-3 tbsp olive oil to fry; then simmered in 200 g diced tomatoes",
+    "values": "276 kcal, P18.1 C22.2 F12.4 fibre 4.3 per 100 g for the patties (1040 kcal / ~376 g, a patty ~75 g); with the tomato sauce 200 kcal/100 g"
+   },
+   {
+    "url": "https://anselmasfoodblog.blogspot.com/2011/11/shamee-ardeh-nokhodchi-persian-lamb.html",
+    "what": "Recipe (Anselma's food blog, credited to Chale Marjan / persianfoodie.com, \"Shamee ardeh nokhodchi\", 12-15 patties): 1 lb ground lamb (or beef), 7 oz chickpea flour, 1 large onion grated, 1/2 tsp baking soda in 1/4 cup warm water, 1/2 tsp pepper, 1/2 cup cold water, 1/4 cup oil for frying",
+    "values": "263 kcal, P13.6 C14.5 F16.5 fibre 2.7 per 100 g calculated (2348 kcal / ~892 g, a patty ~66 g)"
+   },
+   {
+    "url": "http://www.food.com/recipe/persian-meat-patties-505800",
+    "what": "Recipe (Food.com, \"Persian meat patties\"): 1 1/2 lb ground beef, 1/2 cup chickpea flour, 2 eggs, onion, herbs, spices; fried in oil",
+    "values": "not used: no amount for the frying oil and no number of patties (much less chickpea flour than the other two)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): chickpea flour (besan) 174288, ground beef 90 % lean raw 174030, ground lamb raw 174370, onion 170000, whole egg 171287 (50 g), baking soda 175040, olive oil 171413, soybean oil 171411, cinnamon 171320 + cardamom 170919 (advieh), black pepper 170931, canned diced tomatoes 170051 (sauce comparison only)",
+    "values": "per-ingredient values used in calc.py"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (276 and 263 kcal/100 g: lean beef with egg and more flour vs ground lamb with more water). Atwater 4×15.9+4×18.3+9×14.4+2×3.5 = 273 vs 270 (1 %) OK. Assumed: the grated onion keeps 60 % of its weight after the juice is squeezed out (Parisa's Kitchen); the patties lose ~12 % of their weight (water) in the pan and take up half of the frying oil (17 g of 2.5 tbsp, 27 g of 1/4 cup); all the meat's own fat is counted. Advieh counted as half cinnamon, half cardamom. Parisa's Kitchen simmers the patties in 200 g tomatoes: patties with that sauce are ~200 kcal/100 g (not used, the sauce is optional). Not the same as shami lapeh (Gilan patties of split peas, already in the app). Bread, herbs and pickles not included. Portion 2 patties ≈ 140 g (patties weigh 66-75 g).",
+  "note_short": "Fried patties of minced meat, chickpea flour and grated onion, often with a hole in the middle. Eaten with bread, herbs and pickles, or simmered in a little tomato sauce.",
+  "search_words": [
+   "shami",
+   "shami kabab",
+   "shami kebab",
+   "shami kabob",
+   "shaami",
+   "shaami kabab",
+   "shamee",
+   "shamee kabab",
+   "shami ard-e nokhodchi",
+   "shami arde nokhodchi",
+   "shamee ardeh nokhodchi",
+   "shami nokhodchi",
+   "shami mashhadi",
+   "chickpea flour patties",
+   "meat patties",
+   "persian meat patties",
+   "persian patties",
+   "frikadeller",
+   "kikærtemel",
+   "شامی",
+   "شامی کباب",
+   "شامی آرد نخودچی",
+   "شامی نخودچی",
+   "شامی مشهدی"
+  ]
+ },
+ {
+  "slug": "khoresh-sib",
+  "en": "Khoresh-e sib (Persian apple stew with chicken or meat)",
+  "fa_latin": "Khoresh-e sib",
+  "fa": "خورش سیب",
+  "da": "Khoresh-e sib – persisk æblegryderet med kylling eller kød",
+  "per100g": {
+   "kcal": 93,
+   "protein": 4.7,
+   "carbs": 9.6,
+   "fat": 4.3,
+   "fibre": 1.4
+  },
+  "portion": {
+   "g": 250,
+   "label_en": "1 serving (stew only)",
+   "label_da": "1 portion (kun gryderet)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.najmieh.com/wp-content/uploads/2020/12/FOL_2021_Recipes-for-Web_FoL_334.pdf",
+    "what": "Recipe (Najmieh Batmanglij, Food of Life (2021) p. 334, \"Apple Khoresh\", 4 servings, chicken option): 6 tbsp oil (3 for the onions and meat, 3 for the apples), 2 large onions, 450 g boneless skinless chicken thighs, 1/2 tsp turmeric, 1/2 tsp cinnamon, pepper, 1/3 cup (70 g) yellow split peas, 1 tbsp tomato paste, 3 tbsp brown sugar, 3 tbsp cider vinegar, 1/2 tsp saffron in 2 tbsp rose water, 5 tart apples peeled, cored and sautéed, 2 cups (480 ml) water; 1 h on the stove + 45 min covered in the oven",
+    "values": "117 kcal, P5.9 C11.3 F5.6 fibre 1.7 per 100 g calculated (2186 kcal / ~1877 g; a serving of the book ~469 g)"
+   },
+   {
+    "url": "https://stljewishlight.org/jewishfood/a-persian-meat-and-apple-stew-for-rosh-hashanah",
+    "what": "Recipe (Tannaz Sassooni, her cousin Rashel's \"Khoreshte sib\", first in the Forward, reposted by the St. Louis Jewish Light): 1/2 lb boneless shank (lamb, veal or beef) trimmed, 4-6 tart stone fruits peeled and blended (~1 1/2 cups puree), 3 tbsp oil, 2 sweet apples (~1 lb) peeled and cored, 1/2 large onion, 1 tbsp turmeric, saffron, 6 tbsp tomato paste, 2-4 tbsp verjus or lemon juice, 1 tsp dried mint, 3 cups water; 30 min + ~20 min covered, then boiled open until thick",
+    "values": "70 kcal, P3.5 C7.9 F3.1 fibre 1.1 per 100 g calculated (1185 kcal / ~1691 g)"
+   },
+   {
+    "url": "https://nirvanaskitchen.blogspot.com/2010/04/persian-chicken-stew-with-apples.html",
+    "what": "Recipe (Nirvana's Kitchen, \"Persian chicken stew with apples (khoresh e-sib)\", 2 servings): adapted from Batmanglij's New Food of Life: 1 lb chicken, 2 large onions, 3 tbsp oil, split peas, tomato paste, 1.5 tbsp sugar, 1.5 tbsp vinegar, saffron, 2.5 tart apples",
+    "values": "not used as a separate recipe: a smaller version of Batmanglij's (same amounts per apple), so not independent"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): chicken thigh meat raw 173627, beef shank lean raw 169441 (its missing vitamin D, E, K from beef chuck for stew raw 171206), apples raw without skin 171689 (medium 161 g, core ~8 %), plums raw 169949 (for the stone-fruit puree), yellow split peas raw 172428, tomato paste 170459, brown sugar 168833, cider vinegar 173469, lemon juice 167747, dried spearmint 172239, soybean oil 171411, onion 170000, turmeric 172231, cinnamon 171320, black pepper 170931, saffron 170934",
+    "values": "per-ingredient values used in calc.py"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (117 and 70 kcal/100 g). They differ a lot: Batmanglij's uses chicken thighs, 6 tbsp oil and brown sugar; Rashel's is mostly fruit and tomato with 1/2 lb lean shank and 3 tbsp oil, so a home version can be anywhere between. Atwater 4×4.7+4×9.6+9×4.3+2×1.4 = 99 vs 93 (6 %) OK (USDA's own energy factors for fruit sugars and acids are a bit lower). Assumed cooked weights: onions lose 30-40 %, the sautéed or browned apples 10-15 %; ~150 g water boils off in Batmanglij's (lid on, then oven) and ~260 g in Rashel's (lid on, then boiled open until thick). The rose water is counted as water; the stone-fruit puree as plums; 3 tbsp of the 2-4 tbsp lemon juice. Rice not included. Portion 250 g stew (as the other khoresh in the app).",
+  "note_short": "Less sure: the two recipes are far apart (one has much more oil, sugar and meat). Chicken or meat stewed with onion, turmeric and saffron, with golden fried apple pieces and a sweet-sour taste. Log the rice separately.",
+  "search_words": [
+   "khoresh sib",
+   "khoresh-e sib",
+   "khoreshe sib",
+   "khoreshte sib",
+   "khoresht sib",
+   "khoresh seeb",
+   "khoresh sib o morgh",
+   "khoresh sib ba morgh",
+   "khoresh-e sib ba morgh",
+   "apple stew",
+   "apple khoresh",
+   "persian apple stew",
+   "chicken apple stew",
+   "chicken stew with apples",
+   "æblegryde",
+   "æblegryderet",
+   "kyllingegryde med æbler",
+   "خورش سیب",
+   "خورشت سیب",
+   "خورش سیب و مرغ",
+   "خورش سیب با مرغ"
+  ]
+ },
+ {
+  "slug": "chelo-kabab-soltani",
+  "en": "Chelo kabab soltani (rice plate with one barg and one koobideh kebab and a grilled tomato)",
+  "fa_latin": "Chelo kabab soltani",
+  "fa": "چلو کباب سلطانی",
+  "da": "Chelo kabab soltani – ristallerken med ét barg- og ét koobideh-spyd og grillet tomat",
+  "per100g": {
+   "kcal": 166,
+   "protein": 11.0,
+   "carbs": 13.4,
+   "fat": 7.2,
+   "fibre": 0.5
+  },
+  "portion": {
+   "g": 617,
+   "label_en": "1 plate",
+   "label_da": "1 tallerken"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://saltandwind.com/wprm_print/373",
+    "what": "Recipe for the barg (Salt & Wind, \"Kabab barg\", 6 servings, 6 skewers): 2 1/2 lb New York strip, top sirloin or filet mignon, trimmed; marinade 1/2 cup plain Greek yogurt, 2 tbsp olive oil, 8 garlic cloves, 1 onion, juice of 1 lemon, saffron (drained before grilling); basted with 2 tbsp butter + saffron",
+    "values": "barg 211 kcal, P27.7 C0.7 F10.0 per 100 g calculated (1910 kcal / ~905 g; a skewer ~151 g)"
+   },
+   {
+    "url": "https://www.proportionalplate.com/kabob-barg",
+    "what": "Recipe for the barg (Proportional Plate, \"Kabob barg\", 4 servings): 1.5-2 lb beef tenderloin (or lamb loin / sirloin), 1/4 cup oil, 1/4 cup lemon juice, 2 grated onions, 3 garlic cloves, 1/2 tsp saffron; excess marinade shaken off; no butter",
+    "values": "barg 206 kcal, P26.6 C1.1 F9.8 per 100 g calculated (1342 kcal / ~652 g; a serving ~163 g). The page's own box (619 kcal, F51 g a serving) counts all the marinade oil and a fattier cut: not used"
+   },
+   {
+    "url": "https://sltrib.com/artsliving/food/2015/08/24/dish-of-the-week-chicken-soltani-from-zaferan-cafe",
+    "what": "Restaurant review (Salt Lake Tribune, Zaferan Cafe \"Chicken Soltani\"): the soltani plate is \"a duo of charbroiled kabobs, one koobideh and one barg\", with basmati rice and a grilled tomato",
+    "values": "plate make-up only (no weights); the classic soltani is the same with beef or lamb"
+   },
+   {
+    "url": "https://foods.fatsecret.com/calories-nutrition/moby-dick/barreh-kabob",
+    "what": "Calorie database entry (Moby Dick House of Kabob, \"Barreh kabob\", lamb fillet kebab; user data, unverified)",
+    "values": "330 kcal, P27, F23 for one 134 g skewer (≈246 kcal/100 g): a barg skewer is about 130-160 g"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8565229/",
+    "what": "Laboratory study of Tehran restaurant dishes (Mohammadi-Nasrabadi et al. 2021, Food Science & Nutrition), used for the app's chelo kabab koobideh plate (rice + koobideh weights)",
+    "values": "koobideh skewer 89 g (256 kcal/100 g) and chelo 280 g a plate (164 kcal/100 g with butter): the app's own entries, reused here"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): beef tenderloin 0\" trim raw 173988 and grilled 170237 (gaps from 170238, 169543), Greek yogurt plain low-fat 170903, olive oil 171413, garlic 169230, onion 170000, lemon juice 167747, butter unsalted 173430, tomato raw 170457 (medium 123 g)",
+    "values": "per-ingredient values used in calc.py"
+   }
+  ],
+  "notes": "Built from its parts: 1 barg skewer 150 g (this calculation: 209 kcal/100 g, the average of 2 recipes, 211 and 206) + 1 koobideh skewer 89 g (the app's kabab koobideh, 256 kcal/100 g) + 280 g chelo with butter (the app's chelo, 164 kcal/100 g, plate weight from the Tehran restaurant study) + 1 grilled tomato (123 g raw, ~20 % water lost) = ~617 g, ~1020 kcal. Atwater 4×11.0+4×13.4+9×7.2+2×0.5 = 163 vs 166 (2 %) OK. Barg: trimmed fillet as USDA grilled tenderloin at 0.712 of the raw weight; a quarter of the drained or shaken-off marinade clings to the meat; half of Salt & Wind's basting butter stays on. With the app's older, fattier kabab barg entry (290 kcal/100 g, less sure) the plate would be ~1140 kcal. Not counted: the pat of butter many restaurants put on the rice (~70 kcal), a raw egg yolk (~55 kcal), sumac, bread, doogh. Portion 1 plate ≈ 617 g.",
+  "note_short": "A full restaurant plate: buttered saffron rice with one skewer of fillet kebab (barg), one skewer of minced-meat kebab (koobideh) and a grilled tomato. A pat of butter or an egg yolk on the rice is not counted.",
+  "search_words": [
+   "soltani",
+   "kabab soltani",
+   "kebab soltani",
+   "kabob soltani",
+   "chelo kabab soltani",
+   "chelow kabab soltani",
+   "chelo kebab soltani",
+   "chelo kabob soltani",
+   "soltani kabob",
+   "soltani kebab",
+   "sultani kebab",
+   "barg and koobideh",
+   "barg koobideh",
+   "kabab plate",
+   "chelo kabab",
+   "ris med kebab",
+   "iransk kebab med ris",
+   "چلو کباب سلطانی",
+   "چلوکباب سلطانی",
+   "کباب سلطانی",
+   "سلطانی"
+  ]
+ },
+ {
+  "slug": "kabab-bakhtiari",
+  "en": "Kabab bakhtiari (grilled lamb or beef fillet and chicken breast on one skewer)",
+  "fa_latin": "Kabab bakhtiari",
+  "fa": "کباب بختیاری",
+  "da": "Kabab bakhtiari – grillet lamme- eller oksefilet og kyllingebryst på samme spyd",
+  "per100g": {
+   "kcal": 186,
+   "protein": 26.3,
+   "carbs": 0.9,
+   "fat": 8.5,
+   "fibre": 0.1
+  },
+  "portion": {
+   "g": 160,
+   "label_en": "1 skewer (meat only)",
+   "label_da": "1 spyd (kun kød)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://uniqop.com/kabab-bakhtiari-recipe/",
+    "what": "Recipe (uniqop, \"Kabab Bakhtiari\", 4 servings): 6 oz chicken breast, 6 oz lamb fillet, 1 onion (pulp for the lamb, juice for the chicken), 2 tbsp olive oil, 1 tbsp lemon juice, 2 tbsp soy sauce, 1/2 cup brewed saffron, 1 bell pepper, 1 oz melted butter to brush; alternated on skewers and grilled",
+    "values": "193 kcal, P25.2 C1.0 F10.0 fibre 0.2 per 100 g calculated (606 kcal / ~313 g). The page's own box (242 kcal, P10 F20 per 100 g) does not fit lean fillet and breast: not used"
+   },
+   {
+    "url": "https://mealscook.net/recipes/chelo-kabab-bakhtiari/",
+    "what": "Recipe (Mealscook, \"Chelo kabab bakhtiari\"): 150 g lamb/veal + 150 g chicken breast, 2 onions, 4 tbsp lime juice, 2 tbsp olive oil, 2 tbsp brewed saffron, \"a bit\" of soy sauce, butter to brush (no amount)",
+    "values": "same recipe family as uniqop (same steps and the same nutrition box): not counted as a second recipe"
+   },
+   {
+    "url": "https://zaffaron.com/recipe/halzooni-kabab-spiral-bakhtiari-kebab",
+    "what": "Recipe (Zaffaron, \"Halzooni kabab (spiral bakhtiari kebab)\", 6 servings, 12 skewers): 600 g chicken breast + 600 g beef tenderloin or lamb leg, marinade 200 g full-fat Greek yogurt, 200 g grated onion, 30 + 30 ml oil, saffron in 30 ml water; excess marinade wiped off; no butter. The site says its recipes are not tested in a kitchen",
+    "values": "179 kcal, P27.5 C0.7 F6.9 fibre 0.1 per 100 g calculated (1758 kcal / ~983 g; a serving ~164 g)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): chicken breast skinless raw 171077 and grilled 171534 (folate from roasted breast 171477), Australian lamb tenderloin raw 172660 (gaps from NZ lamb tenderloin 174878) and roasted 174897 (vitamin K, folate from US lamb loin broiled 172492), beef tenderloin 0\" trim raw 173988 / grilled 170237, Greek yogurt whole 171304, olive oil 171413, onion 170000, lemon juice 167747, soy sauce 174277, butter unsalted 173430",
+    "values": "per-ingredient values used in calc.py"
+   }
+  ],
+  "notes": "Less sure. Average of 2 recipe calculations (193 and 179 kcal/100 g: lamb fillet + chicken with butter vs beef fillet + chicken in a yogurt marinade without butter). Atwater 4×26.3+4×0.9+9×8.5+2×0.1 = 186 vs 186 (0 %) OK. Each meat as its USDA cooked (grilled/roasted) entry at its cooked weight: chicken breast 0.737, lamb fillet 0.753, beef fillet 0.712 of the raw weight (protein kept). A quarter of the drained or wiped-off marinade clings to the meat; half of uniqop's brushing butter stays on; its bell pepper is not counted. Why less sure: only small recipe sites give amounts (uniqop's recipe is also on mealscook.net, so they count as one), Zaffaron says its recipes are researched with AI help and not kitchen-tested, and Batmanglij's \"Bakhtiari mixed grill\" (ckbk.com) could not be opened (403). Rejected in earlier batches for missing amounts. A restaurant skewer with fattier lamb and more butter can be ~220-250 kcal/100 g. Rice, bread and grilled tomato not included. Portion 1 skewer ≈ 160 g.",
+  "note_short": "Less sure: only two small recipe sites give amounts, and one of them is written with AI help and not tried in a kitchen. Pieces of lamb or beef fillet and chicken breast grilled together on one skewer and brushed with saffron butter. Log the rice separately.",
+  "search_words": [
+   "bakhtiari",
+   "kabab bakhtiari",
+   "kebab bakhtiari",
+   "kabob bakhtiari",
+   "bakhtiari kabob",
+   "bakhtiari kebab",
+   "bakhtiyari",
+   "kabab bakhtiyari",
+   "chelo kabab bakhtiari",
+   "chelow kabab bakhtiari",
+   "halzooni",
+   "halzooni kabab",
+   "mixed kebab",
+   "mixed grill",
+   "chicken and lamb kebab",
+   "lamb and chicken skewer",
+   "chicken and beef kebab",
+   "blandet spyd",
+   "kylling og lam spyd",
+   "کباب بختیاری",
+   "بختیاری",
+   "چلو کباب بختیاری",
+   "کباب حلزونی"
+  ]
+ },
+ {
+  "slug": "halim-bademjan",
+  "en": "Halim bademjan (aubergine, meat and lentil mash with kashk, from Kashan)",
+  "fa_latin": "Halim bademjan",
+  "fa": "حلیم بادمجان",
+  "da": "Halim bademjan – mos af aubergine, kød og linser med kashk (Kashan)",
+  "per100g": {
+   "kcal": 132,
+   "protein": 7.5,
+   "carbs": 8.8,
+   "fat": 7.7,
+   "fibre": 2.6
+  },
+  "portion": {
+   "g": 250,
+   "label_en": "1 bowl (without bread)",
+   "label_da": "1 skål (uden brød)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.cookingandcooking.com/recipe.php?recname=Halim-Bademjan",
+    "what": "Recipe (Cooking and Cooking, \"Halim Bademjan\", 6 servings): 3 large eggplants (~1.7 kg) peeled, baked 25-30 min and fried golden \"using little oil\", 1 1/2 cups lentils cooked in 5 cups water until nearly all is absorbed, 450 g stewing beef simmered in 2 1/2 cups water and shredded, 3/4 cup kashk in 1/2 cup water, 2 large onions, 7 garlic cloves, 1/3 cup dried mint, oil 2 + 1 + 2 + 3 tbsp (mint, garlic, onions, beef), turmeric, saffron, cinnamon; cooked until thick",
+    "values": "118 kcal, P7.0 C10.7 F5.7 fibre 2.8 per 100 g calculated (3502 kcal / ~2977 g; a serving ~496 g)"
+   },
+   {
+    "url": "https://javanehskitchen.wordpress.com/tag/halim-e-bademjun/",
+    "what": "Recipe (Javaneh's Kitchen, \"Halim e bademjun\", 2 servings): 400 g minced lamb or beef, 1 large onion, 2 medium aubergines baked ~45 min and peeled, 1 cup kashk (1/2 in the mash, 1/2 boiled with 1/2 cup water on top), 1 cup cooked lentils, turmeric, advieh, oil to fry the meat, 3 cups water reduced; topping 3 tbsp olive oil, 4 garlic cloves, 3 tbsp dried mint, 1/2 tsp turmeric (1/2 cup walnuts optional)",
+    "values": "146 kcal, P7.9 C6.9 F9.8 fibre 2.4 per 100 g calculated (2240 kcal / ~1536 g; a serving ~768 g)"
+   },
+   {
+    "url": "https://persianrecipes.com/recipes/haleem-halim-bademjoon",
+    "what": "Recipe (Persian Recipes, \"Haleem bademjoon\", 4-6 servings): 2 large eggplants fried, 1 lb ground beef, 1 1/4 cups lentils, 1 cup kashk, 2 onions, 1/4 cup oil, dried mint",
+    "values": "not used: no amount for the oil the eggplant is fried in, and no eggplant weight"
+   },
+   {
+    "url": "https://www.uppersia.com/side-dishes/haleem-baademjan-recipe.html",
+    "what": "Recipe (Uppersia, \"Haleem baademjan\", 4 servings): 6 small eggplants fried, 500 g lamb or beef, 1 glass kashk, 4 onions, dried mint, no lentils",
+    "values": "not used: no amounts for the oil"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): eggplant raw 169228 (peeled share 458/548 g from USDA), lentils raw 172420 and boiled 172421, beef chuck for stew raw 171206 (stewed 171203 for its cooked weight), ground beef 80 % raw 174036, ground lamb raw 174370, dried spearmint 172239, soybean oil 171411, olive oil 171413, onion 170000, garlic 169230, turmeric 172231, saffron 170934, cinnamon 171320, cardamom 170919. Kashk = the app's kashk entry (mean of 2 Iranian labels: 88 kcal, P10.9 C4.3 F3.0 per 100 g; sodium from the Somayeh label; vitamins from USDA Greek yogurt low-fat 170903)",
+    "values": "per-ingredient values used in calc.py"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (118 and 146 kcal/100 g: lean stewing beef with lots of lentils vs minced beef and lamb with more kashk and an olive-oil topping). Atwater 4×7.5+4×8.8+9×7.7+2×2.6 = 140 vs 132 (6 %) OK (USDA's own factors for lentils and aubergine are a bit lower). Rejected in earlier batches because no recipe gave the oil amount; these two do, apart from two small gaps: the \"little oil\" for frying the baked eggplant (Cooking and Cooking) is counted as 2 tbsp and the oil for browning the meat (Javaneh's Kitchen) as 1 tbsp. Assumed: Javaneh's 2 medium aubergines = 250 g each once peeled (about 300 g whole, as in earlier batches); Cooking and Cooking's peeled share 84 % (USDA); baking takes ~25 % of the aubergine's weight and frying ~10 % more; the lentils end at USDA's boiled weight; Cooking and Cooking's beef broth is reduced to ~300 g and the mash loses ~250 g more water \"until thick\"; Javaneh's 3 cups of water reduce to ~150 g. The optional walnuts are not counted (1/2 cup adds ~390 kcal to the 2 servings). Bread not included. Portion 1 bowl ≈ 250 g (the recipes serve 500-770 g as a whole meal).",
+  "note_short": "A thick mash of aubergine, meat and lentils, topped with kashk, fried mint, garlic and onion. Eaten warm with bread as a starter or a light main.",
+  "search_words": [
+   "halim bademjan",
+   "haleem bademjan",
+   "halim bademjoon",
+   "haleem bademjoon",
+   "halim bademjun",
+   "halim e bademjun",
+   "halim-e bademjan",
+   "haleem baademjan",
+   "halim bademjan kashani",
+   "halim badenjan",
+   "eggplant halim",
+   "aubergine halim",
+   "eggplant lentil dip",
+   "eggplant meat mash",
+   "eggplant kashk",
+   "auberginemos",
+   "aubergine med linser",
+   "حلیم بادمجان",
+   "حلیم بادمجون",
+   "حلیم بادنجان",
+   "حلیم بادمجان کاشانی"
+  ]
+ },
+ {
+  "slug": "kolompeh",
+  "en": "Kolompeh (Kerman date-filled cookie with walnuts and cardamom)",
+  "fa_latin": "Kolompeh",
+  "fa": "کلمپه",
+  "da": "Kolompeh – småkage fra Kerman fyldt med dadler, valnødder og kardemomme",
+  "per100g": {
+   "kcal": 458,
+   "protein": 6.2,
+   "carbs": 52.3,
+   "fat": 26.3,
+   "fibre": 3.5
+  },
+  "portion": {
+   "g": 40,
+   "label_en": "1 kolompeh",
+   "label_da": "1 kolompeh"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://labsalliebe.com/wprm_print/recipe/7107",
+    "what": "Recipe (Lab Sal Liebe, \"Kolompeh – sugarfree date cookies\"), 6-8 cm rounds: dough of 500 g instant wheat flour, 250 g vegetable ghee (or butter ghee), 180 g plain yoghurt, 2 egg yolks, 1 tsp baking powder, 1/2 tsp saffron; filling of 250 g Persian dates, 100 g ground walnuts, 2 tsp cardamom, 2 tsp Ceylon cinnamon; 2 tsp crushed pistachios on top; baked 15-20 min at 160 °C",
+    "values": "461 kcal, P6.9 C49.1 F27.6 fibre 3.4 per 100 g calculated (5652 kcal / ~1226 g)"
+   },
+   {
+    "url": "https://cookpad.com/eng/recipes/26433195",
+    "what": "Recipe (Fateme Persian Kitchen on Cookpad, \"Kerman Kolompeh\"), 16 cookies (\"about 450 g\"): dough of 100 g pastry shortening, 175 g cake flour, 25 g rice flour, 50 g thick dairy cream, 1/2 tsp vanilla sugar, rosewater; filling of 175 g pitted dates, 1/4 tsp cardamom, 1/8 tsp cloves, 1/2 tsp cinnamon, 1/8 tsp nutmeg, 16 g ground walnuts, a little oil; baked 15-20 min at 180 °C",
+    "values": "480 kcal, P5.3 C57.7 F26.9 fibre 3.7 per 100 g calculated (2429 kcal / ~506 g, ~32 g a piece)"
+   },
+   {
+    "url": "https://mealscook.net/sweets/kolompeh-kerman-recipe/",
+    "what": "Recipe (Mealscook, \"Kolompeh Kerman\"), about 20 pieces: dough of 250 g pastry flour, 125 g solid oil or local butter, 100 g yogurt, 1 egg yolk, 1 tsp baking powder, 1 tbsp brewed saffron (optional 1/2 cup milk and 100 g powdered sugar not counted); filling of 200 g pitted dates, 1/2 cup chopped walnuts, 1/2 tsp cardamom, 1/2 tsp cinnamon; baked 15-20 min at 180 °C",
+    "values": "433 kcal, P6.3 C50.2 F24.4 fibre 3.5 per 100 g calculated (3073 kcal / ~710 g, ~36 g a piece)"
+   },
+   {
+    "url": "https://www.beytoote.com/cookery/pastry/suitable-sweet-eid-norowz2.html",
+    "what": "Comparison only (same dough as Lab Sal Liebe, so not counted twice): Beytoote (in Persian), 18 pieces: 500 g flour, 250 g solid confectionery fat, 2 egg yolks, 180 g yogurt, 1/2 tsp saffron, 1 tsp baking powder; filling of 150 g dates, 50 g ground walnuts, 1/3 tsp cinnamon, 1/2 tsp cardamom; 15-20 min at 160 °C",
+    "values": "464 kcal, P6.9 C47.6 F28.1 fibre 2.6 per 100 g calculated (5001 kcal / ~1077 g, ~60 g a piece)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): wheat flour unenriched 169761, rice flour unenriched 169714, palm shortening 172334 (vegetable ghee / \"roghan jamed\"; vitamin K from palm oil 171015), whole-milk yogurt 171284, egg yolk 172184 (17 g a yolk), baking powder 172804, saffron 170934, Medjool dates 168191 (gaps from deglet noor dates 171726), walnuts 170187, cardamom 170919, cinnamon 171320, pistachios 170184 (vitamin K from 170185), heavy cream 170859, sugar 169655, canola oil 172336",
+    "values": "per-ingredient values used in calc.py"
+   }
+  ],
+  "notes": "Average of 3 recipe calculations (461, 480 and 433 kcal/100 g). Beytoote's recipe (464) has the same dough as Lab Sal Liebe with less filling, so it is shown only for comparison. Atwater 4×6.2+4×52.3+9×26.3+2×3.5 = 478 vs 458 (4 %) OK. Assumed: the cookies lose ~8 % of their raw weight in the oven (thick filled cookie, 15-20 min); the dough fat (vegetable ghee = Iranian 'roghan jamed', pastry shortening, solid oil) is counted as USDA palm shortening and the soft Persian dates (Kerman's Mazafati) as USDA Medjool dates; Mealscook's optional milk and powdered sugar are not counted (the classic dough has no sugar: the sweetness comes from the dates); walnuts 117 g a cup (USDA). Fateme Persian Kitchen says 16 cookies weigh about 450 g: that would mean 100 g lost in the oven, more than the 91 g of water in the whole batch, so the 8 % rule was used (with 450 g it would be 540 kcal/100 g). Made with butter (81 % fat) instead of vegetable ghee it is a little lighter. Portion: 1 kolompeh ≈ 40 g (the recipes give 32-60 g a piece).",
+  "note_short": "A round cookie from Kerman: an unsweetened dough rich in vegetable ghee, filled with dates, walnuts and cardamom. The sweetness comes from the dates; one cookie is about 180 kcal.",
+  "search_words": [
+   "kolompeh",
+   "kolompe",
+   "kolumpeh",
+   "kolumpe",
+   "kolompeh kermani",
+   "kolompe kermani",
+   "kolompeh kerman",
+   "kerman cookie",
+   "date cookie",
+   "date filled cookie",
+   "persian date cookie",
+   "date pastry",
+   "dadler",
+   "dadelkage",
+   "småkage",
+   "کلمپه",
+   "کلمپه کرمانی",
+   "کلمپه‌ی کرمانی",
+   "شیرینی کلمپه"
+  ]
+ },
+ {
+  "slug": "gosh-e-fil",
+  "en": "Gosh-e fil (fried 'elephant ear' pastry with powdered sugar and pistachio)",
+  "fa_latin": "Gosh-e fil",
+  "fa": "گوش فیل",
+  "da": "Gosh-e fil – friturestegt \"elefantøre\"-bagværk med flormelis og pistacie",
+  "per100g": {
+   "kcal": 523,
+   "protein": 11.0,
+   "carbs": 55.7,
+   "fat": 28.4,
+   "fibre": 2.2
+  },
+  "portion": {
+   "g": 30,
+   "label_en": "2 small pieces (or 1 large)",
+   "label_da": "2 små stykker (eller 1 stort)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://thespicespoon.com/wprm_print/gosh-e-fil",
+    "what": "Recipe (The Spice Spoon, \"Gosh e Fil\"), 30 pieces: 200 + 50 g flour, a pinch of salt, 2 eggs, 30 g melted butter, 1 heaped tsp granulated sugar, 50 ml full-fat milk; deep-fried in neutral oil 5-10 s a side; topped with icing sugar (no amount), 1 tsp cardamom, a handful of crushed pistachios and rose petals",
+    "values": "516 kcal, P11.1 C56.8 F27.3 fibre 2.4 per 100 g calculated (1992 kcal / ~386 g, ~13 g a piece)"
+   },
+   {
+    "url": "https://tarasmulticulturaltable.com/wprm_print/gosh-e-fil-elephant-ear-shaped-fried-pastry",
+    "what": "Recipe (Tara's Multicultural Table, from Sally Butcher's cookbook \"Mountain Berries and Desert Spice\"), 20 pastries: 220 g flour + 30 g for dusting, a pinch of salt, 1 tbsp caster sugar, 3-4 cardamom pods, 2 eggs, 40 g butter, 4 tbsp whole milk; deep-fried at 180 °C; topped with 1 tbsp icing sugar, 1 tbsp ground pistachio, 1 tsp rose petals",
+    "values": "529 kcal, P10.9 C54.7 F29.5 fibre 2.0 per 100 g calculated (1955 kcal / ~370 g, ~18 g a piece)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): wheat flour unenriched 169761, whole egg 171287 (50 g an egg), unsalted butter 173430, sugar 169655, powdered sugar 169656, whole milk 172217, cardamom 170919, pistachios 170184 (vitamin K from 170185), canola oil 172336 (frying oil taken up); frying-oil anchor: wonton wrappers 172802 (thin wheat dough: fat 1.5 %, water 28.8 %) against chow mein noodles 168905 (thin wheat dough, deep-fried: fat 21.2 %, water 1.6 %) = 0.25 g oil taken up per g of fat-free dry dough",
+    "values": "per-ingredient values used in calc.py"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (516 and 529 kcal/100 g). Atwater 4×11.0+4×55.7+9×28.4+2×2.2 = 527 vs 523 (1 %) OK. No recipe can say how much frying oil stays in the pastry, so USDA's own pair of thin wheat dough before and after deep-frying was used (wonton wrapper 1.5 % fat → chow mein noodles 21 % fat): 0.25 g oil per g of fat-free dry dough, about 13-14 % of the raw dough's weight, and the fried sheets keep ~4 % water (crisp). Assumed: The Spice Spoon's '200 + 50 g flour' = 200 g in the dough + 25 g of the extra flour used for kneading and rolling; Mountain Berries' dusting flour = 10 g of 30 g; The Spice Spoon's icing sugar (no amount) = 1 g a piece and its 'handful' of pistachios = 25 g; rose petals and salt not counted. Both recipes with amounts are the egg-and-milk dough also made in Afghanistan; the same pastry is made in Iran for Nowruz and Ramadan (Iranian home versions often use yogurt and egg yolk). The bazaar kind dipped in syrup instead of dusted with sugar is sweeter and heavier and is not this entry; a thicker, softer piece takes up less oil. Portion: 2 small pieces or 1 large ≈ 30 g (the recipes give 13-18 g a piece).",
+  "note_short": "Thin sheets of egg-and-butter dough shaped like an elephant's ear, deep-fried until crisp and dusted with powdered sugar and pistachio. Most of the fat is frying oil; the syrup-dipped bazaar kind is sweeter and heavier.",
+  "search_words": [
+   "gosh-e fil",
+   "gosh e fil",
+   "gosh fil",
+   "goosh fil",
+   "goosh-e fil",
+   "gooshfil",
+   "goosh feel",
+   "gosh feel",
+   "gush-e fil",
+   "gosh-e feel",
+   "elephant ear",
+   "elephant ears",
+   "elephant ear pastry",
+   "fried pastry",
+   "persian pastry",
+   "nowruz sweets",
+   "ramadan sweets",
+   "elefantøre",
+   "flormelis",
+   "گوش فیل",
+   "گوشفیل",
+   "شیرینی گوش فیل",
+   "نان گوش فیل"
+  ]
+ },
+ {
+  "slug": "nan-e-badami",
+  "en": "Nan-e badami (Persian almond cookies, gluten-free)",
+  "fa_latin": "Nan-e badami",
+  "fa": "نان بادامی",
+  "da": "Nan-e badami – persiske mandelsmåkager (glutenfri)",
+  "per100g": {
+   "kcal": 482,
+   "protein": 13.8,
+   "carbs": 45.3,
+   "fat": 30.3,
+   "fibre": 5.6
+  },
+  "portion": {
+   "g": 15,
+   "label_en": "1 cookie",
+   "label_da": "1 småkage"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://blog.dma.org/2014/05/27/culinary-canvas-almond-cookies-nan-e-badami/",
+    "what": "Recipe (Dallas Museum of Art, \"Culinary Canvas: Almond Cookies (Nan-e Badami)\", adapted from Najmieh Batmanglij's \"Food of Life\"), about 60 cookies: 5 egg yolks, 1 1/2 cups sugar, 3 tbsp rosewater, 2 cups finely ground almonds or almond flour, 2 tsp cardamom, 1/2 tsp baking powder; a teaspoon of dough a cookie, baked ~25 min at 250 °F",
+    "values": "455 kcal, P9.8 C59.4 F22.1 fibre 3.6 per 100 g calculated (2628 kcal / ~578 g, ~10 g a piece)"
+   },
+   {
+    "url": "https://roxanaskitchen.com/2017/03/13/nan-e-badami-persian-almond-cookies/",
+    "what": "Recipe (Roxana's Kitchen, \"Nan-e Badami: Persian Almond Cookies\"): 2 egg whites, 1.5 cups powdered sugar, 0.25 tsp salt, 2 tbsp rose water, 4 cups almond flour, 1 tsp cardamom; small scoops, 15-20 min at 350 °F",
+    "values": "506 kcal, P15.4 C39.6 F35.2 fibre 6.7 per 100 g calculated (3384 kcal / ~669 g)"
+   },
+   {
+    "url": "https://rhubarbandrosewater.wordpress.com/2014/03/20/nan-e-badami-persian-almond-cookies/",
+    "what": "Recipe (Rhubarb and Rosewater, \"Nan-e Badami. Persian Almond Cookies\"): 1 pound almond flour, 5 egg whites, 1 1/2 cups confectioners' sugar, zest of 1 orange, 2 tbsp rosewater, a pistachio on each cookie; a tablespoon of dough a cookie, 15-20 min at 350 °F",
+    "values": "486 kcal, P16.2 C36.8 F33.6 fibre 6.5 per 100 g calculated (3616 kcal / ~745 g, ~19 g a piece)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): blanched almonds 170568 (almond flour), egg yolk 172184 (17 g), egg white 172183 (33 g), sugar 169655, powdered sugar 169656, cardamom 170919, baking powder 172804, orange peel 169103, pistachios 170184 (vitamin K from 170185)",
+    "values": "per-ingredient values used in calc.py"
+   }
+  ],
+  "notes": "Average of 3 recipe calculations (455, 506 and 486 kcal/100 g): Batmanglij's egg-yolk version has more sugar than almonds, the two egg-white versions about 2.5 times more almonds than sugar. Atwater 4×13.8+4×45.3+9×30.3+2×5.6 = 520 vs 482 (8 %): at the edge, as expected, because USDA's own energy factors for almonds are lower than 4/4/9 (raw almonds 579 kcal against 645 by 4/4/9). Assumed: almond flour 100 g a cup for Batmanglij's 'finely ground almonds' and 112 g a cup for Roxana's almond flour (Bob's Red Mill label: 1/4 cup = 28 g); powdered sugar 120 g a cup; ~65 % of the water in the eggs, rose water and zest steams off in the oven (8-13 % of the dough's weight); one pistachio (0.65 g) on each of ~40 cookies in the Rhubarb and Rosewater recipe; rose water counted as water; salt not counted. Portion: 1 cookie ≈ 15 g (the recipes give 10-19 g a cookie).",
+  "note_short": "Small gluten-free Nowruz cookies of ground almonds, sugar, egg and rose water. The almonds are nutritious, but the cookies are still mostly sugar and fat: about 70 kcal each.",
+  "search_words": [
+   "nan-e badami",
+   "nan e badami",
+   "naan-e badami",
+   "nan badami",
+   "noon badami",
+   "nane badami",
+   "shirini badami",
+   "badami",
+   "almond cookies",
+   "persian almond cookies",
+   "gluten free cookies",
+   "nowruz cookies",
+   "mandelsmåkager",
+   "mandelkager",
+   "mandel",
+   "småkager",
+   "نان بادامی",
+   "شیرینی بادامی",
+   "نون بادامی",
+   "بادامی"
+  ]
+ },
+ {
+  "slug": "shirini-zaban",
+  "en": "Shirini zaban (Persian puff-pastry 'tongue' cookies with honey glaze)",
+  "fa_latin": "Shirini zaban",
+  "fa": "شیرینی زبان",
+  "da": "Shirini zaban – persiske butterdejs-\"tunger\" med honningglasur",
+  "per100g": {
+   "kcal": 503,
+   "protein": 6.8,
+   "carbs": 54.0,
+   "fat": 29.4,
+   "fibre": 1.5
+  },
+  "portion": {
+   "g": 25,
+   "label_en": "1 piece (bakery size)",
+   "label_da": "1 stykke (bagerstørrelse)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://labsalliebe.com/en/shirini-e-zaban-persian-puff-pastry-شیرینی-زبان",
+    "what": "Recipe (Lab Sal Liebe, \"Shirini-e Zaban – Persian puff pastry\"), 32 pieces (6 cm ellipses; the page says traditional ones are about 10 cm long): 2 packages butter puff pastry (no weight given), 2 tbsp butter; glaze of 4 tbsp honey, 2 tbsp boiling water, 1 tbsp rose water, 1 tsp cardamom, brushed on before and again right after baking; 10 g ground pistachios on top (coconut, sesame optional); 15-20 min at 200 °C",
+    "values": "530 kcal, P6.2 C49.2 F35.0 fibre 1.5 per 100 g calculated (2823 kcal / ~532 g, ~17 g a piece)"
+   },
+   {
+    "url": "https://mealscook.net/sweets/shirini-zaban-recipe/",
+    "what": "Recipe (Mealscook, \"Shirini Zaban\"), home-made puff dough: 0.7 lb white pastry flour, 0.3 lb butter or solid confectionery oil, 1 tbsp liquid oil, 1 large egg, 1/2 tsp lemon juice, 1 tsp salt, 1/2 tsp vanilla, 1 cup cool water; syrup of 4 tbsp honey, 4 tbsp water, 1 tbsp rose water, 1 tbsp sugar, 1/2 tbsp brewed saffron (cardamom optional), brushed on before baking and again after; 20 min at 200 °C",
+    "values": "476 kcal, P7.3 C58.7 F23.8 fibre 1.6 per 100 g calculated (2635 kcal / ~554 g)"
+   },
+   {
+    "url": "https://rozinaspersiankitchen.wordpress.com/2017/12/25/zaban-puff-pastry-persian-puff-pastry-sweets-2/",
+    "what": "Method check only (Rozina's Persian Kitchen, \"Zaban puff pastry\"): puff pastry brushed with honey syrup (3 tbsp honey, 2 tbsp rose water, 2 tbsp sugar, saffron) and sprinkled with sugar before baking, brushed again after; no pastry weight",
+    "values": "not calculated (no amount of puff pastry)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): baked puff pastry 172738 (made with enriched US flour: its B1, B2, niacin, folate and iron replaced by its flour share, 0.60 g a gram, of unenriched flour 169761), unsalted butter 173430, honey 169640, wheat flour unenriched 169761, whole egg 171287, canola oil 172336, lemon juice 167747, vanilla extract 173471, sugar 169655, saffron 170934, cardamom 170919, pistachios 170184 (vitamin K from 170185)",
+    "values": "per-ingredient values used in calc.py"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (530 and 476 kcal/100 g: ready-made puff pastry with a vegetable-fat USDA profile vs home-made butter puff dough). Atwater 4×6.8+4×54.0+9×29.4+2×1.5 = 511 vs 503 (2 %) OK. Assumed: Lab Sal Liebe's 2 packages = 2 × 275 g (the usual German butter puff pastry pack; the page gives no weight), counted as USDA baked puff pastry after losing ~25 % in the oven (Pepperidge Farm's raw sheet label, 26.8 % fat, against USDA's baked puff pastry, 38.5 % fat, gives 0.70; the carbs give 0.80); the home-made dough keeps ~8 % water when baked (USDA baked puff pastry 7.4 %); all the glaze ends up on the pastries (brushed twice), its added water steams off and the honey keeps its own; salt in the home-made dough is not counted. Bakery zaban are often brushed with a thicker sugar syrup or sprinkled with sugar, which makes them a little sweeter, but the puff pastry's fat gives most of the calories either way. Portion: 1 bakery-size piece ≈ 25 g (Lab Sal Liebe's small 6 cm pieces are ~17 g; traditional ones are about 10 cm long).",
+  "note_short": "Puff pastry cut into tongue shapes, glazed with honey or syrup and baked crisp. Puff pastry is about one third fat, so even a small piece is rich.",
+  "search_words": [
+   "shirini zaban",
+   "shirini zaboon",
+   "shirini-e zaban",
+   "shirini zabaan",
+   "zaban",
+   "zaboon",
+   "zabaan",
+   "nan-e zaban",
+   "puff pastry",
+   "tongue cookies",
+   "tongue pastry",
+   "persian puff pastry",
+   "honey puff pastry",
+   "butterdej",
+   "butterdejskage",
+   "شیرینی زبان",
+   "نان زبان",
+   "زبان",
+   "شیرینی زبون",
+   "زبون",
+   "شیرینی زبان پفکی"
+  ]
+ },
+ {
+  "slug": "sohan-asali",
+  "en": "Sohan asali (honey-almond brittle with saffron and pistachio)",
+  "fa_latin": "Sohan asali",
+  "fa": "سوهان عسلی",
+  "da": "Sohan asali – mandelkrokant med honning, safran og pistacie",
+  "per100g": {
+   "kcal": 518,
+   "protein": 8.6,
+   "carbs": 56.4,
+   "fat": 31.5,
+   "fibre": 4.9
+  },
+  "portion": {
+   "g": 20,
+   "label_en": "2 pieces",
+   "label_da": "2 stykker"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://thespicespoon.com/wprm_print/sohan-asali-persian-almond-brittle",
+    "what": "Recipe (The Spice Spoon, \"Sohan Asali: Persian Almond Brittle\"): 1 cup sugar, 3 tbsp butter, 2 tbsp honey, 1 1/2 tsp saffron crushed with 2 tbsp water, 1/2 cup slivered almonds, 1/2 cup slivered pistachios; sugar, butter and honey stirred 7 min to light golden, then the nuts and saffron; dropped by the spoonful on parchment",
+    "values": "476 kcal, P5.8 C68.8 F22.3 fibre 3.2 per 100 g calculated (1803 kcal / ~378 g)"
+   },
+   {
+    "url": "https://www.sbs.com.au/food/the-cook-up-with-adam-liaw/recipe/sohan-asali/x6do9aqxa",
+    "what": "Recipe (SBS Food, The Cook Up with Adam Liaw, \"Sohan asali\" by Aliyeh Tooba), serves 10-12: 125 g caster sugar, 40 g honey, 1 tbsp rosewater, 40 g diced butter, 1/2 tsp saffron powder, 140 g slivered almonds, 50 g chopped pistachios plus extra to decorate; cooked to a dark caramel and shaped into rounds with two spoons",
+    "values": "522 kcal, P10.8 C52.3 F33.1 fibre 6.1 per 100 g calculated (2040 kcal / ~391 g)"
+   },
+   {
+    "url": "https://iranchamber.com/recipes/dessert/sohaan_asali.php",
+    "what": "Recipe (Iran Chamber Society, \"Sohaan Asali\"), 4 servings: 150 g fine sugar, 3-4 spoonfuls thick honey, 100 g cooking oil, 1 tsp saffron (dissolved in a little hot water), 150 g almonds (thinly sliced), 100 g pistachios (sliced); cooked until golden, dropped by the teaspoon on an oiled tray",
+    "values": "555 kcal, P9.3 C48.1 F39.2 fibre 5.3 per 100 g calculated (3119 kcal / ~562 g)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): sugar 169655, unsalted butter 173430, honey 169640 (1 tbsp = 21 g), saffron 170934, almonds 170567 (slivered 108 g a cup), pistachios 170184 (vitamin K from 170185), canola oil 172336 (cooking oil)",
+    "values": "per-ingredient values used in calc.py"
+   }
+  ],
+  "notes": "Average of 3 recipe calculations (476, 522 and 555 kcal/100 g: the Iran Chamber recipe uses 100 g oil instead of a little butter, SBS has the most almonds). Atwater 4×8.6+4×56.4+9×31.5+2×4.9 = 553 vs 518 (7 %) OK (USDA's own energy factors for almonds and sugar are lower than 4/4/9). Assumed: brittle is cooked to the hard-crack stage, so nearly all the water in the honey, butter, rose water and saffron water boils off (~2 % left); slivered pistachios ~100 g a cup; 'thick honey, 3-4 spoonfuls' = 3.5 tbsp (74 g); SBS's extra pistachios to decorate = 10 g; saffron 0.7 g a teaspoon; the oil used to grease the tray is not counted. The Qom sohan already in the app (made with sprouted-wheat flour) is a different sweet. Portion: 2 pieces ≈ 20 g (Iran Chamber drops teaspoon-sized pieces, about 10 g each).",
+  "note_short": "Coins of honey-and-sugar caramel cooked with butter or oil, slivered almonds, saffron and pistachio. Very rich: about 100 kcal in 2 pieces.",
+  "search_words": [
+   "sohan asali",
+   "sohan-e asali",
+   "sohaan asali",
+   "sohun asali",
+   "sohan asal",
+   "honey almond brittle",
+   "almond brittle",
+   "saffron brittle",
+   "honey brittle",
+   "persian brittle",
+   "krokant",
+   "mandelkrokant",
+   "honningkrokant",
+   "سوهان عسلی",
+   "سوهان عسل",
+   "سوهان بادامی",
+   "سوهان عسلی بادامی"
+  ]
+ },
+ {
+  "slug": "reshteh-khoshkar",
+  "en": "Reshteh khoshkar (Gilan rice-flour lattice pastry with walnut filling, fried and dipped in syrup)",
+  "fa_latin": "Reshteh khoshkar",
+  "fa": "رشته خشکار",
+  "da": "Reshteh khoshkar – sprødt gitterbagværk af rismel med valnøddefyld, stegt og dyppet i sirup (Gilan)",
+  "per100g": {
+   "kcal": 391,
+   "protein": 4.1,
+   "carbs": 63.9,
+   "fat": 14.1,
+   "fibre": 2.8
+  },
+  "portion": {
+   "g": 35,
+   "label_en": "1 piece",
+   "label_da": "1 stykke"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://labsalliebe.com/en/wprm_print/reshteh-khoshkar-gluten-free-sweet-pastry-%d8%b1%d8%b4%d8%aa%d9%87-%d8%ae%d9%88%d8%b4%da%a9%d8%a7%d8%b1",
+    "what": "Recipe (Lab Sal Liebe, \"Reshteh Khoshkar – gluten-free sweet pastry\"), 15 pieces: batter of 300 g rice flour, a pinch of salt, 400 ml water (the text says 500); filling of 50 g (7 tbsp) powdered sugar, 50 g (6 tbsp) ground walnuts, 2 tbsp Ceylon cinnamon, 1 tsp cardamom; \"some butter or oil\" to fry both sides golden; optional saffron syrup: 125 ml water, 125 g sugar and 1 tbsp lemon juice simmered 5-10 min until syrupy, then 50 ml rose water and 1/2 tsp saffron threads (ground) stirred in at the end; drizzled over the pieces in a flat dish so the holes take it up",
+    "values": "380 kcal, P3.7 C60.8 F14.4 fibre 2.7 per 100 g calculated (2736 kcal / ~719 g, ~48 g a piece); without the syrup 472 kcal/100 g"
+   },
+   {
+    "url": "https://mealscook.net/sweets/reshteh-khoshkar-recipe/",
+    "what": "Recipe (Mealscook, \"Reshteh Khoshkar\"), about 40 pieces: batter of 1 cup rice flour, 2 cups wheat flour, 3 glasses water; filling of 100 g chopped walnuts, 3 tbsp cardamom, 3 tbsp cinnamon, 1 cup sugar; fried in \"some oil\" in a pan, golden on both sides; dipped in a syrup of 2 glasses sugar, \"1/5\" (Persian 1.5) glass water, 1/4 glass rose water, lemon juice, saffron",
+    "values": "401 kcal, P4.6 C67.0 F13.9 fibre 3.0 per 100 g calculated (4665 kcal / ~1164 g, ~29 g a piece); without syrup 461 kcal/100 g"
+   },
+   {
+    "url": "https://yummcook.com/khoshkar/",
+    "what": "Comparison only (no syrup: served with grape molasses or honey): YummCook \"Khoshkar\", 5 servings: 2 cups fresh rice flour, about 3 cups water, a pinch of salt, 1/2 tsp turmeric, 1 cup chopped walnuts, 1/2 cup sugar, 1 tsp cinnamon, 1/2 tsp cardamom, oil as needed for frying",
+    "values": "490 kcal, P6.2 C62.1 F25.1 fibre 2.9 per 100 g calculated (2940 kcal / ~601 g)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): rice flour unenriched 169714 (158 g a cup), wheat flour unenriched 169761 (125 g a cup), walnuts 170187, powdered sugar 169656, sugar 169655, cinnamon 171320, cardamom 170919, turmeric 172231, lemon juice 167747, saffron 170934, canola oil 172336 (frying oil taken up); frying-oil anchor: wonton wrappers 172802 (thin wheat dough: fat 1.5 %, water 28.8 %) against chow mein noodles 168905 (thin wheat dough, deep-fried: fat 21.2 %, water 1.6 %) = 0.25 g oil taken up per g of fat-free dry dough",
+    "values": "per-ingredient values used in calc.py"
+   }
+  ],
+  "notes": "Less sure: no recipe gives the frying oil, and for dipping, how much syrup stays. Average of 2 recipe calculations with syrup (380 and 401 kcal/100 g; 472 and 461 without it). Atwater 4×4.1+4×63.9+9×14.1+2×2.8 = 404 vs 391 (3 %) OK. Assumed: the batter strands are thin fried dough like chow mein noodles, so USDA's wonton-dough → chow-mein-noodle pair gives the oil: 0.25 g per g of fat-free dry flour (66 g for 300 g rice flour), the fried lattice keeps ~8 % water and the filling takes up no oil; Lab Sal Liebe's sugar, water and lemon juice are simmered to ~65 % sugar, then its 50 ml rose water and the saffron are stirred in (~51 % sugar), and all of it is poured over the 15 pieces (~51 % of their fried weight); the Mealscook pieces are dipped and keep the same syrup sugar per gram of pastry (their syrup, with the rose water simmered in, counted at ~65 % sugar); Mealscook's '1/5 glass' of water is the Persian decimal ۱/۵ = 1.5 glasses (Iranian glass 240 ml), and its 3 tablespoons each of cardamom and cinnamon are counted as written. YummCook's version without syrup (more walnuts) gives 490 kcal/100 g. Beytoote's pistachio-filled version gives no syrup sugar and was not calculated. Without syrup (grape molasses or honey on the side) it is ~465 kcal/100 g, but the pieces weigh less. Portion: 1 piece ≈ 35 g (the recipes give ~29-48 g a piece with syrup).",
+  "note_short": "Less sure: no recipe says how much oil and syrup it soaks up. A crisp lattice of thin rice-flour strands folded around walnuts, sugar and cinnamon, fried golden and dipped in syrup; from Gilan, made for Ramadan.",
+  "search_words": [
+   "reshteh khoshkar",
+   "reshte khoshkar",
+   "reshteh khoshkaar",
+   "reshteh koshkar",
+   "reshteh-khoshkar",
+   "reshte khoshkar gilani",
+   "khoshkar",
+   "koshkar",
+   "gilani sweets",
+   "gilan",
+   "rasht",
+   "ramadan sweets",
+   "rice flour pastry",
+   "walnut pastry",
+   "lattice pastry",
+   "rismel",
+   "valnød",
+   "رشته خشکار",
+   "رشته خوشکار",
+   "رشته‌خشکار",
+   "خشکار",
+   "خوشکار",
+   "رشته خشکار گیلانی",
+   "شیرینی گیلانی"
+  ]
+ },
+ {
+  "slug": "ardeh-shireh",
+  "en": "Ardeh shireh (tahini stirred with grape molasses, a breakfast dip)",
+  "fa_latin": "Ardeh shireh",
+  "fa": "ارده شیره",
+  "da": "Ardeh shireh – tahin rørt med druesirup (morgenmad)",
+  "per100g": {
+   "kcal": 430,
+   "protein": 8.5,
+   "carbs": 46.5,
+   "fat": 25.4,
+   "fibre": 5.5
+  },
+  "portion": {
+   "g": 50,
+   "label_en": "about 3 tablespoons of the mix (bread not included)",
+   "label_da": "ca. 3 spiseskefulde af blandingen (uden brød)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.hamshahrionline.ir/news/1000771/",
+    "what": "Hamshahri Online (Persian newspaper), breakfast \"warm bread with ardeh and shireh\": 2 tablespoons ardeh (tahini) + 1 tablespoon grape or date syrup, stirred smooth and spread on warm bread. Read from the search-result text twice (the site did not open for automated reading: HTTP 503)",
+    "values": "469 kcal, P10.5 C40.5 F32.1 fibre 6.4 per 100 g calculated (236 kcal / 50 g; 60 % tahini by weight)"
+   },
+   {
+    "url": "https://mydearkitcheninhelsinki.com/2015/11/25/tahini-molasses-tahin-pekmez-turkish-dessert-spread-this-is-sweet/",
+    "what": "Recipe (My Dear Kitchen in Helsinki, \"Tahini & molasses / tahin pekmez\", the same breakfast dip in Turkey): 1 cup tahini + 1/2 cup grape molasses; \"there is no exact measurement\"",
+    "values": "469 kcal, P10.5 C40.5 F32.1 fibre 6.4 per 100 g calculated (1885 kcal / 402 g)"
+   },
+   {
+    "url": "https://www.food.com/recipe/tahin-pekmez-380677",
+    "what": "Recipe (Food.com, \"Tahin Pekmez\", a traditional Turkish spread/dip): 1/2 cup grape molasses + 1/4 cup tahini",
+    "values": "367 kcal, P5.2 C56.2 F14.6 fibre 4.0 per 100 g calculated (814 kcal / 222 g; 27 % tahini by weight)"
+   },
+   {
+    "url": "https://setare.com/fa/news/32839/",
+    "what": "Setare (Persian magazine), \"calories of ardeh shireh\": ardeh and grape shireh mixed in equal parts (read from the search-result text; the site did not open: HTTP 503)",
+    "values": "415 kcal, P7.7 C48.8 F22.9 fibre 5.1 per 100 g calculated (1 tbsp + 1 tbsp = 147 kcal / 35 g; 42 % tahini by weight)"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/8692562018108",
+    "what": "Grape molasses = mean of 9 grape-molasses (pekmez) labels on Open Food Facts: Akturk 8692562018108 (262 kcal), Koska 8690710030354 (280), Koska 8691070620957 (283), Seyidoğlu 8698529303270 (298), Gima 2001650986513 (303), Ansugida 8697405863419 (293), Torku 8690120059952 (280), Ekonomik 4260065875142 (265), Sezgin Sayar 8683420901274 (276). No Iranian shireh-ye angoor label with numbers was found; pekmez is the same boiled-down grape juice",
+    "values": "grape molasses counted 282 kcal, P0.9 C69.1 sugar 63.8 F0.1 fibre 2.0 per 100 g"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/8690710141708",
+    "what": "Cross-check (checker): the same dip sold ready-mixed in Turkey, Koska \"Keçiboynuzlu tahin pekmez\" (tahini with carob molasses, 350 g jar), label on Open Food Facts",
+    "values": "432 kcal, P10.1 C43 sugar 37.6 F23.2 satFat 4.3 fibre 5.4 per 100 g (ours: 430 kcal, P8.5 C46.5 F25.4 fibre 5.5)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): tahini from roasted and toasted kernels 170189 (1 tbsp = 15 g); grape juice unsweetened without added vitamin C 173042 × 4.49 (sugar ratio to the label mean) for the vitamins and minerals of the grape molasses (density 1.37 g/ml: 20.3 g a tablespoon)",
+    "values": "per-ingredient values used in calc.py"
+   }
+  ],
+  "notes": "Average of 4 mixing ratios (469, 469, 367 and 415 kcal/100 g): 2 tbsp ardeh + 1 tbsp shireh (Hamshahri Online) and 1 cup + 1/2 cup (My Dear Kitchen in Helsinki) are both 2 : 1 by volume (60 % tahini by weight), Setare says equal parts (42 %), and Food.com uses twice as much syrup as tahini (27 %); on average the mix is a little under half tahini by weight. Atwater 4×8.5+4×46.5+9×25.4+2×5.5 = 460 vs 430 (7 %) OK. Weights assumed: tahini 15 g a tablespoon (USDA), grape molasses 1.37 g/ml (20 g a tablespoon). Tahini = USDA tahini from roasted kernels; grape molasses = mean of 9 pekmez labels (282 kcal/100 g). Date syrup (shireh-ye khorma) instead of grape syrup gives nearly the same numbers. Cross-check: a ready-mixed Turkish tahin pekmez jar (Koska, with carob molasses) says 432 kcal, P10.1 C43 F23.2 fibre 5.4 per 100 g on its label, close to ours. Bread is not included: log it separately. Portion ≈ 50 g = the Hamshahri breakfast (2 tablespoons ardeh + 1 tablespoon shireh weigh about 50 g; ≈ 215 kcal at the average numbers).",
+  "note_short": "Tahini (ardeh) stirred with grape molasses (shireh) and eaten with bread at breakfast. More tahini makes it richer; more syrup makes it sweeter but a little lighter.",
+  "search_words": [
+   "ardeh shireh",
+   "ardeh-shireh",
+   "ardeh o shireh",
+   "ardeh-o-shireh",
+   "ardeh va shireh",
+   "arde shire",
+   "ardeh shire",
+   "arde shireh",
+   "ardeh shireh angoor",
+   "ardeh",
+   "shireh",
+   "tahini grape molasses",
+   "tahini and molasses",
+   "tahini molasses",
+   "tahini syrup",
+   "tahin pekmez",
+   "tahini dip",
+   "sesame paste",
+   "grape molasses",
+   "tahin",
+   "sesampasta",
+   "druesirup",
+   "tahin med sirup",
+   "ارده شیره",
+   "ارده و شیره",
+   "ارده‌شیره",
+   "ارده شیره انگور",
+   "ارده",
+   "شیره انگور",
+   "شیره"
+  ]
+ },
+ {
+  "slug": "ajil-e-shirin",
+  "en": "Ajil-e shirin (sweet Persian mix of nuts and dried fruit for Nowruz and Yalda)",
+  "fa_latin": "Ajil-e shirin",
+  "fa": "آجیل شیرین",
+  "da": "Ajil-e shirin – sød persisk blanding af nødder og tørret frugt",
+  "per100g": {
+   "kcal": 410,
+   "protein": 10.3,
+   "carbs": 52.9,
+   "fat": 21.0,
+   "fibre": 8.2
+  },
+  "portion": {
+   "g": 30,
+   "label_en": "1 handful",
+   "label_da": "1 håndfuld"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.foodnetwork.com/recipes/food-network-kitchen/ajil-9969128",
+    "what": "Recipe (Food Network Kitchen, \"Ajil\", sweet version, 8 cups): 1 cup each dried apricots (halved), dried figs (halved), roasted almonds, roasted cashews, roasted hazelnuts and raw walnuts; 1/2 cup each dried mulberries, black raisins and sultanas",
+    "values": "447 kcal, P10.6 C44.8 F29.1 fibre 7.6 per 100 g calculated (4441 kcal / 994 g)"
+   },
+   {
+    "url": "https://www.food.com/recipe/ajil-persian-trail-mix-506261",
+    "what": "Recipe (Saveur, December 2012, with Ramin Ganeshram's story \"Midnight Snack\"; copy on Food.com): 1 cup roasted salted pumpkin seeds, 1 cup whole salted pistachios, 1 cup sugar-coated slivered almonds (noghl), 2/3 cup dried mulberries, 1/2 cup roasted unsalted almonds, 1/2 cup dried salted chickpeas, 1/2 cup golden raisins, 1/2 cup dried currants, 8 dried Mission figs + 8 dried Turkish figs",
+    "values": "373 kcal, P10.0 C61.0 F12.8 fibre 8.7 per 100 g calculated (3251 kcal / 872 g eaten, pistachio shells left out; Turkish figs 22.7 g each)"
+   },
+   {
+    "url": "https://nuts.com/driedfruit/figs/turkish.html",
+    "what": "Weight of a dried Turkish fig (checker): nuts.com Turkish figs \"approx. 20 pieces per pound\"",
+    "values": "22.7 g a fig (USDA's 8.4 g a fig is for the small Mission/California figs)"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/0805509240014",
+    "what": "Cross-check for the dried mulberries: Yupik dried mulberries label",
+    "values": "300 kcal, P10 C70 sugar 57.5 fibre 12.5 per 100 g (ours: 307 kcal, P10.3 C70 fibre 12.1)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): dried apricots 173941, dried figs 174665, dark raisins 168165, golden raisins 168164, zante currants 171724, almonds dry roasted 170158, cashews dry roasted 170571, hazelnuts dry roasted 170583 (vitamin K from raw hazelnuts 170581), English walnuts 170187, pistachios dry roasted salted 169426, pumpkin seeds whole roasted salted 168601, sugar-coated almonds 170656 (noghl), mulberries raw 169913 dried to 12 % water (× 7.14), chickpeas raw 173756 dried to 4 % water (roasted chickpeas)",
+    "values": "per-ingredient values used in calc.py"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (447 and 373 kcal/100 g: Food Network's sweet ajil has 4 cups of nuts to 3 cups of dried fruit; Saveur's has more dried fruit, noghl and roasted chickpeas). Atwater 4×10.3+4×52.9+9×21.0+2×8.2 = 458 vs 410 (12 %) OK: the check counts fibre twice (USDA carbs include it) and USDA uses lower, nut-specific energy factors; without the fibre term 4×10.3+4×52.9+9×21.0 = 442 (8 %). Weights assumed (USDA cup weights where they exist): dried apricot halves 130 g, dried figs 149 g a cup, 8.4 g a Mission fig and 22.7 g a Turkish fig (nuts.com: about 20 to the pound), roasted almonds 138 g, cashews 137 g, hazelnuts 135 g, walnut halves 100 g, raisins 145 g a cup; dried mulberries 120 g a cup (labels: 1/4 cup = 28-30 g); noghl 150 g a cup and roasted chickpeas 110 g a cup (our estimates). Saveur's whole salted pistachios are counted as the kernels eaten (USDA: 47 % of the weight is shell; 1 cup in the shell ≈ 115 g) and its pumpkin seeds as USDA whole roasted seeds (64 g a cup). Dried mulberries = USDA fresh mulberries dried to 12 % water, which matches the Yupik label. Sweet ajil is about 31 % lighter than salted nut ajil (597 kcal/100 g) because of the dried fruit, but still rich: a handful (30 g) ≈ 123 kcal.",
+  "note_short": "Nuts and dried fruit (figs, raisins, mulberries, apricots) with noghl, eaten at Nowruz, Yalda and Chaharshanbe Suri. The dried fruit makes it lighter than salted nut ajil; more nuts make it richer.",
+  "search_words": [
+   "ajil shirin",
+   "ajil-e shirin",
+   "ajil e shirin",
+   "ajeel shirin",
+   "aajil shirin",
+   "sweet ajil",
+   "sweet ajeel",
+   "ajil moshkel gosha",
+   "ajil-e moshkel gosha",
+   "moshkel gosha",
+   "moshkel-gosha",
+   "ajil chaharshanbe suri",
+   "yalda ajil",
+   "nowruz ajil",
+   "norooz ajil",
+   "persian trail mix",
+   "trail mix",
+   "nuts and dried fruit",
+   "dried fruit and nuts",
+   "mixed nuts and raisins",
+   "studenterhavre",
+   "nøddeblanding",
+   "nødder og tørret frugt",
+   "tørret frugt",
+   "آجیل شیرین",
+   "آجیل مشکل‌گشا",
+   "آجیل مشکل گشا",
+   "آجیل چهارشنبه‌سوری",
+   "آجیل چهارشنبه سوری",
+   "آجیل شب یلدا",
+   "آجیل یلدا",
+   "آجیل عید"
+  ]
+ },
+ {
+  "slug": "ash-e-doogh",
+  "en": "Ash-e doogh (yogurt-drink soup with herbs, rice and chickpeas, sometimes small meatballs)",
+  "fa_latin": "Ash-e doogh",
+  "fa": "آش دوغ",
+  "da": "Ash-e doogh – suppe af yoghurtdrik med krydderurter, ris og kikærter",
+  "per100g": {
+   "kcal": 66,
+   "protein": 2.8,
+   "carbs": 7.0,
+   "fat": 3.1,
+   "fibre": 0.8
+  },
+  "portion": {
+   "g": 350,
+   "label_en": "1 bowl",
+   "label_da": "1 skål"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://mozandmiel.com/ash-e-doogh-hearty-persian-yogurt-soup/",
+    "what": "Recipe (MozandMiel, \"Ash-e Doogh (hearty Persian yogurt soup)\"), 6 servings: 2 L plain doogh (homemade: 730 g full-fat yogurt + 1.4 L water + 1 tsp salt), 100 g jasmine rice, 1/4 cup bulgur, 1/2 cup cooked chickpeas, 1 bunch cilantro, 1 cup garlic chives, 1 tbsp dried dill, 2 garlic cloves, 1 tbsp flour, 1 egg, 1 tsp salt; topping 2 tbsp dried mint in 1/4 cup olive oil; ~30 min heating while stirring + 30 + 15 min on very low heat, lid ajar",
+    "values": "73 kcal, P2.4 C7.7 F3.7 fibre 0.7 per 100 g calculated (1696 kcal / ~2329 g, mint oil included)"
+   },
+   {
+    "url": "http://honestandtasty.com/aashe-doogh-a-delectable-yogurt-based-persian-soup/",
+    "what": "Recipe (Honest and Tasty, \"Aashe Doogh\"), 8 servings: 1 gallon (3.8 L) doogh, 1/2 lb ground beef + 1/2 onion (marble-sized meatballs), 1/2 cup basmati rice whisked with 1 egg, 1 large bunch each cilantro, parsley and green onions, 15 oz can garbanzo beans, 15 oz can white beans, 2 heads garlic; ~20 min to the boil while stirring, then a few minutes",
+    "values": "59 kcal, P3.3 C6.4 F2.4 fibre 0.8 per 100 g calculated (2888 kcal / ~4860 g)"
+   },
+   {
+    "url": "https://soupfestivals.com/soups/ash-e-doogh-persian-yogurt-soup",
+    "what": "Cross-check only (no named author; \"adapted from Digikala Mag (Sarein) and Iran Daily (Ardabil)\"), 6 servings: 150 g rice, 200 g dried chickpeas, 2 L sour doogh, 400 g mixed herbs, 1 garlic bulb, 1 egg, 1 tbsp flour, 3 tbsp dried mint fried in 2 tbsp oil",
+    "values": "82 kcal, P3.6 C11.4 F2.7 fibre 1.3 per 100 g calculated (not averaged)"
+   },
+   {
+    "url": "https://www.thedeliciouscrescent.com/doogh-yogurt-drink/",
+    "what": "The app's own doogh (1 quart yogurt + 1 1/4 quarts water = 45 % yogurt) used for Honest and Tasty's doogh, which has no ratio (\"plain yogurt with water to the consistency of milk\")",
+    "values": "doogh counted as 45 % whole-milk yogurt + 55 % water"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): whole-milk yogurt 171284, long-grain white rice unenriched 169756 (1/2 cup = 92 g), bulgur dry 170688 (1/4 cup = 35 g), chickpeas boiled 173757 (1/2 cup = 82 g), canned chickpeas rinsed 173801, canned white beans 175204, ground beef 80 % lean 174036, whole egg 171287, cilantro 169997, parsley 170416, scallions 170005, chives 169994 (garlic chives), dried dill 171322, dried spearmint 172239, garlic 169230, onion 170000, wheat flour unenriched 169761, olive oil 171413, soybean oil 171411",
+    "values": "per-ingredient values used in calc.py"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (73 and 59 kcal/100 g: MozandMiel's vegetarian pot with a 1/4 cup mint-oil topping vs Honest and Tasty's big pot with beef meatballs, chickpeas and white beans). Atwater 4×2.8+4×7.0+9×3.1+2×0.8 = 69 vs 66 (4 %) OK. A third page (Soup Festivals, no named author) gives 82 kcal/100 g with the same method and more rice and chickpeas: not averaged, but it agrees. Doogh: MozandMiel's homemade doogh is 730 g full-fat yogurt + 1.4 L water; Honest and Tasty gives no ratio, so its gallon of doogh is counted like the app's own doogh (45 % yogurt). Assumed: herb bunches (cilantro 60-100 g, parsley 80 g, green onions 120 g), 2 heads of garlic 80 g, canned beans drained 240-250 g, ground beef 80 % lean; ~250 g of water boils off in each pot and the rice takes up the rest; the meatball fat stays in the soup. Salt (in the doogh and the pot) is not counted. Portion 1 bowl ≈ 350 g (the recipes give 390-600 g a serving).",
+  "note_short": "A thin, tangy soup of doogh (yogurt drink) with rice, chickpeas, lots of herbs and dried mint, sometimes with small meatballs. Light; the mint oil on top and the meatballs give most of the fat.",
+  "search_words": [
+   "ash doogh",
+   "ash-e doogh",
+   "ash e doogh",
+   "aash doogh",
+   "aashe doogh",
+   "aash-e doogh",
+   "ashe doogh",
+   "ash dugh",
+   "ash-e dugh",
+   "ash doogh ardabili",
+   "ardabil ash doogh",
+   "ayran ashi",
+   "dovga",
+   "yogurt soup",
+   "yoghurt soup",
+   "persian yogurt soup",
+   "doogh soup",
+   "herb yogurt soup",
+   "yoghurtsuppe",
+   "suppe med yoghurt",
+   "آش دوغ",
+   "آش‌دوغ",
+   "آش دوغ اردبیلی",
+   "آش دوغ تبریزی",
+   "آش دوغ با کوفته"
+  ]
+ },
+ {
+  "slug": "pashmak",
+  "en": "Pashmak (Persian candy floss made with sugar and roasted flour)",
+  "fa_latin": "Pashmak",
+  "fa": "پشمک",
+  "da": "Pashmak – persisk candyfloss af sukker og ristet mel",
+  "per100g": {
+   "kcal": 443,
+   "protein": 2.9,
+   "carbs": 82.7,
+   "fat": 11.1,
+   "fibre": 0.6
+  },
+  "portion": {
+   "g": 20,
+   "label_en": "a small handful (our estimate)",
+   "label_da": "en lille håndfuld (vores skøn)"
+  },
+  "method": "label",
+  "sources": [
+   {
+    "url": "https://world.openfoodfacts.org/product/8690710137411",
+    "what": "Product label (Open Food Facts): Pişmaniye, Koska (wheat flour, sugar, vegetable oil, vanillin, citric acid)",
+    "values": "443 kcal, P1.5 C85.7 sugar 74 F10.2 fibre 1.0 per 100 g"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/4250129872743",
+    "what": "Product label (Open Food Facts): Feyza Pişmaniye",
+    "values": "425 kcal, P1.5 C82 sugar 66 F10.7 fibre 0.6 per 100 g"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/8682214713451",
+    "what": "Product label (Open Food Facts): Taşkale pişmaniye",
+    "values": "434 kcal, P3.5 C82 sugar 62 F10 fibre 0.3 salt 0.25 per 100 g"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/8680226995001",
+    "what": "Product label (Open Food Facts): Elegance Pişmaniye, Buşah",
+    "values": "456 kcal, P4.1 C81.8 sugar 48.1 F12.4 per 100 g"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/8690065501028",
+    "what": "Product label (Open Food Facts): Antepfıstıklı tel pişmaniye, Öz Can 1957 (Çiloğlu 8697436520534 shows the same numbers: counted once)",
+    "values": "456 kcal, P4 C82 sugar 46 F12 per 100 g"
+   },
+   {
+    "url": "https://cakerswarehouse.com.au/products/pashmak-fairy-floss-200g-rose",
+    "what": "Persian pashmak ingredients (Pariya Pashmak, Australia): sugar, wheat flour, sesame oil, vanilla extract (<1 %), food acid 330 - the same recipe as pişmaniye. Its Woolworths nutrition panel could not be opened (HTTP 403); the search-result text gives 1770 kJ (423 kcal) and 4.2 g protein per 100 g, which fits",
+    "values": "not used for the numbers"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): for vitamins and minerals only (saturated fat from the labels): wheat flour unenriched 169761, sugar 169655, soybean oil 171411, mixed 28 : 61 : 11 to match the label mean",
+    "values": "per-ingredient values used in calc.py"
+   }
+  ],
+  "notes": "Mean of 5 Turkish pişmaniye labels on Open Food Facts that add up (425-456 kcal/100 g). Pişmaniye is the same sweet as pashmak: sugar syrup pulled into fine threads with flour roasted in fat (Pariya's Persian pashmak: sugar, wheat flour, sesame oil). Atwater 4×2.9+4×82.7+9×11.1+2×0.6 = 444 vs 443 (0 %) OK. Less sure: no full Persian label could be read. The only Persian fairy floss label on Open Food Facts (0811046770457: 382 kcal, P4.8 C79 F4.4) says 9.1 g sugar of 79 g carbs and was rejected again; two pişmaniye labels were left out (8691460000062: 454 kcal but 388 from its own macros; İkbal 8681267369301: 13.8 g fibre, impossible for sugar and white flour). Sugar is the label mean (59 g); saturated fat 4.8 g = mean of the 3 labels that give it (Feyza 2.7, Taşkale 5.3, Öz Can 6.5; Koska's 0 g is impossible with palm oil in its ingredients and was left out); pashmak with more sugar and less flour is sweeter but has almost the same calories. Portion ≈ 20 g (our estimate: a small handful; it is very light).",
+  "note_short": "Less sure: the numbers come from Turkish pişmaniye labels (the same sweet); no Persian pack label could be read. Fine threads of pulled sugar with flour roasted in oil or butter: almost all sugar, but so airy that a handful weighs little.",
+  "search_words": [
+   "pashmak",
+   "pashmac",
+   "pashmack",
+   "pashmaq",
+   "pashmak saffron",
+   "pashmak zafarani",
+   "persian cotton candy",
+   "persian candy floss",
+   "persian fairy floss",
+   "fairy floss",
+   "cotton candy",
+   "candy floss",
+   "candyfloss",
+   "pismaniye",
+   "pişmaniye",
+   "sugar floss",
+   "sukkervat",
+   "persisk candyfloss",
+   "پشمک",
+   "پشمک زعفرانی",
+   "پشمک یزدی",
+   "پشمک کنجدی"
+  ]
+ },
+ {
+  "slug": "lavashak",
+  "en": "Lavashak (Persian fruit leather from sour plums or sour cherries)",
+  "fa_latin": "Lavashak",
+  "fa": "لواشک",
+  "da": "Lavashak – persisk frugtlæder af sure blommer eller surkirsebær",
+  "per100g": {
+   "kcal": 320,
+   "protein": 4.2,
+   "carbs": 76.3,
+   "fat": 1.5,
+   "fibre": 7.6
+  },
+  "portion": {
+   "g": 30,
+   "label_en": "1 roll or strip (our estimate)",
+   "label_da": "1 rulle eller strimmel (vores skøn)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://labsalliebe.com/en/wprm_print/lavashak-e-aloo-persian-plum-fruit-leather",
+    "what": "Recipe (Lab Sal Liebe, \"Lavashak-e aloo, Persian plum fruit leather\"), 3 baking sheets: 1.5 kg plums (or apricots), 1 cup water, 1 tsp salt, juice of 1 lemon; cooked, strained, blended, dried at 50-70 °C for 5-6 h (or 3 days in the sun); no sugar",
+    "values": "297 kcal, P4.5 C74.0 F1.8 fibre 9.0 per 100 g calculated with USDA values (659 kcal / ~222 g dried to 17.3 % water)"
+   },
+   {
+    "url": "https://earthtoveg.com/wprm_print/sour-cherry-fruit-leather-lavashak",
+    "what": "Recipe (Earth to Veg, \"Sour cherry fruit leather (lavashak)\"), 4 servings of 45 g: 4 cups pitted sour cherries, 1/4 cup sugar (optional), 1/6 tsp salt (optional); cooked 10 min, blended, dried at 170 °F for 6 h. The page's box: 137 kcal, C35 sugar 31 fibre 3 P1 F0.3 per 45 g serving",
+    "values": "316 kcal, P3.9 C78.7 F1.2 fibre 6.2 per 100 g calculated with USDA values (504 kcal / ~160 g dried to 14.8 % water; the page's own box gives 304 kcal/100 g)"
+   },
+   {
+    "url": "https://repository.brieflands.com/items/f0c2ceb9-41dc-4a90-8267-27f90d1320c0",
+    "what": "Study (Safaei, Sadeghi & Jahed Khaniki 2019, Jundishapur Journal of Health Sciences 11(1):e85814, \"The assessment of physical and microbial properties of traditional fruit leathers in Tehran\", 30 market samples, AOAC oven method), Table 1: moisture of plum leathers 17.27 ± 3.63 %, cherry 14.75 ± 2.36 %, pomegranate 15.96 %, apricot 20.76 %; Iranian standard under 15 %",
+    "values": "used for the finished weight: plum 17.3 % water, cherry 14.8 % water"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/0716841296952",
+    "what": "Cross-check: Sogol pomegranate lavashak label. Rejected labels: Torshi Sevan 6260910103121 and Goldis 0639114033101 (60 kcal, C14.5 per 100 g: fresh-fruit numbers, not a dried sheet)",
+    "values": "351 kcal, C78.3 F5.3 per 100 g"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): plums raw 169949 (USDA refuse 6 % pits, strained out), sour red cherries raw 173954 (1 cup pitted = 155 g), lemon juice raw 167747 (1 lemon = 48 g), sugar 169655; water evaporated to the measured moisture",
+    "values": "per-ingredient values used in calc.py"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations: Lab Sal Liebe's plum lavashak (no sugar) and Earth to Veg's sour cherry lavashak (with 1/4 cup sugar; without it the numbers per 100 g hardly change, as fruit sugar takes its place). The finished weight comes from the dry matter: the water content measured in 30 lavashak samples from Tehran markets (Safaei et al. 2019): plum 17.3 %, cherry 14.8 %. USDA ingredient sums give 297 and 316 kcal/100 g; the kcal shown (320) uses the general factors 4 kcal/g protein, 4 kcal/g carbs without fibre, 9 kcal/g fat and 2 kcal/g fibre (USDA's fruit factors are lower), as for kal kabab. Atwater 4×4.2+4×76.3+9×1.5+2×7.6 = 351 vs 320 (10 %) OK (the check counts fibre twice: USDA carbs include it). Cross-checks: Earth to Veg's own box gives 304 kcal/100 g; a Sogol pomegranate lavashak label 351 kcal. The two Iranian labels that looked wrong before (60 kcal and 14.5 g carbs per 100 g) are fresh-fruit numbers, not a dried sheet, and were not used. Plum pits are strained out; the water dries off. Lab Sal Liebe pours the cooked plums through a strainer before blending; the skins are counted as kept (if they are sieved out, the fibre is a little lower). Salt is not counted (Lab Sal Liebe's 1 teaspoon would add 2.7 g salt per 100 g). Portion ≈ 30 g (our estimate: one small roll).",
+  "note_short": "Fruit purée (sour plums, sour cherries...) dried into thin sheets, often sour and a little salty. No fat, but the fruit sugar is concentrated: a 30 g roll has about as much sugar as 3 plums.",
+  "search_words": [
+   "lavashak",
+   "lavashak aloo",
+   "lavashak-e aloo",
+   "lavashak e aloo",
+   "lavashak albaloo",
+   "lavashak alu",
+   "lavashek",
+   "lavaashak",
+   "lavashak alucheh",
+   "fruit leather",
+   "fruit roll",
+   "fruit roll-up",
+   "persian fruit leather",
+   "plum leather",
+   "sour plum leather",
+   "sour cherry leather",
+   "frugtlæder",
+   "frugtrulle",
+   "frugtstænger",
+   "لواشک",
+   "لواشک آلو",
+   "لواشک آلبالو",
+   "لواشک آلوچه",
+   "لواشک لقمه‌ای",
+   "لواشک ترش"
+  ]
+ }
+]

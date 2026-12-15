@@ -48,7 +48,7 @@ export async function foodView(root) {
     header(t('Food'), null, { gear: openSettings }),
     h('section', { class: 'card summary-card' },
       h('div', { class: 'summary' },
-        ring((tot.kcal || 0) / goal, fmt(Math.abs(left)), left >= 0 ? (future ? t('kcal left to plan') : t('kcal left')) : t('kcal over')),
+        ring((tot.kcal || 0) / goal, fmt(Math.abs(left)), left >= 0 ? t('kcal left') : t('kcal over')), // a planned day says what is left in the plan (the note below says it is a plan)
         h('div', { class: 'grow macros' },
           [['protein', t('Protein'), 'p'], ['carbs', t('Carbs'), 'c'], ['fat', t('Fat'), 'f'], ['fibre', t('Fibre'), 'fb']].map(([k, label, cls]) => [
             h('div', { class: 'mr' }, h('span', {}, label), h('b', { class: 'num' }, t('{n} / {goal} g', { n: fmt(tot[k] || 0), goal: fmt(settings[k] || DEFAULTS[k], 1) }))),
@@ -57,7 +57,7 @@ export async function foodView(root) {
         h('span', {}, (future ? t('Planned') : t('Eaten')) + ' ', h('b', { class: 'num' }, fmt(tot.kcal || 0))),
         act.bonus ? h('button', { class: 'earned', onclick: () => earnedSheet(act, date) }, '🔥 ' + t('Earned') + ' ', h('b', { class: 'num' }, signed(act.bonus))) : null,
         h('span', {}, t('Goal') + ' ', h('b', { class: 'num' }, fmt(goal)))),
-      future ? h('p', { class: 'muted small plan-note' }, t('Planning {day}. Nothing here counts until you tap ✓ Ate it on the day.', { day: dayInText(date) }))
+      future ? h('p', { class: 'muted small plan-note' }, t('Planning {day}. Nothing here counts until you tap ✓ Ate it on the day.', { day: dayInText(date).replace(/\.$/, '') }))
         : planned.length ? h('p', { class: 'muted small plan-note' }, t('📅 Still planned: {kcal} kcal. Tap ✓ Ate it when you eat it.', { kcal: fmt(Math.round(sumNutrients(planned).kcal || 0)) })) : null,
       h('div', { class: 'row gap add-row' },
         h('button', { class: 'btn primary grow', onclick: () => searchSheet(startMeal, date) }, t('+ Add food')),
@@ -90,10 +90,15 @@ export async function foodView(root) {
     // 0.26.0: plan the next day + the shopping list from planned days and saved meals
     date >= today() ? card(t('Plan ahead'), null,
       h('div', { class: 'row gap btn-pair' },
-        h('button', { class: 'btn ghost grow', onclick: () => { state.foodDate = addDays(date, 1); refresh(); scrollTo(0, 0); } }, future ? t('📅 Plan the next day') : t('📅 Plan tomorrow')),
+        h('button', { class: 'btn ghost grow', onclick: () => switchDay(addDays(date, 1)) }, future ? t('📅 Plan the next day') : t('📅 Plan tomorrow')),
         h('button', { class: 'btn ghost grow', onclick: () => import('./shop.js').then(m => m.shopSheet()) }, t('🛒 Shopping list'))),
-      future ? h('button', { class: 'link small', onclick: () => { state.foodDate = today(); refresh(); scrollTo(0, 0); } }, t('‹ Back to today')) : null) : null);
+      future ? h('button', { class: 'link small', onclick: () => switchDay(today()) }, t('‹ Back to today')) : null) : null);
 }
+// These buttons are at the bottom and jump to the top of another day: the 2nd tap of a double tap would land on whatever is
+// drawn there now (e.g. "Copy today's breakfast"), so taps are ignored for 450 ms after the switch (0.26.0 bug check).
+let dayLock = 0;
+document.addEventListener('click', e => { if (Date.now() < dayLock) { e.stopPropagation(); e.preventDefault(); } }, true);
+function switchDay(d) { if (Date.now() < dayLock) return; dayLock = Date.now() + 450; state.foodDate = d; refresh(); scrollTo(0, 0); }
 
 /* ---------- planned food (0.26.0) ---------- */
 // a planned row: tap = change the amount or remove it; "✓ Ate it" (on the day or later) moves it into the diary, with Undo
@@ -273,7 +278,8 @@ function searchSheet(meal, date) {
   const da = lang() === 'da';
   let redrawList = null; // the list below shows "Copy yesterday's <meal>": redraw when the meal changes
   const mealSel = h('select', { class: 'meal-select', 'aria-label': t('Meal'), onchange: e => { meal = e.target.value; redrawList && redrawList(); } }, MEALS.map(m => h('option', { value: m, selected: m === meal }, t(m))));
-  sheet(h('span', { class: 'addto' }, (isFuture(date) ? t('Plan for') : t('Add to')) + ' ', mealSel), async (b, close) => {
+  const planning = isFuture(date); // decided when the sheet opens: a plan made at 23:59 stays a plan after midnight
+  sheet(h('span', { class: 'addto' }, (planning ? t('Plan for') : t('Add to')) + ' ', mealSel), async (b, close) => {
     let tab = 'recent', cat = data.categories[0] ? data.categories[0].key : '', pmeal = 'all';
     const yest = Object.fromEntries(await Promise.all(MEALS.map(async m => [m, await mealOn(addDays(date, -1), m)])));
     let meals = await savedMeals();
@@ -290,9 +296,9 @@ function searchSheet(meal, date) {
         e.stopPropagation();
         if (quick.classList.contains('added')) return; // already added (Undo is in the message)
         quick.classList.add('added');
-        const id = await putEntry({ date, meal, foodKey: f.key, name: foodName(f), grams, n: f.n, ...(f.perPortion ? { unit: 'portion' } : {}) }); // a day after today: planned (0.26.0)
+        const id = await putEntry({ date, meal, foodKey: f.key, name: foodName(f), grams, n: f.n, ...(f.perPortion ? { unit: 'portion' } : {}), ...(planning ? { plan: true } : {}) }); // a day after today: planned (0.26.0)
         quick.classList.add('added'); quick.textContent = '✓';
-        toast(isFuture(date) ? t('Planned {food} · {amount} for {meal}', { food: foodName(f), amount: amountText(f, grams), meal: tl(meal) }) : t('Added {food} · {amount} to {meal}', { food: foodName(f), amount: amountText(f, grams), meal: tl(meal) }), '', { label: t('Undo'), fn: async () => { await delEntry(id); quick.classList.remove('added'); quick.textContent = '+'; refresh(); } });
+        toast(planning ? t('Planned {food} · {amount} for {meal}', { food: foodName(f), amount: amountText(f, grams), meal: tl(meal) }) : t('Added {food} · {amount} to {meal}', { food: foodName(f), amount: amountText(f, grams), meal: tl(meal) }), '', { label: t('Undo'), fn: async () => { await delEntry(id); quick.classList.remove('added'); quick.textContent = '+'; refresh(); } });
         refresh();
       } }, '+') : null;
       return h('div', { class: 'row food-row' },
@@ -431,7 +437,7 @@ export function amountSheet({ food, entry, meal, date, grams, after, redraw }) {
       const grams = pp ? Math.round(v * 1000) / 10 : v; // ⅛ portion = 12.5 (grams = portions × 100)
       busy = true;
       if (entry) await saveEntry({ ...entry, grams });
-      else await putEntry({ date, meal, foodKey: f.key, name: foodName(f), grams, n: per, ...(pp ? { unit: 'portion' } : {}) });
+      else await putEntry({ date, meal, foodKey: f.key, name: foodName(f), grams, n: per, ...(pp ? { unit: 'portion' } : {}), ...(planning ? { plan: true } : {}) });
       close(); after && after(); if (!entry) toast(planning ? t('Planned for {meal}, {day}', { meal: tl(meal), day: dayInText(date) }) : t('Added to {meal}', { meal: tl(meal) })); refresh();
     };
     add(b, 

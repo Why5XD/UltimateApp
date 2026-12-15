@@ -95,6 +95,7 @@ function savedMealSheet(m, getDate, getMeal, after) {
 
 /* ---------- quick add: just calories (and macros if known) ---------- */
 export function quickAddSheet({ date, meal, entry }) {
+  const planning = !entry && isFuture(date); // decided when the sheet opens: a plan made at 23:59 stays a plan after midnight
   sheet(entry ? t('Quick add') : t('Quick add calories'), (b, close) => {
     const nm = h('input', { type: 'text', value: entry && !QUICK_NAMES.includes(entry.name) ? entry.name : '', placeholder: t('e.g. Cake at work'), maxLength: 40, 'aria-label': t('Name') });
     const kc = numInput(entry ? Math.round(entry.n.kcal) : '', { inputMode: 'numeric', 'aria-label': t('Calories (kcal)') });
@@ -123,8 +124,8 @@ export function quickAddSheet({ date, meal, entry }) {
         if (n.satFat != null && n.fat != null) n.satFat = Math.min(n.satFat, n.fat);
       }
       if (entry) await saveEntry({ ...entry, name, n });
-      else await putEntry({ date, meal, foodKey: 'q:quick', name, grams: 100, unit: 'quick', n });
-      close(); toast(entry ? t('Saved') : isFuture(date) ? t('Planned {n} kcal for {meal}', { n: fmt(kcal), meal: tl(meal) }) : t('Added {n} kcal to {meal}', { n: fmt(kcal), meal: tl(meal) })); refresh();
+      else await putEntry({ date, meal, foodKey: 'q:quick', name, grams: 100, unit: 'quick', n, ...(planning ? { plan: true } : {}) });
+      close(); toast(entry ? t('Saved') : planning ? t('Planned {n} kcal for {meal}', { n: fmt(kcal), meal: tl(meal) }) : t('Added {n} kcal to {meal}', { n: fmt(kcal), meal: tl(meal) })); refresh();
     };
     add(b, h('p', { class: 'muted' }, t('When you only know the calories (a restaurant menu, a label you saw). Protein, carbs and fat are optional.')),
       field(t('What was it? (optional)'), nm), field(t('Calories (kcal)'), kc),
