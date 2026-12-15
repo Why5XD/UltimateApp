@@ -156,6 +156,7 @@ async function placePill(k, list) {
   const was = pillOf(same) ? iso(pillOf(same).name) : habitName(same);
   const a = await replaceBox(t('You already have "{old}". Replace it with {name}?', { old: was, name: iso(p.name) }));
   if (!a) return null;
+  if (a === 'replace') await keepPast(same.id, pillKey(same)); // earlier days keep what that item was then
   return a === 'replace' ? addPill(k, list, { replace: same }) : addPill(k, list, { asBoth: same });
 }
 const addedToast = p => toast(p.kind === 'multi' ? t('Your Vitamins are now {name} ✓', { name: iso(p.name) }) : t('{name} added to Water & supplements ✓', { name: iso(p.name) }));
@@ -267,6 +268,18 @@ function change(date, id, decide) {
   });
   queue = run.catch(() => {});
   return run;
+}
+// An item gets another product ("Replace"): every earlier day it was ticked without a stamped product keeps what it was
+// then ('none' = a typed item that counted no nutrients), so a typed "Magnesium" ticked last week doesn't gain the new
+// product's nutrients afterwards
+function keepPast(id, old) {
+  const run = queue.then(async () => {
+    for (const r of await db.all('habitLog')) {
+      if (r.date < today() && r.c && r.c[id] > 0 && !(r.p && id in r.p)) { r.p = { ...(r.p || {}), [id]: old || 'none' }; await db.put('habitLog', r); }
+    }
+  });
+  queue = run.catch(() => {});
+  return run.catch(() => {});
 }
 // the product of an item was changed in the setup sheet: today's row takes it too (today follows the setting; earlier days don't)
 function stampToday(id) {
