@@ -1,7 +1,7 @@
 /* ==================== Halloween style (final = candidate A "Halloween night" + grafts from B and C) ====================
    Sibling of the Christmas look from the owner's reference pictures: night sky with faint stars, a big moon and
    small bats in the top corners (page background only), purple -> dark hero cards with a thin glowing edge, heavy
-   tight headings, small uppercase letter-spaced kickers, pumpkin-orange main buttons and tags, tilted NEXT / NOW
+   tight headings, small uppercase letter-spaced kickers, pumpkin-orange main buttons and tags, tilted NOW
    stickers, faint cobwebs in empty card corners. Light = "harvest afternoon" (parchment + pale orange sky).
    Every decoration sits BEHIND the content (z-index -1 / background layers, pointer-events: none).
    Archivo Black is declared in app.css (shared with Christmas). Loaded by index.html after app.css. */
@@ -113,7 +113,7 @@ html[data-style="halloween"] { background-color: var(--bg); background-image: va
 [data-style="halloween"] .setpill.c { outline-color: var(--tag); }
 
 /* ---------- tags + stickers ---------- */
-/* NEXT / NOW: a slightly tilted pumpkin sticker (rotation only: it keeps its place in the layout) */
+/* NOW: a slightly tilted pumpkin sticker (rotation only: it keeps its place in the layout) */
 [data-style="halloween"] .badge { background: var(--tag); color: var(--tag-ink); font-weight: 900; letter-spacing: .1em; border-radius: 7px; padding: 4px 10px;
   transform: rotate(-4deg); box-shadow: 0 0 0 2px #fff4e2, 0 3px 8px -2px #b4561a88; }
 [data-style="halloween"][data-theme="dark"] .badge { box-shadow: 0 0 0 2px #1b1421, 0 0 14px -2px #ff8c1a99; }

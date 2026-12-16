@@ -179,7 +179,7 @@ export const COACH_SKILLS = {
     text: `LifeStyle app features you can point to
 - Progress tab: body weight card (trend, forecast), calorie coach card (measured burn, suggested goal, weekly check-in), weekly report, week charts (tap a day), water & supplements tiles, strength card.
 - Food tab: meals per day, Add food (search, Recent, My foods, Persian, Browse, Scan barcode, Photo with AI), quick add calories, copy yesterday's meal, saved meals, vitamins & minerals sheet.
-- Train tab: routines, running workout (Now & Next), activities (21 sports, burned calories — half is added to the food budget), exercise library with drawings.
+- Train tab: routines, running workout (Now & Next), activities (24 kinds, burned calories — half is added to the food budget; "Gym workout" light/moderate/heavy = a gym session NOT logged set by set, so never count it twice with a logged workout; "Sauna" burns very little and is not training), exercise library with drawings.
 - Tools tab: skinfold body fat, lean mass + FFMI, metabolism (BMR/TDEE), 1-rep max table, DOTS strength score, heart-rate zones + VO2max, recipe builder, protein + water needs, waist-to-height.
 - Settings: daily goals (kcal, protein, carbs, fat), coach pace and goal weight, language, style, backups.
 You cannot change settings or log food yourself — tell the user where to tap.`,

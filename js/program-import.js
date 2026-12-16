@@ -131,7 +131,7 @@ export function checkSheet(days, text = '', { ai = false } = {}) {
     };
     const draw = () => {
       const bad = st.reduce((a, d) => a + d.items.filter(x => !x.id).length, 0);
-      body.replaceChildren(
+      body.replaceChildren(...[ // .filter: a null child became the text "null" (0.26.1 review)
         h('p', { class: 'muted' }, ai ? t('The AI read {n}. Check every exercise: tap "Change" when it is the wrong one.', { n: tn(st.length, '{n} day', '{n} days') })
           : t('Found {n}. Check every exercise: tap "Change" when it is the wrong one.', { n: tn(st.length, '{n} day', '{n} days') })),
         ...st.map((d, di) => {
@@ -159,7 +159,7 @@ export function checkSheet(days, text = '', { ai = false } = {}) {
         }),
         bad ? h('p', { class: 'warn-txt' }, tn(bad, '{n} exercise was not found: tap "Change" to pick it, or ✕ to leave it out.', '{n} exercises were not found: tap "Change" to pick them, or ✕ to leave them out.')) : null,
         st.length ? h('button', { class: 'btn primary block', onclick: () => save(close) }, tn(st.length, 'Save {n} routine', 'Save {n} routines')) : h('p', { class: 'muted' }, t('Nothing left to save.')),
-        h('button', { class: 'btn ghost block', onclick: () => { close(); setTimeout(() => importSheet(text), 60); } }, t('‹ Back to the text')));
+        h('button', { class: 'btn ghost block', onclick: () => { close(); setTimeout(() => importSheet(text), 60); } }, t('‹ Back to the text'))].filter(Boolean));
     };
     let saving = false;
     const save = async closeIt => {

@@ -61,7 +61,7 @@ export async function progressView(root) {
   const hi = Math.max(settings.kcal * 1.1, ...kcalByDay);
   const volume = weekW.reduce((a, w) => a + workoutVolume(w).volume, 0);
   const trainedDays = new Set(weekW.map(w => w.date));
-  const acts = (await db.all('activities')).filter(a => a.date >= week[0] && a.date <= week[6]), actDays = new Set(acts.map(a => a.date));
+  const acts = (await db.all('activities')).filter(a => a.date >= week[0] && a.date <= week[6]), actDays = new Set(acts.filter(a => a.sport !== 'sauna').map(a => a.date)); // 0.26.1: a sauna is not a training day
   // the food budget of a day includes half of what was burned that day (same as on Food), so "over" uses that budget
   const goalByDay = await Promise.all(week.map(async d => settings.kcal + ((await dayBonus(d)).bonus || 0)));
   const dayBtn = (d, kids, onclick, label) => h('button', { class: 'wkd' + (d === td ? ' on' : '') + (d > td ? ' future' : ''), 'aria-label': label, onclick }, kids, h('span', { class: 'lt' }, dayLetter(d)));

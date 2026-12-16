@@ -94,7 +94,12 @@ phone's data is tied to the web address and database name, so never rename those
   6.0: long rests), 60 min; **Sauna** (id `sauna`, pixel wooden bucket + ladle + steam in tools/sport-icons/build.py): one level
   1.5 MET (2024 has no sauna; 13010 "bathing, sitting" 1.5; Faulkner 2017 calorimetry: 40 °C bath ≈ +0.7 kcal/kg/h; heart-rate
   watch sauna studies 4-6 MET rejected), 15 min, note "the weight you lose is sweat (water)". Fixed: one-level activities
-  (golf, sauna) showed "nullnull" in the Add activity sheet. Test t69gym (en/da/fa, 320 px).
+  (golf, sauna) showed "nullnull" in the Add activity sheet. Review (2 helper agents: code + 26 screenshots in 4 styles × light/dark,
+  en/fa/da): Import a program's check screen showed "null" when every line was found (0.24.0 bug, fixed with .filter(Boolean));
+  a sauna-only day is not a training day (Progress week squares, 7-day widget `trained`, coach report `training` for the "no
+  workouts" tip); Danish "Gym workout" = "Fitness" ("Fitnesstræning" overflowed its tile at 320 px); "8⁠–⁠15" has word joiners
+  (U+2060) so it never breaks; the coach's app skill explains Gym workout (never count it twice) and sauna. Test t69gym (en/da/fa,
+  320 px). Heavy lifting 5.0 kept (Compendium value) although a logged workout earns at most MET 3.5: told the owner.
 - **Activities & earned calories (owner, 0.9.0):** Train → "+ Activity": 21 sports with pixel icons (24 since 0.26.1)
   (`data/sport-icons.json`, drawn by `tools/sport-icons/build.py`), how hard, minutes (− / +, chips, typing).
   kcal = (MET − 1) × kg × h, MET from the Compendium of Physical Activities. Gym workouts also earn kcal, with

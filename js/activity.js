@@ -14,7 +14,7 @@ export const SPORTS = [
   // light = old code 02130 "weightlifting, light or moderate effort" 3.0 (1993/2000; 2024 has no light code, 02056 is 3.0 too),
   // moderate = 02054 "resistance training, multiple exercises, 8-15 reps" 3.5 (the same MET as logged workouts),
   // heavy = 02052 "squats, deadlift, slow or explosive effort" 5.0 (not 02050's 6.0: heavy sessions rest 2-5 min a set).
-  ['gym', 'Gym workout', [['Light', 3.0, 'easy pace, long breaks'], ['Moderate', 3.5, 'several exercises, 8–15 reps'], ['Heavy lifting', 5.0, 'big lifts, low reps']],
+  ['gym', 'Gym workout', [['Light', 3.0, 'easy pace, long breaks'], ['Moderate', 3.5, 'several exercises, 8⁠–⁠15 reps'], ['Heavy lifting', 5.0, 'big lifts, low reps']],
     { min: 60, note: 'Count the whole session, breaks included. Logged the workout set by set? Then it is already counted.' }],
   ['running', 'Running', [['Easy jog', 7.0, '≈ 8 km/h'], ['Steady', 9.8, '≈ 10 km/h'], ['Fast', 11.8, '≈ 13 km/h']]],
   ['basketball', 'Basketball', [['Shooting around', 4.5], ['Game', 8.0], ['Hard game', 10.0]]],

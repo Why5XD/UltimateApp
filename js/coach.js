@@ -203,7 +203,7 @@ export async function weekReport(mon) {
   if (water) for (const d of ds) { const r = await db.get('habitLog', d); if (r && r.c && (r.c.water || 0) >= water.goal) waterDays++; }
   return { mon, sun, days: logged.length, kcal: Math.round(avg('kcal')), protein: Math.round(avg('protein')), goal: settings.kcal, proteinGoal: settings.protein, fibre: Math.round(avg('fibre')), fibreGoal: settings.fibre || 30,
     over: logged.filter(x => x.kcal > settings.kcal * 1.1).length, lowProtein: logged.filter(x => x.protein < settings.protein * 0.8).length, lowFibre: logged.filter(x => x.fibre < (settings.fibre || 30) * 0.7).length,
-    trendChange: fit ? fit.perDay * 7 : null, workouts: workouts.length, activities: acts.length, lifted, best, water: water ? { days: waterDays, goal: water.goal } : null };
+    trendChange: fit ? fit.perDay * 7 : null, workouts: workouts.length, activities: acts.length, training: workouts.length + acts.filter(a => a.sport !== 'sauna').length, lifted, best, water: water ? { days: waterDays, goal: water.goal } : null };
 }
 // One tip, the most useful first.
 export function tipFor(r) {
@@ -211,7 +211,7 @@ export function tipFor(r) {
   if (r.lowProtein >= 3) return t('Protein was under goal on {low} of {days} days. Easy wins: skyr, chicken, eggs, tuna or a protein shake.', { low: r.lowProtein, days: r.days });
   if (r.lowFibre >= 4) return t('Fibre was low on {low} of {days} days. Fibre keeps you full: oats, rye bread, beans, lentils, vegetables and fruit.', { low: r.lowFibre, days: r.days });
   if (r.over >= 3) return t('{n} days went more than 10 % over your calories. Planning dinner first or saving a usual meal can help.', { n: r.over });
-  if (r.workouts === 0 && r.activities === 0) return t('No workouts or activities logged last week. Even two short sessions keep your strength going.');
+  if (!r.training) return t('No workouts or activities logged last week. Even two short sessions keep your strength going.');
   if (r.water && r.water.days < 4) return t('You hit your water goal on {n} of 7 days. A glass with every meal makes it easy.', { n: r.water.days });
   if (r.best && r.best.isNew) return t('New best on {name}. Strong week, keep it going!', { name: r.best.name });
   return t('A steady week. Keep logging and weighing in, and the coach keeps your goal right.');

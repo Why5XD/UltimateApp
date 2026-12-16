@@ -49,7 +49,7 @@ export async function widgetSnapshot() {
   }
 
   const log = await db.all('foodLog');
-  const actDays = new Set((await db.all('activities')).map(a => a.date)); // an activity counts as training, as on Progress
+  const actDays = new Set((await db.all('activities')).filter(a => a.sport !== 'sauna').map(a => a.date)); // an activity counts as training, as on Progress (a sauna does not, 0.26.1)
   const days = [6, 5, 4, 3, 2, 1, 0].map(i => addDays(td, -i));
   const week = days.map(d => ({
     date: d, letter: parseIso(d).toLocaleDateString(locale(), { weekday: 'narrow' }), // S M T W T F S in English
