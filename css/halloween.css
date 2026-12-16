@@ -183,14 +183,15 @@ html[data-style="halloween"] { background-color: var(--bg); background-image: va
    that fades out once when the app opens (nightfall), i4 = moonlight glow that rises once and then breathes, i5-i8 = bats.
    The bats only use the strip above the first line of text and the moon / gear corner (they slip out from behind the moon and fly
    home behind it); the paths were sampled from smooth curves (gen script in the scratchpad) with linear timing.
-   Paused while a sheet or pop-up is open; everything stands still under reduced motion (a still frame with 3 bats stays). */
+   Bats + moonlight fade out as soon as the page scrolls. Paused while a sheet or pop-up is open; everything stands still under
+   reduced motion (a still frame with 3 bats stays). */
 [data-style="halloween"] {
   --hw-batw: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20' viewBox='0 0 40 20'%3E%3Cpath fill='%237a5a8c' d='M18 9C14.6 6.2 9 4.6 1.6 5.6C3.6 7 4.4 8.8 4.2 11C6 10.1 7.9 10.3 9.1 11.8C10.4 10.8 12.4 11 13.6 12.6C15 11.8 16.6 12 18 13ZM22 9C25.4 6.2 31 4.6 38.4 5.6C36.4 7 35.6 8.8 35.8 11C34 10.1 32.1 10.3 30.9 11.8C29.6 10.8 27.6 11 26.4 12.6C25 11.8 23.4 12 22 13Z'/%3E%3C/svg%3E");
   --hw-batb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20' viewBox='0 0 40 20'%3E%3Cg fill='%237a5a8c'%3E%3Cpath d='M16.9 8.2L16.6 3.2L19.2 6.3ZM23.1 8.2L23.4 3.2L20.8 6.3Z'/%3E%3Cellipse cx='20' cy='8.9' rx='3.7' ry='3.3'/%3E%3Cellipse cx='20' cy='13' rx='2.7' ry='3.6'/%3E%3C/g%3E%3Ccircle cx='18.6' cy='8.6' r='.95' fill='%23ffb35c'/%3E%3Ccircle cx='21.4' cy='8.6' r='.95' fill='%23ffb35c'/%3E%3C/svg%3E");
   --hw-spider2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='20' viewBox='0 0 24 20'%3E%3Cpath d='M9 5Q4 2 .5 7M9 7Q4 5.2 .5 10.6M9 9Q4 8.4 .5 14.2M9 11Q4 11.6 .5 17.8M15 5Q20 2 23.5 7M15 7Q20 5.2 23.5 10.6M15 9Q20 8.4 23.5 14.2M15 11Q20 11.6 23.5 17.8' fill='none' stroke='%234b2f5a' stroke-width='1.3' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='3.5' r='3.4' fill='%234b2f5a'/%3E%3Cellipse cx='12' cy='10.5' rx='5' ry='5.8' fill='%234b2f5a'/%3E%3Ccircle cx='10.6' cy='3' r='1' fill='%23ffe2b0'/%3E%3Ccircle cx='13.4' cy='3' r='1' fill='%23ffe2b0'/%3E%3Cpath d='M10.4 5.4Q12 6.6 13.6 5.4' fill='none' stroke='%23ffe2b0' stroke-width='.6' stroke-linecap='round'/%3E%3C/svg%3E");
   --hw-thread: #4b2f5a99;
   --hw-sky-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cg fill='%23e8942e'%3E%3Ccircle cx='40' cy='60' r='1.5' opacity='0.55'/%3E%3Ccircle cx='190' cy='30' r='1.1' opacity='0.45'/%3E%3Ccircle cx='260' cy='150' r='1.6' opacity='0.5'/%3E%3Ccircle cx='120' cy='200' r='1.2' opacity='0.4'/%3E%3Ccircle cx='30' cy='270' r='1.0' opacity='0.45'/%3E%3Ccircle cx='220' cy='260' r='1.4' opacity='0.5'/%3E%3C/g%3E%3C/svg%3E"); --hw-sky-a-size: 300px 300px; --hw-sky-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cg fill='%23f2a640'%3E%3Ccircle cx='80' cy='40' r='1.0' opacity='0.5'/%3E%3Ccircle cx='210' cy='100' r='1.3' opacity='0.45'/%3E%3Ccircle cx='30' cy='150' r='1.2' opacity='0.4'/%3E%3Ccircle cx='150' cy='210' r='1.5' opacity='0.5'/%3E%3C/g%3E%3C/svg%3E"); --hw-sky-b-size: 260px 260px;
-  --hw-dusk: radial-gradient(80% 36% at 86% 0%, #ffb65a66, #ffb65a00 72%), linear-gradient(180deg, #ffd39ad9 0px, #ffd6a2a6 150px, #fbe0bd59 330px, #f6ead800 540px);
+  --hw-dusk: radial-gradient(80% 36% at 86% 0%, #ffb65a4d, #ffb65a00 72%), linear-gradient(180deg, #ffd39ab0 0px, #ffd6a2a6 150px, #fbe0bd59 330px, #f6ead800 540px);
   --hw-glow: radial-gradient(closest-side, #ffb04d42 0%, #ffc47a24 42%, #ffd9a000 100%);
 }
 [data-style="halloween"][data-theme="dark"] {
@@ -223,7 +224,10 @@ html[data-style="halloween"] { background-color: var(--bg); background-image: va
   animation: hwN-rise 6.5s cubic-bezier(.2, .6, .25, 1) both; }
 [data-style="halloween"]:not([data-theme="dark"]) #fx i:nth-child(4) { animation-name: hwN-settle; }
 [data-style="halloween"] #fx i:nth-child(4)::before { content: ""; position: absolute; inset: 0; background: var(--hw-glow); animation: hwN-glow 8s ease-in-out -3s infinite alternate; }
-@keyframes hwN-rise { from { transform: translate3d(0, 70px, 0) scale(.75); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes hwN-rise { from { transform: translate3d(0, 70px, 0) scale(.75); } to { transform: none; } }
+/* dark: the moonlight sits UNDER the dusk wash, so it comes out as the dusk fades (no second opacity animation on it) */
+[data-style="halloween"][data-theme="dark"] #fx i:nth-child(3) { z-index: 1; }
+[data-style="halloween"][data-theme="dark"] #fx i:nth-child(n+5) { z-index: 2; }
 @keyframes hwN-settle { from { transform: translate3d(0, -36px, 0) scale(1.5); } to { transform: none; } }
 @keyframes hwN-glow { from { opacity: .6; } to { opacity: 1; } }
 /* bats: the <i> is as wide as the page column (so translateX % = share of the column) and 0 px tall; the bat is drawn around its
@@ -232,6 +236,17 @@ html[data-style="halloween"] { background-color: var(--bg); background-image: va
 [data-style="halloween"] #fx i:nth-child(n+5)::before, [data-style="halloween"] #fx i:nth-child(n+5)::after { content: ""; position: absolute; left: calc(var(--bw) / -2); top: calc(var(--bw) / -4); width: var(--bw); height: calc(var(--bw) / 2); background: var(--hw-batb) 0 0 / 100% 100% no-repeat; }
 [data-style="halloween"] #fx i:nth-child(n+5)::before { background-image: var(--hw-batw); will-change: transform; animation: hwN-flap var(--flap) ease-in-out var(--fd) infinite; }
 @keyframes hwN-flap { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(-.65); } }
+/* the bats and the moonlight belong to the sky at the top of the page: once the page is scrolled (the eyebrow / title / day pill
+   move up into the bat strip) they fade out with the scroll (scroll-driven, still compositor only; the glow keeps its rise) */
+@keyframes hwN-hide { to { opacity: 0; } }
+@supports (animation-timeline: scroll()) {
+  [data-style="halloween"] #fx i:nth-child(n+5)::before { animation: hwN-flap var(--flap) ease-in-out var(--fd) infinite, hwN-hide linear both; animation-timeline: auto, scroll(root); animation-range: normal, 2px 14px; }
+  [data-style="halloween"] #fx i:nth-child(n+5)::after { animation: hwN-hide linear both; animation-timeline: scroll(root); animation-range: 2px 14px; }
+  [data-style="halloween"] #fx i:nth-child(4) { animation: hwN-rise 6.5s cubic-bezier(.2, .6, .25, 1) both, hwN-hide linear both; animation-timeline: auto, scroll(root); animation-range: normal, 4px 64px; }
+  [data-style="halloween"]:not([data-theme="dark"]) #fx i:nth-child(4) { animation-name: hwN-settle, hwN-hide; }
+}
+/* no moon on this screen (the running workout): no moonlight either */
+[data-style="halloween"] body:not(:has(.hd > .round:last-child)) #fx i:nth-child(4) { visibility: hidden; }
 [data-style="halloween"] #fx i:nth-child(5) { --bw: 26px; --flap: 0.48s; --fd: -0.11s; transform: translate3d(calc(100% - 96px), 6px, 0); opacity: 1; animation: hwN-bat1 17s linear -2.4s infinite; }
 [data-style="halloween"] #fx i:nth-child(6) { --bw: 20px; --flap: 0.42s; --fd: -0.27s; transform: translate3d(31%, 6px, 0); opacity: 1; animation: hwN-bat2 23s linear -2.8s infinite; }
 [data-style="halloween"] #fx i:nth-child(7) { --bw: 13px; --flap: 0.34s; --fd: -0.05s; transform: translate3d(58%, 4px, 0); opacity: 1; animation: hwN-bat3 31s linear -15.5s infinite; }
@@ -248,6 +263,10 @@ html[data-style="halloween"] { background-color: var(--bg); background-image: va
 [data-style="halloween"] body:has(#sheets > .sheet-wrap.open, #sheets > .popup-wrap) .add-tile::before, [data-style="halloween"] body:has(#sheets > .sheet-wrap.open, #sheets > .popup-wrap) .add-tile::after { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
   [data-style="halloween"] #fx i, [data-style="halloween"] #fx i::before, [data-style="halloween"] .add-tile::before, [data-style="halloween"] .add-tile::after { animation: none !important; }
+  @supports (animation-timeline: scroll()) { /* still frame: the resting bats still step aside when the page scrolls (no movement, only a fade) */
+    [data-style="halloween"] #fx i:nth-child(n+5)::before, [data-style="halloween"] #fx i:nth-child(n+5)::after { animation: hwN-hide linear both !important; animation-timeline: scroll(root) !important; animation-range: 2px 14px !important; }
+    [data-style="halloween"] #fx i:nth-child(4) { animation: hwN-hide linear both !important; animation-timeline: scroll(root) !important; animation-range: 4px 64px !important; }
+  }
 }
 @keyframes hwN-bat1 {
   0% { transform: translate3d(calc(100% - 25px), 11px, 0) rotate(4.6deg); opacity: 0; }
