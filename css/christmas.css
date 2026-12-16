@@ -148,8 +148,9 @@ html[data-style="christmas"][data-theme="dark"] {
 [data-style="christmas"] body:has(#sheets > .sheet-wrap.open, #sheets > .popup-wrap) #fx i, [data-style="christmas"] body:has(#sheets > .sheet-wrap.open, #sheets > .popup-wrap) #fx i::before { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { [data-style="christmas"] #fx i, [data-style="christmas"] #fx i::before { animation: none !important; } }
 /* the "Loading…" screen (shown until the first screen is drawn, ~1 s on a slow phone) lets the snow through, so it is
-   already falling while the app starts; the boot layer holds only the logo + one word, and the page under it is empty */
-[data-style="christmas"] #boot { background: transparent; }
+   already falling while the app starts. Only while the screen under it is still EMPTY: once anything is drawn the boot
+   layer is solid again (as before), so the logo never shows on top of a card */
+[data-style="christmas"] body:has(> #view:empty) > #boot { background: transparent; }
 [data-style="christmas"] #boot p { text-shadow: var(--x-halo); }
 /* page-level text that the snow can pass behind: the same page-colour halo as the other text on the page */
 [data-style="christmas"] :is(.hd h1, .eyebrow) { text-shadow: var(--x-halo); }
