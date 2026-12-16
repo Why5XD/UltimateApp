@@ -1,0 +1,407 @@
+[
+ {
+  "slug": "keshmesh-polo",
+  "en": "Keshmesh polo (saffron rice with butter-fried raisins, rice only)",
+  "fa_latin": "Keshmesh polo",
+  "fa": "کشمش پلو",
+  "da": "Keshmesh polo – persisk safranris med rosiner (kun ris)",
+  "per100g": {
+   "kcal": 174,
+   "protein": 2.5,
+   "carbs": 31.1,
+   "fat": 4.5,
+   "fibre": 0.8
+  },
+  "portion": {
+   "g": 280,
+   "label_en": "1 plate (rice only)",
+   "label_da": "1 tallerken (kun ris)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://cookpad.com/ir/%D8%AF%D8%B3%D8%AA%D9%88%D8%B1%20%D8%BA%D8%B0%D8%A7/16420802",
+    "what": "Recipe (Cookpad Iran, home cook, «پلو (کشمش پلو نذری)», a votive (nazri) pot): 4 cups (پیمانه) rice soaked 3 h, boiled with 1 tbsp lime juice (drained away with the water, not counted), drained and steamed; 100 g butter (or local butter or oil); 3/4 glass raisins soaked 10-15 min, drained and warmed in the butter; saffron",
+    "values": "163 kcal, P2.5 C29.5 F3.7 fibre 0.6 per 100 g calculated (3758 kcal / ~2311 g cooked)"
+   },
+   {
+    "url": "https://cookpad.com/ir/%D8%AF%D8%B3%D8%AA%D9%88%D8%B1%20%D8%BA%D8%B0%D8%A7/14834797",
+    "what": "Recipe (Cookpad Iran, home cook, «کشمش پلو با گوشت مرغ», 2 people): 2 cups rice, drained and steamed; 1 cup raisins steamed with 2 tbsp butter, \"some oil\" and saffron; chicken legs fried and simmered in tomato and pomegranate paste (the chicken is not counted)",
+    "values": "186 kcal, P2.5 C32.6 F5.3 fibre 0.9 per 100 g calculated for the rice part (2349 kcal / ~1261 g). The oil is not given: 1 tbsp for the raisins and 2 tbsp in the pot for steaming are assumed"
+   },
+   {
+    "url": "https://archive.org/details/ArtOfPersianCooking",
+    "what": "Book (Forough Hekmat, \"The Art of Persian Cooking\", 1961; full text on the Internet Archive): chelo is steamed with about 2 tbsp oil or butter in the pot for 1 lb of rice",
+    "values": "used only for the assumed oil in the pot of the second Cookpad recipe"
+   },
+   {
+    "url": "https://zaffaron.com/recipe/keshmesh-polow-lamb-raisin-rice",
+    "what": "Recipe (Zaffaron, \"Keshmesh polow\", lamb and raisin rice): 500 g rice, 60 ml oil in the pot, 200 g raisins in 30 g butter, a yogurt and egg-yolk tahdig layer, saffron, cardamom; the lamb has its own oil",
+    "values": "cross-check only, not averaged (the page says its recipes are researched with AI and not each tested in a kitchen): rice part ~180 kcal/100 g calculated (3258 kcal / ~1813 g)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): white long-grain rice raw unenriched 169756 (×2.84 for drained and steamed, as the app's other polo dishes), butter without salt 173430, dark seedless raisins 168165, soybean oil 171411, saffron 170934; cross-check only: whole-milk yogurt 171284, raw egg yolk 172184, cardamom 170919",
+    "values": "per-ingredient values used in calc15.py"
+   }
+  ],
+  "notes": "Less sure. Average of 2 recipe calculations (163 and 186 kcal/100 g: a big votive pot with 100 g butter for 4 cups of rice vs a home pot with butter and oil for 2 cups and more raisins). Atwater 4×2.5+4×31.1+9×4.5+2×0.8 = 176 vs 174 (1 %) OK. Zaffaron's rice part (~180) agrees, but it is not averaged because the site says its recipes are written with AI help and not each tried in a kitchen. Why less sure: only two home recipes from Cookpad Iran give amounts, and one does not say how much oil (1 tbsp for the raisins and 2 tbsp in the pot assumed, from Hekmat's chelo method). Kourosh Foods' and Mealscook's keshmesh polo pages give no butter or no amounts and were not used. Assumed: 1 cup (پیمانه) of rice = 185 g (240 ml, USDA); a smaller rice-cooker cup (~150 g) would make the rice about 5 % richer; raw rice ×2.84 cooked (drained and steamed, as the app's other polo dishes); butter loses its water (×0.84); 1 glass = 250 ml; raisins 145 g a cup, soaked raisins take up ~10 % water. The lime juice goes away with the boiling water. Salt is not counted. The meat often served with it (small meatballs, chicken or lamb) is not included: log it separately. Portion 280 g, like the app's other rice-only polo dishes.",
+  "note_short": "Less sure: only two home recipes give amounts, and one doesn't say how much oil. Rice steamed with saffron and raisins warmed in butter, often served with small meatballs or chicken; the numbers are for the rice only, so log any meat separately.",
+  "search_words": [
+   "keshmesh polo",
+   "keshmesh polow",
+   "keshmesh-polo",
+   "keshmesh pulao",
+   "keshmesh polo nazri",
+   "kishmish polo",
+   "kishmish pulao",
+   "raisin rice",
+   "persian raisin rice",
+   "saffron raisin rice",
+   "rice with raisins",
+   "raisin pilaf",
+   "rosinris",
+   "ris med rosiner",
+   "safranris med rosiner",
+   "کشمش پلو",
+   "کشمش‌پلو",
+   "کشمش پلو نذری",
+   "پلو کشمش"
+  ]
+ },
+ {
+  "slug": "zereshk-polo",
+  "en": "Zereshk polo (saffron rice with sweet-sour barberries, rice only)",
+  "fa_latin": "Zereshk polo",
+  "fa": "زرشک پلو",
+  "da": "Zereshk polo – persisk safranris med berberisbær (kun ris)",
+  "per100g": {
+   "kcal": 179,
+   "protein": 2.5,
+   "carbs": 31.5,
+   "fat": 4.8,
+   "fibre": 0.7
+  },
+  "portion": {
+   "g": 280,
+   "label_en": "1 plate (rice only)",
+   "label_da": "1 tallerken (kun ris)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.hamisharafi.com/free-recipes/zereshk-polo-ba-morgh",
+    "what": "Recipe (Hamisha Rafi, \"Zereshk Polo Ba Morgh\", 4 servings), rice part: 2 cups / 400 g basmati rice, 4 tbsp vegetable oil, 1 cup / 60 g dried barberries, 1 tbsp ghee, butter or olive oil, 3-5 tbsp sugar (4 used), 1 tbsp rose water, 1/4 tsp ground saffron, 2 tbsp slivered pistachios + 1 tbsp slivered almonds (optional garnish)",
+    "values": "190 kcal, P2.6 C31.4 F6.0 fibre 0.8 per 100 g calculated (2546 kcal / ~1343 g) = 4 servings of ~336 g"
+   },
+   {
+    "url": "https://cookingwithayeh.com/zereshk-polo-persian-barberry-rice/",
+    "what": "Recipe (Cooking with Ayeh, \"Zereshk Polo - Persian Barberry Rice\", 6 servings): 2 cups basmati rice, 3/4 cup dried barberries, 45 g sugar, 1/2 tsp ground saffron, 2-3 tbsp olive oil (the method uses 2 in the pot and 1 for the barberries), pistachio and almond garnish without amounts (not counted)",
+    "values": "169 kcal, P2.3 C31.5 F3.6 fibre 0.6 per 100 g calculated (2014 kcal / ~1192 g) = 6 servings of ~199 g. The page's own box says 390 kcal a serving"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): white long-grain rice raw unenriched 169756 (×2.84 cooked), soybean oil 171411, olive oil 171413, butter oil (ghee) 173412 (gaps from butter 173430), dried zante currants 171724 as the stand-in for barberries (USDA has none; gaps from raisins 168165), sugar 169655, saffron 170934, raw pistachios 170184, almonds 170567",
+    "values": "per-ingredient values used in calc15.py"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (190 and 169 kcal/100 g: 4 tbsp oil, ghee and a nut garnish vs 3 tbsp olive oil and no nuts counted). Atwater 4×2.5+4×31.5+9×4.8+2×0.7 = 181 vs 179 (1 %) OK. USDA has no barberries, so they are counted as dried zante currants; they are a small part of the dish (60 g in 1.3 kg), and the sugar the cook adds matters more. Assumed: raw rice ×2.84 cooked (drained and steamed, as the app's other polo dishes), 1 cup rice = 185 g, barberries 60 g a cup (Hamisha Rafi's own weight), half of the rose water and saffron water cooks off. Salt is not counted. The plate with chicken (zereshk polo ba morgh) is already in the app as its own dish; this one is the rice only, to log next to a kebab or the saffron chicken (morgh-e zaferani). Portion 280 g, like the app's other rice-only polo dishes.",
+  "note_short": "Saffron rice layered with barberries fried in a little butter or oil with sugar, often topped with slivered pistachios and almonds. The numbers are for the rice only; zereshk polo ba morgh (with chicken) is its own dish.",
+  "search_words": [
+   "zereshk polo",
+   "zereshk polow",
+   "zereshk-polo",
+   "zereshk pulao",
+   "zereshk polo sade",
+   "zereshk",
+   "zereshk rice",
+   "barberry rice",
+   "persian barberry rice",
+   "saffron barberry rice",
+   "rice with barberries",
+   "berberis",
+   "berberisbær",
+   "ris med berberisbær",
+   "safranris med berberisbær",
+   "زرشک پلو",
+   "زرشک‌پلو",
+   "زرشک پلو ساده",
+   "پلو زرشک"
+  ]
+ },
+ {
+  "slug": "morgh-e-zaferani",
+  "en": "Morgh-e zaferani (Persian saffron chicken braised with onion, meat off the bone)",
+  "fa_latin": "Morgh-e zaferani",
+  "fa": "مرغ زعفرانی",
+  "da": "Morgh-e zaferani – persisk safrankylling i løgsovs (kød uden ben)",
+  "per100g": {
+   "kcal": 135,
+   "protein": 12.9,
+   "carbs": 1.9,
+   "fat": 8.3,
+   "fibre": 0.4
+  },
+  "portion": {
+   "g": 260,
+   "label_en": "2 thighs or 1 whole leg with sauce (meat off the bone)",
+   "label_da": "2 overlår eller 1 helt lår med sovs (kød uden ben)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.sbs.com.au/food/recipe/saffron-chicken-morq-e-zafarani/0hwfywkis",
+    "what": "Recipe (SBS Food, \"Saffron chicken (morq-e-zafarani)\", 4 servings): 1 kg skinless chicken thighs, 1 large onion fried golden in 1/4 cup vegetable oil, 60 g ghee for browning the chicken (~7 min), 1/2 tsp ground saffron in 1/2 cup hot water, 2 tbsp lemon juice, 1/2 cup more water; simmered covered 15-20 min",
+    "values": "177 kcal, P13.5 C1.5 F12.9 fibre 0.2 per 100 g calculated (2055 kcal / ~1161 g) = 4 servings of ~290 g (meat off the bone + sauce)"
+   },
+   {
+    "url": "https://www.hamisharafi.com/free-recipes/zereshk-polo-ba-morgh",
+    "what": "Recipe (Hamisha Rafi, \"Zereshk Polo Ba Morgh\", 4 servings), chicken part: 4 whole chicken legs (1-1.2 kg) with the skin pulled off, 1 large onion, 4 tbsp vegetable oil, 4 tbsp tomato paste, 2 tsp turmeric, 1 tsp black pepper, 350-470 ml boiled water, 1/4 tsp ground saffron; browned, then simmered covered 45-60 min to a thick sauce",
+    "values": "126 kcal, P12.0 C2.7 F7.3 fibre 0.6 per 100 g calculated (1455 kcal / ~1158 g) = 4 servings of ~290 g"
+   },
+   {
+    "url": "https://persianmama.com/zereshk-polo-ba-morgh/",
+    "what": "Recipe (Persian Mama, \"Zereshk Polo ba Morgh\", serves 6-8), chicken part: 8 skinless chicken thighs or drumsticks (about 3 lb), turmeric, pepper, 3 cups water (foam skimmed), a halved onion (thrown away), 1/8 tsp saffron, 1 medium onion fried golden brown in 2 tbsp oil (\"or 3 ounces fried onions\"), 2 tbsp tomato paste, 2 tbsp lemon juice, 1 tbsp barberries; 1 h + 30-40 min with the lid on",
+    "values": "103 kcal, P13.1 C1.6 F4.7 fibre 0.3 per 100 g calculated (1568 kcal / ~1520 g) = one piece with its sauce ~190 g"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): raw chicken thigh meat 173627 (gaps from raw leg meat 173619), raw chicken leg meat 173619, onion 170000, soybean oil 171411, butter oil (ghee) 173412 (gaps from butter 173430), tomato paste 170459, lemon juice 167747, turmeric 172231, black pepper 170931, saffron 170934, dried zante currants 171724 for the barberries",
+    "values": "per-ingredient values used in calc15.py"
+   }
+  ],
+  "notes": "Average of 3 recipe calculations (177, 126 and 103 kcal/100 g: oil + ghee and a short simmer / oil with tomato paste / little oil and a long simmer in more water). Atwater 4×12.9+4×1.9+9×8.3+2×0.4 = 135 vs 135 (0 %) OK. Counted as the meat off the bone plus its sauce. The meat is USDA raw chicken at its raw weight minus ~3-5 % for browning: the water and fat that cook out stay in the sauce (none of the recipes skims it after the first foam). Assumed (our estimates): bone share of skinless bone-in pieces ~21 % for thighs, ~28 % for whole legs and ~25 % for mixed thighs and drumsticks; SBS does not say whether its thighs have the bone in (bone-in assumed); the skin pulled off Hamisha Rafi's legs ~12 % of their weight; onions fried golden lose 40-50 % (Persian Mama: 1 medium onion + 2 tbsp oil = \"3 ounces fried onions\"); the water that boils off: ~25 % (SBS, 15-20 min), ~35 % (Hamisha Rafi, 45-60 min to a thick sauce), ~45 % (Persian Mama, over 1.5 h with an open boil first). All of the oil and ghee is counted. Persian Mama's halved onion is thrown away and not counted. Salt is not counted. Rice (often zereshk polo) is not included. Portion ≈ 260 g (average of the three: 290, 290 and 190 g).",
+  "note_short": "Chicken pieces browned and simmered with golden onion, turmeric and saffron (some add tomato paste or lemon juice) until tender in a little sauce. The numbers are for the meat off the bone with its sauce; log the rice (often zereshk polo) separately.",
+  "search_words": [
+   "morgh zaferani",
+   "morgh-e zaferani",
+   "morgh e zaferani",
+   "morghe zaferani",
+   "morgh zafarani",
+   "morgh-e zafarani",
+   "morq-e-zafarani",
+   "morgh zaferooni",
+   "khorak-e morgh",
+   "khorak morgh",
+   "saffron chicken",
+   "persian saffron chicken",
+   "persian chicken",
+   "chicken in saffron sauce",
+   "braised saffron chicken",
+   "safrankylling",
+   "kylling i safransovs",
+   "persisk kylling",
+   "مرغ زعفرانی",
+   "مرغ زعفرونی",
+   "خوراک مرغ",
+   "خوراک مرغ زعفرانی",
+   "مرغ مجلسی"
+  ]
+ },
+ {
+  "slug": "borani-laboo",
+  "en": "Borani laboo (yogurt with cooked beetroot)",
+  "fa_latin": "Borani laboo",
+  "fa": "بورانی لبو",
+  "da": "Borani laboo – persisk yoghurt med rødbeder",
+  "per100g": {
+   "kcal": 68,
+   "protein": 4.3,
+   "carbs": 9.0,
+   "fat": 2.0,
+   "fibre": 1.2
+  },
+  "portion": {
+   "g": 120,
+   "label_en": "1 small bowl (about 120 g)",
+   "label_da": "1 lille skål (ca. 120 g)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.linsfood.com/wprm_print/borani-laboo-persian-yoghurt-and-beetroot-dip",
+    "what": "Recipe (LinsFood, Azlin Bloor, \"Borani Laboo (Persian Yoghurt and Beetroot Dip)\", 6 servings): 500 g beetroot (unpeeled weight; boiled, peeled and grated), 500 g thick Greek-style yoghurt, 1-2 tbsp lemon juice (1.5 used), a sprig of mint",
+    "values": "71 kcal, P5.4 C6.8 F2.7 fibre 0.9 per 100 g calculated (688 kcal / ~973 g) = 6 servings of ~162 g"
+   },
+   {
+    "url": "https://www.sbs.com.au/food/recipe/roasted-beetroot-and-yoghurt-dip-borani-e-labu/cz8psy2e4",
+    "what": "Recipe (SBS Food, \"Roasted beetroot and yoghurt dip (borani-e labu)\", 6 servings; the beetroot is in fact boiled 40 min): 210 g natural yoghurt strained overnight, 2 large beetroot (boiled, peeled, chopped), 3 tsp caster sugar, 2 tsp dried mint",
+    "values": "65 kcal, P3.3 C11.1 F1.2 fibre 1.6 per 100 g calculated (312 kcal / ~479 g) = 6 servings of ~80 g"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): beets boiled and drained 169146, Greek plain whole-milk yogurt 171304 (also for the strained yogurt), lemon juice 167747, sugar 169655, dried spearmint 172239",
+    "values": "per-ingredient values used in calc15.py"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (71 and 65 kcal/100 g: lots of thick Greek yogurt vs more beetroot with a little sugar). Atwater 4×4.3+4×9.0+9×2.0+2×1.2 = 74 vs 68 (8 %) OK (USDA's own energy factors for beetroot and yogurt are a bit lower). Assumed: beetroot is boiled and peeled: Lin's 500 g unpeeled → 450 g, SBS's 2 large beetroots ≈ 2 × 200 g raw → 360 g; about half of SBS's 210 g yogurt runs off as whey overnight, and what stays is counted as USDA whole-milk Greek yogurt. Mint, nigella seeds or walnuts on top are not counted (small). Salt is not counted. The Caspian Chef's borani laboo (plain whole-milk yogurt with vinegar) was left out because the site showed a bot check to our page reader. Plain (not strained) yogurt makes it a little lighter. Portion ≈ 120 g (our estimate: a small bowl as a side; the recipes' servings are 80 and 162 g).",
+  "note_short": "Cooked beetroot chopped or grated into thick yogurt with a little mint, lemon or sugar. A light pink starter or side; thick Greek yogurt makes it a bit richer.",
+  "search_words": [
+   "borani laboo",
+   "borani labu",
+   "borani-e laboo",
+   "borani-e labu",
+   "borani e laboo",
+   "boorani laboo",
+   "borani labo",
+   "borani choghondar",
+   "mast-o laboo",
+   "mast laboo",
+   "beetroot yogurt",
+   "beetroot yoghurt",
+   "beet yogurt dip",
+   "beetroot dip",
+   "yogurt with beetroot",
+   "persian beetroot dip",
+   "rødbedeyoghurt",
+   "rødbededip",
+   "yoghurt med rødbeder",
+   "بورانی لبو",
+   "بورانی چغندر",
+   "ماست و لبو",
+   "ماست لبو"
+  ]
+ },
+ {
+  "slug": "halva-ardeh",
+  "en": "Halva ardeh (Persian sesame halva made with tahini)",
+  "fa_latin": "Halva ardeh",
+  "fa": "حلوا ارده",
+  "da": "Halva ardeh – persisk sesamhalva (tahinhalva)",
+  "per100g": {
+   "kcal": 523,
+   "protein": 12.4,
+   "carbs": 53.7,
+   "fat": 32.1,
+   "fibre": 5.1
+  },
+  "portion": {
+   "g": 30,
+   "label_en": "1 piece / about 2 tablespoons (bread not included)",
+   "label_da": "1 stykke / ca. 2 spiseskefulde (uden brød)"
+  },
+  "method": "label",
+  "sources": [
+   {
+    "url": "https://world.openfoodfacts.org/product/6260008900106",
+    "what": "Product label (Open Food Facts): Tahini Halva, made in Iran (barcode 626; no brand on the entry); the entry is a 30 g serving of 160 kcal scaled to 100 g",
+    "values": "533 kcal, P13.8 C52.7 sugar 45 F33.0 saturated 5.5 salt 0.17 per 100 g"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/6260008903053",
+    "what": "Product label (Open Food Facts): Tahini Halva with Pistachio and Peanut Topper, made in Iran (barcode 626); also a 30 g serving of 160 kcal scaled to 100 g",
+    "values": "533 kcal, P14.0 C51.7 sugar 43.3 F33.7 saturated 6.3 salt 0.15 per 100 g"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/product/6260008900014",
+    "what": "Ingredient list (Open Food Facts): Tahini Halva, Oghab (Iran): sesame paste (tahini) 55 %, sugar, glucose, E471, citric acid, cardamom, vanilla; no nutrition values on the entry",
+    "values": "recipe calculated as 55 % tahini + 45 % sugar: 501 kcal, P9.3 C56.6 F29.6 fibre 5.1 per 100 g"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): tahini from roasted and toasted kernels 170189, sugar 169655 (for the recipe line, the fibre and the vitamins and minerals)",
+    "values": "per-ingredient values used in calc15.py"
+   }
+  ],
+  "notes": "Mean of 2 Iranian tahini halva labels on Open Food Facts (both 533 kcal/100 g) and one recipe calculation from a third Iranian brand's ingredient list (tahini 55 % + sugar and glucose 45 %: 501 kcal/100 g). Atwater 4×12.4+4×53.7+9×32.1+2×5.1 = 564 vs 523 (8 %) OK (the check counts fibre twice and USDA's own factors for sesame are lower). The labels give no fibre: fibre, vitamins and minerals come from the recipe line; sugar (44 g) and saturated fat (5.9 g) are the two labels' mean. Left out: 6260008901202 (per-serving numbers typed as per 100 g, 160 kcal with 3 g salt) and 6261747302909 (with grape syrup; 280 kcal that do not fit its own macros). Turkish tahin helvası labels on Open Food Facts agree (8692134669103: 527, 8683907702639: 530, 8692594011993: 562 kcal/100 g). The flour halva (halva with saffron and rose water) is a different dish, already in the app. Portion 30 g: our estimate for one piece spread on bread at breakfast (the labels' serving); the bread is not included.",
+  "note_short": "Sesame halva from Iranian shops: tahini (ardeh) cooked with sugar into a crumbly block, eaten with bread at breakfast or as a snack. Rich: a 30 g piece is about 160 kcal.",
+  "search_words": [
+   "halva ardeh",
+   "halvah ardeh",
+   "halva-ardeh",
+   "halva arde",
+   "halva-ye ardeh",
+   "halvardeh",
+   "halva shekari",
+   "tahini halva",
+   "tahini halvah",
+   "sesame halva",
+   "sesame halvah",
+   "halva",
+   "halvah",
+   "halwa",
+   "halawa",
+   "tahin helvasi",
+   "tahin helvası",
+   "sesamhalva",
+   "tahinhalva",
+   "حلوا ارده",
+   "حلوا ارده‌ای",
+   "حلواارده",
+   "حلوا شکری",
+   "حلوا ارده پسته‌ای",
+   "حلوای ارده"
+  ]
+ },
+ {
+  "slug": "shirini-nargili",
+  "en": "Shirini nargili (Persian coconut cookies)",
+  "fa_latin": "Shirini nargili",
+  "fa": "شیرینی نارگیلی",
+  "da": "Shirini nargili – persiske kokossmåkager",
+  "per100g": {
+   "kcal": 514,
+   "protein": 4.6,
+   "carbs": 53.8,
+   "fat": 33.4,
+   "fibre": 5.2
+  },
+  "portion": {
+   "g": 30,
+   "label_en": "3 small cookies (or 1 large)",
+   "label_da": "3 små småkager (eller 1 stor)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://cookpad.com/ir/%D8%AF%D8%B3%D8%AA%D9%88%D8%B1%20%D8%BA%D8%B0%D8%A7/16075627",
+    "what": "Recipe (Cookpad Iran, home cook, «شیرینی نارگیلی بدون داغ زدن», everything weighed): 110 g egg white, 200 g sugar, 100 g coconut powder, 100 g oil, lemon essence, a pinch of baking powder, 1 tbsp powdered sugar; 150 °C 20-30 min",
+    "values": "527 kcal, P4.1 C51.0 F36.1 fibre 3.6 per 100 g calculated (2406 kcal / ~456 g baked)"
+   },
+   {
+    "url": "https://cookpad.com/ir/%D8%AF%D8%B3%D8%AA%D9%88%D8%B1%20%D8%BA%D8%B0%D8%A7/17308387",
+    "what": "Recipe (Cookpad Iran, home cook, «شیرینی نارگیلی»): 125 g coconut powder, 100 g egg white, 300 g sugar, 1 tsp lemon juice, 80 g oil; warmed, piped and baked",
+    "values": "512 kcal, P3.6 C61.6 F30.0 fibre 3.8 per 100 g calculated (2746 kcal / ~537 g)"
+   },
+   {
+    "url": "https://cookpad.com/ir/%D8%AF%D8%B3%D8%AA%D9%88%D8%B1%20%D8%BA%D8%B0%D8%A7/23993173",
+    "what": "Recipe (Cookpad Iran, home cook, «شیرینی نارگیلی»): 125 g coconut powder, 250 g sugar, 75 g oil, 1 tbsp rice flour, 1/2 tsp lemon juice, vanilla, 3 egg whites (125 g); 180 °C 10 min",
+    "values": "495 kcal, P4.4 C55.7 F30.3 fibre 4.0 per 100 g calculated (2550 kcal / ~515 g)"
+   },
+   {
+    "url": "https://turmericsaffron.blogspot.com/2010/03/shirini-nargili-coconut-macaroons.html",
+    "what": "Recipe (Turmeric & Saffron, Azita Mehran, \"Shirini Nargili - Coconut Macaroons\"): 3 1/2 cups unsweetened shredded coconut, 1 cup sugar, 4 large egg whites, 1 tsp rosewater, no oil; 325 °F. The author's answer in the comments: 2 cups coconut ≈ 200 g, 1 cup sugar = 200 g, makes about 22-24",
+    "values": "522 kcal, P6.4 C46.9 F37.4 fibre 9.4 per 100 g calculated (3153 kcal / ~605 g) = one macaroon ~26 g, ~137 kcal"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): dried (desiccated) coconut not sweetened 170170, raw egg white 172183, sugar 169655, soybean oil 171411, white rice flour unenriched 169714, lemon juice 167747, baking powder 172803",
+    "values": "per-ingredient values used in calc15.py"
+   }
+  ],
+  "notes": "Average of 4 recipe calculations (527, 512, 495 and 522 kcal/100 g). The three Iranian home recipes use 75-100 g of oil with the coconut, sugar and egg whites; the Turmeric & Saffron macaroon has no oil but much more coconut, so all four end up close. Atwater 4×4.6+4×53.8+9×33.4+2×5.2 = 545 vs 514 (6 %) OK (USDA's own factors for coconut are lower). Assumed: about 12 % of the raw dough's weight (water from the egg whites) bakes off; the \"fatty\" coconut powder of the Iranian recipes = USDA desiccated unsweetened coconut; a large egg white 33 g; the pinch of baking powder, lemon essence and vanilla are left out (tiny). Saturated fat is high (about 20 g per 100 g) because coconut fat is mostly saturated. Lab Sal Liebe's coconut cookie is a butter-and-flour cookie (another kind) and was not used. Portion 30 g (our estimate): 3 small bakery cookies of ~10 g, or one large home macaroon (~26 g).",
+  "note_short": "Chewy little cookies of desiccated coconut, sugar and egg white; Iranian bakeries usually add oil. A Nowruz classic: about 50 kcal for a small cookie.",
+  "search_words": [
+   "shirini nargili",
+   "shirini nargil",
+   "shirini-e nargili",
+   "shirini nargeli",
+   "nargili",
+   "nargeli",
+   "nargil",
+   "coconut cookies",
+   "coconut cookie",
+   "coconut macaroons",
+   "coconut macaroon",
+   "persian coconut cookies",
+   "nowruz cookies",
+   "kokosmakroner",
+   "kokossmåkager",
+   "kokoskager",
+   "شیرینی نارگیلی",
+   "نارگیلی",
+   "شیرینی نارگیل",
+   "نان نارگیلی"
+  ]
+ }
+]

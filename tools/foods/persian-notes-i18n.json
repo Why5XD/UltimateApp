@@ -1644,5 +1644,65 @@
    "note": "پوره‌ی میوه (آلوی ترش، آلبالو و ...) که به شکل ورقه‌های نازک خشک می‌شود، معمولاً ترش و کمی شور. چربی ندارد، ولی قند میوه در آن غلیظ شده است: یک لواشک ۳۰ گرمی تقریباً به اندازه‌ی ۳ آلو قند دارد.",
    "microNote": "از همان دو دستوری که کالری از آن‌ها حساب شده، با مقادیر USDA برای میوه‌ی تازه حساب شده و تا رطوبتی که در لواشک‌های بازار تهران اندازه‌گیری شده غلیظ شده است؛ خشک کردن در آفتاب یا فر بیشتر ویتامین C را از بین می‌برد (حساب نشده) و برخی ویتامین‌های B و ویتامین A را کم می‌کند، پس آن‌ها ممکن است کمتر باشند؛ میوه پتاسیم، فیبر و ویتامین A می‌دهد (بیشتر در لواشک آلبالو)؛ نمکی که اغلب اضافه می‌شود (در یکی از دستورها یک قاشق چای‌خوری برای ۱٫۵ کیلو آلو) حساب نشده است."
   }
+ },
+ "keshmesh-polo": {
+  "da": {
+   "note": "Mindre sikkert: kun to hjemmeopskrifter angiver mængder, og den ene siger ikke, hvor meget olie der bruges. Dampede ris med safran og rosiner lunet i smør, ofte serveret med små kødboller eller kylling; tallene gælder kun risen, så registrér kødet for sig.",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; rosinerne giver kalium og lidt jern, smørret A-vitamin; risen er regnet som hvide ris uden tilsatte vitaminer, så der er lidt jern og få B-vitaminer."
+  },
+  "fa": {
+   "note": "کمتر مطمئنیم: فقط دو دستور پخت خانگی مقدارها را داده‌اند و یکی از آن‌ها نگفته چقدر روغن لازم است. برنج دم‌کشیده با زعفران و کشمشی که در کره تفت داده شده، که اغلب با کوفته‌ریزه یا مرغ سرو می‌شود؛ اعداد فقط برای برنج است، پس گوشت را جدا ثبت کنید.",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ کشمش پتاسیم و کمی آهن می‌دهد و کره ویتامین A؛ برنج مثل برنج سفیدِ غنی‌نشده حساب شده، پس آهن و ویتامین‌های B آن کم است."
+  }
+ },
+ "zereshk-polo": {
+  "da": {
+   "note": "Safranris lagt sammen med berberisbær, der er stegt i lidt smør eller olie med sukker, ofte med pistacie- og mandelstave på toppen. Tallene gælder kun risen; zereshk polo ba morgh (med kylling) er en ret for sig.",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; USDA har ingen berberisbær, så de er regnet som tørrede korender (en lille del af retten); pistacierne og mandlerne i den ene opskrift giver E-vitamin og magnesium; risen er regnet som hvide ris uden tilsatte vitaminer."
+  },
+  "fa": {
+   "note": "برنج زعفرانی با زرشکی که با کمی کره یا روغن و شکر تفت داده شده، اغلب با خلال پسته و بادام روی آن. اعداد فقط برای برنج است؛ زرشک پلو با مرغ (همراه مرغ) جداگانه در فهرست هست.",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ USDA زرشک ندارد، پس زرشک مثل کشمش ریزِ خشک (کورینت) حساب شده است (بخش کوچکی از غذاست)؛ پسته و بادامِ یکی از دستورها ویتامین E و منیزیم اضافه می‌کند؛ برنج مثل برنج سفیدِ غنی‌نشده حساب شده است."
+  }
+ },
+ "morgh-e-zaferani": {
+  "da": {
+   "note": "Kyllingestykker brunet og simret med gyldne løg, gurkemeje og safran (nogle tilsætter tomatpuré eller citronsaft), til de er møre i lidt sovs. Tallene gælder kødet uden ben med sovsen; registrér risen (ofte zereshk polo) for sig.",
+   "microNote": "Regnet ud fra de samme tre opskrifter som kalorierne med USDA-værdier for hver ingrediens; tilberedning sænker C-vitamin og nogle B-vitaminer, så de kan være lidt lavere, og salt tilsat under madlavningen er ikke talt med; kyllingen giver niacin, B6, B12, selen, zink og fosfor, tomatpuréen kalium; de få værdier, USDA mangler for råt lårkød, er taget fra USDA's rå kyllingekød fra hele lår; ghee'en i den ene opskrift er USDA's smørolie."
+  },
+  "fa": {
+   "note": "تکه‌های مرغ که با پیاز داغ، زردچوبه و زعفران (بعضی‌ها رب گوجه یا آبلیمو هم می‌زنند) سرخ و آرام پخته می‌شوند تا در کمی سس نرم شوند. اعداد برای گوشتِ بدون استخوان همراه سس آن است؛ برنج (اغلب زرشک پلو) را جدا ثبت کنید.",
+   "microNote": "از همان سه دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن ویتامین C و برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند، و نمکی که هنگام پخت اضافه می‌شود حساب نشده است؛ مرغ نیاسین، ویتامین B6، B12، سلنیوم، روی و فسفر می‌دهد و رب گوجه پتاسیم؛ چند مقداری که USDA برای گوشت خام ران مرغ ندارد، از گوشت خام کل ران مرغ USDA گرفته شده است؛ روغن حیوانیِ یکی از دستورها مثل روغن کره‌ی USDA حساب شده است."
+  }
+ },
+ "borani-laboo": {
+  "da": {
+   "note": "Kogte rødbeder hakket eller revet i tyk yoghurt med lidt mynte, citron eller sukker. En let, lyserød forret eller tilbehør; tyk græsk yoghurt gør den lidt federe.",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens (kogte rødbeder, så det, der går ud i kogevandet, allerede er trukket fra); salt er ikke talt med; yoghurten giver calcium, fosfor, B2 og B12, rødbederne folat og kalium."
+  },
+  "fa": {
+   "note": "لبوی پخته که خرد یا رنده شده و با ماست غلیظ و کمی نعناع، آبلیمو یا شکر مخلوط می‌شود. پیش‌غذا یا مخلفاتی سبک و صورتی؛ ماست یونانیِ غلیظ آن را کمی چرب‌تر می‌کند.",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است (لبوی آب‌پز، پس آنچه وارد آبِ پخت می‌شود از قبل کم شده است)؛ نمک حساب نشده است؛ ماست کلسیم، فسفر، ویتامین B2 و B12 می‌دهد و لبو فولات و پتاسیم."
+  }
+ },
+ "halva-ardeh": {
+  "da": {
+   "note": "Sesamhalva fra iranske butikker: tahin (ardeh) kogt med sukker til en smuldrende blok, spist med brød til morgenmad eller som mellemmåltid. Kalorierig: et stykke på 30 g har ca. 160 kcal.",
+   "microNote": "Regnet ud fra ingredienslisten fra et tredje iransk mærke (tahin 55 %, sukker og glukose 45 %) med USDA-værdier for tahin af ristet sesam og for sukker: tahinen giver calcium, jern, magnesium, zink, fosfor, B1-vitamin og folat; natriummet passer med etiketternes salt (0,15-0,17 g); sukker og mættet fedt er etiketternes gennemsnit."
+  },
+  "fa": {
+   "note": "حلوای کنجدیِ مغازه‌های ایرانی: ارده که با شکر پخته و به قالبی ترد و پوک تبدیل می‌شود و سر صبحانه با نان یا به‌عنوان میان‌وعده خورده می‌شود. پرکالری است: یک تکه‌ی ۳۰ گرمی حدود ۱۶۰ کیلوکالری دارد.",
+   "microNote": "از فهرست مواد یک مارک ایرانیِ سوم (ارده ۵۵٪، شکر و گلوکز ۴۵٪) با مقادیر USDA برای ارده‌ی کنجد بوداده و شکر حساب شده است: ارده کلسیم، آهن، منیزیم، روی، فسفر، ویتامین B1 و فولات می‌دهد؛ سدیم آن با نمکِ برچسب‌ها (۰٫۱۵ تا ۰٫۱۷ گرم) جور است؛ قند و چربی اشباع میانگینِ برچسب‌هاست."
+  }
+ },
+ "shirini-nargili": {
+  "da": {
+   "note": "Seje små kager af kokosmel, sukker og æggehvide; iranske bagerier tilsætter som regel olie. En klassiker til nytår (nowruz): ca. 50 kcal for en lille kage.",
+   "microNote": "Regnet ud fra de samme fire opskrifter som kalorierne med USDA-værdier for hver ingrediens; bagning sænker nogle B-vitaminer, så de kan være lidt lavere; kokossen giver det meste af fibrene, jernet, magnesiummet og kaliummet, og dens fedt er mest mættet (ca. 20 g pr. 100 g); æggehviderne giver B2 og selen; olien i de iranske opskrifter er regnet som sojaolie (E- og K-vitamin)."
+  },
+  "fa": {
+   "note": "شیرینی‌های کوچک و نرم از پودر نارگیل، شکر و سفیده‌ی تخم‌مرغ؛ قنادی‌های ایرانی معمولاً روغن هم اضافه می‌کنند. از شیرینی‌های همیشگیِ نوروز: هر شیرینی کوچک حدود ۵۰ کیلوکالری.",
+   "microNote": "از همان چهار دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ پختن برخی ویتامین‌های B را کم می‌کند، پس آن‌ها ممکن است کمی کمتر باشند؛ نارگیل بیشترِ فیبر، آهن، منیزیم و پتاسیم را می‌دهد و چربی‌اش بیشتر اشباع است (حدود ۲۰ گرم در ۱۰۰ گرم)؛ سفیده‌ی تخم‌مرغ ویتامین B2 و سلنیوم می‌دهد؛ روغنِ دستورهای ایرانی مثل روغن سویا حساب شده است (ویتامین E و K)."
+  }
  }
 }

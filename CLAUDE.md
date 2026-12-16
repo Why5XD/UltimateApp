@@ -106,6 +106,12 @@ phone's data is tied to the web address and database name, so never rename those
   shows "My recipes" first (every typed word in food name + recipe name), food rows say "N own recipes", My foods tab lists
   My recipes. `pickIngredient` moved here from view-tools.js (Tools → Recipe builder still makes a separate OWN FOOD). Not built
   (offered later): AI reading a recipe from a photo / text. Test t70recipes (en/da/fa, 320 px).
+  Persian batch 15 (same release, `persian-research-15.json`, `persian-micros-K.json`, 171 dishes): keshmesh polo (less sure: one
+  recipe without an oil amount, 3 tbsp from Hekmat 1961), zereshk polo (rice only; dried zante currants stand in for barberries),
+  morgh-e zaferani (meat off the bone + sauce; under "Kebabs, meat & fish"), borani laboo, halva ardeh (2 Iranian OFF labels + a
+  recipe from a third brand's ingredient list; the flour halva lost its "halva arde" search word), shirini nargili. Rejected again:
+  kaleh pacheh (every recipe counts heads and trotters; no grams of what is eaten). Every dish from the old
+  "still to do" lists is now in except kaleh pacheh: next batches pick NEW popular dishes.
 - **0.26.1 (owner, 16 Dec 2026):** NEXT badge removed from the Train routine tiles (see Layout). New activities (js/activity.js
   SPORTS, optional `extra` {note, min}: a line under the levels + the minutes filled in when picked until the user types):
   **Gym workout** first in the list (id `gym`, reuses the dumbbell icon; for sessions not logged set by set): Light 3.0 (old
