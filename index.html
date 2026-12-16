@@ -10,6 +10,9 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
+<script>/* 0.25.1: paint the remembered style + light/dark from the first frame (js/app.js applyTheme saves it) */
+try { var lk = JSON.parse(localStorage.getItem('lifestyle.look') || 'null'); if (lk && /^[a-z]+$/.test(lk.s)) { var d = document.documentElement; d.dataset.style = lk.s;
+  d.dataset.theme = lk.t === 'dark' || (lk.t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'; } } catch (e) {}</script>
 <link rel="stylesheet" href="css/app.css">
 <link rel="stylesheet" href="css/christmas.css">
 <link rel="stylesheet" href="css/halloween.css">

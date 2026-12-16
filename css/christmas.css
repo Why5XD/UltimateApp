@@ -90,7 +90,7 @@ html[data-style="christmas"][data-theme="dark"] {
   -webkit-mask: linear-gradient(180deg, transparent 0 150px, #000 200px); mask: linear-gradient(180deg, transparent 0 150px, #000 200px);
   opacity: .55; animation: xmas-twinkle 11s ease-in-out infinite alternate;
 }
-[data-style="christmas"][data-theme="dark"] body:has(#sheets > .sheet-wrap.open, #sheets > .popup-wrap)::before { animation-play-state: paused; }
+[data-style="christmas"][data-theme="dark"] body:has(#sheets > .sheet-wrap.open, #sheets > .popup-wrap, #sheets > .celebrate)::before { animation-play-state: paused; }
 @keyframes xmas-twinkle { from { opacity: .25; } to { opacity: .8; } }
 @media (prefers-reduced-motion: reduce) { [data-style="christmas"] body::before { animation: none !important; opacity: .55; } }
 
@@ -150,7 +150,7 @@ html[data-style="christmas"][data-theme="dark"] {
 [data-style="christmas"] #fx i:nth-child(3)::before { top: -800px; background: var(--x-snow-near) 0 0 / 410px 800px repeat; animation: xmas-fall-near 18.5s linear -11s infinite; }
 @keyframes xmas-sway-near { from { transform: translate3d(-18px, 0, 0); } to { transform: translate3d(18px, 0, 0); } }
 @keyframes xmas-fall-near { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, 800px, 0); } }
-[data-style="christmas"] body:has(#sheets > .sheet-wrap.open, #sheets > .popup-wrap) #fx i, [data-style="christmas"] body:has(#sheets > .sheet-wrap.open, #sheets > .popup-wrap) #fx i::before { animation-play-state: paused; }
+[data-style="christmas"] body:has(#sheets > .sheet-wrap.open, #sheets > .popup-wrap, #sheets > .celebrate) #fx i, [data-style="christmas"] body:has(#sheets > .sheet-wrap.open, #sheets > .popup-wrap, #sheets > .celebrate) #fx i::before { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { [data-style="christmas"] #fx i, [data-style="christmas"] #fx i::before { animation: none !important; } }
 /* the "Loading…" screen (shown until the first screen is drawn, ~1 s on a slow phone) lets the snow through, so it is
    already falling while the app starts. Whatever the app draws under it stays hidden until the loading screen is removed
@@ -225,7 +225,7 @@ html[data-style="christmas"][data-theme="dark"] {
   radial-gradient(closest-side, var(--bg) 62%, transparent) 50% 50% / 172px 116px no-repeat; } /* + a soft page-colour cushion behind "+ New routine": flakes fade out before they reach the label (instead of being cut by the halo) */
 [dir="rtl"] [data-style="christmas"] .add-tile, [dir="rtl"][data-style="christmas"] .add-tile { background-position: left 12px bottom 12px, 50% 50%; }
 /* text that sits straight on the page gets a halo in the page colour, so a star or snow crystal never touches a letter */
-[data-style="christmas"] :is(.view > h3, .view > p, .view > .link, .view > .muted, .view > .small, .add-tile) { text-shadow: var(--x-halo); } /* --x-halo: see the falling snow block */
+[data-style="christmas"] :is(.view > h3, .view > p, .view > .link, .view > .muted, .view > .small, .add-tile, .daynav) { text-shadow: var(--x-halo); } /* --x-halo: see the falling snow block */
 [data-style="christmas"] .add-tile { text-shadow: 0 0 0 var(--bg), 1px 0 0 var(--bg), -1px 0 0 var(--bg), 0 1px 0 var(--bg), 0 -1px 0 var(--bg), 1px 1px 0 var(--bg), -1px -1px 0 var(--bg), 1px -1px 0 var(--bg), -1px 1px 0 var(--bg); } /* the cushion fades the snow; this edge only keeps a stray dot off the letters */
 
 /* ---------- pixel ornaments beside the 4 tab titles (tree = Progress, candy cane = Food, gift = Train, snowman = Tools) ----------
@@ -250,8 +250,8 @@ html[data-style="christmas"][data-theme="dark"] {
 [data-style="christmas"] .coach-due .lbl small, [data-style="christmas"] .week-report .lbl small {
   background: var(--x-red); color: #fff; font-weight: 750; padding: 3px 10px; border-radius: 999px; white-space: nowrap;
 }
-[data-style="christmas"] .earned { color: #a3122c !important; position: relative; isolation: isolate; }
-[data-style="christmas"] .earned::before { content: ""; position: absolute; inset: 8px -9px; border-radius: 999px; background: #fde3e8; box-shadow: inset 0 0 0 1px #f4b9c4; z-index: -1; pointer-events: none; }
+[data-style="christmas"] .earned { color: #a3122c !important; position: relative; isolation: isolate; padding-inline: 9px; } /* pill stays inside the button: it touched Eaten / Goal */
+[data-style="christmas"] .earned::before { content: ""; position: absolute; inset: 8px 0; border-radius: 999px; background: #fde3e8; box-shadow: inset 0 0 0 1px #f4b9c4; z-index: -1; pointer-events: none; }
 [data-style="christmas"][data-theme="dark"] .earned { color: #ffb3bf !important; }
 [data-style="christmas"][data-theme="dark"] .earned::before { background: #d42a4529; box-shadow: inset 0 0 0 1px #d42a45; }
 [data-style="christmas"] .delta { border-radius: 8px; font-weight: 800; }
@@ -300,6 +300,11 @@ html[data-style="christmas"][data-theme="dark"] {
 [data-style="christmas"] #nav { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 8' width='64' height='8' shape-rendering='crispEdges'%3E%3Cpath fill='%239aa8c2' d='M0 0h64v1h-64z'/%3E%3Cpath fill='%239aa8c2' d='M7 1h1v1h-1z'/%3E%3Cpath fill='%23ff4d5e' d='M6 2h3v4h-3z M7 6h1v1h-1z'/%3E%3Cpath fill='%23ffffff' fill-opacity='.55' d='M6 2h1v1h-1z'/%3E%3Cpath fill='%239aa8c2' d='M23 1h1v1h-1z'/%3E%3Cpath fill='%23ffd23f' d='M22 2h3v4h-3z M23 6h1v1h-1z'/%3E%3Cpath fill='%23ffffff' fill-opacity='.55' d='M22 2h1v1h-1z'/%3E%3Cpath fill='%239aa8c2' d='M39 1h1v1h-1z'/%3E%3Cpath fill='%233fd27f' d='M38 2h3v4h-3z M39 6h1v1h-1z'/%3E%3Cpath fill='%23ffffff' fill-opacity='.55' d='M38 2h1v1h-1z'/%3E%3Cpath fill='%239aa8c2' d='M55 1h1v1h-1z'/%3E%3Cpath fill='%236fb4ff' d='M54 2h3v4h-3z M55 6h1v1h-1z'/%3E%3Cpath fill='%23ffffff' fill-opacity='.55' d='M54 2h1v1h-1z'/%3E%3C/svg%3E") 0 0 / 64px 8px repeat-x, var(--nav); border-top: 0; }
 [data-style="christmas"] #nav button { color: var(--dim); }
 [data-style="christmas"] #nav button.on { color: var(--acc); }
+/* active tab: a soft pill behind the icon, not colour alone (review: same lightness as the other tabs) */
+[data-style="christmas"] #nav button { position: relative; isolation: isolate; }
+[data-style="christmas"] #nav button.on { font-weight: 800; }
+[data-style="christmas"] #nav button.on::before { content: ""; position: absolute; z-index: -1; pointer-events: none; left: 50%; top: 7px; width: 56px; height: 29px; margin-left: -28px; border-radius: 15px; background: #5865f224; }
+[data-style="christmas"][data-theme="dark"] #nav button.on::before { background: #8e9bff2e; }
 [data-style="christmas"][data-theme="dark"] #nav { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 8' width='64' height='8' shape-rendering='crispEdges'%3E%3Cpath fill='%233a4670' d='M0 0h64v1h-64z'/%3E%3Cpath fill='%233a4670' d='M7 1h1v1h-1z'/%3E%3Cpath fill='%23ff4d5e' d='M6 2h3v4h-3z M7 6h1v1h-1z'/%3E%3Cpath fill='%23ffffff' fill-opacity='.55' d='M6 2h1v1h-1z'/%3E%3Cpath fill='%233a4670' d='M23 1h1v1h-1z'/%3E%3Cpath fill='%23ffd23f' d='M22 2h3v4h-3z M23 6h1v1h-1z'/%3E%3Cpath fill='%23ffffff' fill-opacity='.55' d='M22 2h1v1h-1z'/%3E%3Cpath fill='%233a4670' d='M39 1h1v1h-1z'/%3E%3Cpath fill='%233fd27f' d='M38 2h3v4h-3z M39 6h1v1h-1z'/%3E%3Cpath fill='%23ffffff' fill-opacity='.55' d='M38 2h1v1h-1z'/%3E%3Cpath fill='%233a4670' d='M55 1h1v1h-1z'/%3E%3Cpath fill='%236fb4ff' d='M54 2h3v4h-3z M55 6h1v1h-1z'/%3E%3Cpath fill='%23ffffff' fill-opacity='.55' d='M54 2h1v1h-1z'/%3E%3C/svg%3E") 0 0 / 64px 8px repeat-x, var(--nav); box-shadow: 0 -10px 24px #0c102066; }
 [data-style="christmas"] .sheet { box-shadow: 0 -1px 0 var(--x-edge), 0 -12px 40px #0c102033;
   background: radial-gradient(150% 200px at var(--x-at, 0% 0%), #ece5ff 0%, #ffffff00 70%) no-repeat, var(--sheet); }

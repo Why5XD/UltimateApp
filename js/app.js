@@ -97,6 +97,8 @@ export function applyTheme() {
   // top status bar colour (Android). The bottom navigation bar of an installed app is set by Android/Chrome.
   for (const meta of document.querySelectorAll('meta[name="theme-color"]')) meta.content = BAR_COLOURS[style][dark ? 'dark' : 'light'];
   setBars(dark, BAR_COLOURS[style][dark ? 'dark' : 'light']); // Android app: status bar + bottom button bar
+  // 0.25.1: remembered for index.html's first paint (no white flash before the dark / seasonal background)
+  try { localStorage.setItem('lifestyle.look', JSON.stringify({ s: style, t: settings.theme || 'light' })); } catch {}
 }
 darkQuery && darkQuery.addEventListener && darkQuery.addEventListener('change', applyTheme);
 
