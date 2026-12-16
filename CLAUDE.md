@@ -87,6 +87,25 @@ phone's data is tied to the web address and database name, so never rename those
   - Add food = **search first + one-tap add** (option A): "Add to [meal ▾]", search + Scan, tabs Recent /
     My foods / Browse; the round + in Recent logs last time's amount in one tap (toast with Undo).
   - Tapping any exercise picture opens its info (muscles, animation, how-to).
+- **My recipes, 0.27.0 (owner, 16 Dec 2026: "type ghormeh sabzi ... above [the grams] my recipe ... add recipe ... name it ... the
+  general ... another add a recipe"; "different types of pizzas that I usually make under the same pizza"):** `js/recipes.js`. Any food
+  (not per-portion chain items, not quick adds) can carry the user's own named recipes. The amount sheet shows "Which recipe?"
+  chips above the grams: **General** (key `General|recipe`: the app's numbers) | each recipe | "+ Add recipe"; a chosen recipe shows
+  "Your recipe: N ingredients · X g when ready" + "Edit recipe ›" and ½ recipe / Whole recipe chips; the sources link / borrowed-
+  nutrient line are hidden (they describe General). Editor (sheet "New recipe" / "Edit recipe"): name (empty = "My recipe N"; a
+  name may not repeat for the same food), ingredients from the app's list with RAW grams (typed per row; "12abc" refused), finished
+  weight (empty = raw sum; 10-50,000 g), preview of the 5 boxes per 100 g; Delete asks. Maths `recipeNutrients(items, cooked, base)`:
+  per 100 g of the finished weight; a nutrient is summed when the ingredients without data weigh ≤ 10 % of the raw weight, else it
+  is borrowed from the food's General numbers scaled by kcal (½-2×) and listed in `est` (standing rule: fibre + vitamins always).
+  Storage: kv `foodRecipes` {foodKey: [{id 'r…', name, items [{key, g, name, n snapshot}], cooked, n, est, created, updated}]} and kv
+  `recipePick` {foodKey: id | 'g'} (last used version, picked automatically next time); both in backups. Diary rows logged with a
+  recipe carry `recipe` {id, name} + their own `n`: changing/deleting a recipe never changes logged food; `entryName()` shows
+  "Ghormeh sabzi · Mom's" with the CURRENT recipe name (deleted: the stored name); editing an entry may switch its version.
+  Kept by copy / saved meals / Log again (`entryOf` in meals.js) and plans; the shopping list splits a planned recipe row into its
+  raw ingredients (scaled by grams ÷ finished weight). Add food: Recent has a row per food + recipe (its + logs the recipe), search
+  shows "My recipes" first (every typed word in food name + recipe name), food rows say "N own recipes", My foods tab lists
+  My recipes. `pickIngredient` moved here from view-tools.js (Tools → Recipe builder still makes a separate OWN FOOD). Not built
+  (offered later): AI reading a recipe from a photo / text. Test t70recipes (en/da/fa, 320 px).
 - **0.26.1 (owner, 16 Dec 2026):** NEXT badge removed from the Train routine tiles (see Layout). New activities (js/activity.js
   SPORTS, optional `extra` {note, min}: a line under the levels + the minutes filled in when picked until the user types):
   **Gym workout** first in the list (id `gym`, reuses the dumbbell icon; for sessions not logged set by set): Light 3.0 (old
@@ -849,7 +868,7 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.26.1)
+## The app (version 0.27.0)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.
@@ -865,7 +884,7 @@ Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `js/target.js` — target weight planner + goal that lowers as the weight goes down (0.20.0).
 - `js/ai.js`, `js/ai-food.js`, `js/ai-coach.js`, `js/ai-skills.js` — AI helpers (Claude API with the owner's key), see "AI helpers, 0.19.0".
 - `js/fits.js` — "What fits now?" sheet (0.25.0).
-- `js/plan.js` (planned food, 0.26.0), `js/shop.js` (shopping list, 0.26.0).
+- `js/plan.js` (planned food, 0.26.0), `js/shop.js` (shopping list, 0.26.0), `js/recipes.js` (My recipes on any food, 0.27.0).
 - `js/program.js` (offline program reader), `js/program-words.js` (exercise-name matcher), `js/program-import.js` (Import a program + check screen), `js/ai-program.js` (AI reader) — see "Gym programs + exercise versions, 0.24.0".
 
 ### Android app + home-screen widgets (since 0.7.0)

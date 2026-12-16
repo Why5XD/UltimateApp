@@ -68,6 +68,9 @@ export async function deleteRecipe(foodKey, id) {
   if (picks[foodKey] === id) await setPick(foodKey, 'g');
 }
 
+// typed grams: "1,200" = 1200 g; "12abc" / "1e3" are refused (parseFloat took them as 12 / 1)
+const gramsOf = s => (/^\s*\d+([.,' ]\d+)*\s*$/.test(normDigits(s)) ? numK(s) : NaN);
+
 /* ---------- the recipe editor (a sheet on top of the amount sheet) ---------- */
 // done(recipe | null): the saved recipe, or null after a delete
 export function recipeEditor(f, r, done) {
@@ -79,12 +82,12 @@ export function recipeEditor(f, r, done) {
     const name = h('input', { type: 'text', maxLength: 40, value: r ? r.name : '', placeholder: t('e.g. Mom\'s, Light, With chicken'), 'aria-label': t('Name of this recipe') });
     const cooked = numInput(r && r.cooked && r.cooked !== r.items.reduce((a, x) => a + x.g, 0) ? String(r.cooked) : '', { inputMode: 'numeric', placeholder: t('optional'), 'aria-label': t('Weight of the finished food (g)') });
     const list = h('div', { class: 'rc-items' }), out = h('div', { class: 'tool-out' });
-    const ck = () => { const s = String(cooked.value).trim(); if (!s) return 0; const v = numK(s); return v >= 10 && v <= 50000 ? v : -1; };
+    const ck = () => { const s = String(cooked.value).trim(); if (!s) return 0; const v = gramsOf(s); return v >= 10 && v <= 50000 ? v : -1; };
     const draw = () => {
       list.replaceChildren(...items.map((x, i) => {
         const fd = data.foodByKey.get(x.key);
-        const gIn = numInput(String(x.g), { inputMode: 'numeric', class: 'rc-g', 'aria-label': t('Grams of {name}', { name: fd ? foodName(fd) : x.name }) });
-        gIn.addEventListener('input', () => { const v = numK(gIn.value); if (v >= 1 && v <= 20000) { x.g = v; gIn.classList.remove('bad'); } else gIn.classList.add('bad'); calc(); });
+        const gIn = numInput(x.bad ? '' : String(x.g), { inputMode: 'numeric', class: 'rc-g', 'aria-label': t('Grams of {name}', { name: fd ? foodName(fd) : x.name }) });
+        gIn.addEventListener('input', () => { const v = gramsOf(gIn.value); x.bad = !(v >= 1 && v <= 20000); if (!x.bad) x.g = v; gIn.classList.toggle('bad', x.bad); calc(); }); // a typo is refused at Save (not silently the old number)
         return h('div', { class: 'row rc-row' },
           h('div', { class: 'grow' }, h('div', { class: 'nm' }, fd ? foodName(fd) : x.name), h('div', { class: 'muted small' }, t('{kcal} kcal per 100 g', { kcal: fmt((nOf(x) || {}).kcal || 0) }))),
           h('label', { class: 'rc-gbox' }, gIn, h('span', {}, t('g'))),
@@ -107,7 +110,7 @@ export function recipeEditor(f, r, done) {
     const saveBtn = h('button', { class: 'btn primary block', onclick: async () => {
       if (busy) return;
       if (!items.length) return toast(t('Add at least one ingredient.'), 'warn');
-      if (items.some(x => !(x.g >= 1 && x.g <= 20000))) return toast(t('Enter an amount between 1 and 20000 g.'), 'warn');
+      if (items.some(x => x.bad || !(x.g >= 1 && x.g <= 20000))) return toast(t('Enter an amount between 1 and 20000 g.'), 'warn');
       const c = ck(); if (c < 0) return toast(t('The finished weight must be a number from 10 to 50,000 g. Until then the raw weight is used.'), 'warn');
       const nm = name.value.trim() || t('My recipe {n}', { n: recipesOf(f.key).length + 1 });
       if (recipesOf(f.key).some(x => x.name.toLowerCase() === nm.toLowerCase() && (!r || x.id !== r.id))) return toast(t('You already have a recipe called "{name}" for this food.', { name: nm }), 'warn');
@@ -147,7 +150,7 @@ export function pickIngredient(done) {
       const g = numInput(f.portion && f.portion.g ? String(f.portion.g) : '100', { inputMode: 'numeric', 'aria-label': t('Grams') });
       let added = false; // a double tap must not add the ingredient twice
       list.replaceChildren(h('div', { class: 'nm' }, foodName(f)), field(t('Raw weight (g)'), g),
-        h('button', { class: 'btn primary block', onclick: () => { if (added) return; const v = String(g.value).trim() ? numK(g.value) : NaN; if (!(v >= 1 && v <= 20000)) return toast(t('Enter an amount between 1 and 20000 g.'), 'warn'); added = true; close(); done(f, v); } }, t('Add')));
+        h('button', { class: 'btn primary block', onclick: () => { if (added) return; const v = gramsOf(g.value); if (!(v >= 1 && v <= 20000)) return toast(t('Enter an amount between 1 and 20000 g.'), 'warn'); added = true; close(); done(f, v); } }, t('Add')));
       setTimeout(() => { g.focus(); g.select(); }, 100);
     };
     q.addEventListener('input', show);

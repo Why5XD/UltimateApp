@@ -467,6 +467,7 @@ export function amountSheet({ food, entry, meal, date, grams, after, redraw, rec
     const estEl = f.est && f.est.length && data.foodByKey.get(f.likeKey) ? h('div', { class: 'muted small' }, (f.est.includes('fibre') ? t('Fibre, vitamins & minerals estimated from a similar food: {food}.', { food: foodName(data.foodByKey.get(f.likeKey)) }) : t('Vitamins & minerals estimated from a similar food: {food}.', { food: foodName(data.foodByKey.get(f.likeKey)) }))) : null;
     const srcBtn = (f.persian || f.chain || f.cuisine) && f.sources.length ? h('button', { class: 'link', onclick: () => sourcesSheet(f) }, t('Where these numbers come from ›')) : null;
     const verBox = h('div', { class: 'versions-box' }), recChips = h('span', { class: 'rc-chips' });
+    let lock = 0; // a double tap on a version must not also hit "+ Add recipe" when the row is redrawn
     const head = () => {
       const r = ver === 'g' ? null : recipeOf(f.key, ver);
       nameEl.textContent = entry && ver === entryVer ? entryName(entry) : ver === 'g' ? foodName(f) : `${foodName(f)} · ${iso(verName(ver))}`;
@@ -477,7 +478,6 @@ export function amountSheet({ food, entry, meal, date, grams, after, redraw, rec
       if (!versions) return;
       const vs = [['g', t('General|recipe')], ...recipesOf(f.key).map(x => [x.id, x.name])];
       if (entryVer && entryVer !== 'g' && !vs.some(([id]) => id === entryVer)) vs.push([entryVer, verName(entryVer)]); // a recipe deleted since: the entry still shows it
-      let lock = 0; // a double tap on a version must not also hit "+ Add recipe" when the row moves
       const pick = id => { if (Date.now() < lock) return; lock = Date.now() + 350; ver = id; per = nOfVer(id); head(); upd(); };
       verBox.replaceChildren(...[
         h('h3', { class: 'ver-h' }, t('Which recipe?')),
