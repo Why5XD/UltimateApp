@@ -392,7 +392,7 @@ body.has-running #view { padding-bottom: calc(150px + env(safe-area-inset-bottom
 .btn.good { background: var(--good); color: #06140d; border: 0; }
 .btn.xl { min-height: 62px; font-size: 19px; }
 .btn.burn { background: linear-gradient(135deg, #ff8a3d, #ff4d6d); color: #fff; border: 0; min-height: 60px; font-size: 18px; margin-top: 16px; }
-.btn.burn-soft { background: #ff8a3d22; color: #e8642a; border: 0; gap: 6px; }
+.btn.burn-soft { background: #ff8a3d22; color: #a63d14; /* was #e8642a: 2.7:1 (0.25.1) */ border: 0; gap: 6px; }
 [data-theme="dark"] .btn.burn-soft { color: #ffa36b; }
 .px.sm { width: 22px; height: 22px; } .px.huge { width: 76px; height: 76px; image-rendering: pixelated; }
 .thumb-btn { flex: none; padding: 0; border-radius: 12px; line-height: 0; }
@@ -445,7 +445,7 @@ body.has-running #view { padding-bottom: calc(150px + env(safe-area-inset-bottom
 .summary-card .summary { margin-bottom: 4px; }
 .kcal-line { display: flex; justify-content: space-between; gap: 8px; margin: 12px 0 2px; font-size: 14.5px; color: var(--dim); flex-wrap: wrap; }
 .kcal-line b { color: var(--ink); }
-.earned { color: #e8642a; font-weight: 650; min-height: 44px; display: inline-flex; align-items: center; gap: 4px; } .earned b { color: inherit; }
+.earned { color: #a63d14; font-weight: 650; min-height: 44px; display: inline-flex; align-items: center; gap: 4px; } .earned b { color: inherit; }
 [data-theme="dark"] .earned { color: #ffa36b; }
 /* Activities */
 /* 3 columns on phones so names stay whole ("Basketb|all", Danish "Bordtenn|is" at 320-360 px; 0.20.2), 4 when wide */
@@ -657,3 +657,4 @@ table.pct td { padding: 7px 4px; border-top: 1px solid var(--line); }
 
 /* Placeholder text readable in every style (the browser grey was under 4.5:1) */
 ::placeholder { color: var(--dim); opacity: 1; }
+[data-style="logbook"] .btn { min-width: 44px; } /* Courier Prime's wide letters squeezed Danish 'Scan' to 41 px */

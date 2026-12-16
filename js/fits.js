@@ -97,7 +97,7 @@ export function fitsSheet(date = today(), meal0 = null) {
         list = pick(all, left, pLeft, fbLeft, mode);
         if (!list.length) note = h('p', { class: 'muted' }, mode ? t('Nothing of this kind fits right now. Try another choice above.') : t('Nothing from your foods fits in {n} kcal. Try Add food and choose a small amount.', { n: fmt(left) }));
       }
-      body.replaceChildren(head, left >= 80 ? chips : null, note, h('div', { class: 'results' }, list.map(c => row(c))));
+      body.replaceChildren(...[head, left >= 80 ? chips : null, note, h('div', { class: 'results' }, list.map(c => row(c)))].filter(Boolean)); // a null child became the text "null" (0.26.0 bug check)
     };
     const row = c => {
       const plus = h('button', { class: 'addq', 'aria-label': t('Add {name}', { name: c.name }), onclick: async e => {
