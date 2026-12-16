@@ -152,7 +152,7 @@ export async function trainView(root) {
   const routines = await db.all('routines');
   const done = all.filter(w => w.finished).sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id);
   const acts = (await db.all('activities')).sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id);
-  const next = nextRoutine(routines, done);
+  // owner 0.26.1: no "Next" badge / highlight / reordering on the Train tab (nextRoutine stays for the widget's Start button)
   const lastOf = r => { const w = done.find(x => ofRoutine(x, r)); return w ? t('Last: {date}', { date: niceDate(w.date) }) : t('Not done yet'); };
   const nW = done.filter(w => w.date >= addDays(td, -6)).length, nA = acts.filter(a => a.date >= addDays(td, -6)).length;
   const wTxt = tn(nW, '{n} workout', '{n} workouts'), aTxt = tn(nA, '{n} activity', '{n} activities');
@@ -160,16 +160,14 @@ export async function trainView(root) {
 
   const tile = r => {
     const exs = r.exIds.map(id => data.exById.get(id)).filter(Boolean);
-    return h('section', { class: 'tile' + (r === next ? ' next' : '') },
+    return h('section', { class: 'tile' },
       h('button', { class: 'tile-body', 'aria-label': t('Edit {name}', { name: r.name }), onclick: () => routineSheet(r) },
-        r === next ? h('span', { class: 'badge' }, t('Next')) : null,
         h('div', { class: 'tile-name' }, r.name),
         h('div', { class: 'tile-ex' }, exs.slice(0, 3).map(e => e.name).join(' · ') + (exs.length > 3 ? ` · +${fmt(exs.length - 3)}` : '')),
         h('div', { class: 'tile-when' }, lastOf(r))),
       h('div', { class: 'tile-thumbs' }, exs.slice(0, 3).map(e => h('button', { class: 'thumb-btn', 'aria-label': t('How to do {name}', { name: e.name }), onclick: () => exerciseSheet(e) }, thumb(e)))),
-      h('button', { class: 'btn ' + (r === next ? 'primary' : 'ghost') + ' block start', onclick: () => startWorkout(r.name, r.exIds, r.id, r.exIds.map((_, i) => planAt(r, i))) }, t('▶ Start')));
+      h('button', { class: 'btn primary block start', onclick: () => startWorkout(r.name, r.exIds, r.id, r.exIds.map((_, i) => planAt(r, i))) }, t('▶ Start')));
   };
-  const ordered = next ? [next, ...routines.filter(r => r !== next)] : routines;
   const recent = [...done.map(w => ({ kind: 'w', date: w.date, id: w.id, w })), ...acts.map(a => ({ kind: 'a', date: a.date, id: a.id, a }))]
     .sort((a, b) => b.date.localeCompare(a.date) || (b.kind === 'a' ? b.a.created || 0 : b.w.end || 0) - (a.kind === 'a' ? a.a.created || 0 : a.w.end || 0));
   const recentRow = (x, closeList) => x.kind === 'w' ? historyRow(x.w, closeList) : h('button', { class: 'row tap', onclick: () => activityDetail(x.a, () => { closeList && closeList(); refresh(); }) },
@@ -184,7 +182,7 @@ export async function trainView(root) {
       h('button', { class: 'btn ghost grow', onclick: () => startWorkout('Workout') }, t('+ Empty workout')),
       h('button', { class: 'btn burn-soft grow', onclick: () => activitySheet(() => refresh()) }, sportIcon('basketball', 'px sm'), t('+ Activity'))),
     routines.length ? null : h('section', { class: 'card' }, h('p', { class: 'muted' }, t('A routine is a saved list of exercises, like "Legs" or "Push day". Make one and every workout starts with one tap, with your numbers from last time already filled in.'), ' ', t('Have a program already? Tap "Import a program" below and paste it.'))),
-    h('div', { class: 'tiles' }, ordered.map(tile),
+    h('div', { class: 'tiles' }, routines.map(tile),
       h('button', { class: 'tile add-tile', onclick: () => routineSheet() }, h('span', { class: 'plus' }, '+'), t('New routine'))),
     h('button', { class: 'btn ghost block', onclick: () => import('./program-import.js').then(m => m.importSheet()) }, t('⤓ Import a program')),
     recent.length ? card(t('Recent'), null, recent.slice(0, 4).map(x => recentRow(x)),

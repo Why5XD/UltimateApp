@@ -96,7 +96,7 @@ html[data-style="halloween"] { background-color: var(--bg); background-image: va
 [data-style="halloween"] .add-tile { background: var(--hw-web) right 0 top 0 / 64px 64px no-repeat; border-color: var(--line); }
 [dir="rtl"][data-style="halloween"] .add-tile { background: var(--hw-web-r) left 0 top 0 / 64px 64px no-repeat; }
 
-[data-style="halloween"] .coach-due, [data-style="halloween"] .summary-card, [data-style="halloween"] .card.now, [data-style="halloween"] .tile.next {
+[data-style="halloween"] .coach-due, [data-style="halloween"] .summary-card, [data-style="halloween"] .card.now {
   background: var(--hero); box-shadow: var(--hero-edge); outline: none; }
 /* the weekly report = the reference's "event" card: a pumpkin -> plum top fading into the card, thin warm edge */
 [data-style="halloween"] .week-report { background: var(--event); box-shadow: var(--event-edge); outline: none; }
@@ -158,7 +158,6 @@ html[data-style="halloween"] { background-color: var(--bg); background-image: va
 /* light: --good is a deep green for readable text, so things filled with it get white text */
 [data-style="halloween"]:not([data-theme="dark"]) .btn.good, [data-style="halloween"]:not([data-theme="dark"]) .addq.added,
 [data-style="halloween"]:not([data-theme="dark"]) .ok-badge, [data-style="halloween"]:not([data-theme="dark"]) .set.done .check { color: #ffffff; }
-[data-style="halloween"] .tile.next .tile-ex, [data-style="halloween"] .tile.next .tile-when { color: var(--dim); }
 /* light: the base orange "burned kcal" texts were too pale on parchment (2.6:1) */
 [data-style="halloween"]:not([data-theme="dark"]) .burnt, [data-style="halloween"]:not([data-theme="dark"]) .earned, [data-style="halloween"]:not([data-theme="dark"]) .btn.burn-soft { color: #8f3a08; } /* 5.3:1 even on the orange haze behind Train's top row */
 [data-style="halloween"][data-theme="dark"] #nav button.on svg { filter: drop-shadow(0 0 6px #ff8c1a99); }

@@ -7,8 +7,15 @@ import { h, add, db, fmt, signed, num, today, addDays, niceDate, dayInText } fro
 import { sheet, numInput, toast, confirmBox, backable } from './ui.js';
 import { t } from './i18n.js';
 
-// [id, name, [[level, MET, hint], ...]]  (Padel has no Compendium entry; it uses the doubles racket-sport values.)
+// [id, name, [[level, MET, hint], ...], extra]  (Padel has no Compendium entry; it uses the doubles racket-sport values.)
+// extra (0.26.1): { note: a line shown under the levels, min: the minutes filled in when it is picked }
 export const SPORTS = [
+  // owner 0.26.1: a whole gym session in one entry (for days the workout was not logged set by set). 2024 Compendium:
+  // light = old code 02130 "weightlifting, light or moderate effort" 3.0 (1993/2000; 2024 has no light code, 02056 is 3.0 too),
+  // moderate = 02054 "resistance training, multiple exercises, 8-15 reps" 3.5 (the same MET as logged workouts),
+  // heavy = 02052 "squats, deadlift, slow or explosive effort" 5.0 (not 02050's 6.0: heavy sessions rest 2-5 min a set).
+  ['gym', 'Gym workout', [['Light', 3.0, 'easy pace, long breaks'], ['Moderate', 3.5, 'several exercises, 8–15 reps'], ['Heavy lifting', 5.0, 'big lifts, low reps']],
+    { min: 60, note: 'Count the whole session, breaks included. Logged the workout set by set? Then it is already counted.' }],
   ['running', 'Running', [['Easy jog', 7.0, '≈ 8 km/h'], ['Steady', 9.8, '≈ 10 km/h'], ['Fast', 11.8, '≈ 13 km/h']]],
   ['basketball', 'Basketball', [['Shooting around', 4.5], ['Game', 8.0], ['Hard game', 10.0]]],
   ['volleyball', 'Volleyball', [['Casual', 3.0], ['Competitive', 6.0], ['Beach', 8.0]]],
@@ -32,8 +39,13 @@ export const SPORTS = [
   ['yoga', 'Yoga', [['Calm', 2.5], ['Power', 4.0]]],
   ['skating', 'Skating', [['Easy', 5.5], ['Fast', 7.0]]],
   ['golf', 'Golf', [['Walking the course', 4.8]]],
+  // owner 0.26.1. The 2024 Compendium has no sauna; closest = 13010 "bathing, sitting" 1.5. Measured: a 40 °C bath for 1 h
+  // raised energy use by 61 kcal/h ≈ 0.7 kcal/kg/h (Faulkner et al. 2017, calorimetry), so 1.5 (= 0.5 counted) is on the low
+  // side. Heart-rate-watch sauna studies (Podstawski 2019-2024: 4-6 MET) are rejected: heat raises the pulse, not oxygen use.
+  ['sauna', 'Sauna', [['Sitting in the heat', 1.5]],
+    { min: 15, note: 'Count only the minutes inside the heat. The weight you lose in a sauna is sweat (water), not fat: it comes back when you drink.' }],
   ['other', 'Other', [['Light', 3.5], ['Moderate', 5.0], ['Hard', 8.0]]],
-].map(([id, name, levels]) => ({ id, name, levels: levels.map(([label, met, hint]) => ({ label, met, hint: hint || '' })) }));
+].map(([id, name, levels, extra]) => ({ id, name, ...(extra || {}), levels: levels.map(([label, met, hint]) => ({ label, met, hint: hint || '' })) }));
 export const sportById = id => SPORTS.find(s => s.id === id) || SPORTS[SPORTS.length - 1];
 
 /* ---------- pixel icons (data/sport-icons.json, drawn by tools/sport-icons/build.py) ---------- */
@@ -92,7 +104,7 @@ export async function activitySheet(done) {
   sheet(t('Add activity'), (b, close) => {
     const grid = h('div', { class: 'sportgrid' });
     const rest = h('div', { class: 'act-rest' });
-    const drawGrid = () => grid.replaceChildren(...SPORTS.map(s => h('button', { class: 'sport' + (sport === s ? ' on' : ''), 'aria-pressed': sport === s ? 'true' : 'false', onclick: () => { sport = s; level = Math.min(1, s.levels.length - 1); drawGrid(); drawRest(); rest.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } },
+    const drawGrid = () => grid.replaceChildren(...SPORTS.map(s => h('button', { class: 'sport' + (sport === s ? ' on' : ''), 'aria-pressed': sport === s ? 'true' : 'false', onclick: () => { sport = s; level = Math.min(1, s.levels.length - 1); if (!typed) mins.value = String(s.min || 45); drawGrid(); drawRest(); rest.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } },
       sportIcon(s.id, 'px big'), h('span', {}, t(s.name)))));
     const mins = numInput('45', { 'aria-label': t('Minutes'), inputMode: 'numeric', class: 'big-in' });
     const go = h('button', { class: 'btn burn block' });
@@ -105,20 +117,22 @@ export async function activitySheet(done) {
       est.textContent = t('You can eat {kcal} kcal more that day (half of what you burn, because estimates often run high).', { kcal: bonusOf(kcal) }) + ' ' +
         (known ? t('Based on your weight, {kg} kg.', { kg: fmt(kg, 1) }) : t('Add a weigh-in on Progress for a better estimate.'));
     };
-    mins.addEventListener('input', () => { update(); drawChips(); }); // the chip for the typed minutes lights up
-    const step = d => { mins.value = Math.max(5, Math.min(600, Math.round(num(mins.value) / 5) * 5 + d)); update(); drawChips(); };
+    let typed = false; // 0.26.1: picking a sport fills in its usual minutes (sauna 15) until the user changes them
+    mins.addEventListener('input', () => { typed = true; update(); drawChips(); }); // the chip for the typed minutes lights up
+    const step = d => { typed = true; mins.value = Math.max(5, Math.min(600, Math.round(num(mins.value) / 5) * 5 + d)); update(); drawChips(); };
     const chips = h('div', { class: 'chips center-row' });
-    const drawChips = () => chips.replaceChildren(...[15, 30, 45, 60, 90].map(v => h('button', { class: 'chip' + (num(mins.value) === v ? ' on' : ''), onclick: () => { mins.value = v; update(); drawChips(); } }, fmt(v))));
+    const drawChips = () => chips.replaceChildren(...[15, 30, 45, 60, 90].map(v => h('button', { class: 'chip' + (num(mins.value) === v ? ' on' : ''), onclick: () => { typed = true; mins.value = v; update(); drawChips(); } }, fmt(v))));
     const dayChips = h('div', { class: 'seg', role: 'group', 'aria-label': t('Day') });
     const drawDays = () => dayChips.replaceChildren(...[[today(), t('Today')], [addDays(today(), -1), t('Yesterday')]].map(([d, l]) => h('button', { class: d === date ? 'on' : '', 'aria-pressed': d === date ? 'true' : 'false', onclick: () => { date = d; drawDays(); } }, l)));
     const drawRest = () => {
       if (!sport) return rest.replaceChildren(h('p', { class: 'muted center' }, t('Pick what you did.')));
       const levels = h('div', { class: 'seg wrap', role: 'group', 'aria-label': t('How hard') }, sport.levels.map((l, i) => h('button', { class: i === level ? 'on' : '', 'aria-pressed': i === level ? 'true' : 'false', onclick: () => { level = i; drawRest(); } }, t(l.label), l.hint ? h('small', {}, t(l.hint)) : null)));
-      rest.replaceChildren(
+      rest.replaceChildren(...[ // .filter: a null child became the text "null" (golf / sauna have one level; 0.26.1 fix)
         sport.levels.length > 1 ? h('h3', {}, t('How hard?')) : null, sport.levels.length > 1 ? levels : null,
+        sport.note ? h('p', { class: 'muted small act-note' }, t(sport.note)) : null,
         h('h3', {}, t('How long? (minutes)')),
         h('div', { class: 'stepper' }, h('button', { class: 'pm', 'aria-label': t('5 minutes less'), onclick: () => step(-5) }, '−'), h('label', { class: 'numbox' }, mins, h('span', {}, t('minutes'))), h('button', { class: 'pm', 'aria-label': t('5 minutes more'), onclick: () => step(5) }, '+')),
-        chips, h('h3', {}, t('When?')), dayChips, go, est);
+        chips, h('h3', {}, t('When?')), dayChips, go, est].filter(Boolean));
       update(); drawChips(); drawDays();
     };
     let saving = false; // a double tap must not log the activity twice

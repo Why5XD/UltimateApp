@@ -416,7 +416,6 @@ body.has-running #view { padding-bottom: calc(150px + env(safe-area-inset-bottom
 /* Train: routine tiles */
 .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .tile { background: var(--card); border-radius: 20px; padding: 14px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow); min-width: 0; }
-.tile.next { outline: 2px solid var(--acc); }
 .tile-body { display: flex; flex-direction: column; gap: 4px; text-align: start; }
 .tile-name { font-size: 19px; font-weight: 750; line-height: 1.2; overflow-wrap: anywhere; }
 .tile-ex, .tile-when { font-size: 13.5px; color: var(--dim); line-height: 1.35; }
@@ -469,6 +468,7 @@ body.has-running #view { padding-bottom: calc(150px + env(safe-area-inset-bottom
 .sport { background: var(--card2); border-radius: 16px; padding: 10px 2px 8px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 13.5px; font-weight: 650; text-align: center; line-height: 1.15; }
 .sport.on { outline: 2.5px solid var(--acc); background: var(--acc-soft); }
 .act-rest { scroll-margin-top: 20px; }
+.act-note { margin: 10px 2px 0; line-height: 1.45; } /* 0.26.1: gym / sauna explanation under the levels */
 .seg.wrap button { display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.15; padding: 6px 2px; min-height: 48px; font-size: 14px; }
 .seg button small { font-size: 13.5px; color: var(--dim); font-weight: 500; }
 .celebrate { position: fixed; inset: 0; z-index: 60; background: #000000b3; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 24px; opacity: 0; transition: opacity .2s; }

@@ -25,7 +25,7 @@ phone's data is tied to the web address and database name, so never rename those
   credited in About); Persian uses Vazirmatn 900 instead. Made by a design workflow per style (3 candidates: close to the
   reference / pixel art / Danish hygge or elegant spooky → judge on screenshots → winner refined with grafts); final notes
   + scripts were in the scratchpad (not kept). Christmas = navy night sky, snow drifts in the top corners, purple hero cards
-  (weekly report = red-to-green "event" card), tilted red NEXT / NOW stickers, coral-red main buttons, blurple second buttons,
+  (weekly report = red-to-green "event" card), tilted red NOW stickers (the NEXT badge was removed in 0.26.1), coral-red main buttons, blurple second buttons,
   pixel ornament by each tab title (tree / candy cane / gift / snowman; `margin-inline-end: -40px` + `.hd > .grow` clip, so a
   title never wraps), pine sprig in the New routine tile, string of lights in the tab bar's own top 8 px; light = "snowy
   morning" (ice blue `#e8eff7`). Halloween = purple-black night, moon behind the gear (needs :has()), small bats in the top
@@ -78,7 +78,8 @@ phone's data is tied to the web address and database name, so never rename those
   page any more (no floating buttons; owner complaint "things covering things"), bigger text (16px base,
   small 13.5px), bigger buttons (44px+), numbers explained ("+13.9 kg"). Owner logs food and gym sets most.
   - Train = **routine tiles** (option B): "+ Empty workout" and "+ Activity" on top, a tile per routine with
-    Start (next one outlined, badge NEXT), dashed "New routine" tile, Recent (workouts + activities), Browse.
+    Start (0.26.1, owner: no NEXT badge / highlight / reordering any more; every Start button the same, own order;
+    `nextRoutine()` only serves the widget's "Start next"), dashed "New routine" tile, Recent (workouts + activities), Browse.
   - Running workout = **"Now & Next"** (owner: only log what is DIFFERENT from the plan): big "Now" card for
     the current set with the plan (= last time) filled in, − / + steppers AND tap-to-type, one big
     "Done · as planned" button, rest timer inside the card, set pills (tap = change a set), "Next" list
@@ -86,7 +87,15 @@ phone's data is tied to the web address and database name, so never rename those
   - Add food = **search first + one-tap add** (option A): "Add to [meal ▾]", search + Scan, tabs Recent /
     My foods / Browse; the round + in Recent logs last time's amount in one tap (toast with Undo).
   - Tapping any exercise picture opens its info (muscles, animation, how-to).
-- **Activities & earned calories (owner, 0.9.0):** Train → "+ Activity": 21 sports with pixel icons
+- **0.26.1 (owner, 16 Dec 2026):** NEXT badge removed from the Train routine tiles (see Layout). New activities (js/activity.js
+  SPORTS, optional `extra` {note, min}: a line under the levels + the minutes filled in when picked until the user types):
+  **Gym workout** first in the list (id `gym`, reuses the dumbbell icon; for sessions not logged set by set): Light 3.0 (old
+  Compendium 02130; 2024 has no light code), Moderate 3.5 (02054, = logged workouts' MET), Heavy lifting 5.0 (02052, not 02050's
+  6.0: long rests), 60 min; **Sauna** (id `sauna`, pixel wooden bucket + ladle + steam in tools/sport-icons/build.py): one level
+  1.5 MET (2024 has no sauna; 13010 "bathing, sitting" 1.5; Faulkner 2017 calorimetry: 40 °C bath ≈ +0.7 kcal/kg/h; heart-rate
+  watch sauna studies 4-6 MET rejected), 15 min, note "the weight you lose is sweat (water)". Fixed: one-level activities
+  (golf, sauna) showed "nullnull" in the Add activity sheet. Test t69gym (en/da/fa, 320 px).
+- **Activities & earned calories (owner, 0.9.0):** Train → "+ Activity": 21 sports with pixel icons (24 since 0.26.1)
   (`data/sport-icons.json`, drawn by `tools/sport-icons/build.py`), how hard, minutes (− / +, chips, typing).
   kcal = (MET − 1) × kg × h, MET from the Compendium of Physical Activities. Gym workouts also earn kcal, with
   a deliberately LOW estimate (owner: weight-loss app, rather too low): lower of time-based (MET 3.5, at most
@@ -835,7 +844,7 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.26.0)
+## The app (version 0.26.1)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.
