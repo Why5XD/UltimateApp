@@ -86,8 +86,9 @@ async function drawRunning() {
 
 /* ---------- Theme: light, dark or follow the phone ---------- */
 const darkQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-// Two looks ("style": clean or logbook), each in light and dark.
-const BAR_COLOURS = { clean: { light: '#f2f3f7', dark: '#111214' }, logbook: { light: '#f3ecdc', dark: '#1d1b17' } };
+// Looks ("style"), each in light and dark: clean, logbook, and the seasonal christmas + halloween (0.25.1)
+const BAR_COLOURS = { clean: { light: '#f2f3f7', dark: '#111214' }, logbook: { light: '#f3ecdc', dark: '#1d1b17' },
+  christmas: { light: '#e8eff7', dark: '#0c1020' }, halloween: { light: '#f6ead8', dark: '#120d16' } };
 export function applyTheme() {
   const dark = settings.theme === 'dark' || (settings.theme === 'auto' && darkQuery && darkQuery.matches);
   const style = BAR_COLOURS[settings.style] ? settings.style : 'clean';
@@ -96,6 +97,8 @@ export function applyTheme() {
   // top status bar colour (Android). The bottom navigation bar of an installed app is set by Android/Chrome.
   for (const meta of document.querySelectorAll('meta[name="theme-color"]')) meta.content = BAR_COLOURS[style][dark ? 'dark' : 'light'];
   setBars(dark, BAR_COLOURS[style][dark ? 'dark' : 'light']); // Android app: status bar + bottom button bar
+  // 0.25.1: remembered for index.html's first paint (no white flash before the dark / seasonal background)
+  try { localStorage.setItem('lifestyle.look', JSON.stringify({ s: style, t: settings.theme || 'light' })); } catch {}
 }
 darkQuery && darkQuery.addEventListener && darkQuery.addEventListener('change', applyTheme);
 

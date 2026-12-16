@@ -1,0 +1,543 @@
+/* ==================== Halloween style (final = candidate A "Halloween night" + grafts from B and C) ====================
+   Sibling of the Christmas look from the owner's reference pictures: night sky with faint stars, a big moon and
+   small bats in the top corners (page background only), purple -> dark hero cards with a thin glowing edge, heavy
+   tight headings, small uppercase letter-spaced kickers, pumpkin-orange main buttons and tags, tilted NEXT / NOW
+   stickers, faint cobwebs in empty card corners. Light = "harvest afternoon" (parchment + pale orange sky).
+   Every decoration sits BEHIND the content (z-index -1 / background layers, pointer-events: none).
+   Archivo Black is declared in app.css (shared with Christmas). Loaded by index.html after app.css. */
+
+/* ---------- light: "harvest afternoon" ---------- */
+[data-style="halloween"] {
+  --bg: #f6ead8; --card: #fffaf3; --card2: #faf0e3; --ink: #24162b; --dim: #6b586e; --faint: #76616f;
+  --line: #ecdbc4; --chip: #f2e3cf; --acc: #6a2fc4; --acc-ink: #ffffff; --acc-soft: #efe3fc;
+  --good: #17733d; --good-soft: #e2f3e4; --warn: #c0143c; --warn-soft: #fce1e6; --gold: #b06a00;
+  --p: #e8650c; --c: #7a3fd6; --f: #e0a800; --fb: #2a9150;
+  --primary: #f47c16; --primary-ink: #1c0d03;
+  --shadow: 0 0 0 1px #ebd9c1, 0 6px 18px -12px #7a4a2040; --fab-shadow: 0 8px 22px #b4561a40;
+  --nav: #fff8eef2; --scrim: #2a14208c; --sheet: #fffaf3;
+  --draw-filter: none; --draw-bg: #ffffff;
+  --mm-cold: #eadbc8; --mm-warm: #f2a69c; --mm-hot: #d22c46;
+  --kick: #7434d0; --tag: #f47c16; --tag-ink: #1c0d03; --nav-on: #b4470a;
+  --hero: radial-gradient(130% 90% at 100% 0%, #ffbf7a55 0%, #ffbf7a00 58%), linear-gradient(155deg, #efe1ff 0%, #f8efff 42%, #fff6ec 100%);
+  --hero-edge: 0 0 0 1px #c19cf0, 0 8px 24px -10px #8a4fd955;
+  --hero-trk: #6a2fc41a;
+  --event: linear-gradient(180deg, #ffd9b8 0%, #fae3ec 70px, #fffaf3 180px); --event-edge: inset 0 0 0 1px #efb98e, 0 8px 22px -12px #c2561e40;
+  --soft-bg: #6b3fe0; --soft-ink: #ffffff; --soft-edge: inset 0 1px 0 #ffffff33, 0 4px 12px -6px #6b3fe099;
+  --hw-sheetbat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='38' height='13' viewBox='1 2.8 38 13'%3E%3Cpath fill='%237a5a8c' d='M20 6.2L21.3 3.6L21.8 6.4C23 6 24.5 6.4 25.5 7.6C28 4.8 32.5 3.6 38 4.8C35.8 6.4 35 8.4 35.2 10.6C33.4 9.6 31.4 9.8 30 11.4C28.6 10.2 26.4 10.4 25 12.4C23.4 11.6 21.6 12.4 20 15C18.4 12.4 16.6 11.6 15 12.4C13.6 10.4 11.4 10.2 10 11.4C8.6 9.8 6.6 9.6 4.8 10.6C5 8.4 4.2 6.4 2 4.8C7.5 3.6 12 4.8 14.5 7.6C15.5 6.4 17 6 18.2 6.4L18.7 3.6Z'/%3E%3Ccircle cx='19.1' cy='7.6' r='.75' fill='%23f47c16'/%3E%3Ccircle cx='20.9' cy='7.6' r='.75' fill='%23f47c16'/%3E%3C/svg%3E"); --hw-face: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='10' viewBox='0 0 18 10'%3E%3Cpath fill='%233a1405' d='M2.4 4.2L5 .6L7.6 4.2ZM10.4 4.2L13 .6L15.6 4.2ZM9 5.4L10 6.9L8 6.9Z M1.2 6.4Q9 12.4 16.8 6.4L14.6 6.9L13.4 8.3L11.9 7.3L10.4 8.8L9 7.6L7.6 8.8L6.1 7.3L4.6 8.3L3.4 6.9Z'/%3E%3C/svg%3E");
+  /* decorations (data-URI SVGs), swapped per theme */
+  --hw-haze: linear-gradient(180deg, #f6ead8 0px, #fde1bf 44px, #ffd9ad 92px, #fbe3c4 200px, #f6ead8 350px); --hw-l2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='340'%3E%3Cg transform='translate(155 189) rotate(333) scale(1.13)' opacity='0.42'%3E%3Cpath fill='%23e0873a' d='M0 -5C3 -4 4 -1 3 2C2 4 0 5 0 5C0 5 -2 4 -3 2C-4 -1 -3 -4 0 -5Z'/%3E%3Cpath d='M0 -4V6' stroke='%23e0873a' stroke-width='.6' opacity='.8'/%3E%3C/g%3E%3Cg transform='translate(173 198) rotate(66) scale(1.16)' opacity='0.38'%3E%3Cpath fill='%23c8602a' d='M0 -5C3 -4 4 -1 3 2C2 4 0 5 0 5C0 5 -2 4 -3 2C-4 -1 -3 -4 0 -5Z'/%3E%3Cpath d='M0 -4V6' stroke='%23c8602a' stroke-width='.6' opacity='.8'/%3E%3C/g%3E%3Cg transform='translate(212 264) rotate(34) scale(1.05)' opacity='0.4'%3E%3Cpath fill='%23b8892a' d='M0 -5C3 -4 4 -1 3 2C2 4 0 5 0 5C0 5 -2 4 -3 2C-4 -1 -3 -4 0 -5Z'/%3E%3Cpath d='M0 -4V6' stroke='%23b8892a' stroke-width='.6' opacity='.8'/%3E%3C/g%3E%3Cg transform='translate(39 269) rotate(250) scale(0.92)' opacity='0.36'%3E%3Cpath fill='%23d8743a' d='M0 -5C3 -4 4 -1 3 2C2 4 0 5 0 5C0 5 -2 4 -3 2C-4 -1 -3 -4 0 -5Z'/%3E%3Cpath d='M0 -4V6' stroke='%23d8743a' stroke-width='.6' opacity='.8'/%3E%3C/g%3E%3Cg transform='translate(324 319) rotate(235) scale(1.21)' opacity='0.34'%3E%3Cpath fill='%23a8662a' d='M0 -5C3 -4 4 -1 3 2C2 4 0 5 0 5C0 5 -2 4 -3 2C-4 -1 -3 -4 0 -5Z'/%3E%3Cpath d='M0 -4V6' stroke='%23a8662a' stroke-width='.6' opacity='.8'/%3E%3C/g%3E%3C/svg%3E"); --hw-l3: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cg fill='%23c98a4a'%3E%3Ccircle cx='62.9' cy='141.3' r='0.78' opacity='0.28'/%3E%3Ccircle cx='162.2' cy='18.8' r='0.61' opacity='0.32'/%3E%3Ccircle cx='68.4' cy='62.0' r='1.10' opacity='0.26'/%3E%3Ccircle cx='216.1' cy='123.9' r='0.92' opacity='0.21'/%3E%3Ccircle cx='164.5' cy='224.2' r='0.86' opacity='0.31'/%3E%3Ccircle cx='173.9' cy='18.4' r='0.98' opacity='0.28'/%3E%3Ccircle cx='79.1' cy='9.9' r='1.03' opacity='0.26'/%3E%3Ccircle cx='186.0' cy='227.0' r='0.96' opacity='0.34'/%3E%3Ccircle cx='103.1' cy='207.0' r='0.82' opacity='0.34'/%3E%3Ccircle cx='227.0' cy='26.9' r='0.67' opacity='0.22'/%3E%3Ccircle cx='249.2' cy='113.7' r='0.91' opacity='0.23'/%3E%3Ccircle cx='131.9' cy='100.8' r='0.78' opacity='0.28'/%3E%3C/g%3E%3C/svg%3E");
+  --hw-sizes: 100% 350px, 340px 340px, 260px 260px; --hw-twinkle: none; --hw-moon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='110' viewBox='0 0 110 110'%3E%3Cdefs%3E%3CradialGradient id='h'%3E%3Cstop offset='0' stop-color='%23ff9f3d' stop-opacity='.34'/%3E%3Cstop offset='.6' stop-color='%23ffb35c' stop-opacity='.12'/%3E%3Cstop offset='1' stop-color='%23ffb35c' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='m' cx='.38' cy='.36' r='.75'%3E%3Cstop offset='0' stop-color='%23ffe9c4'/%3E%3Cstop offset='.65' stop-color='%23ffc27a'/%3E%3Cstop offset='1' stop-color='%23f39a3e'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='80' cy='34' r='29.5' fill='url(%23h)' transform='translate(80 34) scale(1.15) translate(-80 -34)'/%3E%3Ccircle cx='80' cy='34' r='29' fill='url(%23m)'/%3E%3Cg fill='%23e98a35' opacity='0.5'%3E%3Ccircle cx='70' cy='26' r='5'/%3E%3Ccircle cx='88' cy='44' r='6.5'/%3E%3Ccircle cx='86' cy='22' r='3'/%3E%3Ccircle cx='72' cy='45' r='2.6'/%3E%3Ccircle cx='96' cy='31' r='2.2'/%3E%3C/g%3E%3C/svg%3E");
+  --hw-web: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M40 0L13.1 4.1M40 0L22.5 9.9M40 0L30.1 17.5M40 0L35.9 26.9M27.1 0.0Q30.7 0.6 30.9 1.4M30.9 1.4Q33.7 2.0 34.0 3.4M34.0 3.4Q36.1 3.9 36.6 6.0M36.6 6.0Q38.0 6.3 38.6 9.1M38.6 9.1Q39.4 9.3 40.0 12.9M18.0 0.0Q24.2 1.0 24.4 2.4M24.4 2.4Q29.2 3.4 29.8 5.8M29.8 5.8Q33.3 6.7 34.2 10.2M34.2 10.2Q36.6 10.8 37.6 15.6M37.6 15.6Q39.0 15.8 40.0 22.0M9.6 0.0Q18.2 1.4 18.5 3.3M18.5 3.3Q25.1 4.7 26.0 7.9M26.0 7.9Q30.8 9.2 32.1 14.0M32.1 14.0Q35.3 14.9 36.7 21.5M36.7 21.5Q38.6 21.8 40.0 30.4M2.0 0.0Q12.8 1.7 13.1 4.1M13.1 4.1Q21.4 5.9 22.5 9.9M22.5 9.9Q28.5 11.5 30.1 17.5M30.1 17.5Q34.1 18.6 35.9 26.9M35.9 26.9Q38.3 27.2 40.0 38.0' fill='none' stroke='%236b4a7a' stroke-width='.8' stroke-linecap='round' opacity='0.3'/%3E%3C/svg%3E"); --hw-web-r: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg transform='translate(40 0) scale(-1 1)'%3E%3Cpath d='M40 0L13.1 4.1M40 0L22.5 9.9M40 0L30.1 17.5M40 0L35.9 26.9M27.1 0.0Q30.7 0.6 30.9 1.4M30.9 1.4Q33.7 2.0 34.0 3.4M34.0 3.4Q36.1 3.9 36.6 6.0M36.6 6.0Q38.0 6.3 38.6 9.1M38.6 9.1Q39.4 9.3 40.0 12.9M18.0 0.0Q24.2 1.0 24.4 2.4M24.4 2.4Q29.2 3.4 29.8 5.8M29.8 5.8Q33.3 6.7 34.2 10.2M34.2 10.2Q36.6 10.8 37.6 15.6M37.6 15.6Q39.0 15.8 40.0 22.0M9.6 0.0Q18.2 1.4 18.5 3.3M18.5 3.3Q25.1 4.7 26.0 7.9M26.0 7.9Q30.8 9.2 32.1 14.0M32.1 14.0Q35.3 14.9 36.7 21.5M36.7 21.5Q38.6 21.8 40.0 30.4M2.0 0.0Q12.8 1.7 13.1 4.1M13.1 4.1Q21.4 5.9 22.5 9.9M22.5 9.9Q28.5 11.5 30.1 17.5M30.1 17.5Q34.1 18.6 35.9 26.9M35.9 26.9Q38.3 27.2 40.0 38.0' fill='none' stroke='%236b4a7a' stroke-width='.8' stroke-linecap='round' opacity='0.3'/%3E%3C/g%3E%3C/svg%3E");
+  color-scheme: light;
+}
+/* ---------- dark: "Halloween night" ---------- */
+[data-style="halloween"][data-theme="dark"] {
+  --bg: #120d16; --card: #1b1421; --card2: #231a2b; --ink: #f5eefb; --dim: #b9aac8; --faint: #9384a6;
+  --line: #33283e; --chip: #2a2033; --acc: #c4a1ff; --acc-ink: #120d16; --acc-soft: #2f2448;
+  --good: #8be07a; --good-soft: #1c2e1e; --warn: #ff7088; --warn-soft: #3a1a25; --gold: #ffc94d;
+  --p: #ff9a4a; --c: #b48cff; --f: #ffd65c; --fb: #5fd49a;
+  --primary: #ff8c1a; --primary-ink: #160b02;
+  --shadow: 0 0 0 1px #2e2339; --fab-shadow: 0 8px 24px #00000099;
+  --nav: #140e19f2; --scrim: #07040acc; --sheet: #1b1421;
+  --draw-filter: invert(1); --draw-bg: #000000;
+  --mm-cold: #3a2e46; --mm-warm: #9a4a5e; --mm-hot: #ff6170;
+  --kick: #c9a8ff; --tag: #ff8c1a; --tag-ink: #160b02; --nav-on: #ff9a3d;
+  --hero: radial-gradient(130% 90% at 100% 0%, #ff8a1a26 0%, #ff8a1a00 55%), linear-gradient(155deg, #3b1f63 0%, #27163f 46%, #1b1421 100%);
+  --hero-edge: 0 0 0 1px #9d6bff99, 0 0 22px -6px #9d6bffaa, inset 0 1px 0 #ffffff12;
+  --hero-trk: #ffffff17;
+  --event: linear-gradient(180deg, #4a2414 0%, #381a35 70px, #1b1421 180px); --event-edge: inset 0 0 0 1px #ff8c1a59, 0 0 20px -8px #ff8c1a66;
+  --soft-bg: #7444ee; --soft-ink: #ffffff; --soft-edge: inset 0 1px 0 #ffffff2e, 0 0 16px -6px #7444eeaa;
+  --hw-sheetbat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='38' height='13' viewBox='1 2.8 38 13'%3E%3Cpath fill='%238f7bb8' d='M20 6.2L21.3 3.6L21.8 6.4C23 6 24.5 6.4 25.5 7.6C28 4.8 32.5 3.6 38 4.8C35.8 6.4 35 8.4 35.2 10.6C33.4 9.6 31.4 9.8 30 11.4C28.6 10.2 26.4 10.4 25 12.4C23.4 11.6 21.6 12.4 20 15C18.4 12.4 16.6 11.6 15 12.4C13.6 10.4 11.4 10.2 10 11.4C8.6 9.8 6.6 9.6 4.8 10.6C5 8.4 4.2 6.4 2 4.8C7.5 3.6 12 4.8 14.5 7.6C15.5 6.4 17 6 18.2 6.4L18.7 3.6Z'/%3E%3Ccircle cx='19.1' cy='7.6' r='.75' fill='%23ffa53d'/%3E%3Ccircle cx='20.9' cy='7.6' r='.75' fill='%23ffa53d'/%3E%3C/svg%3E"); --hw-face: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='10' viewBox='0 0 18 10'%3E%3Cpath fill='%232a0f04' d='M2.4 4.2L5 .6L7.6 4.2ZM10.4 4.2L13 .6L15.6 4.2ZM9 5.4L10 6.9L8 6.9Z M1.2 6.4Q9 12.4 16.8 6.4L14.6 6.9L13.4 8.3L11.9 7.3L10.4 8.8L9 7.6L7.6 8.8L6.1 7.3L4.6 8.3L3.4 6.9Z'/%3E%3C/svg%3E");
+  --hw-haze: radial-gradient(260px 220px at 100% 0%, #7a3fd633, #7a3fd600); --hw-l2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280'%3E%3Cg fill='%23e9dfff'%3E%3Ccircle cx='91.4' cy='43.6' r='1.02' opacity='0.28'/%3E%3Ccircle cx='149.9' cy='102.9' r='0.64' opacity='0.43'/%3E%3Ccircle cx='12.3' cy='121.7' r='0.65' opacity='0.28'/%3E%3Ccircle cx='119.2' cy='230.2' r='0.68' opacity='0.33'/%3E%3Ccircle cx='175.2' cy='263.6' r='0.98' opacity='0.39'/%3E%3Ccircle cx='271.4' cy='14.9' r='1.16' opacity='0.35'/%3E%3Ccircle cx='41.8' cy='34.5' r='0.80' opacity='0.54'/%3E%3Ccircle cx='51.9' cy='162.5' r='1.02' opacity='0.38'/%3E%3Ccircle cx='153.2' cy='19.3' r='0.64' opacity='0.32'/%3E%3Ccircle cx='189.8' cy='120.0' r='0.80' opacity='0.45'/%3E%3Ccircle cx='127.1' cy='84.7' r='1.12' opacity='0.49'/%3E%3Ccircle cx='69.4' cy='160.5' r='0.94' opacity='0.56'/%3E%3Ccircle cx='203.3' cy='81.5' r='1.24' opacity='0.29'/%3E%3Ccircle cx='117.4' cy='211.0' r='0.70' opacity='0.42'/%3E%3Ccircle cx='12.8' cy='186.4' r='1.10' opacity='0.45'/%3E%3Ccircle cx='243.6' cy='88.6' r='1.05' opacity='0.46'/%3E%3Ccircle cx='162.1' cy='127.9' r='1.15' opacity='0.58'/%3E%3Ccircle cx='132.9' cy='185.3' r='0.64' opacity='0.50'/%3E%3C/g%3E%3C/svg%3E"); --hw-l3: none;
+  --hw-sizes: auto, 280px 280px, auto; --hw-twinkle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='410' height='410'%3E%3Cg fill='%23fff3d6'%3E%3Cpath opacity='0.9' d='M60 86Q60 90 64 90Q60 90 60 94Q60 90 56 90Q60 90 60 86Z'/%3E%3Ccircle cx='60' cy='90' r='0.88' opacity='0.9'/%3E%3Cpath opacity='0.8' d='M250 37Q250 40 253 40Q250 40 250 43Q250 40 247 40Q250 40 250 37Z'/%3E%3Ccircle cx='250' cy='40' r='0.66' opacity='0.8'/%3E%3Cpath opacity='0.9' d='M330 255.5Q330 260 334.5 260Q330 260 330 264.5Q330 260 325.5 260Q330 260 330 255.5Z'/%3E%3Ccircle cx='330' cy='260' r='0.99' opacity='0.9'/%3E%3Cpath opacity='0.7' d='M130 327Q130 330 133 330Q130 330 130 333Q130 330 127 330Q130 330 130 327Z'/%3E%3Ccircle cx='130' cy='330' r='0.66' opacity='0.7'/%3E%3Cpath opacity='0.7' d='M205 187.5Q205 190 207.5 190Q205 190 205 192.5Q205 190 202.5 190Q205 190 205 187.5Z'/%3E%3Ccircle cx='205' cy='190' r='0.55' opacity='0.7'/%3E%3Cpath opacity='0.6' d='M380 137.5Q380 140 382.5 140Q380 140 380 142.5Q380 140 377.5 140Q380 140 380 137.5Z'/%3E%3Ccircle cx='380' cy='140' r='0.55' opacity='0.6'/%3E%3C/g%3E%3C/svg%3E"); --hw-moon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='110' viewBox='0 0 110 110'%3E%3Cdefs%3E%3CradialGradient id='h'%3E%3Cstop offset='0' stop-color='%23ffcf8a' stop-opacity='.20'/%3E%3Cstop offset='.55' stop-color='%23a774ff' stop-opacity='.10'/%3E%3Cstop offset='1' stop-color='%23a774ff' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='m' cx='.38' cy='.36' r='.75'%3E%3Cstop offset='0' stop-color='%23fff6de'/%3E%3Cstop offset='.7' stop-color='%23f4dcaa'/%3E%3Cstop offset='1' stop-color='%23e2bd7e'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='80' cy='34' r='29.5' fill='url(%23h)' transform='translate(80 34) scale(1.15) translate(-80 -34)'/%3E%3Ccircle cx='80' cy='34' r='29' fill='url(%23m)'/%3E%3Cg fill='%23d9b47a' opacity='0.55'%3E%3Ccircle cx='70' cy='26' r='5'/%3E%3Ccircle cx='88' cy='44' r='6.5'/%3E%3Ccircle cx='86' cy='22' r='3'/%3E%3Ccircle cx='72' cy='45' r='2.6'/%3E%3Ccircle cx='96' cy='31' r='2.2'/%3E%3C/g%3E%3C/svg%3E");
+  --hw-web: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M40 0L13.1 4.1M40 0L22.5 9.9M40 0L30.1 17.5M40 0L35.9 26.9M27.1 0.0Q30.7 0.6 30.9 1.4M30.9 1.4Q33.7 2.0 34.0 3.4M34.0 3.4Q36.1 3.9 36.6 6.0M36.6 6.0Q38.0 6.3 38.6 9.1M38.6 9.1Q39.4 9.3 40.0 12.9M18.0 0.0Q24.2 1.0 24.4 2.4M24.4 2.4Q29.2 3.4 29.8 5.8M29.8 5.8Q33.3 6.7 34.2 10.2M34.2 10.2Q36.6 10.8 37.6 15.6M37.6 15.6Q39.0 15.8 40.0 22.0M9.6 0.0Q18.2 1.4 18.5 3.3M18.5 3.3Q25.1 4.7 26.0 7.9M26.0 7.9Q30.8 9.2 32.1 14.0M32.1 14.0Q35.3 14.9 36.7 21.5M36.7 21.5Q38.6 21.8 40.0 30.4M2.0 0.0Q12.8 1.7 13.1 4.1M13.1 4.1Q21.4 5.9 22.5 9.9M22.5 9.9Q28.5 11.5 30.1 17.5M30.1 17.5Q34.1 18.6 35.9 26.9M35.9 26.9Q38.3 27.2 40.0 38.0' fill='none' stroke='%23cbb6ff' stroke-width='.8' stroke-linecap='round' opacity='0.3'/%3E%3C/svg%3E"); --hw-web-r: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg transform='translate(40 0) scale(-1 1)'%3E%3Cpath d='M40 0L13.1 4.1M40 0L22.5 9.9M40 0L30.1 17.5M40 0L35.9 26.9M27.1 0.0Q30.7 0.6 30.9 1.4M30.9 1.4Q33.7 2.0 34.0 3.4M34.0 3.4Q36.1 3.9 36.6 6.0M36.6 6.0Q38.0 6.3 38.6 9.1M38.6 9.1Q39.4 9.3 40.0 12.9M18.0 0.0Q24.2 1.0 24.4 2.4M24.4 2.4Q29.2 3.4 29.8 5.8M29.8 5.8Q33.3 6.7 34.2 10.2M34.2 10.2Q36.6 10.8 37.6 15.6M37.6 15.6Q39.0 15.8 40.0 22.0M9.6 0.0Q18.2 1.4 18.5 3.3M18.5 3.3Q25.1 4.7 26.0 7.9M26.0 7.9Q30.8 9.2 32.1 14.0M32.1 14.0Q35.3 14.9 36.7 21.5M36.7 21.5Q38.6 21.8 40.0 30.4M2.0 0.0Q12.8 1.7 13.1 4.1M13.1 4.1Q21.4 5.9 22.5 9.9M22.5 9.9Q28.5 11.5 30.1 17.5M30.1 17.5Q34.1 18.6 35.9 26.9M35.9 26.9Q38.3 27.2 40.0 38.0' fill='none' stroke='%23cbb6ff' stroke-width='.8' stroke-linecap='round' opacity='0.3'/%3E%3C/g%3E%3C/svg%3E");
+  color-scheme: dark;
+}
+
+/* ---------- page background: sky, stars, moon, bats ---------- */
+html[data-style="halloween"] { background-color: var(--bg); background-image: var(--hw-top, none), var(--hw-haze), var(--hw-l2), var(--hw-l3);
+  background-repeat: no-repeat, no-repeat, repeat, repeat; background-size: 100% 48px, var(--hw-sizes); }
+/* dark: the glow and stars fade in below the top edge, so row 0 matches the status bar (#120d16): no seam */
+[data-style="halloween"][data-theme="dark"] { --hw-top: linear-gradient(180deg, #120d16 0px, #120d1600 48px); }
+[dir="rtl"][data-style="halloween"][data-theme="dark"] { --hw-haze: radial-gradient(260px 220px at 0% 0%, #7a3fd633, #7a3fd600); }
+[data-style="halloween"] body { background: transparent; }
+/* the twinkling stars and the bats live in the #fx layer now (see "live sky" at the end) */
+/* the moon rises behind the settings gear (only on screens whose header ends with the gear button) */
+[data-style="halloween"] .hd { position: relative; }
+[data-style="halloween"] .hd:has(> .round:last-child)::after { content: ""; position: absolute; z-index: -1; pointer-events: none; top: -14px; inset-inline-end: -16px; width: 110px; height: 110px;
+  background: var(--hw-moon) 0 0 / 110px 110px no-repeat; }
+[data-style="halloween"][dir="rtl"] .hd::after { transform: scaleX(-1); }
+
+/* ---------- type: very heavy tight headings, uppercase letter-spaced kickers ---------- */
+[data-style="halloween"] .hd h1 { font-family: 'Archivo Black', Inter, Roboto, system-ui, sans-serif; font-weight: 900; font-size: 34px; letter-spacing: -.8px; line-height: 1.05; } /* Clean's size; measured: Danish "Indstillinger" / "Værktøjer" stay on one line at 320 px */
+[data-style="halloween"] .eyebrow { color: var(--kick); font-weight: 500; } /* kicker colour only: uppercase, letter-spacing or weight 600 made long eyebrows wrap at 320 px */
+[data-style="halloween"] h3 { color: var(--kick); font-weight: 800; text-transform: uppercase; letter-spacing: .14em; }
+[data-style="halloween"] .lbl { font-weight: 800; letter-spacing: -.1px; }
+[data-style="halloween"] .tile-name { font-weight: 850; letter-spacing: -.3px; }
+[data-style="halloween"] .big, [data-style="halloween"] .mid, [data-style="halloween"] .tool-big b, [data-style="halloween"] .chart-now,
+[data-style="halloween"] .numbox input.big-in, [data-style="halloween"] .burst .count { font-family: 'Archivo Black', Inter, Roboto, system-ui, sans-serif; font-weight: 900; letter-spacing: -1.2px; }
+[data-style="halloween"] .mid, [data-style="halloween"] .chart-now { letter-spacing: -.6px; }
+[data-style="halloween"] .rc b { font-weight: 850; letter-spacing: -.8px; }
+[data-style="halloween"] .tag, [data-style="halloween"] .popup h2, [data-style="halloween"] .ex-title, [data-style="halloween"] .coach-due .lead { font-family: 'Archivo Black', Inter, Roboto, system-ui, sans-serif; font-weight: 900; letter-spacing: -.3px; }
+[data-style="halloween"] .coach-due .lead small { font-family: Inter, Roboto, system-ui, sans-serif; font-weight: 500; letter-spacing: 0; }
+/* Persian: Latin display fonts have no Persian letters; Vazirmatn black first, no uppercase / letter spacing */
+[lang="fa"][data-style="halloween"] .hd h1, [lang="fa"][data-style="halloween"] .big, [lang="fa"][data-style="halloween"] .mid, [lang="fa"][data-style="halloween"] .tool-big b,
+[lang="fa"][data-style="halloween"] .chart-now, [lang="fa"][data-style="halloween"] .numbox input.big-in, [lang="fa"][data-style="halloween"] .burst .count,
+[lang="fa"][data-style="halloween"] .tag, [lang="fa"][data-style="halloween"] .popup h2, [lang="fa"][data-style="halloween"] .ex-title, [lang="fa"][data-style="halloween"] .coach-due .lead { font-family: Vazirmatn, 'Archivo Black', Tahoma, sans-serif; font-weight: 900; letter-spacing: 0; }
+[lang="fa"][data-style="halloween"] .eyebrow, [lang="fa"][data-style="halloween"] h3, [lang="fa"][data-style="halloween"] .badge, [lang="fa"][data-style="halloween"] .coach-due .lbl small { letter-spacing: 0; text-transform: none; }
+[lang="fa"][data-style="halloween"] .coach-due .lead small { font-family: Vazirmatn, Tahoma, sans-serif; }
+
+/* ---------- cards: thin borders, cobwebs in empty corners, glowing hero cards ---------- */
+[data-style="halloween"] .card, [data-style="halloween"] .tile { box-shadow: var(--shadow); }
+/* faint cobwebs: on a few FIXED cards (water & supplements, the first Tools card, Settings' first card, the workout's Next list) */
+[data-style="halloween"] .card.habits, [data-style="halloween"] .view > .card:has(> .htiles), [data-style="halloween"] .view > .hd:has(> .round:first-child) + .card, [data-style="halloween"] .view > section.card:not(:has(.tool-row)) + section.card:has(.tool-row), [data-style="halloween"] .view > .card:has(> .next-row) { background: var(--hw-web) right 0 top 0 / 46px 46px no-repeat var(--card); }
+[dir="rtl"][data-style="halloween"] .card.habits, [dir="rtl"][data-style="halloween"] .view > .card:has(> .htiles), [dir="rtl"][data-style="halloween"] .view > .hd:has(> .round:first-child) + .card, [dir="rtl"][data-style="halloween"] .view > section.card:not(:has(.tool-row)) + section.card:has(.tool-row), [dir="rtl"][data-style="halloween"] .view > .card:has(> .next-row) { background: var(--hw-web-r) left 0 top 0 / 46px 46px no-repeat var(--card); }
+/* the empty "New routine" tile: a bigger web in its empty top end (the spider hanging from it moves: see "live sky" at the end) */
+[data-style="halloween"] .add-tile { background: var(--hw-web) right 0 top 0 / 64px 64px no-repeat; border-color: var(--line); }
+[dir="rtl"][data-style="halloween"] .add-tile { background: var(--hw-web-r) left 0 top 0 / 64px 64px no-repeat; }
+
+[data-style="halloween"] .coach-due, [data-style="halloween"] .summary-card, [data-style="halloween"] .card.now, [data-style="halloween"] .tile.next {
+  background: var(--hero); box-shadow: var(--hero-edge); outline: none; }
+/* the weekly report = the reference's "event" card: a pumpkin -> plum top fading into the card, thin warm edge */
+[data-style="halloween"] .week-report { background: var(--event); box-shadow: var(--event-edge); outline: none; }
+[dir="rtl"][data-style="halloween"] { --hero: radial-gradient(130% 90% at 0% 0%, #ffbf7a55 0%, #ffbf7a00 58%), linear-gradient(205deg, #efe1ff 0%, #f8efff 42%, #fff6ec 100%); }
+[dir="rtl"][data-style="halloween"][data-theme="dark"] { --hero: radial-gradient(130% 90% at 0% 0%, #ff8a1a26 0%, #ff8a1a00 55%), linear-gradient(205deg, #3b1f63 0%, #27163f 46%, #1b1421 100%); }
+[data-style="halloween"] .summary-card .ring .trk, [data-style="halloween"] .card.now .ring .trk { stroke: var(--hero-trk); }
+[data-style="halloween"] .summary-card .bar, [data-style="halloween"] .week-report .bar { background: var(--hero-trk); }
+[data-style="halloween"] .week-report .wr-row { border-top-color: var(--hero-trk); }
+[data-style="halloween"] .week-report .tip { background: var(--acc-soft); }
+[data-style="halloween"] .card.now .numbox, [data-style="halloween"] .card.now .setpill:not(.d) { background: var(--card2); }
+[data-style="halloween"][data-theme="dark"] .card.now .numbox, [data-style="halloween"][data-theme="dark"] .card.now .setpill:not(.d),
+[data-style="halloween"][data-theme="dark"] .card.now .pm { background: #120d1699; }
+[data-style="halloween"][data-theme="dark"] .card.now .numbox { border-color: #ffffff1c; }
+[data-style="halloween"] .setpill.c { outline-color: var(--tag); }
+
+/* ---------- tags + stickers ---------- */
+/* NEXT / NOW: a slightly tilted pumpkin sticker (rotation only: it keeps its place in the layout) */
+[data-style="halloween"] .badge { background: var(--tag); color: var(--tag-ink); font-weight: 900; letter-spacing: .1em; border-radius: 7px; padding: 4px 10px;
+  transform: rotate(-4deg); box-shadow: 0 0 0 2px #fff4e2, 0 3px 8px -2px #b4561a88; }
+[data-style="halloween"][data-theme="dark"] .badge { box-shadow: 0 0 0 2px #1b1421, 0 0 14px -2px #ff8c1a99; }
+[dir="rtl"][data-style="halloween"] .badge { transform: rotate(4deg); }
+/* "calorie coach" on the weekly check-in = the orange pill tag of the reference */
+[data-style="halloween"] .coach-due .lbl small { background: var(--tag); color: var(--tag-ink); font-weight: 800; font-size: 13.5px; text-transform: uppercase; letter-spacing: .06em; padding: 2px 10px; border-radius: 999px; flex: none; }
+@media (max-width: 359px) { [lang="en"][data-style="halloween"] .coach-due .lbl small { text-transform: none; letter-spacing: 0; padding: 2px 8px; } } /* 320 px English: the uppercase pill pushed the title onto 2 lines */
+[data-style="halloween"] .daylabel { background: transparent; box-shadow: inset 0 0 0 1.5px var(--tag); border-radius: 999px; font-weight: 750; }
+[data-style="halloween"] .delta { border-radius: 999px; }
+
+/* ---------- buttons, chips, inputs ---------- */
+[data-style="halloween"] .btn { font-weight: 750; }
+[data-style="halloween"] .btn.primary, [data-style="halloween"] .fab { background: linear-gradient(180deg, #ffa53d 0%, #f47c16 100%); color: var(--primary-ink); font-weight: 850;
+  box-shadow: inset 0 1px 0 #ffffff66, 0 4px 14px -6px #d4600f99; }
+[data-style="halloween"][data-theme="dark"] .btn.primary, [data-style="halloween"][data-theme="dark"] .fab { background: linear-gradient(180deg, #ffa53d 0%, #ff7f12 100%); box-shadow: inset 0 1px 0 #ffffff55, 0 0 18px -6px #ff8c1aaa; }
+[data-style="halloween"] .btn.soft { background: var(--soft-bg); color: var(--soft-ink); box-shadow: var(--soft-edge); } /* the reference's filled blurple second button */
+/* a soft button that shows a DONE state ("✓ Taken") stays quiet, so "Take" (orange) is the only loud one */
+[data-style="halloween"] .btn.soft[aria-pressed="true"] { background: var(--acc-soft); color: var(--acc); box-shadow: inset 0 0 0 1px #6a2fc426; }
+[data-style="halloween"][data-theme="dark"] .btn.soft[aria-pressed="true"] { background: #34245a; color: #d9c4ff; box-shadow: inset 0 0 0 1px #9d6bff59; }
+[data-style="halloween"] .btn.ghost { box-shadow: inset 0 0 0 1px var(--line); }
+[data-style="halloween"][data-theme="dark"] .btn.ghost { box-shadow: inset 0 0 0 1px #ffffff12; }
+[data-style="halloween"] .chip.on { background: var(--primary); color: var(--primary-ink); font-weight: 750; }
+[data-style="halloween"] .seg button.on { box-shadow: 0 1px 3px #00000022, inset 0 -2px 0 var(--tag); }
+[data-style="halloween"][data-theme="dark"] .seg button.on { background: #3a2a52; }
+[data-style="halloween"] .tabs button.on { border-color: var(--tag); }
+[data-style="halloween"] .addq, [data-style="halloween"] .round.add-meal { box-shadow: inset 0 0 0 1px #6a2fc41f; }
+[data-style="halloween"] .scanbtn:not(.ghostish) { background: linear-gradient(180deg, #ffa53d 0%, #f47c16 100%); }
+[data-style="halloween"][data-theme="dark"] input[type=text]:not(.big-in), [data-style="halloween"][data-theme="dark"] input[type=search], [data-style="halloween"][data-theme="dark"] input[type=password],
+[data-style="halloween"][data-theme="dark"] select { background: #150f1a; border-color: #3a2e47; }
+
+/* ---------- tab bar, sheets, pop-ups ---------- */
+[data-style="halloween"] #nav { border-top: 1px solid #e9d4b8; }
+[data-style="halloween"][data-theme="dark"] #nav { border-top: 1px solid #9d6bff40; box-shadow: 0 -10px 30px -18px #9d6bff66; }
+[data-style="halloween"] #nav button { color: var(--faint); }
+[data-style="halloween"] #nav button.on { color: var(--nav-on); font-weight: 800; }
+[data-style="halloween"] .sheet { box-shadow: 0 -1px 0 #c19cf0, 0 -14px 40px -18px #8a4fd955; }
+[data-style="halloween"][data-theme="dark"] .sheet { box-shadow: 0 -1px 0 #9d6bff80, 0 -16px 44px -16px #9d6bff66; }
+[data-style="halloween"] .popup { box-shadow: var(--hero-edge); background: var(--hero), var(--card); }
+[data-style="halloween"][data-theme="dark"] .toast:not(.warn) { box-shadow: 0 0 22px -4px #ff8c1a88; }
+
+/* ---------- small bits ---------- */
+/* light: --good is a deep green for readable text, so things filled with it get white text */
+[data-style="halloween"]:not([data-theme="dark"]) .btn.good, [data-style="halloween"]:not([data-theme="dark"]) .addq.added,
+[data-style="halloween"]:not([data-theme="dark"]) .ok-badge, [data-style="halloween"]:not([data-theme="dark"]) .set.done .check { color: #ffffff; }
+[data-style="halloween"] .tile.next .tile-ex, [data-style="halloween"] .tile.next .tile-when { color: var(--dim); }
+/* light: the base orange "burned kcal" texts were too pale on parchment (2.6:1) */
+[data-style="halloween"]:not([data-theme="dark"]) .burnt, [data-style="halloween"]:not([data-theme="dark"]) .earned, [data-style="halloween"]:not([data-theme="dark"]) .btn.burn-soft { color: #8f3a08; } /* 5.3:1 even on the orange haze behind Train's top row */
+[data-style="halloween"][data-theme="dark"] #nav button.on svg { filter: drop-shadow(0 0 6px #ff8c1a99); }
+[data-style="halloween"]:not([data-theme="dark"]) img.draw { mix-blend-mode: multiply; } /* white drawing paper blends into the parchment */
+[data-style="halloween"]:not([data-theme="dark"]) .anim img.draw { mix-blend-mode: normal; } /* the 2 stacked frames: the top one must hide the other */
+[data-style="halloween"]:not([data-theme="dark"]) .anim { mix-blend-mode: multiply; } /* ...so the whole box is blended once instead */
+[data-style="halloween"] .running { background: linear-gradient(90deg, var(--good-soft), var(--card)); }
+/* dark: light rose / slime green fills need dark text (white was 2.65:1 / 1.61:1) */
+[data-style="halloween"][data-theme="dark"] .toast.warn { color: #1b0510; }
+[data-style="halloween"][data-theme="dark"] .hcheck, [data-style="halloween"][data-theme="dark"] .set.done .check { color: #06140d; }
+/* dark: the kcal ring glows like the hero edges; over goal glows rose (different from the orange buttons) */
+[data-style="halloween"] .ring svg { overflow: visible; }
+[data-style="halloween"][data-theme="dark"] .ring .val { filter: drop-shadow(0 0 4px #b48cff8c); }
+[data-style="halloween"][data-theme="dark"] .ring.over .val { filter: drop-shadow(0 0 4px #ff658480); }
+/* bottom sheets: a small bat is the grab handle (same spot, empty strip above the sheet title) */
+[data-style="halloween"] .sheet-head::before { width: 32px; height: 11px; margin-left: -16px; top: 3px; border-radius: 0; background: var(--hw-sheetbat) center / contain no-repeat; }
+/* Progress training days: a done day is a little jack-o'-lantern */
+[data-style="halloween"] .sqbox i.done { background: var(--hw-face) center / 18px 10px no-repeat, var(--tag); }
+
+/* ---------- live sky (#fx layer, CSS only; owner 15 Dec 2026: "nightfall ... that spider ... the bats ... smooth and beautiful") ----------
+   index.html's empty #fx layer (8 <i>) sits fixed behind everything (z-index -1), so it only shows in the sky above the titles and
+   in the gaps between cards. Only transform and opacity move (compositor only). Every loop starts part-way (negative delays), so it
+   is already moving in the first frame. i1 + i2 = twinkling stars (light: warm specks drifting up), i3 = the dusk / golden-hour wash
+   that fades out once when the app opens (nightfall), i4 = moonlight glow that rises once and then breathes, i5-i8 = bats.
+   The bats only use the strip above the first line of text and the moon / gear corner (they slip out from behind the moon and fly
+   home behind it); the paths were sampled from smooth curves (gen script in the scratchpad) with linear timing.
+   Bats + moonlight fade out as soon as the page scrolls. Paused while a sheet or pop-up is open; everything stands still under
+   reduced motion (a still frame with 3 bats stays). */
+[data-style="halloween"] {
+  --hw-batw: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20' viewBox='0 0 40 20'%3E%3Cpath fill='%237a5a8c' d='M18 9C14.6 6.2 9 4.6 1.6 5.6C3.6 7 4.4 8.8 4.2 11C6 10.1 7.9 10.3 9.1 11.8C10.4 10.8 12.4 11 13.6 12.6C15 11.8 16.6 12 18 13ZM22 9C25.4 6.2 31 4.6 38.4 5.6C36.4 7 35.6 8.8 35.8 11C34 10.1 32.1 10.3 30.9 11.8C29.6 10.8 27.6 11 26.4 12.6C25 11.8 23.4 12 22 13Z'/%3E%3C/svg%3E");
+  --hw-batb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20' viewBox='0 0 40 20'%3E%3Cg fill='%237a5a8c'%3E%3Cpath d='M16.9 8.2L16.6 3.2L19.2 6.3ZM23.1 8.2L23.4 3.2L20.8 6.3Z'/%3E%3Cellipse cx='20' cy='8.9' rx='3.7' ry='3.3'/%3E%3Cellipse cx='20' cy='13' rx='2.7' ry='3.6'/%3E%3C/g%3E%3Ccircle cx='18.6' cy='8.6' r='.95' fill='%23ffb35c'/%3E%3Ccircle cx='21.4' cy='8.6' r='.95' fill='%23ffb35c'/%3E%3C/svg%3E");
+  --hw-spider2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='20' viewBox='0 0 24 20'%3E%3Cpath d='M9 5Q4 2 .5 7M9 7Q4 5.2 .5 10.6M9 9Q4 8.4 .5 14.2M9 11Q4 11.6 .5 17.8M15 5Q20 2 23.5 7M15 7Q20 5.2 23.5 10.6M15 9Q20 8.4 23.5 14.2M15 11Q20 11.6 23.5 17.8' fill='none' stroke='%234b2f5a' stroke-width='1.3' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='3.5' r='3.4' fill='%234b2f5a'/%3E%3Cellipse cx='12' cy='10.5' rx='5' ry='5.8' fill='%234b2f5a'/%3E%3Ccircle cx='10.6' cy='3' r='1' fill='%23ffe2b0'/%3E%3Ccircle cx='13.4' cy='3' r='1' fill='%23ffe2b0'/%3E%3Cpath d='M10.4 5.4Q12 6.6 13.6 5.4' fill='none' stroke='%23ffe2b0' stroke-width='.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  --hw-thread: #4b2f5a99;
+  --hw-sky-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cg fill='%23e8942e'%3E%3Ccircle cx='40' cy='60' r='1.5' opacity='0.55'/%3E%3Ccircle cx='190' cy='30' r='1.1' opacity='0.45'/%3E%3Ccircle cx='260' cy='150' r='1.6' opacity='0.5'/%3E%3Ccircle cx='120' cy='200' r='1.2' opacity='0.4'/%3E%3Ccircle cx='30' cy='270' r='1.0' opacity='0.45'/%3E%3Ccircle cx='220' cy='260' r='1.4' opacity='0.5'/%3E%3C/g%3E%3C/svg%3E"); --hw-sky-a-size: 300px 300px; --hw-sky-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cg fill='%23f2a640'%3E%3Ccircle cx='80' cy='40' r='1.0' opacity='0.5'/%3E%3Ccircle cx='210' cy='100' r='1.3' opacity='0.45'/%3E%3Ccircle cx='30' cy='150' r='1.2' opacity='0.4'/%3E%3Ccircle cx='150' cy='210' r='1.5' opacity='0.5'/%3E%3C/g%3E%3C/svg%3E"); --hw-sky-b-size: 260px 260px;
+  --hw-dusk: radial-gradient(80% 36% at 86% 0%, #ffb65a4d, #ffb65a00 72%), linear-gradient(180deg, #ffd39ab0 0px, #ffd6a2a6 150px, #fbe0bd59 330px, #f6ead800 540px);
+  --hw-glow: radial-gradient(closest-side, #ffb04d42 0%, #ffc47a24 42%, #ffd9a000 100%);
+}
+[data-style="halloween"][data-theme="dark"] {
+  --hw-batw: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20' viewBox='0 0 40 20'%3E%3Cpath fill='%236a5488' d='M18 9C14.6 6.2 9 4.6 1.6 5.6C3.6 7 4.4 8.8 4.2 11C6 10.1 7.9 10.3 9.1 11.8C10.4 10.8 12.4 11 13.6 12.6C15 11.8 16.6 12 18 13ZM22 9C25.4 6.2 31 4.6 38.4 5.6C36.4 7 35.6 8.8 35.8 11C34 10.1 32.1 10.3 30.9 11.8C29.6 10.8 27.6 11 26.4 12.6C25 11.8 23.4 12 22 13Z'/%3E%3C/svg%3E");
+  --hw-batb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20' viewBox='0 0 40 20'%3E%3Cg fill='%236a5488'%3E%3Cpath d='M16.9 8.2L16.6 3.2L19.2 6.3ZM23.1 8.2L23.4 3.2L20.8 6.3Z'/%3E%3Cellipse cx='20' cy='8.9' rx='3.7' ry='3.3'/%3E%3Cellipse cx='20' cy='13' rx='2.7' ry='3.6'/%3E%3C/g%3E%3Ccircle cx='18.6' cy='8.6' r='.95' fill='%23ffb35c'/%3E%3Ccircle cx='21.4' cy='8.6' r='.95' fill='%23ffb35c'/%3E%3C/svg%3E");
+  --hw-spider2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='20' viewBox='0 0 24 20'%3E%3Cpath d='M9 5Q4 2 .5 7M9 7Q4 5.2 .5 10.6M9 9Q4 8.4 .5 14.2M9 11Q4 11.6 .5 17.8M15 5Q20 2 23.5 7M15 7Q20 5.2 23.5 10.6M15 9Q20 8.4 23.5 14.2M15 11Q20 11.6 23.5 17.8' fill='none' stroke='%239a86b8' stroke-width='1.3' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='3.5' r='3.4' fill='%239a86b8'/%3E%3Cellipse cx='12' cy='10.5' rx='5' ry='5.8' fill='%239a86b8'/%3E%3Ccircle cx='10.6' cy='3' r='1' fill='%232a1d38'/%3E%3Ccircle cx='13.4' cy='3' r='1' fill='%232a1d38'/%3E%3Cpath d='M10.4 5.4Q12 6.6 13.6 5.4' fill='none' stroke='%232a1d38' stroke-width='.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  --hw-thread: #9a86b880;
+  --hw-sky-a: var(--hw-twinkle); --hw-sky-a-size: 410px 410px; --hw-sky-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='330' height='330'%3E%3Cg fill='%23f3e6ff'%3E%3Cpath opacity='0.85' d='M34 48.8Q34 52 37.2 52Q34 52 34 55.2Q34 52 30.8 52Q34 52 34 48.8Z'/%3E%3Ccircle cx='34' cy='52' r='0.8' opacity='0.85'/%3E%3Cpath opacity='0.7' d='M212 21.6Q212 24 214.4 24Q212 24 212 26.4Q212 24 209.6 24Q212 24 212 21.6Z'/%3E%3Ccircle cx='212' cy='24' r='0.6' opacity='0.7'/%3E%3Cpath opacity='0.9' d='M296 166.4Q296 170 299.6 170Q296 170 296 173.6Q296 170 292.4 170Q296 170 296 166.4Z'/%3E%3Ccircle cx='296' cy='170' r='0.9' opacity='0.9'/%3E%3Cpath opacity='0.65' d='M150 125.8Q150 128 152.2 128Q150 128 150 130.2Q150 128 147.8 128Q150 128 150 125.8Z'/%3E%3Ccircle cx='150' cy='128' r='0.55' opacity='0.65'/%3E%3Cpath opacity='0.8' d='M88 259.2Q88 262 90.8 262Q88 262 88 264.8Q88 262 85.2 262Q88 262 88 259.2Z'/%3E%3Ccircle cx='88' cy='262' r='0.7' opacity='0.8'/%3E%3Cpath opacity='0.6' d='M250 298.0Q250 300 252.0 300Q250 300 250 302.0Q250 300 248.0 300Q250 300 250 298.0Z'/%3E%3Ccircle cx='250' cy='300' r='0.5' opacity='0.6'/%3E%3C/g%3E%3C/svg%3E"); --hw-sky-b-size: 330px 330px;
+  --hw-dusk: radial-gradient(95% 34% at 50% 0%, #ff8f5238, #ff8f5200 72%), linear-gradient(180deg, #4a1e46 0px, #3d1b41 140px, #2d1535 290px, #1c1022 460px, #120d16 620px);
+  --hw-glow: radial-gradient(closest-side, #ffd79a30 0%, #ffc48018 38%, #9d6bff12 66%, #9d6bff00 100%);
+}
+[data-style="halloween"] #fx { display: block; position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; contain: strict; }
+[dir="rtl"][data-style="halloween"] #fx { transform: scaleX(-1); } /* the moon sits at the start side in Persian */
+[data-style="halloween"] #fx i { position: absolute; display: block; }
+/* stars (dark) / warm specks (light): two tiles twinkling out of step; the light specks also drift up by exactly one tile */
+[data-style="halloween"] #fx i:nth-child(1), [data-style="halloween"] #fx i:nth-child(2) { top: 0; left: 0; right: 0; bottom: -300px; }
+[data-style="halloween"] #fx i:nth-child(1) { background: var(--hw-sky-a) 0 0 / var(--hw-sky-a-size) repeat; opacity: .6; animation: hwN-twA 5.5s ease-in-out -2.1s infinite alternate, hwN-upA 46s linear -17s infinite; }
+[data-style="halloween"] #fx i:nth-child(2) { background: var(--hw-sky-b) 0 0 / var(--hw-sky-b-size) repeat; opacity: .5; animation: hwN-twB 7.5s ease-in-out -5.3s infinite alternate, hwN-upB 58s linear -31s infinite; }
+[data-style="halloween"][data-theme="dark"] #fx i:nth-child(1) { animation-name: hwN-twA, none; }
+[data-style="halloween"][data-theme="dark"] #fx i:nth-child(2) { animation-name: hwN-twB, none; }
+@keyframes hwN-twA { from { opacity: .18; } to { opacity: .95; } }
+@keyframes hwN-twB { from { opacity: .9; } to { opacity: .12; } }
+@keyframes hwN-upA { to { transform: translate3d(0, -300px, 0); } }
+@keyframes hwN-upB { to { transform: translate3d(0, -260px, 0); } }
+/* nightfall: the dusk (light: golden hour) wash fades out once when the app opens; the stars come out from under it */
+[data-style="halloween"] #fx i:nth-child(3) { inset: 0; background: var(--hw-dusk); opacity: 0; animation: hwN-dusk 6.5s cubic-bezier(.45, 0, .4, 1) both; }
+@keyframes hwN-dusk { from { opacity: 1; } to { opacity: 0; } }
+/* moonlight around the moon behind the gear (moon centre = column end - 30 px, 34 px down): rises once, then breathes */
+[data-style="halloween"] #fx i:nth-child(4) { width: 300px; height: 300px; top: calc(env(safe-area-inset-top, 0px) + 34px - 150px); left: calc(max(0px, 50vw - 280px) + min(100vw, 560px) - 180px);
+  animation: hwN-rise 6.5s cubic-bezier(.2, .6, .25, 1) both; }
+[data-style="halloween"]:not([data-theme="dark"]) #fx i:nth-child(4) { animation-name: hwN-settle; }
+/* dark: the moonlight fades in below the screen's top edge (the box top is 116 px above it), so it never meets the status bar in a seam */
+[data-style="halloween"][data-theme="dark"] #fx i:nth-child(4) { -webkit-mask-image: linear-gradient(180deg, transparent 116px, #000 164px); mask-image: linear-gradient(180deg, transparent 116px, #000 164px); }
+[data-style="halloween"] #fx i:nth-child(4)::before { content: ""; position: absolute; inset: 0; background: var(--hw-glow); animation: hwN-glow 8s ease-in-out -3s infinite alternate; }
+@keyframes hwN-rise { from { transform: translate3d(0, 70px, 0) scale(.75); } to { transform: none; } }
+/* dark: the moonlight sits UNDER the dusk wash, so it comes out as the dusk fades (no second opacity animation on it) */
+[data-style="halloween"][data-theme="dark"] #fx i:nth-child(3) { z-index: 1; }
+[data-style="halloween"][data-theme="dark"] #fx i:nth-child(n+5) { z-index: 2; }
+@keyframes hwN-settle { from { transform: translate3d(0, -36px, 0) scale(1.5); } to { transform: none; } }
+@keyframes hwN-glow { from { opacity: .6; } to { opacity: 1; } }
+/* bats: the <i> is as wide as the page column (so translateX % = share of the column) and 0 px tall; the bat is drawn around its
+   top-left corner: wings (::before, flapping with scaleY around the shoulders) under the body (::after) */
+[data-style="halloween"] #fx i:nth-child(n+5) { left: max(0px, 50vw - 280px); top: env(safe-area-inset-top, 0px); width: min(100vw, 560px); height: 0; transform-origin: 0 0; will-change: transform; }
+[data-style="halloween"] #fx i:nth-child(n+5)::before, [data-style="halloween"] #fx i:nth-child(n+5)::after { content: ""; position: absolute; left: calc(var(--bw) / -2); top: calc(var(--bw) / -4); width: var(--bw); height: calc(var(--bw) / 2); background: var(--hw-batb) 0 0 / 100% 100% no-repeat; }
+[data-style="halloween"] #fx i:nth-child(n+5)::before { background-image: var(--hw-batw); will-change: transform; animation: hwN-flap var(--flap) ease-in-out var(--fd) infinite; }
+@keyframes hwN-flap { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(-.65); } }
+/* the bats and the moonlight belong to the sky at the top of the page: once the page is scrolled (the eyebrow / title / day pill
+   move up into the bat strip) they fade out with the scroll (scroll-driven, still compositor only; the glow keeps its rise) */
+@keyframes hwN-hide { to { opacity: 0; } }
+@supports (animation-timeline: scroll()) {
+  [data-style="halloween"] #fx i:nth-child(n+5)::before { animation: hwN-flap var(--flap) ease-in-out var(--fd) infinite, hwN-hide linear both; animation-timeline: auto, scroll(root); animation-range: normal, 2px 14px; }
+  [data-style="halloween"] #fx i:nth-child(n+5)::after { animation: hwN-hide linear both; animation-timeline: scroll(root); animation-range: 2px 14px; }
+  [data-style="halloween"] #fx i:nth-child(4) { animation: hwN-rise 6.5s cubic-bezier(.2, .6, .25, 1) both, hwN-hide linear both; animation-timeline: auto, scroll(root); animation-range: normal, 4px 64px; }
+  [data-style="halloween"]:not([data-theme="dark"]) #fx i:nth-child(4) { animation-name: hwN-settle, hwN-hide; }
+}
+/* no moon on this screen (the running workout): no moonlight either */
+[data-style="halloween"] body:not(:has(.hd > .round:last-child)) #fx i:nth-child(4) { visibility: hidden; }
+[data-style="halloween"] #fx i:nth-child(5) { --bw: 26px; --flap: 0.48s; --fd: -0.11s; transform: translate3d(calc(100% - 96px), 6px, 0); opacity: 1; animation: hwN-bat1 17s linear -2.4s infinite; }
+[data-style="halloween"] #fx i:nth-child(6) { --bw: 20px; --flap: 0.42s; --fd: -0.27s; transform: translate3d(31%, 6px, 0); opacity: 1; animation: hwN-bat2 23s linear -2.8s infinite; }
+[data-style="halloween"] #fx i:nth-child(7) { --bw: 13px; --flap: 0.34s; --fd: -0.05s; transform: translate3d(58%, 4px, 0); opacity: 1; animation: hwN-bat3 31s linear -15.5s infinite; }
+[data-style="halloween"] #fx i:nth-child(8) { --bw: 17px; --flap: 0.4s; --fd: -0.31s; transform: translate3d(0px, -40px, 0); opacity: 0; animation: hwN-bat4 19s linear -14.25s infinite; }
+/* the spider in the empty "New routine" tile hangs from the web on its thread and slowly goes down and up with a tiny sway
+   (thread = ::before, scaleY from the top; spider = ::after, moved by the same amount; both turn around the thread's top).
+   Lowest point: spider bottom 60 px from the tile top, above the "+" (which starts 68 px down at the smallest tile). */
+[data-style="halloween"] .add-tile { position: relative; isolation: isolate; }
+[data-style="halloween"] .add-tile::before, [data-style="halloween"] .add-tile::after { content: ""; position: absolute; z-index: -1; pointer-events: none; will-change: transform; }
+[data-style="halloween"] .add-tile::before { top: 0; inset-inline-end: 45.5px; width: 1px; height: 40px; background: var(--hw-thread); transform-origin: 50% 0; animation: hwN-thread 13s linear -1.6s infinite; }
+[data-style="halloween"] .add-tile::after { top: 38px; inset-inline-end: 34px; width: 24px; height: 20px; background: var(--hw-spider2) 0 0 / 24px 20px no-repeat; transform-origin: 12px -38px; animation: hwN-spider 13s linear -1.6s infinite; }
+/* pause while a sheet or pop-up is open (same rule as the old twinkle) */
+[data-style="halloween"] body:has(#sheets > .sheet-wrap.open, #sheets > .popup-wrap, #sheets > .celebrate) #fx i, [data-style="halloween"] body:has(#sheets > .sheet-wrap.open, #sheets > .popup-wrap, #sheets > .celebrate) #fx i::before,
+[data-style="halloween"] body:has(#sheets > .sheet-wrap.open, #sheets > .popup-wrap, #sheets > .celebrate) .add-tile::before, [data-style="halloween"] body:has(#sheets > .sheet-wrap.open, #sheets > .popup-wrap, #sheets > .celebrate) .add-tile::after { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  [data-style="halloween"] #fx i, [data-style="halloween"] #fx i::before, [data-style="halloween"] .add-tile::before, [data-style="halloween"] .add-tile::after { animation: none !important; }
+  @supports (animation-timeline: scroll()) { /* still frame: the resting bats still step aside when the page scrolls (no movement, only a fade) */
+    [data-style="halloween"] #fx i:nth-child(n+5)::before, [data-style="halloween"] #fx i:nth-child(n+5)::after { animation: hwN-hide linear both !important; animation-timeline: scroll(root) !important; animation-range: 2px 14px !important; }
+    [data-style="halloween"] #fx i:nth-child(4) { animation: hwN-hide linear both !important; animation-timeline: scroll(root) !important; animation-range: 4px 64px !important; }
+  }
+}
+@keyframes hwN-bat1 {
+  0% { transform: translate3d(calc(100% - 25px), 11px, 0) rotate(4.6deg); opacity: 0; }
+  1.76% { transform: translate3d(calc(100% - 28.8px), 9.7px, 0) rotate(13.2deg); opacity: 0.35; }
+  3.53% { transform: translate3d(calc(100% - 34.4px), 6.5px, 0) rotate(14deg); opacity: 0.71; }
+  4.71% { transform: translate3d(calc(100% - 38.4px), 4.8px, 0) rotate(9.1deg); opacity: 0.84; }
+  6.47% { transform: translate3d(calc(100% - 45.2px), 3.5px, 0) rotate(1.8deg); opacity: 0.92; }
+  8.82% { transform: translate3d(calc(100% - 55.2px), 4.1px, 0) rotate(-4.7deg); opacity: 1; }
+  11.18% { transform: translate3d(calc(100% - 65.1px), 5.9px, 0) rotate(-4.4deg); opacity: 1; }
+  13.53% { transform: translate3d(calc(100.1% - 76.4px), 6.8px, 0) rotate(0.1deg); opacity: 1; }
+  16.47% { transform: translate3d(calc(102.35% - 96.7px), 5.6px, 0) rotate(4.2deg); opacity: 1; }
+  19.41% { transform: translate3d(calc(101.34% - 106.2px), 4.2px, 0) rotate(0.7deg); opacity: 1; }
+  20% { transform: translate3d(calc(100% - 104px), 4.2px, 0) rotate(-0.6deg); opacity: 1; }
+  22.35% { transform: translate3d(calc(94.01% - 88.7px), 5.3px, 0) rotate(-8.3deg); opacity: 1; }
+  24.12% { transform: translate3d(calc(87.64% - 70.3px), 6.7px, 0) rotate(-8.5deg); opacity: 1; }
+  26.47% { transform: translate3d(calc(78.05% - 42.1px), 7.9px, 0) rotate(-1deg); opacity: 1; }
+  28.82% { transform: translate3d(calc(68.78% - 16.1px), 7.1px, 0) rotate(5.8deg); opacity: 1; }
+  31.18% { transform: translate3d(calc(61.56% + 0.8px), 5.1px, 0) rotate(5.1deg); opacity: 1; }
+  33.53% { transform: translate3d(calc(56.62% + 7.1px), 4px, 0) rotate(0.5deg); opacity: 1; }
+  35.88% { transform: translate3d(calc(52.9% + 7.1px), 4.8px, 0) rotate(-3deg); opacity: 1; }
+  38.82% { transform: translate3d(calc(49.14% + 3.1px), 6.7px, 0) rotate(-2deg); opacity: 1; }
+  41.18% { transform: translate3d(calc(46.15% + 0.3px), 6.7px, 0) rotate(2.1deg); opacity: 1; }
+  44.12% { transform: translate3d(41.57%, 4.7px, 0) rotate(3.4deg); opacity: 1; }
+  46.47% { transform: translate3d(37.77%, 3.7px, 0) rotate(0.4deg); opacity: 1; }
+  49.41% { transform: translate3d(33.34%, 4.8px, 0) rotate(-3.8deg); opacity: 1; }
+  51.18% { transform: translate3d(30.99%, 5.9px, 0) rotate(-3deg); opacity: 1; }
+  52.35% { transform: translate3d(29.34%, 6.1px, 0) rotate(1.2deg); opacity: 1; }
+  54.12% { transform: translate3d(26.58%, 4.7px, 0) rotate(7.6deg); opacity: 1; }
+  55.88% { transform: translate3d(24.39%, 1.4px, 0) rotate(14deg); opacity: 1; }
+  58.24% { transform: translate3d(21.73%, -5.4px, 0) rotate(14deg); opacity: 0.96; }
+  61.18% { transform: translate3d(18.44%, -16.1px, 0) rotate(14deg); opacity: 0.47; }
+  63.53% { transform: translate3d(16.33%, -22.9px, 0) rotate(14deg); opacity: 0.08; }
+  64.71% { transform: translate3d(15.57%, -25.4px, 0) rotate(14deg); opacity: 0; }
+  67.06% { transform: translate3d(14.61%, -28.3px, 0) rotate(14deg); opacity: 0; }
+  70% { transform: translate3d(14%, -30px, 0) rotate(14deg); opacity: 0; }
+  70.59% { transform: translate3d(13.98%, -30.1px, 0) rotate(6.1deg); opacity: 0; }
+  80.59% { transform: translate3d(13.85%, -30.4px, 0) rotate(0.3deg); opacity: 0; }
+  93.53% { transform: translate3d(13.96%, -30.1px, 0) rotate(2deg); opacity: 0; }
+  100% { transform: translate3d(14%, -30px, 0) rotate(0.1deg); opacity: 0; }
+}
+@keyframes hwN-bat2 {
+  0% { transform: translate3d(4%, -24px, 0) rotate(14deg); opacity: 0; }
+  1.74% { transform: translate3d(5.25%, -19.2px, 0) rotate(14deg); opacity: 0.35; }
+  4.35% { transform: translate3d(8.16%, -11.8px, 0) rotate(14deg); opacity: 0.87; }
+  5.22% { transform: translate3d(9.28%, -9.1px, 0) rotate(14deg); opacity: 1; }
+  7.83% { transform: translate3d(12.81%, 0.9px, 0) rotate(14deg); opacity: 1; }
+  8.7% { transform: translate3d(14.27%, 3.9px, 0) rotate(12.3deg); opacity: 1; }
+  10% { transform: translate3d(17%, 6.8px, 0) rotate(4.6deg); opacity: 1; }
+  10.87% { transform: translate3d(17.91%, 6.9px, 0) rotate(-1.4deg); opacity: 1; }
+  12.17% { transform: translate3d(19.4%, 6.2px, 0) rotate(-4.9deg); opacity: 1; }
+  13.91% { transform: translate3d(21.59%, 5px, 0) rotate(-2.2deg); opacity: 1; }
+  15.65% { transform: translate3d(23.95%, 5.3px, 0) rotate(3.9deg); opacity: 1; }
+  17.39% { transform: translate3d(26.42%, 7.1px, 0) rotate(6.2deg); opacity: 1; }
+  19.57% { transform: translate3d(29.56%, 8.8px, 0) rotate(0.8deg); opacity: 1; }
+  21.3% { transform: translate3d(32.03%, 8px, 0) rotate(-5deg); opacity: 1; }
+  23.04% { transform: translate3d(34.45%, 6.2px, 0) rotate(-5.5deg); opacity: 1; }
+  24.78% { transform: translate3d(36.94%, 5.2px, 0) rotate(-0.2deg); opacity: 1; }
+  26.96% { transform: translate3d(40.1%, 6.5px, 0) rotate(5.4deg); opacity: 1; }
+  28.7% { transform: translate3d(42.64%, 8px, 0) rotate(3.1deg); opacity: 1; }
+  30.43% { transform: translate3d(45.14%, 8px, 0) rotate(-3.2deg); opacity: 1; }
+  32.17% { transform: translate3d(47.57%, 6.3px, 0) rotate(-7deg); opacity: 1; }
+  33.48% { transform: translate3d(49.32%, 4.8px, 0) rotate(-5.4deg); opacity: 1; }
+  35.22% { transform: translate3d(51.88%, 4.2px, 0) rotate(1.3deg); opacity: 1; }
+  36.96% { transform: translate3d(54.54%, 5.5px, 0) rotate(5.5deg); opacity: 1; }
+  38.7% { transform: translate3d(57.12%, 7.2px, 0) rotate(3.6deg); opacity: 1; }
+  40.43% { transform: translate3d(59.57%, 7.3px, 0) rotate(-3.2deg); opacity: 1; }
+  42.17% { transform: translate3d(61.85%, 5.5px, 0) rotate(-8deg); opacity: 1; }
+  43.48% { transform: translate3d(63.41%, 3.9px, 0) rotate(-7.3deg); opacity: 1; }
+  44.35% { transform: translate3d(64.62%, 3.1px, 0) rotate(-3.3deg); opacity: 1; }
+  46.09% { transform: translate3d(67.31%, 3px, 0) rotate(2.6deg); opacity: 1; }
+  47.39% { transform: translate3d(68.98%, 3.7px, 0) rotate(2.7deg); opacity: 1; }
+  48.7% { transform: translate3d(70.5%, 3.7px, 0) rotate(-4.3deg); opacity: 1; }
+  50% { transform: translate3d(72%, 1.8px, 0) rotate(-14deg); opacity: 1; }
+  50.87% { transform: translate3d(73.01%, -1px, 0) rotate(-14deg); opacity: 0.86; }
+  52.61% { transform: translate3d(74.96%, -9.5px, 0) rotate(-14deg); opacity: 0.57; }
+  53.91% { transform: translate3d(76.29%, -15.5px, 0) rotate(-14deg); opacity: 0.35; }
+  55.22% { transform: translate3d(77.43%, -20px, 0) rotate(-14deg); opacity: 0.13; }
+  56.09% { transform: translate3d(78.09%, -22.3px, 0) rotate(-14deg); opacity: 0; }
+  57.39% { transform: translate3d(79.07%, -26.1px, 0) rotate(-14deg); opacity: 0; }
+  59.13% { transform: translate3d(79.77%, -29.1px, 0) rotate(-14deg); opacity: 0; }
+  60% { transform: translate3d(80%, -30px, 0) rotate(-14deg); opacity: 0; }
+  60.43% { transform: translate3d(80.01%, -30px, 0) rotate(-4.7deg); opacity: 0; }
+  74.78% { transform: translate3d(80.15%, -30.6px, 0) rotate(-0.3deg); opacity: 0; }
+  95.22% { transform: translate3d(80.01%, -30.1px, 0) rotate(-1deg); opacity: 0; }
+  100% { transform: translate3d(80%, -30px, 0) rotate(-0deg); opacity: 0; }
+}
+@keyframes hwN-bat3 {
+  0% { transform: translate3d(calc(100% + 26px), 5px, 0) rotate(-4.5deg); opacity: 0; }
+  0.32% { transform: translate3d(calc(100.07% + 25.3px), 5.1px, 0) rotate(-4.4deg); opacity: 0.08; }
+  0.65% { transform: translate3d(calc(100.24% + 24.5px), 5.1px, 0) rotate(2.8deg); opacity: 0.16; }
+  0.97% { transform: translate3d(calc(100.49% + 23.5px), 5px, 0) rotate(12.2deg); opacity: 0.24; }
+  1.61% { transform: translate3d(calc(101.07% + 21.3px), 4.6px, 0) rotate(14deg); opacity: 0.4; }
+  2.26% { transform: translate3d(calc(101.53% + 18.7px), 3.9px, 0) rotate(14deg); opacity: 0.56; }
+  2.9% { transform: translate3d(calc(101.59% + 16.1px), 3.1px, 0) rotate(4.3deg); opacity: 0.73; }
+  3.55% { transform: translate3d(calc(100.98% + 13.6px), 2.8px, 0) rotate(0.3deg); opacity: 0.89; }
+  3.87% { transform: translate3d(calc(100.33% + 12.4px), 2.9px, 0) rotate(-0.8deg); opacity: 0.97; }
+  4.19% { transform: translate3d(calc(99.86% + 11.8px), 3px, 0) rotate(-2.9deg); opacity: 1; }
+  4.52% { transform: translate3d(calc(99.62% + 11.6px), 3.2px, 0) rotate(-5.9deg); opacity: 1; }
+  5.81% { transform: translate3d(calc(98.52% + 10.5px), 4.5px, 0) rotate(-6.5deg); opacity: 1; }
+  7.42% { transform: translate3d(calc(96.82% + 9.1px), 5.3px, 0) rotate(0.4deg); opacity: 1; }
+  9.03% { transform: translate3d(calc(94.84% + 7.7px), 4.3px, 0) rotate(4.6deg); opacity: 1; }
+  10.65% { transform: translate3d(calc(92.63% + 6.3px), 3.3px, 0) rotate(0.8deg); opacity: 1; }
+  12.26% { transform: translate3d(calc(90.23% + 4.9px), 4px, 0) rotate(-4.5deg); opacity: 1; }
+  13.87% { transform: translate3d(calc(87.71% + 3.6px), 5.7px, 0) rotate(-3.2deg); opacity: 1; }
+  15.48% { transform: translate3d(calc(85.13% + 2.5px), 5.8px, 0) rotate(2.5deg); opacity: 1; }
+  17.1% { transform: translate3d(calc(82.53% + 1.4px), 4.4px, 0) rotate(3.8deg); opacity: 1; }
+  18.71% { transform: translate3d(calc(79.98% + 0.6px), 3.9px, 0) rotate(-1.3deg); opacity: 1; }
+  20.32% { transform: translate3d(calc(77.61% - 0.1px), 5.1px, 0) rotate(-5.9deg); opacity: 1; }
+  21.61% { transform: translate3d(calc(76.04% - 0.4px), 6px, 0) rotate(-2deg); opacity: 1; }
+  23.23% { transform: translate3d(calc(74.03% - 0.7px), 5.5px, 0) rotate(5.6deg); opacity: 1; }
+  24.52% { transform: translate3d(calc(72.4% - 0.8px), 4.1px, 0) rotate(6deg); opacity: 1; }
+  26.13% { transform: translate3d(calc(70.33% - 0.9px), 3.3px, 0) rotate(-0.9deg); opacity: 1; }
+  27.42% { transform: translate3d(calc(68.65% - 0.9px), 4.1px, 0) rotate(-5.1deg); opacity: 1; }
+  28.71% { transform: translate3d(calc(66.95% - 0.8px), 5.1px, 0) rotate(-2.9deg); opacity: 1; }
+  30.32% { transform: translate3d(calc(64.82% - 0.7px), 4.8px, 0) rotate(4.7deg); opacity: 1; }
+  31.61% { transform: translate3d(calc(63.11% - 0.6px), 3.5px, 0) rotate(6.7deg); opacity: 1; }
+  33.23% { transform: translate3d(calc(60.96% - 0.5px), 2.3px, 0) rotate(0.7deg); opacity: 1; }
+  34.84% { transform: translate3d(calc(58.81% - 0.3px), 3.1px, 0) rotate(-5.3deg); opacity: 1; }
+  36.13% { transform: translate3d(calc(57.09% - 0.2px), 4.1px, 0) rotate(-3.3deg); opacity: 1; }
+  37.74% { transform: translate3d(calc(54.96% - 0.1px), 4px, 0) rotate(4.2deg); opacity: 1; }
+  39.03% { transform: translate3d(53.26%, 2.8px, 0) rotate(6.1deg); opacity: 1; }
+  40.65% { transform: translate3d(51.16%, 1.8px, 0) rotate(-0.2deg); opacity: 1; }
+  42.26% { transform: translate3d(49.06%, 2.8px, 0) rotate(-6.3deg); opacity: 1; }
+  43.55% { transform: translate3d(calc(47.39% + 0.1px), 4.1px, 0) rotate(-4.3deg); opacity: 1; }
+  45.16% { transform: translate3d(calc(45.29% + 0.1px), 4.2px, 0) rotate(3.3deg); opacity: 1; }
+  46.45% { transform: translate3d(calc(43.61% + 0.2px), 3.2px, 0) rotate(5.2deg); opacity: 1; }
+  48.06% { transform: translate3d(calc(41.52% + 0.3px), 2.5px, 0) rotate(-0.9deg); opacity: 1; }
+  49.68% { transform: translate3d(calc(39.42% + 0.4px), 3.7px, 0) rotate(-6.8deg); opacity: 1; }
+  50.97% { transform: translate3d(calc(37.74% + 0.4px), 5px, 0) rotate(-4.7deg); opacity: 1; }
+  52.58% { transform: translate3d(calc(35.65% + 0.4px), 5.2px, 0) rotate(3.1deg); opacity: 1; }
+  53.87% { transform: translate3d(calc(33.97% + 0.4px), 4.2px, 0) rotate(5.1deg); opacity: 1; }
+  55.48% { transform: translate3d(calc(31.87% + 0.4px), 3.5px, 0) rotate(-0.7deg); opacity: 1; }
+  57.1% { transform: translate3d(calc(29.77% + 0.3px), 4.6px, 0) rotate(-6.4deg); opacity: 1; }
+  58.39% { transform: translate3d(calc(28.1% + 0.2px), 5.9px, 0) rotate(-4.1deg); opacity: 1; }
+  60% { transform: translate3d(26%, 5.9px, 0) rotate(3deg); opacity: 1; }
+  61.61% { transform: translate3d(calc(22.85% - 0.3px), 4.4px, 0) rotate(3.4deg); opacity: 1; }
+  63.23% { transform: translate3d(calc(19.48% - 0.7px), 3.8px, 0) rotate(-0.8deg); opacity: 1; }
+  65.16% { transform: translate3d(calc(15.3% - 1.2px), 5.2px, 0) rotate(-3deg); opacity: 1; }
+  66.77% { transform: translate3d(calc(11.85% - 1.7px), 5.8px, 0) rotate(0.9deg); opacity: 1; }
+  68.71% { transform: translate3d(calc(7.92% - 2.4px), 4.1px, 0) rotate(4.2deg); opacity: 1; }
+  70.32% { transform: translate3d(calc(4.97% - 3.3px), 3px, 0) rotate(0.4deg); opacity: 1; }
+  72.26% { transform: translate3d(calc(1.99% - 4.5px), 4.1px, 0) rotate(-4.8deg); opacity: 1; }
+  73.55% { transform: translate3d(calc(0.45% - 5.6px), 5.1px, 0) rotate(-2.3deg); opacity: 1; }
+  73.87% { transform: translate3d(calc(0.12% - 5.9px), 5.2px, 0) rotate(-0.5deg); opacity: 1; }
+  74.84% { transform: translate3d(calc(-1.7% - 9.6px), 5px, 0) rotate(1.4deg); opacity: 0.79; }
+  75.48% { transform: translate3d(calc(-1.91% - 13.3px), 4.6px, 0) rotate(3.7deg); opacity: 0.63; }
+  76.13% { transform: translate3d(calc(-1.51% - 17.2px), 4.3px, 0) rotate(2.6deg); opacity: 0.47; }
+  77.1% { transform: translate3d(calc(-0.51% - 22.6px), 4.5px, 0) rotate(-9.3deg); opacity: 0.23; }
+  77.42% { transform: translate3d(calc(-0.23% - 24px), 4.6px, 0) rotate(-10.5deg); opacity: 0.15; }
+  78.06% { transform: translate3d(-26px, 5px, 0) rotate(-6.3deg); opacity: 0; }
+  78.39% { transform: translate3d(-26.2px, 5px, 0) rotate(-0.8deg); opacity: 0; }
+  86.13% { transform: translate3d(-27.5px, 5.1px, 0) rotate(-0.1deg); opacity: 0; }
+  100% { transform: translate3d(-26px, 5px, 0) rotate(-0deg); opacity: 0; }
+}
+@keyframes hwN-bat4 {
+  0% { transform: translate3d(48%, -22px, 0) rotate(14deg); opacity: 0; }
+  1.58% { transform: translate3d(49.14%, -17.5px, 0) rotate(14deg); opacity: 0.32; }
+  4.21% { transform: translate3d(52.05%, -9.7px, 0) rotate(14deg); opacity: 0.84; }
+  5.26% { transform: translate3d(53.23%, -7.2px, 0) rotate(14deg); opacity: 1; }
+  7.37% { transform: translate3d(55.11%, -2.8px, 0) rotate(14deg); opacity: 1; }
+  10% { transform: translate3d(57.72%, 3.7px, 0) rotate(14deg); opacity: 1; }
+  11.58% { transform: translate3d(59.5%, 6.4px, 0) rotate(7.6deg); opacity: 1; }
+  13.16% { transform: translate3d(calc(60.9% + 0.5px), 7px, 0) rotate(-0.9deg); opacity: 1; }
+  14.74% { transform: translate3d(calc(61.98% + 2.1px), 6.4px, 0) rotate(-4.8deg); opacity: 1; }
+  16.84% { transform: translate3d(calc(63.44% + 4.6px), 5.2px, 0) rotate(-2.5deg); opacity: 1; }
+  18.95% { transform: translate3d(calc(65.38% + 5.6px), 5.4px, 0) rotate(4deg); opacity: 1; }
+  21.05% { transform: translate3d(calc(68.26% + 3px), 7.1px, 0) rotate(7.5deg); opacity: 1; }
+  22.63% { transform: translate3d(calc(71.78% - 3.7px), 8.4px, 0) rotate(3.8deg); opacity: 1; }
+  24.74% { transform: translate3d(calc(79.94% - 24.1px), 8.5px, 0) rotate(-3.6deg); opacity: 1; }
+  26.84% { transform: translate3d(calc(89.38% - 49.5px), 6.6px, 0) rotate(-7.8deg); opacity: 1; }
+  28.95% { transform: translate3d(calc(97.39% - 70.3px), 4.6px, 0) rotate(-4.7deg); opacity: 1; }
+  31.05% { transform: translate3d(calc(101.79% - 77.9px), 4.4px, 0) rotate(2.5deg); opacity: 1; }
+  33.16% { transform: translate3d(calc(101.77% - 69.7px), 5.8px, 0) rotate(6.8deg); opacity: 1; }
+  35.26% { transform: translate3d(calc(100.2% - 57px), 7.5px, 0) rotate(5.1deg); opacity: 1; }
+  37.37% { transform: translate3d(calc(100% - 48.5px), 8.4px, 0) rotate(2.7deg); opacity: 0.86; }
+  39.47% { transform: translate3d(calc(100% - 41.7px), 9px, 0) rotate(3.7deg); opacity: 0.65; }
+  40.53% { transform: translate3d(calc(100% - 37.6px), 10.1px, 0) rotate(11.5deg); opacity: 0.49; }
+  41.05% { transform: translate3d(calc(100% - 35.2px), 11.3px, 0) rotate(14deg); opacity: 0.39; }
+  42.63% { transform: translate3d(calc(100% - 28.9px), 15.3px, 0) rotate(14deg); opacity: 0.07; }
+  43.16% { transform: translate3d(calc(100% - 28px), 16px, 0) rotate(14deg); opacity: 0; }
+  43.68% { transform: translate3d(calc(100% - 27.9px), 16px, 0) rotate(3deg); opacity: 0; }
+  66.32% { transform: translate3d(calc(100% - 27.1px), 16.4px, 0) rotate(0.4deg); opacity: 0; }
+  100% { transform: translate3d(calc(100% - 28px), 16px, 0) rotate(0deg); opacity: 0; }
+}
+@keyframes hwN-thread {
+  0% { transform: rotate(0deg) scaleY(0.5); }
+  2.5% { transform: rotate(1.45deg) scaleY(0.504); }
+  5% { transform: rotate(2.59deg) scaleY(0.515); }
+  7.5% { transform: rotate(3.16deg) scaleY(0.533); }
+  10% { transform: rotate(3.04deg) scaleY(0.557); }
+  12.5% { transform: rotate(2.26deg) scaleY(0.588); }
+  15% { transform: rotate(0.99deg) scaleY(0.624); }
+  17.5% { transform: rotate(-0.5deg) scaleY(0.664); }
+  20% { transform: rotate(-1.88deg) scaleY(0.707); }
+  22.5% { transform: rotate(-2.85deg) scaleY(0.753); }
+  25% { transform: rotate(-3.2deg) scaleY(0.8); }
+  27.5% { transform: rotate(-2.85deg) scaleY(0.847); }
+  30% { transform: rotate(-1.88deg) scaleY(0.893); }
+  32.5% { transform: rotate(-0.5deg) scaleY(0.936); }
+  35% { transform: rotate(0.99deg) scaleY(0.976); }
+  37.5% { transform: rotate(2.26deg) scaleY(1.012); }
+  40% { transform: rotate(3.04deg) scaleY(1.043); }
+  42.5% { transform: rotate(3.16deg) scaleY(1.067); }
+  45% { transform: rotate(2.59deg) scaleY(1.085); }
+  47.5% { transform: rotate(1.45deg) scaleY(1.096); }
+  50% { transform: rotate(0deg) scaleY(1.1); }
+  52.5% { transform: rotate(-1.45deg) scaleY(1.096); }
+  55% { transform: rotate(-2.59deg) scaleY(1.085); }
+  57.5% { transform: rotate(-3.16deg) scaleY(1.067); }
+  60% { transform: rotate(-3.04deg) scaleY(1.043); }
+  62.5% { transform: rotate(-2.26deg) scaleY(1.012); }
+  65% { transform: rotate(-0.99deg) scaleY(0.976); }
+  67.5% { transform: rotate(0.5deg) scaleY(0.936); }
+  70% { transform: rotate(1.88deg) scaleY(0.893); }
+  72.5% { transform: rotate(2.85deg) scaleY(0.847); }
+  75% { transform: rotate(3.2deg) scaleY(0.8); }
+  77.5% { transform: rotate(2.85deg) scaleY(0.753); }
+  80% { transform: rotate(1.88deg) scaleY(0.707); }
+  82.5% { transform: rotate(0.5deg) scaleY(0.664); }
+  85% { transform: rotate(-0.99deg) scaleY(0.624); }
+  87.5% { transform: rotate(-2.26deg) scaleY(0.588); }
+  90% { transform: rotate(-3.04deg) scaleY(0.557); }
+  92.5% { transform: rotate(-3.16deg) scaleY(0.533); }
+  95% { transform: rotate(-2.59deg) scaleY(0.515); }
+  97.5% { transform: rotate(-1.45deg) scaleY(0.504); }
+  100% { transform: rotate(-0deg) scaleY(0.5); }
+}
+@keyframes hwN-spider {
+  0% { transform: rotate(0deg) translate3d(0, -20px, 0); }
+  2.5% { transform: rotate(1.45deg) translate3d(0, -19.85px, 0); }
+  5% { transform: rotate(2.59deg) translate3d(0, -19.41px, 0); }
+  7.5% { transform: rotate(3.16deg) translate3d(0, -18.69px, 0); }
+  10% { transform: rotate(3.04deg) translate3d(0, -17.71px, 0); }
+  12.5% { transform: rotate(2.26deg) translate3d(0, -16.49px, 0); }
+  15% { transform: rotate(0.99deg) translate3d(0, -15.05px, 0); }
+  17.5% { transform: rotate(-0.5deg) translate3d(0, -13.45px, 0); }
+  20% { transform: rotate(-1.88deg) translate3d(0, -11.71px, 0); }
+  22.5% { transform: rotate(-2.85deg) translate3d(0, -9.88px, 0); }
+  25% { transform: rotate(-3.2deg) translate3d(0, -8px, 0); }
+  27.5% { transform: rotate(-2.85deg) translate3d(0, -6.12px, 0); }
+  30% { transform: rotate(-1.88deg) translate3d(0, -4.29px, 0); }
+  32.5% { transform: rotate(-0.5deg) translate3d(0, -2.55px, 0); }
+  35% { transform: rotate(0.99deg) translate3d(0, -0.95px, 0); }
+  37.5% { transform: rotate(2.26deg) translate3d(0, 0.49px, 0); }
+  40% { transform: rotate(3.04deg) translate3d(0, 1.71px, 0); }
+  42.5% { transform: rotate(3.16deg) translate3d(0, 2.69px, 0); }
+  45% { transform: rotate(2.59deg) translate3d(0, 3.41px, 0); }
+  47.5% { transform: rotate(1.45deg) translate3d(0, 3.85px, 0); }
+  50% { transform: rotate(0deg) translate3d(0, 4px, 0); }
+  52.5% { transform: rotate(-1.45deg) translate3d(0, 3.85px, 0); }
+  55% { transform: rotate(-2.59deg) translate3d(0, 3.41px, 0); }
+  57.5% { transform: rotate(-3.16deg) translate3d(0, 2.69px, 0); }
+  60% { transform: rotate(-3.04deg) translate3d(0, 1.71px, 0); }
+  62.5% { transform: rotate(-2.26deg) translate3d(0, 0.49px, 0); }
+  65% { transform: rotate(-0.99deg) translate3d(0, -0.95px, 0); }
+  67.5% { transform: rotate(0.5deg) translate3d(0, -2.55px, 0); }
+  70% { transform: rotate(1.88deg) translate3d(0, -4.29px, 0); }
+  72.5% { transform: rotate(2.85deg) translate3d(0, -6.12px, 0); }
+  75% { transform: rotate(3.2deg) translate3d(0, -8px, 0); }
+  77.5% { transform: rotate(2.85deg) translate3d(0, -9.88px, 0); }
+  80% { transform: rotate(1.88deg) translate3d(0, -11.71px, 0); }
+  82.5% { transform: rotate(0.5deg) translate3d(0, -13.45px, 0); }
+  85% { transform: rotate(-0.99deg) translate3d(0, -15.05px, 0); }
+  87.5% { transform: rotate(-2.26deg) translate3d(0, -16.49px, 0); }
+  90% { transform: rotate(-3.04deg) translate3d(0, -17.71px, 0); }
+  92.5% { transform: rotate(-3.16deg) translate3d(0, -18.69px, 0); }
+  95% { transform: rotate(-2.59deg) translate3d(0, -19.41px, 0); }
+  97.5% { transform: rotate(-1.45deg) translate3d(0, -19.85px, 0); }
+  100% { transform: rotate(-0deg) translate3d(0, -20px, 0); }
+}

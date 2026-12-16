@@ -18,6 +18,36 @@ phone's data is tied to the web address and database name, so never rename those
   `data-style` and `data-theme`; all colours are CSS variables in `css/app.css`. Fonts are bundled in
   `fonts/` (OFL). Styles mocked up and NOT chosen: sci-fi HUD, athletic dark, pixel retro
   (`docs/layout/themes/`). Do not add game features back.
+- **Seasonal styles, 0.25.1 (owner, 15 Dec 2026: "with those pictures [Omega Scans manga site] I want a christmas theme, and make
+  an haloween theme ahead of time"):** Settings → Style is a 2 × 2 grid (`.seg.grid2`): Clean / Logbook / Christmas / Halloween,
+  each light + dark. `css/christmas.css` and `css/halloween.css` (linked after app.css, in CORE; every rule scoped under
+  `[data-style="christmas"|"halloween"]`); shared `@font-face` Archivo Black in app.css (`fonts/archivo-black.woff2`, OFL,
+  credited in About); Persian uses Vazirmatn 900 instead. Made by a design workflow per style (3 candidates: close to the
+  reference / pixel art / Danish hygge or elegant spooky → judge on screenshots → winner refined with grafts); final notes
+  + scripts were in the scratchpad (not kept). Christmas = navy night sky, snow drifts in the top corners, purple hero cards
+  (weekly report = red-to-green "event" card), tilted red NEXT / NOW stickers, coral-red main buttons, blurple second buttons,
+  pixel ornament by each tab title (tree / candy cane / gift / snowman; `margin-inline-end: -40px` + `.hd > .grow` clip, so a
+  title never wraps), pine sprig in the New routine tile, string of lights in the tab bar's own top 8 px; light = "snowy
+  morning" (ice blue `#e8eff7`). Halloween = purple-black night, moon behind the gear (needs :has()), small bats in the top
+  corners, cobwebs in fixed cards' empty corners, spider in the New routine tile, pumpkin-orange buttons + stickers, bat sheet
+  handle, jack-o'-lantern done days; light = "harvest afternoon" (parchment `#f6ead8`). Decorations are page-background layers
+  or `z-index: -1` pseudo-elements with pointer-events none; the twinkle layer only animates opacity, pauses while a sheet is
+  open, off under reduced motion. `BAR_COLOURS` in js/app.js = each style's `--bg`. Approval pictures:
+  `docs/layout/themes/{christmas,halloween}-{light,dark}.jpg`. Base fixes found on the way (every style): celebration pop-up
+  `#c2410c → #be123c` (white text was 2.3:1), light `.burnt` `#c2410c`, rest "Rest" label opacity 1, `.chips.scroll .chip`
+  flex none (Persian meal chips), `.versions .chip` wraps, `.fits-link` spacing, Logbook light `.anim` blended once (both
+  animation frames showed at once).
+  **Live animations (owner, 16 Dec 2026: "cute live animation ... snow falling beautifully with 0 delay ... nightfall, spider, bats ... no
+  need to press anything"):** CSS only, in each style's css file, on the `#fx` layer (`<div id="fx">` with 8 `<i>`, first child of body;
+  hidden in app.css, fixed, z-index -1, pointer-events none). Only transform/opacity animate; negative delays = already moving on the first
+  frame; paused while a sheet / pop-up / celebration is open (`body:has(#sheets > .sheet-wrap.open, #sheets > .popup-wrap, #sheets >
+  .celebrate)`); still pictures under reduced motion. Christmas: 3 depths of falling snow tiles (far / mid / near, sway + fall, seamless
+  tile loops; generator scripts were in the scratchpad, not kept), top fade mask, page-colour `--x-halo` text-shadow on text that sits on
+  the page, Loading screen see-through. Halloween: nightfall (dusk wash fades over 6.5 s on open; light = golden hour), twinkling stars,
+  breathing moonlight, 4 flapping bats in the strip above the first text line (fade out when the page scrolls: scroll-driven
+  `animation-timeline: scroll(root)` inside @supports, Chrome 115+), spider bobbing on its thread in the New routine tile. First frame:
+  applyTheme() saves localStorage `lifestyle.look` {s: style, t: theme setting} and an inline script in index.html's <head> sets
+  data-style / data-theme from it before the first paint (no white flash before the dark / seasonal background, every style).
 - **Android bottom button bar (back/home/recents):** a page cannot change it. For an installed app, Chrome
   156+ paints it from the manifest `theme_color`; older Chrome paints it from the manifest `background_color`.
   Both are fixed at install time. So: no `theme_color` (newer Chrome then follows the PHONE's light/dark

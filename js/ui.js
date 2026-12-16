@@ -150,24 +150,24 @@ export const numInput = (value, attrs = {}) => h('input', { type: 'text', inputM
 // Simple line chart. points: [{label, y}]
 export function lineChart(points, { unit = '', height = 150 } = {}) {
   if (points.length < 2) return h('div', { class: 'empty small' }, points.length ? t('One entry so far. Add another to see a trend line.') : t('No data yet.'));
-  const W = 320, H = height, pl = 34, pr = 8, pt = 10, pb = 20;
+  const W = 320, H = height, pl = 56, pr = 8, pt = 12, pb = 26; // labels are 17 units: ≥ 13.5 px even when a 320 px phone shrinks the chart to ~256 px
   const ys = points.map(p => p.y); let lo = Math.min(...ys), hi = Math.max(...ys);
   if (hi === lo) { hi += 1; lo -= 1; }
   const pad = (hi - lo) * 0.12; lo -= pad; hi += pad;
   const x = i => pl + (i / (points.length - 1)) * (W - pl - pr), y = v => pt + (1 - (v - lo) / (hi - lo)) * (H - pt - pb);
   const d = points.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(p.y).toFixed(1)}`).join(' ');
-  const grid = [0, 0.5, 1].map(f => { const v = lo + (hi - lo) * f; return `<line x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}" class="grid"/><text x="${pl - 5}" y="${y(v) + 3}" text-anchor="end">${fmt(v, hi - lo < 10 ? 1 : 0)}</text>`; }).join('');
+  const grid = [0, 0.5, 1].map(f => { const v = lo + (hi - lo) * f; return `<line x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}" class="grid"/><text x="${pl - 6}" y="${y(v) + 5}" text-anchor="end">${fmt(v, hi - lo < 10 ? 1 : 0)}</text>`; }).join('');
   const last = points[points.length - 1];
   return h('div', { class: 'chart', html: `<svg viewBox="0 0 ${W} ${H}" direction="ltr" style="direction:ltr" role="img" aria-label="${t('Trend chart')}">${grid}
     <path d="${d} L${x(points.length - 1)} ${H - pb} L${pl} ${H - pb} Z" class="area"/><path d="${d}" class="line"/>
     <circle cx="${x(points.length - 1)}" cy="${y(last.y)}" r="3.5" class="dot"/>
-    <text x="${pl}" y="${H - 5}">${points[0].label}</text><text x="${W - pr}" y="${H - 5}" text-anchor="end">${last.label}</text></svg>
+    <text x="${pl}" y="${H - 6}">${points[0].label}</text><text x="${W - pr}" y="${H - 6}" text-anchor="end">${last.label}</text></svg>
     <div class="chart-now">${fmt(last.y, 1)} ${unit}</div>` });
 }
 
 // Bar chart with an optional goal line. bars: [{label, y}]
 export function barChart(bars, { goal = 0, height = 130 } = {}) {
-  const W = 320, H = height, pl = 6, pr = 6, pt = 8, pb = 18;
+  const W = 320, H = height, pl = 6, pr = 6, pt = 8, pb = 24;
   const hi = Math.max(goal * 1.15, ...bars.map(b => b.y), 1);
   const bw = (W - pl - pr) / bars.length, y = v => pt + (1 - v / hi) * (H - pt - pb);
   const rects = bars.map((b, i) => `<rect x="${pl + i * bw + 2}" y="${y(b.y)}" width="${bw - 4}" height="${Math.max(0, H - pb - y(b.y))}" rx="2" class="${goal && b.y > goal * 1.1 ? 'over' : b.y > 0 ? 'on' : ''}"/>${bars.length <= 14 ? `<text x="${pl + i * bw + bw / 2}" y="${H - 5}" text-anchor="middle">${b.label}</text>` : ''}`).join('');
