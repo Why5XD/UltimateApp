@@ -912,6 +912,9 @@ About, hidden inside the app); data moved over once with Export/Import backup (W
   them (never delete stores) but don't use them.
 - All paths are relative (the app is hosted in a sub-folder on GitHub Pages).
 - Test with a local server (`python3 -m http.server`) and Playwright at phone size before pushing.
+- **Testing scope (owner, 16 Dec 2026, from 0.26.1 on):** before a release, test only what is NEW plus the old parts it
+  touches (overlaps), NOT the whole suite every time; the owner reports bugs found on the phone and we fix them then.
+  Full runs / bug hunts only when the owner asks.
 
 ### Hosting status
 Live on GitHub Pages at https://why5xd.github.io/UltimateApp/ (repo is public, built from `main` root).
