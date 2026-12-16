@@ -11,7 +11,7 @@ const CORE = [
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
   'fonts/caveat.woff2', 'fonts/courier-prime.woff2', 'fonts/courier-prime-bold.woff2', 'fonts/archivo-black.woff2', 'css/christmas.css', 'css/halloween.css',
   'data/foods/foods.json', 'data/foods/everyday.json', 'data/food-icons.json', 'data/sport-icons.json', 'data/exercises/extra-drawings.json', 'data/exercises/aliases.json', 'data/exercises/exercises-drawn.json', 'data/exercises/exercises-extra.json', 'data/exercises/exercises-more.json', 'data/exercises/versions.json', 'data/muscle-map/muscle-map.json',
-  'js/program.js', 'js/program-words.js', 'js/program-import.js', 'js/ai-program.js', 'js/fits.js',
+  'js/program.js', 'js/program-words.js', 'js/program-import.js', 'js/ai-program.js', 'js/ai-recipe.js', 'js/fits.js',
 ];
 // Fingerprints of the big files (data, fonts, icons, libraries), written by tools/release/hashes.py before every release.
 // An update copies a file from the phone's previous copy when its fingerprint is unchanged, so a normal update downloads

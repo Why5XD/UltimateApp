@@ -9,7 +9,7 @@
 import { h, add, db, fmt, numK } from './core.js';
 import { data, searchFoods, foodName } from './data.js';
 import { sheet, field, numInput, toast, confirmBox } from './ui.js';
-import { t, tn, iso, normDigits } from './i18n.js';
+import { t, tn, iso, sep, normDigits } from './i18n.js';
 
 let cache = {}, picks = {};
 export async function loadRecipes() {
@@ -81,15 +81,16 @@ export function recipeEditor(f, r, done) {
     let busy = false;
     const name = h('input', { type: 'text', maxLength: 40, value: r ? r.name : '', placeholder: t('e.g. Mom\'s, Light, With chicken'), 'aria-label': t('Name of this recipe') });
     const cooked = numInput(r && r.cooked && r.cooked !== r.items.reduce((a, x) => a + x.g, 0) ? String(r.cooked) : '', { inputMode: 'numeric', placeholder: t('optional'), 'aria-label': t('Weight of the finished food (g)') });
-    const list = h('div', { class: 'rc-items' }), out = h('div', { class: 'tool-out' });
+    const list = h('div', { class: 'rc-items' }), out = h('div', { class: 'tool-out' }), aiNote = h('div', { class: 'rc-ai-note' });
     const ck = () => { const s = String(cooked.value).trim(); if (!s) return 0; const v = gramsOf(s); return v >= 10 && v <= 50000 ? v : -1; };
     const draw = () => {
       list.replaceChildren(...items.map((x, i) => {
         const fd = data.foodByKey.get(x.key);
-        const gIn = numInput(x.bad ? '' : String(x.g), { inputMode: 'numeric', class: 'rc-g', 'aria-label': t('Grams of {name}', { name: fd ? foodName(fd) : x.name }) });
+        const gIn = numInput(x.bad ? '' : String(x.g), { inputMode: 'numeric', class: 'rc-g' + (x.bad ? ' bad' : ''), 'aria-label': t('Grams of {name}', { name: fd ? foodName(fd) : x.name }) });
         gIn.addEventListener('input', () => { const v = gramsOf(gIn.value); x.bad = !(v >= 1 && v <= 20000); if (!x.bad) x.g = v; gIn.classList.toggle('bad', x.bad); calc(); }); // a typo is refused at Save (not silently the old number)
         return h('div', { class: 'row rc-row' },
-          h('div', { class: 'grow' }, h('div', { class: 'nm' }, fd ? foodName(fd) : x.name), h('div', { class: 'muted small' }, t('{kcal} kcal per 100 g', { kcal: fmt((nOf(x) || {}).kcal || 0) }))),
+          h('div', { class: 'grow' }, h('div', { class: 'nm' }, fd ? foodName(fd) : x.name), h('div', { class: 'muted small' }, t('{kcal} kcal per 100 g', { kcal: fmt((nOf(x) || {}).kcal || 0) })),
+            x.written ? h('div', { class: 'muted small rc-wrote' }, t('You wrote: {text}', { text: iso(x.written) })) : null), // 0.27.1: rows the AI read, so they can be checked
           h('label', { class: 'rc-gbox' }, gIn, h('span', {}, t('g'))),
           h('button', { class: 'round small', 'aria-label': t('Remove {name}', { name: fd ? foodName(fd) : x.name }), onclick: () => { items.splice(i, 1); draw(); } }, '✕'));
       }));
@@ -128,13 +129,82 @@ export function recipeEditor(f, r, done) {
     } }, t('Delete recipe'));
     add(b, h('p', { class: 'muted' }, t('Your own version of {food}. It sits next to the app\'s numbers, and you pick which one when you log it.', { food: foodName(f) })),
       field(t('Name of this recipe'), name),
-      h('h3', {}, t('Ingredients (raw weight)')), list,
+      h('button', { class: 'btn ghost block rc-ai', onclick: () => aiRecipeSheet(f, res => {
+        // 0.27.1: the AI's rows go into the list (after any already there); amounts it could not read must be typed (marked)
+        for (const it of res.items) {
+          const fd = it.key && data.foodByKey.get(it.key);
+          if (fd) items.push({ key: fd.key, g: it.g || 100, bad: !it.g, name: foodName(fd), n: fd.n, written: it.written });
+        }
+        if (res.finished && !String(cooked.value).trim()) cooked.value = String(res.finished);
+        const miss = res.items.filter(it => !it.key || !data.foodByKey.get(it.key));
+        aiNote.replaceChildren(...[
+          miss.length ? h('p', { class: 'warnline' }, t('Not found in the food list. Add these yourself with "+ Add ingredient": {list}', { list: miss.map(m => iso(m.written)).join(sep()) })) : null,
+          res.servings ? h('p', { class: 'muted small' }, t('The recipe says it makes {n} servings. Weigh the finished food to get the per-100-g numbers right.', { n: res.servings })) : null,
+          h('p', { class: 'muted small' }, t('Check every line: the grams are the AI\'s reading of your recipe. Tap a number to change it, ✕ to remove it.')),
+        ].filter(Boolean));
+        draw();
+        toast(tn(res.items.length - miss.length, 'Added {n} ingredient from the recipe', 'Added {n} ingredients from the recipe'));
+      }) }, t('🤖 Fill in from a recipe (text or photo)')),
+      h('h3', {}, t('Ingredients (raw weight)')), aiNote, list,
       h('button', { class: 'btn ghost block', onclick: () => pickIngredient((fd, g) => { items.push({ key: fd.key, g, name: foodName(fd), n: fd.n }); draw(); }) }, t('+ Add ingredient')),
       field(t('Weight of the finished food (g)'), cooked, t('Empty = the ingredients added up (fine for salads and smoothies).')),
       out, saveBtn, delBtn);
     draw();
     if (isNew) setTimeout(() => name.focus(), 250);
   }, { full: true });
+}
+
+// 0.27.1: paste / type a recipe or pick a photo of one → the AI reads it (js/ai-recipe.js) → done({ items, servings, finished })
+export function aiRecipeSheet(f, done) {
+  sheet(t('Read a recipe with AI'), (b, close) => {
+    const ta = h('textarea', { rows: 9, class: 'prog-text', placeholder: t('Paste or type the recipe, e.g.\n500 g lamb shoulder\n2 onions\n1 cup dried kidney beans\n3 bunches of herbs\n4 tbsp oil'), 'aria-label': t('The recipe') });
+    const go = async ({ image = null } = {}) => {
+      const { hasAiKey, aiKeySheet } = await import('./ai.js');
+      if (!hasAiKey()) return aiKeySheet(() => {});
+      if (!image && !ta.value.trim()) return toast(t('Paste or type the recipe first, or pick a photo of it.'), 'warn');
+      readIt({ food: foodName(f), text: image ? '' : ta.value, image, closeInput: close, done });
+    };
+    const gallery = h('input', { type: 'file', accept: 'image/*', hidden: true, onchange: async e => {
+      const file = e.target.files && e.target.files[0]; e.target.value = '';
+      if (!file) return;
+      const { fileToJpeg } = await import('./ai-food.js');
+      let jpg; try { jpg = await fileToJpeg(file, 1600); } catch { return toast(t('This photo could not be opened. Try another one.'), 'warn'); }
+      go({ image: jpg.b64 });
+    } });
+    add(b, h('p', { class: 'muted' }, t('Paste a recipe from a website or a message, type it the way your family makes it, or pick a photo of a cookbook page. The AI finds every ingredient in the app\'s food list and turns cups and spoons into grams.')),
+      ta,
+      h('button', { class: 'btn primary block', onclick: () => go() }, t('🤖 Read with AI')),
+      h('button', { class: 'btn ghost block', onclick: () => gallery.click() }, t('📷 Photo of a recipe')), gallery,
+      h('p', { class: 'muted small' }, t('Uses your API key (about 1-3 cents). Nothing is saved until you check the list and tap Save.')));
+    setTimeout(() => ta.focus(), 250);
+  }, { full: true });
+}
+function readIt({ food, text, image, closeInput, done }) {
+  const ctl = new AbortController();
+  let closeWait = () => {};
+  sheet(t('Reading your recipe…'), (b, c) => {
+    closeWait = c;
+    add(b, h('p', { class: 'muted', id: 'rc-status' }, t('The AI is reading the recipe and looking up each ingredient. This takes 10-40 seconds.')),
+      h('button', { class: 'btn ghost block', onclick: () => { ctl.abort(); c(); } }, t('Stop')));
+  }, { onClose: () => ctl.abort() });
+  (async () => {
+    const [{ aiReadRecipe }, ai] = await Promise.all([import('./ai-recipe.js'), import('./ai.js')]);
+    try {
+      const res = await aiReadRecipe({ food, text, image, signal: ctl.signal, onStatus: n => {
+        const el = document.getElementById('rc-status');
+        if (el && n === 'search_foods') el.textContent = t('Looking up the ingredients…');
+      } });
+      if (ctl.signal.aborted) return;
+      closeWait();
+      if (!res.items.length) return toast(res.said ? res.said.slice(0, 200) : t('The AI found no recipe here.'), 'warn');
+      closeInput(); done(res);
+    } catch (err) {
+      if (ctl.signal.aborted) return;
+      closeWait();
+      const msg = ai.aiErrorText(err, ai.AnthropicCls());
+      if (msg) toast(msg, 'warn');
+    }
+  })();
 }
 
 // search a food + its raw grams (also used by Tools → Recipe builder)

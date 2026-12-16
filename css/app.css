@@ -482,6 +482,9 @@ body.has-running #view { padding-bottom: calc(150px + env(safe-area-inset-bottom
 .rc-gbox { display: flex; align-items: center; gap: 4px; flex: none; }
 .rc-gbox input { width: 76px; min-height: 44px; text-align: end; direction: ltr; }
 .rc-gbox input.bad { border-color: var(--warn); }
+.rc-wrote { overflow-wrap: anywhere; } /* 0.27.1: "You wrote: …" under rows the AI read */
+.rc-ai-note .warnline, .rc-ai-note p { margin: 6px 2px; }
+.btn.rc-ai { margin-top: 12px; }
 .seg.wrap button { display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.15; padding: 6px 2px; min-height: 48px; font-size: 14px; }
 .seg button small { font-size: 13.5px; color: var(--dim); font-weight: 500; }
 .celebrate { position: fixed; inset: 0; z-index: 60; background: #000000b3; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 24px; opacity: 0; transition: opacity .2s; }
