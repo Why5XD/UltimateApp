@@ -276,10 +276,18 @@ async function recentFoods() {
     if (!data.foodByKey.has(e.foodKey)) continue;
     const rid = e.recipe && recipeOf(e.foodKey, e.recipe.id) ? e.recipe.id : '';
     const k = e.foodKey + '|' + rid;
-    if (!seen.has(k)) seen.set(k, { key: e.foodKey, rid, grams: e.grams });
-    if (seen.size >= 15) break;
+    // 0.27.1: also the last amount per meal, so Add to Breakfast shows breakfast foods first with their breakfast amount
+    let x = seen.get(k);
+    if (!x) { if (seen.size >= 40) break; x = { key: e.foodKey, rid, grams: e.grams, byMeal: {} }; seen.set(k, x); }
+    if (e.meal && !(e.meal in x.byMeal)) x.byMeal[e.meal] = e.grams;
   }
-  return [...seen.values()].map(x => ({ f: data.foodByKey.get(x.key), grams: x.grams, rid: x.rid }));
+  return [...seen.values()].map(x => ({ f: data.foodByKey.get(x.key), grams: x.grams, rid: x.rid, byMeal: x.byMeal }));
+}
+
+// Recent for one meal (0.27.1): foods logged in that meal first (newest first, with that meal's last amount), then the rest; 15 rows
+function recentOrder(recents, meal) {
+  const inMeal = r => r.byMeal && r.byMeal[meal] != null;
+  return [...recents.filter(inMeal).map(r => ({ ...r, grams: r.byMeal[meal] })), ...recents.filter(r => !inMeal(r))].slice(0, 15);
 }
 
 function searchSheet(meal, date) {
@@ -338,7 +346,7 @@ function searchSheet(meal, date) {
         const shown = new Set(res.map(f => f.key));
         const more = searchFoods(text, res.length < 6 ? 25 : 40).filter(f => !shown.has(f.key));
         const shop = searchShop(text, res.length + more.length < 6 ? 40 : 25);
-        if (!res.length && !more.length && !shop.length) add(list, h('div', { class: 'empty' }, data.shop.length ? t('Nothing found for "{text}". Try another word, scan the barcode, or create it below.', { text }) : t('Nothing found for "{text}" yet. Shop products are still loading: try again in a moment, or scan the barcode.', { text })));
+        if (!res.length && !more.length && !shop.length && !mineR.length) add(list, h('div', { class: 'empty' }, data.shop.length ? t('Nothing found for "{text}". Try another word, scan the barcode, or create it below.', { text }) : t('Nothing found for "{text}" yet. Shop products are still loading: try again in a moment, or scan the barcode.', { text })));
         if (more.length) add(list, h('h3', {}, res.length ? t('More from all {n} foods', { n: fmt(data.foods.length) }) : t('From all foods')), more.map(f => row(f)));
         if (shop.length) add(list, h('h3', {}, t('From the shops · {n} products with barcodes', { n: fmt(data.shop.length) })), shop.map(f => row(f, 0)));
         add(list, createBtn());
@@ -349,7 +357,7 @@ function searchSheet(meal, date) {
         if (!recents.length) add(list, h('div', { class: 'empty' }, t('Foods you log show up here, ready to add again with one tap.')));
         else add(list, h('button', { class: 'menu-row', onclick: () => { close(); relogSheet(date, meal); } }, t('↻  Log your last meal again')),
           meals.length ? h('h3', {}, t('Foods')) : null,
-          recents.map(r => ({ ...r, f: data.foodByKey.get(r.f.key) })).filter(r => r.f).map(r => row(r.f, r.grams, r.rid ? recipeOf(r.f.key, r.rid) : null)), // the CURRENT food (an own food may have been changed or deleted meanwhile)
+          recentOrder(recents, meal).map(r => ({ ...r, f: data.foodByKey.get(r.f.key) })).filter(r => r.f).map(r => row(r.f, r.grams, r.rid ? recipeOf(r.f.key, r.rid) : null)), // the CURRENT food (an own food may have been changed or deleted meanwhile)
           h('p', { class: 'muted small center' }, t('The + adds the same amount as last time. Tap a name to change the amount.')));
       } else if (tab === 'mine') {
         const mine = data.foods.filter(f => f.custom), recs = allRecipes();
@@ -419,6 +427,9 @@ function copyBtn(list, date, meal, cls = 'menu-row', after) {
 // "P 8.2 · C 14 · F 1.1"; a missing value is "–" (no data, not zero); all missing (chain items with only kcal) = ''
 const pcf = n => ['protein', 'carbs', 'fat'].every(k => n[k] == null) ? '' : t('P {p} · C {c} · F {f}', { p: n.protein == null ? '–' : fmt(n.protein, 1), c: n.carbs == null ? '–' : fmt(n.carbs, 1), f: n.fat == null ? '–' : fmt(n.fat, 1) });
 
+// same numbers? (an entry read back from the database is never the same object as the recipe's)
+const sameN = (a, b) => { if (!a || !b) return a === b; for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) if (Math.abs((a[k] ?? -1) - (b[k] ?? -1)) > 1e-6) return false; return true; };
+
 export function amountSheet({ food, entry, meal, date, grams, after, redraw, recipeId }) {
   const f = food || data.foodByKey.get(entry.foodKey) || { en: entry.name, da: entry.name, n: entry.n, group: '', custom: /^c:/.test(entry.foodKey) }; // a deleted own food: no "Data:" line
   // chain items without a published weight are counted in portions (stored as grams = portions × 100)
@@ -428,7 +439,7 @@ export function amountSheet({ food, entry, meal, date, grams, after, redraw, rec
   // version is picked.
   const versions = canHaveRecipes(f) && !pp && (!entry || (!entry.unit && !entry.habit));
   const entryVer = entry ? (entry.recipe ? entry.recipe.id : 'g') : null;
-  let ver = !versions ? 'g' : entry ? entryVer : recipeId === 'g' ? 'g' : recipeId && recipeOf(f.key, recipeId) ? recipeId : recipeOf(f.key, pickOf(f.key)) ? pickOf(f.key) : 'g';
+  let ver = !versions ? (entryVer || 'g') : entry ? entryVer : recipeId === 'g' ? 'g' : recipeId && recipeOf(f.key, recipeId) ? recipeId : recipeOf(f.key, pickOf(f.key)) ? pickOf(f.key) : 'g';
   const nOfVer = id => (entry && id === entryVer ? entry.n : id === 'g' ? f.n : (recipeOf(f.key, id) || {}).n || f.n);
   const verName = id => (id === 'g' ? '' : (recipeOf(f.key, id) || {}).name || (entry && entry.recipe && entry.recipe.id === id ? entry.recipe.name : ''));
   let per = entry ? entry.n : nOfVer(ver);
@@ -436,6 +447,12 @@ export function amountSheet({ food, entry, meal, date, grams, after, redraw, rec
   sheet(entry ? (entry.plan ? t('Planned food') : t('Edit entry')) : t('Amount'), (b, close) => {
     const start = entry ? entry.grams : grams || (f.portion ? f.portion.g : 100);
     const g = numInput(pp ? String(Math.round(start / 100 * 1000) / 1000) : start); // plain number: fmt() is for showing only (⅛ pizza = 0.125)
+    // 0.27.1: the keyboard's Done / Enter key adds (the Add button is under the keyboard on most phones)
+    g.enterKeyHint = 'done';
+    g.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); save(); } });
+    // 0.27.1: an entry can move to another meal (+ Add food picks the meal from the clock; fixing it was delete + add again)
+    let toMeal = entry ? entry.meal : meal;
+    const mealSel = entry && !entry.dish && MEALS.includes(entry.meal) ? h('select', { onchange: e => { toMeal = e.target.value; } }, MEALS.map(m => h('option', { value: m, selected: m === entry.meal }, t(m)))) : null;
     const out = h('div', { class: 'preview five' });
     // 0.20.2: only the chip that matches the amount in the box is highlighted (all of them were "on")
     const chip = (v, label) => h('button', { class: 'chip', 'data-v': v, onclick: () => { g.value = v; upd(); } }, label);
@@ -456,8 +473,8 @@ export function amountSheet({ food, entry, meal, date, grams, after, redraw, rec
       if (typo || (pp ? !(v >= 0.1 && v <= 20) : !(v >= 1 && v <= 5000))) return toast(pp ? t('Enter between 0.1 and 20 portions.') : t('Enter an amount between 1 and 5000 g.'), 'warn');
       const grams = pp ? Math.round(v * 1000) / 10 : v; // ⅛ portion = 12.5 (grams = portions × 100)
       busy = true;
-      const rec = versions && ver !== 'g' ? { recipe: { id: ver, name: verName(ver) } } : {};
-      if (entry) { const { recipe, ...rest } = entry; await saveEntry({ ...rest, grams, n: per, ...rec }); }
+      const rec = ver !== 'g' ? { recipe: { id: ver, name: verName(ver) } } : {}; // also when the food can't show versions: the entry keeps its recipe
+      if (entry) { const { recipe, ...rest } = entry; await saveEntry({ ...rest, grams, n: per, ...rec, meal: toMeal }); }
       else await putEntry({ date, meal, foodKey: f.key, name: foodName(f), grams, n: per, ...(pp ? { unit: 'portion' } : {}), ...(planning ? { plan: true } : {}), ...rec });
       if (versions) await setPick(f.key, ver); // the next time this food opens on the same version
       close(); after && after(); if (!entry) toast(planning ? t('Planned for {meal}, {day}', { meal: tl(meal), day: dayInText(date) }) : t('Added to {meal}', { meal: tl(meal) })); refresh();
@@ -466,7 +483,7 @@ export function amountSheet({ food, entry, meal, date, grams, after, redraw, rec
     // 0.22.0: fibre / vitamins the label or database lacks are borrowed from a similar food: say so, and from which
     const estEl = f.est && f.est.length && data.foodByKey.get(f.likeKey) ? h('div', { class: 'muted small' }, (f.est.includes('fibre') ? t('Fibre, vitamins & minerals estimated from a similar food: {food}.', { food: foodName(data.foodByKey.get(f.likeKey)) }) : t('Vitamins & minerals estimated from a similar food: {food}.', { food: foodName(data.foodByKey.get(f.likeKey)) }))) : null;
     const srcBtn = (f.persian || f.chain || f.cuisine) && f.sources.length ? h('button', { class: 'link', onclick: () => sourcesSheet(f) }, t('Where these numbers come from ›')) : null;
-    const verBox = h('div', { class: 'versions-box' }), recChips = h('span', { class: 'rc-chips' });
+    const verBox = h('div', { class: 'versions-box' }), recChips = h('span', { class: 'rc-chips' }), packChips = h('span', { class: 'rc-chips' });
     let lock = 0; // a double tap on a version must not also hit "+ Add recipe" when the row is redrawn
     const head = () => {
       const r = ver === 'g' ? null : recipeOf(f.key, ver);
@@ -487,12 +504,13 @@ export function amountSheet({ food, entry, meal, date, grams, after, redraw, rec
         r ? h('div', { class: 'rc-info' },
           h('span', { class: 'muted small' }, tn(r.items.length, 'Your recipe: {n} ingredient · {g} g when ready', 'Your recipe: {n} ingredients · {g} g when ready', { g: fmt(r.cooked) })
             + (r.est && r.est.includes('fibre') ? ' · ' + t('fibre and some vitamins borrowed from the general {food}', { food: foodName(f) }) : r.est && r.est.length ? ' · ' + t('some vitamins borrowed from the general {food}', { food: foodName(f) }) : '')),
-          entry && ver === entryVer && entry.n !== r.n ? h('span', { class: 'muted small' }, ' ' + t('(this entry keeps the numbers it was logged with)')) : null,
-          h('button', { class: 'link', onclick: () => recipeEditor(f, r, rec => { if (rec) { per = rec.n; if (entry && ver === entryVer) entry = { ...entry, n: rec.n, recipe: { id: rec.id, name: rec.name } }; } else { ver = 'g'; per = nOfVer('g'); } head(); upd(); redraw && redraw(); refresh(); }) }, t('Edit recipe ›')))
+          entry && ver === entryVer && !sameN(entry.n, r.n) ? h('span', { class: 'muted small' }, ' ' + t('(this entry keeps the numbers it was logged with)')) : null,
+          h('button', { class: 'link', onclick: () => recipeEditor(f, r, rec => { if (rec) { per = rec.n; if (entry && ver === entryVer) entry = { ...entry, n: rec.n, recipe: { id: rec.id, name: rec.name } }; } else if (entry && r.id === entryVer) { per = entry.n; } /* deleted from an entry: the entry keeps its numbers */ else { ver = 'g'; per = nOfVer('g'); } head(); upd(); redraw && redraw(); refresh(); }) }, t('Edit recipe ›')))
           : ver !== 'g' ? h('p', { class: 'muted small' }, t('This recipe was deleted. The entry keeps its numbers.')) : null,
       ].filter(Boolean));
       // ½ / whole recipe chips follow the chosen recipe
-      recChips.replaceChildren(...(r && r.cooked ? [[0.5, t('½ recipe')], [1, t('Whole recipe')]].map(([k, label]) => chip(Math.round(r.cooked * k), t('{label} ({n} g)', { label, n: fmt(Math.round(r.cooked * k)) }))) : []));
+      packChips.style.display = r && r.cooked && f.recipe ? 'none' : ''; // a Tools recipe-builder food has its own ½ / whole chips: not both
+      recChips.replaceChildren(...(r && r.cooked ? [[0.5, t('½ recipe')], [1, t('Whole recipe')]].filter(([k]) => Math.round(r.cooked * k) <= 5000).map(([k, label]) => chip(Math.round(r.cooked * k), t('{label} ({n} g)', { label, n: fmt(Math.round(r.cooked * k)) }))) : []));
     };
     add(b, 
       h('div', { class: 'row' }, icon(f), h('div', { class: 'grow' }, nameEl, kcEl, srcEl, estEl, srcBtn,
@@ -500,10 +518,11 @@ export function amountSheet({ food, entry, meal, date, grams, after, redraw, rec
         f.shop && !entry ? h('button', { class: 'link small', onclick: () => { close(); const back = row => { redraw && redraw(); if (row) amountSheet({ food: row, meal, date, after, redraw }); }; const mine = findByBarcode(f.barcode); if (mine) return editOwnFood(mine, back); /* already corrected once: change that copy */ foodForm({ start: { name: f.en, brand: f.brand, per100g: { ...(f.label || f.n) }, pack: f.pack, portion: f.portion, like: f.likeKey || (f.like ? 'f:' + f.like : '') }, barcode: f.barcode, note: t('Fix any number that differs from the label (per 100 g), then save. Next time this barcode is scanned, your version is used.') }, back); } }, t('Numbers wrong? Save my own copy ›')) : null)),
       versions ? verBox : null,
       field(pp ? t('Amount (portions)') : t('Amount (grams)'), g),
+      mealSel ? field(t('Meal'), mealSel) : null,
       pp ? h('div', { class: 'chips' }, (/pizza/i.test((f.portion && f.portion.en) || '') ? (/small/i.test(f.portion.en) ? [[0.167, t('1 slice (⅙)')], [0.333, t('2 slices (⅓)')]] : [[0.125, t('1 slice (⅛)')], [0.25, t('2 slices (¼)')]]).concat([[0.5, t('½ pizza')], [1, t('1 pizza')]]) // a whole pizza: small 6 slices, medium 8
         : [[0.5, t('½ portion')], [1, portionText(f.portion) || t('1 portion')], [1.5, t('1½ portions')], [2, t('2 portions')], [3, t('3 portions')]]).map(([v, l]) => chip(v, l))) :
       h('div', { class: 'chips' }, f.portion && f.portion.g ? chip(f.portion.g, portionLabel(f)) : null, recChips,
-        f.pack ? (f.recipe ? [[0.5, t('½ recipe')], [1, t('Whole recipe')]] : [[0.5, t('½ package')], [1, t('1 package')]]).map(([k, label]) => chip(Math.round(f.pack * k), t('{label} ({n} g)', { label, n: fmt(f.pack * k) }))) : null,
+        f.pack ? add(packChips, (f.recipe ? [[0.5, t('½ recipe')], [1, t('Whole recipe')]] : [[0.5, t('½ package')], [1, t('1 package')]]).map(([k, label]) => chip(Math.round(f.pack * k), t('{label} ({n} g)', { label, n: fmt(f.pack * k) })))) : null,
         [50, 100, 150, 200, 250, 500].map(v => chip(v, t('{n} g', { n: v })))),
       out,
       f.custom && !entry ? h('button', { class: 'link', onclick: () => { close(); editOwnFood(f, row => { redraw && redraw(); if (row) amountSheet({ food: row, meal, date, grams: numK(g.value), after, redraw }); }); } }, t('Edit this food (name, icon, numbers, barcode) ›')) : null,

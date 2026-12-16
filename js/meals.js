@@ -101,6 +101,8 @@ export function quickAddSheet({ date, meal, entry }) {
     const kc = numInput(entry ? Math.round(entry.n.kcal) : '', { inputMode: 'numeric', 'aria-label': t('Calories (kcal)') });
     const mac = k => numInput(entry && entry.n[k] != null ? entry.n[k] : '', { inputMode: 'decimal', placeholder: '–', 'aria-label': t(k) });
     const p = mac('protein'), c = mac('carbs'), f = mac('fat');
+    // 0.27.1: the keyboard's Done / Enter key adds (the Add button can be under the keyboard)
+    for (const el of [kc, p, c, f]) { el.enterKeyHint = 'done'; el.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); save(); } }); }
     let busy = false;
     const save = async () => {
       if (busy) return;

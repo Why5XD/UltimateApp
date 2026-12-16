@@ -87,6 +87,28 @@ phone's data is tied to the web address and database name, so never rename those
   - Add food = **search first + one-tap add** (option A): "Add to [meal ▾]", search + Scan, tabs Recent /
     My foods / Browse; the round + in Recent logs last time's amount in one tap (toast with Undo).
   - Tapping any exercise picture opens its info (muscles, animation, how-to).
+- **0.27.1 (owner, 16 Dec 2026: "the AI reading a recipe ... make everything easier ... run some subagents"):**
+  - AI reads a recipe (`js/ai-recipe.js`, `aiRecipeSheet` in js/recipes.js): recipe editor → "🤖 Fill in from a recipe (text or
+    photo)" → paste/type the recipe or pick a photo (gallery, `fileToJpeg` 1600 px) → Sonnet (FOOD_MODEL, effort low, owner's key)
+    with tools `search_foods` (app search, per-portion foods left out) + `propose_recipe` {items: [{written, food_key|null, grams}],
+    servings, finished_g}; system prompt turns cups/spoons/pieces into RAW grams (rice 185 g a cup, oil 13.5 g a tbsp, salt to taste
+    5 g; water + spices under 3 g left out). Matched lines become editor rows with "You wrote: …"; a line without grams is marked
+    (Save refused until typed); not-found lines + servings are listed above the rows; the finished weight is filled only when the
+    recipe states it. Nothing is saved until the user presses Save recipe. Test t71airecipe (fake API).
+  - Easier (from a UX helper's walk-through; t72easy): Recent in Add food lists foods logged in the chosen meal first, with that
+    meal's last amount (`recentOrder`, recentFoods keeps 40 foods + `byMeal`); the keyboard's Done/Enter key adds/saves in the
+    amount sheet, weigh-in and quick add (`enterKeyHint 'done'`); Edit entry has a Meal choice (not for photo-dish parts); the coach
+    card says "To lose 0.5 kg a week: eat X kcal a day (now Y, −Z)". Offered to the owner, NOT done (layout choices): meals above the
+    Water card on Food, water tiles at the top of Progress, a shorter weekly report after day 1, a more compact running-workout card.
+  - My-recipes fixes (a checker agent, 9 bugs reproduced, its scripts re-run "ok"): the "keeps the numbers it was logged with" note
+    compares values (`sameN`), not objects; deleting a recipe from an entry's sheet keeps the entry's recipe numbers; the automatic
+    "My recipe N" name counts up until free; an entry keeps its recipe when the food can't show versions (deleted own food, shop list
+    not loaded yet); "What fits now?" counts per food + recipe, uses the recipe's numbers and logs `recipe`; no "Nothing found" under
+    a found recipe; Save refuses impossible numbers (> 900 kcal or > 100.5 g p+c+f per 100 g: finished-weight typo); a Tools
+    recipe-builder food hides its own ½ / whole chips while a My-recipe is chosen; recipe chips over 5,000 g are left out.
+  - Persian batch 16 (`persian-research-16.json`, `persian-micros-L.json`, 176 dishes): ab doogh khiar (bread not counted), shir moz,
+    salad makaroni, sharbat-e tokhm-e sharbati (chia stands in for basil seeds), majoon (less sure: one author's home version).
+    Rejected: sambuseh (no recipe with amounts), salad-e fasl; kaleh pacheh still skipped. Next ideas: napoleoni, pirashki.
 - **My recipes, 0.27.0 (owner, 16 Dec 2026: "type ghormeh sabzi ... above [the grams] my recipe ... add recipe ... name it ... the
   general ... another add a recipe"; "different types of pizzas that I usually make under the same pizza"):** `js/recipes.js`. Any food
   (not per-portion chain items, not quick adds) can carry the user's own named recipes. The amount sheet shows "Which recipe?"
@@ -874,7 +896,7 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.27.0)
+## The app (version 0.27.1)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.
@@ -890,6 +912,7 @@ Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `js/target.js` — target weight planner + goal that lowers as the weight goes down (0.20.0).
 - `js/ai.js`, `js/ai-food.js`, `js/ai-coach.js`, `js/ai-skills.js` — AI helpers (Claude API with the owner's key), see "AI helpers, 0.19.0".
 - `js/fits.js` — "What fits now?" sheet (0.25.0).
+- `js/ai-recipe.js` — AI reads a recipe (text or photo) into the recipe editor (0.27.1).
 - `js/plan.js` (planned food, 0.26.0), `js/shop.js` (shopping list, 0.26.0), `js/recipes.js` (My recipes on any food, 0.27.0).
 - `js/program.js` (offline program reader), `js/program-words.js` (exercise-name matcher), `js/program-import.js` (Import a program + check screen), `js/ai-program.js` (AI reader) — see "Gym programs + exercise versions, 0.24.0".
 

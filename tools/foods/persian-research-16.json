@@ -1,0 +1,307 @@
+[
+ {
+  "slug": "ab-doogh-khiar",
+  "en": "Ab doogh khiar (cold yogurt soup with cucumber, herbs, walnuts and raisins, without the bread)",
+  "fa_latin": "Ab doogh khiar",
+  "fa": "آبدوغ خیار",
+  "da": "Ab doogh khiar – kold persisk yoghurtsuppe med agurk, krydderurter, valnødder og rosiner (uden brød)",
+  "per100g": {
+   "kcal": 81,
+   "protein": 4.1,
+   "carbs": 7.0,
+   "fat": 4.7,
+   "fibre": 1.0
+  },
+  "portion": {
+   "g": 400,
+   "label_en": "1 bowl (without bread)",
+   "label_da": "1 skål (uden brød)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://hamisharafi.com/free-recipes/ab-doogh-khiar",
+    "what": "Recipe (Hamisha Rafi, \"Ab Doogh Khiar – Refreshing Yogurt Soup\", 4 servings): 1 kg / 4 cups Greek-style yoghurt + 350 ml water (or 500 g strained yoghurt + 700 ml water), 1 salad cucumber (280 g), 1/2 bunch dill (about 20 sprigs), leaves of about 20 mint sprigs, 1/4 bunch tarragon, leaves of about 10 basil sprigs, 8 whole walnuts crushed, 3 tbsp raisins, 2 garlic cloves, 1 tsp salt, 8 ice cubes; crunchy bread, spring onions and dried rose petals to serve. \"Quite runny, almost like milk\"",
+    "values": "72 kcal, P5.3 C4.3 F4.0 fibre 0.4 per 100 g calculated (Greek-yogurt version: 1379 kcal / ~1903 g with the melted ice) = 4 bowls of ~476 g"
+   },
+   {
+    "url": "https://www.sbs.com.au/food/recipe/abdoogh-khiar-persian-yoghurt-soup/vtborduv6",
+    "what": "Recipe (SBS Food, \"Abdoogh khiar (Persian yoghurt soup)\", serves 4): 500 g Lebanese cucumbers, 100 g each mint, basil and dill leaves, 100 g walnuts, 100 g seedless raisins, 2 tsp black pepper, 1 tbsp salt, 400 g plain yoghurt, 6-8 ice cubes, 1 tbsp dried mint; rose petals and flatbread to serve",
+    "values": "90 kcal, P3.0 C9.8 F5.3 fibre 1.7 per 100 g calculated (1398 kcal / ~1546 g with the melted ice) = 4 bowls of ~387 g"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): Greek plain whole-milk yogurt 171304, plain whole-milk yogurt 171284, cucumber with peel 168409, fresh dill 172233, fresh spearmint 173475, fresh basil 172232 (also for the fresh tarragon: USDA has only dried tarragon), English walnuts 170187, dark seedless raisins 168165, garlic 169230, black pepper 170931, dried spearmint 172239",
+    "values": "per-ingredient values used in calc16.py"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (72 and 90 kcal/100 g: lots of Greek yogurt thinned with water vs plain yogurt with a big handful of walnuts, raisins and herbs and no water). Atwater 4×4.1+4×7.0+9×4.7+2×1.0 = 89 vs 81 (10 %) OK (USDA's own energy factors for yogurt, raisins and herbs are a bit lower). Assumed: 1 ice cube ≈ 20 g and it melts into the bowl; a sprig of dill ≈ 1 g, the leaves of a mint or basil sprig ≈ 0.5 g; 1 whole walnut ≈ 5 g kernel; raisins 9 g a tbsp; USDA has no fresh tarragon, so fresh basil stands in for it (5 g). Salt is not counted. The bread that is broken into the bowl (dry lavash, barbari or croutons) is NOT included: log it separately (about 25-40 g of dry bread a bowl). Unicorns in the Kitchen's, The Mediterranean Dish's and Family Spice's versions refused our page reader (403) and were not used; Iranian recipe sites (Technolife, Kojaro, Delgarm, Digikala) did not answer (503), and the Cookpad Iran versions give no amounts. Thinned with doogh or more water it gets lighter; strained yogurt and more walnuts make it richer. Portion 400 g (a big bowl as a summer lunch; the recipes' servings are 387 and 476 g).",
+  "note_short": "A cold summer soup: yogurt thinned with water or doogh, with cucumber, fresh herbs, walnuts, raisins and ice, eaten with dry bread broken into it. The numbers are without the bread, so log the bread separately.",
+  "search_words": [
+   "ab doogh khiar",
+   "abdoogh khiar",
+   "ab-doogh-khiar",
+   "abdoogh khiyar",
+   "ab dough khiar",
+   "abdough khiar",
+   "ab dugh khiar",
+   "abdugh khiyar",
+   "ab doogh",
+   "abdoogh",
+   "cold yogurt soup",
+   "persian cold yogurt soup",
+   "yogurt cucumber soup",
+   "cold cucumber soup",
+   "chilled yogurt soup",
+   "kold yoghurtsuppe",
+   "yoghurtsuppe",
+   "agurkesuppe",
+   "kold agurkesuppe",
+   "آبدوغ خیار",
+   "آب دوغ خیار",
+   "آب‌دوغ‌خیار",
+   "آبدوغ‌خیار",
+   "آبدوغ"
+  ]
+ },
+ {
+  "slug": "shir-moz",
+  "en": "Shir moz (Persian banana milk)",
+  "fa_latin": "Shir moz",
+  "fa": "شیرموز",
+  "da": "Shir moz – persisk bananmælk",
+  "per100g": {
+   "kcal": 66,
+   "protein": 2.8,
+   "carbs": 10.7,
+   "fat": 1.6,
+   "fibre": 0.5
+  },
+  "portion": {
+   "g": 300,
+   "label_en": "1 glass",
+   "label_da": "1 glas"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://cookpad.com/ir/%D8%AF%D8%B3%D8%AA%D9%88%D8%B1%20%D8%BA%D8%B0%D8%A7/26656922",
+    "what": "Recipe (Cookpad Iran, home cook, «شیر موز بازاری», shop-style banana milk, 5 people): 1 litre half-frozen milk, 2 large ripe bananas, 1/2 tbsp salep, 3 tbsp sugar",
+    "values": "68 kcal, P2.8 C11.4 F1.6 fibre 0.5 per 100 g calculated (917 kcal / ~1344 g) = 5 glasses of ~269 g"
+   },
+   {
+    "url": "https://cookpad.com/ir/%D8%AF%D8%B3%D8%AA%D9%88%D8%B1%20%D8%BA%D8%B0%D8%A7/25238196",
+    "what": "Recipe (Cookpad Iran, home cook, «شیرموز», 2 glasses): 1 medium banana, 2 glasses of milk, 1 tbsp sugar or honey if needed",
+    "values": "64 kcal, P2.8 C9.9 F1.6 fibre 0.5 per 100 g calculated with the sugar (411 kcal / ~646 g) = 2 glasses of ~323 g"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): 2 % milk without added vitamins A and D 172205, raw banana 173944, granulated sugar 169655, cornstarch 169698 (stand-in for salep, which USDA does not have)",
+    "values": "per-ingredient values used in calc16.py"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (68 and 64 kcal/100 g: a shop-style version with 2 large bananas, sugar and salep per litre vs a home glass with one banana and a spoon of sugar). Atwater 4×2.8+4×10.7+9×1.6+2×0.5 = 69 vs 66 (5 %) OK. Assumed: the recipes do not say which milk: USDA 2 % milk without added vitamins (Iranian milk is sold as 1.5 % and 3 %, mostly not vitamin-D fortified, so vitamin D is 0 here); 1 Iranian glass (لیوان) = 250 ml = 258 g milk; banana large 136 g, medium 118 g (USDA, peeled); sugar 12.5 g a tbsp; 1/2 tbsp salep ≈ 4 g (cornstarch stands in). Whole milk adds about 6 kcal per 100 g, no sugar takes off about 5. Juice-shop versions with ice cream, honey or nuts are richer: that is closer to majoon. Portion 300 g (1 glass; the recipes' glasses are 269 and 323 g).",
+  "note_short": "Banana blended with cold milk and a little sugar, a favourite at Iranian juice shops and at home. Ice cream or honey makes it richer.",
+  "search_words": [
+   "shir moz",
+   "shirmoz",
+   "shir-moz",
+   "shir mooz",
+   "sheer moz",
+   "shir-e moz",
+   "banana milk",
+   "persian banana milk",
+   "banana milkshake",
+   "banana shake",
+   "bananmælk",
+   "bananmilkshake",
+   "banan milkshake",
+   "شیرموز",
+   "شیر موز",
+   "شیر و موز"
+  ]
+ },
+ {
+  "slug": "salad-makaroni",
+  "en": "Salad makaroni (Persian macaroni salad with mayonnaise, pickles, corn and sausage or chicken)",
+  "fa_latin": "Salad makaroni",
+  "fa": "سالاد ماکارونی",
+  "da": "Salad makaroni – persisk makaronisalat med mayonnaise, syltede agurker og majs",
+  "per100g": {
+   "kcal": 171,
+   "protein": 5.4,
+   "carbs": 19.3,
+   "fat": 8.0,
+   "fibre": 1.6
+  },
+  "portion": {
+   "g": 250,
+   "label_en": "1 plate",
+   "label_da": "1 tallerken"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://cupofyum.com/recipes/easy-persian-macaroni-salad",
+    "what": "Recipe (Cup of Yum, \"Easy Persian Macaroni Salad\", 8 servings): 8 oz elbow pasta, 1 tbsp olive oil, 1 yellow bell pepper, 1 cup chopped mortadella, 3/4 cup chopped pickled cucumbers, 1 cup canned corn, 1 cup canned sweet peas, 1 cup mayonnaise, 1/2 tsp salt, 1/2 tsp black pepper; the page's own nutrition: 423 kcal a serving",
+    "values": "211 kcal, P4.6 C15.1 F14.8 fibre 1.5 per 100 g calculated (3183 kcal / ~1509 g = 398 kcal a serving of ~189 g; the page says 423)"
+   },
+   {
+    "url": "https://cookpad.com/ir/%D8%AF%D8%B3%D8%AA%D9%88%D8%B1%20%D8%BA%D8%B0%D8%A7/26633648",
+    "what": "Recipe (Cookpad Iran, home cook, «سالاد ماکارانی با سوسیس», 2 people): 200 g spiral pasta, 1 sausage, half a bell pepper, 1 handful (about 50 g) cooked corn, 3 tbsp homemade mayonnaise, salt, black pepper, thyme",
+    "values": "176 kcal, P5.5 C23.3 F6.6 fibre 1.6 per 100 g calculated (1181 kcal / ~671 g)"
+   },
+   {
+    "url": "https://cookpad.com/ir/%D8%AF%D8%B3%D8%AA%D9%88%D8%B1%20%D8%BA%D8%B0%D8%A7/26966835",
+    "what": "Recipe (Cookpad Iran, home cook, «سالاد ماکارونی یلدایی», 4-6 people): 500 g pasta, 300 g turkey breast, 3 medium potatoes, 2 large carrots, 2 beetroots, 1 cup pickles, 1/3 cup peas, 1/3 cup corn; dressing of 5 tbsp mayonnaise, 2 tbsp mustard, 3 tbsp yogurt, 2 tbsp lime juice, salt, pepper, thyme",
+    "values": "127 kcal, P6.0 C19.5 F2.8 fibre 1.7 per 100 g calculated (3269 kcal / ~2578 g)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): cooked unenriched pasta 168928 (dry weight × 371/158), regular mayonnaise 171009, mortadella 174573, chicken frankfurter 171624 (stand-in for Iranian sosis), dill pickles 168558, canned corn drained 169214, canned peas drained 170015 and frozen peas boiled 170017, yellow 169383 and green 170427 bell pepper, roasted turkey breast meat 174516, boiled potatoes 170440, boiled carrots 170394, boiled beetroot 169146, yellow mustard 172234, plain whole-milk yogurt 171284, lime juice 168156, olive oil 171413, black pepper 170931",
+    "values": "per-ingredient values used in calc16.py"
+   }
+  ],
+  "notes": "Average of 3 recipe calculations (211, 176 and 127 kcal/100 g). It varies a lot with the mayonnaise: a whole cup for 8 oz of pasta in the American-Persian version vs 3-5 tbsp in the two Iranian home recipes, the Yalda one also full of potato, carrot and beetroot. Atwater 4×5.4+4×19.3+9×8.0+2×1.6 = 174 vs 171 (2 %) OK. Assumed: dry pasta becomes 371/158 = 2.35 × its weight when cooked; mayonnaise 13.8 g a tbsp (220 g a cup, regular full-fat; Iranian bottled mayonnaise is often lighter, about half fat, which would make the Iranian versions lighter still); 1 Iranian sausage ≈ 50 g (a chicken frankfurter stands in); 1 cup chopped mortadella ≈ 140 g, pickles 143 g a cup, corn 164 g, peas 160-170 g; the turkey loses ~25 % when cooked; medium boiled potato 136 g, large carrot 72 g, beetroot ~100 g. Salt is not counted. Unicorns in the Kitchen's version refused our page reader (403) and was not used. Portion 250 g (a plate as a light meal; the recipes' servings are 189 to 516 g).",
+  "note_short": "Cold pasta salad that many Iranian families make for lunch, picnics and parties: macaroni with mayonnaise, pickles, corn, peas and sausage, chicken or turkey. More mayonnaise makes it much richer.",
+  "search_words": [
+   "salad makaroni",
+   "salad-e makaroni",
+   "salade makaroni",
+   "salad macaroni",
+   "salad-e macaroni",
+   "makaroni salad",
+   "macaroni salad",
+   "persian macaroni salad",
+   "persian pasta salad",
+   "pasta salad",
+   "pasta salad with mayonnaise",
+   "makaronisalat",
+   "pastasalat",
+   "pastasalat med mayonnaise",
+   "سالاد ماکارونی",
+   "سالاد ماکارانی",
+   "سالاد پاستا"
+  ]
+ },
+ {
+  "slug": "sharbat-tokhm-e-sharbati",
+  "en": "Sharbat-e tokhm-e sharbati (basil-seed drink with sugar and rose water, diluted as served)",
+  "fa_latin": "Sharbat-e tokhm-e sharbati",
+  "fa": "شربت تخم شربتی",
+  "da": "Sharbat-e tokhm-e sharbati – persisk drik med basilikumfrø, sukker og rosenvand",
+  "per100g": {
+   "kcal": 37,
+   "protein": 0.4,
+   "carbs": 7.7,
+   "fat": 0.7,
+   "fibre": 0.8
+  },
+  "portion": {
+   "g": 250,
+   "label_en": "1 glass",
+   "label_da": "1 glas"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.foodnetwork.com/recipes/basil-seed-drink-14035158",
+    "what": "Recipe (Food Network, Shadi Hasanzadenemati, \"Basil Seed Drink\", an Iranian basil seed drink, 8 servings): 1/4 cup basil seeds soaked in 1 cup water, syrup of 1/2 cup sugar + 1/2 cup water, 1 tbsp rosewater, 1/4 tsp ground saffron; each glass filled up with cold water",
+    "values": "31 kcal, P0.4 C6.0 F0.7 fibre 0.8 per 100 g calculated (621 kcal / 8 glasses of 250 g assumed)"
+   },
+   {
+    "url": "https://thecaspianchef.com/2019/02/tokhm-e-sharbatie/",
+    "what": "Recipe (The Caspian Chef, \"Tokhm-e Sharbatie – basil seed, rose water and lime sharbat\", 4 servings): 2 tbsp basil seeds, 24 oz water, 6 tbsp sugar, 3 fresh limes juiced, 5 tbsp rose water; mint leaves to garnish",
+    "values": "43 kcal, P0.4 C9.5 F0.7 fibre 0.9 per 100 g calculated (440 kcal / ~1015 g) = 4 glasses of ~254 g"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): dried chia seeds 170554 (stand-in for basil seeds, which USDA does not have; its gaps from flaxseed 169414), granulated sugar 169655, lime juice 168156, saffron 170934; rose water counted as water",
+    "values": "per-ingredient values used in calc16.py"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (31 and 43 kcal/100 g: 1/2 cup sugar for 8 glasses vs 6 tbsp sugar and lime juice for 4 glasses). Atwater 4×0.4+4×7.7+9×0.7+2×0.8 = 40 vs 37 (9 %) OK (USDA counts the seeds' fibre inside carbs as well). Assumed: Food Network does not say how much cold water fills each glass: 8 glasses of 250 g assumed; basil seeds 12 g a tbsp; 3 limes give 132 g juice (USDA 44 g a lime); sugar 200 g a cup, 12.5 g a tbsp; ice not counted. USDA has no basil seeds: chia seeds stand in (both swell into a clear or cloudy gel); basil seeds have less fat than chia, so the drink may be 2-3 kcal per 100 g lighter. Nearly all the calories are sugar: a sweeter syrup (some cafés use 2-3 tbsp syrup a glass) makes it richer. Portion 250 g (1 glass).",
+  "note_short": "A summer drink: basil seeds swollen into little jelly balls in cold sugar water with rose water and sometimes lime or saffron. Nearly all the calories come from the sugar.",
+  "search_words": [
+   "tokhm-e sharbati",
+   "tokhme sharbati",
+   "tokhm sharbati",
+   "tokhmeh sharbati",
+   "sharbat-e tokhm-e sharbati",
+   "sharbat tokhme sharbati",
+   "tokhm-e sharbatie",
+   "tokhme reyhan",
+   "basil seed drink",
+   "basil seeds drink",
+   "sabja drink",
+   "sweet basil seed drink",
+   "basil seed sharbat",
+   "basilikumfrø",
+   "drik med basilikumfrø",
+   "شربت تخم شربتی",
+   "تخم شربتی",
+   "شربت تخم‌شربتی",
+   "تخم ریحان",
+   "شربت تخم ریحان"
+  ]
+ },
+ {
+  "slug": "majoon",
+  "en": "Majoon (Isfahan banana, date and nut shake)",
+  "fa_latin": "Majoon",
+  "fa": "معجون",
+  "da": "Majoon – milkshake fra Isfahan med banan, dadler og nødder",
+  "per100g": {
+   "kcal": 129,
+   "protein": 2.7,
+   "carbs": 21.8,
+   "fat": 4.5,
+   "fibre": 2.4
+  },
+  "portion": {
+   "g": 350,
+   "label_en": "1 glass",
+   "label_da": "1 glas"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://www.foodnetwork.com/recipes/food-network-kitchen/majoon-12470106",
+    "what": "Recipe (Food Network, Shadi Hasanzadenemati, \"Majoon\", 2 servings, about 20 oz): 2 bananas, 1 1/2 cups whole milk, 1/4 cup shredded coconut, 1/4 cup chopped walnuts, 1/2 tsp ground cinnamon, 6 Medjool dates; more coconut, walnuts, cinnamon, chopped pistachios and sesame seeds on top (no amounts, not counted)",
+    "values": "147 kcal, P2.8 C23.7 F5.8 fibre 2.8 per 100 g calculated (1177 kcal / ~799 g) = 2 glasses of ~400 g"
+   },
+   {
+    "url": "https://cupofyum.com/recipes/persian-banana-date-shake-majoon",
+    "what": "Recipe (Cup of Yum, \"Persian Banana Date Shake (Majoon)\", 2 servings): 2 bananas, 5 Medjool dates, 2 tbsp unsweetened shredded coconut, 2 cups milk, 1 tbsp sesame seeds; the page's own nutrition: 495 kcal a serving",
+    "values": "111 kcal, P2.6 C19.9 F3.2 fibre 2.0 per 100 g calculated (958 kcal / ~863 g = 479 kcal a glass of ~432 g; the page says 495)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): raw banana 173944, whole milk without added vitamins A and D 172217, Medjool dates 168191 (gaps from deglet noor dates 171726), unsweetened desiccated coconut 170170, English walnuts 170187, ground cinnamon 171320, whole dried sesame seeds 170150",
+    "values": "per-ingredient values used in calc16.py"
+   }
+  ],
+  "notes": "Less sure. Average of 2 recipe calculations (147 and 111 kcal/100 g: 6 dates, coconut and walnuts with less milk vs 5 dates, a little coconut and sesame with more milk). Atwater 4×2.7+4×21.8+9×4.5+2×2.4 = 143 vs 129 (11 %) OK (USDA's own energy factors for bananas and dates are lower). Why less sure: both recipes are home versions by the same author (Shadi Hasanzadenemati of Unicorns in the Kitchen; Cup of Yum's list is the same as hers), and the juice shops of Isfahan, where majoon comes from, also blend in ice cream, honey and more nuts and pile pistachios and coconut on top, which can make a glass 600-900 kcal. Unicorns in the Kitchen's own page refused our page reader (403); Cookpad Iran had no majoon with amounts (its «معجون» recipes are gedakhteh, a nut paste). Assumed: medium banana 118 g, Medjool date 24 g pitted (USDA), 1/4 cup shredded coconut 23 g, 1/4 cup chopped walnuts 29 g, 1 cup milk 244 g; toppings without amounts not counted. Portion 350 g (1 glass; the recipes' glasses are 400 and 432 g).",
+  "note_short": "Less sure: both recipes are home versions by one author. A thick shake of banana, dates, milk, walnuts and coconut from Isfahan's juice shops; shop versions with ice cream, honey and more nuts can be twice as rich.",
+  "search_words": [
+   "majoon",
+   "majun",
+   "ma'joon",
+   "majoon isfahan",
+   "majoon esfahan",
+   "majoon-e esfahan",
+   "persian banana date shake",
+   "banana date shake",
+   "date shake",
+   "banana nut shake",
+   "majoon shake",
+   "bananshake med dadler",
+   "dadelshake",
+   "milkshake med dadler",
+   "معجون",
+   "معجون اصفهان",
+   "معجون موز",
+   "معجون شیر موز"
+  ]
+ }
+]

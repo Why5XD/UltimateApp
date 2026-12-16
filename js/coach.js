@@ -137,7 +137,7 @@ export async function coachCard() {
     : t('Your real burn is about {burn} kcal a day: you ate {intake} on average ({days} fully logged days) and your weight trend stayed level.', ev))
     + (est.bonus ? ' ' + t('Workouts add about {bonus} a day to your budget already, so that is taken off.', { bonus: fmt(est.bonus) }) : ''));
   if (!due) {
-    return card(t('Calorie coach'), t('real burn ≈ {burn}', { burn: fmt(est.burn) }), h('p', {}, Math.abs(diff) < 50 ? t('Your goal of {kcal} kcal fits: {pace}.', { kcal: fmt(settings.kcal), pace: paceText }) : t('For {pace}: {goal} kcal a day (you use {kcal}).', { pace: paceText, goal: fmt(goal), kcal: fmt(settings.kcal) })), explain,
+    return card(t('Calorie coach'), t('real burn ≈ {burn}', { burn: fmt(est.burn) }), h('p', {}, Math.abs(diff) < 50 ? t('Your goal of {kcal} kcal fits: {pace}.', { kcal: fmt(settings.kcal), pace: paceText }) : t('To {pace}: eat {goal} kcal a day', { pace: paceText, goal: fmt(goal) }) + ' ' + t('(now {kcal}, {diff})', { kcal: fmt(settings.kcal), diff: signed(diff) })), explain,
       h('div', { class: 'row gap' }, Math.abs(diff) >= 50 ? h('button', { class: 'btn soft', onclick: () => useGoal(goal) }, t('Use {kcal}', { kcal: fmt(goal) })) : null,
         h('button', { class: 'link small', onclick: () => coachSheet() }, t('Pace and goal weight ›'))), talk());
   }

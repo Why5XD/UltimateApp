@@ -19,6 +19,9 @@ export async function loadRecipes() {
 const store = () => db.setKv('foodRecipes', cache);
 export const canHaveRecipes = f => !!(f && f.key && f.n && !f.perPortion && f.key !== 'q:quick');
 export const recipesOf = key => cache[key] || [];
+// impossible per-100 g numbers (more than pure oil, or more than 100 g of protein + carbs + fat): the finished weight is a typo
+const tooDense = n => (n.kcal || 0) > 900 || (n.protein || 0) + (n.carbs || 0) + (n.fat || 0) > 100.5;
+const TOO_DENSE = () => t('The finished weight is too low for these ingredients (more than pure oil). Check it.');
 export const recipeOf = (key, id) => recipesOf(key).find(r => r.id === id) || null;
 export const pickOf = key => picks[key] || 'g';
 export async function setPick(key, id) { if (picks[key] === id) return; picks[key] = id; await db.setKv('recipePick', picks); }
@@ -103,6 +106,7 @@ export function recipeEditor(f, r, done) {
       out.replaceChildren(...[
         h('div', { class: 'preview five' }, ...[['kcal', t('kcal')], ['protein', t('Protein')], ['carbs', t('Carbs')], ['fat', t('Fat')], ['fibre', t('Fibre')]].map(([k, l]) => h('div', {}, h('b', {}, n[k] == null ? '–' : fmt(n[k], k === 'kcal' ? 0 : 1)), h('small', {}, l)))),
         c < 0 ? h('p', { class: 'warnline' }, t('The finished weight must be a number from 10 to 50,000 g. Until then the raw weight is used.')) : null,
+        tooDense(n) ? h('p', { class: 'warnline' }, TOO_DENSE()) : null,
         h('p', { class: 'muted small' }, t('Per 100 g of the finished food. Whole recipe: {kcal} kcal, {g} g ({raw} g raw).', { kcal: fmt(Math.round((n.kcal || 0) * used / 100)), g: fmt(used), raw: fmt(raw) })),
         f.n && f.n.kcal != null ? h('p', { class: 'muted small' }, t('The app\'s general {food}: {kcal} kcal per 100 g.', { food: foodName(f), kcal: fmt(f.n.kcal) })) : null,
       ].filter(Boolean)); // a null child became the text "null"
@@ -113,10 +117,14 @@ export function recipeEditor(f, r, done) {
       if (!items.length) return toast(t('Add at least one ingredient.'), 'warn');
       if (items.some(x => x.bad || !(x.g >= 1 && x.g <= 20000))) return toast(t('Enter an amount between 1 and 20000 g.'), 'warn');
       const c = ck(); if (c < 0) return toast(t('The finished weight must be a number from 10 to 50,000 g. Until then the raw weight is used.'), 'warn');
-      const nm = name.value.trim() || t('My recipe {n}', { n: recipesOf(f.key).length + 1 });
+      // the automatic name counts up until it is free ("My recipe 2" may still exist after "My recipe 1" was deleted)
+      let k = recipesOf(f.key).length + 1;
+      while (!name.value.trim() && recipesOf(f.key).some(x => (!r || x.id !== r.id) && x.name.toLowerCase() === t('My recipe {n}', { n: k }).toLowerCase())) k++;
+      const nm = name.value.trim() || t('My recipe {n}', { n: k });
       if (recipesOf(f.key).some(x => x.name.toLowerCase() === nm.toLowerCase() && (!r || x.id !== r.id))) return toast(t('You already have a recipe called "{name}" for this food.', { name: nm }), 'warn');
-      busy = true;
       const { n, est, ck: used } = recipeNutrients(items, c > 0 ? c : 0, f.n);
+      if (tooDense(n)) return toast(TOO_DENSE(), 'warn'); // a typo like 40 g instead of 400 g: more energy than pure oil
+      busy = true;
       const rec = { id: r ? r.id : 'r' + Date.now().toString(36), name: nm, items: items.map(x => { const fd = data.foodByKey.get(x.key); return { key: x.key, g: x.g, name: fd ? foodName(fd) : x.name, n: (fd && fd.n) || x.n }; }),
         cooked: Math.round(used), n, est, created: r ? r.created : Date.now(), updated: Date.now() };
       await saveRecipe(f.key, rec);

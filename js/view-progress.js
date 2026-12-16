@@ -112,14 +112,21 @@ export async function weighSheet(date = today()) {
   sheet(t('Weigh-in'), (b, close) => {
     const inp = numInput(cur ? cur.kg : '', { placeholder: t('e.g. 78.4') }); // plain number (never fmt) so it reads back
     add(b, field(date === today() ? t('Body weight today (kg)') : t('Body weight on {day} (kg)', { day: dayInText(date) }), inp),
-      h('button', { class: 'btn primary block', onclick: async () => {
-        const kg = num(inp.value);
-        if (kg < 20 || kg > 400) return toast(t('Enter a weight between 20 and 400 kg.'), 'warn');
-        await db.put('weights', { date, kg });
-        close(); toast(t('Saved: {kg} kg', { kg: kg1(kg) }));
-        await import('./target.js').then(m => m.adaptAfterWeighIn()); // "lower my calories as my weight goes down"
-        refresh();
-      } }, t('Save')));
+      h('button', { class: 'btn primary block', onclick: () => saveW() }, t('Save')));
+    let busy = false;
+    const saveW = async () => {
+      if (busy) return;
+      const kg = num(inp.value);
+      if (kg < 20 || kg > 400) return toast(t('Enter a weight between 20 and 400 kg.'), 'warn');
+      busy = true;
+      await db.put('weights', { date, kg });
+      close(); toast(t('Saved: {kg} kg', { kg: kg1(kg) }));
+      await import('./target.js').then(m => m.adaptAfterWeighIn()); // "lower my calories as my weight goes down"
+      refresh();
+    };
+    // 0.27.1: the keyboard's Done / Enter key saves (the Save button can be under the keyboard)
+    inp.enterKeyHint = 'done';
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); saveW(); } });
     setTimeout(() => inp.focus(), 250);
   });
 }

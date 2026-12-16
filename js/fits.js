@@ -8,10 +8,12 @@ import { refresh } from './app.js';
 import { dayBonus } from './activity.js';
 import { savedMeals, copyEntries, undoToast, MEALS } from './meals.js';
 import { amountSheet, foodIcon } from './view-food.js';
+import { recipeOf, withRecipeName } from './recipes.js';
 import { t, tn, tl, sep } from './i18n.js';
 
 const mealNow = () => { const m = new Date().getHours() * 60 + new Date().getMinutes(); return m < 630 ? 'Breakfast' : m < 900 ? 'Lunch' : m < 1260 ? 'Dinner' : 'Snacks'; };
-const per = (f, g) => { const o = {}; for (const k of ['kcal', 'protein', 'fibre', 'carbs', 'fat']) o[k] = ((f.n && f.n[k]) || 0) * g / 100; return o; };
+// f = a food, or a candidate { f, r } whose own recipe (0.27.0 My recipes) gives the numbers
+const per = (f, g) => { const n = f.r ? f.r.n : f.n; const o = {}; for (const k of ['kcal', 'protein', 'fibre', 'carbs', 'fat']) o[k] = ((n && n[k]) || 0) * g / 100; return o; };
 const usable = f => f && f.n && f.n.kcal > 0 && !(f.n.alcohol > 0.5) && !f.old;
 
 // Everything that could be suggested, with an amount: [{ kind: 'food'|'meal', f?, grams?, m?, name, n, freq, group }]
@@ -19,16 +21,18 @@ async function candidates(date) {
   const since = addDays(date, -90), log = (await db.all('foodLog')).filter(e => e.date >= since && e.date <= date && !e.habit && e.unit !== 'quick');
   const eatenToday = new Set(log.filter(e => e.date === date).map(e => e.foodKey));
   const freq = new Map(), lastG = new Map();
-  for (const e of log.sort((a, b) => a.id - b.id)) { freq.set(e.foodKey, (freq.get(e.foodKey) || 0) + 1); lastG.set(e.foodKey, e.grams); }
+  // counted per food AND own recipe ("Ghormeh sabzi · Mom's" has other numbers than the general one); a deleted recipe counts as general
+  const keyOf = e => e.foodKey + '|' + (e.recipe && recipeOf(e.foodKey, e.recipe.id) ? e.recipe.id : '');
+  for (const e of log.sort((a, b) => a.id - b.id)) { const k = keyOf(e); freq.set(k, (freq.get(k) || 0) + 1); lastG.set(k, e.grams); }
   const out = [], seen = new Set();
   for (const m of await savedMeals()) {
     if (!m.items || !m.items.length) continue;
     out.push({ kind: 'meal', m, name: m.name, n: sumNutrients(m.items), freq: 3, group: 0 });
   }
-  for (const [key, n] of freq) {
-    const f = data.foodByKey.get(key);
+  for (const [k, n] of freq) {
+    const i = k.lastIndexOf('|'), key = k.slice(0, i), r = recipeOf(key, k.slice(i + 1)), f = data.foodByKey.get(key);
     if (n < 2 || !usable(f) || eatenToday.has(key)) continue;
-    seen.add(key); out.push({ kind: 'food', f, grams: lastG.get(key), name: foodName(f), n: per(f, lastG.get(key)), freq: n, group: 0 });
+    seen.add(key); out.push({ kind: 'food', f, r, grams: lastG.get(k), name: withRecipeName(foodName(f), r), n: per({ f, r }, lastG.get(k)), freq: n, group: 0 });
   }
   for (const f of data.everyday) {
     if (seen.has(f.key) || eatenToday.has(f.key) || !usable(f) || f.chain || f.coffee || f.takeaway || !f.portion || !f.portion.g) continue;
@@ -43,7 +47,7 @@ async function candidates(date) {
 function fitAmount(c, left) {
   if (c.n.kcal <= left || c.kind !== 'food' || c.f.perPortion || c.group === 0) return c;
   for (const share of [0.67, 0.5]) {
-    const g = Math.round((c.grams * share) / 10) * 10, n = per(c.f, g);
+    const g = Math.round((c.grams * share) / 10) * 10, n = per(c, g);
     if (g >= 30 && n.kcal <= left) return { ...c, grams: g, n, smaller: true };
   }
   return c;
@@ -106,7 +110,7 @@ export function fitsSheet(date = today(), meal0 = null) {
         plus.classList.add('added'); plus.textContent = '✓';
         if (c.kind === 'meal') { const ids = await copyEntries(c.m.items, date, meal); undoToast(t('Added "{name}" to {meal}', { name: c.name, meal: tl(meal) }), ids); }
         else {
-          const id = await db.put('foodLog', { date, meal, foodKey: c.f.key, name: foodName(c.f), grams: c.grams, n: c.f.n, ...(c.f.perPortion ? { unit: 'portion' } : {}) });
+          const id = await db.put('foodLog', { date, meal, foodKey: c.f.key, name: foodName(c.f), grams: c.grams, n: c.r ? c.r.n : c.f.n, ...(c.f.perPortion ? { unit: 'portion' } : {}), ...(c.r ? { recipe: { id: c.r.id, name: c.r.name } } : {}) });
           toast(t('Added {food} · {amount} to {meal}', { food: c.name, amount: amountText(c.f, c.grams), meal: tl(meal) }), '', { label: t('Undo'), fn: async () => { await db.del('foodLog', id); refresh(); draw(); } });
         }
         refresh(); setTimeout(draw, 900); // what is left changed: new suggestions (after the ✓ was seen)
@@ -116,7 +120,7 @@ export function fitsSheet(date = today(), meal0 = null) {
       const inner = [c.kind === 'meal' ? h('span', { class: 'px ph star' }, '★') : foodIcon(c.f),
         h('div', { class: 'grow' }, h('div', { class: 'nm' }, c.name), h('div', { class: 'muted small' }, info), h('div', { class: 'fits-ok small' }, t('fits ✓')))];
       return h('div', { class: 'row food-row' },
-        c.kind === 'meal' ? h('div', { class: 'row grow' }, inner) : h('button', { class: 'row tap grow', onclick: () => amountSheet({ food: c.f, meal, date, grams: c.grams, redraw: draw }) }, inner),
+        c.kind === 'meal' ? h('div', { class: 'row grow' }, inner) : h('button', { class: 'row tap grow', onclick: () => amountSheet({ food: c.f, meal, date, grams: c.grams, redraw: draw, recipeId: c.r ? c.r.id : 'g' }) }, inner),
         plus);
     };
     add(b, h('div', { class: 'addto-row' }, t('Add to') + ' ', mealSel), body);
