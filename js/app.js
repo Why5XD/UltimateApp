@@ -11,6 +11,7 @@ import { toolsView } from './view-tools.js';
 import { native, pushWidgets, setBars } from './native.js';
 import { syncWidgetTaps, activeHabits, habitsSheet, loadSupplements } from './habits.js';
 import { loadShop } from './data.js';
+import { loadRecipes } from './recipes.js';
 import { settingsView } from './view-settings.js';
 
 export const state = { tab: 'progress', back: 'progress', foodDate: today() };
@@ -263,6 +264,7 @@ async function boot() {
     $('#view').replaceChildren(h('div', { class: 'empty' }, t('The app could not open its storage. If you are in a private/incognito tab, open it in a normal tab.')));
     return;
   }
+  await loadRecipes().catch(e => console.warn('recipes', e)); // 0.27.0: the user's own recipes (diary names say "Ghormeh sabzi · Mom's")
   await loadSupplements(); // 0.23.0: supplements sold in Denmark (names + what is in them) before anything is drawn
   await syncWidgetTaps().catch(() => {}); // glasses / supplements ticked off on the home-screen widget
   await refresh();

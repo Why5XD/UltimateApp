@@ -11,7 +11,7 @@ import { putEntry, saveEntry, delEntry, planOn, isFuture } from './plan.js';
 
 export const MEALS = ['Breakfast', 'Lunch', 'Dinner', 'Snacks'];
 // a dish (0.19.0: a photo meal saved as ONE diary line) = rows sharing `dish` (an id) + `dishName`; copies keep it together
-const entryOf = (e, date, meal) => ({ date, meal, foodKey: e.foodKey, name: e.name, grams: e.grams, n: e.n, ...(e.unit ? { unit: e.unit } : {}), ...(e.dish ? { dish: e.dish, dishName: e.dishName || '' } : {}) });
+const entryOf = (e, date, meal) => ({ date, meal, foodKey: e.foodKey, name: e.name, grams: e.grams, n: e.n, ...(e.unit ? { unit: e.unit } : {}), ...(e.dish ? { dish: e.dish, dishName: e.dishName || '' } : {}), ...(e.recipe ? { recipe: { ...e.recipe } } : {}) }); // 0.27.0: the own recipe it was logged with
 const kcalOf = list => Math.round(sumNutrients(list).kcal || 0);
 
 /* ---------- copy a meal from another day ---------- */

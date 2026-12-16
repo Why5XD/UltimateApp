@@ -1,6 +1,6 @@
 // Bundled offline data: foods (Frida), exercises + drawings, muscle map, pixel food icons.
 import { db, settings, DRAW_VERSION, fmt } from './core.js';
-import { t, tn, lang, locale, normDigits } from './i18n.js';
+import { t, tn, lang, locale, normDigits, iso } from './i18n.js';
 
 export const data = { foods: [], foodByKey: new Map(), everyday: [], categories: [], foodSource: '', units: {}, exercises: [], exById: new Map(), muscleMap: null, icons: null, versions: [], famOf: new Map() };
 
@@ -325,7 +325,14 @@ export const foodName = f => (lang() === 'fa' ? f.fa || f.niceEn || f.en : lang(
 // The name of a logged food in the CURRENT language (own foods keep their typed name; quick adds with the default name
 // "Quick add" are shown in the current language — it was stored in the language used then)
 export const QUICK_NAMES = ['Quick add', 'Hurtig tilføjelse', 'افزودن سریع'];
-export const entryName = e => { if (e.foodKey === 'q:quick' && QUICK_NAMES.includes(e.name)) return t('Quick add'); const fd = data.foodByKey.get(e.foodKey); return fd && !fd.custom ? foodName(fd) : e.name; };
+export const entryName = e => {
+  if (e.foodKey === 'q:quick' && QUICK_NAMES.includes(e.name)) return t('Quick add');
+  const fd = data.foodByKey.get(e.foodKey), base = fd && !fd.custom ? foodName(fd) : e.name;
+  if (!e.recipe) return base;
+  // 0.27.0: logged with one of the user's own recipes: "Ghormeh sabzi · Mom's" (a renamed recipe shows its new name)
+  const r = ((data.recipes || {})[e.foodKey] || []).find(x => x.id === e.recipe.id);
+  return `${base} · ${iso(r ? r.name : e.recipe.name || '')}`;
+};
 // Second line under a name: nothing (the whole app is in one language now)
 export const foodAlt = () => '';
 // The exact food in the Danish food database, shown so it is clear where the numbers come from.

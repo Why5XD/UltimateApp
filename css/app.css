@@ -469,6 +469,19 @@ body.has-running #view { padding-bottom: calc(150px + env(safe-area-inset-bottom
 .sport.on { outline: 2.5px solid var(--acc); background: var(--acc-soft); }
 .act-rest { scroll-margin-top: 20px; }
 .act-note { margin: 10px 2px 0; line-height: 1.45; } /* 0.26.1: gym / sauna explanation under the levels */
+/* My recipes (0.27.0): "Which recipe?" General | Mom's | + Add recipe, above the amount */
+.versions-box { margin: 12px 0 2px; }
+.versions-box .ver-h { margin: 0 0 2px; }
+.ver-chips { margin: 6px 0; }
+.ver-chips .chip { white-space: normal; max-width: 100%; overflow-wrap: anywhere; line-height: 1.25; padding-block: 6px; }
+.ver-chips .chip.add-rc { background: transparent; border: 1.5px dashed var(--dim); color: var(--ink); }
+.rc-info { margin: 2px 2px 0; line-height: 1.45; }
+.rc-info .link { display: inline-flex; }
+.rc-chips { display: contents; }
+.rc-row { align-items: center; gap: 8px; }
+.rc-gbox { display: flex; align-items: center; gap: 4px; flex: none; }
+.rc-gbox input { width: 76px; min-height: 44px; text-align: end; direction: ltr; }
+.rc-gbox input.bad { border-color: var(--warn); }
 .seg.wrap button { display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.15; padding: 6px 2px; min-height: 48px; font-size: 14px; }
 .seg button small { font-size: 13.5px; color: var(--dim); font-weight: 500; }
 .celebrate { position: fixed; inset: 0; z-index: 60; background: #000000b3; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 24px; opacity: 0; transition: opacity .2s; }

@@ -5,6 +5,7 @@
 // kv 'shopList' (in backups): { skip: [dates left out], meals: {savedMealId: servings}, got: {foodKey: grams ticked}, own: [{id, text, got}] }
 // A tick holds the amount it was made for: when more of that food is needed later, it is not ticked any more.
 import { h, add, db, fmt, today, niceDate } from './core.js';
+import { recipeOf } from './recipes.js';
 import { data, dataReady, loadShop, foodName, portionText, foodIconUrl } from './data.js';
 import { sheet, toast } from './ui.js';
 import { t, tn, lang } from './i18n.js';
@@ -74,7 +75,13 @@ export function shopItems(rows) {
     }
     put(items, f, g);
   };
-  for (const e of rows) if (!e.habit) one(e.foodKey, +e.grams || 0, 0, e.name || '');
+  for (const e of rows) {
+    if (e.habit) continue;
+    // 0.27.0: planned with one of the user's own recipes ("Ghormeh sabzi · Mom's") → that recipe's raw ingredients
+    const rc = e.recipe && recipeOf(e.foodKey, e.recipe.id);
+    if (rc && rc.items.length && rc.cooked > 0) { for (const x of rc.items) one(x.key, x.g * (+e.grams || 0) / rc.cooked, 1, x.name || ''); continue; }
+    one(e.foodKey, +e.grams || 0, 0, e.name || '');
+  }
   return { items, dishes, left };
 }
 

@@ -7,6 +7,7 @@ import { h, add, db, fmt, num, numK, today, niceDate, dayInText, settings, saveS
 import { header, card, sheet, field, numInput, toast, spark } from './ui.js';
 import { data, searchFoods, foodName, customFoodRow } from './data.js';
 import { suggestIcon } from './scan.js';
+import { pickIngredient } from './recipes.js';
 import { estimateBurn } from './coach.js';
 import { openSettings, refresh } from './app.js';
 import { t, tn, lang, sep, rtl } from './i18n.js';
@@ -376,25 +377,6 @@ async function recipeSheet() {
       h('button', { class: 'btn ghost block', onclick: () => pickIngredient((f, g) => { items.push({ f, g }); draw(); }) }, t('+ Add ingredient')),
       field(t('Weight of the finished food (g)'), cooked, t('Empty = the ingredients added up (fine for salads and smoothies).')), out);
     draw();
-  }, { full: true });
-}
-function pickIngredient(done) {
-  sheet(t('Add ingredient'), (b, close) => {
-    const q = h('input', { type: 'search', placeholder: t('Search food'), autocomplete: 'off' }), list = h('div', { class: 'results' });
-    const show = () => {
-      const r = q.value.trim() ? searchFoods(q.value, 25) : [];
-      list.replaceChildren(...r.filter(f => f.n && f.n.kcal != null && !f.perPortion).map(f => h('button', { class: 'row tap', onclick: () => amount(f) },
-        h('div', { class: 'grow' }, h('div', { class: 'nm' }, foodName(f)), h('div', { class: 'muted small' }, t('{kcal} kcal per 100 g', { kcal: fmt(f.n.kcal) }))))));
-    };
-    const amount = f => {
-      const g = numInput(f.portion && f.portion.g ? String(f.portion.g) : '100', { inputMode: 'numeric', 'aria-label': t('Grams') });
-      list.replaceChildren(h('div', { class: 'nm' }, foodName(f)), field(t('Raw weight (g)'), g),
-        h('button', { class: 'btn primary block', onclick: () => { const v = n(g, 1, 20000); if (v == null) return toast(t('Enter an amount between 1 and 20000 g.'), 'warn'); close(); done(f, v); } }, t('Add')));
-      setTimeout(() => { g.focus(); g.select(); }, 100);
-    };
-    q.addEventListener('input', show);
-    add(b, q, list);
-    setTimeout(() => q.focus(), 250);
   }, { full: true });
 }
 
