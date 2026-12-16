@@ -48,6 +48,14 @@ phone's data is tied to the web address and database name, so never rename those
   `animation-timeline: scroll(root)` inside @supports, Chrome 115+), spider bobbing on its thread in the New routine tile. First frame:
   applyTheme() saves localStorage `lifestyle.look` {s: style, t: theme setting} and an inline script in index.html's <head> sets
   data-style / data-theme from it before the first paint (no white flash before the dark / seasonal background, every style).
+- **Readable text, 0.25.2 (contrast fixes found in the 0.25.1 review):** every text passes WCAG AA (4.5:1; icons 3:1) in Clean
+  light + Logbook light (measured with a Playwright scanner at 360 px, en/da/fa: Progress, Food, Train, Tools, Settings, Add food,
+  running workout; Clean light went from 26 kinds of failures to 0). Text-only variables in app.css: `--faint-text` (tab bar,
+  chevrons, future weekday letters, ±0; `--faint` itself stays for lines / fills), `--good-text` / `--warn-text` (green / red TEXT;
+  fills keep `--good` / `--warn`); Christmas + Halloween map them to their own --faint / --good / --warn. Clean light `--dim`
+  #646a79 (was #6b7180), `--acc` #5252e8 (was #5b5bf0); Logbook light `--dim` #63625b. Active tab = accent + bold + soft pill
+  behind the icon (not colour alone; Halloween keeps its own glow). `.hcheck` ✓ dark ink on bright greens, white on deep ones.
+  New text colours: use these variables, never `--faint` for text.
 - **Android bottom button bar (back/home/recents):** a page cannot change it. For an installed app, Chrome
   156+ paints it from the manifest `theme_color`; older Chrome paints it from the manifest `background_color`.
   Both are fixed at install time. So: no `theme_color` (newer Chrome then follows the PHONE's light/dark
