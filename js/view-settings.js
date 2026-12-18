@@ -7,7 +7,7 @@ import { refresh, closeSettings, applyTheme, updateNow } from './app.js';
 import { onboarding } from './view-progress.js';
 import { native, saveFile, nativeVersion, NATIVE_LATEST, APK_URL, canAutoBackup, lastAutoBackup, autoBackup } from './native.js';
 import { habitsSheet, activeHabits, habitName } from './habits.js';
-import { perKgDown } from './follow.js';
+import { perKgDown, downOn } from './follow.js';
 import { t, tn, setLang, LANGS, sep, iso } from './i18n.js';
 import { hasAiKey, setAiKey, aiKeySheet, usageThisMonth } from './ai.js';
 
@@ -53,11 +53,11 @@ export async function settingsView(root) {
       h('div', { class: 'grid2' }, field(t('Calories (kcal)'), mk('kcal')), field(t('Protein (g)'), mk('protein')), field(t('Carbs (g)'), mk('carbs')), field(t('Fat (g)'), mk('fat')), field(t('Fibre (g)'), mk('fibre'))),
       h('p', { class: 'muted small' }, t('Fibre keeps you full for longer. Aim for 25–35 g a day (about 14 g per 1,000 kcal).')),
       // 0.28.0: goals that follow the weight (owner: calories only ever go down; everything else follows the current weight)
-      h('label', { class: 'check-row' }, h('input', { type: 'checkbox', checked: settings.kcalDown !== false, onchange: async e => { await saveSettings({ kcalDown: e.target.checked, down: {} }); refresh(); } }),
+      h('label', { class: 'check-row' }, h('input', { type: 'checkbox', checked: settings.kcalDown !== false, onchange: async e => { await saveSettings({ kcalDown: e.target.checked, down: {} }); if (e.target.checked) await import('./follow.js').then(m => m.followWeight()).catch(() => {}); refresh(); } }), // starts from now
         h('span', {}, h('b', {}, t('Calories only go down')), h('br'), h('small', { class: 'muted' }, downText()))),
       h('label', { class: 'check-row' }, h('input', { type: 'checkbox', checked: settings.proteinFollow !== false, onchange: async e => { await saveSettings({ proteinFollow: e.target.checked, proteinPerKg: 0 }); refresh(); } }),
         h('span', {}, h('b', {}, t('Protein follows my weight')), h('br'), h('small', { class: 'muted' }, settings.proteinPerKg && settings.proteinFollow !== false
-          ? t('{g} g per kg of body weight, updated when you weigh in. Change the protein goal above to change it.', { g: fmt(settings.proteinPerKg, 2) })
+          ? t('{g} g per kg of your weight (counted up to the weight of BMI 30), updated when you weigh in. Change the protein goal above to change it.', { g: fmt(settings.proteinPerKg, 2) })
           : t('The grams per kg of your protein goal stay the same when you weigh in.')))),
       h('p', { class: 'muted small' }, t('Kidney disease, diabetes medicine or an eating disorder in the past? Ask your doctor before letting the app change your goals.')),
       h('button', { class: 'link', onclick: async () => { await onboarding(); refresh(); } }, t('Work out my goals from age, height and weight ›')),
@@ -105,7 +105,8 @@ export async function settingsView(root) {
 function downText() {
   const d = settings.down || {}, per = Math.round(perKgDown());
   return t('When your weight goes down, your calorie goal goes down with it (about {n} kcal a day less per kg). When your weight goes up, the goal stays.', { n: per })
-    + (settings.kcalDown !== false && d.startKg && d.startKcal ? ' ' + t('Counted from {kg} kg at {kcal} kcal.', { kg: fmt(d.startKg, 1), kcal: fmt(d.startKcal) }) : '');
+    + (settings.kcalDown !== false && !downOn() ? ' ' + t('Paused: your plan is to gain weight.')
+      : settings.kcalDown !== false && d.startKg && d.startKcal ? ' ' + t('Counted from {kg} kg at {kcal} kcal.', { kg: fmt(d.startKg, 1), kcal: fmt(d.startKcal) }) : '');
 }
 
 function autoBackupBlock() {

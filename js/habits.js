@@ -9,7 +9,7 @@ import { native, pushWidgets } from './native.js';
 import { t, tn, iso, normDigits } from './i18n.js';
 import { data, dataReady, foodName } from './data.js';
 import { daySweat, sweatWaterOn, sweatSheet, litresOf } from './sweat.js';
-import { bodyNow, weightOn, refKg } from './follow.js';
+import { bodyNow, refKg } from './follow.js';
 
 /* ---------- pixel art ---------- */
 let icons = null;
@@ -264,11 +264,12 @@ export const autoWater = hb => !!hb && hb.auto !== false;
 export async function waterDay(date, hb = allHabits().find(x => x.id === 'water')) {
   if (!hb) return null;
   const ml = hb.ml || 250;
-  const kg = autoWater(hb) ? (date === today() ? ((await bodyNow()) || {}).kg : await weightOn(date)) || 0 : 0;
+  // that day's weight (the same weigh-ins as on that day, so a day keeps its goal after midnight); none yet → the set goal
+  const kg = autoWater(hb) ? ((await bodyNow(date)) || {}).kg || 0 : 0;
   const base = kg ? Math.max(1, Math.min(50, Math.round(baseWaterMl(kg) / ml))) : hb.goal;
   const sweat = await daySweat(date);
   const extra = sweatWaterOn() ? Math.round(sweat.ml / ml) : 0;
-  return { goal: base + extra, base, extra, auto: !!kg, kg, sweat, ml };
+  return { goal: Math.min(99, base + extra), base, extra, auto: !!kg, kg, sweat, ml }; // a day's count stops at 99
 }
 // The switched-on items with the water goal of that day
 export async function dayHabits(date) {
@@ -457,7 +458,7 @@ export async function habitsSheet() {
           // 0.28.0: the goal follows your weight (unless you type your own) and grows on sweaty days
           h('label', { class: 'check-row' }, h('input', { type: 'checkbox', checked: autoWater(hb), onchange: async e => {
             if (e.target.checked) hb.auto = true;
-            else { hb.auto = false; if (bNow) hb.goal = Math.max(1, Math.min(50, Math.round(baseWaterMl(bNow.kg) / (hb.ml || 250)))); } // own goal starts at the same number
+            else { hb.auto = false; if (bNow && (!hb.goal || hb.goal === 8)) hb.goal = Math.max(1, Math.min(50, Math.round(baseWaterMl(bNow.kg) / (hb.ml || 250)))); } // own goal: one typed before stays, else the same number
             await save(); draw(); } }),
             h('span', {}, h('b', {}, t('Goal from my weight')), h('br'), h('small', { class: 'muted' }, t('Updated every time you weigh in. All drinks count (water, tea, coffee, milk); food gives you about 0.7 L more. Untick it to type your own goal.')))),
           autoWater(hb) ? null : goalIn(hb, t('Glasses a day')),
@@ -470,9 +471,9 @@ export async function habitsSheet() {
               } }))),
           (() => {
             if (!autoWater(hb)) return h('p', { class: 'muted small' }, t('Goal: {l} litres a day.', { l: litres(hb.goal * hb.ml) }));
-            if (!bNow) return h('p', { class: 'muted small' }, t('Weigh in on Progress and the goal follows your weight. Until then: {n} glasses ({l} litres).', { n: hb.goal, l: litres(hb.goal * hb.ml) }));
+            if (!bNow) return h('p', { class: 'muted small' }, tn(hb.goal, 'Weigh in on Progress and the goal follows your weight. Until then: {n} glass ({l} litres).', 'Weigh in on Progress and the goal follows your weight. Until then: {n} glasses ({l} litres).', { l: litres(hb.goal * hb.ml) }));
             const n = Math.max(1, Math.min(50, Math.round(baseWaterMl(bNow.kg) / (hb.ml || 250))));
-            return h('p', { class: 'muted small' }, t('At {kg} kg: {n} glasses ({l} litres) a day.', { kg: fmt(bNow.kg, 1), n, l: litres(n * hb.ml) }));
+            return h('p', { class: 'muted small' }, tn(n, 'At {kg} kg: {n} glass ({l} litres) a day.', 'At {kg} kg: {n} glasses ({l} litres) a day.', { kg: fmt(bNow.kg, 1), l: litres(n * hb.ml) }));
           })(),
           h('label', { class: 'check-row' }, h('input', { type: 'checkbox', checked: sweatWaterOn(), onchange: async e => { await saveSettings({ sweatWater: e.target.checked }); draw(); } }),
             h('span', {}, h('b', {}, t('More water on sweaty days')), h('br'), h('small', { class: 'muted' }, t('Sport, gym and sauna add glasses to that day, by minutes and how hard.')))),

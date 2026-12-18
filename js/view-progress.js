@@ -119,12 +119,19 @@ export async function weighSheet(date = today()) {
       const kg = num(inp.value);
       if (kg < 20 || kg > 400) return toast(t('Enter a weight between 20 and 400 kg.'), 'warn');
       busy = true;
-      // at = when it was saved (0.28.0): a weigh-in right after a sauna or sport shows sweat, not body weight
-      await db.put('weights', date === today() ? { date, kg, at: Date.now() } : { date, kg });
+      // 0.28.0: at = when it was weighed (today only): a weigh-in right after a sauna or sport shows sweat, not body weight;
+      // the same weight saved again keeps its time (a morning weigh-in re-saved after training stays a morning one).
+      // saved = when it was typed in (a past day typed in later must not lower the goal for nothing, see follow.js)
+      const at = date !== today() ? undefined : cur && cur.at && cur.kg === kg ? cur.at : Date.now();
+      // a different weight saved more than 30 min later is a NEW weighing (evening after the morning), not a typo fix: the
+      // first one of the day is kept for "calories only go down" (else weighing heavier in the evening raised the goal again)
+      const late = cur && cur.kg !== kg && cur.saved && Date.now() - cur.saved > 30 * 60e3;
+      const first = cur && (cur.first || (late ? { kg: cur.kg, ...(cur.at ? { at: cur.at } : {}) } : null));
+      await db.put('weights', { date, kg, ...(at ? { at } : {}), saved: Date.now(), ...(first ? { first } : {}) });
       close();
       // 0.28.0: the goals that follow the weight (calories only down, protein both ways): one toast for everything
       const r = await import('./follow.js').then(m => m.followWeight()).catch(() => ({}));
-      toast([t('Saved: {kg} kg', { kg: kg1(kg) }), ...followTexts(r)].join(' · '));
+      toast([t('Saved: {kg} kg', { kg: kg1(kg) }), followTexts(r).join(' ')].filter(Boolean).join(' · '));
       refresh();
     };
     // 0.27.1: the keyboard's Done / Enter key saves (the Save button can be under the keyboard)
@@ -136,7 +143,8 @@ export async function weighSheet(date = today()) {
 
 // What changed because of the weight (after a weigh-in or at start-up)
 export function followTexts(r) {
-  return [r && r.kcal ? t('Your weight is going down, so your daily goal is now {kcal} kcal ({diff}).', { kcal: fmt(r.kcal.now), diff: signed(r.kcal.now - r.kcal.before) }) : null,
+  return [r && r.kcal ? (r.kcal.fixed ? t('Worked out again from your weigh-ins: your daily goal is now {kcal} kcal ({diff}).', { kcal: fmt(r.kcal.now), diff: signed(r.kcal.now - r.kcal.before) })
+    : t('Your weight is going down, so your daily goal is now {kcal} kcal ({diff}).', { kcal: fmt(r.kcal.now), diff: signed(r.kcal.now - r.kcal.before) })) : null,
     r && r.protein ? t('Protein goal now {g} g: it follows your weight.', { g: fmt(r.protein.now) }) : null,
     r && r.held ? t('You are losing more than 1 % of your weight a week, so your calorie goal stays where it is for now.') : null].filter(Boolean);
 }
@@ -149,7 +157,7 @@ async function weightList() {
       return h('div', { class: 'row' },
         h('div', { class: 'grow' }, h('div', { class: 'nm' }, t('{kg} kg', { kg: kg1(w.kg) })), h('div', { class: 'muted small' }, niceDate(w.date))),
         prev ? h('span', { class: 'muted small' }, signed(d, 1)) : null,
-        h('button', { class: 'round small', 'aria-label': t('Delete {day}', { day: niceDate(w.date) }), onclick: async () => { if (!await confirmBox(t('Delete the weigh-in from {day} ({kg} kg)?', { day: niceDate(w.date), kg: fmt(w.kg, 1) }))) return; await db.del('weights', w.date); close(); toast(t('Weigh-in deleted')); refresh(); } }, '✕'));
+        h('button', { class: 'round small', 'aria-label': t('Delete {day}', { day: niceDate(w.date) }), onclick: async () => { if (!await confirmBox(t('Delete the weigh-in from {day} ({kg} kg)?', { day: niceDate(w.date), kg: fmt(w.kg, 1) }))) return; await db.del('weights', w.date); close(); const r = await import('./follow.js').then(m => m.followWeight()).catch(() => ({})); toast([t('Weigh-in deleted'), followTexts(r).join(' ')].filter(Boolean).join(' · ')); refresh(); } }, '✕'));
     }));
   }, { full: true });
 }

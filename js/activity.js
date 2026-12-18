@@ -6,7 +6,7 @@
 import { h, add, db, fmt, signed, num, today, addDays, niceDate, dayInText, settings } from './core.js';
 import { sheet, numInput, toast, confirmBox, backable } from './ui.js';
 import { t, tn } from './i18n.js';
-import { activitySweat, sweatWaterOn, litresOf } from './sweat.js';
+import { sweatGain, sweatWaterOn, litresOf } from './sweat.js';
 
 // [id, name, [[level, MET, hint], ...], extra]  (Padel has no Compendium entry; it uses the doubles racket-sport values.)
 // extra (0.26.1): { note: a line shown under the levels, min: the minutes filled in when it is picked }
@@ -94,10 +94,10 @@ export async function dayBonus(date) {
   return { list, gym, burned: all.reduce((a, x) => a + (x.kcal || 0), 0), bonus: all.reduce((a, x) => a + (x.bonus || 0), 0) };
 }
 // "💧 About 0.6 L of sweat: drink 2 extra glasses of water" (0.28.0). ml = sweat; null under 0.1 L or when switched off.
-export function drinkLine(ml) {
-  if (!sweatWaterOn() || ml < 100) return null;
-  const w = (settings.habits || []).find(x => x.id === 'water' && x.on), l = fmt(litresOf(ml), 1);
-  const n = w ? Math.round(ml / (w.ml || 250)) : 0;
+// g = sweatGain(): { ml, n } — what this activity adds to its day (so the line says what the water goal really gained)
+export function drinkLine(g) {
+  if (!g || !sweatWaterOn() || g.ml < 100) return null;
+  const l = fmt(litresOf(g.ml), 1), n = g.n;
   return n ? tn(n, '💧 About {l} L of sweat: drink {n} extra glass of water', '💧 About {l} L of sweat: drink {n} extra glasses of water', { l })
     : t('💧 About {l} L of sweat: drink that much extra', { l });
 }
@@ -118,6 +118,7 @@ export async function activitySheet(done) {
     const mins = numInput('45', { 'aria-label': t('Minutes'), inputMode: 'numeric', class: 'big-in' });
     const go = h('button', { class: 'btn burn block' });
     const est = h('p', { class: 'muted small center' }), wet = h('p', { class: 'muted small center sweat-est' });
+    let wetSeq = 0;
     const update = () => {
       if (!sport) return;
       const m = Math.round(num(mins.value)), kcal = burned(sport.levels[level].met, kg, m);
@@ -125,7 +126,9 @@ export async function activitySheet(done) {
       go.disabled = m <= 0 || m > 600; // the same limit as saving (0.20.2: 6,311 kcal showed as a live button)
       est.textContent = t('You can eat {kcal} kcal more that day (half of what you burn, because estimates often run high).', { kcal: bonusOf(kcal) }) + ' ' +
         (known ? t('Based on your weight, {kg} kg.', { kg: fmt(kg, 1) }) : t('Add a weigh-in on Progress for a better estimate.'));
-      wet.textContent = m > 0 && m <= 600 ? drinkLine(activitySweat({ sport: sport.id, met: sport.levels[level].met, minutes: m, kg })) || '' : '';
+      const my = ++wetSeq; // typing fast: only the newest answer is shown
+      if (!(m > 0 && m <= 600)) wet.textContent = '';
+      else sweatGain(date, { add: { sport: sport.id, met: sport.levels[level].met, minutes: m, kg } }).then(g => { if (my === wetSeq) wet.textContent = drinkLine(g) || ''; }).catch(() => {});
     };
     let typed = false; // 0.26.1: picking a sport fills in its usual minutes (sauna 15) until the user changes them
     mins.addEventListener('input', () => { typed = true; update(); drawChips(); }); // the chip for the typed minutes lights up
@@ -133,7 +136,7 @@ export async function activitySheet(done) {
     const chips = h('div', { class: 'chips center-row' });
     const drawChips = () => chips.replaceChildren(...[15, 30, 45, 60, 90].map(v => h('button', { class: 'chip' + (num(mins.value) === v ? ' on' : ''), onclick: () => { typed = true; mins.value = v; update(); drawChips(); } }, fmt(v))));
     const dayChips = h('div', { class: 'seg', role: 'group', 'aria-label': t('Day') });
-    const drawDays = () => dayChips.replaceChildren(...[[today(), t('Today')], [addDays(today(), -1), t('Yesterday')]].map(([d, l]) => h('button', { class: d === date ? 'on' : '', 'aria-pressed': d === date ? 'true' : 'false', onclick: () => { date = d; drawDays(); } }, l)));
+    const drawDays = () => dayChips.replaceChildren(...[[today(), t('Today')], [addDays(today(), -1), t('Yesterday')]].map(([d, l]) => h('button', { class: d === date ? 'on' : '', 'aria-pressed': d === date ? 'true' : 'false', onclick: () => { date = d; drawDays(); update(); } }, l))); // the other day may already have sweat
     const drawRest = () => {
       if (!sport) return rest.replaceChildren(h('p', { class: 'muted center' }, t('Pick what you did.')));
       const levels = h('div', { class: 'seg wrap', role: 'group', 'aria-label': t('How hard') }, sport.levels.map((l, i) => h('button', { class: i === level ? 'on' : '', 'aria-pressed': i === level ? 'true' : 'false', onclick: () => { level = i; drawRest(); } }, t(l.label), l.hint ? h('small', {}, t(l.hint)) : null)));
@@ -154,6 +157,7 @@ export async function activitySheet(done) {
       const rec = { date, sport: sport.id, level: sport.levels.length > 1 ? sport.levels[level].label : '', minutes: m, met: sport.levels[level].met, kg, kcal, bonus: bonusOf(kcal), created: Date.now() };
       saving = true;
       rec.id = await db.put('activities', rec);
+      rec.sweat = await sweatGain(date, { skip: { a: rec } }).catch(() => null); // for the pop-up only (not saved)
       close(); celebrate(rec); done && done(rec);
     };
     add(b, grid, rest); drawGrid(); drawRest();
@@ -180,7 +184,7 @@ export function celebrate(a) { // a: { kcal, bonus, date, sport (icon id), label
       h('div', { class: 'what' }, a.label || activityLabel(a)),
       h('div', { class: 'bonus' }, a.date === today() ? t('+{kcal} kcal added to today\'s food budget', { kcal: a.bonus })
         : t('+{kcal} kcal added to {day}\'s food budget', { kcal: a.bonus, day: dayInText(a.date) })),
-      (() => { const d = drinkLine(a.sweat != null ? a.sweat : a.minutes ? activitySweat(a) : 0); return d ? h('div', { class: 'bonus sweat' }, d) : null; })(),
+      (() => { const d = drinkLine(a.sweat); return d ? h('div', { class: 'bonus sweat' }, d) : null; })(),
       h('button', { class: 'btn block', onclick: close }, t('Nice!'))));
   const opened = Date.now(); // the 2nd tap of a double tap on "Add" must not close it straight away (0.20.2)
   wrap.addEventListener('click', e => { if (e.target === wrap && Date.now() - opened > 400) close(); });
@@ -197,7 +201,7 @@ export function activityDetail(a, done) {
   sheet(t(sportById(a.sport).name), (b, close) => {
     add(b, h('div', { class: 'row' }, sportIcon(a.sport, 'px big'), h('div', { class: 'grow' }, h('div', { class: 'nm' }, activityLabel(a)), h('div', { class: 'muted small' }, niceDate(a.date)))),
       h('div', { class: 'preview' }, h('div', {}, h('b', {}, fmt(a.kcal)), h('span', {}, t('kcal burned'))), h('div', {}, h('b', {}, signed(a.bonus)), h('span', {}, t('food budget'))), h('div', {}, h('b', {}, fmt(a.minutes)), h('span', {}, t('minutes')))),
-      (() => { const d = drinkLine(activitySweat(a)); return d ? h('p', { class: 'muted small' }, d) : null; })(),
+      (() => { const p = h('p', { class: 'muted small' }); sweatGain(a.date, { skip: { a } }).then(g => { const d = drinkLine(g); if (d) p.textContent = d; else p.remove(); }).catch(() => p.remove()); return p; })(),
       h('button', { class: 'btn danger block', onclick: async () => { if (!await confirmBox(t('Delete this activity?'))) return; await db.del('activities', a.id); close(); toast(t('Activity deleted')); done && done(); } }, t('Delete')));
   });
 }

@@ -87,6 +87,60 @@ phone's data is tied to the web address and database name, so never rename those
   - Add food = **search first + one-tap add** (option A): "Add to [meal ▾]", search + Scan, tabs Recent /
     My foods / Browse; the round + in Recent logs last time's amount in one tap (toast with Undo).
   - Tapping any exercise picture opens its info (muscles, animation, how-to).
+- **0.28.0 (owner, 17 Dec 2026: "more water ... more salt when I log an activity ... based on how many minutes ... and the
+  intensity ... everything up to date based on that current weight ... calories at the least as possible ... 95 → 2020, 99 → still
+  2020, 93 → lower, back to 95 → stays lower"):** research workflow (water / salt / weight, 3 researchers + 2 verifiers; notes
+  were in scratchpad r28/, not kept). Code: `js/sweat.js` (sweat + salt), `js/follow.js` (weight now, calorie ratchet, protein).
+  - Sweat (`SWEAT` in sweat.js): sport with MET ≥ 4 = 1.4 ml per kcal burned ((MET − 1) × kg × h; walking/yoga add 0), swimming
+    × 0.6, gym 4 / 6 / 8 ml per kg an hour (light / moderate / heavy by MET), a logged workout = moderate over min(duration, 3 min ×
+    done sets), sauna 0.25 ml per kg a minute; max 1.5 L per activity-hour and 2.5 L a day; a gym session logged as a workout AND as
+    a Gym activity the same day counts once (the bigger). Extra glasses = round(ml / glass ml), 100 % of the loss.
+    `sweatGain(date, {add} | {skip})` = what ONE activity / workout adds to its day (day cap + gym-once rule included): the
+    "💧 drink N extra glasses" lines (Add activity, celebration, activity detail, finished workout) use it.
+  - Salt: 1.75 g per litre of sweat, only from 0.4 L, max +4 g → the day's salt LIMIT is 6 g + that (Vitamins & minerals and the
+    Sweat sheet say so). A tip to eat a salted meal / sports drink only on a long or very sweaty day (day ≥ 2 L, or one non-sauna
+    session ≥ 120 min with ≥ 1.5 L) when logged salt < 3.75 g + the loss. Never salt tablets. Safety note: high blood pressure,
+    heart/kidney/liver disease, water pills, lithium, a doctor's fluid or salt limit.
+  - Water goal from weight (water item `auto`, default on): (men 1.2 / women 0.9 / unknown 1.05 L) + 0.010 L per kg (reference
+    weight = min(kg, BMI 30) when the height is known), max 3 L (EFSA 2.5 / 2.0 L total water × ~0.75 from drinks). 95 kg man =
+    2.15 L = 9 glasses of 250 ml. On by default for everyone (owner's wish); unticking "Goal from my weight" brings back a goal
+    typed before (else the same number). `waterDay(date)` = base (from `bodyNow(date)`: the weigh-ins as they were that day, so
+    a day keeps its goal after midnight; before the first weigh-in = the set goal) + sweat glasses (`settings.sweatWater`,
+    `sweatSalt` switches, on unless false), at most 99 (a day's count stops there); `dayHabits(date)` gives every place (tiles,
+    Food card, celebration, widget snapshot, weekly report) that day's goal. The widget keeps the last snapshot's goal after
+    midnight until the app is opened (it needs a new APK to know the next day's goal).
+    UI: Food summary "💧 Sweat about 1.2 L · +5 glasses of water · salt limit 8.1 g ›" (≥ 100 ml), water row "+5 glasses for
+    sweat ›", Add activity line, celebration line, activity detail; "Sweat: water and salt" sheet (`sweatSheet`) with the
+    parts, 3 boxes, the two switches and how it is counted (from Food, the water card, Settings → Water & supplements).
+  - Weight now (`bodyNow(day)`): weigh-ins of the 21 days up to that day minus those within 6 h after an activity (`created`)
+    or a workout (`end`) the same day; mean of the last 7 days when ≥ 3, else the last 3; with ≥ 3, ONE weigh-in more than
+    1.5 kg under or 3 kg over the median is dropped (a typo: 59 for 95; two that agree stay). No weigh-in in 21 days = nothing
+    changes. Weigh-ins save `at` (today only; the same kg saved again keeps its time) and `saved` (when typed in). A different kg
+    saved within 30 min of the last save = a correction (replaces it); later = a new weighing that day: the day keeps `first`
+    {kg, at} (the morning value) and the calorie step uses `first` (an evening re-weigh never moves the goal).
+  - Calories only go down (`settings.kcalDown`, on unless false or a gain plan): 22 kcal per kg lost (Hall 2011) from the anchor
+    `settings.down` {startKg, startKcal, lastSet, since (date), t (time)}. Every run re-works the LOWEST weight since `since`
+    day by day from the weigh-ins as they are now (each day: ≥ 2 weigh-ins, skipped while that day's 21-day trend loses > 1 % a
+    week), so a weigh-in corrected or deleted later undoes its drop (goal back up, toast "Worked out again from your
+    weigh-ins"), while a real gain never raises it; a weigh-in typed in after `t` for a day before `since` is ignored. A goal
+    changed by hand (≠ lastSet), the planner's Use, and switching it on = new anchor at once (`startDown`), never above the
+    user's own goal; lowers only by ≥ 20 kcal; stops at the target weight; floor 1500 men / 1200 others (also target.js plan +
+    coach goalFor). Saves fat 25 %, protein kept, rest carbs. "It waits" is said after a weigh-in, not at every start.
+    95 → 2020, 99 → 2020, 93 → 1980, 95 → 1980, 92 → 1950. target.js `adaptGoal()` now calls the same `kcalStep` (one ratchet);
+    the coach card never offers a RAISE while it is on ("Your goal stays at X kcal ..."). Runs at start (`followWeight()` in
+    boot) and after every weigh-in (one toast: "Saved: 91.0 kg · Your weight is going down, so your daily goal is now ...").
+  - Protein follows weight both ways (`settings.proteinFollow`, on unless false): g per reference kg learnt from the user's own
+    goal the first time, after a change by hand and after the height changes (`proteinPerKg`, `proteinSet`, `proteinH`), grams =
+    5 × round(per × reference kg / 5), only when ≥ 5 g different, capped so 4P + 9F ≤ kcal; carbs take the difference.
+  - Settings → Daily goals: "Calories only go down" + "Protein follows my weight" switches + safety note (kidney disease, diabetes
+    medicine, an eating disorder → ask a doctor). Tools → protein & water uses the same water formula + "Let my water goal follow
+    my weight". Settings shows "Paused: your plan is to gain weight." while a gain plan is set. Test t73sweat (en/da/fa; the
+    calorie timeline walks 5 months with page.clock). Review: 3 finders + checkers (calories/protein, sweat/water,
+    looks/i18n/backups); confirmed findings fixed (see the rules above), plus: toasts without a button stay longer for long
+    texts (50 ms a character, 2.6-7 s; ui.js), sweat sheet boxes `.preview.three` (3 columns, 13.5 px), glass counts via tn(),
+    every Persian link arrow in fa.json points left (‹; 8 older ones fixed too).
+  - Persian batch 17 (`persian-research-17.json`, `persian-micros-M.json`, 181 dishes): shirini napoleoni, pirashki kremi (less
+    sure), nan-e panjereh, morabba-ye havij, ab talebi.
 - **0.27.1 (owner, 16 Dec 2026: "the AI reading a recipe ... make everything easier ... run some subagents"):**
   - AI reads a recipe (`js/ai-recipe.js`, `aiRecipeSheet` in js/recipes.js): recipe editor → "🤖 Fill in from a recipe (text or
     photo)" → paste/type the recipe or pick a photo (gallery, `fileToJpeg` 1600 px) → Sonnet (FOOD_MODEL, effort low, owner's key)
@@ -896,7 +950,7 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.27.1)
+## The app (version 0.28.0)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.
@@ -914,6 +968,7 @@ Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `js/fits.js` — "What fits now?" sheet (0.25.0).
 - `js/ai-recipe.js` — AI reads a recipe (text or photo) into the recipe editor (0.27.1).
 - `js/plan.js` (planned food, 0.26.0), `js/shop.js` (shopping list, 0.26.0), `js/recipes.js` (My recipes on any food, 0.27.0).
+- `js/sweat.js` (sweat water + salt), `js/follow.js` (weight now, calories only go down, protein follows weight) — 0.28.0.
 - `js/program.js` (offline program reader), `js/program-words.js` (exercise-name matcher), `js/program-import.js` (Import a program + check screen), `js/ai-program.js` (AI reader) — see "Gym programs + exercise versions, 0.24.0".
 
 ### Android app + home-screen widgets (since 0.7.0)

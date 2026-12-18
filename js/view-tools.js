@@ -10,7 +10,8 @@ import { suggestIcon } from './scan.js';
 import { pickIngredient } from './recipes.js';
 import { estimateBurn } from './coach.js';
 import { baseWaterMl, autoWater, allHabits } from './habits.js';
-import { activitySweat } from './sweat.js';
+import { activitySweat, sweatWaterOn } from './sweat.js';
+import { bodyNow } from './follow.js';
 import { openSettings, refresh } from './app.js';
 import { t, tn, lang, sep, rtl } from './i18n.js';
 
@@ -287,6 +288,7 @@ const PROT = { lose: [1.8, 2.2, 'Lose fat (keeps your muscle while you diet)'], 
 async function needsSheet() {
   sheet(t('Protein + water needs'), async b => {
     const out = res(), w = await lastWeight();
+    const wNow = ((await bodyNow()) || {}).kg || w; // the water goal's own weight (average of the week), so the numbers match it
     let goal = prof().goal || 'lose';
     const mins = numInput(prof().trainMin ?? 60, { inputMode: 'numeric', 'aria-label': t('Training minutes on a training day') });
     const seg = h('div', { class: 'seg' });
@@ -297,8 +299,8 @@ async function needsSheet() {
       // 0.28.0: drinks from your weight (the same as the water goal: EFSA, ~75 % of water comes from drinks) + the sweat of
       // a moderate gym session of that length (6 ml per kg an hour). Was 35 ml per kg + 0.5 L an hour (too much).
       const m = n(mins, 0, 300) ?? Math.min(300, Math.max(0, numK(mins.value) || 0));
-      const base = Math.round(baseWaterMl(w) / 50) * 50, train = Math.round(activitySweat({ sport: 'gym', met: 3.5, minutes: m, kg: w }) / 50) * 50, ml = base + train;
-      const water = (settings.habits || []).find(x => x.id === 'water') || { ml: 250, goal: 8 }, glasses = Math.round(base / (water.ml || 250));
+      const base = Math.round(baseWaterMl(wNow) / 50) * 50, train = Math.round(activitySweat({ sport: 'gym', met: 3.5, minutes: m, kg: wNow }) / 50) * 50, ml = base + train;
+      const water = (settings.habits || []).find(x => x.id === 'water') || { ml: 250, goal: 8 }, glasses = Math.max(1, Math.min(50, Math.round(baseWaterMl(wNow) / (water.ml || 250)))); // exactly as the goal
       out.replaceChildren(
         big(fmt(pg), t('g protein a day'), t('{lo}–{hi} g per kg body weight ({min}–{max} g) · ISSN position stand 2017', { lo: fmt(lo, 1), hi: fmt(hi, 1), min: fmt(Math.round(w * lo)), max: fmt(Math.round(w * hi)) })),
         settings.protein === pg ? h('p', { class: 'muted small' }, t('This is already your protein goal.')) : h('button', { class: 'btn primary block', onclick: async () => {
@@ -307,11 +309,12 @@ async function needsSheet() {
           const carbs = Math.round(left / 4);
           await saveSettings({ protein: pg, carbs }); toast(t('Protein goal set to {g} g (carbs adjusted, calories the same).', { g: pg })); calc(); refresh(); } }, t('Use {g} g as my protein goal', { g: pg })),
         big(t('{l} L', { l: fmt(base / 1000, 1) }), t('to drink on a rest day'), tn(glasses, 'about {n} glass of {ml} ml', 'about {n} glasses of {ml} ml', { ml: water.ml || 250 }) + ' · ' + t('from your weight; food gives about a quarter of your water on top')),
-        train ? h('p', { class: 'muted small' }, t('On a training day of {m} min: about {l} L in all (+{x} L for sweat). Sport, gym and sauna you log add this by themselves.', { m, l: fmt(ml / 1000, 1), x: fmt(train / 1000, 1) })) : null,
+        train ? h('p', { class: 'muted small' }, t('On a training day of {m} min: about {l} L in all (+{x} L for sweat).', { m, l: fmt(ml / 1000, 1), x: fmt(train / 1000, 1) }) + ' '
+          + (sweatWaterOn() ? t('Sport, gym and sauna you log add this by themselves.') : t('"More water on sweaty days" is off, so drink it without the app adding it.'))) : null,
         water.on && autoWater(water) ? h('p', { class: 'muted small' }, t('Your water goal already follows your weight.'))
           : h('button', { class: 'btn ghost block', onclick: async () => {
             const hs = allHabits().map(x => (x.id === 'water' ? { ...x, on: true, auto: true } : { ...x }));
-            await saveSettings({ habits: hs, habitsSetUp: true }); toast(t('Your water goal now follows your weight: {n} glasses on a rest day.', { n: glasses })); calc(); refresh(); } }, t('Let my water goal follow my weight')));
+            await saveSettings({ habits: hs, habitsSetUp: true }); toast(tn(glasses, 'Your water goal now follows your weight: {n} glass on a rest day.', 'Your water goal now follows your weight: {n} glasses on a rest day.')); calc(); refresh(); } }, t('Let my water goal follow my weight')));
     };
     mins.addEventListener('input', () => { const v = n(mins, 0, 300); if (v != null) saveSettings({ profile: { ...prof(), trainMin: v } }); calc(); }); // an empty or wrong box is not saved
     draw();

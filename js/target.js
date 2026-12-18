@@ -169,7 +169,8 @@ export async function targetSheet() {
         else if (settings.profile && p.act !== settings.profile.act) await saveSettings({ profile: { ...settings.profile, act: p.act } });
         // 0.28.0: the switch is the app-wide "calories only go down" (Settings → Daily goals); it starts again from this goal
         if (!r.keep && r.pace < 0) await saveSettings({ kcalDown: adapt });
-        await saveSettings({ ...macrosFor(r.kcal), down: {}, target: { kg: tgt, startKg: now, startKcal: r.kcal, lastSet: r.kcal, pace: r.keep ? 0 : r.pace, adaptive: !r.keep && adapt, since: today() },
+        const bw = await bodyNow(); // the new start of "calories only go down": this goal at the weight now (same average it uses)
+        await saveSettings({ ...macrosFor(r.kcal), down: { startKg: bw && !bw.old ? bw.kg : now, startKcal: r.kcal, lastSet: r.kcal, since: today(), t: Date.now() }, target: { kg: tgt, startKg: now, startKcal: r.kcal, lastSet: r.kcal, pace: r.keep ? 0 : r.pace, adaptive: !r.keep && adapt, since: today() },
           coach: { ...coachSettings(), goalKg: tgt, pace: r.keep ? 0 : Math.max(-0.75, Math.min(0.5, Math.round(r.pace * 4) / 4)) } });
         close(); toast(t('New daily goal: {kcal} kcal (protein stays {protein} g).', { kcal: fmt(r.kcal), protein: settings.protein })); refresh();
       } }, t('Use this as my daily goal')));

@@ -283,7 +283,7 @@ async function boot() {
   if (!settings.onboarded) { await onboarding(); await refresh(); }
   if (settings.seenVersion !== APP_VERSION) await saveSettings({ seenVersion: APP_VERSION });
   if (updated) toast(t('LifeStyle updated to version {v} ✓', { v: APP_VERSION }));
-  const fText = followTexts(followed);
+  const fText = followTexts({ ...followed, held: false }); // "it waits" is said after a weigh-in, not at every start
   if (fText.length) setTimeout(() => toast(fText.join(' ')), updated ? 4500 : 0);
   const act = actionFromHash();
   if (act) await runAction(act);

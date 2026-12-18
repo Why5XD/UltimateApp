@@ -9,7 +9,7 @@ import { habitsCard, pillsOn, pillOf, pillOnDay, activeHabits, waterDay } from '
 import { daySweat, sweatSheet, sweatWaterOn, sweatSaltOn, litresOf } from './sweat.js';
 import { wName } from './view-train.js';
 import { quickAddSheet, mealOn, copyEntries, undoToast, savedMeals, saveMealSheet, savedMealRow } from './meals.js';
-import { t, tn, tl, lang, sep, normDigits, iso } from './i18n.js';
+import { t, tn, tl, lang, sep, normDigits, iso, rtl } from './i18n.js';
 import { planOn, isFuture, putEntry, saveEntry, delEntry, eatPlan, uneat } from './plan.js';
 import { canHaveRecipes, recipesOf, recipeOf, pickOf, setPick, recipeEditor, matchRecipes, allRecipes, recipeHint } from './recipes.js';
 
@@ -194,7 +194,7 @@ async function sweatLine(date) {
   const parts = [t('💧 Sweat about {l} L', { l: fmt(litresOf(sw.ml), 1) }),
     sweatWaterOn() ? (water ? (water.extra ? tn(water.extra, '+{n} glass of water', '+{n} glasses of water') : null) : t('drink that much extra')) : null,
     sweatSaltOn() && sw.salt.extra ? t('salt limit {g} g', { g: fmt(sw.saltLimit, 1) }) : null].filter(Boolean);
-  return h('button', { class: 'link small sweat-link', onclick: () => sweatSheet(date) }, parts.join(' · ') + ' ›');
+  return h('button', { class: 'link small sweat-link', onclick: () => sweatSheet(date) }, parts.join(' · ') + (rtl() ? ' ‹' : ' ›')); // Persian links point left
 }
 
 // What earned the extra calories today (activities + gym workouts).
@@ -563,7 +563,7 @@ async function microSheet(food, date, { dish } = {}) {
       pills.taken.length ? h('p', { class: 'pill-note' }, t('💊 Includes {list}.', { list: pills.taken.map(p => `${p.count > 1 ? fmt(p.count) + ' × ' : ''}${p.name} (${p.dose})`).join(sep()) }))
         : vit ? h('p', { class: 'muted small' }, date === today() ? t('{name} not ticked off today yet. Tick Vitamins and it is added here.', { name: iso(vit.name) }) : t('{name} not ticked off this day yet. Tick Vitamins and it is added here.', { name: iso(vit.name) })) : null,
       MICROS.map(([k, label, ref]) => [line(t(label), tot[k] || 0, (data.units[k] || 'g').split(' ')[0], k === 'fibre' ? settings.fibre || DEFAULTS.fibre || 30 : k === 'salt' ? saltRef : ref, k === 'salt' ? 'f' : 'ok'), // fibre % of the user's goal, as in the Food summary
-        k === 'salt' && sw && saltRef > 6 ? h('button', { class: 'link small sweat-link', onclick: () => sweatSheet(date) }, t('Salt limit {limit} g that day: 6 g + {extra} g lost in sweat ›', { limit: fmt(saltRef, 1), extra: fmt(sw.salt.extra, 1) })) : null]),
+        k === 'salt' && sw && saltRef > 6 ? h('button', { class: 'link small sweat-link', onclick: () => sweatSheet(date) }, t('Salt limit {limit} g that day: 6 g + {extra} g for sweat ›', { limit: fmt(saltRef, 1), extra: fmt(sw.salt.extra, 1) })) : null]),
       pills.extra.length ? [h('h3', {}, t('Only from your supplements')), pills.extra.map(([label, v, unit, ref]) => line(label, v, unit, ref))] : null);
   }, { full: true });
 }

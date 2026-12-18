@@ -4,7 +4,7 @@ import { data, searchExercises, BODY_PARTS, MUSCLE_LABEL, muscleSvg, customExRow
 import { sheet, field, numInput, toast, confirmBox, lineChart, popup, header, card } from './ui.js';
 import { refresh, startRest, openSettings, mmss } from './app.js';
 import { activitySheet, activityDetail, celebrate, sportIcon, sportById, loadSportIcons, workoutBurn, bonusOf, currentWeight } from './activity.js';
-import { workoutSweat } from './sweat.js';
+import { sweatGain } from './sweat.js';
 import { t, tn, normDigits, sep } from './i18n.js';
 
 const exOf = it => data.exById.get(it.exId) || { id: it.exId, name: it.name, primary: [], secondary: [], drawings: [], steps: [], tips: [], equipment: '' };
@@ -481,7 +481,8 @@ async function finishNow(w) {
   await save(w);
   const mins = Math.max(1, Math.round((w.end - w.start) / 60000));
   const summary = tn(sets, '{name} · {n} set · {kg} kg lifted · {mins} min', '{name} · {n} sets · {kg} kg lifted · {mins} min', { name: '\u2068' + wName(w) + '\u2069', kg: fmt(volume), mins });
-  celebrate({ sport: 'gym', kcal: w.kcal, bonus: w.bonus, date: w.date, sweat: workoutSweat(w, kgNow), // 0.28.0: drink it back
+  const sweat = await sweatGain(w.date, { skip: { w } }).catch(() => null); // 0.28.0: drink it back (what the day's goal gained)
+  celebrate({ sport: 'gym', kcal: w.kcal, bonus: w.bonus, date: w.date, sweat,
     label: prs.length ? t('{summary} · ★ new best: {names}', { summary, names: prs.map(p => exOf(p).name).join(sep()) }) : summary });
   refresh();
 }

@@ -193,6 +193,7 @@ input.bad, input.bad:focus { border-color: var(--warn); } /* a typed amount the 
 @media (min-width: 540px) { .preview.five { grid-template-columns: repeat(5, minmax(0, 1fr)); } .preview.five > div, .preview.five > div:nth-child(n+4) { grid-column: auto; } }
 .preview div { background: var(--card2); border-radius: 14px; padding: 10px 2px; }
 .preview b { display: block; font-size: 17px; font-variant-numeric: tabular-nums; } .preview span { font-size: 11.5px; color: var(--dim); }
+.preview.three { grid-template-columns: repeat(3, minmax(0, 1fr)); } .preview.three span { display: block; font-size: 13.5px; overflow-wrap: normal; hyphens: none; } /* 0.28.0 Sweat sheet */
 .results { margin-top: 4px; }
 .micro { margin: 10px 0; }
 .micro .mr, .micro .mrow { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; margin-bottom: 4px; } .micro .mr b, .micro .mrow b { font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }

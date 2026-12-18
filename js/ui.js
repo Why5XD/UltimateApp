@@ -78,7 +78,7 @@ export function toast(msg, kind = '', action = null) {
   const el = h('div', { class: 'toast ' + kind + (action ? ' has-action' : ''), role: 'status' }, h('span', {}, msg),
     action ? h('button', { class: 'toast-act', onclick: () => { el.remove(); action.fn(); } }, action.label) : null);
   $('#toasts').append(el);
-  const ms = action ? 4500 : 2600;
+  const ms = action ? 4500 : Math.min(7000, Math.max(2600, String(msg).length * 50)); // 0.28.0: a long message stays long enough to read
   setTimeout(() => el.classList.add('out'), ms);
   setTimeout(() => el.remove(), ms + 400);
 }
