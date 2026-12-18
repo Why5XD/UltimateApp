@@ -726,3 +726,9 @@ table.pct td { padding: 7px 4px; border-top: 1px solid var(--line); }
 /* Placeholder text readable in every style (the browser grey was under 4.5:1) */
 ::placeholder { color: var(--dim); opacity: 1; }
 [data-style="logbook"] .btn { min-width: 44px; } /* Courier Prime's wide letters squeezed Danish 'Scan' to 41 px */
+/* 0.28.0: sweat (extra water + salt on sport / gym / sauna days) */
+.summary-card .sweat-link { display: block; text-align: start; margin: 4px 0 0; }
+.hrow .sweat-link { display: inline-flex; min-height: 44px; align-items: center; padding: 0; text-align: start; }
+.micro + .sweat-link { margin: -2px 0 6px; text-align: start; }
+.sweat-est { margin-top: 4px; }
+.burst .bonus.sweat { margin-top: -6px; font-weight: 650; }

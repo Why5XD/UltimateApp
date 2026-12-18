@@ -3,9 +3,10 @@
 // Compendium of Physical Activities (Ainsworth et al.): kcal = (MET − 1) × body weight (kg) × hours. The "− 1"
 // leaves out what the body burns anyway at rest, which is already part of the daily calorie goal.
 // HALF of the burned calories is added to the day's food budget (owner's choice): estimates tend to run high.
-import { h, add, db, fmt, signed, num, today, addDays, niceDate, dayInText } from './core.js';
+import { h, add, db, fmt, signed, num, today, addDays, niceDate, dayInText, settings } from './core.js';
 import { sheet, numInput, toast, confirmBox, backable } from './ui.js';
-import { t } from './i18n.js';
+import { t, tn } from './i18n.js';
+import { activitySweat, sweatWaterOn, litresOf } from './sweat.js';
 
 // [id, name, [[level, MET, hint], ...], extra]  (Padel has no Compendium entry; it uses the doubles racket-sport values.)
 // extra (0.26.1): { note: a line shown under the levels, min: the minutes filled in when it is picked }
@@ -92,6 +93,14 @@ export async function dayBonus(date) {
   const all = [...list, ...gym];
   return { list, gym, burned: all.reduce((a, x) => a + (x.kcal || 0), 0), bonus: all.reduce((a, x) => a + (x.bonus || 0), 0) };
 }
+// "💧 About 0.6 L of sweat: drink 2 extra glasses of water" (0.28.0). ml = sweat; null under 0.1 L or when switched off.
+export function drinkLine(ml) {
+  if (!sweatWaterOn() || ml < 100) return null;
+  const w = (settings.habits || []).find(x => x.id === 'water' && x.on), l = fmt(litresOf(ml), 1);
+  const n = w ? Math.round(ml / (w.ml || 250)) : 0;
+  return n ? tn(n, '💧 About {l} L of sweat: drink {n} extra glass of water', '💧 About {l} L of sweat: drink {n} extra glasses of water', { l })
+    : t('💧 About {l} L of sweat: drink that much extra', { l });
+}
 export const activityLabel = a => a.level
   ? t('{sport} · {level} · {n} min', { sport: t(sportById(a.sport).name), level: t(a.level).toLowerCase(), n: a.minutes })
   : t('{sport} · {n} min', { sport: t(sportById(a.sport).name), n: a.minutes });
@@ -108,7 +117,7 @@ export async function activitySheet(done) {
       sportIcon(s.id, 'px big'), h('span', {}, t(s.name)))));
     const mins = numInput('45', { 'aria-label': t('Minutes'), inputMode: 'numeric', class: 'big-in' });
     const go = h('button', { class: 'btn burn block' });
-    const est = h('p', { class: 'muted small center' });
+    const est = h('p', { class: 'muted small center' }), wet = h('p', { class: 'muted small center sweat-est' });
     const update = () => {
       if (!sport) return;
       const m = Math.round(num(mins.value)), kcal = burned(sport.levels[level].met, kg, m);
@@ -116,6 +125,7 @@ export async function activitySheet(done) {
       go.disabled = m <= 0 || m > 600; // the same limit as saving (0.20.2: 6,311 kcal showed as a live button)
       est.textContent = t('You can eat {kcal} kcal more that day (half of what you burn, because estimates often run high).', { kcal: bonusOf(kcal) }) + ' ' +
         (known ? t('Based on your weight, {kg} kg.', { kg: fmt(kg, 1) }) : t('Add a weigh-in on Progress for a better estimate.'));
+      wet.textContent = m > 0 && m <= 600 ? drinkLine(activitySweat({ sport: sport.id, met: sport.levels[level].met, minutes: m, kg })) || '' : '';
     };
     let typed = false; // 0.26.1: picking a sport fills in its usual minutes (sauna 15) until the user changes them
     mins.addEventListener('input', () => { typed = true; update(); drawChips(); }); // the chip for the typed minutes lights up
@@ -132,7 +142,7 @@ export async function activitySheet(done) {
         sport.note ? h('p', { class: 'muted small act-note' }, t(sport.note)) : null,
         h('h3', {}, t('How long? (minutes)')),
         h('div', { class: 'stepper' }, h('button', { class: 'pm', 'aria-label': t('5 minutes less'), onclick: () => step(-5) }, '−'), h('label', { class: 'numbox' }, mins, h('span', {}, t('minutes'))), h('button', { class: 'pm', 'aria-label': t('5 minutes more'), onclick: () => step(5) }, '+')),
-        chips, h('h3', {}, t('When?')), dayChips, go, est].filter(Boolean));
+        chips, h('h3', {}, t('When?')), dayChips, go, est, wet].filter(Boolean));
       update(); drawChips(); drawDays();
     };
     let saving = false; // a double tap must not log the activity twice
@@ -170,6 +180,7 @@ export function celebrate(a) { // a: { kcal, bonus, date, sport (icon id), label
       h('div', { class: 'what' }, a.label || activityLabel(a)),
       h('div', { class: 'bonus' }, a.date === today() ? t('+{kcal} kcal added to today\'s food budget', { kcal: a.bonus })
         : t('+{kcal} kcal added to {day}\'s food budget', { kcal: a.bonus, day: dayInText(a.date) })),
+      (() => { const d = drinkLine(a.sweat != null ? a.sweat : a.minutes ? activitySweat(a) : 0); return d ? h('div', { class: 'bonus sweat' }, d) : null; })(),
       h('button', { class: 'btn block', onclick: close }, t('Nice!'))));
   const opened = Date.now(); // the 2nd tap of a double tap on "Add" must not close it straight away (0.20.2)
   wrap.addEventListener('click', e => { if (e.target === wrap && Date.now() - opened > 400) close(); });
@@ -186,6 +197,7 @@ export function activityDetail(a, done) {
   sheet(t(sportById(a.sport).name), (b, close) => {
     add(b, h('div', { class: 'row' }, sportIcon(a.sport, 'px big'), h('div', { class: 'grow' }, h('div', { class: 'nm' }, activityLabel(a)), h('div', { class: 'muted small' }, niceDate(a.date)))),
       h('div', { class: 'preview' }, h('div', {}, h('b', {}, fmt(a.kcal)), h('span', {}, t('kcal burned'))), h('div', {}, h('b', {}, signed(a.bonus)), h('span', {}, t('food budget'))), h('div', {}, h('b', {}, fmt(a.minutes)), h('span', {}, t('minutes')))),
+      (() => { const d = drinkLine(activitySweat(a)); return d ? h('p', { class: 'muted small' }, d) : null; })(),
       h('button', { class: 'btn danger block', onclick: async () => { if (!await confirmBox(t('Delete this activity?'))) return; await db.del('activities', a.id); close(); toast(t('Activity deleted')); done && done(); } }, t('Delete')));
   });
 }

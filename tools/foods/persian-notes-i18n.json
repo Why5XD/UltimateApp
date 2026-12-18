@@ -1754,5 +1754,55 @@
    "note": "کمتر مطمئن: هر دو دستور پخت نسخه‌ی خانگیِ یک نویسنده است. نوشیدنی غلیظی از موز، خرما، شیر، گردو و نارگیل از آبمیوه‌فروشی‌های اصفهان؛ نسخه‌ی مغازه‌ها با بستنی، عسل و مغزهای بیشتر می‌تواند دو برابر پرکالری‌تر باشد.",
    "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است (شیر بدون ویتامین D افزوده)؛ شیر کلسیم، فسفر، ویتامین B2 و B12 می‌دهد، موز و خرما پتاسیم، منیزیم و ویتامین B6، و خرما، گردو و نارگیل فیبر."
   }
+ },
+ "shirini-napoleoni": {
+  "da": {
+   "note": "Lag af sprød butterdej med vanilje- eller rosenvandscreme, drysset med flormelis; en favorit i iranske bagerier. Det meste af energien kommer fra den smørrige butterdej og cremen.",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens (USDA's bagte butterdej er lavet af amerikansk beriget mel, så jern og B-vitaminer kan være lidt for høje); fløden, mælken og smørret giver A-vitamin, calcium og fosfor, æggene B12-vitamin."
+  },
+  "fa": {
+   "note": "لایه‌های خمیر هزارلای ترد با کرم وانیلی یا کرمِ گلاب‌دار و پودر قند روی آن؛ از محبوب‌ترین شیرینی‌های قنادی‌های ایران. بیشتر کالری‌اش از خمیر کره‌ای و خامه است.",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است (خمیر هزارلای پخته‌ی USDA با آرد غنی‌شده‌ی آمریکایی درست شده، پس آهن و ویتامین‌های B ممکن است کمی بیشتر از واقع باشد)؛ خامه، شیر و کره ویتامین A، کلسیم و فسفر می‌دهند و تخم‌مرغ ویتامین B12."
+  }
+ },
+ "pirashki-kremi": {
+  "da": {
+   "note": "Mindre sikker: én opskrift. En blød gærbolle, friturestegt, fyldt med vaniljecreme og drysset med flormelis: en favorit fra iranske bagerier og gadeboder. Et stykke er ca. 310 kcal.",
+   "microNote": "Regnet ud fra den samme opskrift som kalorierne med USDA-værdier for hver ingrediens (uberiget mel som i Iran); salt er ikke talt med; den kondenserede mælk og mælken giver calcium, fosfor og B2-vitamin, friturefedtet E- og K-vitamin, æggene og margarinen A-vitamin."
+  },
+  "fa": {
+   "note": "کمتر مطمئن: یک دستور پخت. نان پف‌کرده‌ی نرمی که در روغن سرخ می‌شود، با کرم وانیلی پر می‌شود و رویش پودر قند می‌ریزند؛ محبوب قنادی‌ها و دکه‌های خیابانی ایران. هر عدد حدود ۳۱۰ kcal است.",
+   "microNote": "از همان دستور پختی که کالری از آن حساب شده، با مقادیر USDA برای هر ماده حساب شده است (آرد غنی‌نشده، مثل ایران)؛ نمک حساب نشده است؛ شیر عسلی و شیر کلسیم، فسفر و ویتامین B2 می‌دهند، روغن سرخ‌کردنی ویتامین E و K، و تخم‌مرغ و مارگارین ویتامین A."
+  }
+ },
+ "nan-e-panjereh": {
+  "da": {
+   "note": "Tynde, kniplingsagtige småkager: et varmt rosetjern dyppes i en tynd dej af mel, stivelse, æg, mælk og rosenvand, friturebages sprødt og drysses med flormelis; en nowruz-favorit. Ca. 40 kcal pr. stk.",
+   "microNote": "Regnet ud fra de samme tre opskrifter som kalorierne med USDA-værdier for hver ingrediens (uberiget mel, mælk uden tilsatte vitaminer); æggene og mælken giver B12-vitamin, calcium og fosfor, æggene selen, friturefedtet E- og K-vitamin."
+  },
+  "fa": {
+   "note": "شیرینی‌های نازک و توری‌شکل: قالب داغ را در خمیر رقیقی از آرد، نشاسته، تخم‌مرغ، شیر و گلاب فرو می‌برند، در روغن ترد سرخ می‌کنند و رویش پودر قند می‌ریزند؛ از شیرینی‌های محبوب نوروز. هر عدد حدود ۴۰ kcal.",
+   "microNote": "از همان سه دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است (آرد غنی‌نشده، شیر بدون ویتامین افزوده)؛ تخم‌مرغ و شیر ویتامین B12، کلسیم و فسفر می‌دهند، تخم‌مرغ سلنیوم، و روغن سرخ‌کردنی ویتامین E و K."
+  }
+ },
+ "morabba-ye-havij": {
+  "da": {
+   "note": "Revne gulerødder kogt i sukkerlage med kardemomme, rosenvand, citron og nogle gange safran, smurt på brød til morgenmad. Næsten al energien er sukker.",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; tab ved kogning er ikke talt med, så det rigtige indhold af A- og C-vitamin er noget lavere; gulerødderne giver A-vitamin (betacaroten) og kalium."
+  },
+  "fa": {
+   "note": "هویج رنده‌شده که در شربت شکر با هل، گلاب، لیمو و گاهی زعفران پخته می‌شود و صبحانه روی نان می‌مالند. تقریباً همه‌ی کالری‌اش از شکر است.",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ کاهش ویتامین‌ها در پخت حساب نشده، پس ویتامین A و C واقعی کمی کمتر است؛ هویج ویتامین A (بتاکاروتن) و پتاسیم می‌دهد."
+  }
+ },
+ "ab-talebi": {
+  "da": {
+   "note": "Moden cantaloupemelon revet eller blendet med is og lidt sukker eller rosensirup, sommerdrikken fra iranske juiceboder. Let: det meste er melon og vand.",
+   "microNote": "Regnet ud fra de samme tre opskrifter som kalorierne med USDA-værdier for hver ingrediens; melonen giver C-vitamin, A-vitamin (betacaroten) og kalium; et glas har ca. 80 mg C-vitamin."
+  },
+  "fa": {
+   "note": "طالبی رسیده که با یخ و کمی شکر یا شربت گلاب رنده یا مخلوط می‌شود؛ نوشیدنی تابستانی آبمیوه‌فروشی‌های ایران. سبک است: بیشترش طالبی و آب است.",
+   "microNote": "از همان سه دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ طالبی ویتامین C، ویتامین A (بتاکاروتن) و پتاسیم می‌دهد؛ یک لیوان حدود ۸۰ mg ویتامین C دارد."
+  }
  }
 }

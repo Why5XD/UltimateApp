@@ -15,8 +15,11 @@ import { sheet, field, numInput, toast } from './ui.js';
 import { refresh } from './app.js';
 import { t, locale } from './i18n.js';
 import { estimateBurn, macrosFor, coachSettings } from './coach.js';
+import { perKgDown, downOn, kcalStep, bodyNow, floorKcal } from './follow.js';
 
-const KCAL_PER_KG = 7700, FLOOR = 1200;
+const KCAL_PER_KG = 7700;
+// 0.28.0: never under 1,500 kcal for men, 1,200 for women (or not known) — Harvard Health; was 1,200 for everyone
+const floorFor = pf => floorKcal(pf && (pf.sex === 'm' || pf.sex === 'f') ? pf : settings.profile);
 export const LOSE = [[-0.25, 'Slow', '0.25 kg a week'], [-0.5, 'Steady', '0.5 kg a week'], [-0.75, 'Fast', '0.75 kg a week']];
 export const GAIN = [[0.25, 'Slow', '0.25 kg a week'], [0.5, 'Faster', '0.5 kg a week']];
 export const targetSettings = () => ({ kg: 0, startKg: 0, startKcal: 0, lastSet: 0, pace: -0.5, adaptive: false, since: '', ...(settings.target || {}) });
@@ -26,11 +29,13 @@ const ageOf = pf => (pf.born ? new Date().getFullYear() - pf.born : 0);
 const hasProfile = pf => !!(pf && (pf.sex === 'm' || pf.sex === 'f') && ageOf(pf) >= 10 && pf.height >= 100);
 // Mifflin-St Jeor (1990) × activity
 export const tdee = (kg, pf) => (10 * kg + 6.25 * pf.height - 5 * ageOf(pf) + (pf.sex === 'm' ? 5 : -161)) * (pf.act || 1.55);
-// kcal a day less burned for every kg lighter
-export const perKg = pf => 10 * ((pf && pf.act) || 1.55);
+// kcal a day less burned for every kg lighter: 22 kcal (Hall 2011) × activity ÷ 1.55 (0.28.0; was 10 × activity, the
+// resting part only). The same number "calories only go down" uses (follow.js).
+export const perKg = pf => perKgDown(pf);
 
 // The plan for now → target at a pace. burn = { kcal, measured, bonus }. Returns everything the sheet shows.
 export function plan({ nowKg, targetKg, pace, burn, pf, adaptive }) {
+  const FLOOR = floorFor(pf);
   const dir = Math.sign(targetKg - nowKg);
   if (!dir || Math.abs(targetKg - nowKg) < 0.3) return { keep: true, kcal: r10(Math.max(FLOOR, burn.kcal - (burn.bonus || 0))) };
   let p = dir < 0 ? -Math.abs(pace) : Math.abs(pace);
@@ -81,7 +86,7 @@ export async function targetSheet() {
   sheet(t('Target weight'), (b, close) => {
     const nowIn = numInput(lastKg || '', { inputMode: 'decimal', placeholder: t('kg'), 'aria-label': t('Your weight now (kg)') });
     const tgtIn = numInput(tg.kg || c.goalKg || '', { inputMode: 'decimal', placeholder: t('e.g. 75'), 'aria-label': t('Target weight (kg)') });
-    let pace = Math.abs(tg.pace || c.pace || 0.5) || 0.5, adaptive = !!tg.adaptive;
+    let pace = Math.abs(tg.pace || c.pace || 0.5) || 0.5, adaptive = settings.kcalDown !== false; // 0.28.0: one switch for the whole app
     // "About you" (only asked when the app doesn't know it yet; the Tools tab uses the same answers)
     const sexSel = h('select', { 'aria-label': t('Sex') }, h('option', { value: '' }, '–'), h('option', { value: 'm', selected: pf.sex === 'm' }, t('Male')), h('option', { value: 'f', selected: pf.sex === 'f' }, t('Female')));
     const ageIn = numInput(ageOf(pf) || '', { inputMode: 'numeric', placeholder: t('years'), 'aria-label': t('Age') });
@@ -92,7 +97,7 @@ export async function targetSheet() {
     const adaptBox = h('input', { type: 'checkbox', checked: adaptive, onchange: e => { adaptive = e.target.checked; calc(); } });
     const out = h('div', { class: 'tool-out tg-out' });
     const adaptRow = h('label', { class: 'check-row' }, adaptBox, h('span', {}, h('b', {}, t('Lower my calories as my weight goes down')), h('br'),
-        h('small', { class: 'muted' }, t('A lighter body burns less. With this on, your daily goal drops a little after each weigh-in, so you keep losing at the same pace.'))));
+        h('small', { class: 'muted' }, t('A lighter body burns less. With this on, your daily goal drops a little after each weigh-in, so you keep losing at the same pace.') + ' ' + t('If your weight goes up again, the goal stays at the lower number.'))));
     let cur = null;
     const readPf = () => {
       const a = num(ageIn.value), hc = num(hIn.value);
@@ -143,7 +148,7 @@ export async function targetSheet() {
         adapt && r.date ? h('p', { class: 'muted small' }, t('Your goal goes down step by step as you weigh in, to about {kcal} kcal at {kg} kg. The pace stays the same.', { kcal: fmt(r.endKcal), kg: fmt(tgt, 1) }))
           : !adaptive && r.date && r.gap < 0 ? h('p', { class: 'muted small' }, t('With the same calories every day, the last kilos come off slower: a lighter body burns about {n} kcal less a day for every kg.', { n: fmt(Math.round(perKg(p))) })) : null,
         r.capped ? h('p', { class: 'note' }, t('Limited to {kg} kg a week (1 % of your weight) so you lose fat, not muscle.', { kg: fmt(-r.pace, 2) })) : null,
-        r.floored ? h('p', { class: 'note' }, t('Not under {kcal} kcal a day: eating less than that makes it hard to get enough protein, vitamins and minerals. It takes a bit longer instead.', { kcal: fmt(FLOOR) })) : null,
+        r.floored ? h('p', { class: 'note' }, t('Not under {kcal} kcal a day: eating less than that makes it hard to get enough protein, vitamins and minerals. It takes a bit longer instead.', { kcal: fmt(floorFor(p)) })) : null,
         h('p', { class: 'muted small' }, burnText)].filter(Boolean));
     };
     for (const el of [nowIn, tgtIn, ageIn, hIn]) el.addEventListener('input', calc);
@@ -162,7 +167,9 @@ export async function targetSheet() {
         const { r, now, tgt, p, adapt } = cur;
         if (!hasProfile(settings.profile) && hasProfile(p)) await saveSettings({ profile: { ...(settings.profile || {}), ...p } });
         else if (settings.profile && p.act !== settings.profile.act) await saveSettings({ profile: { ...settings.profile, act: p.act } });
-        await saveSettings({ ...macrosFor(r.kcal), target: { kg: tgt, startKg: now, startKcal: r.kcal, lastSet: r.kcal, pace: r.keep ? 0 : r.pace, adaptive: !r.keep && adapt, since: today() },
+        // 0.28.0: the switch is the app-wide "calories only go down" (Settings → Daily goals); it starts again from this goal
+        if (!r.keep && r.pace < 0) await saveSettings({ kcalDown: adapt });
+        await saveSettings({ ...macrosFor(r.kcal), down: {}, target: { kg: tgt, startKg: now, startKcal: r.kcal, lastSet: r.kcal, pace: r.keep ? 0 : r.pace, adaptive: !r.keep && adapt, since: today() },
           coach: { ...coachSettings(), goalKg: tgt, pace: r.keep ? 0 : Math.max(-0.75, Math.min(0.5, Math.round(r.pace * 4) / 4)) } });
         close(); toast(t('New daily goal: {kcal} kcal (protein stays {protein} g).', { kcal: fmt(r.kcal), protein: settings.protein })); refresh();
       } }, t('Use this as my daily goal')));
@@ -170,27 +177,9 @@ export async function targetSheet() {
   }, { full: true });
 }
 
-// After a weigh-in: with "Lower my calories as my weight goes down" on, lower the goal by perKg kcal for every kg lost
-// since the plan started (only ever down; stops at the target). The weight used = average of the last 7 days' weigh-ins,
-// so one light morning doesn't drop the goal. A goal changed by hand (Settings, coach) becomes the new starting point.
-export async function adaptGoal() {
-  const tg = targetSettings();
-  if (!tg.adaptive || !tg.kg || !tg.startKg || !(tg.pace < 0)) return null;
-  const ws = (await db.all('weights')).filter(w => w.date > addDays(today(), -7) && w.date <= today());
-  if (!ws.length) return null;
-  const kg = ws.reduce((a, w) => a + w.kg, 0) / ws.length;
-  if (settings.kcal !== tg.lastSet) { // the goal was changed somewhere else: start again from here
-    await saveSettings({ target: { ...tg, startKg: kg, startKcal: settings.kcal, lastSet: settings.kcal } });
-    return null;
-  }
-  const lost = tg.startKg - Math.max(kg, tg.kg); // kilos lost since the start, counted only down to the target
-  if (lost <= 0) return null;
-  const next = r10(Math.max(FLOOR, tg.startKcal - perKg(settings.profile) * lost));
-  if (next >= settings.kcal) return null;
-  const before = settings.kcal;
-  await saveSettings({ ...macrosFor(next), target: { ...tg, lastSet: next } });
-  return { before, now: next, kg };
-}
+// After a weigh-in: "calories only go down" (0.28.0: follow.js, for everyone with a goal to lose or keep, not only with a
+// target weight). Kept here for older callers.
+export async function adaptGoal() { const r = await kcalStep(await bodyNow()); return r && r.now ? r : null; }
 export async function adaptAfterWeighIn() {
   const r = await adaptGoal().catch(() => null);
   if (r) toast(t('Your weight is going down, so your daily goal is now {kcal} kcal ({diff}).', { kcal: fmt(r.now), diff: signed(r.now - r.before) }));
@@ -201,5 +190,5 @@ export async function adaptAfterWeighIn() {
 export function targetLine() {
   const tg = targetSettings();
   if (!tg.kg) return null;
-  return t('Target {kg} kg', { kg: fmt(tg.kg, 1) }) + (tg.adaptive ? ' · ' + t('goal lowers as you lose') : '');
+  return t('Target {kg} kg', { kg: fmt(tg.kg, 1) }) + (tg.pace < 0 && downOn() ? ' · ' + t('goal lowers as you lose') : '');
 }

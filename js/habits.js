@@ -6,8 +6,10 @@ import { h, db, fmt, num, today, settings, saveSettings } from './core.js';
 import { sheet, toast, numInput, confirmBox } from './ui.js';
 import { refresh } from './app.js';
 import { native, pushWidgets } from './native.js';
-import { t, iso, normDigits } from './i18n.js';
+import { t, tn, iso, normDigits } from './i18n.js';
 import { data, dataReady, foodName } from './data.js';
+import { daySweat, sweatWaterOn, sweatSheet, litresOf } from './sweat.js';
+import { bodyNow, weightOn, refKg } from './follow.js';
 
 /* ---------- pixel art ---------- */
 let icons = null;
@@ -250,6 +252,29 @@ const isCup = hb => hb.id !== 'water' && hb.mode === 'count';
 const isDrink = hb => hb.id === 'tea' || hb.id === 'coffee'; // ticked off: "Had it", not "Taken"
 const isOnce = hb => !isCount(hb) && hb.goal === 1;
 export async function habitDay(date) { const r = await db.get('habitLog', date); return (r && r.c) || {}; }
+
+/* ---------- the water goal of a day (0.28.0) ---------- */
+// From your weight (unless you typed your own goal): drinks of about 1.2 L (men) / 0.9 L (women) / 1.05 L (not known)
+// + 10 ml per kg (EFSA's 2.5 / 2.0 L of water a day, of which ~75 % comes from drinks; a heavier body needs a little more,
+// counted up to the weight of BMI 30). Plus the sweat of that day's sport, gym and sauna (see sweat.js).
+export const baseWaterMl = (kg, pf = settings.profile) => Math.min(3000, ((pf && pf.sex === 'm' ? 1.2 : pf && pf.sex === 'f' ? 0.9 : 1.05) + 0.010 * refKg(kg, pf)) * 1000); // at most 3 L
+// (EFSA bases its water advice on 1 ml per kcal; US advice is higher, about 3 L of drinks for men: EFSA / Nordic chosen)
+export const autoWater = hb => !!hb && hb.auto !== false;
+// { goal, base, extra (glasses for sweat), auto (goal from weight), kg, sweat, ml (glass) }
+export async function waterDay(date, hb = allHabits().find(x => x.id === 'water')) {
+  if (!hb) return null;
+  const ml = hb.ml || 250;
+  const kg = autoWater(hb) ? (date === today() ? ((await bodyNow()) || {}).kg : await weightOn(date)) || 0 : 0;
+  const base = kg ? Math.max(1, Math.min(50, Math.round(baseWaterMl(kg) / ml))) : hb.goal;
+  const sweat = await daySweat(date);
+  const extra = sweatWaterOn() ? Math.round(sweat.ml / ml) : 0;
+  return { goal: base + extra, base, extra, auto: !!kg, kg, sweat, ml };
+}
+// The switched-on items with the water goal of that day
+export async function dayHabits(date) {
+  const list = activeHabits(), wd = list.some(x => x.id === 'water') ? await waterDay(date) : null;
+  return { list: list.map(x => (x.id === 'water' && wd ? { ...x, goal: wd.goal } : x)), wd };
+}
 // Every change goes through one queue: read, decide and save happen one after another, so quick taps (or a widget
 // sync at the same moment) can never work from an old count or overwrite each other.
 let queue = Promise.resolve();
@@ -339,16 +364,16 @@ async function tapHabit(date, hb) {
 }
 async function celebrate(date, hb, now) {
   if (now !== hb.goal) return;
-  const c = await habitDay(date);
-  const all = activeHabits().every(x => (c[x.id] || 0) >= x.goal);
-  if (all && activeHabits().length > 1) toast(date === today() ? t('Everything ticked off for today ✨') : t('Everything ticked off ✨'));
+  const c = await habitDay(date), { list } = await dayHabits(date);
+  const all = list.every(x => (c[x.id] || 0) >= x.goal);
+  if (all && list.length > 1) toast(date === today() ? t('Everything ticked off for today ✨') : t('Everything ticked off ✨'));
   else if (hb.id === 'water') toast(t('💧 Water goal reached!'));
 }
 
 /* ---------- small version (Progress: always today) ---------- */
 export async function habitsMini() {
   await loadHabitIcons();
-  const list = activeHabits();
+  const { list } = await dayHabits(today());
   if (!list.length) {
     if (settings.habitsSetUp) return null;
     return h('section', { class: 'card habit-setup' },
@@ -373,7 +398,7 @@ export async function habitsMini() {
 /* ---------- full version (Food: the day being looked at) ---------- */
 export async function habitsCard(date) {
   await loadHabitIcons();
-  const list = activeHabits();
+  const { list, wd } = await dayHabits(date);
   if (!list.length) return null;
   const row = await db.get('habitLog', date), c = (row && row.c) || {}, was = pastP(row, date); // an earlier day names the product counted then
   return h('section', { class: 'card habits' },
@@ -383,6 +408,8 @@ export async function habitsCard(date) {
       return h('div', { class: 'hrow' },
         pic(hb, n, 'big'),
         h('div', { class: 'grow' }, h('b', {}, habitName(hb)), h('div', { class: 'muted small num' }, habitLine(hb, n, date)),
+          // 0.28.0: sport, gym and sauna add glasses to the day (tap = what was counted, water and salt)
+          water && wd && wd.extra ? h('button', { class: 'link small sweat-link', onclick: () => sweatSheet(date) }, tn(wd.extra, '💧 +{n} glass for sweat ›', '💧 +{n} glasses for sweat ›')) : null,
           drinkOf(hb) && !drinkOf(hb).black ? h('div', { class: 'muted small' }, t('{drink} · {kcal} kcal a cup, added to your food', { drink: foodName(drinkOf(hb)), kcal: cupKcal(drinkOf(hb)) })) : null,
           // the multivitamin counts in the day's Vitamins & minerals: say so where it is ticked
           pill && n ? h('div', { class: 'pill-added' }, n > 1 ? t('💊 {n} × {name} added to the vitamins', { n, name: iso(pill.name) }) : t('💊 {name} added to the vitamins', { name: iso(pill.name) })) : null),
@@ -407,6 +434,7 @@ export async function habitsSheet() {
   await dataReady(); // coffee drink list
   await loadHabitIcons();
   let list = allHabits().map(x => ({ ...x }));
+  const bNow = await bodyNow(); // the water goal can follow the weight (0.28.0)
   const save = async () => { await saveSettings({ habits: list.map(x => ({ ...x })), habitsSetUp: true }); pushWidgets(); };
   sheet(t('Water & supplements'), (b, close) => {
     const body = h('div', { class: 'hsetup' });
@@ -426,7 +454,13 @@ export async function habitsSheet() {
         h('label', { class: 'check-row' }, toggle, h('span', { class: 'hpic small' }, h('img', { src: habitIconUrl(hb.icon, 0.7), alt: '' })), h('b', { class: 'grow' }, habitName(hb)),
           own ? h('button', { class: 'hremove danger-text', 'aria-label': t('Remove {name}', { name: habitName(hb) }), onclick: async ev => { ev.preventDefault(); if (await confirmBox(t('Remove "{name}" from your list?', { name: habitName(hb) }), t('Remove'))) { list = list.filter(x => x !== hb); await save(); draw(); drawReady(); } } }, t('Remove')) : null),
         hb.on && hb.id === 'water' ? h('div', { class: 'hopts' },
-          goalIn(hb, t('Glasses a day')),
+          // 0.28.0: the goal follows your weight (unless you type your own) and grows on sweaty days
+          h('label', { class: 'check-row' }, h('input', { type: 'checkbox', checked: autoWater(hb), onchange: async e => {
+            if (e.target.checked) hb.auto = true;
+            else { hb.auto = false; if (bNow) hb.goal = Math.max(1, Math.min(50, Math.round(baseWaterMl(bNow.kg) / (hb.ml || 250)))); } // own goal starts at the same number
+            await save(); draw(); } }),
+            h('span', {}, h('b', {}, t('Goal from my weight')), h('br'), h('small', { class: 'muted' }, t('Updated every time you weigh in. All drinks count (water, tea, coffee, milk); food gives you about 0.7 L more. Untick it to type your own goal.')))),
+          autoWater(hb) ? null : goalIn(hb, t('Glasses a day')),
           h('div', { class: 'hfield col' }, h('span', {}, t('Glass size')),
             h('div', { class: 'seg wrap2', role: 'group', 'aria-label': t('Glass size') },
               [250, 330, 500].map(ml => h('button', { class: hb.ml === ml ? 'on' : '', 'aria-pressed': hb.ml === ml ? 'true' : 'false', onclick: async () => { hb.ml = ml; await save(); draw(); } }, t('{n} ml', { n: ml }))),
@@ -434,7 +468,15 @@ export async function habitsSheet() {
                 const v = Math.round(num(e.target.value));
                 if (v >= 50 && v <= 2000) { hb.ml = v; await save(); draw(); } else { e.target.value = [250, 330, 500].includes(hb.ml) ? '' : hb.ml; toast(t('Glass size must be 50–2000 ml'), 'warn'); }
               } }))),
-          h('p', { class: 'muted small' }, t('Goal: {l} litres a day.', { l: litres(hb.goal * hb.ml) }))) : null,
+          (() => {
+            if (!autoWater(hb)) return h('p', { class: 'muted small' }, t('Goal: {l} litres a day.', { l: litres(hb.goal * hb.ml) }));
+            if (!bNow) return h('p', { class: 'muted small' }, t('Weigh in on Progress and the goal follows your weight. Until then: {n} glasses ({l} litres).', { n: hb.goal, l: litres(hb.goal * hb.ml) }));
+            const n = Math.max(1, Math.min(50, Math.round(baseWaterMl(bNow.kg) / (hb.ml || 250))));
+            return h('p', { class: 'muted small' }, t('At {kg} kg: {n} glasses ({l} litres) a day.', { kg: fmt(bNow.kg, 1), n, l: litres(n * hb.ml) }));
+          })(),
+          h('label', { class: 'check-row' }, h('input', { type: 'checkbox', checked: sweatWaterOn(), onchange: async e => { await saveSettings({ sweatWater: e.target.checked }); draw(); } }),
+            h('span', {}, h('b', {}, t('More water on sweaty days')), h('br'), h('small', { class: 'muted' }, t('Sport, gym and sauna add glasses to that day, by minutes and how hard.')))),
+          h('button', { class: 'link small', onclick: () => sweatSheet(today()) }, t('💧 How sweat is counted (water and salt) ›'))) : null,
         hb.on && drink ? h('div', { class: 'hopts' },
           h('div', { class: 'hfield col' }, h('span', {}, t('How do you want to track it?')),
             h('div', { class: 'seg wrap2', role: 'group', 'aria-label': t('How do you want to track it?') },

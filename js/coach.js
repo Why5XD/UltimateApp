@@ -90,7 +90,7 @@ export function goalFor(est, pace, kg) {
   const maxLoss = kg ? -0.01 * kg : -1; // at most 1 % of body weight a week
   const p = Math.max(pace, maxLoss);
   const goal = est.burn + p * KCAL_PER_KG / 7 - (est.bonus || 0);
-  return Math.round(Math.max(1200, goal) / 10) * 10;
+  return Math.round(Math.max(settings.profile && settings.profile.sex === 'm' ? 1500 : 1200, goal) / 10) * 10; // 0.28.0: men 1,500 (Harvard Health)
 }
 // Macros for a new calorie goal: keep protein, fat 25 % of calories, the rest carbs (like the first-launch goals).
 export const macrosFor = kcal => { const protein = settings.protein, fat = Math.round(kcal * 0.25 / 9); return { kcal, protein, fat, carbs: Math.max(0, Math.round((kcal - protein * 4 - fat * 9) / 4)) }; };
@@ -128,7 +128,9 @@ export async function coachCard() {
   }
   const weights = await db.all('weights'), kg = weights.length ? [...weights].sort((a, b) => a.date.localeCompare(b.date)).pop().kg : 0;
   const goal = goalFor(est, c.pace, kg), diff = goal - settings.kcal;
-  const due = c.checked !== mon && Math.abs(diff) >= 50; // a new week and a real change: weekly check-in
+  // 0.28.0: "calories only go down" (owner: "always the calories at the least as possible"): a higher suggestion is not offered
+  const { downOn } = await import('./follow.js'), noRaise = diff > 0 && downOn();
+  const due = c.checked !== mon && Math.abs(diff) >= 50 && !noRaise; // a new week and a real change: weekly check-in
   const known = PACES.find(p => p[0] === c.pace);
   const paceText = known ? t(known[1].toLowerCase()) : t('{pace} kg a week', { pace: fmt(c.pace, 2) }); // 'lose 0.5 kg a week'
   const ev = { burn: fmt(est.burn), intake: fmt(est.intake), days: est.days, kg: fmt(Math.abs(est.kgPerWeek), 2) };
@@ -136,6 +138,10 @@ export async function coachCard() {
     : est.kgPerWeek >= 0.02 ? t('Your real burn is about {burn} kcal a day: you ate {intake} on average ({days} fully logged days) and your weight trend went up {kg} kg a week.', ev)
     : t('Your real burn is about {burn} kcal a day: you ate {intake} on average ({days} fully logged days) and your weight trend stayed level.', ev))
     + (est.bonus ? ' ' + t('Workouts add about {bonus} a day to your budget already, so that is taken off.', { bonus: fmt(est.bonus) }) : ''));
+  if (!due && noRaise && diff >= 50) {
+    return card(t('Calorie coach'), t('real burn ≈ {burn}', { burn: fmt(est.burn) }), h('p', {}, t('Your goal stays at {kcal} kcal: it only goes down as your weight goes down. (The coach would allow {goal}.)', { kcal: fmt(settings.kcal), goal: fmt(goal) })), explain,
+      h('button', { class: 'link small', onclick: () => coachSheet() }, t('Pace and goal weight ›')), talk());
+  }
   if (!due) {
     return card(t('Calorie coach'), t('real burn ≈ {burn}', { burn: fmt(est.burn) }), h('p', {}, Math.abs(diff) < 50 ? t('Your goal of {kcal} kcal fits: {pace}.', { kcal: fmt(settings.kcal), pace: paceText }) : t('To {pace}: eat {goal} kcal a day', { pace: paceText, goal: fmt(goal) }) + ' ' + t('(now {kcal}, {diff})', { kcal: fmt(settings.kcal), diff: signed(diff) })), explain,
       h('div', { class: 'row gap' }, Math.abs(diff) >= 50 ? h('button', { class: 'btn soft', onclick: () => useGoal(goal) }, t('Use {kcal}', { kcal: fmt(goal) })) : null,
@@ -200,7 +206,8 @@ export async function weekReport(mon) {
   }
   const water = (settings.habits || []).find(x => x.id === 'water' && x.on);
   let waterDays = 0;
-  if (water) for (const d of ds) { const r = await db.get('habitLog', d); if (r && r.c && (r.c.water || 0) >= water.goal) waterDays++; }
+  const { waterDay } = await import('./habits.js'); // 0.28.0: each day's own goal (weight + sweat)
+  if (water) for (const d of ds) { const r = await db.get('habitLog', d); if (r && r.c && (r.c.water || 0) >= (await waterDay(d, water)).goal) waterDays++; }
   return { mon, sun, days: logged.length, kcal: Math.round(avg('kcal')), protein: Math.round(avg('protein')), goal: settings.kcal, proteinGoal: settings.protein, fibre: Math.round(avg('fibre')), fibreGoal: settings.fibre || 30,
     over: logged.filter(x => x.kcal > settings.kcal * 1.1).length, lowProtein: logged.filter(x => x.protein < settings.protein * 0.8).length, lowFibre: logged.filter(x => x.fibre < (settings.fibre || 30) * 0.7).length,
     trendChange: fit ? fit.perDay * 7 : null, workouts: workouts.length, activities: acts.length, training: workouts.length + acts.filter(a => a.sport !== 'sauna').length, lifted, best, water: water ? { days: waterDays, goal: water.goal } : null };

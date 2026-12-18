@@ -119,9 +119,12 @@ export async function weighSheet(date = today()) {
       const kg = num(inp.value);
       if (kg < 20 || kg > 400) return toast(t('Enter a weight between 20 and 400 kg.'), 'warn');
       busy = true;
-      await db.put('weights', { date, kg });
-      close(); toast(t('Saved: {kg} kg', { kg: kg1(kg) }));
-      await import('./target.js').then(m => m.adaptAfterWeighIn()); // "lower my calories as my weight goes down"
+      // at = when it was saved (0.28.0): a weigh-in right after a sauna or sport shows sweat, not body weight
+      await db.put('weights', date === today() ? { date, kg, at: Date.now() } : { date, kg });
+      close();
+      // 0.28.0: the goals that follow the weight (calories only down, protein both ways): one toast for everything
+      const r = await import('./follow.js').then(m => m.followWeight()).catch(() => ({}));
+      toast([t('Saved: {kg} kg', { kg: kg1(kg) }), ...followTexts(r)].join(' · '));
       refresh();
     };
     // 0.27.1: the keyboard's Done / Enter key saves (the Save button can be under the keyboard)
@@ -129,6 +132,13 @@ export async function weighSheet(date = today()) {
     inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); saveW(); } });
     setTimeout(() => inp.focus(), 250);
   });
+}
+
+// What changed because of the weight (after a weigh-in or at start-up)
+export function followTexts(r) {
+  return [r && r.kcal ? t('Your weight is going down, so your daily goal is now {kcal} kcal ({diff}).', { kcal: fmt(r.kcal.now), diff: signed(r.kcal.now - r.kcal.before) }) : null,
+    r && r.protein ? t('Protein goal now {g} g: it follows your weight.', { g: fmt(r.protein.now) }) : null,
+    r && r.held ? t('You are losing more than 1 % of your weight a week, so your calorie goal stays where it is for now.') : null].filter(Boolean);
 }
 
 async function weightList() {

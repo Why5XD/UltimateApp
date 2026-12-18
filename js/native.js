@@ -3,7 +3,7 @@
 import { db, today, addDays, parseIso, niceDate, settings, sumNutrients, workoutVolume } from './core.js';
 import { nextRoutine, ofRoutine } from './view-train.js';
 import { dayBonus } from './activity.js';
-import { activeHabits, habitDay, habitName, isCount } from './habits.js';
+import { activeHabits, habitDay, dayHabits, habitName, isCount } from './habits.js';
 import { t, tn, locale } from './i18n.js';
 
 export const native = typeof window !== 'undefined' && window.LifeStyleNative ? window.LifeStyleNative : null;
@@ -62,7 +62,7 @@ export async function widgetSnapshot() {
   // water & supplements widget: water, creatine, vitamins, tea and coffee (when switched on); taps are logged by the widget
   // itself. mode (app 1.8+): 'count' = +1 a tap, past the goal (water, cups of tea / coffee); 'tick' = ticked off like creatine
   const hc = await habitDay(td);
-  const habits = activeHabits().filter(x => WIDGET_HABITS.includes(x.id))
+  const habits = (await dayHabits(td)).list.filter(x => WIDGET_HABITS.includes(x.id)) // 0.28.0: today's water goal (weight + sweat)
     .sort((a, b) => WIDGET_HABITS.indexOf(a.id) - WIDGET_HABITS.indexOf(b.id))
     .map(x => ({ id: x.id, name: habitName(x), n: hc[x.id] || 0, goal: x.goal, ml: x.ml || 0, mode: isCount(x) ? 'count' : 'tick' }));
 

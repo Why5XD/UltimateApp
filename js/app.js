@@ -4,7 +4,7 @@ import { setLang, t, tn, locale } from './i18n.js';
 import { h, $, db, today, loadSettings, saveSettings, settings, APP_VERSION } from './core.js';
 import { data, dataReady, warmDrawings, upgradeChainRows } from './data.js';
 import { toast, closeAllSheets, backable } from './ui.js';
-import { progressView, onboarding, weighSheet } from './view-progress.js';
+import { progressView, onboarding, weighSheet, followTexts } from './view-progress.js';
 import { foodView, openAddFood, openScan, relogSheet } from './view-food.js';
 import { trainView, startNext, wName } from './view-train.js';
 import { toolsView } from './view-tools.js';
@@ -267,6 +267,8 @@ async function boot() {
   await loadRecipes().catch(e => console.warn('recipes', e)); // 0.27.0: the user's own recipes (diary names say "Ghormeh sabzi · Mom's")
   await loadSupplements(); // 0.23.0: supplements sold in Denmark (names + what is in them) before anything is drawn
   await syncWidgetTaps().catch(() => {}); // glasses / supplements ticked off on the home-screen widget
+  // 0.28.0: goals that follow the weight (calories only go down, protein both ways), before anything is drawn
+  const followed = settings.onboarded ? await import('./follow.js').then(m => m.followWeight()).catch(() => ({})) : {};
   await refresh();
   $('#boot').remove();
   // 0.25.0: the food and exercise lists load after Progress is on the screen (a slow phone showed nothing for ~1.5 s)
@@ -281,6 +283,8 @@ async function boot() {
   if (!settings.onboarded) { await onboarding(); await refresh(); }
   if (settings.seenVersion !== APP_VERSION) await saveSettings({ seenVersion: APP_VERSION });
   if (updated) toast(t('LifeStyle updated to version {v} ✓', { v: APP_VERSION }));
+  const fText = followTexts(followed);
+  if (fText.length) setTimeout(() => toast(fText.join(' ')), updated ? 4500 : 0);
   const act = actionFromHash();
   if (act) await runAction(act);
   // 0.20.2: a language change reloads the page; come back to Settings instead of Progress

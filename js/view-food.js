@@ -5,7 +5,8 @@ import { sheet, bar, field, numInput, toast, header, ring, confirmBox, card } fr
 import { refresh, state, openSettings } from './app.js';
 import { scanFood, foodForm, editOwnFood } from './scan.js';
 import { dayBonus, loadSportIcons, sportIcon, activityLabel } from './activity.js';
-import { habitsCard, pillsOn, pillOf, pillOnDay, activeHabits } from './habits.js';
+import { habitsCard, pillsOn, pillOf, pillOnDay, activeHabits, waterDay } from './habits.js';
+import { daySweat, sweatSheet, sweatWaterOn, sweatSaltOn, litresOf } from './sweat.js';
 import { wName } from './view-train.js';
 import { quickAddSheet, mealOn, copyEntries, undoToast, savedMeals, saveMealSheet, savedMealRow } from './meals.js';
 import { t, tn, tl, lang, sep, normDigits, iso } from './i18n.js';
@@ -39,6 +40,7 @@ export async function foodView(root) {
   const startMeal = date === today() ? mealNow() : 'Breakfast';
   const habits = future ? null : await habitsCard(date); // water & supplements (null when none are switched on)
   const pills = await pillsOn(date); // supplements ticked off this day (counted in Vitamins & minerals)
+  const sweat = future ? null : await sweatLine(date); // 0.28.0: sport, gym and sauna → extra water + salt
   const yest = Object.fromEntries(await Promise.all(MEALS.map(async m => [m, await mealOn(addDays(date, -1), m)]))); // for "Copy yesterday's"
 
   add(root,
@@ -60,6 +62,7 @@ export async function foodView(root) {
         h('span', {}, t('Goal') + ' ', h('b', { class: 'num' }, fmt(goal)))),
       future ? h('p', { class: 'muted small plan-note' }, t('Planning {day}. Nothing here counts until you tap ✓ Ate it on the day.', { day: dayInText(date).replace(/\.$/, '') }))
         : planned.length ? h('p', { class: 'muted small plan-note' }, t('📅 Still planned: {kcal} kcal. Tap ✓ Ate it when you eat it.', { kcal: fmt(Math.round(sumNutrients(planned).kcal || 0)) })) : null,
+      sweat,
       h('div', { class: 'row gap add-row' },
         h('button', { class: 'btn primary grow', onclick: () => searchSheet(startMeal, date) }, t('+ Add food')),
         h('button', { class: 'btn ghost', 'aria-label': t('Scan a barcode'), onclick: async () => { const f = await scanFood(); if (f) amountSheet({ food: f, meal: startMeal, date }); refresh(); } }, t('Scan')),
@@ -181,6 +184,17 @@ function dishSheet(g, meal, date) {
           close(); toast(t('The foods are now separate lines.')); refresh();
         }) }, t('Split into separate foods'))));
   });
+}
+
+// "💧 Sweat about 1.0 L · +4 glasses of water · salt limit 7.8 g ›" on days with sport, gym or sauna (tap = the details)
+async function sweatLine(date) {
+  const sw = await daySweat(date);
+  if (sw.ml < 100) return null;
+  const water = activeHabits().some(x => x.id === 'water') ? await waterDay(date) : null;
+  const parts = [t('💧 Sweat about {l} L', { l: fmt(litresOf(sw.ml), 1) }),
+    sweatWaterOn() ? (water ? (water.extra ? tn(water.extra, '+{n} glass of water', '+{n} glasses of water') : null) : t('drink that much extra')) : null,
+    sweatSaltOn() && sw.salt.extra ? t('salt limit {g} g', { g: fmt(sw.saltLimit, 1) }) : null].filter(Boolean);
+  return h('button', { class: 'link small sweat-link', onclick: () => sweatSheet(date) }, parts.join(' · ') + ' ›');
 }
 
 // What earned the extra calories today (activities + gym workouts).
@@ -543,11 +557,13 @@ async function microSheet(food, date, { dish } = {}) {
     h('div', { class: 'mrow' }, h('span', {}, label), h('b', { class: 'num' }, `${fmt(v, v < 10 ? 1 : 0)} ${unit}` + (ref ? ` · ${fmt(v / ref * 100)}%` : ''))),
     ref ? bar(v, ref, cls) : null);
   const vitHb = dish ? null : activeHabits().find(x => x.id === 'vitamins' && pillOf(x)), vit = vitHb ? await pillOnDay(vitHb, date) : null; // the product of that day
+  const sw = dish ? null : await daySweat(date), saltRef = sw ? sw.saltLimit : 6; // 0.28.0: sweaty days allow more salt
   sheet(t('Vitamins & minerals'), b => {
     add(b, h('p', { class: 'muted' }, dish ? t('What "{name}" gives you, compared with the EU daily reference for adults. Foods with no data for a nutrient count as zero.', { name: dish }) : t('Totals for this day compared with the EU daily reference for adults. Foods with no data for a nutrient count as zero, so real intake can be higher.')),
       pills.taken.length ? h('p', { class: 'pill-note' }, t('💊 Includes {list}.', { list: pills.taken.map(p => `${p.count > 1 ? fmt(p.count) + ' × ' : ''}${p.name} (${p.dose})`).join(sep()) }))
         : vit ? h('p', { class: 'muted small' }, date === today() ? t('{name} not ticked off today yet. Tick Vitamins and it is added here.', { name: iso(vit.name) }) : t('{name} not ticked off this day yet. Tick Vitamins and it is added here.', { name: iso(vit.name) })) : null,
-      MICROS.map(([k, label, ref]) => line(t(label), tot[k] || 0, (data.units[k] || 'g').split(' ')[0], k === 'fibre' ? settings.fibre || DEFAULTS.fibre || 30 : ref, k === 'salt' ? 'f' : 'ok')), // fibre % of the user's goal, as in the Food summary
+      MICROS.map(([k, label, ref]) => [line(t(label), tot[k] || 0, (data.units[k] || 'g').split(' ')[0], k === 'fibre' ? settings.fibre || DEFAULTS.fibre || 30 : k === 'salt' ? saltRef : ref, k === 'salt' ? 'f' : 'ok'), // fibre % of the user's goal, as in the Food summary
+        k === 'salt' && sw && saltRef > 6 ? h('button', { class: 'link small sweat-link', onclick: () => sweatSheet(date) }, t('Salt limit {limit} g that day: 6 g + {extra} g lost in sweat ›', { limit: fmt(saltRef, 1), extra: fmt(sw.salt.extra, 1) })) : null]),
       pills.extra.length ? [h('h3', {}, t('Only from your supplements')), pills.extra.map(([label, v, unit, ref]) => line(label, v, unit, ref))] : null);
   }, { full: true });
 }

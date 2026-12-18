@@ -1,0 +1,342 @@
+[
+ {
+  "slug": "shirini-napoleoni",
+  "en": "Shirini napoleoni (Persian napoleon: puff pastry layered with cream)",
+  "fa_latin": "Shirini napoleoni",
+  "fa": "شیرینی ناپلئونی",
+  "da": "Shirini napoleoni – persisk napoleonskage: butterdej i lag med creme",
+  "per100g": {
+   "kcal": 347,
+   "protein": 4.3,
+   "carbs": 24.8,
+   "fat": 26.0,
+   "fibre": 0.5
+  },
+  "portion": {
+   "g": 80,
+   "label_en": "1 piece (bakery size)",
+   "label_da": "1 stykke (bagerstørrelse)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://thecaspianchef.com/2020/09/shirini-napoleoni-napoleons-pastry/",
+    "what": "Recipe (The Caspian Chef, \"Shirini Napoleoni – Napoleon pastries\", 8 pastries): 1 sheet frozen puff pastry, cut into 9 squares; crème pâtissière of 2 cups milk (\"whole milk or 2%\"), 2 large egg yolks, 1 large egg, 6 tbsp sugar, 1 pinch salt, 2 tbsp rosewater (or 1 tsp vanilla), 3 tbsp tapioca flour or cornstarch, 2 tbsp butter; whipped cream of 1 cup chilled heavy cream, 3 tbsp sugar, 1 tsp vanilla; garnish 2 tbsp powdered sugar, 1 tbsp rose petals, 1 tbsp ground pistachios",
+    "values": "265 kcal, P4.1 C22.5 F17.9 fibre 0.3 per 100 g calculated (3156 kcal / ~1189 g) = 8 pastries of ~149 g"
+   },
+   {
+    "url": "https://tasty.co/recipe/persian-napoleon",
+    "what": "Recipe (Tasty, community recipe not tested by Tasty, \"Persian Napoleon\", 12 servings): 3 sheets puff pastry, ½ cup sugar (100 g), 1 tsp vanilla extract, 2 tsp rose water, 3 cups heavy cream (the page's \"2.1 kg\" does not fit 3 cups); the page's own estimate: 340 kcal, fat 31 g, carbs 19 g, protein 3 g a serving",
+    "values": "428 kcal, P4.4 C27.0 F34.1 fibre 0.6 per 100 g calculated (5902 kcal / ~1379 g) = 12 servings of ~115 g (492 kcal each; the page says 340)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): baked puff pastry 172738, whole milk without added vitamins A and D 172217, egg yolk 172184, whole egg 171287, granulated sugar 169655, powdered sugar 169656, cornstarch 169698 (for the tapioca flour), unsalted butter 173430, heavy whipping cream 170859, vanilla extract 173471, dry-roasted unsalted pistachios 170185",
+    "values": "per-ingredient values used in calc17.py"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (265 and 428 kcal/100 g: one puff pastry sheet with a milk-and-egg pastry cream and whipped cream vs three sheets with sweetened whipped cream only). Atwater 4×4.3+4×24.8+9×26.0+2×0.5 = 351 vs 347 (1 %) OK. Assumed: a puff pastry sheet = 245 g (Pepperidge Farm: 2 sheets in a 17.3 oz / 490 g box; neither recipe gives a weight), counted as USDA baked puff pastry after losing ~25 % in the oven (the same rule as shirini zaban, batch 14); whole milk; large egg 50 g, yolk 17 g; cornstarch for the tapioca flour (8 g a tbsp); the pastry cream loses ~5 % of its milk and rosewater as steam while it thickens; heavy cream 238 g a cup; all of the creams end up in the pastries; Tasty's \"2.1 kg\" heavy cream does not fit \"3 cups\", so 3 cups (714 g) were used; rosewater counted as water; rose petals and salt not counted. Tasty's own estimate (340 kcal a serving) is lower than the maths of its own ingredients (about 490 kcal for one of 12 servings of ~115 g). Iranian bakery napoleoni (pastry cream, sometimes whipped cream, powdered sugar on top) sits between the two recipes: more cream and less pastry makes it lighter per 100 g. The Persian recipes found (Beytoote: \"1 package\" of ready-made dough + 1½ cups whipped cream, no weight; Digikala Mag did not answer, 503) could not be used. Portion: 1 bakery piece ≈ 80 g (our estimate; the recipes' pieces are 115-149 g) ≈ 280 kcal.",
+  "note_short": "Layers of crisp puff pastry with vanilla or rosewater cream, dusted with powdered sugar; a favourite of Iranian bakeries. Most of the calories come from the buttery pastry and the cream.",
+  "search_words": [
+   "shirini napoleoni",
+   "napoleoni",
+   "napeloni",
+   "napoloni",
+   "naploni",
+   "napelooni",
+   "shirini napeloni",
+   "shirini-e napoleoni",
+   "napoleon",
+   "napoleon pastry",
+   "persian napoleon",
+   "mille-feuille",
+   "millefeuille",
+   "mille feuille",
+   "cream slice",
+   "custard slice",
+   "napoleonskage",
+   "napoleonskager",
+   "butterdejskage",
+   "cremeskage",
+   "شیرینی ناپلئونی",
+   "ناپلئونی",
+   "شیرینی ناپلئون",
+   "ناپلئون"
+  ]
+ },
+ {
+  "slug": "pirashki-kremi",
+  "en": "Pirashki kremi (Persian fried doughnut filled with vanilla custard)",
+  "fa_latin": "Pirashki kremi",
+  "fa": "پیراشکی کرمی",
+  "da": "Pirashki kremi – persisk friturestegt bolle fyldt med vaniljecreme",
+  "per100g": {
+   "kcal": 347,
+   "protein": 6.5,
+   "carbs": 41.5,
+   "fat": 17.3,
+   "fibre": 1.0
+  },
+  "portion": {
+   "g": 90,
+   "label_en": "1 piece",
+   "label_da": "1 stykke"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://media.wbur.org/wp/2011/12/1221_hanukah-doughnuts1.pdf",
+    "what": "Recipe (Reyna Simnegar, \"Persian Food from the Non-Persian Bride\", Feldheim 2011, as printed by WBUR Here & Now, \"Jelly or Cream Doughnuts – Soofganiot or Pirashkee\": \"Persians have a delicious dessert called pirashkee that is nothing less than a doughnut filled with custard\"): yeast mixture ½ cup warm water, 2 envelopes active dry yeast (4½ tsp), 1 tsp sugar; dough 1 stick margarine (8 tbsp), ¼ cup sugar, 2 tsp salt, ¼ cup water, 2 large eggs, 2 tbsp brandy, 4¼ cups flour, 4 cups canola oil for frying; yield about 20. Vanilla pastry cream \"to fill Persian pirashkee\": 1 can (14 oz) condensed milk, 1 cup milk, 1 tsp vanilla, 2 egg yolks, 5 tsp cornstarch; yield 2 cups. Powdered sugar on top",
+    "values": "347 kcal, P6.5 C41.5 F17.3 fibre 1.0 per 100 g calculated (6239 kcal / ~1800 g) = 20 doughnuts of ~90 g (312 kcal each)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/food-details/172757/nutrients",
+    "what": "USDA SR Legacy 172757 \"Doughnuts, yeast-leavened, with creme filling\" (cross-check only, not averaged in)",
+    "values": "361 kcal, P6.4 C30.0 F24.5 fibre 0.8 per 100 g"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): all-purpose wheat flour, unenriched 169761, active dry baker's yeast 175043, margarine 80 % fat stick 173585, granulated sugar 169655, whole egg 171287, canola oil 172336, sweetened condensed milk 171275, whole milk without added vitamins A and D 172217, egg yolk 172184, cornstarch 169698, vanilla extract 173471, powdered sugar 169656; glazed yeast doughnut 172758 for the frying check",
+    "values": "per-ingredient values used in calc17.py"
+   }
+  ],
+  "notes": "Less sure: one recipe. Calculated from Reyna Simnegar's doughnut dough with the vanilla pastry cream she gives to fill Persian pirashki. Atwater 4×6.5+4×41.5+9×17.3+2×1.0 = 350 vs 347 (1 %) OK. No recipe can say how much frying oil stays in the dough: assumed the dough takes up oil equal to 15 % of its raw weight and loses 10 % as steam. That gives a fried shell with 24 % fat, close to USDA's glazed yeast doughnut (172758: 22.7 % fat including its sugar glaze); the whole filled pirashki (347 kcal, 17 % fat) is a little lighter than USDA's yeast doughnut with creme filling (172757: 361 kcal, 24.5 % fat) because a third of it is milk custard. Assumed: 1 stick margarine = 113 g (USDA 80 % margarine); 2 envelopes of yeast = 14 g; flour 125 g a cup, unenriched (Iranian flour is not enriched like US flour); large egg 50 g, yolk 17 g; the brandy counted as water (it steams off in the hot oil); all 2 cups of custard (688 g) go into the 20 doughnuts (34 g each); powdered sugar 2 g a doughnut (the recipe says \"generously\"); salt not counted. Iranian recipe pages with amounts (Digikala Mag, Delgarm, Rokna) and My Persian Kitchen did not answer (503), so no second recipe could be opened. Bakery pirashki are often bigger. Savoury meat pirashki (pirashki goshti) is a different food and not this entry. Portion: 1 piece ≈ 90 g (the recipe's doughnuts) ≈ 310 kcal.",
+  "note_short": "Less sure: one recipe. A soft yeast doughnut, deep-fried, filled with vanilla custard and dusted with powdered sugar: a favourite of Iranian bakeries and street stalls. One piece is about 310 kcal.",
+  "search_words": [
+   "pirashki",
+   "pirashki kremi",
+   "pirashki khamei",
+   "pirashki-e kremi",
+   "pirashki khamehi",
+   "piroshki",
+   "pirashkee",
+   "perashki",
+   "peroshki",
+   "pirozhki",
+   "persian doughnut",
+   "persian donut",
+   "cream doughnut",
+   "custard doughnut",
+   "cream filled doughnut",
+   "custard filled donut",
+   "berliner med creme",
+   "cremedonut",
+   "donut med creme",
+   "vaniljecreme",
+   "پیراشکی",
+   "پیراشکی کرمی",
+   "پیراشکی خامه‌ای",
+   "پیراشکی خامه ای",
+   "پیراشکی کرم‌دار",
+   "پیراشکی کرم دار",
+   "پیراشکی شیرین"
+  ]
+ },
+ {
+  "slug": "nan-e-panjereh",
+  "en": "Nan-e panjereh (Persian rosette \"window\" cookies, deep-fried, with powdered sugar)",
+  "fa_latin": "Nan-e panjereh",
+  "fa": "نان پنجره‌ای",
+  "da": "Nan-e panjereh – persiske friturebagte rosetter (\"vindueskager\") med flormelis",
+  "per100g": {
+   "kcal": 494,
+   "protein": 11.4,
+   "carbs": 62.1,
+   "fat": 21.8,
+   "fibre": 1.4
+  },
+  "portion": {
+   "g": 16,
+   "label_en": "2 pieces",
+   "label_da": "2 stykker"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://turmericsaffron.blogspot.com/2015/03/nan-panjarehi-nowruz-window-cookies.html",
+    "what": "Recipe (Turmeric & Saffron, \"Nan Panjarehi – Nowruz Window Cookies\", about 40 pieces): 1 cup all-purpose flour, sifted; ½ cup wheat starch; 2 large eggs; 1 cup milk (2 %); 4 tbsp rosewater; ½ tsp ground cardamom; vegetable (canola) oil for frying; powdered sugar to dust",
+    "values": "489 kcal, P10.5 C64.1 F20.7 fibre 1.3 per 100 g calculated (1524 kcal / ~312 g) = 40 pieces of ~7.8 g"
+   },
+   {
+    "url": "https://labsalliebe.com/en/persian-rosette-pastry-nan-panjereeh",
+    "what": "Recipe (Lab Sal Liebe, \"Persian Rosette Pastry – Nan Panjereh\", 20 pieces): 1 cup rice flour, 1 tsp ground cardamom, 1 tsp sugar, 1 tsp starch, 1 cup milk, 2 eggs, 1 tsp rosewater, ½ vanilla bean; 4 cups vegetable oil for frying; powdered sugar to sprinkle",
+    "values": "495 kcal, P11.1 C61.1 F22.7 fibre 1.6 per 100 g calculated (1354 kcal / ~273 g) = 20 pieces of ~13.7 g"
+   },
+   {
+    "url": "https://cupofyum.com/recipes/nan-panjereh-persian-rosettes",
+    "what": "Recipe (Cup of Yum, \"Nan Panjereh – Persian Rosettes\", 30 cookies): ⅓ cup wheat starch, 4 tbsp rose water, 3 eggs, ⅔ cup all-purpose flour, vegetable oil for frying; the page's own nutrition (17 kcal, 0.4 g fat a 4 g cookie) leaves out the frying oil and the sugar",
+    "values": "498 kcal, P12.6 C61.0 F22.1 fibre 1.2 per 100 g calculated (1092 kcal / ~219 g) = 30 pieces of ~7.3 g"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): all-purpose wheat flour, unenriched 169761, white rice flour, unenriched 169714, cornstarch 169698 (for the wheat starch), whole egg 171287, 2 % milk without added vitamins A and D 172205, cardamom 170919, granulated sugar 169655, canola oil 172336, powdered sugar 169656; wonton wrappers 172802 and chow mein noodles 168905 for the frying rule",
+    "values": "per-ingredient values used in calc17.py"
+   }
+  ],
+  "notes": "Average of 3 recipe calculations (489, 496 and 498 kcal/100 g). Atwater 4×11.4+4×62.1+9×21.8+2×1.4 = 493 vs 494 (0 %) OK. No recipe can say how much frying oil stays in the cookies, so USDA's own pair of thin wheat dough before and after deep-frying was used, as for gosh-e fil (wonton wrappers 172802 → chow mein noodles 168905): 0.25 g oil per g of fat-free dry batter, and the crisp cookies keep ~4 % water. Assumed: USDA has no wheat starch, so cornstarch stands in (both are nearly pure starch); sifted flour 116 g a cup, unsifted 125 g, rice flour 158 g, cornstarch 128 g a cup; large egg 50 g; 2 % milk without added vitamins; rosewater counted as water; all the batter is used; 1 g powdered sugar a piece (no recipe gives an amount); the vanilla bean not counted. Lab Sal Liebe's version is made with rice flour instead of wheat flour. Family Spice's and Unicorns in the Kitchen's versions refused our page reader (403) and were not used. The pieces weigh 7-14 g; portion 2 pieces ≈ 16 g ≈ 80 kcal.",
+  "note_short": "Thin lacy cookies made by dipping a hot rosette iron into a runny batter of flour, starch, egg, milk and rosewater, deep-fried until crisp and dusted with powdered sugar; a Nowruz favourite. About 40 kcal a piece.",
+  "search_words": [
+   "nan-e panjereh",
+   "nan panjereh",
+   "nane panjereh",
+   "nan e panjereh",
+   "nan panjareh",
+   "nan-e panjareh",
+   "nan panjarehi",
+   "nan panjerei",
+   "naan panjereh",
+   "shirini panjereh",
+   "panjereh",
+   "window cookies",
+   "persian window cookies",
+   "rosette cookies",
+   "persian rosettes",
+   "rosettes",
+   "nowruz cookies",
+   "rosetter",
+   "rosetbakkelser",
+   "struvor",
+   "friturebagte småkager",
+   "نان پنجره‌ای",
+   "نان پنجره ای",
+   "نان پنجره",
+   "شیرینی پنجره‌ای",
+   "شیرینی پنجره ای",
+   "پنجره‌ای"
+  ]
+ },
+ {
+  "slug": "morabba-ye-havij",
+  "en": "Morabba-ye havij (Persian carrot jam with rosewater and cardamom)",
+  "fa_latin": "Morabba-ye havij",
+  "fa": "مربای هویج",
+  "da": "Morabba-ye havij – persisk gulerodsmarmelade med rosenvand og kardemomme",
+  "per100g": {
+   "kcal": 235,
+   "protein": 0.6,
+   "carbs": 60.1,
+   "fat": 0.1,
+   "fibre": 1.7
+  },
+  "portion": {
+   "g": 40,
+   "label_en": "2 tablespoons",
+   "label_da": "2 spiseskeer"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://hamisharafi.com/free-recipes/carrot-jam",
+    "what": "Recipe (Hamisha Rafi, \"Moraba-ye Havij – Carrot Jam\", for about 1.2 kg): 800 g carrots, 800 g sugar, 475 ml water, 60 ml rose water, 15 cardamom pods, 1 tbsp lemon juice, ⅛ tsp saffron, 2 ice cubes",
+    "values": "286 kcal, P0.6 C73.1 F0.2 fibre 1.9 per 100 g calculated (3428 kcal / ~1200 g) = the stated yield of about 1.2 kg"
+   },
+   {
+    "url": "https://thecaspianchef.com/2021/05/moraba-havij-carrot-jam/",
+    "what": "Recipe (The Caspian Chef, \"Moraba Havij – Carrot Jam with Saffron, Cardamom, and Rose Water\", 4 jars of 6 oz): 8 average carrots, grated; 2½ cups water; 8 green cardamom pods; 1 lemon, juiced; 2 cups sugar, unrefined; ⅛ tsp salt; 2 tbsp rose water; ¼ tsp ground saffron in 2 tbsp water",
+    "values": "184 kcal, P0.5 C47.1 F0.1 fibre 1.4 per 100 g calculated (1759 kcal / ~956 g) = 4 jars of 6 fl oz (177 ml) at 1.35 g/ml"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): raw carrots 170393, granulated sugar 169655, raw lemon juice 167747, saffron 170934; jams and preserves 169641 for the jam density (20 g a tablespoon)",
+    "values": "per-ingredient values used in calc17.py"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (286 and 184 kcal/100 g: as much sugar as carrots cooked down to a thick jam vs half as much sugar in a runnier jam). Atwater 4×0.6+4×60.1+9×0.1+2×1.7 = 247 vs 235 (5 %) OK (USDA's own energy factors for carrots and sugar give a little less). Yields from the recipes: Hamisha Rafi \"about 1.2 kg\"; The Caspian Chef \"4 6 oz jars\" = 4 × 177 ml × 1.35 g/ml (USDA jam: 20 g a tablespoon) ≈ 956 g; the water that boils off is the difference. Assumed: 8 average carrots = 488 g (USDA medium carrot 61 g); unrefined sugar counted as white sugar (200 g a cup); the juice of 1 lemon = 48 g; the cardamom pods are taken out and the salt is not counted. Cooking losses of vitamins are not counted. Persian morabba is usually runnier than a European jam. Portion: 2 tablespoons ≈ 40 g ≈ 95 kcal (on bread with butter or cheese at breakfast).",
+  "note_short": "Grated carrots cooked in sugar syrup with cardamom, rosewater, lemon and sometimes saffron, spread on bread at breakfast. Almost all of the calories are sugar.",
+  "search_words": [
+   "morabba-ye havij",
+   "morabba havij",
+   "moraba havij",
+   "morabaye havij",
+   "morabbaye havij",
+   "moraba-ye havij",
+   "morabba-e havij",
+   "murabba havij",
+   "morabba",
+   "moraba",
+   "carrot jam",
+   "persian carrot jam",
+   "carrot marmalade",
+   "carrot preserve",
+   "gulerodsmarmelade",
+   "gulerodssyltetøj",
+   "persisk marmelade",
+   "مربای هویج",
+   "مربا هویج",
+   "مربای هويج",
+   "مربا"
+  ]
+ },
+ {
+  "slug": "ab-talebi",
+  "en": "Ab talebi / paloodeh talebi (Persian cantaloupe drink with ice and a little sugar)",
+  "fa_latin": "Ab talebi",
+  "fa": "آب طالبی",
+  "da": "Ab talebi – persisk melondrik af cantaloupemelon med is og lidt sukker",
+  "per100g": {
+   "kcal": 41,
+   "protein": 0.6,
+   "carbs": 10.0,
+   "fat": 0.1,
+   "fibre": 0.7
+  },
+  "portion": {
+   "g": 300,
+   "label_en": "1 glass",
+   "label_da": "1 glas"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://thecaspianchef.com/2020/08/paloudeh-cantaloupe-smoothie/amp/",
+    "what": "Recipe (The Caspian Chef, \"Paloudeh – Cantaloupe Smoothie\", 4 servings): rose syrup of 1 cup water, 1 cup sugar, ¼ cup rose water; 1 small cantaloupe, chilled and grated (about 3 cups); 8 tbsp rose syrup; ice cubes as needed; mint leaves",
+    "values": "51 kcal, P0.5 C12.7 F0.1 fibre 0.6 per 100 g calculated (380 kcal / ~749 g) = 4 servings of ~187 g"
+   },
+   {
+    "url": "https://apuginthekitchen.com/tag/ab-talebi",
+    "what": "Recipe (A Pug in the Kitchen, \"Ab Talebi\"): 1 cantaloupe, flesh cut in pieces; 1 cup crushed or cubed ice; 1-2 tbsp sugar (optional, to taste); \"One cantaloupe makes approx two or three 8 oz glasses\"",
+    "values": "37 kcal, P0.7 C9.1 F0.1 fibre 0.7 per 100 g calculated (260 kcal / ~701 g) = 2-3 glasses of ~280 g"
+   },
+   {
+    "url": "https://beinspired.au/wp-content/uploads/2023/03/Paloudeh-Talebi.pdf",
+    "what": "Recipe (Roberta Muir, Be Inspired, \"Paloudeh Talebi\", serves 2): 1 ripe rockmelon (cantaloupe), 1 cup ice cubes, 1-2 tsp orange blossom water, caster sugar to taste (\"if it's ripe enough, you may not need to add any sugar\"), mint leaves",
+    "values": "34 kcal, P0.7 C8.2 F0.1 fibre 0.7 per 100 g calculated (236 kcal / ~702 g) = 2 servings of ~351 g"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): raw cantaloupe 169092, granulated sugar 169655",
+    "values": "per-ingredient values used in calc17.py"
+   }
+  ],
+  "notes": "Average of 3 recipe calculations (51, 37 and 34 kcal/100 g: with 8 tbsp of rose syrup vs 1-1½ tbsp of sugar a melon). Atwater 4×0.6+4×10.0+9×0.1+2×0.7 = 45 vs 41 (9 %) OK (only 4 kcal apart; USDA's own energy factors for melon are lower). Assumed: 1 medium cantaloupe = 552 g of flesh (USDA); grated cantaloupe 160 g a cup; 1 cup of ice cubes ≈ 130 g and it melts into the drink (\"as needed\" = 1 cup); The Caspian Chef's rose syrup is 40 % sugar and 8 tbsp of it weigh about 139 g; \"sugar to taste\" = 1 tbsp; rose water and orange blossom water counted as water. Saveur's version refused our page reader (403) and was not used; Fig & Quince gives no amounts. Street-stall ab talebi is often sweeter; a very ripe melon with no sugar is about 30 kcal per 100 g. Portion: 1 glass ≈ 300 g ≈ 120 kcal (the recipes' glasses are 187-351 g).",
+  "note_short": "Ripe cantaloupe grated or blended with ice and a little sugar or rose syrup, the summer drink of Iranian juice stalls. Light: most of it is melon and water.",
+  "search_words": [
+   "ab talebi",
+   "ab-e talebi",
+   "abe talebi",
+   "ab-talebi",
+   "abtalebi",
+   "paloodeh talebi",
+   "paloudeh talebi",
+   "paloode talebi",
+   "palude talebi",
+   "sharbat talebi",
+   "talebi",
+   "cantaloupe drink",
+   "persian cantaloupe drink",
+   "cantaloupe juice",
+   "melon drink",
+   "melon juice",
+   "cantaloupe smoothie",
+   "rockmelon slushie",
+   "melondrik",
+   "melonsaft",
+   "melonsmoothie",
+   "آب طالبی",
+   "آبطالبی",
+   "پالوده طالبی",
+   "شربت طالبی",
+   "آبمیوه طالبی"
+  ]
+ }
+]
