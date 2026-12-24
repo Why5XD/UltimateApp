@@ -164,6 +164,17 @@ phone's data is tied to the web address and database name, so never rename those
   - Old tests closed the Welcome with one tap: they now skip the tour first (`.tour-sheet .x`, then `.sheet .x`). Test t74tour
     (en/da/fa: gating, Back, scrim, tap lock, reload resume, swipe, style buttons, Skip note, glow once, existing user, tour
     file missing, 320 × 640 + reduce motion).
+  - Review workflow (3 reviewers: flow / screens / arrows + translations, each finding checked by a second agent), fixed:
+    a widget button during the tour closes it as 'outside' (→ onboarded, no goals sheet stacked under the widget's screen);
+    `#action=` is read and taken off the address at the very start of boot (the tour's / Welcome's Back history entry kept it,
+    so the widget's sheet opened twice after the goals; pre-existing since 0.12); a broken tour → the normal Welcome; a style
+    picked in a replayed tour redraws Settings; keyboard: focus in the tour, arrow keys on the document; Christmas "Earned"
+    pill (inset 8px drew a line through it); Logbook ring number/label smaller; macro labels wrap instead of an ellipsis
+    (Danish "Kulhydrat"); the Now picture's steppers stack when the unit word doesn't fit ("gentagelser"); Logbook water
+    picture 2 tiles under 380 px; style swatches 58 px at 320 px; under 700 px tall the title + "Find it" come above the
+    picture and the ↓ hint stays when the dots are hidden; da "Beregnere" (= Tools screen), fa wording ("به سلیقه‌ی خودتان",
+    «رکوردها», «دفعه‌ی قبل خودشان»); fa "API keys ← Create key" read backwards (two Latin names around ←): rephrased, glossary
+    rule added. Owner screenshots: scratchpad t29/owner (not kept).
   - **Persian arrows fixed (found while checking the tour):** ‹ › are Unicode "mirrored" characters: the browser already shows
     them flipped in right-to-left text. Since 0.16 the app ALSO flipped them (fa.json ‹ at the end of links, CSS scaleX(-1)
     on `.daynav` / `.flip-rtl`), so every Persian arrow pointed backwards (measured on pixels). Now Persian uses the SAME ‹ ›

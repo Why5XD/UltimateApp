@@ -175,7 +175,7 @@ export function tour({ replay = false, at = 0 } = {}) {
   if (open) return open;
   const CARDS = cards();
   return (open = new Promise(res => {
-    let i = Math.max(0, Math.min(CARDS.length - 1, Number(at) || 0)), timers = [], how = 'outside', lockT = 0;
+    let i = Math.max(0, Math.min(CARDS.length - 1, Number(at) || 0)), timers = [], how = 'outside', lockT = 0, first = true, onKey = null;
     looked = false;
     const stopLive = () => { timers.forEach(x => (x.raf ? cancelAnimationFrame(x.raf) : clearInterval(x))); timers = []; };
     const live = { // what a picture may animate; nothing runs under "reduce motion" (the picture then shows its end state)
@@ -228,7 +228,10 @@ export function tour({ replay = false, at = 0 } = {}) {
             c.lock ? h('p', { class: 'tour-lock' }, c.lock) : null,
             c.lang ? langPick() : null);
           stage.replaceChildren(card); if (dir) stage.scrollTop = 0; more();
-          if (dir) title.focus({ preventScroll: true });
+          // focus inside the tour (keyboard / screen reader): the title on a new card, the pressed button after a style tap
+          const pressed = !dir && c.live && card.querySelector('.tp-styles [aria-pressed="true"]');
+          if (dir || first) title.focus({ preventScroll: true }); else if (pressed && !box.contains(document.activeElement)) pressed.focus({ preventScroll: true });
+          first = false;
         };
         // new phones always start in English: the language can be picked right here (it reloads, like in Settings)
         const langPick = () => h('div', { class: 'tour-lang' }, h('div', { class: 'tour-lang-l' }, t('Language')),
@@ -248,7 +251,8 @@ export function tour({ replay = false, at = 0 } = {}) {
           const fwd = rtl() ? dx > 0 : dx < 0; goTo(i + (fwd ? 1 : -1), fwd ? 1 : -1);
         });
         stage.addEventListener('pointercancel', () => { sx = null; });
-        box.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const fwd = (e.key === 'ArrowRight') !== rtl(); goTo(i + (fwd ? 1 : -1), fwd ? 1 : -1); } });
+        onKey = e => { if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !e.altKey && !e.ctrlKey && !e.metaKey) { const fwd = (e.key === 'ArrowRight') !== rtl(); goTo(i + (fwd ? 1 : -1), fwd ? 1 : -1); } };
+        document.addEventListener('keydown', onKey); // the arrow keys work wherever the focus is while the tour is open
         draw();
         // the food / exercise lists and pixel icons may still be loading on a very first open: draw the card again when they are there
         Promise.all([dataReady(), loadHabitIcons(), loadSportIcons()]).then(() => { if (b.isConnected && CARDS[i].pic && !CARDS[i].live) draw(0); }).catch(() => {});
@@ -259,7 +263,7 @@ export function tour({ replay = false, at = 0 } = {}) {
       // Android Back: one card back; on the first card it closes the tour like Skip
       onBack: () => { if (i > 0) { goTo(i - 1, -1, true); return true; } how = 'skip'; return false; },
       onClose: () => {
-        stopLive(); keep(null); open = null;
+        stopLive(); keep(null); open = null; if (onKey) document.removeEventListener('keydown', onKey);
         if (looked && replay) refresh(); // Settings under the replayed tour shows the style / light-dark picked on the last card
         saveSettings({ tourSeen: true }).catch(() => {}).then(() => res(how));
       } });

@@ -786,10 +786,13 @@ table.pct td { padding: 7px 4px; border-top: 1px solid var(--line); }
 .tour-pic .chip { display: inline-flex; align-items: center; }
 .tour-pic .card { box-shadow: var(--shadow); margin: 0; }
 .tour-pic .btn { pointer-events: none; }
-.tp-card .ring { width: 104px; height: 104px; } .tp-card .ring .rc b { font-size: 24px; }
+.tp-card .ring { width: 104px; height: 104px; } .tp-card .ring .rc b { font-size: 24px; } .tp-card .ring .rc span { max-width: 70px; }
 .tp-card .summary { gap: 12px; } .tp-card .kcal-line { margin-top: 8px; } .tp-card .earned { min-height: 0; }
-.tp-card .macros .mr { flex-wrap: nowrap; } @media (max-width: 340px) { .tp-card .macros .mr { flex-wrap: wrap; } .tp-card .macros .mr span { overflow: visible; } } .tp-card .macros .mr span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-[data-style="logbook"] .tp-card .macros .mr b { letter-spacing: -.6px; } [data-style="logbook"] .tp-card .ring { width: 92px; height: 92px; }
+[data-style="christmas"] .tp-card .earned::before { inset: -3px 0; } /* the pill wraps the text (inset 8px drew a line through it) */
+.tp-card .macros .mr { flex-wrap: wrap; } .tp-card .macros .mr span { white-space: nowrap; } /* whole words: a long label takes its own line */
+/* Logbook: Courier Prime is wide, so the number and label inside the ring are smaller (they ran over the ring) */
+[data-style="logbook"] .tp-card .macros .mr b { letter-spacing: -.6px; }
+[data-style="logbook"] .tp-card .ring .rc b { font-size: 19px; letter-spacing: -1.2px; } [data-style="logbook"] .tp-card .ring .rc span { max-width: 60px; letter-spacing: -.6px; }
 /* the map: the real tab icons + the gear */
 .tp-map { display: grid; gap: 2px; }
 .tp-maprow { display: flex; align-items: flex-start; gap: 12px; padding: 6px 0; font-size: 15px; line-height: 1.35; }
@@ -812,16 +815,18 @@ table.pct td { padding: 7px 4px; border-top: 1px solid var(--line); }
 /* Now card */
 .tp-now { gap: 8px; padding: 12px; }
 .tp-badges { display: flex; align-items: center; gap: 8px; margin-bottom: 2px; }
-.tp-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.tp-step { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.tp-steps { display: flex; flex-wrap: wrap; gap: 8px; } /* side by side when both fit with the whole unit word ("gentagelser"), else stacked */
+.tp-step { display: flex; align-items: center; gap: 4px; flex: 1 1 0; min-width: max-content; }
 .tp-step .pm { width: 34px; height: 44px; border-radius: 12px; font-size: 22px; display: grid; place-items: center; background: var(--chip); flex: none; }
-.tp-step .numbox { flex: 1; width: auto; min-width: 0; padding: 2px 4px 4px; }
+.tp-step .numbox { flex: 1; width: auto; min-width: max-content; padding: 2px 6px 4px; }
 .tp-step .numbox b { font-size: 24px; font-weight: 800; line-height: 1.2; }
 .tp-now .restbox .rest-row { padding: 4px 12px; flex-wrap: nowrap; } .tp-now .restbox .rest-row b { font-size: 22px; }
 /* Sport */
 .tp-burst { transform: none; box-shadow: none; padding: 16px 14px; } .tp-burst .px { display: block; margin: 0 auto; }
 .tp-burst .count { font-size: 48px; } .tp-burst .bonus { margin: 8px 0 0; }
 .tp-water .htiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 380px) { [data-style="logbook"] .tp-water .htiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } [data-style="logbook"] .tp-water .htile:nth-child(2) { display: none; } }
+.tp-water .hname { overflow-wrap: normal; }
 /* Styles: real buttons; each swatch is half light, half dark, painted with that style's own colours */
 .tp-yours { display: flex; flex-direction: column; gap: 10px; }
 .tp-styles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
@@ -838,11 +843,13 @@ table.pct td { padding: 7px 4px; border-top: 1px solid var(--line); }
 [data-style="logbook"].tp-half .c { border-radius: 2px; box-shadow: inset 3px 0 0 var(--margin), inset 0 0 0 1px var(--line); }
 .tp-name { font-size: 13.5px; font-weight: 650; letter-spacing: -.2px; color: var(--dim); text-align: center; max-width: 100%; white-space: nowrap; }
 .tp-style.on .tp-name { color: var(--ink); }
+[data-style="logbook"] .tp-name { letter-spacing: -1px; } /* Courier: "Christmas" / "Halloween" ran into each other at 320 px */
 @media (max-width: 340px) {
   .tour-sheet .sheet-body.tour-body { padding-inline: 12px; }
   .tour-pic { padding: 8px 8px 10px; }
-  .tp-card .ring { width: 92px; height: 92px; } .tp-card .ring .rc b { font-size: 21px; }
-  .tour-title { font-size: 20px; } .tp-sw { width: 50px; }
+  .tp-card .ring { width: 92px; height: 92px; } .tp-card .ring .rc b { font-size: 21px; } .tp-card .ring .rc span { max-width: 60px; }
+  [data-style="logbook"] .tp-card .ring .rc b { font-size: 17px; }
+  .tour-title { font-size: 20px; } .tour-pic.tp-yours { padding-inline: 2px; } .tp-styles { gap: 2px; }
 }
 /* short phones (640-760 px tall): the same cards, a little tighter, so most fit without scrolling */
 @media (max-height: 760px) {
@@ -855,8 +862,11 @@ table.pct td { padding: 7px 4px; border-top: 1px solid var(--line); }
   .tp-burst { padding: 10px 12px; } .tp-burst .count { font-size: 40px; }
   .tp-card .spark { height: 48px; } .tp-maprow { padding: 4px 0; } .tp-mapic { width: 36px; height: 36px; }
 }
+@media (max-height: 700px) { /* the title and "Find it" come first, above the picture, so they are on screen without scrolling */
+  .tour-card > .tour-title { order: -2; } .tour-card > .tour-where { order: -1; margin: -6px 0 2px; }
+}
 @media (max-height: 680px) {
-  .tour-dots { display: none; } /* the sheet's head already says "3 of 9" */
+  .tour-dots i { display: none; } /* the sheet's head already says "3 of 9"; the ↓ "there is more" hint stays */
   .tp-now .tp-steps { display: none; }
   .tp-sheet .row + .row { display: none; } /* one food row */
   .tp-burst { padding: 8px 12px; } .tp-burst .what { margin-top: 4px; }
