@@ -138,9 +138,43 @@ phone's data is tied to the web address and database name, so never rename those
     calorie timeline walks 5 months with page.clock). Review: 3 finders + checkers (calories/protein, sweat/water,
     looks/i18n/backups); confirmed findings fixed (see the rules above), plus: toasts without a button stay longer for long
     texts (50 ms a character, 2.6-7 s; ui.js), sweat sheet boxes `.preview.three` (3 columns, 13.5 px), glass counts via tn(),
-    every Persian link arrow in fa.json points left (‹; 8 older ones fixed too).
+    every Persian link arrow in fa.json points left (‹; 8 older ones fixed too) — WRONG, undone in 0.29.0 (see there).
   - Persian batch 17 (`persian-research-17.json`, `persian-micros-M.json`, 181 dishes): shirini napoleoni, pirashki kremi (less
     sure), nan-e panjereh, morabba-ye havij, ab talebi.
+- **Quick tour for new users, 0.29.0 (owner, 24 Dec 2026: "a small tutorial on everything on how this app works for new users ...
+  only when you download it and open it for the first time"):** `js/tour.js`. Made by a design workflow: feature map of a fresh
+  install → 3 prototypes (walk the real screens / picture cards / tip cards + checklist) → 3 judges (new user, owner rules,
+  robustness) → "picture cards" won 2 of 3, built with grafts from the others.
+  - ONE full sheet with 9 cards: Welcome (logo, 🔒 "everything stays on this phone", Language English / Dansk / فارسی: saves
+    `ui` and reloads; sessionStorage `lifestyle.tour` {at, replay} comes back on the same card) → the 4 tabs + gear (real tab
+    icons) → calories ring → Add food (Recent rows with real foods f:1693 / pe:joojeh-kabab / f:1671, Scan + 📷 Photo) → Now
+    card (bench press drawing, rest countdown) → + Activity burn card (+ sweat line) → weigh-in card (+ calorie coach after ~3
+    weeks) → water & supplements tiles → "Make it yours" (REAL style buttons + Light / Dark / Follow phone, Tools, backup,
+    "see this tour again: Settings › About"). Each picture is the app's own pieces with sample numbers, a dashed frame +
+    EXAMPLE label, `inert` (a tap says "Just an example"); "Find it: [tab icon] Food › + Add food" under each title.
+  - Gating (boot in js/app.js): only `!settings.onboarded && !settings.tourSeen`; tourSeen saved on any close. Existing users
+    (onboarded) never see it. Lazy `import('./tour.js')` in try/catch: a tour that fails to load/draw is passed over. Then
+    `onboarding({after: 'done'|'skip'})` = "Your daily goals" without the welcome line (after Skip: "You can see the quick
+    tour any time in Settings › About."). After that the main button of Progress / Food / Train glows 3 times on its first
+    visit (`pulseLeft` in app.js, `data-tour` attributes, CSS `.tour-pulse`, still outline under reduced motion).
+  - Sheet options (ui.js): `noScrim` (a stray tap on the dark background doesn't skip it) and `onBack` (Android Back: true =
+    handled inside: one card back; on card 1 it closes like Skip). Next/Back have a 400 ms tap lock; swipe (mirrored in
+    Persian); keyboard arrows. Replay: Settings → About "Show the quick tour again ›" (last button Done, no goals after,
+    never touches onboarded; a language change mid-replay reopens Settings + the tour on the same card).
+  - Old tests closed the Welcome with one tap: they now skip the tour first (`.tour-sheet .x`, then `.sheet .x`). Test t74tour
+    (en/da/fa: gating, Back, scrim, tap lock, reload resume, swipe, style buttons, Skip note, glow once, existing user, tour
+    file missing, 320 × 640 + reduce motion).
+  - **Persian arrows fixed (found while checking the tour):** ‹ › are Unicode "mirrored" characters: the browser already shows
+    them flipped in right-to-left text. Since 0.16 the app ALSO flipped them (fa.json ‹ at the end of links, CSS scaleX(-1)
+    on `.daynav` / `.flip-rtl`), so every Persian arrow pointed backwards (measured on pixels). Now Persian uses the SAME ‹ ›
+    as English (39 fa.json values, the CSS flip removed, rtl() special cases in view-food / view-progress removed; glossary
+    rule rewritten). Real arrows ← → are not mirrored (Persian paths keep ←).
+  - Persian batch 18 (`persian-research-18.json`, `persian-micros-N.json`, 186 dishes): khoresh loobia sabz, meygoo polo,
+    morgh-e shekam por (¼ chicken with stuffing, no bones), morabba-ye beh (checker: average of the 2 jams cooked to a set,
+    258 kcal; the runny 107 kcal batch is a cross-check only), gondi. Rejected: khoresh nokhodfarangi (sites 503), morabba
+    albaloo (no yield weight), sirabi (paywall), salad-e fasl, ash-e kashk, khoresh gheysi, kufteh sabzi, pirashki goshti (no
+    recipe with amounts). STILL TO DO: pashmak, lavashak, sweet ajil, halim bademjan, kaleh pacheh, keshmesh polo, kabab
+    bakhtiari, ash-e doogh, khoresh nokhodfarangi, morabba albaloo.
 - **0.27.1 (owner, 16 Dec 2026: "the AI reading a recipe ... make everything easier ... run some subagents"):**
   - AI reads a recipe (`js/ai-recipe.js`, `aiRecipeSheet` in js/recipes.js): recipe editor → "🤖 Fill in from a recipe (text or
     photo)" → paste/type the recipe or pick a photo (gallery, `fileToJpeg` 1600 px) → Sonnet (FOOD_MODEL, effort low, owner's key)
@@ -418,7 +452,7 @@ phone's data is tied to the web address and database name, so never rename those
   `fmt()` and dates use `locale()` (da-DK; fa-IR with Persian digits and GREGORIAN dates) — so fmt() is for display ONLY,
   never for <input> values; `num()` reads Persian digits (normDigits) and every typed-number regex normalises first.
   Persian: `<html dir="rtl" lang="fa">`, Vazirmatn font (fonts/vazirmatn.woff2, OFL, credited), CSS uses logical
-  properties (text-align start/end, inset-inline-*, margin-inline-*), `.daynav` / `.flip-rtl` arrows mirrored, numbers in
+  properties (text-align start/end, inset-inline-*, margin-inline-*), ‹ › arrows are written as in English (the browser mirrors them; see 0.29.0), numbers in
   inputs stay left-to-right. Persian dishes show their Persian-script name (`fa` in persian.json) in the Persian UI; other
   foods stay English (no Persian names in Frida/OFF); diary rows show the CURRENT language's name of a known food
   (`entryName`), own foods keep the typed name. Exercise names + how-to steps stay English (gym names); muscle labels,
@@ -950,7 +984,7 @@ phone's data is tied to the web address and database name, so never rename those
 - `data/foods/source/FCDB_6.1_Dataset.xlsx` — the original Frida file (235 nutrients per food), kept so
   more nutrients can be pulled later. Never ship it inside the app cache.
 
-## The app (version 0.28.0)
+## The app (version 0.29.0)
 Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js` (offline cache), `icons/`.
 - `js/core.js` — helpers, IndexedDB wrapper, settings, nutrition and training maths.
@@ -969,6 +1003,7 @@ Plain HTML/CSS/JavaScript modules, no build step, served from the repo root.
 - `js/ai-recipe.js` — AI reads a recipe (text or photo) into the recipe editor (0.27.1).
 - `js/plan.js` (planned food, 0.26.0), `js/shop.js` (shopping list, 0.26.0), `js/recipes.js` (My recipes on any food, 0.27.0).
 - `js/sweat.js` (sweat water + salt), `js/follow.js` (weight now, calories only go down, protein follows weight) — 0.28.0.
+- `js/tour.js` — quick tour for new users (picture cards; replay in Settings → About) — 0.29.0.
 - `js/program.js` (offline program reader), `js/program-words.js` (exercise-name matcher), `js/program-import.js` (Import a program + check screen), `js/ai-program.js` (AI reader) — see "Gym programs + exercise versions, 0.24.0".
 
 ### Android app + home-screen widgets (since 0.7.0)

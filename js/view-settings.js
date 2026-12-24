@@ -97,6 +97,7 @@ export async function settingsView(root) {
         : t('A new version of the Android app is ready (fibre, tea and coffee on the widgets). Tap below, let it download, open the file and tap Update. Your data stays.'))) : null,
       native && nativeVersion() < NATIVE_LATEST ? h('a', { class: 'btn primary block', href: APK_URL }, t('Update the Android app')) : null,
       h('button', { class: 'link', onclick: checkUpdate }, t('Check for update ›')),
+      h('button', { class: 'link', onclick: () => import('./tour.js').then(m => m.tour({ replay: true })).catch(() => toast(t('The tour could not be opened. Check the internet connection and try again.'), 'warn')) }, t('Show the quick tour again ›')), // 0.29.0
       h('button', { class: 'link', onclick: credits }, t('Credits & data sources ›'))));
 }
 

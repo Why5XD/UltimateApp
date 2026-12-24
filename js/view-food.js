@@ -64,7 +64,7 @@ export async function foodView(root) {
         : planned.length ? h('p', { class: 'muted small plan-note' }, t('📅 Still planned: {kcal} kcal. Tap ✓ Ate it when you eat it.', { kcal: fmt(Math.round(sumNutrients(planned).kcal || 0)) })) : null,
       sweat,
       h('div', { class: 'row gap add-row' },
-        h('button', { class: 'btn primary grow', onclick: () => searchSheet(startMeal, date) }, t('+ Add food')),
+        h('button', { class: 'btn primary grow', 'data-tour': 'food', onclick: () => searchSheet(startMeal, date) }, t('+ Add food')),
         h('button', { class: 'btn ghost', 'aria-label': t('Scan a barcode'), onclick: async () => { const f = await scanFood(); if (f) amountSheet({ food: f, meal: startMeal, date }); refresh(); } }, t('Scan')),
         future ? null : h('button', { class: 'btn ghost', 'aria-label': t('Photo of your food (AI)'), onclick: () => import('./ai-food.js').then(m => m.photoFood({ date, meal: startMeal })) }, t('📷 Photo'))),
       date === today() ? h('button', { class: 'link small fits-link', onclick: () => import('./fits.js').then(m => m.fitsSheet(date, startMeal)) }, t('🍽 What fits now? ›')) : null,
@@ -194,7 +194,7 @@ async function sweatLine(date) {
   const parts = [t('💧 Sweat about {l} L', { l: fmt(litresOf(sw.ml), 1) }),
     sweatWaterOn() ? (water ? (water.extra ? tn(water.extra, '+{n} glass of water', '+{n} glasses of water') : null) : t('drink that much extra')) : null,
     sweatSaltOn() && sw.salt.extra ? t('salt limit {g} g', { g: fmt(sw.saltLimit, 1) }) : null].filter(Boolean);
-  return h('button', { class: 'link small sweat-link', onclick: () => sweatSheet(date) }, parts.join(' · ') + (rtl() ? ' ‹' : ' ›')); // Persian links point left
+  return h('button', { class: 'link small sweat-link', onclick: () => sweatSheet(date) }, parts.join(' · ') + ' ›'); // the browser mirrors › in Persian (it points left there)
 }
 
 // What earned the extra calories today (activities + gym workouts).

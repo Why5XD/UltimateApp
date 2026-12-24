@@ -15,7 +15,7 @@ import { loadRecipes } from './recipes.js';
 import { settingsView } from './view-settings.js';
 
 export const state = { tab: 'progress', back: 'progress', foodDate: today() };
-const TABS = [
+export const TABS = [
   { id: 'progress', label: 'Progress', icon: '<path d="M3 20h18M6 16l4-5 4 3 5-8"/>', view: progressView },
   { id: 'food', label: 'Food', icon: '<path d="M12 7c-2-3-7-2-7 3 0 5 3 10 7 10s7-5 7-10c0-5-5-6-7-3z"/><path d="M12 7c0-2 1-4 3-5"/>', view: foodView },
   { id: 'train', label: 'Train', icon: '<path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/>', view: trainView },
@@ -43,6 +43,7 @@ export function closeSettings() { return go(state.back || 'progress'); }
 
 // The day can change while the app stays open and visible: Food then follows to the new day.
 let lastDay = today();
+const pulseLeft = new Set(); // tabs whose main button still glows once after the quick tour
 async function render() {
   if (today() !== lastDay) { if (state.foodDate === lastDay) state.foodDate = today(); lastDay = today(); }
   const y = window.scrollY;
@@ -52,6 +53,8 @@ async function render() {
   drawNav();
   if (state.tab !== 'progress' || data.loaded) await dataReady(); // 0.25.0: Progress first, the big lists right after
   await VIEWS[state.tab](root);
+  // 0.29.0: right after the quick tour, the main button of each tab glows once (CSS only, nothing over the page)
+  if (pulseLeft.delete(state.tab)) { const el = root.querySelector('[data-tour]'); if (el) el.classList.add('tour-pulse'); }
   $('#view').replaceChildren(root);
   $('#fab').replaceChildren(...(root.fab ? [root.fab] : []));
   await drawRunning();
@@ -279,13 +282,36 @@ async function boot() {
   }).catch(e => console.error(e));
   if ((await db.all('workouts')).some(w => !w.finished)) resumeRest(); else keepRest(); // restEnd is 0 here: clears a stale one
   registerSW();
+  // a widget button that opened the app (#action=...): read (and take off the address) BEFORE the tour / Welcome add their
+  // Android Back history entry, or that entry keeps the #action and Back runs the widget action a second time (0.29.0)
+  const act = actionFromHash();
   const updated = settings.onboarded && settings.seenVersion !== APP_VERSION;
-  if (!settings.onboarded) { await onboarding(); await refresh(); }
+  // 0.29.0: a brand-new phone (never finished the Welcome) first gets the quick tour (js/tour.js, picture cards), then the
+  // Welcome goals ("Your daily goals"). Existing users always have onboarded: true, so an update never shows it; tourSeen =
+  // skipped or finished once (a phone closed during the Welcome only gets the Welcome again). A reload in the middle (the
+  // tour's language choice) comes back on the same card: sessionStorage 'lifestyle.tour'. A tour that fails to load or
+  // draw is passed over: the Welcome comes as before.
+  if (!settings.onboarded) {
+    let how = null;
+    if (!settings.tourSeen) {
+      try { const m = await import('./tour.js'); const s = m.tourStep(); how = await m.tour({ at: s && !s.replay ? s.at : 0 }); }
+      catch (e) { console.error('tour', e); }
+    }
+    // 'outside' = a widget button closed the tour (it opens its own screen): like the old Welcome closed from outside, no goals
+    // sheet on top of the widget's screen
+    if (how === 'outside') await saveSettings({ onboarded: true });
+    else await onboarding(how ? { after: how } : {});
+    if (how === 'done' || how === 'skip') ['progress', 'food', 'train'].forEach(x => pulseLeft.add(x));
+    await refresh();
+  } else try { // the tour replayed from Settings was open when its language was changed: open it again on the same card
+    const s = JSON.parse(sessionStorage.getItem('lifestyle.tour') || 'null');
+    if (s && s.replay && !act) import('./tour.js').then(m => m.tour({ replay: true, at: s.at })).catch(() => {});
+    else sessionStorage.removeItem('lifestyle.tour');
+  } catch {}
   if (settings.seenVersion !== APP_VERSION) await saveSettings({ seenVersion: APP_VERSION });
   if (updated) toast(t('LifeStyle updated to version {v} ✓', { v: APP_VERSION }));
   const fText = followTexts({ ...followed, held: false }); // "it waits" is said after a weigh-in, not at every start
   if (fText.length) setTimeout(() => toast(fText.join(' ')), updated ? 4500 : 0);
-  const act = actionFromHash();
   if (act) await runAction(act);
   // 0.20.2: a language change reloads the page; come back to Settings instead of Progress
   let back = null; try { back = sessionStorage.getItem('reopen'); sessionStorage.removeItem('reopen'); } catch {}

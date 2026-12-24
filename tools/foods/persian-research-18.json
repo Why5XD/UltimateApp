@@ -1,0 +1,358 @@
+[
+ {
+  "slug": "khoresh-loobia-sabz",
+  "en": "Khoresh-e loobia sabz (Persian green bean stew with meat and tomato)",
+  "fa_latin": "Khoresh-e loobia sabz",
+  "fa": "خورش لوبیا سبز",
+  "da": "Khoresh-e loobia sabz – persisk gryderet med grønne bønner, kød og tomat",
+  "per100g": {
+   "kcal": 85,
+   "protein": 7.5,
+   "carbs": 4.7,
+   "fat": 4.4,
+   "fibre": 1.5
+  },
+  "portion": {
+   "g": 250,
+   "label_en": "1 serving (stew only)",
+   "label_da": "1 portion (kun gryderet)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://alwaysinthekitchen.blogspot.com/2016/12/khoresht-loobia-sabz-persian-green-bean.html",
+    "what": "Recipe (Always in the Kitchen, \"Khoresht Loobia Sabz (Persian Green Bean and Lamb Stew)\", serves 4): 500 g lamb stew meat, 1.5 tbsp canola oil, 1 large onion, 5 garlic cloves, 1 tsp turmeric, ¼ tsp cumin, ¼ tsp paprika, ½ tsp black pepper, 400 ml diced tomatoes, 3 tbsp tomato paste, 2 cups water, 400 g green beans (stir-fried 3 min), 3 tbsp lemon juice; lamb simmered covered 1.5 h, then 1 h more covered with the beans",
+    "values": "83 kcal, P5.7 C4.1 F5.1 fibre 1.3 per 100 g calculated (1536 kcal / ~1850 g) = 4 servings of ~462 g"
+   },
+   {
+    "url": "https://thedailymeal.com/recipes/khoresht-lubia-sabz-persian-green-bean-stew-recipe/?mode=print",
+    "what": "Recipe (The Daily Meal, \"Khoresht Lubia Sabz (Persian Green Bean Stew)\", no servings or author given): 1 lb stew meat, 1 lb green beans, 2 tbsp ghee, 2 tbsp tomato paste, ¼ cup sun-dried tomatoes packed in olive oil, 2 cups beef broth, 1 cup diced onion, ¼ tsp turmeric, ¼ tsp pepper, 2 tbsp lemon juice (garlic is named only in the method); covered 1 h, then 30 min uncovered with the beans",
+    "values": "83 kcal, P8.5 C4.7 F3.8 fibre 1.3 per 100 g calculated (1148 kcal / ~1382 g) = no serving count given"
+   },
+   {
+    "url": "https://copper-clavichord-gxgk.squarespace.com/recent/2012/09/persian-green-bean-stew-khoresh-e-loobia.html",
+    "what": "Recipe (Cooking Minette blog, \"Persian Green Bean Stew (Khoresh-e-Loobia)\", serves 6-8): 1.5 lb stew beef, 2-3 tbsp turmeric (1 heaping tbsp for the beef, 1 for the beans), 4 tbsp vegetable oil, 2 lb green beans (fried 10-15 min), 3 Roma tomatoes, 1 large onion (half braised with the beef, half fried golden), 3 tbsp tomato paste in ½ cup water, 1 heaping tsp ground saffron, juice of 1 large lime, about ½ cup water for the beef plus more as needed; beef 1 h partly covered, then everything simmered 1-1.5 h",
+    "values": "88 kcal, P8.2 C5.3 F4.2 fibre 1.7 per 100 g calculated (1837 kcal / ~2091 g) = 7 servings of ~299 g"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): lamb shoulder, lean and fat 172496 and lean only 174326 (averaged), beef chuck for stew 171206, raw green beans 169961, canned tomatoes 170051, raw tomatoes 170457, tomato paste 170459, sun-dried tomatoes in oil 169384, canned beef broth 171538, onion 170000, garlic 169230, canola oil 172336, soybean oil 171411 (vegetable oil), butter oil (ghee) 173412, lemon juice 167747, lime juice 168156, turmeric 172231, cumin 170923, paprika 171329, black pepper 170931, saffron 170934",
+    "values": "per-ingredient values used in calc18.py"
+   }
+  ],
+  "notes": "Average of 3 recipe calculations (83, 83 and 88 kcal/100 g: lamb with canned tomatoes; beef with broth and sun-dried tomatoes; beef with fresh tomatoes and fried onion). Atwater 4×7.5+4×4.7+9×4.4+2×1.5 = 91 vs 85 (8 %) OK. Assumed: lamb stew meat = diced shoulder, half trimmed (USDA shoulder lean and fat 172496 and lean only 174326 averaged: 14 g fat per 100 g); \"stew meat\" and \"stew beef\" = USDA beef chuck for stew 171206; the meat's own juices stay in the pot; part of the added liquid boils off (35 % of the water in 2.5 h covered; half of the broth when the last 30 min are uncovered; 60 % of the water in Cooking Minette's 2-2.5 h, partly covered); onions lose 15-30 % as they soften, the fried half-onion 50 %, the fried beans 10 %; large onion 150 g, garlic clove 3 g, Roma tomato 62 g, turmeric 9.4 g a tbsp; The Daily Meal names garlic only in its method (2 cloves counted); Cooking Minette's \"more water as needed\" = ½ cup more and her \"2-3 tbsp\" turmeric = the 2 its method uses; salt not counted. Not used: Iran Chamber (500 g meat, 750 g beans, 3-4 onions, oil with no amount) and Turmeric & Saffron (4 tbsp oil, water \"to cover\", no amount). Portion: 1 serving of stew without the rice ≈ 250 g ≈ 212 kcal (the recipes' servings are 300-460 g); log the rice (chelo) separately.",
+  "note_short": "Green beans and lamb or beef stewed with onion, turmeric and tomato, made a little sour with lemon or lime; eaten with rice. A light stew: mostly vegetables and lean meat.",
+  "search_words": [
+   "khoresh loobia sabz",
+   "khoresh-e loobia sabz",
+   "khoresht loobia sabz",
+   "khoresht lubia sabz",
+   "khoresh lubia sabz",
+   "khoresh-e lubia sabz",
+   "khoresh loubia sabz",
+   "khoresht-e loobia sabz",
+   "khoresh-e loobia",
+   "khoresh loobia",
+   "khoresht loobia",
+   "green bean stew",
+   "persian green bean stew",
+   "green bean and lamb stew",
+   "green bean and beef stew",
+   "green beans with meat",
+   "gryderet med grønne bønner",
+   "grønne bønner med kød",
+   "bønnegryde",
+   "persisk bønnegryde",
+   "خورش لوبیا سبز",
+   "خورشت لوبیا سبز",
+   "خورش لوبیا",
+   "خورشت لوبیا"
+  ]
+ },
+ {
+  "slug": "meygoo-polo",
+  "en": "Meygoo polo (southern Iranian shrimp and herb rice)",
+  "fa_latin": "Meygoo polo",
+  "fa": "میگو پلو",
+  "da": "Meygoo polo – sydiransk ris med rejer og krydderurter",
+  "per100g": {
+   "kcal": 140,
+   "protein": 7.1,
+   "carbs": 19.3,
+   "fat": 3.8,
+   "fibre": 0.8
+  },
+  "portion": {
+   "g": 400,
+   "label_en": "1 plate",
+   "label_da": "1 tallerken"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://labsalliebe.com/en/meygoo-polo-bandari-shrimp-rice-with-fresh-herbs-%D9%85%DB%8C%DA%AF%D9%88-%D9%BE%D9%84%D9%88/",
+    "what": "Recipe (Lab Sal Liebe, \"Meygoo Polo Bandari (Shrimp Rice with Fresh Herbs)\", 4 servings): 500 g shrimp marinated with 1 grated onion, juice of 1 lemon and 20 ml saffron water (1 tsp saffron in 50 ml water); 400 g basmati, parboiled and drained; 100 g coriander + 100 g parsley; 1 onion sautéed in \"a little oil\", 3 garlic cloves, 1 tsp turmeric, 1 tsp cumin, 1 tbsp dried fenugreek leaves, 1 tsp tomato paste; tahdig of 1 large potato in 10 ml ghee; 25 g ghee + 10 ml oil poured over; layered and steamed ~45 min",
+    "values": "128 kcal, P6.5 C19.1 F2.9 fibre 1.1 per 100 g calculated (2868 kcal / ~2233 g) = 4 servings of ~558 g (with the potato tahdig)"
+   },
+   {
+    "url": "https://thecaspianchef.com/2020/02/meygoo-polo-rice-with-herbs-and-prawns/",
+    "what": "Recipe (The Caspian Chef, \"Meygoo Polo – Rice with herbs and prawns\", 4 servings): herbs = 4 tbsp ghee, 1 onion (golden, 15 min), 4 garlic cloves, 1 tbsp cumin seeds, 1 tsp turmeric, 1 cup cilantro, 1 cup dill, 1 tbsp dried fenugreek leaves; 2 cups rice parboiled and drained, 2 tbsp ghee in the pot, a pinch of saffron; prawns = 1 lb with ¼ tsp each turmeric, cinnamon, cumin, ginger, red pepper flakes and golpar, 2 tbsp ghee or olive oil, juice of 1 lime; garnish 1 green onion, 2 tbsp cilantro; steamed 45 min",
+    "values": "163 kcal, P7.2 C18.9 F6.5 fibre 0.6 per 100 g calculated (2779 kcal / ~1710 g) = 4 servings of ~427 g"
+   },
+   {
+    "url": "https://cupofyum.com/recipes/persian-style-shrimp-and-rice-meygoo-polo",
+    "what": "Recipe (Cup of Yum, user recipe \"Persian Style Shrimp and Rice (Meygoo Polo)\", 4 servings): 2 cups basmati cooked in 3½ cups water with 1 tbsp oil (absorbed); 1 tbsp oil, 2 onions (golden), 6 garlic cloves, 1 cup cilantro, 1 inch ginger, 1 tsp tomato paste, ½ tsp turmeric, ¼ tsp cayenne, 1 lb shrimp; the page's own box: 329 kcal, C31 P29 F9 g a serving",
+    "values": "129 kcal, P7.5 C20.0 F2.0 fibre 0.6 per 100 g calculated (2114 kcal / ~1636 g) = 4 servings of ~409 g (528 kcal each; the page says 329)"
+   },
+   {
+    "url": "https://mycaldron.com/2012/05/08/shrimp-mixed-rice-maygoo-polow/",
+    "what": "Recipe (My Caldron, \"Shrimp Mixed Rice – Maygoo Polow\", serves 2-3): the sweet version with 450 g shrimp, ½ cup raisins, ½ cup walnuts, 4 tbsp olive oil, 2 cups rice",
+    "values": "not part of the average (a richer, sweet raisin-and-walnut version); shows the dish is also made sweet"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): raw shrimp 175179 (vitamins and selenium from mixed-species raw shrimp 174210, scaled to the same protein ×20.1/13.61), unenriched long-grain rice 169756, coriander leaves 169997, parsley 170416, dill 172233 (sugar, vitamin E, K, selenium from parsley), green onion 170005, potato 170026, onion 170000, garlic 169230, fresh ginger 169231, ground ginger 170926, tomato paste 170459, butter oil (ghee) 173412, olive oil 171413, soybean oil 171411, lemon juice 167747, lime juice 168156, turmeric 172231, cumin 170923, cinnamon 171320, cayenne 170932, fenugreek seed 171324 (for the dried leaves), saffron 170934",
+    "values": "per-ingredient values used in calc18.py"
+   }
+  ],
+  "notes": "Average of 3 recipe calculations (128, 163 and 129 kcal/100 g: Lab Sal Liebe with a lot of herbs and a potato tahdig; The Caspian Chef with 8 tablespoons of ghee and olive oil; Cup of Yum with 2 tablespoons of oil). Atwater 4×7.1+4×19.3+9×3.8+2×0.8 = 141 vs 140 (1 %) OK. Assumed: rice ×2.84 from raw to drained (or absorbed) and steamed, the same factor as the other polo dishes in the app, 1 cup rice 185 g; shrimp lose 16 % of their weight when cooked (as ghalieh meygoo, batch 9); onions lose 30-40 % (sautéed, golden), the grated onion of the marinade 20 %, the herbs 30-40 % when fried or steamed; half of the saffron water steams off; Lab Sal Liebe's \"a little oil\" = 1 tbsp; the potato tahdig loses 40 %; dried fenugreek leaves (1 tbsp ≈ 1.5 g) counted as USDA fenugreek seed; golpar (about 0.5 g) left out (no USDA value); \"2 tbsp ghee or olive oil\" for the prawns counted as olive oil; medium onion 110 g, garlic clove 3 g, lime juice of 1 lime 44 g; salt not counted. Cup of Yum's own box (329 kcal a serving) does not fit its own list: 2 cups of rice alone are about 1,350 kcal (338 a serving) before the shrimp and oil; our maths gives 528 kcal for a quarter of its pot. The same ingredient list is on Unicorns in the Kitchen, whose page refused our reader (403), so it was not opened. Portion: 1 plate ≈ 400 g ≈ 560 kcal (the recipes' servings are 410-560 g), the same plate as lubia polo and adas polo.",
+  "note_short": "Rice steamed in layers with shrimp fried with onion, garlic, turmeric and plenty of fresh herbs (coriander, dill or parsley, fenugreek), the way it is cooked on Iran's Persian Gulf coast; often with a crisp tahdig. Most of the calories come from the rice.",
+  "search_words": [
+   "meygoo polo",
+   "meigoo polo",
+   "maygoo polo",
+   "maygu polo",
+   "meygu polo",
+   "meygoo polow",
+   "maygoo polow",
+   "meygoo polo bandari",
+   "meygoo-polo",
+   "meigu polo",
+   "shrimp polo",
+   "shrimp rice",
+   "prawn rice",
+   "persian shrimp rice",
+   "shrimp and herb rice",
+   "shrimp pilaf",
+   "rejeris",
+   "ris med rejer",
+   "rejer med ris",
+   "persisk rejeris",
+   "میگو پلو",
+   "میگوپلو",
+   "میگو پلو بندری",
+   "پلو میگو"
+  ]
+ },
+ {
+  "slug": "morgh-shekam-por",
+  "en": "Morgh-e shekam por (roast chicken stuffed with dried fruit and walnuts)",
+  "fa_latin": "Morgh-e shekam por",
+  "fa": "مرغ شکم‌پر",
+  "da": "Morgh-e shekam por – helstegt kylling fyldt med tørret frugt og valnødder",
+  "per100g": {
+   "kcal": 282,
+   "protein": 16.8,
+   "carbs": 14.4,
+   "fat": 18.0,
+   "fibre": 1.6
+  },
+  "portion": {
+   "g": 370,
+   "label_en": "¼ chicken with stuffing (no bones)",
+   "label_da": "¼ kylling med fyld (uden ben)"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://thecaspianchef.com/2020/11/morgh-shekam-por-saffron-glazed-stuffed-chicken-with-fruits/",
+    "what": "Recipe (The Caspian Chef, Omid Roustaei, \"Morgh Shekam Por – Saffron glazed stuffed chicken with fruits\", 4 servings): 1 whole chicken about 5 lb rubbed with 1 tsp turmeric; filling = 4 tbsp olive oil or butter, 1 large onion, ½ cup walnuts, ¼ tsp each cumin, coriander, cinnamon and cardamom, 1 Granny Smith apple, ½ cup dried cherries, ½ cup dried apricots, 2 tbsp lime juice; glaze = 4 tbsp butter, 4 tbsp lime juice, 1 tbsp honey, ½ tsp saffron; roasted at 375 °F about 1 h 30 min",
+    "values": "259 kcal, P16.8 C11.1 F16.6 fibre 1.2 per 100 g calculated (4189 kcal / ~1617 g) = 4 servings of ~404 g (1047 kcal each)"
+   },
+   {
+    "url": "https://fromourplace.com/blogs/recipes/omid-roustaei-s-morgh-shekam-por",
+    "what": "The same recipe by Omid Roustaei on From Our Place (amounts checked against The Caspian Chef page)",
+    "values": "same recipe, not counted twice"
+   },
+   {
+    "url": "https://australiancountry.com.au/?p=18849",
+    "what": "Recipe (Australian Country, \"Saffron Roast Chicken Stuffed with Dried Fruit\", adapted from Saghar Setareh, \"Pomegranates & Artichokes\", Murdoch Books; servings not stated, 4 used): 1 chicken about 1.8 kg; stuffing = 1 cup pitted prunes, ½ cup dried apricots, ⅔ cup dried barberries or cranberries, 30 g butter, ⅔ cup walnuts, ⅓ cup golden sultanas (optional), 1 tsp sugar, 2 tbsp golden (deep-fried) onion, 2 tbsp saffron infusion; saffron butter = 100 g butter + 3 tbsp saffron infusion; roasted at 220 °C about 1 h 20 min; half of the stuffing goes in the bird, the rest is served with it",
+    "values": "304 kcal, P16.7 C17.7 F19.4 fibre 1.9 per 100 g calculated (4127 kcal / ~1356 g) = 4 servings of ~339 g (1032 kcal each)"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): chicken meat and skin raw 171447 (276 g per lb of ready-to-cook chicken) and roasted 171450, butter 173430, olive oil 171413, soybean oil 171411, onion 170000, walnuts 170187, raw apple 171688, tart dried cherries 171708, dried apricots 173941, prunes 168162, zante currants 171724 (for the barberries; gaps from raisins 168165), golden raisins 168164, honey 169640, sugar 169655, lime juice 168156, turmeric 172231, cumin 170923, coriander seed 170922, cinnamon 171320, cardamom 170919, black pepper 170931, saffron 170934",
+    "values": "per-ingredient values used in calc18.py"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (259 and 304 kcal/100 g: The Caspian Chef's 5 lb bird with an apple, dried cherry, apricot and walnut filling and a butter, lime and honey glaze; Saghar Setareh's 1.8 kg bird with prunes, apricots, barberries and walnuts and 100 g of saffron butter). Atwater 4×16.8+4×14.4+9×18.0+2×1.6 = 290 vs 282 (3 %) OK. Chicken: USDA gives 276 g of raw meat and skin per pound of ready-to-cook chicken (171447; the rest is bone); roasting keeps the protein, so that meat becomes USDA roasted meat and skin (171450) at 18.6/27.3 of its raw weight (188 g roasted per lb; USDA's own roasted yield is 178 g). Assumed: the stuffing keeps its weight in the oven (it takes up the bird's juices as it steams), the onion loses 20 % when sautéed; all of the butter and honey of the glaze end up on the chicken, the butter losing its water (×0.84), half of the glaze's lime juice dries off; olive oil counted for \"olive oil or butter\"; Granny Smith apple 182 g, cored 90 %; ½ cup dried cherries 80 g, ½ cup dried apricots 65 g, ½ cup walnuts 58 g, ⅔ cup 78 g, 1 cup pitted prunes 174 g; barberries counted as USDA zante currants (⅔ cup = 40 g, as batch 15); the optional sultanas counted; 2 tbsp golden onion = about 35 g raw onion + 4 g frying oil; the soaked prunes and apricots take up 15 % water; Saghar Setareh serves the half of the stuffing that is not in the bird with it, so all of it is counted; the pan juices (her gravy) and salt are not counted. A quarter of the bird with its stuffing is about 1032-1047 kcal in both recipes. Portion: ¼ chicken with stuffing, no bones ≈ 370 g ≈ 1043 kcal (the recipes' quarters are 340-400 g); the rice served with it is logged separately.",
+  "note_short": "A whole chicken filled with dried fruit (apricots, prunes, sour cherries or barberries), walnuts and fried onion, brushed with saffron butter and roasted; a dish for guests and holidays. The skin, butter and nuts make it rich.",
+  "search_words": [
+   "morgh shekam por",
+   "morgh-e shekam por",
+   "morgh-e shekampor",
+   "morgh shekampor",
+   "morg shekam por",
+   "morgh shekam pur",
+   "morgh-e shekam-por",
+   "morgh shekam porr",
+   "stuffed chicken",
+   "persian stuffed chicken",
+   "stuffed roast chicken",
+   "roast chicken with stuffing",
+   "chicken stuffed with dried fruit",
+   "saffron stuffed chicken",
+   "fyldt kylling",
+   "kylling med fyld",
+   "helstegt kylling med fyld",
+   "persisk fyldt kylling",
+   "مرغ شکم‌پر",
+   "مرغ شکم پر",
+   "مرغ شکمپر"
+  ]
+ },
+ {
+  "slug": "morabba-ye-beh",
+  "en": "Morabba-ye beh (Persian quince jam)",
+  "fa_latin": "Morabba-ye beh",
+  "fa": "مربای به",
+  "da": "Morabba-ye beh – persisk kvædemarmelade",
+  "per100g": {
+   "kcal": 258,
+   "protein": 0.2,
+   "carbs": 66.9,
+   "fat": 0.1,
+   "fibre": 1.0
+  },
+  "portion": {
+   "g": 40,
+   "label_en": "2 tablespoons",
+   "label_da": "2 spiseskeer"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://thecaspianchef.com/2019/01/moraba-ye-beh/",
+    "what": "Recipe (The Caspian Chef, \"Moraba-ye Beh – Quince jam with rosewater\", makes 4 half-pint jars): 4 medium quince, peeled and cored; 1½ cups water; 4 cups unrefined sugar; 2 cinnamon sticks; ¼ cup lemon juice; 2 tbsp rose water; 15 min, then 90 min covered, then 15 min uncovered",
+    "values": "268 kcal, P0.2 C69.4 F0.1 fibre 0.8 per 100 g calculated (3425 kcal / ~1280 g) = 4 half-pint jars"
+   },
+   {
+    "url": "https://turmericsaffron.blogspot.com/2011/11/moraba-ye-beh-persian-quince-jam-with.html",
+    "what": "Recipe (Turmeric & Saffron, \"Moraba-ye Beh (Persian Quince Jam)\", about 4 pint jars): 7 medium quinces, cored, not peeled; 2 cups sugar; 3-4 tbsp lemon or lime juice; ¼ tsp ground cardamom; 1 tbsp rose water; 4 cups water; about 2 h covered on low",
+    "values": "cross-check only, not averaged: 107 kcal, P0.3 C28.1 F0.1 fibre 1.1 per 100 g calculated (2286 kcal / ~2128 g, about 4 pint jars): a light, runny home morabba (29 % sugar syrup), and its weight rests on an approximate jar count"
+   },
+   {
+    "url": "https://figandquince.com/quince-jam-persian-moraba-beh/",
+    "what": "Recipe (Fig & Quince, \"Quince Jam (Persian Style) | Moraba 'ye Beh\", no yield given): 2½ lbs quinces (about 4), peeled and cored; 3 to 4 cups sugar; 1 lemon squeezed over the quince; ¼ cup lemon juice; ½ tsp cardamom seeds; water to cover; 15 min, then 2-3 h covered, then boiled until a drop of syrup sinks in cold water without dissolving",
+    "values": "248 kcal, P0.3 C64.4 F0.1 fibre 1.1 per 100 g calculated (3130 kcal / ~1263 g) = weight from the jam set point (see notes)"
+   },
+   {
+    "url": "https://persianmama.com/moraba-ye-beh/",
+    "what": "Recipe (Persian Mama, \"Moraba-ye Beh\"): 3 medium quinces = 1½ lb, 1½ cups sugar, 2 cups water",
+    "values": "used only for the weight of a medium quince (≈ 227 g); its yield (two 6 oz jars) cannot hold these amounts, so not averaged"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/api/v2/search?categories_tags_en=quince-jams&fields=code,product_name,brands,countries_tags,nutriments&page_size=100",
+    "what": "Open Food Facts (ODbL), category \"quince jams\", read through its official API: 86 of the first 100 products (mostly French) give energy",
+    "values": "cross-check: median 230 kcal/100 g, middle half 200-248, range 65-327; the one Iranian label in the list (1&1 / Yek-o-Yek quince jam, barcode 6261004472710) says 297 kcal, 74 g carbohydrate, 61 g sugar"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): raw quince 168163 (sugar, vitamin E and K from raw apple 171688; refuse 39 %), granulated sugar 169655, raw lemon juice 167747, cardamom 170919",
+    "values": "per-ingredient values used in calc18.py"
+   }
+  ],
+  "notes": "Average of 2 recipe calculations (268 and 248 kcal/100 g: The Caspian Chef's thick jam, 4 cups of sugar for 4 quinces; Fig & Quince's, 3½ cups of sugar for 2½ lb of quinces, cooked to a set). Turmeric & Saffron's runny version (2 cups of sugar and 4 cups of water for 7 quinces) works out at only 107 kcal/100 g; it is kept as a cross-check, not averaged, because its weight comes only from \"about 4 pint jars\" and its 29 % sugar syrup is closer to a compote than to a morabba that keeps in a jar (the usual Persian ratio is about as much sugar as fruit). Atwater 4×0.2+4×66.9+9×0.1+2×1.0 = 271 vs 258 (5 %) OK. Assumed: a medium quince ≈ 227 g (Persian Mama: 3 medium = 1½ lb); peeled and cored quince keeps 61 % (USDA refuse 39 %), cored only 80 %; jar yields turned into grams with the density of a sugar syrup of the jam's own solids (1.35 g/ml at 70 %, 1.13 at 30 %): 4 half-pint jars = 1,280 g, 4 pint jars = 2,128 g; Fig & Quince gives no yield, so its jam is counted at the usual jam set point, 65 % solids, which its cold-water drop test checks for; 3-4 cups of sugar = 3½ cups; 3-4 tbsp lemon juice = 3½; rosewater counted as water; the cinnamon sticks and cardamom pods are taken out. Raw quince has no sugar, vitamin E or K values in USDA: those come from raw apple (as for khoresh beh). Not used: Steenbergs (900 g quince, 250 g sugar, 500 ml water, no yield). Cross-check: Open Food Facts quince jams have a median of 230 kcal/100 g (middle half 200-248); the Iranian 1&1 quince jam label says 297. A runny home morabba has much less per spoon than a thick jarred one. Portion: 2 tablespoons ≈ 40 g ≈ 103 kcal, the same as morabba-ye havij.",
+  "note_short": "Quince pieces cooked slowly in sugar syrup with lemon, cardamom or cinnamon and rosewater until they turn ruby red; eaten with bread and butter or cheese at breakfast. Almost all of the calories are sugar; a thick jarred one has more per spoon than a runny home one.",
+  "search_words": [
+   "morabba-ye beh",
+   "morabba beh",
+   "moraba beh",
+   "morabaye beh",
+   "morabbaye beh",
+   "moraba-ye beh",
+   "morabba-e beh",
+   "moraba ye beh",
+   "murabba beh",
+   "quince jam",
+   "persian quince jam",
+   "quince preserve",
+   "quince preserves",
+   "quince marmalade",
+   "kvædemarmelade",
+   "kvædesyltetøj",
+   "persisk kvædemarmelade",
+   "مربای به",
+   "مربا به",
+   "مربای بِه"
+  ]
+ },
+ {
+  "slug": "gondi",
+  "en": "Gondi (Persian Jewish chicken and chickpea-flour dumplings)",
+  "fa_latin": "Gondi",
+  "fa": "گوندی",
+  "da": "Gondi – persisk-jødiske boller af kylling og kikærtemel",
+  "per100g": {
+   "kcal": 214,
+   "protein": 14.5,
+   "carbs": 11.1,
+   "fat": 12.5,
+   "fibre": 2.2
+  },
+  "portion": {
+   "g": 110,
+   "label_en": "2 pieces",
+   "label_da": "2 stykker"
+  },
+  "method": "calculated from recipe",
+  "sources": [
+   {
+    "url": "https://jewishfoodsociety.org/recipes/gondi-persian-chickpea-dumplings",
+    "what": "Recipe (Jewish Food Society, Nilou and Chantal Ghalchi, \"Gondi (Persian Chickpea Dumplings)\", 10-12 gondi): 1 medium onion, ½ tsp black pepper, 1 tsp each ground coriander, cumin and turmeric, ¼ cup neutral oil, 1 cup ground dark turkey, 1 cup coarse chickpea flour, ⅓ cup water, 1 tsp ground cardamom; simmered at least 1 h in water with chicken consommé",
+    "values": "229 kcal, P12.4 C12.8 F14.5 fibre 2.6 per 100 g calculated (1247 kcal / ~544 g) = 11 gondi of ~49 g"
+   },
+   {
+    "url": "https://www.myjewishlearning.com/the-nosher/gondi-is-the-persian-jewish-soup-you-need-right-now/",
+    "what": "Recipe (My Jewish Learning, The Nosher, Rachael Narins, \"Gondi\", about 12 dumplings, serves 4): 1½ lb ground dark chicken, ½ cup chickpea flour, ⅔ cup cooked chickpeas mashed, 2 tbsp olive oil, 2 eggs, 1 tbsp cumin, 1 tsp turmeric; simmered 45 min in broth",
+    "values": "196 kcal, P17.1 C7.0 F11.1 fibre 1.6 per 100 g calculated (1743 kcal / ~889 g) = 12 dumplings of ~74 g"
+   },
+   {
+    "url": "https://www.proportionalplate.com/gondi/",
+    "what": "Recipe (Proportional Plate, Candice Walker, \"Gondi (Persian-Jewish Chickpea Dumpling Stew with Chicken)\", 6 servings with 4 chicken legs and 16 oz chickpeas): dumplings = 1 lb ground chicken, 1 grated onion, ½ cup water, 6 oz chickpea flour, ¼ cup oil, 1 tbsp matzo meal, ½ tsp cumin, ¼ tsp turmeric, golf-ball size; simmered 30-40 min; the page's 731 kcal a serving includes the chicken legs and chickpeas",
+    "values": "217 kcal, P13.9 C13.4 F12.0 fibre 2.4 per 100 g calculated (1867 kcal / ~861 g) = golf-ball dumplings of ~42 g"
+   },
+   {
+    "url": "https://fdc.nal.usda.gov/",
+    "what": "USDA FoodData Central SR Legacy ingredient values per 100 g (https://fdc.nal.usda.gov/food-details/<id>/nutrients): ground turkey 171505, ground chicken 171116 (vitamin D from raw chicken leg meat 173619), chickpea flour (besan) 174288, boiled chickpeas 173757, whole egg 171287, plain matzo 172740, onion 170000, olive oil 171413, soybean oil 171411, turmeric 172231, cumin 170923, coriander seed 170922, cardamom 170919, black pepper 170931",
+    "values": "per-ingredient values used in calc18.py"
+   }
+  ],
+  "notes": "Average of 3 recipe calculations (229, 196 and 217 kcal/100 g: the Jewish Food Society family recipe with ground dark turkey and ¼ cup of oil; My Jewish Learning's with ground dark chicken, eggs and mashed chickpeas; Proportional Plate's with ground chicken, a grated onion and ¼ cup of oil). Only the dumplings are counted, not the broth or the chickpeas and chicken pieces served with them. Atwater 4×14.5+4×11.1+9×12.5+2×2.2 = 219 vs 214 (2 %) OK. My Jewish Learning's list says 2 eggs and its method says \"egg\": 2 counted (1 egg would give 199 instead of 196 kcal/100 g). Assumed: the dumplings lose 12 % of the meat's weight while they simmer 45-60 min (USDA ground chicken loses about 25 % when browned; the chickpea flour holds part of it and takes up broth), and all of their fat is counted (a little melts into the broth); 1 cup ground turkey 225 g (USDA ground turkey), ground dark chicken = USDA ground chicken; 1 cup chickpea flour 92 g (USDA), 6 oz = 170 g; ⅔ cup cooked chickpeas 109 g; large egg 50 g; matzo meal = USDA plain matzo; medium onion 110 g; salt and the consommé powder not counted. A dumpling weighs 40-75 g in these recipes (golf-ball size to large). Portion: 2 dumplings ≈ 110 g ≈ 235 kcal; log the broth, chickpeas or rice separately.",
+  "note_short": "Large soft dumplings of ground chicken or turkey, chickpea flour, grated onion, turmeric and cardamom, simmered in chicken broth; the Friday-night (Shabbat) dish of Iranian Jews, eaten with the broth, chickpeas and rice. High in protein; most of the fat comes from the oil in the mix.",
+  "search_words": [
+   "gondi",
+   "gundi",
+   "gondy",
+   "gondee",
+   "gondhi",
+   "gondi nokhodchi",
+   "persian jewish dumplings",
+   "persian dumplings",
+   "chickpea dumplings",
+   "chicken and chickpea dumplings",
+   "chickpea flour meatballs",
+   "chicken chickpea balls",
+   "shabbat dumplings",
+   "persian matzo balls",
+   "kikærteboller",
+   "kyllingeboller",
+   "boller af kylling og kikærtemel",
+   "persiske boller",
+   "گوندی",
+   "گندی",
+   "گوندی نخودچی",
+   "کوفته گوندی"
+  ]
+ }
+]

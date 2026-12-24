@@ -46,9 +46,9 @@ export async function progressView(root) {
     (() => { const ser = trendSeries(weights); if (weights.length < 3 || !ser.length) return null; const tr = ser[ser.length - 1].trend, fl = forecastLine(weights, coachSettings().goalKg);
       return h('div', { class: 'muted small trend-line' }, t('Trend {kg} kg (smoothed, so one heavy day doesn\'t fool you).', { kg: kg1(tr) }), fl ? h('div', { class: 'forecast' }, fl) : null); })(),
     h('div', { class: 'row gap' },
-      h('button', { class: 'btn soft grow', onclick: () => weighSheet() }, weights.some(w => w.date === td) ? t('Update today') : t('+ Weigh in')),
+      h('button', { class: 'btn soft grow', 'data-tour': 'progress', onclick: () => weighSheet() }, weights.some(w => w.date === td) ? t('Update today') : t('+ Weigh in')),
       weights.length ? h('button', { class: 'btn ghost', onclick: () => weightList() }, t('History')) : null),
-    h('button', { class: 'link small target-link', onclick: () => import('./target.js').then(m => m.targetSheet()) }, targetLine() ? '🎯 ' + targetLine() + (rtl() ? ' ‹' : ' ›') : t('🎯 Set a target weight ›'))));
+    h('button', { class: 'link small target-link', onclick: () => import('./target.js').then(m => m.targetSheet()) }, targetLine() ? '🎯 ' + targetLine() + ' ›' : t('🎯 Set a target weight ›'))));
 
   // ----- water & supplements (small version; full version on Food)
   const hm = await habitsMini();
@@ -162,12 +162,13 @@ async function weightList() {
   }, { full: true });
 }
 
-// First launch: optional name + calorie/macro goals.
-export function onboarding() {
+// First launch: optional name + calorie/macro goals. after: how the quick tour before it ended ('done' / 'skip', 0.29.0):
+// then it is "Your daily goals" without the welcome line (the tour said it already).
+export function onboarding({ after = null } = {}) {
   return new Promise(async res => {
     // filled in from what the app already knows (Tools "About you", last weigh-in), so redoing it never resets anything
     const pf = settings.profile || {}, ws = (await db.all('weights')).sort((a, b) => a.date.localeCompare(b.date)), lastKg = ws.length ? ws[ws.length - 1].kg : '';
-    sheet(t('Welcome'), (b, close) => {
+    sheet(after ? t('Your daily goals') : t('Welcome'), (b, close) => {
       const name = h('input', { type: 'text', placeholder: t('Your name (optional)'), maxLength: 24, value: settings.name || '' });
       const sex = h('select', {}, h('option', { value: 'm' }, t('Male')), h('option', { value: 'f', selected: pf.sex === 'f' }, t('Female')));
       const age = numInput(pf.born ? String(new Date().getFullYear() - pf.born) : '', { placeholder: t('years') }), height = numInput(pf.height ? String(pf.height) : '', { placeholder: t('cm') }), weight = numInput(lastKg ? String(lastKg) : '', { placeholder: t('kg') });
@@ -176,7 +177,8 @@ export function onboarding() {
       const goal = h('select', {}, [['-400', 'Lose fat'], ['0', 'Stay the same'], ['300', 'Build muscle']].map(([v, l]) => h('option', { value: v, selected: v === pgoal }, t(l))));
       const finish = async patch => { await saveSettings({ ...patch, name: name.value.trim(), onboarded: true }); close(); res(); };
       add(b,
-        h('p', { class: 'lead' }, t('Track what you eat and what you lift, and watch your progress. Everything stays on this phone.')),
+        after ? null : h('p', { class: 'lead' }, t('Track what you eat and what you lift, and watch your progress. Everything stays on this phone.')),
+        after === 'skip' ? h('p', { class: 'muted small' }, t('You can see the quick tour any time in Settings › About.')) : null,
         field(t('Name'), name),
         h('p', { class: 'muted' }, t('Optional: fill these in and the app works out your daily calorie and protein goals. You can change them any time in Settings.')),
         h('div', { class: 'grid2' }, field(t('Sex'), sex), field(t('Age'), age), field(t('Height'), height), field(t('Weight'), weight)),

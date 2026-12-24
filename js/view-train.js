@@ -184,7 +184,7 @@ export async function trainView(root) {
       h('button', { class: 'btn burn-soft grow', onclick: () => activitySheet(() => refresh()) }, sportIcon('basketball', 'px sm'), t('+ Activity'))),
     routines.length ? null : h('section', { class: 'card' }, h('p', { class: 'muted' }, t('A routine is a saved list of exercises, like "Legs" or "Push day". Make one and every workout starts with one tap, with your numbers from last time already filled in.'), ' ', t('Have a program already? Tap "Import a program" below and paste it.'))),
     h('div', { class: 'tiles' }, routines.map(tile),
-      h('button', { class: 'tile add-tile', onclick: () => routineSheet() }, h('span', { class: 'plus' }, '+'), t('New routine'))),
+      h('button', { class: 'tile add-tile', 'data-tour': 'train', onclick: () => routineSheet() }, h('span', { class: 'plus' }, '+'), t('New routine'))),
     h('button', { class: 'btn ghost block', onclick: () => import('./program-import.js').then(m => m.importSheet()) }, t('⤓ Import a program')),
     recent.length ? card(t('Recent'), null, recent.slice(0, 4).map(x => recentRow(x)),
       recent.length > 4 ? h('button', { class: 'link', onclick: () => sheet(t('All workouts & activities'), (b, closeList) => add(b, recent.map(x => recentRow(x, closeList))), { full: true }) }, t('See all {n} ›', { n: recent.length })) : null) : null,

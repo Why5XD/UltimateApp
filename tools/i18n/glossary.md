@@ -9,7 +9,11 @@ Rules for every translation
 - Keep `{placeholders}` exactly (same names), move them where the language needs them.
 - Keep emoji, symbols (★ ⚡ ⧉ 💊 🔥 ▲ ▼ ✓ ✕ · – →) and units (kcal, g, kg, ml, µg, mg, %) as they are. Persian: units may stay
   Latin (kcal, g, kg) — that is how Iranian food labels write them.
-- Arrows: an English "›" at the end of a link means "go on" → Danish keep "›"; Persian use "‹" (right-to-left).
+- Arrows: keep the SAME "‹" / "›" as the English text, in the same place (Danish and Persian). The browser mirrors these
+  characters in right-to-left text by itself, so in Persian an ending "›" shows pointing left (0.29.0; writing "‹" made
+  every Persian arrow point backwards). Real arrows "→" / "←" are NOT mirrored: Persian paths use "←".
+  When BOTH sides of an arrow are English (Latin) names ("API keys → Create key"), rephrase in Persian without the arrow:
+  the two Latin names join one left-to-right run and the steps read backwards.
 - Brand/product names stay: LifeStyle, Solaray Spektro, Open Food Facts, Frida, DTU, USDA, ChatGPT, Everkinetic, Android, Google.
 - Persian dish names and Persian words keep their usual Persian spelling.
 - Danish: food words as Danes say them (aftensmad, frokost, morgenmad, snacks/mellemmåltid).

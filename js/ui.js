@@ -17,7 +17,8 @@ window.addEventListener('popstate', () => {
   if (skipPop) { skipPop = false; if (openSheets.length) arm(); return; } // our own clean-up step, not the user's Back
   guard = false;
   const top = openSheets.pop();
-  if (top) { top(); if (openSheets.length) arm(); }
+  // 0.29.0: a sheet with its own Back step (the quick tour: one card back) stays open while keep() says so
+  if (top) { if (top.keep && top.keep()) openSheets.push(top); else top(); if (openSheets.length) arm(); }
 });
 
 // A screen that Back should close like a sheet (Settings): onBack runs on Android Back; call the returned function
@@ -50,6 +51,7 @@ export function sheet(title, build, opts = {}) {
     // (checked a moment later: "close this sheet, open the next one" in one tap must keep the guard)
     setTimeout(() => { if (!openSheets.length && guard && !skipPop) { guard = false; skipPop = true; history.back(); } }, 60);
   };
+  if (opts.onBack) shut.keep = opts.onBack; // Android Back: true = handled inside the sheet, keep it open
   openSheets.push(shut);
   arm();
   const body = h('div', { class: 'sheet-body' });
@@ -57,7 +59,8 @@ export function sheet(title, build, opts = {}) {
     h('div', { class: 'sheet-head' }, h('span', { class: 'tag' }, title), h('button', { class: 'x', onclick: close, 'aria-label': t('Close') }, '✕')),
     body);
   // a double tap that opened this sheet must not close it again with its second tap on the dark background
-  wrap.append(h('div', { class: 'scrim', onclick: () => { if (Date.now() - opened > 350) close(); } }), box);
+  // (noScrim: a tap on the dark background does nothing, e.g. the quick tour, where a stray tap must not skip it)
+  wrap.append(h('div', { class: 'scrim', onclick: () => { if (!opts.noScrim && Date.now() - opened > 350) close(); } }), box);
   // ...and the second tap of a double tap on the button that opened it must not hit a button INSIDE the new sheet
   // (it logged a Recent food / copied yesterday's meal / switched a tool's option, 0.19.0). Only a tap on the SAME spot
   // as the opening tap, within 400 ms, is ignored: a quick deliberate tap elsewhere in the sheet still works.

@@ -1804,5 +1804,55 @@
    "note": "طالبی رسیده که با یخ و کمی شکر یا شربت گلاب رنده یا مخلوط می‌شود؛ نوشیدنی تابستانی آبمیوه‌فروشی‌های ایران. سبک است: بیشترش طالبی و آب است.",
    "microNote": "از همان سه دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ طالبی ویتامین C، ویتامین A (بتاکاروتن) و پتاسیم می‌دهد؛ یک لیوان حدود ۸۰ mg ویتامین C دارد."
   }
+ },
+ "khoresh-loobia-sabz": {
+  "da": {
+   "note": "Grønne bønner og lam eller okse kogt sammen med løg, gurkemeje og tomat, gjort let syrlig med citron eller lime; spises med ris. En let gryderet: mest grøntsager og magert kød.",
+   "microNote": "Regnet ud fra de samme tre opskrifter som kalorierne med USDA-værdier for hver ingrediens; de grønne bønner og tomaterne giver K-vitamin, C-vitamin og kalium, kødet jern, zink og B12-vitamin. Salt tilsat efter smag er ikke talt med (kun saltet i én opskrifts oksebouillon), så det reelle natriumindhold er højere."
+  },
+  "fa": {
+   "note": "لوبیا سبز و گوشت گوسفند یا گوساله که با پیاز، زردچوبه و گوجه‌فرنگی پخته و با آب لیمو یا لیموترش کمی ترش می‌شود؛ با برنج خورده می‌شود. خورشی سبک: بیشترش سبزیجات و گوشت کم‌چرب است.",
+   "microNote": "از همان سه دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ لوبیا سبز و گوجه‌فرنگی ویتامین K، ویتامین C و پتاسیم می‌دهند و گوشت آهن، روی و ویتامین B12. نمکی که به اندازه‌ی لازم اضافه می‌شود حساب نشده (فقط نمکِ آب‌گوشتِ آماده در یکی از دستورها حساب شده)، پس سدیم واقعی بیشتر است."
+  }
+ },
+ "meygoo-polo": {
+  "da": {
+   "note": "Ris dampet i lag med rejer stegt med løg, hvidløg, gurkemeje og masser af friske krydderurter (koriander, dild eller persille, bukkehorn), som man laver det ved Den Persiske Golf; ofte med en sprød tahdig. Det meste af energien kommer fra risene.",
+   "microNote": "Regnet ud fra de samme tre opskrifter som kalorierne med USDA-værdier for hver ingrediens (ikke-berigede ris); rejerne giver selen, B12-vitamin og fosfor, krydderurterne K-vitamin og A-vitamin. USDA's rå rejer har få vitaminværdier, så de kommer fra USDA's rå rejer af blandede arter, skaleret til samme protein. Salt er ikke talt med, så det reelle natriumindhold er højere."
+  },
+  "fa": {
+   "note": "برنجی که لایه‌لایه با میگوی تفت‌داده با پیاز، سیر، زردچوبه و کلی سبزی تازه (گشنیز، شوید یا جعفری، شنبلیله) دم می‌کشد، به سبک جنوب ایران و سواحل خلیج فارس؛ اغلب با ته‌دیگ ترد. بیشتر کالری‌اش از برنج است.",
+   "microNote": "از همان سه دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است (برنج غنی‌نشده)؛ میگو سلنیوم، ویتامین B12 و فسفر می‌دهد و سبزی‌ها ویتامین K و ویتامین A. برای میگوی خامِ ساده در USDA بیشترِ ویتامین‌ها ثبت نشده، پس آن‌ها از میگوی خامِ «چند گونه‌ی مخلوط» در USDA آمده‌اند و به نسبتِ پروتئین تنظیم شده‌اند. نمک حساب نشده، پس سدیم واقعی بیشتر است."
+  }
+ },
+ "morgh-shekam-por": {
+  "da": {
+   "note": "En hel kylling fyldt med tørret frugt (abrikoser, svesker, surkirsebær eller berberis), valnødder og stegte løg, pensles med safransmør og steges i ovnen; en ret til gæster og højtider. Skindet, smørret og nødderne gør den fed.",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens; kyllingen giver niacin, B6-vitamin, selen og fosfor, de tørrede abrikoser og smørret A-vitamin, den tørrede frugt kalium. Salt er ikke talt med, så det reelle natriumindhold er højere."
+  },
+  "fa": {
+   "note": "یک مرغ کامل که شکمش با میوه‌ی خشک (برگه‌ی زردآلو، آلو بخارا، آلبالو خشک یا زرشک)، گردو و پیاز داغ پر شده، با کره‌ی زعفرانی چرب و در فر پخته می‌شود؛ غذای مهمانی و عید. پوست، کره و گردو آن را پرچرب می‌کنند.",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ مرغ نیاسین، ویتامین B6، سلنیوم و فسفر می‌دهد، برگه‌ی زردآلو و کره ویتامین A، و میوه‌ی خشک پتاسیم. نمک حساب نشده، پس سدیم واقعی بیشتر است."
+  }
+ },
+ "morabba-ye-beh": {
+  "da": {
+   "note": "Kvædestykker kogt langsomt i sukkersirup med citron, kardemomme eller kanel og rosenvand, til de bliver rubinrøde; spises med brød og smør eller ost til morgenmad. Næsten al energien er sukker; en tyk marmelade fra et glas har mere pr. skefuld end en tynd hjemmelavet.",
+   "microNote": "Regnet ud fra de samme to opskrifter som kalorierne med USDA-værdier for hver ingrediens (USDA's rå kvæde har ingen værdier for sukker, E- og K-vitamin: de kommer fra rå æble); kvæden giver lidt kalium, kostfibre og C-vitamin. Tab ved kogning er ikke talt med, så det reelle C-vitaminindhold er lavere."
+  },
+  "fa": {
+   "note": "تکه‌های بِه که آرام در شربت شکر با آب لیمو، هل یا دارچین و گلاب می‌پزند تا یاقوتی شوند؛ سر صبحانه با نان و کره یا پنیر خورده می‌شود. تقریباً همه‌ی کالری‌اش از شکر است؛ مربای غلیظِ شیشه‌ای در هر قاشق کالری بیشتری از مربای آبکیِ خانگی دارد.",
+   "microNote": "از همان دو دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است (برای بِه خام در USDA مقدار قند، ویتامین E و K ثبت نشده: این‌ها از سیب خام آمده‌اند)؛ خودِ بِه کمی پتاسیم، فیبر و ویتامین C دارد. کاهش ویتامین در پخت حساب نشده، پس ویتامین C واقعی کمتر است."
+  }
+ },
+ "gondi": {
+  "da": {
+   "note": "Store bløde boller af hakket kylling eller kalkun, kikærtemel, revet løg, gurkemeje og kardemomme, kogt i hønsebouillon; iranske jøders fredagsaftensret (sabbat), som spises med bouillon, kikærter og ris. Meget protein; det meste af fedtet kommer fra olien i farsen.",
+   "microNote": "Regnet ud fra de samme tre opskrifter som kalorierne med USDA-værdier for hver ingrediens; kikærtemelet giver folat, magnesium, kalium og kostfibre, kyllingen eller kalkunen niacin, B6-vitamin og zink. Kun bollerne er talt med, ikke bouillonen; salt er heller ikke talt med, så det reelle natriumindhold er højere."
+  },
+  "fa": {
+   "note": "کوفته‌های درشت و نرمی از گوشت چرخ‌کرده‌ی مرغ یا بوقلمون، آرد نخودچی، پیاز رنده‌شده، زردچوبه و هل که در آب مرغ می‌پزند؛ غذای جمعه‌شب (شام شبات) یهودیان ایران که با آبش، نخود و برنج خورده می‌شود. پروتئین زیادی دارد و بیشتر چربی‌اش از روغنِ مایه‌ی گوندی است.",
+   "microNote": "از همان سه دستور پختی که کالری از آن‌ها حساب شده، با مقادیر USDA برای هر ماده حساب شده است؛ آرد نخودچی فولات، منیزیم، پتاسیم و فیبر می‌دهد و مرغ یا بوقلمون نیاسین، ویتامین B6 و روی. فقط خودِ گوندی حساب شده، نه آبش؛ نمک هم حساب نشده، پس سدیم واقعی بیشتر است."
+  }
  }
 }
